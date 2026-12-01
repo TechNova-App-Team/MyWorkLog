@@ -67,6 +67,10 @@ eq('drei eigene', e.length, 3);
 ok('mit Schultag aus den Einstellungen', /, Mittwoch Berufsschule$/.test(e[0]));
 ok('nur eigene Taetigkeiten, keine Unterpunkte', e.every(s => /DATEV|Lieferanten|Kassenbuch/.test(s)) && !e.some(s => /Unterpunkt/.test(s)));
 ok('Schultag Mo/Di wird nicht neben „Montag und Dienstag" gesetzt', !/Berufsschule/.test(f(Object.assign({}, kauf, { schultage: [0] }), 44, lp, false)[0]));
+// 01.12.2026 im Bild: „…eingescannt und digitalisiert., Mittwoch Berufsschule“
+const mitPunkt = { taetigkeiten: lp.taetigkeiten.slice(0, 3).map(t => ({ text: t.text + '.' })) };
+const ep = f(Object.assign({}, kauf, { schultage: [2] }), 44, mitPunkt, false);
+ok('kein Satzzeichen vor dem Komma', ep.every(s => !s.includes('.,')) && ep.some(s => s.includes(', ')));
 ok('unter 3 eigenen: Berufssaetze', f(kauf, 44, { taetigkeiten: lp.taetigkeiten.slice(0, 2) }, false).every(s => B.CHAT_SAETZE.kaufmann.includes(s)));
 
 console.log('\n' + pass + ' OK, ' + fail + ' FAIL');

@@ -138,13 +138,18 @@ function tagIndex(name) {
 // Zeilen fliegen raus. Optional; ohne bleibt alles wie bisher.
 function entwurfZusammenfuehren(alt, tage, form, erlaubt, verbote) {
     const neu = JSON.parse(JSON.stringify(alt || leererEntwurf()));
-    const geaendert = [];
-    if (!Array.isArray(tage)) return { entwurf: neu, geaendert };
+    const geaendert = [], verworfen = [];
+    if (!Array.isArray(tage)) return { entwurf: neu, geaendert, verworfen };
     for (const d of tage) {
         if (!d || typeof d !== 'object') continue;
         const i = tagIndex(d.day);
         if (!(i >= 0 && i <= 4)) continue;
-        if (erlaubt && !erlaubt.includes(i)) continue;
+        if (erlaubt && !erlaubt.includes(i)) {
+            // Die Antwort des Modells behauptet diese Tage womoeglich — senden() muss es richtigstellen.
+            const inhalt = STATUS.includes(d.status) || d.schule || (Array.isArray(d.entries) && d.entries.some(x => typeof x === 'string' && x.trim()));
+            if (inhalt && !verworfen.includes(i)) verworfen.push(i);
+            continue;
+        }
         const vorher = JSON.stringify(neu.tage[i]);
         const status = STATUS.includes(d.status) ? d.status : '';
         let entries = Array.isArray(d.entries) ? d.entries : [];
@@ -168,7 +173,7 @@ function entwurfZusammenfuehren(alt, tage, form, erlaubt, verbote) {
         tag.schoolTopic = tag.isSchoolDay ? String(d.thema || '').trim().slice(0, 120) : '';
         if (JSON.stringify(tag) !== vorher) geaendert.push(i);
     }
-    return { entwurf: neu, geaendert };
+    return { entwurf: neu, geaendert, verworfen };
 }
 
 // 🔴 Welche Tage eine Nachricht ueberhaupt aendern darf. Gemessen 27.09.2026:
@@ -183,7 +188,10 @@ const TAG_WORT = {
     mittwoch: 2, wednesday: 2, wed: 2, mi: 2, donnerstag: 3, thursday: 3, thu: 3, do: 3,
     freitag: 4, friday: 4, fri: 4, fr: 4,
 };
-const ALLE_WORTE = /\b(rest|sonst|ansonsten|andere[nm]?|übrige[nm]?|uebrige[nm]?|restliche[nm]?|ganze[nm]? woche|alle[nm]?|jeden tag|täglich|taeglich|leere[nm]?|voll|auffüll|auffuell|füll|fuell|every day|whole week|all days|other days|remaining|fill)/i;
+const ALLE_WORTE = /\b(rest|sonst|ansonsten|andere[nm]?|übrige[nm]?|uebrige[nm]?|restliche[nm]?|ganze[nm]? woche|alle[nm]?|jeden tag|täglich|taeglich|leere[nm]?|voll|auffüll|auffuell|füll|fuell|every day|whole week|all days|other days|remaining|fill|standard|typisch|üblich|ueblich|gewohnt|wie immer|usual|typical|default)/i;
+// 01.12.2026, Meldung des Nutzers: „brauche kw 48 mach mit den standard sachen drinnen mi war schule“ →
+// „mi“ sperrte alles ausser Mittwoch, das Modell hatte aber vier Tage gefuellt und sagte das auch.
+// Deshalb „standard/typisch/wie immer“ oben — und senden() sagt dazu, wenn Tage verworfen wurden.
 function erlaubteTage(nachricht, datum, geaenderteEinstellungen) {
     const s = String(nachricht || '').toLowerCase();
     if (ALLE_WORTE.test(s)) return null;
@@ -683,7 +691,8 @@ function vorschlaegeFuer(k, kw, lp, en) {
         }
         return wahl.map(i => liste[i]);
     };
-    const eigene = ((lp && lp.taetigkeiten) || []).map(t => String(t.text || '').trim()).filter(t => t && t.length <= 70 && !/^\s*-/.test(t));
+    // Satzzeichen am Ende ab: die Tätigkeit steht hier mitten im Satz („digitalisiert., Mittwoch“, 01.12.2026).
+    const eigene = ((lp && lp.taetigkeiten) || []).map(t => String(t.text || '').trim().replace(/[.!;,:\s]+$/, '')).filter(t => t && t.length <= 70 && !/^\s*-/.test(t));
     if (!en && eigene.length >= 3) {
         const [a, b, c] = drehen(eigene, 3);
         const schul = Array.isArray(k.schultage) ? k.schultage.find(i => i >= 2) : undefined;
@@ -1182,6 +1191,17 @@ function kwAusText(text, heute) {
     const gefunden = new Set();
     let m;
     while ((m = re.exec(s)) !== null) gefunden.add(+m[1]);
+    // „und 47“ direkt nach einer Woche (01.12.2026): ohne „KW“ blieb der Client auf der alten Woche,
+    // und das Modell behauptete „KW 47 ist bereits ausgewählt“. Nur wenn die Nachricht ausser
+    // Fuellwoertern NICHTS als die Zahl enthaelt — „8 Stunden“ oder „bis 16“ bleiben unberuehrt.
+    if (!gefunden.size) {
+        const FUELL = ['und', 'jetzt', 'noch', 'auch', 'dann', 'bitte', 'mal', 'die', 'woche', 'für', 'fuer', 'mit',
+            'and', 'now', 'also', 'then', 'please', 'the', 'week', 'for', 'too'];
+        // Eine nackte „8“ kann die Antwort auf eine Rueckfrage sein (Stunden) — darum mind. ein Fuellwort.
+        const alle = s.toLowerCase().replace(/[?!.,;:]/g, ' ').split(' ').filter(Boolean);
+        const woerter = alle.filter(w => !FUELL.includes(w));
+        if (alle.length > 1 && woerter.length === 1 && /^[0-9]{1,2}$/.test(woerter[0])) gefunden.add(+woerter[0]);
+    }
     if (gefunden.size !== 1) return null;
     const kw = [...gefunden][0];
     const h = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate());
@@ -1700,7 +1720,15 @@ async function senden(e, vorgabeText) {
         bhMess('assistent_antwort_ohne_entwurf');
         if (!k.bereit) bhMess('assistent_antwort_ohne_entwurf_ohne_beruf');
     }
-    sagen({ rolle: 'assistent', text: ergebnis.antwort.trim().slice(0, 600), chips: chipsFuer(geaendert), wer: werHatGeschrieben() });
+    let antwortText = ergebnis.antwort.trim().slice(0, 600);
+    if (zus.verworfen.length) {
+        // Der Antworttext des Modells kennt die Sperre nicht und behauptete die Tage trotzdem (01.12.2026).
+        const namen = zus.verworfen.sort().map(i => TAGE()[i]).join(', ');
+        antwortText += ' ' + Lx('Eingetragen habe ich nur die Tage, die du genannt hast. ' + namen + ' sind noch leer. Schreib „alle Tage füllen“, wenn ich sie auch füllen soll.',
+            'I only filled the days you named. ' + namen + ' are still empty. Write “fill all days” if you want those filled too.');
+        if (typeof bhMess === 'function') bhMess('assistent_tage_verworfen', { anzahl: zus.verworfen.length });
+    }
+    sagen({ rolle: 'assistent', text: antwortText, chips: chipsFuer(geaendert), wer: werHatGeschrieben() });
     knopfZustand();
 }
 

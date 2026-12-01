@@ -189,6 +189,17 @@ t.ok(erlaubt('dienstag bitte in ich-form', null, ['form']) === 'null', 'Formwech
 t.ok(erlaubt('morgens bis mittags am server') === 'null', '"morgens bis mittags" ist kein Tagesbereich');
 t.ok(erlaubt('schreib mir fürn 16. Mi einen eintrag', new Date(2026, 8, 16)) === '[2]', 'Datum + "Mi" → Mittwoch');
 t.ok(erlaubt('mit dem Team die Doku gemacht') === 'null', '"mit"/"die" sind keine Tage');
+// 01.12.2026: „mi war schule“ sperrte vier vom Modell gefuellte Tage, die Antwort behauptete sie trotzdem.
+t.ok(erlaubt('brauche kw 48 mach mit den standard sachen drinnen mi war schule') === 'null', '"Standard-Sachen" + "mi" → alle erlaubt');
+t.ok(erlaubt('mach die typischen sachen, mi schule') === 'null' && erlaubt('wie immer, do frei') === 'null', '"typisch", "wie immer" → alle erlaubt');
+t.ok(erlaubt('mi war schule') === '[2]', 'Gegenprobe: nur "mi" bleibt auf Mittwoch');
+{
+    const ant = [0, 1, 2, 3, 4].map(i => ({ day: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'][i], entries: i === 2 ? [] : ['neu ' + i], schule: i === 2 }));
+    const zv = I.entwurfZusammenfuehren(leer, ant, 'saetze', [2]);
+    t.ok(zv.verworfen.join() === '0,1,3,4', 'verworfene Tage mit Inhalt werden gemeldet', zv.verworfen.join());
+    t.ok(I.entwurfZusammenfuehren(leer, ant, 'saetze', null).verworfen.length === 0, 'Gegenprobe: ohne Sperre nichts verworfen');
+    t.ok(I.entwurfZusammenfuehren(leer, [{ day: 'Montag', entries: [] }], 'saetze', [2]).verworfen.length === 0, 'leerer gesperrter Tag zaehlt nicht als verworfen');
+}
 
 t.gruppe('Einstellungen aus der Antwort');
 // Gemessen: Fin spiegelte auf "sonst nur PCs ausgepustet" alle neun Felder.
@@ -283,6 +294,10 @@ t.ok(wochenSchluessel(datumAusText(faelle[0][0], heute)) === '2026-W38', 'gemeld
     t.ok(kwt('KW 44, das war KW 44') === '2026-W44', 'dieselbe KW zweimal zählt einmal');
     t.ok(kwt('KW 99') === null && kwt('KW 0') === null, 'unmögliche KW');
     t.ok(kwt('habe 44 Rechnungen erfasst') === null, 'Gegenprobe: eine nackte Zahl ist keine KW');
+    // 01.12.2026: „und 47“ nach KW 46 blieb auf der alten Woche.
+    t.ok(kwt('und 47') === '2026-W47' && kwt('jetzt 45 bitte') === '2026-W45' && kwt('and 47?') === '2026-W47', '"und 47" = KW 47');
+    t.ok(kwt('8') === null, 'Gegenprobe: eine nackte "8" (Antwort auf eine Rueckfrage) ist keine KW');
+    t.ok(kwt('bis 16') === null && kwt('8 stunden') === null && kwt('und 99') === null, 'Gegenprobe: Zahlen mit Inhalt bzw. unmoegliche KW');
     t.ok(wocheAusText('letzte Woche', di).getDay() === 1, 'liefert den Montag, keinen einzelnen Tag (sonst griffe "nur dieser Tag")');
     t.ok(kw('Fachinformatiker, 2. Lehrjahr') === null && kw('die Woche war stressig') === null && kw('Wochenplan') === null, 'ohne relative Angabe: nichts');
     t.ok(/KW 39, 21\.9\.–27\.9\.2026/.test(wocheHinweis(wocheAusText('letzte Woche', di))), 'Hinweis nennt KW und Zeitraum', wocheHinweis(wocheAusText('letzte Woche', di)));
