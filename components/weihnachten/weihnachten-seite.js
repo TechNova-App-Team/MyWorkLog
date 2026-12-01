@@ -8,14 +8,14 @@
 // echte Probleme im Betrieb), Ausbilder und Klasse (Arbeitsansichten für Dritte, Beamer), Karteikasten
 // und /traum/ (eigene 3D-Bühne, die Szene läge unsichtbar dahinter und kostete nur Akku).
 //
-// Gleiche Speicherschlüssel wie die Karte im Dashboard: „Deko aus“ und „Ausblenden“ gelten überall.
+// Gleicher Speicherschlüssel wie „Deko aus“ im Dashboard. „Ausblenden“ dort betrifft nur die Grußzeile.
 (function () {
     'use strict';
     try {
         const d = new Date(), M = d.getMonth(), T = d.getDate(), J = d.getFullYear();
         const imFenster = (M === 11 && (T < 27 || (T === 27 && d.getHours() < 7))) || localStorage.getItem('mwl_weihnachten_test') === '1';
         if (!imFenster) return;
-        if (localStorage.getItem('mwl_weihnachten_' + J) === 'weg' || localStorage.getItem('mwl_weihnachten_ruhe_' + J) === '1') return;
+        if (localStorage.getItem('mwl_weihnachten_ruhe_' + J) === '1') return;
 
         const root = document.documentElement;
         root.classList.add('mwl-weihnachten', 'mwl-weihnachten-deko', 'mwl-weihnachten-seite');

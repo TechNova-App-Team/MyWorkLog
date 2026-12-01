@@ -4,7 +4,7 @@
 // übrigen Tage des Jahres endet es in der ersten Zeile, Stil und Szene lädt es nur im Fenster nach.
 // Begründung, welche Seiten bewusst OHNE Deko bleiben: Kopf von weihnachten-seite.js.
 //
-// Gleiche Speicherschlüssel wie die Karte im Dashboard: „Feuerwerk aus“ und „Ausblenden“ gelten überall.
+// Gleicher Speicherschlüssel wie „Feuerwerk aus“ im Dashboard. „Ausblenden“ dort betrifft nur den Countdown.
 (function () {
     'use strict';
     try {
@@ -14,7 +14,7 @@
         if (!imFenster) return;
         // Schlüssel tragen das NEUE Jahr (siehe silvester.js)
         const NEU = M === 0 ? d.getFullYear() : d.getFullYear() + 1;
-        if (localStorage.getItem('mwl_silvester_' + NEU) === 'weg' || localStorage.getItem('mwl_silvester_ruhe_' + NEU) === '1') return;
+        if (localStorage.getItem('mwl_silvester_ruhe_' + NEU) === '1') return;
 
         const root = document.documentElement;
         root.classList.add('mwl-silvester', 'mwl-silvester-deko', 'mwl-silvester-seite');

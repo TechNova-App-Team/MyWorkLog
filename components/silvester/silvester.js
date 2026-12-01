@@ -182,15 +182,13 @@
         const zu = el('button', 'sv-close');
         zu.type = 'button';
         zu.appendChild(icon(ICON_X));
-        const zuText = T('Countdown und Feuerwerk ausblenden', 'Hide countdown and fireworks');
+        const zuText = T('Countdown ausblenden', 'Hide countdown');
         zu.setAttribute('aria-label', zuText);
         zu.title = zuText;
         zu.addEventListener('click', function () {
             lsSet(LS_STAND, 'weg');
             clearInterval(uhr);
-            root.classList.remove('mwl-silvester-karte', 'mwl-silvester-deko');
-            if (szene()) szene().stop();
-            heroNeu();
+            root.classList.remove('mwl-silvester-karte');   // Feuerwerk bleibt, wie bei Weihnachten
             ereignis('weg');
         });
         kopf.append(marke, text, deko, zu);

@@ -60,6 +60,7 @@ ok('Test-Schalter', alles(gate('2026-06-01T10:00:00', { mwl_silvester_test: '1' 
     const weg = { mwl_silvester_2027: 'weg' };
     ok("'weg' am 31.12. gilt (Schluessel = neues Jahr)", !gate('2026-12-31T20:00:00', weg).includes('mwl-silvester-karte'));
     ok("'weg' am 31.12. gilt auch am 1.1. noch", !gate('2027-01-01T10:00:00', weg).includes('mwl-silvester-karte'));
+    ok("'weg' laesst das Feuerwerk an", gate('2026-12-31T20:00:00', weg).includes('mwl-silvester-deko'));
     ok("'weg' vom letzten Silvester zaehlt nicht", alles(gate('2026-12-31T20:00:00', { mwl_silvester_2026: 'weg' })));
     const ruhe = gate('2026-12-31T20:00:00', { mwl_silvester_ruhe_2027: '1' });
     ok('Feuerwerk aus: Karte bleibt, keine Deko', ruhe.includes('mwl-silvester-karte') && !ruhe.includes('mwl-silvester-deko'));
@@ -142,7 +143,7 @@ console.log('\n4. Schalter');
     deko.click();
     ok('Wieder an', szene.an && !w.localStorage.getItem('mwl_silvester_ruhe_2027'));
     d.querySelector('.sv-close').click();
-    ok('Ausblenden: alles weg, weg-Schluessel mit neuem Jahr', !szene.an && !d.documentElement.classList.contains('mwl-silvester-karte') && w.localStorage.getItem('mwl_silvester_2027') === 'weg');
+    ok('Ausblenden: nur der Countdown geht, Feuerwerk bleibt, weg-Schluessel mit neuem Jahr', szene.an && d.documentElement.classList.contains('mwl-silvester-deko') && !d.documentElement.classList.contains('mwl-silvester-karte') && w.localStorage.getItem('mwl_silvester_2027') === 'weg');
     ok('Ereignisse ueber mwlEvent', ['deko_aus', 'deko_an', 'weg'].every((a) => ev.includes('silvester:' + a)));
 }
 {
@@ -186,6 +187,7 @@ console.log('\n6. Seiten, CSS, Szene');
     ok('Seite 31.12.: an', seite('2026-12-31T20:00:00'));
     ok('Seite 02.01. 7 Uhr: aus', !seite('2027-01-02T07:00:00'));
     ok('Seite: Feuerwerk aus gilt (neues Jahr)', !seite('2026-12-31T20:00:00', { mwl_silvester_ruhe_2027: '1' }));
+    ok('Seite: ausgeblendeter Countdown laesst das Feuerwerk an', seite('2026-12-31T20:00:00', { mwl_silvester_2027: 'weg' }));
     ok('Seite im Juni: nichts', !seite('2026-06-10T12:00:00'));
     ok('Seiten-Stil nur am Bildschirm, nie im Druck', SEITE_CSS.indexOf('@media screen') > 0 && /@media print[^}]*\.sv-welt/.test(SEITE_CSS));
 }

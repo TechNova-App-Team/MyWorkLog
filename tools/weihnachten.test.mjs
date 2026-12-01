@@ -54,7 +54,7 @@ ok('31.12.: nichts', !gate({ now: '2026-12-31T12:00:00' }).includes('mwl-weihnac
 ok('Test-Schalter', alles(gate({ now: '2026-03-01T09:30:00', ls: { mwl_weihnachten_test: '1' } })));
 {
     const weg = gate({ now: '2026-12-10T12:00:00', ls: { mwl_weihnachten_2026: 'weg' } });
-    ok("'weg': weder Karte noch Deko", weg.includes('mwl-weihnachten') && !weg.includes('mwl-weihnachten-karte') && !weg.includes('mwl-weihnachten-deko'));
+    ok("'weg': Karte weg, Deko bleibt", weg.includes('mwl-weihnachten') && !weg.includes('mwl-weihnachten-karte') && weg.includes('mwl-weihnachten-deko'));
     const ruhe = gate({ now: '2026-12-10T12:00:00', ls: { mwl_weihnachten_ruhe_2026: '1' } });
     ok('Deko aus: Karte bleibt, keine Deko', ruhe.includes('mwl-weihnachten-karte') && !ruhe.includes('mwl-weihnachten-deko'));
     ok("'weg' vom Vorjahr zaehlt nicht", alles(gate({ now: '2026-12-10T12:00:00', ls: { mwl_weihnachten_2025: 'weg' } })));
@@ -107,8 +107,8 @@ console.log('\n3. Schalter');
     deko.click();
     ok('Deko wieder an', d.documentElement.classList.contains('mwl-weihnachten-deko') && !w.localStorage.getItem('mwl_weihnachten_ruhe_2026') && szene.an);
     d.querySelector('.wn-close').click();
-    ok('Ausblenden haelt die Szene an', !szene.an);
-    ok('Ausblenden nimmt Zeile und Deko', !d.documentElement.classList.contains('mwl-weihnachten-karte') && !d.documentElement.classList.contains('mwl-weihnachten-deko'));
+    ok('Ausblenden laesst die Szene laufen', szene.an);
+    ok('Ausblenden nimmt nur die Zeile', !d.documentElement.classList.contains('mwl-weihnachten-karte') && d.documentElement.classList.contains('mwl-weihnachten-deko'));
     ok("Ausblenden speichert 'weg'", w.localStorage.getItem('mwl_weihnachten_2026') === 'weg');
     ok('Ereignisse ueber mwlEvent', ['deko_aus', 'deko_an', 'weg'].every((a) => ev.includes('weihnachten:' + a)));
 }
@@ -153,7 +153,7 @@ console.log('\n3c. Eigenstaendige Seiten');
     ok('Seite 27.12. 7 Uhr: aus', !an(seite('2026-12-27T07:00:00')));
     ok('Seite im Juni: laedt nichts', !an(seite('2026-06-10T12:00:00')) && !seite('2026-06-10T12:00:00').querySelector('link'));
     ok('Seite: Deko aus gilt', !an(seite('2026-12-10T12:00:00', { mwl_weihnachten_ruhe_2026: '1' })));
-    ok('Seite: Ausblenden gilt', !an(seite('2026-12-10T12:00:00', { mwl_weihnachten_2026: 'weg' })));
+    ok('Seite: Ausblenden der Grusszeile laesst die Deko an', an(seite('2026-12-10T12:00:00', { mwl_weihnachten_2026: 'weg' })));
     ok('Seite: Stil laedt nach', !!seite('2026-12-10T12:00:00').querySelector('link[href*="weihnachten-seite.css"]'));
     const druck = SEITE_CSS.indexOf('@media print'), body = SEITE_CSS.indexOf('body { background: transparent');
     ok('Seite: Stil gilt nur am Bildschirm', SEITE_CSS.startsWith('/*') && SEITE_CSS.indexOf('@media screen') > 0 && SEITE_CSS.indexOf('@media screen') < body && body < druck);

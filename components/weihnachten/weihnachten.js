@@ -8,7 +8,9 @@
 // Nicht zurückbauen. Gewählt hat er stattdessen: kleiner Gruß mit Aus-Knopf.
 //
 // Die Zeile baut sich hier auf (DE/EN direkt im Code), weil der i18n-Walk nur festes Markup sieht.
-// „Ausblenden“ nimmt die Deko mit: Der Schalter dafür sitzt in der Zeile, ohne sie gäbe es ihn nicht mehr.
+// Das X blendet NUR die Zeile aus, die Deko bleibt (wie bei Halloween). Bis v9.8.19 nahm es die Deko mit;
+// der Nutzer wollte die Deko behalten und die Meldung loswerden und war beides los (01.12.2026).
+// Ausschalten danach: „Deko aus“ auf den eigenständigen Seiten (gleicher Schlüssel).
 (function () {
     'use strict';
 
@@ -139,14 +141,12 @@
         const zu = el('button', 'wn-close');
         zu.type = 'button';
         zu.appendChild(icon(ICON_X));
-        const zuText = T('Gruß und Deko ausblenden', 'Hide greeting and decorations');
+        const zuText = T('Gruß ausblenden', 'Hide greeting');
         zu.setAttribute('aria-label', zuText);
         zu.title = zuText;
         zu.addEventListener('click', function () {
             lsSet(LS_STAND, 'weg');
-            root.classList.remove('mwl-weihnachten-karte', 'mwl-weihnachten-deko');
-            if (szene()) szene().stop();
-            heroNeu();
+            root.classList.remove('mwl-weihnachten-karte');
             ereignis('weg');
         });
 
