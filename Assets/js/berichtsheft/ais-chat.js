@@ -50,6 +50,14 @@ let beschaeftigt = false;
 // Welche Tage die letzte Antwort geaendert hat — nur fuer die Markierung in
 // der Karte, deshalb nicht gespeichert und beim naechsten Senden geleert.
 let zuletztGeaendert = [];
+// Nur fuer das erste Zeichnen nach einer Antwort: die geaenderten Tage kommen
+// nacheinander herein. zeichnen() setzt es zurueck — jedes spaetere Neuzeichnen
+// (Modellwahl, Profil) laesst die Karte stehen.
+let enthuellen = false;
+// Ein Schritt zurueck: der Entwurf VOR der letzten Antwort bzw. vor „Leeren“.
+// Nur im Speicher — nach dem Neuladen gibt es kein Zurueck mehr, das ist gewollt
+// (ein alter Stand aus einer anderen Sitzung waere eine Falle).
+let vorStand = null;
 let gespraech = null;               // unten gesetzt: leeresGespraech() braucht TAG_DE
 
 const $ = (id) => document.getElementById(id);
@@ -95,6 +103,7 @@ function leeresGespraech() {
 function frischAnfangen() {
     gespraech = leeresGespraech();
     zuletztGeaendert = [];
+    vorStand = null;
     if (studioDa()) AIStudio.konfigSetzen({ kw: kwVon(new Date()) });
 }
 // 🔴 Bis v9.3.1 warf der Wochenwechsel einen NICHT uebernommenen Entwurf still
@@ -115,6 +124,7 @@ function wochenwechsel() {
         'Dein Entwurf für KW ' + kw + ' ist noch nicht im Berichtsheft. Übernimm ihn oder ergänz ihn hier. Für eine andere Woche fängst du mit „Neue Woche“ frisch an.',
         'Your draft for week ' + kw + ' is not in your report book yet. Add it, or complete it here. For another week, start fresh with “New week”.') }];
     zuletztGeaendert = [];
+    vorStand = null;
     if (studioDa()) AIStudio.konfigSetzen({ kw });
     if (typeof bhMess === 'function') bhMess('assistent_entwurf_gerettet');
 }
@@ -144,12 +154,6 @@ function entwurfZusammenfuehren(alt, tage, form, erlaubt, verbote) {
         if (!d || typeof d !== 'object') continue;
         const i = tagIndex(d.day);
         if (!(i >= 0 && i <= 4)) continue;
-        if (erlaubt && !erlaubt.includes(i)) {
-            // Die Antwort des Modells behauptet diese Tage womoeglich — senden() muss es richtigstellen.
-            const inhalt = STATUS.includes(d.status) || d.schule || (Array.isArray(d.entries) && d.entries.some(x => typeof x === 'string' && x.trim()));
-            if (inhalt && !verworfen.includes(i)) verworfen.push(i);
-            continue;
-        }
         const vorher = JSON.stringify(neu.tage[i]);
         const status = STATUS.includes(d.status) ? d.status : '';
         let entries = Array.isArray(d.entries) ? d.entries : [];
@@ -166,12 +170,21 @@ function entwurfZusammenfuehren(alt, tage, form, erlaubt, verbote) {
             .map(x => x.slice(0, 600))
             .slice(0, 14));
         if (form === 'fliesstext' && entries.length > 1) entries = [entries.map(bhUnterpunktText).join(' ')];
-        const tag = neu.tage[i];
+        const tag = Object.assign({}, neu.tage[i]);
         tag.dayStatus = status;
         tag.entries = status ? [] : entries;
         tag.isSchoolDay = !status && !!d.schule;
         tag.schoolTopic = tag.isSchoolDay ? String(d.thema || '').trim().slice(0, 120) : '';
-        if (JSON.stringify(tag) !== vorher) geaendert.push(i);
+        const anders = JSON.stringify(tag) !== vorher;
+        if (erlaubt && !erlaubt.includes(i)) {
+            // Die Antwort des Modells behauptet diese Tage womoeglich — senden() muss es richtigstellen.
+            // Nur wenn sie sich wirklich geaendert haetten: beim „nur Dienstag neu“ (Tag-Knopf, 02.12.2026)
+            // schickt das Modell die anderen Tage meist unveraendert mit, das ist kein Verwerfen.
+            if (anders && (tagHatInhalt(tag) || tag.isSchoolDay) && !verworfen.includes(i)) verworfen.push(i);
+            continue;
+        }
+        neu.tage[i] = tag;
+        if (anders) geaendert.push(i);
     }
     return { entwurf: neu, geaendert, verworfen };
 }
@@ -488,7 +501,8 @@ function tagHTML(t, opt) {
     const hatInhalt = tagHatInhalt(t);
     const kopf = '<div class="aic-tag-kopf"><span class="aic-tag-name">' + esc(TAGE()[t.index] || t.name) + '</span>' +
         (t.isSchoolDay ? '<span class="aic-tag-marke">' + Lx('Schule', 'School') + '</span>' : '') +
-        (opt.stunden && hatInhalt ? '<span class="aic-tag-h">' + esc(stunden(opt.stunden(t.index))) + ' h</span>' : '') + '</div>';
+        (opt.stunden && hatInhalt ? '<span class="aic-tag-h">' + esc(stunden(opt.stunden(t.index))) + ' h</span>' : '') +
+        (opt.aktionen && hatInhalt ? tagAktionenHTML(t) : '') + '</div>';
     let rumpf;
     if (t.dayStatus) rumpf = '<p class="aic-tag-status">' + esc(statusText(t.dayStatus)) + '</p>';
     else if (!t.entries.length) rumpf = '<p class="aic-tag-leer">' + Lx('Noch nichts eingetragen', 'Nothing entered yet') + '</p>';
@@ -497,7 +511,29 @@ function tagHTML(t, opt) {
             ? '<li class="is-unterpunkt">' + eintragHtml(bhUnterpunktText(x)) + '</li>'
             : '<li>' + eintragHtml(x) + '</li>').join('') + '</ul>';
     const kl = 'aic-tag' + (hatInhalt ? '' : ' is-leer') + (opt.neu && opt.neu.includes(t.index) ? ' is-neu' : '');
-    return '<div class="' + kl + '">' + kopf + '<div class="aic-tag-rumpf">' + rumpf + '</div></div>';
+    // Einblenden nur beim ERSTEN Zeichnen nach einer Antwort (enthuellen), Reihenfolge = Tag.
+    const ein = opt.ein ? opt.ein.indexOf(t.index) : -1;
+    return '<div class="' + kl + (ein >= 0 ? ' is-ein" style="--i:' + ein : '') + '">' + kopf + '<div class="aic-tag-rumpf">' + rumpf + '</div></div>';
+}
+
+// ── Tag-Knöpfe am Entwurf (Beta, 02.12.2026) ─────────────────────────
+// Vorher ging jede Änderung nur über einen neuen Satz an die ganze Woche, und
+// „Bearbeiten“ verließ den Chat. „Neu“ schickt eine SICHTBARE Bitte (wie „Leere
+// Tage füllen“), gesperrt auf genau diesen Tag (nurTage in senden()); „Leeren“
+// bleibt lokal und hat Rückgängig. Nur an Tagen mit Inhalt: für leere gibt es
+// die Kurzwege „Donnerstag …“ (schnellHTML).
+const TAG_ICON = (id) => '<svg class="icon" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+function tagAktionenHTML(t) {
+    const tag = TAGE()[t.index];
+    const zu = beschaeftigt ? ' disabled' : '';
+    const k = (fn, icon, de, en) => {
+        const l = esc(Lx(de, en));
+        return '<button type="button" class="aic-tag-k" onclick="AISChat.' + fn + '(' + t.index + ')" title="' + l + '" aria-label="' + l + '"' + zu + '>' + TAG_ICON(icon) + '</button>';
+    };
+    return '<span class="aic-tag-akt" role="group" aria-label="' + esc(tag) + '">' +
+        k('tagNeu', 'refresh', tag + ' neu schreiben', 'Rewrite ' + tag) +
+        k('tagKopieren', 'copy', tag + ' kopieren', 'Copy ' + tag) +
+        k('tagLeeren', 'x', tag + ' leeren', 'Clear ' + tag) + '</span>';
 }
 
 // Die EINE Karte, die mitwaechst. Sichtbar sind die Arbeitstage aus den
@@ -512,7 +548,10 @@ function entwurfHTML() {
     return '<article class="aic-woche is-entwurf" aria-label="' + esc(Lx('Wochenentwurf', 'Week draft')) + '">' +
         '<header class="aic-woche-kopf"><span>' + esc(Lx('KW ', 'Week ') + (e.kw || k.kw)) + '</span>' +
         '<span class="aic-woche-meta">' + esc(Lx(gefuellt + ' von ' + tage.length + ' Tagen eingetragen', gefuellt + ' of ' + tage.length + ' days filled in')) + '</span></header>' +
-        '<div class="aic-woche-tage">' + tage.map(t => tagHTML(t, { stunden: sf, neu: zuletztGeaendert })).join('') + '</div>' +
+        '<div class="aic-woche-tage">' + tage.map(t => tagHTML(t, {
+            stunden: sf, neu: zuletztGeaendert, aktionen: true,
+            ein: enthuellen ? zuletztGeaendert.slice().sort() : null,
+        })).join('') + '</div>' +
         // Eigener Block vor dem Fuß: Klebte der ganze Fuß, blieben am Handy nur ~100 von 510 px für die Tage.
         '<div class="aic-woche-haupt"><button type="button" class="aic-knopf is-haupt" onclick="AISChat.entwurfUebernehmen()"' + (gefuellt ? '' : ' disabled') + '>' +
         '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>' + Lx('Ins Heft speichern', 'Save to report book') + '</button></div>' +
@@ -605,6 +644,108 @@ function tagBeginnen(i) {
 function ausfuehrlicher() {
     if (typeof bhMess === 'function') bhMess('assistent_kurzweg_ausfuehrlicher');
     senden(null, Lx('Schreib die eingetragenen Tage ausführlicher.', 'Write the filled-in days in more detail.'));
+}
+
+// ── Feinschliff unter dem Entwurf (Beta, 02.12.2026) ─────────────────
+// Bis hier stand unter einer VOLLEN Woche mit Umfang „ausführlich“ gar nichts
+// (schnellHTML leer, Test „Hauptaktion bleibt Übernehmen“) — der Chat endete mit
+// der Karte, und „noch was?“ musste man selbst formulieren. Diese Reihe ist
+// bewusst leiser als schnellHTML (Text statt Strichel-Pille) und steht DARUNTER:
+// „Ins Heft speichern“ bleibt die Hauptaktion. Alle Bitten gelten nur fuer Tage
+// mit Inhalt (nurTage) — leere Tage bleiben leer (Entscheidung 27.09.2026).
+const gefuellteTage = () => gespraech.entwurf.tage.filter(t => t.entries.length).map(t => t.index);
+function feinHTML() {
+    if (beschaeftigt || !entwurfHatInhalt(gespraech.entwurf)) return '';
+    const k = studioDa() ? AIStudio.konfig() : { umfang: 'mittel' };
+    const text = gefuellteTage().length > 0;
+    const knopf = (fn, icon, de, en) =>
+        '<button type="button" class="aic-fein-k" onclick="AISChat.' + fn + '()">' +
+        (icon ? TAG_ICON(icon) : '') + '<span>' + esc(Lx(de, en)) + '</span></button>';
+    const k1 = [];
+    if (text && k.umfang !== 'kurz') k1.push(knopf('kuerzer', '', 'Kürzer', 'Shorter'));
+    if (text) k1.push(knopf('fachlicher', '', 'Fachlicher', 'More technical'));
+    k1.push(knopf('wocheKopieren', 'copy', 'Woche kopieren', 'Copy week'));
+    if (vorStand) k1.push(knopf('rueckgaengig', 'back', 'Rückgängig', 'Undo'));
+    return '<div class="aic-fein" role="group" aria-label="' + esc(Lx('Feinschliff', 'Polish')) + '">' +
+        '<span class="aic-fein-t">' + esc(Lx('Feinschliff', 'Polish')) + '<span class="aic-beta">Beta</span></span>' +
+        k1.join('') + '</div>';
+}
+function kuerzer() {
+    if (typeof bhMess === 'function') bhMess('assistent_fein_kuerzer');
+    return senden(null, Lx('Schreib die eingetragenen Tage kürzer. Lass keine Tätigkeit weg.', 'Make the filled-in days shorter. Do not drop any task.'), { nurTage: gefuellteTage() });
+}
+function fachlicher() {
+    if (typeof bhMess === 'function') bhMess('assistent_fein_fachlicher');
+    return senden(null, Lx('Formuliere die eingetragenen Tage fachlicher, mit den Fachbegriffen meines Berufs. Erfinde keine neuen Tätigkeiten.',
+        'Word the filled-in days more technically, with the terms of my trade. Do not invent new tasks.'), { nurTage: gefuellteTage() });
+}
+function tagNeu(i) {
+    const t = gespraech.entwurf.tage[i];
+    if (beschaeftigt || !t || !tagHatInhalt(t)) return;
+    if (typeof bhMess === 'function') bhMess('assistent_tag_neu');
+    const tag = TAGE()[i];
+    return senden(null, Lx(tag + ' bitte neu formulieren. Gleiche Tätigkeiten, nichts dazuerfinden.',
+        'Please reword ' + tag + '. Same tasks, nothing made up.'), { nurTage: [i] });
+}
+// Klartext fuers Kopieren: ohne **fett**-Zeichen, Unterpunkte eingerueckt wie im
+// Tagesfeld (bhEntriesAlsText) — so landet es lesbar im IHK-Portal oder einer Mail.
+function tagAlsText(t) {
+    const plain = (s) => (typeof BHText !== 'undefined' && BHText.klartext) ? BHText.klartext(String(s)) : String(s).replace(/\*\*|__/g, '');
+    const kopf = TAGE()[t.index] + (t.isSchoolDay ? ' (' + Lx('Schule', 'School') + (t.schoolTopic ? ': ' + t.schoolTopic : '') + ')' : '');
+    if (t.dayStatus) return kopf + '\n' + statusText(t.dayStatus);
+    return kopf + '\n' + t.entries.map(x => bhIstUnterpunkt(x) ? '   - ' + plain(bhUnterpunktText(x)) : '- ' + plain(x)).join('\n');
+}
+function wocheAlsText(e) {
+    const kw = e.kw ? Lx('KW ', 'Week ') + e.kw + '\n\n' : '';
+    return kw + e.tage.filter(tagHatInhalt).map(tagAlsText).join('\n\n');
+}
+async function inAblage(text) {
+    try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* unten der Rueckweg */ }
+    // Ohne Clipboard-API (http, alte WebView): unsichtbares Feld + execCommand.
+    try {
+        const f = document.createElement('textarea');
+        f.value = text; f.setAttribute('readonly', ''); f.style.position = 'fixed'; f.style.opacity = '0';
+        document.body.appendChild(f); f.select();
+        const ok = document.execCommand('copy');
+        f.remove();
+        return ok;
+    } catch (e) { return false; }
+}
+function melden(text, art) { if (typeof showToast === 'function') showToast(text, art || 'success'); }
+async function tagKopieren(i) {
+    const t = gespraech.entwurf.tage[i];
+    if (!t || !tagHatInhalt(t)) return;
+    const ok = await inAblage(tagAlsText(t));
+    if (typeof bhMess === 'function') bhMess(ok ? 'assistent_tag_kopiert' : 'assistent_kopieren_gescheitert');
+    melden(ok ? Lx(TAGE()[i] + ' kopiert', TAGE()[i] + ' copied') : Lx('Kopieren ging nicht', 'Copying failed'), ok ? 'success' : 'error');
+}
+async function wocheKopieren() {
+    if (!entwurfHatInhalt(gespraech.entwurf)) return;
+    const ok = await inAblage(wocheAlsText(gespraech.entwurf));
+    if (typeof bhMess === 'function') bhMess(ok ? 'assistent_woche_kopiert' : 'assistent_kopieren_gescheitert');
+    melden(ok ? Lx('Woche kopiert', 'Week copied') : Lx('Kopieren ging nicht', 'Copying failed'), ok ? 'success' : 'error');
+}
+function tagLeeren(i) {
+    const t = gespraech.entwurf.tage[i];
+    if (beschaeftigt || !t || !tagHatInhalt(t)) return;
+    vorStand = JSON.parse(JSON.stringify(gespraech.entwurf));
+    gespraech.entwurf.tage[i] = leererTag(i);
+    zuletztGeaendert = [];
+    if (typeof bhMess === 'function') bhMess('assistent_tag_geleert');
+    speichern();
+    zeichnen();
+    if (typeof showToast === 'function') showToast(Lx(TAGE()[i] + ' geleert', TAGE()[i] + ' cleared'), 'info', { label: Lx('Rückgängig', 'Undo'), onClick: rueckgaengig });
+}
+function rueckgaengig() {
+    if (!vorStand || beschaeftigt) return;
+    gespraech.entwurf = vorStand;
+    vorStand = null;
+    zuletztGeaendert = [];
+    if (typeof bhMess === 'function') bhMess('assistent_rueckgaengig');
+    speichern();
+    if (offen) zeichnen();
 }
 
 // Karte einer frueheren Woche aus dem Verlauf — fest, nicht der Entwurf.
@@ -817,6 +958,8 @@ function menueZeichnen() {
         eintrag('frei', Lx('Kostenlos und ausdauernd. Großes Tageskontingent.', 'Free and enduring. Large daily quota.'),
             Lx('Antwort in 20 bis 40 Sekunden', 'Answers in 20 to 40 seconds'),
             restText(K.Kontingent.stand(), WOCHE_TOKENS, ['Woche', 'week'], ['Wochen', 'weeks']), Lx('Gratis', 'Free')) +
+        // „Verfügbarkeit prüfen" (Beta): Eintrag + Blatt stehen ganz in bh-status.js — hier nur der Haken.
+        (window.BHStatus ? BHStatus.menueEintrag() : '') +
         // Einziger Weg aus dem Assistenten zur Preisseite: hier sieht man das Tageslimit,
         // und genau das hebt der Ausbildungs-Pass auf. MIT Pass stand hier bis 13.11.2026
         // dieselbe Werbung — fuer etwas, das der Leser schon gekauft hatte. Jetzt die Bestaetigung.
@@ -972,7 +1115,7 @@ function zeichnen() {
         let letzte = -1;
         n.forEach((x, i) => { if (x.rolle === 'assistent' && !x.woche) letzte = i; });
         const karte = entwurfHatInhalt(gespraech.entwurf) && !gespraech.erledigt
-            ? entwurfHTML() + (beschaeftigt ? '' : schnellHTML()) : '';
+            ? entwurfHTML() + (beschaeftigt ? '' : schnellHTML() + feinHTML()) : '';
         // Nur unter der LETZTEN Nachricht — eine ältere Antwort mit Vorschlägen darunter wirkt wie offen.
         const weiter = !karte && letzte === n.length - 1 ? weiterHTML() : '';
         let html = '';
@@ -985,6 +1128,7 @@ function zeichnen() {
         box.innerHTML = hinweisHTML() + html + (beschaeftigt ? tippenHTML() : '');
         if (beschaeftigt) warteAnimieren();
     }
+    enthuellen = false;
     profilZeichnen();
     // Leerer Chat: oben bleiben. Bis 13.11.2026 nur mit Ankuendigung — ohne sie sprang der leere
     // Start nach unten, und am Handy war „Erzähl kurz, was du lernst." weggescrollt; zu sehen
@@ -1629,8 +1773,11 @@ function mehrwochen(nr) {
 }
 
 // ── Senden ───────────────────────────────────────────────────────────
-async function senden(e, vorgabeText) {
-    if (e) e.preventDefault();
+// opt.nurTage: Indizes, die diese Bitte aendern darf — schlaegt erlaubteTage(). Fuer die
+// Knoepfe „Tag neu“ und den Feinschliff: deren Wortlaut nennt keinen Tag (bzw. auf /en/
+// nur die lange Form), die Sperre darf aber nicht vom Erkennen des Satzes abhaengen.
+async function senden(e, vorgabeText, opt) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
     const feld = $('aicText');
     const text = (vorgabeText || (feld && feld.value) || '').trim();
     if (!text || beschaeftigt) return;
@@ -1708,11 +1855,14 @@ async function senden(e, vorgabeText) {
     const kwDatum = datum || woche;
     const geaendert = AIStudio.konfigSetzen(einstellungenAus(ergebnis, kwDatum, text));
     const k = AIStudio.konfig();
+    const nurTage = opt && Array.isArray(opt.nurTage) ? opt.nurTage : null;
     const zus = entwurfZusammenfuehren(gespraech.entwurf, ergebnis.days, k.form,
-        erlaubteTage(text, datum, geaendert), abschriftVerbote(k));
+        nurTage || erlaubteTage(text, datum, geaendert), abschriftVerbote(k));
     zus.entwurf.kw = kwDatum ? kwVon(kwDatum) : (geaendert.includes('kw') ? k.kw : (gespraech.entwurf.kw || k.kw));
+    if (zus.geaendert.length && entwurfHatInhalt(gespraech.entwurf)) vorStand = JSON.parse(JSON.stringify(gespraech.entwurf));
     gespraech.entwurf = zus.entwurf;
     zuletztGeaendert = zus.geaendert;
+    enthuellen = zus.geaendert.length > 0;
     if (typeof bhMess === 'function') bhMess('assistent_antwort', { tage: zus.geaendert.length });
     // Antwort ohne einen einzigen eingetragenen Tag (Rueckfrage o. ae.): eigener Name,
     // weil der Proxy die Eigenschaft 'tage' nicht auswertet.
@@ -1721,7 +1871,14 @@ async function senden(e, vorgabeText) {
         if (!k.bereit) bhMess('assistent_antwort_ohne_entwurf_ohne_beruf');
     }
     let antwortText = ergebnis.antwort.trim().slice(0, 600);
-    if (zus.verworfen.length) {
+    if (zus.verworfen.length && nurTage) {
+        // Knopf-Bitte: die gesperrten Tage hatten meist schon Text — „noch leer“ waere falsch.
+        const namen = zus.verworfen.sort().map(i => TAGE()[i]).join(', ');
+        const mehr = zus.verworfen.length > 1;
+        antwortText += ' ' + Lx('Geändert habe ich nur, worum du gebeten hast. ' + namen + (mehr ? ' bleiben, wie sie waren.' : ' bleibt, wie er war.'),
+            'I only changed what you asked for. ' + namen + (mehr ? ' stay as they were.' : ' stays as it was.'));
+        if (typeof bhMess === 'function') bhMess('assistent_tage_verworfen', { anzahl: zus.verworfen.length });
+    } else if (zus.verworfen.length) {
         // Der Antworttext des Modells kennt die Sperre nicht und behauptete die Tage trotzdem (01.12.2026).
         const namen = zus.verworfen.sort().map(i => TAGE()[i]).join(', ');
         antwortText += ' ' + Lx('Eingetragen habe ich nur die Tage, die du genannt hast. ' + namen + ' sind noch leer. Schreib „alle Tage füllen“, wenn ich sie auch füllen soll.',
@@ -1794,8 +1951,10 @@ async function ohneKi() {
         // Die Engine schreibt "• " vor Stichpunkte; der Entwurf fuehrt Eintraege ohne.
         const zus = entwurfZusammenfuehren(leererEntwurf(), tage, AIStudio.konfig().form);
         zus.entwurf.kw = w.calendarWeek || AIStudio.konfig().kw;
+        if (entwurfHatInhalt(gespraech.entwurf)) vorStand = JSON.parse(JSON.stringify(gespraech.entwurf));
         gespraech.entwurf = zus.entwurf;
         zuletztGeaendert = zus.geaendert;
+        enthuellen = zus.geaendert.length > 0;
         sagen({ rolle: 'assistent', text: Lx('Hier ist die Woche aus der Vorlage. Lies sie durch, bevor du sie übernimmst.', 'Here is the week from the template. Read it before you add it.') });
     } else {
         sagen({ rolle: 'assistent', knopf: 'einstellungen',
@@ -2383,6 +2542,7 @@ return {
     entwurfUebernehmen, entwurfBearbeiten, fuellen, ohneKi,
     ausVerlauf, neueWoche, vorschlag, rail, profilZeichnen, verlaufLoeschen, gespraechLoeschen,
     modellMenue, modellWaehlen, hinweisWeg, preisHinweisWeg,
+    tagNeu, tagKopieren, tagLeeren, wocheKopieren, rueckgaengig, kuerzer, fachlicher,
     tagBeginnen, ausfuehrlicher, typischeWoche, offenerEntwurf, nachtragen, mehrwochen, stapelInsHeft, stapelAufTisch, berufWaehlen, berichtGespeichert, uebernahmeZurueck,
     vorwissen, vorwissenZu, vorwissenSpeichern, vorwissenEntfernen, vorwissenKopieren, vorwissenAusBerichten,
     gelernt, gelerntZu, lpSchalten, lpRegelNeu, lpLoesePin, lpAnpinnen, lpVerbergen, lpKorrekturWeg, lpAusbilderWeg, lpVergessen,
@@ -2392,7 +2552,8 @@ return {
         lernProfil,
         ersterJsonWert, systemPrompt, chipsFuer, profilTeile, wochenSchluessel, istAbgelaufen,
         kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage,
-        leererEntwurf, entwurfLesen, wochenwechsel, schnellHTML, werHatGeschrieben, hinweisHTML, HINWEIS_KEY, preisHinweisHTML, PREIS_HINWEIS_KEY, stilStufe, stilNaechster,
+        leererEntwurf, entwurfLesen, wochenwechsel, schnellHTML, feinHTML, entwurfHTML, tagAlsText, wocheAlsText,
+        vorStand: () => vorStand, werHatGeschrieben, hinweisHTML, HINWEIS_KEY, preisHinweisHTML, PREIS_HINWEIS_KEY, stilStufe, stilNaechster,
         gespraech: () => gespraech, setzeEntwurf: (e) => { gespraech.entwurf = e; },
     },
 };

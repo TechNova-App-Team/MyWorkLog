@@ -551,6 +551,7 @@ ${_plaene.length ? `- STUNDENPLAN DER KLASSE (verbindlich, von der Lehrkraft): $
 - An diesen Tagen: isSchoolDay=true, schoolTopic = genau die Fächer des Tages aus dem Stundenplan, kommagetrennt, in dieser Reihenfolge. entries behandeln NUR Stoff aus genau diesen Fächern, in der Reihenfolge der Stunden. ✗ Kein Fach nennen oder erfinden, das an diesem Tag nicht im Stundenplan steht.
 ` : ''}${_ohnePlan.length ? `- ${_plaene.length ? 'Übrige Schultage (' + _ohnePlan.map(i => DAY_NAMES[i]).join(', ') + ')' : 'An diesen Schultagen'}: isSchoolDay=true (boolean), schoolTopic="<EIN konkretes Fach aus dieser Liste: ${schoolTopicsHint}>", pro Schultag ein ANDERES Fach.` : ''}
 - entries eines Schultages beschreiben ausschließlich UNTERRICHT: behandelter Lernstoff, Lernfelder, Übungsaufgaben, Fachrechnen, Gruppenarbeit, Referat, Klassenarbeitsvorbereitung, Nachbereitung im Berufsschulheft. Dieselbe Schreibform ${F.name} wie oben.
+- "LF" mit Zahl (LF5, LF 10) heißt immer Lernfeld: schreibe "Lernfeld 5" bzw. "im Lernfeld 5", NIE "Lektion". Das Thema des Lernfelds nur nennen, wenn der Azubi es genannt hat.
 - ✗ An einem Schultag verboten: Betrieb, Abteilung, Kunden, Aufträge, Werkstatt, Werkzeuge, Maschinen, Tickets, Kollegen, betriebliche Dokumentation. Wer im Betrieb war, war nicht in der Schule.
 - Alle anderen Tage: isSchoolDay=false (IMMER boolean, NIEMALS null), schoolTopic=null, entries=[normale Betriebs-Tätigkeiten]`
             : `Kein Schultag diese Woche. Alle Tage: isSchoolDay=false (IMMER boolean, NIEMALS null), schoolTopic=null.`}

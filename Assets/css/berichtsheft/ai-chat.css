@@ -1127,3 +1127,98 @@ body.aic-offen .ai-studio-fab { display: none; }
 .aic-weiter-t { margin: 0; font-size: 0.8rem; color: var(--text-muted, var(--text-secondary)); }
 .aic-weiter .aic-vorschlag { padding: 10px 13px; font-size: 0.86rem; }
 .aic-weiter .aic-schnell { margin-top: 2px; }
+
+/* ── Tag-Knöpfe am Entwurf + Feinschliff (Beta, 02.12.2026, ais-chat.js tagAktionenHTML/feinHTML) ──
+   Steht bewusst am Dateiende: .aic-tag-kopf/.aic-tag werden in der 860-px-Regel oben umgestellt,
+   die Regeln hier muessen danach kommen. Ruhig gehalten: die Karte und „Ins Heft speichern“
+   bleiben das, was auffaellt. Die Knoepfe sind IMMER sichtbar (gedimmt) statt nur bei Hover —
+   „im Chat fehlt was“ hiess auch: man sah nicht, dass man an einem Tag etwas tun kann. */
+.aic-tag-akt { display: flex; gap: 2px; margin: 6px 0 0 -6px; }
+.aic-tag-k {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.aic-tag-k .icon { width: 14px; height: 14px; }
+.aic-tag:hover .aic-tag-k,
+.aic-tag:focus-within .aic-tag-k { color: var(--text-secondary); }
+.aic-tag-k:hover { background: var(--bg-hover); color: var(--text-main); }
+.aic-tag-k:active { transform: scale(0.94); }
+.aic-tag-k:disabled { opacity: 0.35; cursor: default; transform: none; }
+.aic-tag-k:disabled:hover { background: transparent; }
+.aic-tag-k:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.6); outline-offset: 1px; color: var(--text-main); }
+
+/* Die geaenderten Tage kommen nacheinander herein — nur beim ersten Zeichnen nach einer
+   Antwort (Klasse is-ein, --i = Reihenfolge). Antwort auf das Senden, keine Dauerbewegung. */
+.aic-tag.is-ein {
+    --i: 0;   /* Startwert; ais-chat.js setzt je Tag inline die Reihenfolge */
+    animation: aicTagEin 0.32s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 70ms);
+}
+@keyframes aicTagEin { from { opacity: 0; transform: translateY(5px); } }
+
+.aic-fein {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 4px;
+    margin-top: 8px;
+}
+.aic-fein-t {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 4px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+.aic-beta {
+    padding: 0 5px;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+.aic-fein-k {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 9px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.aic-fein-k .icon { width: 14px; height: 14px; }
+.aic-fein-k:hover { background: var(--bg-hover); color: var(--text-main); }
+.aic-fein-k:active { transform: scale(0.97); }
+.aic-fein-k:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.6); outline-offset: 1px; }
+
+@media (max-width: 860px) {
+    /* Kopf ist hier eine Zeile (Name · Schule · h): die Knoepfe rechts daneben. */
+    .aic-tag-akt { margin: -6px -8px -6px auto; align-self: center; }
+    .aic-fein { margin-top: 6px; }
+}
+/* Touch: 36 px Fingerziel, und kein gedimmtes Grau, das erst Hover aufhellen wuerde. */
+@media (hover: none) {
+    .aic-tag-k { width: 36px; height: 36px; color: var(--text-muted); }
+    .aic-fein-k { min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aic-tag.is-ein { animation: none; }
+}
