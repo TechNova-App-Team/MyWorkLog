@@ -96,8 +96,9 @@
     </script>
     <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
     <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=67a2569ab8">
-    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=169e78f3d6">
+    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=66c641bac7">
     <script defer src="/Assets/js/ph-init.js?v=57b1cbe27a"></script>
+    <script defer src="/Assets/js/rechte-checker/brief.js?v=cf0dec296f"></script>
 </head>
 <body class="fall-seite" data-fall="putzen">
     <div class="ambient"></div>
@@ -166,8 +167,8 @@
                         </ol>
                     </section>
 
-            <details class="fall-mail">
-                <summary>E-Mail-Vorlage an deinen Ausbilder</summary>
+            <details class="fall-mail" data-betreff="Ausbildungsinhalte gemäß Ausbildungsrahmenplan">
+                <summary>E-Mail-Vorlage zum Ausfüllen</summary>
                 <div class="email-output active">
                     <div class="email-output-header">
                         <div class="email-output-title">Betreff: Ausbildungsinhalte gemäß Ausbildungsrahmenplan</div>
@@ -185,6 +186,16 @@ Mit freundlichen Grüßen
 [Dein Name]</div>
                 </div>
             </details>
+                    <section class="rf-block rf-verwandt" aria-labelledby="h-verwandt">
+                        <h2 class="rf-h2" id="h-verwandt">Verwandte Fälle</h2>
+                        <p class="rf-verwandt-text">Oft hängt das eine am anderen. Diese Fälle teilen Thema oder Paragraphen mit diesem.</p>
+                        <ul class="rf-verwandt-liste">
+                    <li><a href="/rechte-checker/eintoenig/" data-urteil="nein" data-verwandt="eintoenig"><span class="rf-verwandt-frage">Immer dieselbe Arbeit in der Ausbildung – ist das erlaubt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Tätigkeiten</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/homeoffice-azubi/" data-urteil="jein" data-verwandt="homeoffice-azubi"><span class="rf-verwandt-frage">Homeoffice in der Ausbildung: Was ist erlaubt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Arbeitszeit</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/berichtsheft-zuhause/" data-urteil="nein" data-verwandt="berichtsheft-zuhause"><span class="rf-verwandt-frage">Berichtsheft zuhause schreiben – muss ich das?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Berufsschule</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/berichtsheft-unterschrift/" data-urteil="nein" data-verwandt="berichtsheft-unterschrift"><span class="rf-verwandt-frage">Wer muss das Berichtsheft unterschreiben – und wann?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Berufsschule</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                        </ul>
+                    </section>
                 </article>
 
                 <div class="rf-seite">
@@ -206,7 +217,6 @@ Mit freundlichen Grüßen
                 <h2 class="rf-h2" id="h-mehr">Weitere Fälle: Tätigkeiten</h2>
                 <ul>
                     <li><a href="/rechte-checker/privatbesorgungen/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Hol mir mal 'nen Kaffee!</span></a></li>
-                    <li><a href="/rechte-checker/eintoenig/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Mach einfach weiter dasselbe!</span></a></li>
                     <li><a href="/rechte-checker/weisung-rechtswidrig/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Egal ob das verboten ist, du machst das jetzt!</span></a></li>
                     <li><a href="/rechte-checker/akkordarbeit/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Du arbeitest jetzt im Akkord, sonst kein Bonus.</span></a></li>
                     <li><a href="/rechte-checker/anderer-betrieb/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Nächste Woche hilfst du bei unserer Partnerfirma aus.</span></a></li>
@@ -245,6 +255,11 @@ Mit freundlichen Grüßen
             gemeldet('kopiert');
         }, function () { });
     }
+    document.querySelectorAll('.rf-verwandt a[data-verwandt]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'verwandt_klick', ziel: a.getAttribute('data-verwandt'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });
+        });
+    });
     document.querySelectorAll('.fall-werbung a[data-ziel]').forEach(function (a) {
         a.addEventListener('click', function () {
             if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'weiter_klick', ziel: a.getAttribute('data-ziel'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });

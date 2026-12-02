@@ -96,8 +96,9 @@
     </script>
     <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
     <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=67a2569ab8">
-    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=169e78f3d6">
+    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=66c641bac7">
     <script defer src="/Assets/js/ph-init.js?v=57b1cbe27a"></script>
+    <script defer src="/Assets/js/rechte-checker/brief.js?v=cf0dec296f"></script>
 </head>
 <body class="fall-seite" data-fall="kost-und-logis">
     <div class="ambient"></div>
@@ -166,8 +167,8 @@
                         </ol>
                     </section>
 
-            <details class="fall-mail">
-                <summary>E-Mail-Vorlage an deinen Ausbilder</summary>
+            <details class="fall-mail" data-betreff="Anrechnung von Sachleistungen">
+                <summary>E-Mail-Vorlage zum Ausfüllen</summary>
                 <div class="email-output active">
                     <div class="email-output-header">
                         <div class="email-output-title">Betreff: Anrechnung von Sachleistungen</div>
@@ -183,6 +184,16 @@ Mit freundlichen Grüßen
 [Dein Name]</div>
                 </div>
             </details>
+                    <section class="rf-block rf-verwandt" aria-labelledby="h-verwandt">
+                        <h2 class="rf-h2" id="h-verwandt">Verwandte Fälle</h2>
+                        <p class="rf-verwandt-text">Oft hängt das eine am anderen. Diese Fälle teilen Thema oder Paragraphen mit diesem.</p>
+                        <ul class="rf-verwandt-liste">
+                    <li><a href="/rechte-checker/verguetung-niedrig/" data-urteil="jein" data-verwandt="verguetung-niedrig"><span class="rf-verwandt-frage">Ausbildungsvergütung zu niedrig?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg>Vergütung</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/ueberstunden-verguetung/" data-urteil="nein" data-verwandt="ueberstunden-verguetung"><span class="rf-verwandt-frage">Überstunden als Azubi: Muss der Betrieb sie bezahlen?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg>Vergütung</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/probezeit-weniger-geld/" data-urteil="nein" data-verwandt="probezeit-weniger-geld"><span class="rf-verwandt-frage">Weniger Geld in der Probezeit der Ausbildung – erlaubt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg>Vergütung</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/krankheit-urlaub-abziehen/" data-urteil="nein" data-verwandt="krankheit-urlaub-abziehen"><span class="rf-verwandt-frage">Krankheitstage vom Urlaub abziehen – darf der Betrieb das?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>Krankheit</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                        </ul>
+                    </section>
                 </article>
 
                 <div class="rf-seite">
@@ -203,11 +214,9 @@ Mit freundlichen Grüßen
             <section class="rf-mehr" aria-labelledby="h-mehr">
                 <h2 class="rf-h2" id="h-mehr">Weitere Fälle: Vergütung</h2>
                 <ul>
-                    <li><a href="/rechte-checker/verguetung-niedrig/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Mehr Geld? Sei froh, dass du lernst!</span></a></li>
                     <li><a href="/rechte-checker/arbeitsmaterial/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Kauf dir das Werkzeug selber!</span></a></li>
                     <li><a href="/rechte-checker/mindestausbildungsverguetung/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">550 € im Monat sind doch ok als Azubi.</span></a></li>
                     <li><a href="/rechte-checker/jaehrliche-steigerung/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Im zweiten Jahr verdienst du genauso viel wie im ersten.</span></a></li>
-                    <li><a href="/rechte-checker/ueberstunden-verguetung/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Die paar Überstunden bezahlen wir nicht.</span></a></li>
                     <li><a href="/rechte-checker/schulbuecher-kosten/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Schulbücher und Taschenrechner zahlst du selbst.</span></a></li>
                     <li><a href="/rechte-checker/verguetung-zu-spaet/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Die Vergütung kommt diesen Monat etwas später.</span></a></li>
                     <li><a href="/rechte-checker/ausbildungskosten-zurueck/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Wenn du abbrichst, zahlst du die Ausbildungskosten zurück.</span></a></li>
@@ -215,7 +224,6 @@ Mit freundlichen Grüßen
                     <li><a href="/rechte-checker/weihnachtsgeld-azubi/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Weihnachtsgeld bekommen nur die Festangestellten.</span></a></li>
                     <li><a href="/rechte-checker/fahrtkosten-arbeit/" data-urteil="ja"><span class="rf-mehr-urteil">Darf er</span><span class="rf-mehr-zitat">Die Fahrt zur Arbeit zahlt dir keiner.</span></a></li>
                     <li><a href="/rechte-checker/kindergeld-bab/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Als Azubi bekommst du kein Kindergeld mehr.</span></a></li>
-                    <li><a href="/rechte-checker/probezeit-weniger-geld/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">In der Probezeit gibt es weniger Geld.</span></a></li>
                 </ul>
             </section>
         </main>
@@ -248,6 +256,11 @@ Mit freundlichen Grüßen
             gemeldet('kopiert');
         }, function () { });
     }
+    document.querySelectorAll('.rf-verwandt a[data-verwandt]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'verwandt_klick', ziel: a.getAttribute('data-verwandt'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });
+        });
+    });
     document.querySelectorAll('.fall-werbung a[data-ziel]').forEach(function (a) {
         a.addEventListener('click', function () {
             if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'weiter_klick', ziel: a.getAttribute('data-ziel'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });

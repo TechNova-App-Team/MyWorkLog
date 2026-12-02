@@ -96,8 +96,9 @@
     </script>
     <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
     <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=67a2569ab8">
-    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=169e78f3d6">
+    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=66c641bac7">
     <script defer src="/Assets/js/ph-init.js?v=57b1cbe27a"></script>
+    <script defer src="/Assets/js/rechte-checker/brief.js?v=cf0dec296f"></script>
 </head>
 <body class="fall-seite" data-fall="bereitschaftsdienst">
     <div class="ambient"></div>
@@ -166,8 +167,8 @@
                         </ol>
                     </section>
 
-            <details class="fall-mail">
-                <summary>E-Mail-Vorlage an deinen Ausbilder</summary>
+            <details class="fall-mail" data-betreff="Bewertung der Bereitschaft als Arbeitszeit">
+                <summary>E-Mail-Vorlage zum Ausfüllen</summary>
                 <div class="email-output active">
                     <div class="email-output-header">
                         <div class="email-output-title">Betreff: Bewertung der Bereitschaft als Arbeitszeit</div>
@@ -185,6 +186,16 @@ Mit freundlichen Grüßen
 [Dein Name]</div>
                 </div>
             </details>
+                    <section class="rf-block rf-verwandt" aria-labelledby="h-verwandt">
+                        <h2 class="rf-h2" id="h-verwandt">Verwandte Fälle</h2>
+                        <p class="rf-verwandt-text">Oft hängt das eine am anderen. Diese Fälle teilen Thema oder Paragraphen mit diesem.</p>
+                        <ul class="rf-verwandt-liste">
+                    <li><a href="/rechte-checker/nebenjob/" data-urteil="jein" data-verwandt="nebenjob"><span class="rf-verwandt-frage">Nebenjob in der Ausbildung – ist das erlaubt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Privates</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/fahrtzeit-aussenstelle/" data-urteil="jein" data-verwandt="fahrtzeit-aussenstelle"><span class="rf-verwandt-frage">Fahrtzeit zur Baustelle: Ist das Arbeitszeit für Azubis?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Arbeitszeit</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/ueberstunden/" data-urteil="jein" data-verwandt="ueberstunden"><span class="rf-verwandt-frage">Überstunden als Azubi: Muss ich länger bleiben?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Arbeitszeit</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/wochenende/" data-urteil="jein" data-verwandt="wochenende"><span class="rf-verwandt-frage">Samstags arbeiten als Azubi – ist das erlaubt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Arbeitszeit</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                        </ul>
+                    </section>
                 </article>
 
                 <div class="rf-seite">
@@ -205,13 +216,10 @@ Mit freundlichen Grüßen
             <section class="rf-mehr" aria-labelledby="h-mehr">
                 <h2 class="rf-h2" id="h-mehr">Weitere Fälle: Arbeitszeit</h2>
                 <ul>
-                    <li><a href="/rechte-checker/ueberstunden/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Du machst heute Überstunden!</span></a></li>
-                    <li><a href="/rechte-checker/wochenende/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Samstag kommst du auch rein!</span></a></li>
                     <li><a href="/rechte-checker/pause/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Pause? Mach einfach durch!</span></a></li>
                     <li><a href="/rechte-checker/nachtarbeit/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Du übernimmst die Spätschicht!</span></a></li>
                     <li><a href="/rechte-checker/ruhezeit-zwischen-schichten/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Morgen früh wieder um 6, du warst gestern bis 22 Uhr da.</span></a></li>
                     <li><a href="/rechte-checker/arbeitszeitkonto-manipulation/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Die zwei Stunden ziehen wir dir wieder ab.</span></a></li>
-                    <li><a href="/rechte-checker/fahrtzeit-aussenstelle/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Die Fahrt zur Baustelle ist deine Sache.</span></a></li>
                     <li><a href="/rechte-checker/sechs-tage-woche/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Diese Woche arbeitest du sechs Tage.</span></a></li>
                     <li><a href="/rechte-checker/feiertagsarbeit/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Am Feiertag machen wir auf — du bist dabei.</span></a></li>
                     <li><a href="/rechte-checker/vor-der-berufsschule/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Komm vor der Schule noch kurz in den Betrieb.</span></a></li>
@@ -251,6 +259,11 @@ Mit freundlichen Grüßen
             gemeldet('kopiert');
         }, function () { });
     }
+    document.querySelectorAll('.rf-verwandt a[data-verwandt]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'verwandt_klick', ziel: a.getAttribute('data-verwandt'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });
+        });
+    });
     document.querySelectorAll('.fall-werbung a[data-ziel]').forEach(function (a) {
         a.addEventListener('click', function () {
             if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'weiter_klick', ziel: a.getAttribute('data-ziel'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });

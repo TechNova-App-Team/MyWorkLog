@@ -96,8 +96,9 @@
     </script>
     <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
     <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=67a2569ab8">
-    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=169e78f3d6">
+    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=66c641bac7">
     <script defer src="/Assets/js/ph-init.js?v=57b1cbe27a"></script>
+    <script defer src="/Assets/js/rechte-checker/brief.js?v=cf0dec296f"></script>
 </head>
 <body class="fall-seite" data-fall="kuendigung-drohung">
     <div class="ambient"></div>
@@ -167,8 +168,8 @@
                         </ol>
                     </section>
 
-            <details class="fall-mail">
-                <summary>E-Mail-Vorlage an deinen Ausbilder</summary>
+            <details class="fall-mail" data-betreff="Bitte um Klärungsgespräch">
+                <summary>E-Mail-Vorlage zum Ausfüllen</summary>
                 <div class="email-output active">
                     <div class="email-output-header">
                         <div class="email-output-title">Betreff: Bitte um Klärungsgespräch</div>
@@ -186,6 +187,16 @@ Mit freundlichen Grüßen
 [Dein Name]</div>
                 </div>
             </details>
+                    <section class="rf-block rf-verwandt" aria-labelledby="h-verwandt">
+                        <h2 class="rf-h2" id="h-verwandt">Verwandte Fälle</h2>
+                        <p class="rf-verwandt-text">Oft hängt das eine am anderen. Diese Fälle teilen Thema oder Paragraphen mit diesem.</p>
+                        <ul class="rf-verwandt-liste">
+                    <li><a href="/rechte-checker/selbst-kuendigen/" data-urteil="jein" data-verwandt="selbst-kuendigen"><span class="rf-verwandt-frage">Ausbildung abbrechen oder Betrieb wechseln: So kündigst du</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>Kündigung</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/kuendigungsschutz-azubi/" data-urteil="jein" data-verwandt="kuendigungsschutz-azubi"><span class="rf-verwandt-frage">Kündigungsschutz Ausbildung: Wann darf der Betrieb kündigen?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>Kündigung</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/kuendigung-probezeit/" data-urteil="ja" data-verwandt="kuendigung-probezeit"><span class="rf-verwandt-frage">Kündigung in der Probezeit der Ausbildung: Was gilt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>Kündigung</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/kuendigung-aus-wichtigem-grund/" data-urteil="nein" data-verwandt="kuendigung-aus-wichtigem-grund"><span class="rf-verwandt-frage">Fristlose Kündigung in der Ausbildung: Wann ist sie erlaubt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>Kündigung</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                        </ul>
+                    </section>
                 </article>
 
                 <div class="rf-seite">
@@ -209,19 +220,15 @@ Mit freundlichen Grüßen
                     <li><a href="/rechte-checker/abmahnung/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Du bekommst eine Abmahnung!</span></a></li>
                     <li><a href="/rechte-checker/aufhebungsvertrag/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Unterschreib mal hier…</span></a></li>
                     <li><a href="/rechte-checker/zeugnis/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Ein Zeugnis? Brauchst du doch nicht!</span></a></li>
-                    <li><a href="/rechte-checker/kuendigung-probezeit/" data-urteil="ja"><span class="rf-mehr-urteil">Darf er</span><span class="rf-mehr-zitat">In der Probezeit fliegst du jederzeit raus.</span></a></li>
-                    <li><a href="/rechte-checker/kuendigung-aus-wichtigem-grund/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Einmal zu spät → fristlose Kündigung!</span></a></li>
                     <li><a href="/rechte-checker/schlichtungsausschuss-ihk/" data-urteil="ja"><span class="rf-mehr-urteil">Darf er</span><span class="rf-mehr-zitat">Klagen kannst du gerne, da hast du keine Chance.</span></a></li>
                     <li><a href="/rechte-checker/nach-pruefung-weiterarbeiten/" data-urteil="ja"><span class="rf-mehr-urteil">Darf er</span><span class="rf-mehr-zitat">Bestanden? Dann arbeite erstmal weiter, Vertrag kommt später.</span></a></li>
                     <li><a href="/rechte-checker/bleibeverpflichtung/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Nach der Ausbildung bleibst du zwei Jahre bei uns — steht im Vertrag.</span></a></li>
-                    <li><a href="/rechte-checker/selbst-kuendigen/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Du willst aufhören? Das geht nicht so einfach.</span></a></li>
                     <li><a href="/rechte-checker/kuendigung-whatsapp/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Hiermit bist du gekündigt. — per WhatsApp</span></a></li>
                     <li><a href="/rechte-checker/uebernahme/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Übernahme? Darauf hast du keinen Anspruch.</span></a></li>
                     <li><a href="/rechte-checker/kuendigung-wegen-krankheit/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Du bist zu oft krank — dann müssen wir uns trennen.</span></a></li>
                     <li><a href="/rechte-checker/schwangerschaft/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Schwanger in der Ausbildung — das passt hier nicht.</span></a></li>
                     <li><a href="/rechte-checker/insolvenz-betrieb/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Der Betrieb ist pleite — wie geht es mit dir weiter?</span></a></li>
                     <li><a href="/rechte-checker/probezeit-verlaengert/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Wir verlängern deine Probezeit um drei Monate.</span></a></li>
-                    <li><a href="/rechte-checker/kuendigungsschutz-azubi/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Wir können dich jederzeit rauswerfen.</span></a></li>
                 </ul>
             </section>
         </main>
@@ -254,6 +261,11 @@ Mit freundlichen Grüßen
             gemeldet('kopiert');
         }, function () { });
     }
+    document.querySelectorAll('.rf-verwandt a[data-verwandt]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'verwandt_klick', ziel: a.getAttribute('data-verwandt'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });
+        });
+    });
     document.querySelectorAll('.fall-werbung a[data-ziel]').forEach(function (a) {
         a.addEventListener('click', function () {
             if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'weiter_klick', ziel: a.getAttribute('data-ziel'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });

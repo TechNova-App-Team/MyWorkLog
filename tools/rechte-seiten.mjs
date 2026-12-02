@@ -34,9 +34,9 @@ function lade() {
   vm.createContext(c);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'Assets/js/rechte-checker/faelle.js'), 'utf8'), c);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'Assets/js/rechte-checker/faelle.en.js'), 'utf8'), c);
-  return { faelle: c.window.RC_FAELLE, en: c.window.RC_EN.scenarios, stand: c.window.RC_STAND, seo: { de: c.window.RC_SEO || {}, en: c.window.RC_EN.seo || {} }, seoText: { de: c.window.RC_SEO_TEXT || {}, en: c.window.RC_EN.seoText || {} } };
+  return { faelle: c.window.RC_FAELLE, kw: c.window.RC_STICHWORTE || {}, en: c.window.RC_EN.scenarios, stand: c.window.RC_STAND, seo: { de: c.window.RC_SEO || {}, en: c.window.RC_EN.seo || {} }, seoText: { de: c.window.RC_SEO_TEXT || {}, en: c.window.RC_EN.seoText || {} } };
 }
-const { faelle, en: EN, stand: STAND, seo: SEO, seoText: SEO_TEXT } = lade();
+const { faelle, kw: KW, en: EN, stand: STAND, seo: SEO, seoText: SEO_TEXT } = lade();
 if (!faelle || faelle.length < 50) { console.error('[rechte-seiten] Daten nicht geladen'); process.exit(1); }
 if (!/^\d{4}-\d{2}-\d{2}$/.test(STAND || '')) { console.error('[rechte-seiten] RC_STAND fehlt in faelle.js'); process.exit(1); }
 const seoKaputt = [...Object.keys(SEO.de), ...Object.keys(SEO.en)].filter((id) => !faelle.some((s) => s.id === id) || !SEO.de[id] || !SEO.en[id]);
@@ -67,6 +67,76 @@ if (ohneWeg.length) { console.error('[rechte-seiten] Kategorie ohne Weg in die A
 const unbekannt = faelle.filter((s) => !KAT.de[s.cat]).map((s) => s.id + ':' + s.cat);
 if (unbekannt.length) { console.error('[rechte-seiten] unbekannte Kategorie: ' + unbekannt.join(', ')); process.exit(1); }
 
+// ── Verwandte Fälle ─────────────────────────────────────────────────────────
+// Bis 12/2026 verlinkte eine Fallseite nur ihre eigene Kategorie, und zwar alle (bis 16
+// Karten) — ohne Rangfolge, und quer über Themen nie. Jetzt je Fall 4 Nachbarn mit Punkten:
+//  - gleiche Kategorie 2
+//  - gemeinsame Vorschrift aus law/laws: mit Absatz („§ 17 Abs. 7 BBiG“) 3, nur § + Gesetz 1,
+//    bei Allerwelts-Paragraphen (in mehr als 8 Fällen, z. B. § 14 BBiG in 18) 0,5
+//  - gemeinsame Wörter (ab 5 Buchstaben) aus RC_STICHWORTE + Titel, je 1, höchstens 3.
+//    Die ganzen Stichwort-Phrasen teilen sich praktisch nie zwei Fälle (gemessen: 0 Treffer
+//    für kuendigung-wegen-krankheit) — erst die Wörter verbinden „krank“ mit „krank“.
+// Höchstens 3 aus der eigenen Kategorie, wenn es einen Fall von anderswo mit ≥ 2 Punkten
+// gibt: sonst landet in großen Kategorien (Kündigung, 17 Fälle) nie ein Querverweis.
+// Gleichstand → Reihenfolge in faelle.js (thematisch sortiert). Kein Zufall: die Seiten
+// werden eingecheckt und --check vergleicht byteweise.
+// Die zwei Übersichtsfälle sind das Ziel, auf das ein Leser aus dem Thema kommen soll —
+// Search Console 11/2026: kuendigung-wegen-krankheit +108 Klicks, aber die Übersicht dazu
+// bekam von dort keinen Link.
+const UEBERSICHT = { kuendigung: 'kuendigungsschutz-azubi', ausbildung: 'rechte-pflichten-ausbildung' };
+const VERWANDT_ANZAHL = 4;
+const paragraphenVon = (s) => {
+  const roh = [s.law || '', ...(s.laws || []).map((l) => l.title)].join(' ; ');
+  const genau = new Set(), grob = new Set();
+  for (const m of roh.matchAll(/§§?\s*(\d+[a-z]?)((?:\s+(?:Abs\.|Nr\.|S\.|Satz)\s*\d+[a-z]?)*)\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöü]+)/g)) {
+    grob.add(m[1] + ' ' + m[3]);
+    // Absatz UND Nummer: § 87 Abs. 1 Nr. 1 BetrVG (Handy) und Nr. 5 (Urlaub) sind verschiedene Dinge
+    if (/Abs\./.test(m[2])) genau.add(m[1] + m[2].replace(/\s+/g, '') + ' ' + m[3]);
+  }
+  return { genau, grob };
+};
+// Wörter, die in fast jedem Fall stecken und deshalb nichts verbinden
+const FUELLWORT = new Set(['azubi', 'azubis', 'ausbildung', 'auszubildende', 'auszubildender', 'betrieb', 'chef', 'chefin', 'darf', 'muss', 'mein', 'meine', 'meinen', 'einen', 'eine', 'nicht', 'immer', 'wegen', 'während', 'trotz', 'obwohl', 'arbeit', 'arbeiten', 'ausbilder', 'werden', 'wird', 'kann', 'soll', 'machen', 'bekommen', 'keine', 'kein']);
+// Verglichen wird der Wortanfang (6 Zeichen), damit „krank“ und „Krankheit“ zusammenfinden.
+const FUELLSTAMM = new Set([...FUELLWORT].map((w) => w.slice(0, 6)));
+const woerterVon = (txt) => String(txt).toLowerCase().replace(/[^a-zäöüß0-9]+/g, ' ').split(' ')
+  .filter((w) => w.length >= 5 && !FUELLWORT.has(w)).map((w) => w.slice(0, 6)).filter((w) => !FUELLSTAMM.has(w));
+function verwandteBerechnen() {
+  const woerterJeFall = new Map(faelle.map((s) => [s.id, new Set(woerterVon(ohneAnf(s.title)))]));
+  for (const [w, liste] of Object.entries(KW)) for (const id of liste) for (const x of woerterVon(w)) woerterJeFall.get(id)?.add(x);
+  const para = new Map(faelle.map((s) => [s.id, paragraphenVon(s)]));
+  const haeufig = {};
+  for (const p of para.values()) for (const q of p.grob) haeufig[q] = (haeufig[q] || 0) + 1;
+  const pos = new Map(faelle.map((s, i) => [s.id, i]));
+  const aus = {};
+  for (const s of faelle) {
+    const kand = faelle.filter((x) => x.id !== s.id).map((x) => {
+      let p = x.cat === s.cat ? 2 : 0;
+      const a = para.get(s.id), b = para.get(x.id);
+      for (const q of a.genau) if (b.genau.has(q)) p += 3;
+      for (const q of a.grob) if (b.grob.has(q)) p += haeufig[q] > 8 ? 0.5 : 1;
+      let w = 0;
+      for (const q of woerterJeFall.get(s.id)) if (woerterJeFall.get(x.id).has(q)) w++;
+      return { id: x.id, cat: x.cat, p: p + Math.min(w, 3) };
+    }).filter((k) => k.p >= 1).sort((a, b) => b.p - a.p || pos.get(a.id) - pos.get(b.id));
+    let wahl = kand.slice(0, VERWANDT_ANZAHL);
+    const quer = kand.find((k) => k.cat !== s.cat && k.p >= 2);
+    if (quer && wahl.every((k) => k.cat === s.cat)) wahl = [...wahl.slice(0, VERWANDT_ANZAHL - 1), quer];
+    wahl = wahl.map((k) => k.id);
+    const hub = UEBERSICHT[s.cat];
+    if (hub && hub !== s.id && !wahl.includes(hub)) {
+      // Platz macht der schwächste Fall aus der eigenen Kategorie, nicht der Querverweis
+      if (wahl.length >= VERWANDT_ANZAHL) {
+        const raus = wahl.map((id) => faelle.find((x) => x.id === id).cat === s.cat).lastIndexOf(true);
+        wahl.splice(raus < 0 ? wahl.length - 1 : raus, 1);
+      }
+      wahl = [hub, ...wahl];
+    }
+    aus[s.id] = wahl;
+  }
+  return aus;
+}
+
 const T = {
   de: {
     urteil: { nein: 'Das darf der Chef NICHT', jein: 'Kommt drauf an …', ja: 'Das ist erlaubt' },
@@ -78,7 +148,8 @@ const T = {
     // „Muss ich …?“, mal „Darf der Betrieb …?“ — ein „Nein.“ wäre bei der Hälfte falsch herum.
     urteilWort: { nein: 'Darf er nicht.', jein: 'Kommt drauf an.', ja: 'Darf er.' },
     ganzeAntwort: 'Die ganze Antwort', naechster: 'Tipp', kurzGesagt: 'Kurz gesagt',
-    mail: 'E-Mail-Vorlage an deinen Ausbilder', betreff: 'Betreff', kopieren: 'Kopieren', kopiert: 'Kopiert',
+    mail: 'E-Mail-Vorlage zum Ausfüllen', betreff: 'Betreff',
+    verwandt: 'Verwandte Fälle', verwandtText: 'Oft hängt das eine am anderen. Diese Fälle teilen Thema oder Paragraphen mit diesem.', kopieren: 'Kopieren', kopiert: 'Kopiert',
     mehr: (k) => 'Weitere Fälle: ' + k, frage: (t) => t + ' – ist das erlaubt?',
     titel: (t) => t + ' – Azubi-Rechte | MyWorkLog',
     stand: (d) => 'Rechtsstand: ' + d,
@@ -97,7 +168,8 @@ const T = {
     urteilKurz: { nein: 'Not allowed', jein: 'It depends', ja: 'Allowed' },
     urteilWort: { nein: 'Not allowed.', jein: 'It depends.', ja: 'Allowed.' },
     ganzeAntwort: 'The full answer', naechster: 'Tip', kurzGesagt: 'In short',
-    mail: 'Email template for your trainer', betreff: 'Subject', kopieren: 'Copy', kopiert: 'Copied',
+    mail: 'Email template to fill in', betreff: 'Subject',
+    verwandt: 'Related cases', verwandtText: 'One problem rarely comes alone. These cases share a topic or a legal provision with this one.', kopieren: 'Copy', kopiert: 'Copied',
     mehr: (k) => 'More cases: ' + k, frage: (t) => t + ' – is that allowed?',
     titel: (t) => t + ' – Trainee rights | MyWorkLog',
     stand: (d) => 'Legal status: ' + d,
@@ -155,6 +227,12 @@ const CAT_ICON = {
   mitbestimmung: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   privat: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
 };
+// Die Suchfrage eines Falls (H1, und Linktext der verwandten Fälle).
+function frageVon(x, lang) {
+  const seo = SEO[lang][x.id];
+  const titel = ohneAnf(lang === 'de' ? x.title : EN[x.id].title);
+  return seo ? (seo.includes('?') ? seo.slice(0, seo.indexOf('?') + 1) : seo) : T[lang].frage(titel);
+}
 const svg = (d, kl) => '<svg' + (kl ? ' class="' + kl + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const BUCH = '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>';
 const PFEIL_L = '<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>';
@@ -176,6 +254,8 @@ function linkMap() {
 }
 const LINKMAP = JSON.stringify(linkMap());
 
+const VERWANDT = verwandteBerechnen();
+
 // JSON in <script>: "</" darf nicht roh stehen, sonst endet das Skript-Element.
 const ldJson = (o) => JSON.stringify(o, null, 2).replace(/<\//g, '<\\/');
 
@@ -194,7 +274,9 @@ function seite(s, lang) {
   const kat = KAT[lang][s.cat];
   const standText = lang === 'de' ? datumDe(STAND) : datumEn(STAND);
   const weg = WEITER[s.cat], neben = WEITER_NEBEN[weg];
-  const nachbarn = faelle.filter((x) => x.cat === s.cat && x.id !== s.id);
+  const verwandt = VERWANDT[s.id].map((id) => faelle.find((x) => x.id === id));
+  // Die Kategorie-Liste unten wiederholt nicht, was oben schon als verwandt steht.
+  const nachbarn = faelle.filter((x) => x.cat === s.cat && x.id !== s.id && !VERWANDT[s.id].includes(x.id));
   const antwort = ohneFett(d.verdictShort + ' ' + d.verdictDetail);
 
   const faq = {
@@ -215,14 +297,14 @@ function seite(s, lang) {
   // („bekommen azubis weihnachtsgeld“), 5.771 Einblendungen in 28 Tagen bei 0,4 % Klickrate.
   // Das Zitat bleibt als Sprechblase direkt darunter. Hinter dem ersten „?“ steht im
   // SEO-Titel nur noch der Zusatz fürs Suchergebnis („Anspruch und Höhe“).
-  const frage = seo ? (seo.includes('?') ? seo.slice(0, seo.indexOf('?') + 1) : seo) : t.frage(titel);
+  const frage = frageVon(s, lang);
   const paragraphen = String(s.law || '').split(/\s*\/\s*/).filter(Boolean);
   const gesetze = (d.laws || []).map((l) => `
                     <li><p class="rf-g-titel">${esc(l.title)}</p><p>${esc(l.text)}</p></li>`).join('');
   const tipps = (d.tips || []).map((x) => `
                     <li>${esc(x)}</li>`).join('');
   const mail = d.email ? `
-            <details class="fall-mail">
+            <details class="fall-mail" data-betreff="${esc(d.email.subject)}">
                 <summary>${esc(t.mail)}</summary>
                 <div class="email-output active">
                     <div class="email-output-header">
@@ -232,6 +314,8 @@ function seite(s, lang) {
                     <div class="email-text">${esc(d.email.body)}</div>
                 </div>
             </details>` : '';
+  const verwandtHtml = verwandt.map((x) => `
+                    <li><a href="${pre}/rechte-checker/${x.id}/" data-urteil="${x.verdict}" data-verwandt="${x.id}"><span class="rf-verwandt-frage">${esc(frageVon(x, lang))}</span><span class="rf-verwandt-kat">${svg(CAT_ICON[x.cat])}${esc(KAT[lang][x.cat])}</span>${svg('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 'rf-verwandt-pfeil')}</a></li>`).join('');
   const mehr = nachbarn.map((x) => {
     const xd = lang === 'de' ? x : { ...x, ...EN[x.id] };
     return `
@@ -289,7 +373,7 @@ ${ldJson(artikel)}
     <link rel="stylesheet" href="/Assets/css/rechte-checker.css">
     <link rel="stylesheet" href="/Assets/css/rechte-fall.css">
     <script defer src="/Assets/js/ph-init.js"></script>
-${lang === 'en' ? '    <script type="application/json" id="i18nLinkMap">' + LINKMAP + '</script>\n' : ''}</head>
+${d.email ? '    <script defer src="/Assets/js/rechte-checker/brief.js"></script>\n' : ''}${lang === 'en' ? '    <script type="application/json" id="i18nLinkMap">' + LINKMAP + '</script>\n' : ''}</head>
 <body class="fall-seite" data-fall="${s.id}">
     <div class="ambient"></div>
     <div class="shell fall-shell rf-shell">
@@ -351,6 +435,12 @@ ${(d.tips || []).length ? `                    <div class="rf-erster">
                         </ol>
                     </section>
 ${mail}
+                    <section class="rf-block rf-verwandt" aria-labelledby="h-verwandt">
+                        <h2 class="rf-h2" id="h-verwandt">${esc(t.verwandt)}</h2>
+                        <p class="rf-verwandt-text">${esc(t.verwandtText)}</p>
+                        <ul class="rf-verwandt-liste">${verwandtHtml}
+                        </ul>
+                    </section>
                 </article>
 
                 <div class="rf-seite">
@@ -403,6 +493,11 @@ ${nachbarn.length ? `
             gemeldet('kopiert');
         }, function () { });
     }
+    document.querySelectorAll('.rf-verwandt a[data-verwandt]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'verwandt_klick', ziel: a.getAttribute('data-verwandt'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });
+        });
+    });
     document.querySelectorAll('.fall-werbung a[data-ziel]').forEach(function (a) {
         a.addEventListener('click', function () {
             if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'weiter_klick', ziel: a.getAttribute('data-ziel'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });

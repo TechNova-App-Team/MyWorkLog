@@ -96,7 +96,7 @@
     </script>
     <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
     <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=67a2569ab8">
-    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=169e78f3d6">
+    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=66c641bac7">
     <script defer src="/Assets/js/ph-init.js?v=57b1cbe27a"></script>
 </head>
 <body class="fall-seite" data-fall="handyverbot">
@@ -166,6 +166,16 @@
                         </ol>
                     </section>
 
+                    <section class="rf-block rf-verwandt" aria-labelledby="h-verwandt">
+                        <h2 class="rf-h2" id="h-verwandt">Verwandte Fälle</h2>
+                        <p class="rf-verwandt-text">Oft hängt das eine am anderen. Diese Fälle teilen Thema oder Paragraphen mit diesem.</p>
+                        <ul class="rf-verwandt-liste">
+                    <li><a href="/rechte-checker/kleiderordnung-tattoo/" data-urteil="jein" data-verwandt="kleiderordnung-tattoo"><span class="rf-verwandt-frage">Tattoos und Kleiderordnung in der Ausbildung: Was gilt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Privates</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/social-media-post/" data-urteil="jein" data-verwandt="social-media-post"><span class="rf-verwandt-frage">Abmahnung wegen Social-Media-Post: Was dürfen Azubis posten?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Privates</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/nebenjob/" data-urteil="jein" data-verwandt="nebenjob"><span class="rf-verwandt-frage">Nebenjob in der Ausbildung – ist das erlaubt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Privates</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/ueberstunden/" data-urteil="jein" data-verwandt="ueberstunden"><span class="rf-verwandt-frage">Überstunden als Azubi: Muss ich länger bleiben?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Arbeitszeit</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                        </ul>
+                    </section>
                 </article>
 
                 <div class="rf-seite">
@@ -182,15 +192,6 @@
                     </div>
                 </div>
             </div>
-
-            <section class="rf-mehr" aria-labelledby="h-mehr">
-                <h2 class="rf-h2" id="h-mehr">Weitere Fälle: Privates</h2>
-                <ul>
-                    <li><a href="/rechte-checker/kleiderordnung-tattoo/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Die Tattoos deckst du ab, und die Haare kommen ab.</span></a></li>
-                    <li><a href="/rechte-checker/social-media-post/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Wegen deines Posts gibt es eine Abmahnung.</span></a></li>
-                    <li><a href="/rechte-checker/nebenjob/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Ein Nebenjob neben der Ausbildung? Verboten!</span></a></li>
-                </ul>
-            </section>
         </main>
 
         <footer class="disclaimer">
@@ -221,6 +222,11 @@
             gemeldet('kopiert');
         }, function () { });
     }
+    document.querySelectorAll('.rf-verwandt a[data-verwandt]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'verwandt_klick', ziel: a.getAttribute('data-verwandt'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });
+        });
+    });
     document.querySelectorAll('.fall-werbung a[data-ziel]').forEach(function (a) {
         a.addEventListener('click', function () {
             if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'weiter_klick', ziel: a.getAttribute('data-ziel'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });

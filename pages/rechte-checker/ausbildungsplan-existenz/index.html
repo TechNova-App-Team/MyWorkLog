@@ -96,8 +96,9 @@
     </script>
     <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
     <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=67a2569ab8">
-    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=169e78f3d6">
+    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=66c641bac7">
     <script defer src="/Assets/js/ph-init.js?v=57b1cbe27a"></script>
+    <script defer src="/Assets/js/rechte-checker/brief.js?v=cf0dec296f"></script>
 </head>
 <body class="fall-seite" data-fall="ausbildungsplan-existenz">
     <div class="ambient"></div>
@@ -167,8 +168,8 @@
                         </ol>
                     </section>
 
-            <details class="fall-mail">
-                <summary>E-Mail-Vorlage an deinen Ausbilder</summary>
+            <details class="fall-mail" data-betreff="Anforderung des betrieblichen Ausbildungsplans">
+                <summary>E-Mail-Vorlage zum Ausfüllen</summary>
                 <div class="email-output active">
                     <div class="email-output-header">
                         <div class="email-output-title">Betreff: Anforderung des betrieblichen Ausbildungsplans</div>
@@ -184,6 +185,16 @@ Mit freundlichen Grüßen
 [Dein Name]</div>
                 </div>
             </details>
+                    <section class="rf-block rf-verwandt" aria-labelledby="h-verwandt">
+                        <h2 class="rf-h2" id="h-verwandt">Verwandte Fälle</h2>
+                        <p class="rf-verwandt-text">Oft hängt das eine am anderen. Diese Fälle teilen Thema oder Paragraphen mit diesem.</p>
+                        <ul class="rf-verwandt-liste">
+                    <li><a href="/rechte-checker/rechte-pflichten-ausbildung/" data-urteil="nein" data-verwandt="rechte-pflichten-ausbildung"><span class="rf-verwandt-frage">Rechte und Pflichten in der Ausbildung (§ 13, § 14 BBiG)</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Ausbildung</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/eintoenig/" data-urteil="nein" data-verwandt="eintoenig"><span class="rf-verwandt-frage">Immer dieselbe Arbeit in der Ausbildung – ist das erlaubt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Tätigkeiten</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/putzen/" data-urteil="jein" data-verwandt="putzen"><span class="rf-verwandt-frage">Putzen als Azubi – muss ich das machen?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Tätigkeiten</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <li><a href="/rechte-checker/homeoffice-azubi/" data-urteil="jein" data-verwandt="homeoffice-azubi"><span class="rf-verwandt-frage">Homeoffice in der Ausbildung: Was ist erlaubt?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Arbeitszeit</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                        </ul>
+                    </section>
                 </article>
 
                 <div class="rf-seite">
@@ -210,7 +221,6 @@ Mit freundlichen Grüßen
                     <li><a href="/rechte-checker/teilzeitausbildung/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Ausbildung in Teilzeit? Gibt es nicht.</span></a></li>
                     <li><a href="/rechte-checker/ausland/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Ein Auslandspraktikum während der Ausbildung? Unmöglich.</span></a></li>
                     <li><a href="/rechte-checker/ausbildung-verlaengern/" data-urteil="jein"><span class="rf-mehr-urteil">Kommt drauf an</span><span class="rf-mehr-zitat">Verlängern? Du musst in der normalen Zeit fertig werden.</span></a></li>
-                    <li><a href="/rechte-checker/rechte-pflichten-ausbildung/" data-urteil="nein"><span class="rf-mehr-urteil">Darf er nicht</span><span class="rf-mehr-zitat">Du hast hier nur Pflichten, keine Rechte.</span></a></li>
                 </ul>
             </section>
         </main>
@@ -243,6 +253,11 @@ Mit freundlichen Grüßen
             gemeldet('kopiert');
         }, function () { });
     }
+    document.querySelectorAll('.rf-verwandt a[data-verwandt]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'verwandt_klick', ziel: a.getAttribute('data-verwandt'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });
+        });
+    });
     document.querySelectorAll('.fall-werbung a[data-ziel]').forEach(function (a) {
         a.addEventListener('click', function () {
             if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'weiter_klick', ziel: a.getAttribute('data-ziel'), fall: document.body.getAttribute('data-fall') }, { transport: 'sendBeacon' });

@@ -229,6 +229,131 @@
 }
 .rf .fall-mail { margin: 56px 0 0; border-color: var(--haar); border-radius: 18px; background: var(--kern), var(--bg-card); }
 
+/* ── Brief zum Ausfüllen (Assets/js/rechte-checker/brief.js setzt sich über die Vorlage) ──
+   Ohne JS bleibt nur die Vorlage stehen; alles hier greift erst mit .is-formular. */
+.rf .fall-mail.is-formular .email-output { padding-top: 0; }
+.rf-brief { padding: 2px 18px 0; }
+.rf-brief-hinweis {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+}
+.rf-brief-hinweis svg { width: 13px; height: 13px; flex-shrink: 0; }
+.rf-brief-marke {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+    color: var(--text-dim);
+}
+.rf-brief-felder {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+    margin-bottom: 24px;
+}
+.rf-brief-feld { display: grid; gap: 6px; min-width: 0; }
+.rf-brief-feld.is-breit { grid-column: 1 / -1; }
+.rf-brief-feld label { font-size: 0.8rem; line-height: 1.35; color: var(--text-muted); }
+.rf-brief-feld input,
+.rf-brief-feld textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--haar-2);
+    border-radius: 10px;
+    background: var(--bg-deep);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    transition: border-color 0.2s ease;
+}
+.rf-brief-feld textarea { resize: vertical; }
+.rf-brief-feld input:focus-visible,
+.rf-brief-feld textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; border-color: transparent; }
+.rf-brief-absaetze { margin: 0 0 24px; padding: 0; border: 0; min-width: 0; }
+.rf-brief-haken {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--haar);
+    cursor: pointer;
+}
+.rf-brief-haken:last-child { border-bottom: 1px solid var(--haar); }
+.rf-brief-haken input { flex-shrink: 0; width: 17px; height: 17px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; }
+.rf-brief-haken-text { display: grid; gap: 3px; min-width: 0; font-size: 0.9rem; line-height: 1.45; color: var(--text); }
+.rf-brief-haken-text small { font-size: 0.8rem; line-height: 1.5; color: var(--text-dim); }
+.rf-brief-stand { font-variant-numeric: tabular-nums; }
+.rf-brief-stand.is-fertig { color: color-mix(in oklab, var(--success) 50%, var(--text)); }
+/* Offene Lücke im Text: gedämpftes Gelb wie das „Kommt drauf an“ der Seite, kein Leuchten */
+.rf-brief-luecke {
+    padding: 0 3px;
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--warning) 16%, transparent);
+    color: color-mix(in oklab, var(--warning) 45%, var(--text));
+}
+.rf-brief-wert { color: var(--text); }
+.rf .fall-mail.is-formular .email-output-header { flex-wrap: wrap; align-items: flex-start; }
+.rf .fall-mail.is-formular .email-output-title { flex: 1 1 16rem; min-width: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.rf-brief-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.rf-brief-knoepfe .email-copy-btn { transition: background-color 0.2s ease, transform 0.16s ease-out; }
+.rf-brief-knoepfe .email-copy-btn:active { transform: scale(0.97); }
+.rf-brief-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+}
+.rf-brief-mail svg { width: 14px; height: 14px; stroke-width: 1.7; }
+
+/* ── Verwandte Fälle: Haarlinien-Liste wie „Was im Gesetz steht“, kein zweites Kartenraster ── */
+.rf-verwandt { margin-top: 56px; }
+.rf-verwandt-text { margin: -6px 0 16px; font-size: 0.9rem; line-height: 1.55; color: var(--text-dim); }
+.rf-verwandt-liste { list-style: none; border-top: 1px solid var(--haar); }
+.rf-verwandt-liste li { border-bottom: 1px solid var(--haar); }
+.rf-verwandt-liste a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "frage pfeil" "kat pfeil";
+    align-items: center;
+    gap: 6px 18px;
+    padding: 16px 4px 17px 0;
+    text-decoration: none;
+    color: var(--text);
+}
+.rf-verwandt-frage { grid-area: frage; font-size: 1rem; font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.rf-verwandt-kat {
+    grid-area: kat;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+}
+.rf-verwandt-kat svg { width: 13px; height: 13px; flex-shrink: 0; stroke-width: 1.6; }
+.rf-verwandt-pfeil {
+    grid-area: pfeil;
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.7;
+    color: var(--text-dim);
+    transition: transform 0.3s var(--weich), color 0.2s ease;
+}
+.rf-verwandt-liste a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+@media (hover: hover) and (pointer: fine) {
+    .rf-verwandt-liste a:hover .rf-verwandt-pfeil { transform: translateX(3px); color: var(--text); }
+    .rf-verwandt-liste a:hover .rf-verwandt-frage { text-decoration: underline; text-decoration-color: var(--haar-2); text-underline-offset: 4px; }
+}
+
 /* Seitenleiste: Weg in die App (Doppelrand) + Teilen */
 .rf .rf-weiter {
     margin: 0;
@@ -394,8 +519,13 @@
     .rf-spruch p { font-size: 1rem; }
     .rf-gesetze li { grid-template-columns: 1fr; }
     .rf-mehr ul { grid-template-columns: 1fr; }
+    .rf-brief { padding: 2px 14px 0; }
+    .rf .fall-mail.is-formular .email-output { padding: 0 14px 14px; }
+    .rf-brief-felder { grid-template-columns: 1fr; }
+    /* 16 px: darunter zoomt iOS beim Antippen ins Feld */
+    .rf-brief-feld input, .rf-brief-feld textarea { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .rf-spruch, .rf-urteil { animation: none; }
-    .rf-mehr a, .rf-knopf, .rf-knopf-pfeil, .rf-link-knopf { transition: none; }
+    .rf-mehr a, .rf-knopf, .rf-knopf-pfeil, .rf-link-knopf, .rf-verwandt-pfeil, .rf-brief-knoepfe .email-copy-btn { transition: none; }
 }

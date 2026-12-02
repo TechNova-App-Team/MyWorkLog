@@ -160,5 +160,114 @@ t(seoSeite.length === 0, 'Fallseiten tragen den Google-Titel in <title> und FAQ-
 const enAbm = fs.readFileSync('tools/rechte-seiten.mjs', 'utf8');
 t(enAbm.includes("'Open the shadow training log'"), 'EN-Kasten hat eigene Beschriftung');
 
+// ── 7. Verwandte Fälle (seit 12/2026: je Fall 4 Nachbarn, auch quer über Kategorien) ──
+gruppe('Verwandte Fälle');
+{
+  const verwandtVon = (html) => [...html.matchAll(/<a href="([^"]+)" data-urteil="[a-z]+" data-verwandt="([a-z0-9-]+)"/g)].map((m) => ({ href: m[1], id: m[2] }));
+  const kat = Object.fromEntries(F.map((s) => [s.id, s.cat]));
+  const de = F.map((s) => ({ s, v: verwandtVon(fs.readFileSync(`pages/rechte-checker/${s.id}/index.html`, 'utf8')) }));
+  const alleLinks = de.flatMap((x) => x.v);
+  t(alleLinks.length >= F.length * 3, 'Gegenprobe: verwandte Links überhaupt gefunden', alleLinks.length);
+  const zuWenig = de.filter((x) => x.v.length < 3).map((x) => x.s.id + ':' + x.v.length);
+  t(zuWenig.length === 0, 'jede Fallseite hat mindestens 3 verwandte Fälle', zuWenig.join(','));
+  const tot = de.flatMap((x) => x.v.filter((l) => !ids.has(l.id) || !fs.existsSync(`pages/rechte-checker/${l.id}/index.html`) || l.href !== `/rechte-checker/${l.id}/`).map((l) => x.s.id + '→' + l.href));
+  t(tot.length === 0, 'jedes Ziel existiert und der Link zeigt auf /rechte-checker/<id>/', tot.slice(0, 5).join(', '));
+  const selbst = de.filter((x) => x.v.some((l) => l.id === x.s.id)).map((x) => x.s.id);
+  t(selbst.length === 0, 'kein Fall verlinkt sich selbst', selbst.join(','));
+  const doppelt = de.filter((x) => new Set(x.v.map((l) => l.id)).size !== x.v.length).map((x) => x.s.id);
+  t(doppelt.length === 0, 'kein verwandter Fall doppelt', doppelt.join(','));
+  const quer = de.filter((x) => x.v.some((l) => kat[l.id] !== x.s.cat)).length;
+  t(quer >= F.length / 2, 'mindestens die Hälfte der Seiten verlinkt über die eigene Kategorie hinaus', quer + ' von ' + F.length);
+  for (const [cat, hub] of [['kuendigung', 'kuendigungsschutz-azubi'], ['ausbildung', 'rechte-pflichten-ausbildung']]) {
+    const thema = de.filter((x) => x.s.cat === cat && x.s.id !== hub);
+    const ohne = thema.filter((x) => !x.v.some((l) => l.id === hub)).map((x) => x.s.id);
+    t(thema.length > 0 && ohne.length === 0, `Übersicht ${hub} ist von allen ${thema.length} Nachbarn verlinkt`, ohne.join(','));
+  }
+  // Kategorie-Liste unten wiederholt die verwandten nicht
+  const wiederholt = de.filter(({ s, v }) => {
+    const mehr = (fs.readFileSync(`pages/rechte-checker/${s.id}/index.html`, 'utf8').match(/<section class="rf-mehr"[\s\S]*?<\/section>/) || [''])[0];
+    return v.some((l) => mehr.includes(`/rechte-checker/${l.id}/"`));
+  }).map(({ s }) => s.id);
+  t(wiederholt.length === 0, '„Weitere Fälle“ wiederholt keinen verwandten Fall', wiederholt.join(','));
+
+  // EN: pages/en ist gitignored und wird in CI nicht gebaut (tests.yml fährt rechte-seiten.mjs nicht)
+  if (process.env.CI && !fs.existsSync('pages/en/rechte-checker')) console.log('  skip  EN-Fallseiten (in CI nicht gebaut)');
+  else {
+    const en = F.map((s) => ({ s, html: fs.readFileSync(`pages/en/rechte-checker/${s.id}/index.html`, 'utf8') }));
+    const enV = en.map(({ s, html }) => ({ s, v: verwandtVon(html) }));
+    t(enV.every((x) => x.v.length >= 3), 'EN: jede Fallseite hat mindestens 3 verwandte Fälle');
+    const raus = enV.flatMap((x) => x.v.filter((l) => l.href !== `/en/rechte-checker/${l.id}/`).map((l) => x.s.id + '→' + l.href));
+    t(raus.length === 0 && enV.some((x) => x.v.length), 'EN: verwandte Links bleiben in /en/', raus.slice(0, 5).join(', '));
+    t(en.every(({ html }) => html.includes('>Related cases</h2>') && !html.includes('Verwandte Fälle')), 'EN: Überschrift englisch');
+  }
+}
+
+// ── 8. Brief zum Ausfüllen (Assets/js/rechte-checker/brief.js) ──────────────
+gruppe('Brief zum Ausfüllen');
+{
+  const briefQuelle = fs.readFileSync('Assets/js/rechte-checker/brief.js', 'utf8');
+  const bc = { window: {} };
+  vm.createContext(bc);
+  vm.runInContext(briefQuelle, bc);
+  const B = bc.window.RcBrief;
+  t(!!B && typeof B.zerlege === 'function', 'Gegenprobe: brief.js geladen');
+  const mitMail = F.filter((s) => s.email);
+  t(mitMail.length >= 80, 'Gegenprobe: es gibt Vorlagen', mitMail.length);
+  let felderGesamt = 0, absaetzeGesamt = 0; const ohneFeld = [], rest = [], nichtOffen = [];
+  for (const s of mitMail) {
+    for (const [sprache, e] of [['de', s.email], ['en', EN[s.id].email]]) {
+      const m = B.zerlege(e.subject, e.body);
+      felderGesamt += m.felder.length; absaetzeGesamt += m.absaetze.length;
+      if (!m.felder.length) ohneFeld.push(sprache + ':' + s.id);
+      const alleWerte = Object.fromEntries(m.felder.map((f) => [f.key, 'X']));
+      const alleAn = Object.fromEntries(m.absaetze.map((a) => [a.key, true]));
+      const voll = B.fuelle(m, alleWerte, alleAn);
+      if (/[[\]]/.test(voll.betreff + voll.text) || voll.offen) rest.push(sprache + ':' + s.id);
+      if (!B.fuelle(m, {}, alleAn).offen) nichtOffen.push(sprache + ':' + s.id);
+    }
+  }
+  t(felderGesamt > mitMail.length * 2 && absaetzeGesamt > 0, 'Gegenprobe: Platzhalter und bedingte Absätze gefunden', felderGesamt + ' Felder, ' + absaetzeGesamt + ' Absätze');
+  t(ohneFeld.length === 0, 'jede Vorlage (DE + EN) hat mindestens ein Feld', ohneFeld.join(','));
+  t(rest.length === 0, 'alles ausgefüllt → keine eckige Klammer bleibt stehen', rest.slice(0, 5).join(','));
+  t(nichtOffen.length === 0, 'Gegenprobe: leer gelassen → Lücken bleiben sichtbar', nichtOffen.slice(0, 5).join(','));
+  // Das Aufräumen nach abgewählten Absätzen darf eine Vorlage ohne Absätze nicht verändern
+  const ohneAbs = mitMail.filter((s) => !B.zerlege(s.email.subject, s.email.body).absaetze.length);
+  const veraendert = ohneAbs.filter((s) => { const mm = B.zerlege(s.email.subject, s.email.body); return B.fuelle(mm, {}, {}).text !== s.email.body.trim(); }).map((s) => s.id);
+  t(ohneAbs.length > 50 && veraendert.length === 0, `leere Vorlage ohne Absätze = Originaltext (${ohneAbs.length} Vorlagen)`, veraendert.join(','));
+
+  const m = (id, lang = 'de') => { const e = lang === 'de' ? fall(id).email : EN[id].email; return B.zerlege(e.subject, e.body); };
+  const nacht = m('nachtarbeit');
+  t(nacht.absaetze.length === 2 && nacht.absaetze.every((a) => !a.an) && nacht.absaetze.map((a) => a.label).join('|') === 'Falls minderjährig|Falls volljährig',
+    '„[Falls minderjährig: ]“ wird ein Häkchen, standardmäßig aus', nacht.absaetze.map((a) => a.label).join('|'));
+  t(B.fuelle(nacht, {}, { a0: true, a1: false }).text.includes('§ 14 JArbSchG') && !B.fuelle(nacht, {}, {}).text.includes('§ 14 JArbSchG'), 'Häkchen schaltet den Absatz wirklich ein und aus');
+  t(m('nachtarbeit', 'en').absaetze.length === 2, 'EN: dieselben bedingten Absätze');
+  t(m('abmahnung').felder.some((f) => f.roh.startsWith('Hier den Sachverhalt') && f.mehrzeilig), 'Schilderung ist ein (mehrzeiliges) Feld, kein Absatz');
+  t(m('diskriminierung').felder.some((f) => f.roh.startsWith('Merkmal:')), '„[Merkmal: … / etc.]“ bleibt ein Feld');
+  t(m('verguetung-niedrig').absaetze.some((a) => a.label.startsWith('und ob ggf.') && a.an), '„[und ob ggf. …]“ wird ein Absatz, standardmäßig an');
+  const arzt = m('arzttermin');
+  t(arzt.felder.filter((f) => f.roh === 'Datum').length === 1 && B.fuelle(arzt, { Datum: '3. März' }, {}).betreff.includes('3. März'), '[Datum] in Betreff und Text ist ein Feld');
+  t(arzt.felder.filter((f) => f.roh === 'Uhrzeit').length === 2, '„von [Uhrzeit] bis [Uhrzeit]“ sind zwei Felder');
+  t(m('mobbing').felder.filter((f) => f.roh === 'Beschreibung').length === 3, 'Aufzählung: drei Vorfälle = drei Felder');
+  t(m('sexuelle-belaestigung').felder.some((f) => f.label === 'Ort'), '„- Ort: [...]“ bekommt die Beschriftung „Ort“');
+  const ohneMat = B.fuelle(m('arbeitsmaterial'), {}, {}).text;
+  t(!ohneMat.includes(',.') && !ohneMat.includes(' .') && ohneMat.includes('bereitzustellen.'),'abgewählter Absatz hinterlässt keine Satzzeichen-Reste');
+  const mt = B.mailto('Betreff ä & ?', 'Zeile 1\nZeile 2');
+  t(mt.startsWith('mailto:?subject=') && !/[\s&]$/.test(mt) && decodeURIComponent(mt.split('&body=')[1]) === 'Zeile 1\nZeile 2' && mt.split('&').length === 2, 'mailto: Betreff und Text sauber kodiert');
+  t(JSON.stringify(Object.keys(B.TEXT.de)) === JSON.stringify(Object.keys(B.TEXT.en)), 'Beschriftungen DE und EN vollständig');
+
+  // Nichts verlässt den Browser: kein Speicher, kein Netz (Kommentare vorher weg, der Kopf erklärt genau das)
+  const code = briefQuelle.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  t(!/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon/.test(code), 'brief.js speichert und sendet nichts');
+  t(code.includes("mwlEvent('rechte_brief'") && code.includes("typeof mwlEvent === 'function'"), 'Gegenprobe: Messung nur über mwlEvent, geschützt');
+  t(/window\.mwlEvent\s*=/.test(fs.readFileSync('Assets/js/ph-init.js', 'utf8')), 'mwlEvent gibt es auf den Standalone-Seiten wirklich');
+  const ohneSkript = mitMail.filter((s) => {
+    const html = fs.readFileSync(`pages/rechte-checker/${s.id}/index.html`, 'utf8');
+    return !html.includes('src="/Assets/js/rechte-checker/brief.js') || !/<details class="fall-mail" data-betreff="[^"]+">/.test(html) || !html.includes('class="email-text">');
+  }).map((s) => s.id);
+  t(ohneSkript.length === 0, 'jede Seite mit Vorlage lädt brief.js und trägt die Vorlage als Text (ohne JS lesbar)', ohneSkript.join(','));
+  const ohneMailSkript = F.filter((s) => !s.email && fs.readFileSync(`pages/rechte-checker/${s.id}/index.html`, 'utf8').includes('brief.js')).map((s) => s.id);
+  t(ohneMailSkript.length === 0, 'Seiten ohne Vorlage laden brief.js nicht', ohneMailSkript.join(','));
+}
+
 console.log(`\nRechte-Checker: ${ok} ok, ${fehl} fehlgeschlagen`);
 process.exit(fehl ? 1 : 0);
