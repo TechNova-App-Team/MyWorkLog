@@ -1,0 +1,282 @@
+{
+  "id": "elektroniker-geraete-systeme",
+  "stand": "2026-12-02",
+  "de": {
+    "beruf": "Elektroniker/Elektronikerin für Geräte und Systeme",
+    "kurz": "Elektroniker für Geräte und Systeme",
+    "kammer": "IHK",
+    "dauer": "3,5 Jahre",
+    "verordnung": "Verordnung über die Berufsausbildung in den industriellen Elektroberufen (IndElAusbV), 2007, geändert 2018",
+    "intro": "Im Berichtsheft als Elektroniker für Geräte und Systeme steht, was du gelötet, bestückt, gemessen, programmiert und geprüft hast: Baugruppen, Geräte und die Prüfsysteme dazu. Im ersten Jahr geht es um Werkstatt, Löten und Messen, danach um Netzteile, Baugruppen und Mikrocontroller. Später kommen Gerätefertigung, Endprüfung, Fehlersuche und der betriebliche Auftrag dazu. Die Beispiele zeigen Wochen aus allen vier Ausbildungsjahren.",
+    "lernfelderQuelle": "KMK-Rahmenlehrplan Elektroniker/in für Geräte und Systeme (nach Lehrplanrichtlinien Bayern 2018 und Jahrgangsstufe 10 der ISB-Lehrplanrichtlinien)",
+    "lernfelder": [
+      { "nr": "1", "titel": "Elektrotechnische Systeme analysieren und Funktionen prüfen" },
+      { "nr": "2", "titel": "Elektrische Installationen planen und ausführen" },
+      { "nr": "3", "titel": "Steuerungen analysieren und anpassen" },
+      { "nr": "4", "titel": "Informationstechnische Systeme bereitstellen" },
+      { "nr": "5", "titel": "Elektroenergieversorgung für Geräte und Systeme realisieren und deren Sicherheit gewährleisten" },
+      { "nr": "6", "titel": "Elektronische Baugruppen von Geräten konzipieren, herstellen und prüfen" },
+      { "nr": "7", "titel": "Baugruppen hard- und softwareseitig konfigurieren" },
+      { "nr": "8", "titel": "Geräte herstellen und prüfen" },
+      { "nr": "9", "titel": "Geräte und Systeme instand halten" },
+      { "nr": "10", "titel": "Fertigungsanlagen einrichten" },
+      { "nr": "11", "titel": "Prüfsysteme einrichten und anwenden" },
+      { "nr": "12", "titel": "Geräte und Systeme planen und realisieren" },
+      { "nr": "13", "titel": "Fertigungs- und Prüfsysteme instand halten" }
+    ],
+    "wochen": [
+      {
+        "jahr": 1,
+        "titel": "Löten und Bauteile bestücken",
+        "bereich": "Lehrwerkstatt",
+        "betrieb": [
+          { "text": "Widerstände, Kondensatoren und Dioden nach Bestückungsplan auf eine Lochrasterplatine gelötet", "std": 14 },
+          { "text": "Lötstellen unter der Lupe geprüft, kalte Lötstellen nachgelötet", "std": 6 },
+          { "text": "Schaltung an der Laborspannungsquelle in Betrieb genommen und Spannungen mit dem Multimeter gemessen", "std": 8 },
+          { "text": "Messwerte in der Tabelle festgehalten, Arbeitsplatz und Lötstation aufgeräumt", "std": 4 }
+        ],
+        "unterweisung": [
+          "Unterweisung: Umgang mit dem Lötkolben, Absaugung und Brandschutz am Lötplatz",
+          "Einweisung in den ESD-Schutz: Armband, Matte und Verpackung"
+        ],
+        "schule": []
+      },
+      {
+        "jahr": 2,
+        "titel": "Netzteil aufbauen und prüfen",
+        "bereich": "Elektronik-Fertigung",
+        "betrieb": [
+          { "text": "Linearnetzteil nach Schaltplan aufgebaut: Trafo, Gleichrichter, Siebung und Spannungsregler", "std": 14 },
+          { "text": "Ausgangsspannung unter Last gemessen und Restwelligkeit mit dem Oszilloskop beurteilt", "std": 10 },
+          { "text": "Schutzleiterverbindung und Isolation des Netzteils nach Prüfanweisung kontrolliert", "std": 6 },
+          { "text": "Prüfprotokoll ausgefüllt und mit der Vorgabe verglichen", "std": 4 }
+        ],
+        "unterweisung": [
+          "Unterweisung: Arbeiten an netzspannungsführenden Geräten, fünf Sicherheitsregeln"
+        ],
+        "schule": [
+          "LF 5: Gleichrichterschaltungen, Siebung und Spannungsstabilisierung",
+          "LF 5: Schutzmaßnahmen und Schutzklassen bei elektrischen Geräten"
+        ]
+      },
+      {
+        "jahr": 2,
+        "titel": "Baugruppe entwickeln und SMD-Bestückung",
+        "bereich": "Baugruppenfertigung",
+        "betrieb": [
+          { "text": "Schaltplan einer Sensorbaugruppe im Layoutprogramm geprüft und um Testpunkte ergänzt", "std": 10 },
+          { "text": "Leiterplatte mit Lotpaste bedruckt, SMD-Bauteile bestückt und im Ofen gelötet", "std": 12 },
+          { "text": "Lötergebnis unter dem Mikroskop begutachtet, Brücken und Fehlstellen nachgearbeitet", "std": 8 },
+          { "text": "Funktionstest der Baugruppe mit dem Oszilloskop durchgeführt", "std": 6 }
+        ],
+        "unterweisung": [
+          "Einweisung in die Bestückungslinie: Sicherheitseinrichtungen und Umgang mit Lotpaste"
+        ],
+        "schule": [
+          "LF 6: Schaltungsentwurf, Bauteilauswahl und Leiterplattenlayout",
+          "LF 6: Löttechniken und Qualitätsmerkmale von Lötstellen"
+        ]
+      },
+      {
+        "jahr": 3,
+        "titel": "Mikrocontroller programmieren und konfigurieren",
+        "bereich": "Entwicklung und Test",
+        "betrieb": [
+          { "text": "Firmware für einen Temperaturmesser in C geschrieben und auf den Mikrocontroller übertragen", "std": 14 },
+          { "text": "Ein- und Ausgänge der Baugruppe getestet, Fehler in der Taster-Entprellung gefunden und behoben", "std": 10 },
+          { "text": "Schnittstelle (UART) zum Prüfrechner eingerichtet und Messwerte ausgelesen", "std": 8 },
+          { "text": "Ablauf und Konfiguration der Firmware dokumentiert", "std": 4 }
+        ],
+        "unterweisung": [
+          "Gespräch mit dem Ausbilder zur Versionsverwaltung der Prüfsoftware"
+        ],
+        "schule": [
+          "LF 7: Mikrocontroller programmieren und Schnittstellen konfigurieren"
+        ]
+      },
+      {
+        "jahr": 3,
+        "titel": "Gerät montieren und Endprüfung",
+        "bereich": "Gerätefertigung",
+        "betrieb": [
+          { "text": "Baugruppen, Netzteil und Bedienfeld nach Montageanweisung in das Gehäuse eingebaut und verdrahtet", "std": 14 },
+          { "text": "Seriennummer vergeben und Gerät am Prüfplatz einer Funktionsprüfung unterzogen", "std": 10 },
+          { "text": "Sicherheitsprüfung nach Vorgabe durchgeführt (Schutzleiter, Isolation, Hochspannung)", "std": 6 },
+          { "text": "Prüfergebnisse im Prüfprotokoll erfasst, ein Gerät mit Abweichung zur Nacharbeit gesperrt", "std": 4 }
+        ],
+        "unterweisung": [
+          "Unterweisung: Sicherheitsprüfung an Geräten, Verhalten bei Prüffehlern"
+        ],
+        "schule": [
+          "LF 8: Montage, Verdrahtung und Prüfung von Geräten",
+          "LF 9: Fehlersuche an Geräten, Reparatur und Wartung"
+        ]
+      },
+      {
+        "jahr": 4,
+        "titel": "Betrieblicher Auftrag: Prüfadapter",
+        "bereich": "Prüfsystemtechnik",
+        "betrieb": [
+          { "text": "Auftrag für einen Prüfadapter mit dem Ausbilder abgestimmt: Anforderungen und Zeitplan", "std": 6 },
+          { "text": "Adapterplatine mit Kontaktstiften und Steckverbinder entworfen, gefertigt und bestückt", "std": 14 },
+          { "text": "Prüfsoftware an den Adapter angepasst und ersten Probelauf mit einer Referenzbaugruppe durchgeführt", "std": 10 },
+          { "text": "Doku für den betrieblichen Auftrag begonnen: Ist-Zustand, Lösung und Prüfplan", "std": 6 }
+        ],
+        "unterweisung": [
+          "Gespräch mit dem Ausbilder zum Ablauf der Abschlussprüfung Teil 2"
+        ],
+        "schule": [
+          "LF 11: Prüfsysteme einrichten, Messunsicherheit und Prüfmittel",
+          "LF 12: Geräte und Systeme planen und realisieren"
+        ]
+      }
+    ],
+    "tipps": [
+      "Nenn Baugruppe, Tätigkeit und Prüfgerät: „SMD-Platine bestückt, Lötstellen unter dem Mikroskop geprüft“ sagt mehr als „Platine gemacht“. Echte Messwerte gehören ins Prüfprotokoll, nicht ins Heft.",
+      "Schreib auf, wie du einen Fehler eingegrenzt hast (Versorgung, Takt, Lötstelle, Software). Die Fehlersuche zeigt dein Vorgehen besser als das Ergebnis.",
+      "Halte Fertigung, Prüfung, Programmierung und Instandhaltung auseinander. Für Teil 2 der Abschlussprüfung brauchst du Belege aus allen Bereichen.",
+      "Der betriebliche Auftrag im letzten Jahr ist Prüfungsstoff. Schreib die Wochen dazu besonders genau auf: Planung, Umsetzung, Test."
+    ],
+    "fehler": [
+      "Jede Woche nur „Baugruppen gelötet“ ohne Angabe, welche Baugruppe, welches Verfahren und welche Prüfung danach kam.",
+      "Arbeiten an netzspannungsführenden Geräten eintragen, als hättest du sie allein gemacht, obwohl sie unter Aufsicht liefen.",
+      "Berufsschulblöcke weglassen, weil in der Woche kein Betrieb war."
+    ]
+  },
+  "en": {
+    "beruf": "Electronics technician for devices and systems (Elektroniker/in für Geräte und Systeme)",
+    "kurz": "Electronics technician, devices and systems",
+    "kammer": "IHK",
+    "dauer": "3.5 years",
+    "verordnung": "Training regulation for the industrial electrical occupations (IndElAusbV), 2007, amended 2018",
+    "intro": "The training log of an electronics technician for devices and systems records what you soldered, populated, measured, programmed and tested: assemblies, devices and the test systems for them. The first year covers workshop basics, soldering and measuring, then power supplies, assemblies and microcontrollers. Later come device production, final testing, fault finding and the in-company project. The examples show weeks from all four years of training.",
+    "lernfelderQuelle": "KMK framework curriculum for electronics technicians for devices and systems (following the Bavarian curriculum guidelines 2018 and the year-10 ISB guidelines)",
+    "lernfelder": [
+      { "nr": "1", "titel": "Analysing electrical systems and testing functions" },
+      { "nr": "2", "titel": "Planning and carrying out electrical installations" },
+      { "nr": "3", "titel": "Analysing and adapting controls" },
+      { "nr": "4", "titel": "Providing information technology systems" },
+      { "nr": "5", "titel": "Providing electrical power supply for devices and systems and ensuring its safety" },
+      { "nr": "6", "titel": "Designing, producing and testing electronic assemblies of devices" },
+      { "nr": "7", "titel": "Configuring assemblies in hardware and software" },
+      { "nr": "8", "titel": "Producing and testing devices" },
+      { "nr": "9", "titel": "Maintaining devices and systems" },
+      { "nr": "10", "titel": "Setting up production equipment" },
+      { "nr": "11", "titel": "Setting up and using test systems" },
+      { "nr": "12", "titel": "Planning and realising devices and systems" },
+      { "nr": "13", "titel": "Maintaining production and test systems" }
+    ],
+    "wochen": [
+      {
+        "titel": "Soldering and populating components",
+        "bereich": "Training workshop",
+        "betrieb": [
+          "Soldered resistors, capacitors and diodes onto a perfboard according to the assembly plan",
+          "Checked solder joints under the magnifier and reworked cold joints",
+          "Powered up the circuit on the bench supply and measured voltages with the multimeter",
+          "Recorded the readings in the table and tidied the workplace and soldering station"
+        ],
+        "unterweisung": [
+          "Safety briefing: using the soldering iron, extraction and fire protection at the soldering station",
+          "Introduction to ESD protection: wrist strap, mat and packaging"
+        ],
+        "schule": []
+      },
+      {
+        "titel": "Building and testing a power supply",
+        "bereich": "Electronics production",
+        "betrieb": [
+          "Built a linear power supply from the circuit diagram: transformer, rectifier, smoothing and voltage regulator",
+          "Measured the output voltage under load and assessed the ripple with the oscilloscope",
+          "Checked the protective-earth connection and insulation of the power supply against the test instruction",
+          "Filled in the test record and compared it with the specification"
+        ],
+        "unterweisung": [
+          "Briefing: working on devices carrying mains voltage, the five safety rules"
+        ],
+        "schule": [
+          "LF 5: Rectifier circuits, smoothing and voltage stabilisation",
+          "LF 5: Protective measures and protection classes of electrical devices"
+        ]
+      },
+      {
+        "titel": "Developing an assembly and SMD placement",
+        "bereich": "Assembly production",
+        "betrieb": [
+          "Checked the circuit diagram of a sensor assembly in the layout program and added test points",
+          "Printed the board with solder paste, placed SMD components and soldered them in the oven",
+          "Inspected the soldering result under the microscope and reworked bridges and defects",
+          "Ran a functional test of the assembly with the oscilloscope"
+        ],
+        "unterweisung": [
+          "Introduction to the placement line: safety devices and handling solder paste"
+        ],
+        "schule": [
+          "LF 6: Circuit design, component selection and PCB layout",
+          "LF 6: Soldering techniques and quality features of solder joints"
+        ]
+      },
+      {
+        "titel": "Programming and configuring a microcontroller",
+        "bereich": "Development and testing",
+        "betrieb": [
+          "Wrote firmware in C for a temperature meter and transferred it to the microcontroller",
+          "Tested the inputs and outputs of the assembly, found and fixed a bug in the button debouncing",
+          "Set up the UART interface to the test computer and read out measured values",
+          "Documented the firmware flow and configuration"
+        ],
+        "unterweisung": [
+          "Talk with my trainer about version control for the test software"
+        ],
+        "schule": [
+          "LF 7: Programming microcontrollers and configuring interfaces"
+        ]
+      },
+      {
+        "titel": "Assembling a device and final test",
+        "bereich": "Device production",
+        "betrieb": [
+          "Installed and wired assemblies, power supply and control panel in the housing according to the assembly instruction",
+          "Assigned a serial number and ran a functional test of the device at the test station",
+          "Carried out the safety test as specified (protective earth, insulation, high voltage)",
+          "Recorded the results in the test record and blocked one device with a deviation for rework"
+        ],
+        "unterweisung": [
+          "Briefing: safety testing of devices and what to do when a test fails"
+        ],
+        "schule": [
+          "LF 8: Assembly, wiring and testing of devices",
+          "LF 9: Troubleshooting devices, repair and maintenance"
+        ]
+      },
+      {
+        "titel": "In-company project: test adapter",
+        "bereich": "Test system engineering",
+        "betrieb": [
+          "Agreed the order for a test adapter with my trainer: requirements and schedule",
+          "Designed, produced and populated the adapter board with contact pins and connector",
+          "Adapted the test software to the adapter and ran a first trial with a reference assembly",
+          "Started the documentation of the in-company project: current state, solution and test plan"
+        ],
+        "unterweisung": [
+          "Talk with my trainer about the procedure of the final exam part 2"
+        ],
+        "schule": [
+          "LF 11: Setting up test systems, measurement uncertainty and test equipment",
+          "LF 12: Planning and realising devices and systems"
+        ]
+      }
+    ],
+    "tipps": [
+      "Name the assembly, the task and the instrument: “Populated the SMD board, checked solder joints under the microscope” says more than “did a board”. Real measured values belong in the test record, not in the log.",
+      "Write down how you narrowed a fault down (supply, clock, solder joint, software). Troubleshooting shows your method better than the result does.",
+      "Keep production, testing, programming and maintenance apart. For part 2 of the final exam you need evidence from all areas.",
+      "The in-company project in the last year is exam material. Record those weeks in particular detail: planning, implementation, testing."
+    ],
+    "fehler": [
+      "Writing only “soldered assemblies” every week without saying which assembly, which process and which test followed.",
+      "Entering work on devices carrying mains voltage as if you had done it alone when it was supervised.",
+      "Leaving out school blocks because there was no company work that week."
+    ]
+  }
+}

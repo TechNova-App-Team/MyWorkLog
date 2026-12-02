@@ -1,0 +1,288 @@
+{
+  "id": "kaufmann-it-systemmanagement",
+  "stand": "2026-12-02",
+  "de": {
+    "beruf": "Kaufmann/Kauffrau für IT-System-Management",
+    "kurz": "Kaufmann für IT-System-Management",
+    "kammer": "IHK",
+    "dauer": "3 Jahre",
+    "verordnung": "Verordnung über die Berufsausbildung zum Kaufmann für IT-System-Management und zur Kauffrau für IT-System-Management (ITSManKflAusbV), 2020",
+    "intro": "Im Berichtsheft als Kaufmann für IT-System-Management stehen Beratung, Beschaffung, Angebote und Projekte rund um IT-Systeme: Du vermittelst zwischen Technik und Kaufmännischem. Im ersten Jahr geht es um Kundenanfragen, Arbeitsplätze und Support, im zweiten um Beschaffung, Beratung und Vertrieb, im dritten um Kalkulation, Controlling und Kundenprojekte. Die Beispiele zeigen je Ausbildungsjahr Wochen aus dem Betrieb und der Berufsschule.",
+    "lernfelderQuelle": "KMK-Rahmenlehrplan Kaufmann/Kauffrau für IT-System-Management, Beschluss vom 13.12.2019 (Lernfelder 1 bis 5 gemeinsam mit den IT-Berufen)",
+    "lernfelder": [
+      { "nr": "1", "titel": "Das Unternehmen und die eigene Rolle im Betrieb beschreiben" },
+      { "nr": "2", "titel": "Arbeitsplätze nach Kundenwunsch ausstatten" },
+      { "nr": "3", "titel": "Clients in Netzwerke einbinden" },
+      { "nr": "4", "titel": "Schutzbedarfsanalyse im eigenen Arbeitsbereich durchführen" },
+      { "nr": "5", "titel": "Software zur Verwaltung von Daten anpassen" },
+      { "nr": "6", "titel": "Serviceanfragen bearbeiten" },
+      { "nr": "7", "titel": "Softwareprojekte durchführen" },
+      { "nr": "8", "titel": "Beschaffungsprozesse durchführen" },
+      { "nr": "9", "titel": "Netzwerkbasierte IT-Lösungen umsetzen" },
+      { "nr": "10", "titel": "Wertschöpfungsprozesse erfolgsorientiert steuern" },
+      { "nr": "11", "titel": "Absatzmarketing-Maßnahmen planen und bewerten" },
+      { "nr": "12", "titel": "Absatzprozesse durchführen und überwachen" },
+      { "nr": "13", "titel": "Netzwerkinfrastruktur planen und kalkulieren" }
+    ],
+    "wochen": [
+      {
+        "jahr": 1,
+        "titel": "Kundenanfragen und Arbeitsplatz-Ausstattung",
+        "bereich": "Service und Vertrieb",
+        "betrieb": [
+          { "text": "Kundenanfragen im Ticketsystem aufgenommen, kategorisiert und an die Technik weitergegeben", "std": 10 },
+          { "text": "Ausstattungswunsch eines Kunden (zehn Büroarbeitsplätze) geklärt und Rückfragen zusammengestellt", "std": 8 },
+          { "text": "Hardwareoptionen mit Preisen in einer Vergleichstabelle gegenübergestellt", "std": 8 },
+          { "text": "Kundenstammdaten im Warenwirtschaftssystem aktualisiert", "std": 4 }
+        ],
+        "unterweisung": [
+          "Einführung in das Ticketsystem und die Servicezeiten (SLA)",
+          "Unterweisung Datenschutz: Umgang mit Kundendaten"
+        ],
+        "schule": [
+          "LF 1: Aufbau, Leistungen und Geschäftsprozesse des Ausbildungsbetriebs",
+          "LF 2: Arbeitsplätze nach Kundenwunsch ausstatten"
+        ]
+      },
+      {
+        "jahr": 1,
+        "titel": "Support und Kundenkommunikation",
+        "bereich": "Kundenservice",
+        "betrieb": [
+          { "text": "Störungsmeldungen telefonisch und per Mail aufgenommen, Dringlichkeit eingeschätzt und Rückruf vereinbart", "std": 12 },
+          { "text": "Standardfälle (Passwort-Reset, Druckerzuordnung) mit Anleitung selbst gelöst", "std": 8 },
+          { "text": "Antwortvorlagen für häufige Anfragen im Wiki überarbeitet", "std": 6 },
+          { "text": "Kundenzufriedenheit nach abgeschlossenen Tickets abgefragt und ausgewertet", "std": 4 }
+        ],
+        "unterweisung": [
+          "Gesprächsleitfaden für Kundentelefonate"
+        ],
+        "schule": [
+          "LF 6: Serviceanfragen bearbeiten, Priorisierung und Eskalation"
+        ]
+      },
+      {
+        "jahr": 2,
+        "titel": "Beschaffung von Hard- und Software",
+        "bereich": "Einkauf",
+        "betrieb": [
+          { "text": "Bedarfsmeldung für 15 Notebooks geprüft und drei Lieferanten um Angebote gebeten", "std": 8 },
+          { "text": "Angebote verglichen: Preis, Lieferzeit, Garantie, Zahlungsbedingungen", "std": 10 },
+          { "text": "Bestellung ausgelöst und Wareneingang mit dem Lieferschein abgeglichen", "std": 8 },
+          { "text": "Lizenzen für die Software im Lizenzverzeichnis erfasst", "std": 6 },
+          { "text": "Rechnung geprüft und zur Freigabe weitergegeben", "std": 4 }
+        ],
+        "unterweisung": [
+          "Einweisung in die Einkaufsrichtlinie (Freigabegrenzen, Vier-Augen-Prinzip)"
+        ],
+        "schule": [
+          "LF 8: Beschaffungsprozesse durchführen, Angebotsvergleich und Bezugsquellen"
+        ]
+      },
+      {
+        "jahr": 2,
+        "titel": "Kundenberatung und Angebot",
+        "bereich": "Vertrieb",
+        "betrieb": [
+          { "text": "Beratungsgespräch mit einem Kunden vorbereitet und den Bedarf an Datensicherung und Serverlösung abgefragt", "std": 10 },
+          { "text": "Angebot mit Hardware, Lizenzen und Dienstleistung kalkuliert und mit dem Vertriebsleiter abgestimmt", "std": 14 },
+          { "text": "Angebot im CRM-System erfasst und Nachfasstermin eingetragen", "std": 4 },
+          { "text": "Konditionen im Vertragsentwurf mit der Technik abgeglichen", "std": 6 }
+        ],
+        "unterweisung": [
+          "Schulung zu Vertragsarten (Kauf, Miete, Wartung) und Haftung"
+        ],
+        "schule": [
+          "LF 12: Absatzprozesse durchführen und überwachen, Angebot und Vertrag",
+          "LF 11: Absatzmarketing-Maßnahmen planen und bewerten"
+        ]
+      },
+      {
+        "jahr": 3,
+        "titel": "Netzwerkprojekt kalkulieren",
+        "bereich": "Projektgeschäft",
+        "betrieb": [
+          { "text": "Anforderungen eines Kunden an ein neues Netz (Standorte, Arbeitsplätze, WLAN) aufgenommen", "std": 8 },
+          { "text": "Mit der Technik eine Stückliste für Switches, Access Points und Verkabelung erstellt", "std": 8 },
+          { "text": "Projektkosten kalkuliert: Material, Arbeitszeit, Zuschläge, Preis- und Margenübersicht", "std": 14 },
+          { "text": "Zeitplan mit Meilensteinen für die Umsetzung abgestimmt", "std": 6 }
+        ],
+        "unterweisung": [
+          "Gespräch mit dem Ausbilder zum Projektantrag für die Abschlussprüfung"
+        ],
+        "schule": [
+          "LF 13: Netzwerkinfrastruktur planen und kalkulieren",
+          "LF 9: Netzwerkbasierte IT-Lösungen umsetzen"
+        ]
+      },
+      {
+        "jahr": 3,
+        "titel": "Controlling und Projektauswertung",
+        "bereich": "Controlling",
+        "betrieb": [
+          { "text": "Monatsumsatz je Produktgruppe aus dem Warenwirtschaftssystem ausgewertet", "std": 8 },
+          { "text": "Deckungsbeitrag für drei abgeschlossene Aufträge berechnet und mit der Planung verglichen", "std": 10 },
+          { "text": "Abweichungen bei einem Projekt (Mehraufwand im Support) mit dem Projektleiter besprochen", "std": 6 },
+          { "text": "Auswertung für die Teamrunde als Übersicht aufbereitet", "std": 6 },
+          { "text": "Dokumentation für das Abschlussprojekt weitergeführt", "std": 4 }
+        ],
+        "unterweisung": [
+          "Gespräch mit dem Ausbilder zum Ablauf der Abschlussprüfung Teil 2"
+        ],
+        "schule": [
+          "LF 10: Wertschöpfungsprozesse erfolgsorientiert steuern, Kosten und Erfolg"
+        ]
+      }
+    ],
+    "tipps": [
+      "Nenn Kunde oder Abteilung, Vorgang und Ergebnis: „Angebot über 15 Notebooks kalkuliert und im CRM erfasst“ sagt mehr als „Angebot gemacht“. Keine echten Kundennamen und Preise ins Heft.",
+      "Halte Technik und Kaufmännisches auseinander: Was du beraten, kalkuliert, beschafft oder verhandelt hast, gehört klar benannt. Genau diese Verbindung ist der Kern des Berufs.",
+      "Schreib auf, welche Unterlagen du erstellt hast (Vergleichstabelle, Angebot, Stückliste, Kalkulation). Für Teil 2 der Abschlussprüfung brauchst du Belege aus Beratung, Beschaffung und Vertrieb.",
+      "Plane vor dem dritten Jahr Wochen ein, in denen du den Projektantrag für die Abschlussprüfung vorbereitest, und halte sie im Heft fest."
+    ],
+    "fehler": [
+      "Jede Woche „Büroarbeiten“ oder „Kundenbetreuung“ ohne Angabe, welcher Vorgang und welches Ergebnis dahinterstand.",
+      "Berufsschulthemen und Betriebstätigkeit vermischen: Die Berufsschule gehört in ihren eigenen Block.",
+      "Vertrauliche Angaben wie Kundennamen, Preise oder Zugangsdaten im Wortlaut ins Heft schreiben."
+    ]
+  },
+  "en": {
+    "beruf": "IT systems management clerk (Kaufmann/Kauffrau für IT-System-Management)",
+    "kurz": "IT systems management clerk",
+    "kammer": "IHK",
+    "dauer": "3 years",
+    "verordnung": "Training regulation for IT systems management clerks (ITSManKflAusbV), 2020",
+    "intro": "The training log of an IT systems management clerk covers advice, procurement, quotes and projects around IT systems: you mediate between technology and the commercial side. The first year is about customer enquiries, workstations and support, the second about procurement, consulting and sales, the third about costing, controlling and customer projects. The examples show weeks from the company and the vocational school in each year of training.",
+    "lernfelderQuelle": "KMK framework curriculum for IT systems management clerks, resolution of 13 Dec 2019 (learning fields 1 to 5 shared with the IT occupations)",
+    "lernfelder": [
+      { "nr": "1", "titel": "Describing the company and your own role in it" },
+      { "nr": "2", "titel": "Equipping workstations to customer requirements" },
+      { "nr": "3", "titel": "Integrating clients into networks" },
+      { "nr": "4", "titel": "Carrying out a protection-needs analysis in your own area" },
+      { "nr": "5", "titel": "Adapting software for data management" },
+      { "nr": "6", "titel": "Handling service requests" },
+      { "nr": "7", "titel": "Carrying out software projects" },
+      { "nr": "8", "titel": "Carrying out procurement processes" },
+      { "nr": "9", "titel": "Implementing network-based IT solutions" },
+      { "nr": "10", "titel": "Steering value-creation processes for success" },
+      { "nr": "11", "titel": "Planning and evaluating sales marketing measures" },
+      { "nr": "12", "titel": "Carrying out and monitoring sales processes" },
+      { "nr": "13", "titel": "Planning and costing a network infrastructure" }
+    ],
+    "wochen": [
+      {
+        "titel": "Customer enquiries and workstation equipment",
+        "bereich": "Service and sales",
+        "betrieb": [
+          "Logged customer enquiries in the ticket system, categorised them and passed them on to the technical team",
+          "Clarified a customer’s equipment request (ten office workstations) and compiled follow-up questions",
+          "Compared hardware options with prices in a comparison table",
+          "Updated customer master data in the merchandise management system"
+        ],
+        "unterweisung": [
+          "Introduction to the ticket system and service times (SLA)",
+          "Briefing on data protection: handling customer data"
+        ],
+        "schule": [
+          "LF 1: Structure, services and business processes of the training company",
+          "LF 2: Equipping workstations to customer requirements"
+        ]
+      },
+      {
+        "titel": "Support and customer communication",
+        "bereich": "Customer service",
+        "betrieb": [
+          "Took fault reports by phone and email, assessed urgency and agreed a call-back",
+          "Solved standard cases (password reset, printer assignment) myself using a guide",
+          "Revised reply templates for frequent enquiries in the wiki",
+          "Surveyed customer satisfaction after closed tickets and evaluated the answers"
+        ],
+        "unterweisung": [
+          "Guideline for customer phone calls"
+        ],
+        "schule": [
+          "LF 6: Handling service requests, prioritising and escalating"
+        ]
+      },
+      {
+        "titel": "Procuring hardware and software",
+        "bereich": "Purchasing",
+        "betrieb": [
+          "Checked a requirement for 15 notebooks and asked three suppliers for quotes",
+          "Compared the quotes: price, delivery time, warranty, payment terms",
+          "Placed the order and matched the goods received against the delivery note",
+          "Recorded the software licences in the licence register",
+          "Checked the invoice and passed it on for approval"
+        ],
+        "unterweisung": [
+          "Introduction to the purchasing policy (approval limits, four-eyes principle)"
+        ],
+        "schule": [
+          "LF 8: Carrying out procurement processes, comparing quotes and sources of supply"
+        ]
+      },
+      {
+        "titel": "Customer consulting and quotation",
+        "bereich": "Sales",
+        "betrieb": [
+          "Prepared a consulting meeting with a customer and asked about backup and server needs",
+          "Costed a quote with hardware, licences and services and agreed it with the head of sales",
+          "Entered the quote in the CRM system and set a follow-up date",
+          "Matched the terms in the draft contract with the technical team"
+        ],
+        "unterweisung": [
+          "Training on contract types (purchase, rental, maintenance) and liability"
+        ],
+        "schule": [
+          "LF 12: Carrying out and monitoring sales processes, quote and contract",
+          "LF 11: Planning and evaluating sales marketing measures"
+        ]
+      },
+      {
+        "titel": "Costing a network project",
+        "bereich": "Project business",
+        "betrieb": [
+          "Recorded a customer’s requirements for a new network (sites, workstations, Wi-Fi)",
+          "Drew up a bill of materials for switches, access points and cabling with the technical team",
+          "Costed the project: material, working time, surcharges, price and margin overview",
+          "Agreed a schedule with milestones for the implementation"
+        ],
+        "unterweisung": [
+          "Talk with my trainer about the project proposal for the final exam"
+        ],
+        "schule": [
+          "LF 13: Planning and costing a network infrastructure",
+          "LF 9: Implementing network-based IT solutions"
+        ]
+      },
+      {
+        "titel": "Controlling and project review",
+        "bereich": "Controlling",
+        "betrieb": [
+          "Evaluated monthly revenue per product group from the merchandise management system",
+          "Calculated the contribution margin for three completed orders and compared it with the plan",
+          "Discussed deviations on one project (extra support effort) with the project manager",
+          "Prepared the evaluation as an overview for the team meeting",
+          "Continued the documentation for the final project"
+        ],
+        "unterweisung": [
+          "Talk with my trainer about the procedure of the final exam part 2"
+        ],
+        "schule": [
+          "LF 10: Steering value-creation processes for success, costs and results"
+        ]
+      }
+    ],
+    "tipps": [
+      "Name the customer or department, the task and the result: “Costed a quote for 15 notebooks and entered it in the CRM” says more than “did a quote”. No real customer names or prices in the log.",
+      "Keep technology and commercial work apart: say what you advised on, costed, procured or negotiated. That link is the core of the occupation.",
+      "Note which documents you produced (comparison table, quote, bill of materials, costing). For part 2 of the final exam you need evidence from consulting, procurement and sales.",
+      "Before the third year, plan weeks in which you prepare the project proposal for the final exam, and record them in the log."
+    ],
+    "fehler": [
+      "Writing “office work” or “customer care” every week without saying which task and which result was behind it.",
+      "Mixing school topics and company work: vocational school belongs in its own block.",
+      "Writing confidential details such as customer names, prices or credentials into the log word for word."
+    ]
+  }
+}
