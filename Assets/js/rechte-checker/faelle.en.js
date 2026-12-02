@@ -1322,8 +1322,8 @@ Kind regards
             verdictShort: 'The first examination is mandatory — no certificate, no employment!',
             verdictDetail: 'Young people may only be employed if they have been medically examined before starting employment (first examination, § 32 JArbSchG). After one year of employment: a follow-up examination (§ 33). The examinations are free of charge (certificate reimbursement via the federal state). The employer MUST have the certificate — otherwise there is an employment ban. Violations are an administrative offence (§ 58 JArbSchG).',
             laws: [
-                { title: '§ 32 JArbSchG – First examination', text: 'A young person may only be employed in the first twelve months after the start of the training or employment if they have been examined by a doctor within the last fourteen months before the start of employment and the employer holds a certificate issued by that doctor.' },
-                { title: '§ 33 JArbSchG – First follow-up examination', text: 'After the end of the first year of employment, the employer may only continue to employ the young person if the young person has undergone a follow-up examination within the last three months.' }
+                { title: '§ 32 (1) JArbSchG – First examination', text: 'A young person entering working life may only be employed if they have been examined by a doctor within the last fourteen months (first examination) and the employer holds a certificate issued by that doctor.' },
+                { title: '§ 33 JArbSchG – First follow-up examination', text: 'One year after the start of the first employment, the employer must obtain a certificate from a doctor that the young person has had a follow-up examination; it may not be more than three months old. After 14 months the young person may not continue to be employed as long as the certificate has not been submitted (para. 3).' }
             ],
             tips: [
                 'The examination is free of charge at the family doctor or the company doctor.',
@@ -3095,6 +3095,171 @@ Kind regards
 [Your name]`
             }
         },
+        'jugendarbeitsschutzgesetz-ueberblick': {
+            title: '"The Youth Employment Protection Act? That does not apply here."',
+            desc: 'The Youth Employment Protection Act at a glance: working hours, breaks, rest, vocational school, leave and medical check for everyone under 18.',
+            verdictShort: 'Wrong: it applies until your 18th birthday, at work and in training.',
+            verdictDetail: '**Who it protects:** everyone **under 18** who works in vocational training, as an employee or in a similar arrangement such as an internship (§ 1 JArbSchG). For trainees it applies **in addition** to the Vocational Training Act (§ 15 (3) BBiG). On your 18th birthday you move to the Working Time Act. **Working time:** at most **8 hours a day and 40 a week** (§ 8). If fewer than 8 hours are planned on some days, 8.5 hours are allowed on the other days of that week. The shift length including breaks must not exceed **10 hours**, or 11 in restaurants, farming and on construction and assembly sites (§ 12). **Breaks:** 30 minutes for more than 4.5 up to 6 hours of work, **60 minutes** for more than 6 hours. They must be fixed in advance, last at least 15 minutes, start no earlier than one hour after the start and end no later than one hour before the end of work, and you must not work more than 4.5 hours in a row without a break (§ 11). **Between two working days** there must be **12 hours of rest** (§ 13). You may only be employed **between 6 am and 8 pm** (§ 14), with exceptions for those over 16, for example in restaurants until 10 pm or in bakeries from 5 am. The **five-day week** applies (§ 15); **Saturdays, Sundays and public holidays** are generally off, except in the sectors listed in the law (§§ 16 to 18). **Vocational school:** you must not work before classes that start before 9 am. A school day with more than five lessons of 45 minutes, once a week, and a block week with at least 25 hours on five days are free of work. School time counts as working time, without any pay deduction (§ 9). **Leave:** at least **30 working days** if you are not yet 16 at the start of the calendar year, **27** if not yet 17, **25** if not yet 18 (§ 19). Working days here means Monday to Saturday, so for a five-day week you multiply by five sixths. **Health:** before you start you need the medical **initial examination** (not older than 14 months, § 32) and after one year the **follow-up examination** (§ 33). You must be released for it with pay (§ 43), and the state bears the costs (§ 44). On top of that there are bans on dangerous work (§ 22), piecework (§ 23) and alcohol and tobacco (§ 31), and safety instruction at least every six months (§ 29). **Deviations** are only possible through a **collective agreement** (§ 21a) or in real emergencies (§ 21): then up to 9 hours a day and 44 a week are possible, but only 40 on average over two months. Violations are administrative offences (§ 58). The supervisory authority of your state is responsible, usually the trade supervisory office or occupational safety office (§ 51).',
+            laws: [
+                { title: '§ 1 (1) JArbSchG – Who is protected', text: 'This Act applies to the employment of persons under 18 years of age 1. in vocational training, 2. as employees or home workers, 3. in other services similar to the work of employees or home workers, 4. in a training relationship similar to vocational training.' },
+                { title: '§ 8 (1) JArbSchG – Working time', text: 'Young persons may not be employed for more than eight hours a day and not more than 40 hours a week.' },
+                { title: '§ 9 (1) JArbSchG – Vocational school', text: 'The employer must release the young person to attend vocational school. The employer may not employ the young person 1. before classes that begin before 9 am, 2. on a school day with more than five lessons of at least 45 minutes each, once a week, 3. in school weeks with scheduled block classes of at least 25 hours on at least five days.' },
+                { title: '§ 11 (1) JArbSchG – Rest breaks', text: 'Young persons must be given rest breaks of reasonable length fixed in advance. The breaks must be at least 30 minutes for more than four and a half up to six hours of work, 60 minutes for more than six hours of work. Only an interruption of work of at least 15 minutes counts as a rest break.' },
+                { title: '§ 13 JArbSchG – Daily rest', text: 'After the end of daily working time, young persons may not be employed before an uninterrupted rest period of at least 12 hours has passed.' },
+                { title: '§ 14 (1) JArbSchG – Night rest', text: 'Young persons may only be employed between 6 am and 8 pm.' },
+                { title: '§ 15 JArbSchG – Five-day week', text: 'Young persons may only be employed on five days a week. The two weekly rest days should follow each other where possible.' },
+                { title: '§ 19 (2) JArbSchG – Leave', text: 'Annual leave is at least 30 working days if the young person is not yet 16 at the start of the calendar year, at least 27 working days if not yet 17, at least 25 working days if not yet 18.' },
+                { title: '§ 32 (1) JArbSchG – Initial examination', text: 'A young person entering working life may only be employed if they were examined by a doctor within the last fourteen months (initial examination) and the employer holds a certificate issued by that doctor.' }
+            ],
+            tips: [
+                'What counts is your age on the day of work. For leave, only your age on 1 January of the year matters.',
+                'Write down start, end and breaks every day. In a dispute, what you can prove is what counts.',
+                'The company must display the Act and the address of the supervisory authority or make them available digitally (§ 47 JArbSchG). From three young employees it must also publish working hours and breaks (§ 48).',
+                'Not every exception applies to your company. Ask whether a collective agreement allows different hours, and ask to see the provision.',
+                'In a dispute the youth representation, works council, the training advisers of your chamber or the state supervisory authority can help. The chamber is informed of serious violations anyway (§ 53 JArbSchG).',
+                'More on the individual points in the Rights Checker under overtime, breaks, night work, weekends, rest periods, public holidays, length of leave, vocational school and medical examination.'
+            ],
+            email: {
+                subject: 'My schedule and the Youth Employment Protection Act — request for review',
+                body: `Dear [Name of trainer],
+
+I was born on [date of birth] and am therefore a young person within the meaning of the Youth Employment Protection Act (JArbSchG) until [date of 18th birthday].
+
+In my schedule for [period] I noticed that [issue, e.g. 9 hours are planned on Tuesday / the break is missing / work on Saturday is planned]. In particular the following applies to me: at most 8 hours a day and 40 hours a week (§ 8 JArbSchG), rest breaks of at least 30 or 60 minutes (§ 11 JArbSchG), at least 12 hours of rest between two working days (§ 13 JArbSchG) and the five-day week (§ 15 JArbSchG).
+
+Please adjust the schedule accordingly and send me a short reply by [date + 2 weeks].
+
+[If applicable: I would also like confirmation that my medical certificate under § 32 JArbSchG is on file and when the follow-up examination under § 33 JArbSchG is due.]
+
+Kind regards
+[Your name]`
+            }
+        },
+        'berufsbildungsgesetz-ueberblick': {
+            title: '"The Vocational Training Act? Nobody here cares about that."',
+            desc: 'The BBiG as a guide: which section covers the contract, pay, probation, termination, exams and the suitability of the company?',
+            verdictShort: 'Wrong: the BBiG applies to every training contract and cannot be changed to your disadvantage.',
+            verdictDetail: '**The structure:** the Vocational Training Act (BBiG) governs in-company training. For skilled-trade occupations the rules on the training relationship apply as well, but suitability, register, shortening and exams are set out there in the Crafts Code (§ 3 (3) BBiG). Under 18 the Youth Employment Protection Act applies in addition (§ 15 (3) BBiG). **Where is what?** **§ 5:** the training regulation sets out what you are supposed to learn. **§ 7a:** part-time training. **§ 8:** shortening and extending training. **§ 10 and § 11:** the contract. The company must draw up the content **no later than before the start** in text form and hand it to you. Mandatory details include probation, pay, overtime compensation, leave and the conditions for termination. **§ 12:** contractual penalties, a fee for the training and an exclusion of damages are void. So is a commitment for the time after training, unless you agree in the **last six months** to stay on in an employment relationship afterwards. **§ 13 and § 14:** duties of you and of the company. They include free training materials and only tasks that serve the training. **§ 15:** release for vocational school and exams, credited to training time. **§ 16:** reference. **§ 17 to § 19:** pay. It must be appropriate, rise every year and be paid by the last working day of the month at the latest (§ 18 (2)). Extra hours must be paid or compensated with time off (§ 17 (7)), and if you are prevented through no fault of your own the company keeps paying for up to six weeks (§ 19). **§ 20:** probation of one to four months. **§ 21:** end of training. If you pass early, it ends when the result is announced, and if you fail it extends on request until the next exam, by one year at most. **§ 22 and § 23:** termination and damages. **§ 24:** if you keep working without a new agreement, a permanent employment relationship arises. **§ 25:** any agreement to your disadvantage is void. **§§ 27 to 33:** the company and the trainers must be suitable. **§§ 34 to 36:** the contract is entered in the chamber register, free of charge for you, and the company must apply for this without delay. **§ 37, § 43 to § 48:** exams. The final exam is free of charge for you, can be repeated twice and requires, among other things, your training record. **§ 76:** the chamber supervises the training and advises both sides. **§ 101:** violations by the company are administrative offences with fines of up to 5,000 euros. Where a rule is only found in a collective agreement or in the contract, it must **not be worse** than the law.',
+            laws: [
+                { title: '§ 10 (1) and (2) BBiG – Contract', text: 'Anyone who hires other persons for vocational training (trainers) must conclude a vocational training contract with the trainees. Unless the nature and purpose of the training contract or this Act provide otherwise, the legal provisions and principles applicable to employment contracts apply to it.' },
+                { title: '§ 11 (1) BBiG – Written record of the contract', text: 'Immediately after the training contract has been concluded, and at the latest before training begins, the training company must set down the essential content of the contract in text form in accordance with sentence 2.' },
+                { title: '§ 12 (2) BBiG – Void agreements', text: 'An agreement is void concerning 1. an obligation of trainees to pay compensation for the training, 2. contractual penalties, 3. the exclusion or limitation of claims for damages, 4. fixing the amount of damages as lump sums.' },
+                { title: '§ 15 (1) BBiG – Release from work', text: 'Training companies may not employ trainees before vocational school classes that begin before 9 am. They must release trainees 1. to attend vocational school classes, 2. on a school day with more than five lessons of at least 45 minutes each, once a week, 3. in school weeks with scheduled block classes of at least 25 hours on at least five days.' },
+                { title: '§ 17 (1) and (7) BBiG – Pay', text: 'Training companies must grant trainees appropriate pay. Pay rises as training progresses, at least every year. Employment beyond the agreed regular daily training time must be paid separately or compensated by corresponding time off.' },
+                { title: '§ 20 BBiG – Probation', text: 'The training relationship begins with the probation period. It must be at least one month and may be at most four months.' },
+                { title: '§ 21 (2) and (3) BBiG – End of training', text: 'If trainees pass the final exam before the end of the training period, the training relationship ends when the examination board announces the result. If trainees fail the final exam, the training relationship extends at their request until the next possible repeat exam, by one year at most.' },
+                { title: '§ 22 (1) and (2) BBiG – Termination', text: 'During probation the training relationship can be terminated at any time without observing a notice period. After probation it can only be terminated 1. for good cause without observing a notice period, 2. by trainees with four weeks notice if they give up the training or want to be trained for a different occupation.' },
+                { title: '§ 25 BBiG – Mandatory provisions', text: 'An agreement that deviates from the provisions of this part of the Act to the disadvantage of trainees is void.' }
+            ],
+            tips: [
+                'Get the text of the law for free at gesetze-im-internet.de (search: BBiG). Quoting a section carries more weight in a talk with the company than "I heard that".',
+                'Check your training contract against the mandatory details in § 11 BBiG. If probation, leave or overtime rules are missing, tell the company in writing.',
+                'If your contract says something worse than the law, it does not apply (§ 25 BBiG). You do not have to take it to court first: point it out to the company.',
+                'Your first contact for problems is the training advice service of your chamber of commerce or crafts (§ 76 BBiG, for skilled trades the Crafts Code).',
+                'The BBiG is not the whole story: pay, leave and working hours can be better under a collective agreement. Check what applies to your company.',
+                'For almost every section there is a case of its own in the Rights Checker, for example on pay, probation, termination, reference, exams, vocational school and training plan.'
+            ],
+            email: {
+                subject: 'My training contract and the Vocational Training Act — request for clarification',
+                body: `Dear [Name of trainer],
+
+While reviewing my training contract of [date] I noticed that [issue, e.g. a rule on overtime / on repayment of costs / on leave] is missing or deviates from the requirements of the Vocational Training Act (BBiG).
+
+Under § 11 (1) BBiG the essential content of the contract must be set down completely in text form. Under § 25 BBiG, agreements that are worse for me as a trainee than the law are void.
+
+Please let me know by [date + 2 weeks] how you intend to deal with this point and, if necessary, supplement the written record of the contract.
+
+[If applicable: A copy of this letter goes for information to the training advice service of my chamber.]
+
+Kind regards
+[Your name]`
+            }
+        },
+        'ferienjob-schueler-praktikum': {
+            title: '"Holiday job at 15? Sure, full time, all summer."',
+            desc: 'Holiday jobs, student jobs and school internships: how much may 13, 14, 15 and 16 year olds work, and where are the limits?',
+            verdictShort: 'It depends on age and compulsory schooling: almost nothing under 15, then fixed limits.',
+            verdictDetail: '**Under 15 (children):** work is **prohibited in principle** (§ 5 (1) JArbSchG). Exceptions: from **13** you may, with the **consent of your parents**, do light work suitable for you, at most **2 hours a day**, not between 6 pm and 8 am, and not before or during school classes (§ 5 (3)). The Child Labour Protection Ordinance lists what this can be: delivering newspapers and leaflets, help in the home and garden, errands, childcare, tutoring, pets, shopping (not alcohol or tobacco), harvest and animal care in farming, helping at sports events and helping at non-commercial events of clubs and associations (§ 2 KindArbSchV). You must not regularly carry more than 7.5 kg. **15 to 17, but still in compulsory full-time schooling:** legally you still count as a child (§ 2 (3)). A holiday job is allowed **only during school holidays and for at most four weeks per calendar year**, and then the rules for young persons apply: **8 hours a day, 40 a week**, breaks, five-day week, night rest (§ 5 (4) with §§ 8 to 31). How long compulsory full-time schooling lasts is set by each federal state, usually nine or ten school years. **No longer in compulsory full-time schooling, 15 to 17:** you are a young person with all rights under the Youth Employment Protection Act, without the four-week limit. So: 8 hours, 40 hours, 6 am to 8 pm, breaks, five-day week, leave. **Internship during school:** a work experience placement during compulsory schooling is allowed (§ 5 (2) no. 2). Only light, suitable tasks of up to **7 hours a day and 35 hours a week** are permitted, and the protective rules of §§ 9 to 46 apply accordingly. **Medical check:** the initial medical examination (§ 32 (1)) is not required for marginal employment or employment of no more than two months with light work (§ 32 (2)). **Pay:** the statutory **minimum wage does not apply** to persons under 18 without a completed vocational qualification (§ 22 (2) MiLoG). What you get is whatever you agree. **Violations:** the company commits an administrative offence (§ 58 JArbSchG), and the state supervisory authority can step in.',
+            laws: [
+                { title: '§ 2 JArbSchG – Child, young person', text: 'A child within the meaning of this Act is anyone who is not yet 15 years old. A young person is anyone who is 15 but not yet 18. The provisions applying to children apply to young persons who are subject to compulsory full-time schooling.' },
+                { title: '§ 5 (1) JArbSchG – Ban for children', text: 'The employment of children (§ 2 (1)) is prohibited.' },
+                { title: '§ 5 (3) JArbSchG – Children over 13', text: 'The ban in paragraph 1 does not apply to the employment of children over 13 years with the consent of the legal guardian, as long as the work is light and suitable for children. The children may not be employed for more than two hours a day, on family farms not more than three hours a day, not between 6 pm and 8 am, not before school classes and not during school classes.' },
+                { title: '§ 5 (4) JArbSchG – Holiday job', text: 'The ban in paragraph 1 does not apply to the employment of young persons (§ 2 (3)) during school holidays for at most four weeks per calendar year. §§ 8 to 31 apply accordingly to the employment.' },
+                { title: '§ 5 (2) JArbSchG – Work experience placement', text: 'The ban in paragraph 1 does not apply to the employment of children as part of a work experience placement during compulsory full-time schooling. § 7 sentence 1 no. 2 and §§ 9 to 46 apply accordingly to the employment.' },
+                { title: '§ 7 sentence 1 no. 2 JArbSchG – Light work', text: 'Children who are no longer subject to compulsory full-time schooling may, outside a vocational training relationship, only be employed with light and suitable work of up to seven hours a day and 35 hours a week.' },
+                { title: '§ 32 (2) JArbSchG – No initial examination', text: 'Paragraph 1 does not apply to marginal employment or employment lasting no longer than two months with light work from which no health disadvantages for the young person are to be feared.' },
+                { title: '§ 2 (1) KindArbSchV – Permitted work', text: 'Children over 13 years and young persons in compulsory full-time schooling may only be employed delivering newspapers, magazines, free papers and advertising leaflets, in private and farm households with household and garden work, errands, childcare, tutoring, pet care and shopping, on farms with harvest, field work, direct marketing and animal care, with assistance at sports events and with work at non-commercial events of churches, associations, clubs and parties, if the work is light and suitable for them.' },
+                { title: '§ 22 (2) MiLoG – Minimum wage', text: 'Persons within the meaning of § 2 (1) and (2) of the Youth Employment Protection Act without a completed vocational qualification are not employees within the meaning of this Act.' }
+            ],
+            tips: [
+                'First ask your school whether you are still in compulsory full-time schooling. It decides whether the four-week limit for holiday jobs applies to you.',
+                'Get working hours, breaks and pay in writing, ideally before the first day, and have your parents read it.',
+                'Write down start, end and breaks every day. More than 8 hours a day is off limits for young persons, and more than 2 hours for 13 and 14 year olds.',
+                'For a school internship the school clarifies with the company what you may do. Say so immediately if you are given work that seems dangerous.',
+                'In case of violations your parents, your school or the supervisory authority of your state (trade supervisory office or occupational safety office) can help.',
+                'If you want to start training afterwards: more on hours, breaks and leave under 18 is in the Rights Checker in the overview of the Youth Employment Protection Act, under side jobs and under overtime.'
+            ],
+            email: {
+                subject: 'My holiday job / internship — question about working hours and breaks',
+                body: `Dear [Name of contact person],
+
+I am looking forward to my [holiday job / internship] from [start] to [end]. I am [age] years old and [still / no longer] in compulsory full-time schooling.
+
+So that everything complies with the Youth Employment Protection Act (JArbSchG), please confirm the following: daily working hours from [time] to [time] (at most 8 hours, § 8 JArbSchG), breaks under § 11 JArbSchG, no work between 8 pm and 6 am (§ 14 JArbSchG) and work that is suitable for my age (§ 5 JArbSchG).
+
+[If under 15: My parents have consented to the employment (§ 5 (3) JArbSchG). I will send the consent separately.]
+
+Please send me the agreement on working hours and pay in writing by [date + 2 weeks].
+
+Kind regards
+[Your name]`
+            }
+        },
+        'ausbildungsbetrieb-wechseln': {
+            title: '"Switch company? Then you start from scratch."',
+            desc: 'You want to continue your training at another company. Which route is clean, and what do you take with you?',
+            verdictShort: 'You do not start from scratch, but the switch needs a clean route and new paperwork.',
+            verdictDetail: '**Legally**, when you switch within the same occupation, the old training relationship ends and a new one begins at the new company. Your training contract ties you to your current company, so a switch without its cooperation is not simply "quit and go". **The three routes:** **1. Termination agreement:** both sides end the training on a shared date. This is the usual, clean route, especially if the new company has already confirmed you. Only sign once the **new contract is in place**, and if you are under 18 your parents must sign too. **2. Termination during probation:** possible at any time without notice or reason (§ 22 (1) BBiG). **3. Termination after probation:** you can only terminate with **four weeks notice** if you **give up the training completely** or want to be trained for a **different occupation** (§ 22 (2) no. 2 BBiG). "Same occupation, different company" does **not** fall under this on the usual interpretation. What remains is **good cause**, for example if the company does not train you, seriously breaches its duties or bullies you. Then termination is possible without notice (no. 1), and if the company is responsible for the cause you can claim damages (§ 23 BBiG). A termination must always be **in writing**, and after probation **with reasons**. **What applies at the new company:** a new contract, which is entered in the chamber register (§ 36 (1) BBiG), and in principle it starts with a **new probation period** of one to four months (§ 20 BBiG). Whether and how your previous training time is credited is decided by the chamber, usually through a **shortening** on joint application (§ 8 (1) BBiG). Clarify this with the training advice service before switching. **What you take with you:** a **reference** (§ 16 BBiG), a **leave certificate** (§ 6 (2) BUrlG), your training records, and if you are **under 18** your **medical certificates** (§ 41 (2) JArbSchG), without which the new company may not employ you (§ 36 JArbSchG). Untaken leave is paid out (§ 7 (4) BUrlG). **Money:** pay ends with the last day. **Child benefit** continues from age 18 as long as you are in training, bridge no more than four months between two training stages or cannot continue for lack of a training place, until your 25th birthday (§ 32 (4) EStG). Contractual penalties or compensation for the training are void (§ 12 (2) BBiG), so the company cannot block your switch with a penalty payment.',
+            laws: [
+                { title: '§ 22 (1) and (2) BBiG – Termination', text: 'During probation the training relationship can be terminated at any time without observing a notice period. After probation it can only be terminated 1. for good cause without observing a notice period, 2. by trainees with four weeks notice if they give up the training or want to be trained for a different occupation.' },
+                { title: '§ 23 (1) BBiG – Damages', text: 'If the training relationship is ended early after probation, the training company or the trainee can demand compensation for the damage if the other party is responsible for the reason for the termination. This does not apply in the case of § 22 (2) no. 2.' },
+                { title: '§ 12 (2) BBiG – Void agreements', text: 'An agreement is void concerning 1. an obligation of trainees to pay compensation for the training, 2. contractual penalties, 3. the exclusion or limitation of claims for damages, 4. fixing the amount of damages as lump sums.' },
+                { title: '§ 20 BBiG – Probation', text: 'The training relationship begins with the probation period. It must be at least one month and may be at most four months.' },
+                { title: '§ 8 (1) BBiG – Shortening', text: 'On joint application of the trainee and the training company, the competent body must shorten the training period if it is expected that the training objective will be achieved in the shortened period.' },
+                { title: '§ 16 (1) BBiG – Reference', text: 'When the training relationship ends, the training company must issue the trainee a written reference.' },
+                { title: '§ 6 (2) BUrlG – Leave certificate', text: 'When the employment relationship ends, the employer must hand the employee a certificate of the leave granted or paid out in the current calendar year.' },
+                { title: '§ 36 JArbSchG – Change of employer', text: 'If the young person changes employer, the new employer may only employ them once the certificate of the initial examination (§ 32 (1)) and, if a year has passed since employment began, the certificate of the first follow-up examination (§ 33) are available.' },
+                { title: '§ 32 (4) EStG – Child benefit', text: 'A child who has turned 18 is taken into account if they have not yet turned 25 and are being trained for a profession, are in a transition period of at most four months between two training stages, or cannot begin or continue vocational training for lack of a training place.' }
+            ],
+            tips: [
+                'Find the new training place first and get the offer in writing. Only terminate or sign the termination agreement once the new contract is signed.',
+                'Call the training advice service of your chamber of commerce or crafts before switching. It tells you what is credited and what the new contract must contain.',
+                'Ask the current company in writing for a reference, a leave certificate and, if you are under 18, your medical certificates. Copy all your training records while you still have access.',
+                'For the time in between you can contact the career guidance of the employment agency. There is no duty to register as job-seeking during in-company training (§ 38 SGB III), but the advice helps with the search.',
+                'Tell your vocational school so that your class and schedule fit the new contract. Compulsory schooling continues depending on the federal state.',
+                'More on termination itself is in the Rights Checker under quitting yourself, termination agreement, protection against dismissal, reference, training costs and payout of leave.'
+            ],
+            email: {
+                subject: 'Request to end my training by mutual agreement on [date]',
+                body: `Dear [Name of trainer],
+
+I have the opportunity to continue my training as [occupation] from [date] at [name of new company]. I already have the new training contract.
+
+I therefore ask you for a termination agreement that ends the training relationship by mutual consent on [date]. My training progress so far should not be put at risk by this.
+
+At the end of the training relationship I would also like:
+1) my training reference (§ 16 BBiG),
+2) the certificate of leave granted or paid out (§ 6 (2) BUrlG) and payout of my remaining leave of [number] days (§ 7 (4) BUrlG),
+3) confirmation of my training time so far for the chamber.
+
+[If a minor: I also ask for my medical certificates under the Youth Employment Protection Act to be handed over (§ 41 (2) JArbSchG).]
+
+I am happy to talk about it. Please reply by [date + 2 weeks].
+
+Kind regards
+[Your name]`
+            }
+        },
     };
 
     // English keyword map (colloquial search terms → scenario ids).
@@ -3618,6 +3783,38 @@ Kind regards
         '22 bbig': ['kuendigungsschutz-azubi'],
         'when can the company terminate': ['kuendigungsschutz-azubi'],
         'trainee unfireable': ['kuendigungsschutz-azubi'],
+        'youth employment protection act': ['jugendarbeitsschutzgesetz-ueberblick'],
+        'jarbschg': ['jugendarbeitsschutzgesetz-ueberblick'],
+        'youth labour protection act': ['jugendarbeitsschutzgesetz-ueberblick'],
+        'working hours under 18': ['jugendarbeitsschutzgesetz-ueberblick'],
+        'working hours minors germany': ['jugendarbeitsschutzgesetz-ueberblick'],
+        'trainee under 18 rights': ['jugendarbeitsschutzgesetz-ueberblick'],
+        'break rules minors': ['jugendarbeitsschutzgesetz-ueberblick'],
+        'leave under 18 trainee': ['jugendarbeitsschutzgesetz-ueberblick'],
+        'vocational training act': ['berufsbildungsgesetz-ueberblick'],
+        'bbig': ['berufsbildungsgesetz-ueberblick'],
+        'german vocational training act': ['berufsbildungsgesetz-ueberblick'],
+        'bbig sections': ['berufsbildungsgesetz-ueberblick'],
+        'bbig overview': ['berufsbildungsgesetz-ueberblick'],
+        'bbig trainee': ['berufsbildungsgesetz-ueberblick'],
+        'bbig probation': ['berufsbildungsgesetz-ueberblick'],
+        'section 15 bbig': ['berufsbildungsgesetz-ueberblick'],
+        'section 21 bbig': ['berufsbildungsgesetz-ueberblick'],
+        'holiday job age': ['ferienjob-schueler-praktikum'],
+        'holiday job germany teenager': ['ferienjob-schueler-praktikum'],
+        'student job germany': ['ferienjob-schueler-praktikum'],
+        'working at 14 germany': ['ferienjob-schueler-praktikum'],
+        'working at 15 germany': ['ferienjob-schueler-praktikum'],
+        'minimum age to work germany': ['ferienjob-schueler-praktikum'],
+        'child labour law germany': ['ferienjob-schueler-praktikum'],
+        'school internship working hours': ['ferienjob-schueler-praktikum'],
+        'change training company': ['ausbildungsbetrieb-wechseln'],
+        'switch training company': ['ausbildungsbetrieb-wechseln'],
+        'change apprenticeship company': ['ausbildungsbetrieb-wechseln'],
+        'switch apprenticeship employer': ['ausbildungsbetrieb-wechseln'],
+        'continue apprenticeship at another company': ['ausbildungsbetrieb-wechseln'],
+        'quit apprenticeship consequences': ['ausbildungsbetrieb-wechseln'],
+        'apprenticeship termination agreement new employer': ['ausbildungsbetrieb-wechseln'],
     };
 
     // Google titles, same keys as window.RC_SEO in faelle.js.
@@ -3738,6 +3935,10 @@ Kind regards
         'betriebsurlaub': 'Company shutdown as a trainee: can my boss set my leave?',
         'rechte-pflichten-ausbildung': 'Rights and duties in training (§ 13, § 14 BBiG)',
         'kuendigungsschutz-azubi': 'Dismissal protection in training: when can they fire you?',
+        'jugendarbeitsschutzgesetz-ueberblick': 'Youth Employment Protection Act: what applies under 18?',
+        'berufsbildungsgesetz-ueberblick': 'BBiG: which section applies to trainees, and for what?',
+        'ferienjob-schueler-praktikum': 'Holiday job and internship: from what age can you work?',
+        'ausbildungsbetrieb-wechseln': 'Change your training company: possible without quitting?',
     };
 
     window.RC_EN = {
@@ -3745,6 +3946,10 @@ Kind regards
         keywords: keywords,
         seo: seo,
         seoText: {
+            'ausbildungsbetrieb-wechseln': 'Switching within the same occupation: best by termination agreement with the new contract in hand (§ 22 BBiG). Probation, credit, reference, child benefit.',
+            'ferienjob-schueler-praktikum': 'Under 15 prohibited in principle, from 13 light work up to 2 hours. Holiday job from 15 for at most 4 weeks, 8 hours a day (§ 5 JArbSchG).',
+            'berufsbildungsgesetz-ueberblick': 'The BBiG as a guide: contract (§ 11), pay (§ 17), probation (§ 20), termination (§ 22), exams (§ 37). Which section applies to what?',
+            'jugendarbeitsschutzgesetz-ueberblick': 'Under 18: at most 8 hours a day and 40 a week, breaks, 12 hours of rest, 25 to 30 working days of leave (JArbSchG). Everything at a glance.',
             'kuendigungsschutz-azubi': 'In probation without a reason, afterwards only for good cause, in writing and with reasons (§ 22 BBiG). Plus special protection and how to fight back.',
             'rechte-pflichten-ausbildung': 'The trainee\'s duties (§ 13 BBiG) and the company\'s duties (§ 14 BBiG) at a glance: materials, training record, release, pay, reference.',
             'betriebsurlaub': 'Yes, but only for part of your holiday and with the works council. With no holiday left, the company still has to pay (§ 7 BUrlG, § 19 BBiG).',

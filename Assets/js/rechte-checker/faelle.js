@@ -2931,8 +2931,8 @@ Mit freundlichen Grüßen
         verdictShort: 'Erstuntersuchung ist Pflicht — ohne Bescheinigung keine Beschäftigung!',
         verdictDetail: 'Jugendliche dürfen nur beschäftigt werden, wenn sie **vor Beginn der Beschäftigung** ärztlich untersucht wurden (Erstuntersuchung, § 32 JArbSchG). Nach einem Jahr Beschäftigung: Nachuntersuchung (§ 33). Die Untersuchungen sind kostenfrei (Bescheinigungs-Erstattung über das Bundesland). Der Arbeitgeber MUSS die Bescheinigung vorliegen haben — sonst Beschäftigungsverbot. Verstöße sind eine Ordnungswidrigkeit (§ 58 JArbSchG).',
         laws: [
-            { title: '§ 32 JArbSchG – Erstuntersuchung', text: 'Ein Jugendlicher darf in den ersten zwölf Monaten nach Beginn der Berufsausbildung oder Beschäftigung nur beschäftigt werden, wenn er innerhalb der letzten vierzehn Monate vor Beginn der Beschäftigung von einem Arzt untersucht worden ist und dem Arbeitgeber eine von diesem Arzt ausgestellte Bescheinigung vorliegt.' },
-            { title: '§ 33 JArbSchG – Erste Nachuntersuchung', text: 'Nach Ablauf des ersten Beschäftigungsjahres darf der Arbeitgeber den Jugendlichen nur weiterbeschäftigen, wenn dieser sich innerhalb der letzten drei Monate hat nachuntersuchen lassen.' }
+            { title: '§ 32 Abs. 1 JArbSchG – Erstuntersuchung', text: 'Ein Jugendlicher, der in das Berufsleben eintritt, darf nur beschäftigt werden, wenn er innerhalb der letzten vierzehn Monate von einem Arzt untersucht worden ist (Erstuntersuchung) und dem Arbeitgeber eine von diesem Arzt ausgestellte Bescheinigung vorliegt.' },
+            { title: '§ 33 JArbSchG – Erste Nachuntersuchung', text: 'Ein Jahr nach Aufnahme der ersten Beschäftigung hat sich der Arbeitgeber die Bescheinigung eines Arztes darüber vorlegen zu lassen, dass der Jugendliche nachuntersucht worden ist; die Untersuchung darf nicht länger als drei Monate zurückliegen. Nach Ablauf von 14 Monaten darf der Jugendliche nicht weiterbeschäftigt werden, solange er die Bescheinigung nicht vorgelegt hat (Abs. 3).' }
         ],
         tips: [
             'Untersuchung kostenfrei beim Hausarzt oder beim Betriebsarzt.',
@@ -3696,6 +3696,191 @@ Mit freundlichen Grüßen
 [Dein Name]`
         }
     },
+    {
+        id: 'jugendarbeitsschutzgesetz-ueberblick',
+        cat: 'arbeitszeit',
+        title: '"Das Jugendarbeitsschutzgesetz? Das gilt bei uns nicht."',
+        desc: 'Das Jugendarbeitsschutzgesetz im Überblick: Arbeitszeit, Pausen, Ruhezeit, Berufsschule, Urlaub und Untersuchung für alle unter 18.',
+        law: '§ 1 JArbSchG / § 8 JArbSchG / § 19 JArbSchG',
+        severity: 2,
+        verdict: 'nein',
+        verdictShort: 'Falsch: Bis zum 18. Geburtstag gilt es immer, im Betrieb wie in der Ausbildung.',
+        verdictDetail: '**Wen es schützt:** alle, die **noch nicht 18** sind und in einer Berufsausbildung, als Arbeitnehmer oder in einem ähnlichen Verhältnis wie einem Praktikum arbeiten (§ 1 JArbSchG). Für Azubis gilt es **zusätzlich** zum Berufsbildungsgesetz (§ 15 Abs. 3 BBiG). Mit dem 18. Geburtstag wechselst du ins Arbeitszeitgesetz. **Arbeitszeit:** höchstens **8 Stunden am Tag und 40 in der Woche** (§ 8). Sind an einzelnen Tagen weniger als 8 Stunden geplant, sind an den übrigen Tagen derselben Woche 8,5 Stunden erlaubt. Die Schichtzeit samt Pausen darf **10 Stunden** nicht überschreiten, im Gaststättengewerbe, in der Landwirtschaft und auf Bau- und Montagestellen 11 (§ 12). **Pausen:** 30 Minuten bei mehr als 4,5 bis 6 Stunden Arbeit, **60 Minuten** bei mehr als 6 Stunden. Sie müssen im Voraus feststehen, mindestens 15 Minuten dauern, frühestens eine Stunde nach Beginn und spätestens eine Stunde vor Ende liegen, und länger als 4,5 Stunden am Stück darfst du nicht ohne Pause arbeiten (§ 11). **Zwischen zwei Arbeitstagen** müssen **12 Stunden Freizeit** liegen (§ 13). Beschäftigt werden darfst du nur **zwischen 6 und 20 Uhr** (§ 14), mit Ausnahmen für über 16-Jährige, etwa in Gaststätten bis 22 Uhr oder in Bäckereien ab 5 Uhr. Es gilt die **Fünf-Tage-Woche** (§ 15); **Samstag, Sonntag und Feiertage** sind grundsätzlich frei, außer in den im Gesetz genannten Branchen (§§ 16 bis 18). **Berufsschule:** Vor einem Unterricht, der vor 9 Uhr beginnt, darfst du nicht arbeiten. Ein Schultag mit mehr als fünf Stunden zu je 45 Minuten, einmal pro Woche, und eine Blockwoche mit mindestens 25 Stunden an fünf Tagen sind arbeitsfrei. Die Schulzeit zählt als Arbeitszeit, ohne Lohnabzug (§ 9). **Urlaub:** mindestens **30 Werktage**, wenn du zu Beginn des Kalenderjahres noch nicht 16 bist, **27**, wenn du noch nicht 17 bist, **25**, wenn du noch nicht 18 bist (§ 19). Werktage zählen Montag bis Samstag, bei einer Fünf-Tage-Woche rechnest du also mal fünf Sechstel. **Gesundheit:** Vor dem Start brauchst du die ärztliche **Erstuntersuchung** (nicht älter als 14 Monate, § 32) und nach einem Jahr die **Nachuntersuchung** (§ 33). Du bist dafür bezahlt freizustellen (§ 43), und das Land trägt die Kosten (§ 44). Dazu kommen Verbote für gefährliche Arbeiten (§ 22), Akkord (§ 23) sowie Alkohol und Tabak (§ 31), und eine Unterweisung mindestens halbjährlich (§ 29). **Abweichungen** gibt es nur über einen **Tarifvertrag** (§ 21a) oder in echten Notfällen (§ 21): Dann sind bis zu 9 Stunden am Tag und 44 in der Woche möglich, im Schnitt aber nur 40 über zwei Monate. Wer dagegen verstößt, begeht eine Ordnungswidrigkeit (§ 58). Zuständig ist die Aufsichtsbehörde deines Landes, meist Gewerbeaufsicht oder Arbeitsschutzamt (§ 51).',
+        laws: [
+            { title: '§ 1 Abs. 1 JArbSchG – Wer geschützt ist', text: 'Dieses Gesetz gilt für die Beschäftigung von Personen, die noch nicht 18 Jahre alt sind, 1. in der Berufsausbildung, 2. als Arbeitnehmer oder Heimarbeiter, 3. mit sonstigen Dienstleistungen, die der Arbeitsleistung von Arbeitnehmern oder Heimarbeitern ähnlich sind, 4. in einem der Berufsausbildung ähnlichen Ausbildungsverhältnis.' },
+            { title: '§ 8 Abs. 1 JArbSchG – Arbeitszeit', text: 'Jugendliche dürfen nicht mehr als acht Stunden täglich und nicht mehr als 40 Stunden wöchentlich beschäftigt werden.' },
+            { title: '§ 9 Abs. 1 JArbSchG – Berufsschule', text: 'Der Arbeitgeber hat den Jugendlichen für die Teilnahme am Berufsschulunterricht freizustellen. Er darf den Jugendlichen nicht beschäftigen 1. vor einem vor 9 Uhr beginnenden Unterricht, 2. an einem Berufsschultag mit mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten, einmal in der Woche, 3. in Berufsschulwochen mit einem planmäßigen Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen.' },
+            { title: '§ 11 Abs. 1 JArbSchG – Ruhepausen', text: 'Jugendlichen müssen im voraus feststehende Ruhepausen von angemessener Dauer gewährt werden. Die Ruhepausen müssen mindestens betragen 30 Minuten bei einer Arbeitszeit von mehr als viereinhalb bis zu sechs Stunden, 60 Minuten bei einer Arbeitszeit von mehr als sechs Stunden. Als Ruhepause gilt nur eine Arbeitsunterbrechung von mindestens 15 Minuten.' },
+            { title: '§ 13 JArbSchG – Tägliche Freizeit', text: 'Nach Beendigung der täglichen Arbeitszeit dürfen Jugendliche nicht vor Ablauf einer ununterbrochenen Freizeit von mindestens 12 Stunden beschäftigt werden.' },
+            { title: '§ 14 Abs. 1 JArbSchG – Nachtruhe', text: 'Jugendliche dürfen nur in der Zeit von 6 bis 20 Uhr beschäftigt werden.' },
+            { title: '§ 15 JArbSchG – Fünf-Tage-Woche', text: 'Jugendliche dürfen nur an fünf Tagen in der Woche beschäftigt werden. Die beiden wöchentlichen Ruhetage sollen nach Möglichkeit aufeinander folgen.' },
+            { title: '§ 19 Abs. 2 JArbSchG – Urlaub', text: 'Der Urlaub beträgt jährlich mindestens 30 Werktage, wenn der Jugendliche zu Beginn des Kalenderjahrs noch nicht 16 Jahre alt ist, mindestens 27 Werktage, wenn der Jugendliche zu Beginn des Kalenderjahrs noch nicht 17 Jahre alt ist, mindestens 25 Werktage, wenn der Jugendliche zu Beginn des Kalenderjahrs noch nicht 18 Jahre alt ist.' },
+            { title: '§ 32 Abs. 1 JArbSchG – Erstuntersuchung', text: 'Ein Jugendlicher, der in das Berufsleben eintritt, darf nur beschäftigt werden, wenn er innerhalb der letzten vierzehn Monate von einem Arzt untersucht worden ist (Erstuntersuchung) und dem Arbeitgeber eine von diesem Arzt ausgestellte Bescheinigung vorliegt.' }
+        ],
+        tips: [
+            'Entscheidend ist dein Alter am Tag der Arbeit. Beim Urlaub zählt nur dein Alter am 1. Januar des Jahres.',
+            'Schreib Beginn, Ende und Pausen jeden Tag auf. Wenn es zum Streit kommt, zählt, was du belegen kannst.',
+            'Der Betrieb muss das Gesetz und die Adresse der Aufsichtsbehörde im Betrieb auslegen oder digital bereitstellen (§ 47 JArbSchG). Ab drei Jugendlichen muss er außerdem Arbeitszeit und Pausen bekannt machen (§ 48).',
+            'Nicht jede Ausnahme gilt für deinen Betrieb. Frag nach, ob ein Tarifvertrag abweichende Zeiten erlaubt, und lass dir die Stelle zeigen.',
+            'Bei Streit helfen JAV, Betriebsrat, die Ausbildungsberatung deiner Kammer oder die Aufsichtsbehörde des Landes. Die Kammer wird bei schweren Verstößen ohnehin informiert (§ 53 JArbSchG).',
+            'Mehr zu den einzelnen Punkten findest du im Rechte-Checker unter Überstunden, Pause, Nachtarbeit, Wochenende, Ruhezeit, Feiertag, Urlaubsdauer, Berufsschule und Untersuchung.'
+        ],
+        email: {
+            subject: 'Mein Einsatzplan und das Jugendarbeitsschutzgesetz — Bitte um Prüfung',
+            body: `Sehr geehrte/r [Name des Ausbilders],
+
+ich bin am [Geburtsdatum] geboren und deshalb noch bis zum [Datum des 18. Geburtstags] Jugendlicher im Sinne des Jugendarbeitsschutzgesetzes (JArbSchG).
+
+In meinem Einsatzplan für [Zeitraum] ist mir aufgefallen, dass [Sachverhalt, z. B. am Dienstag 9 Stunden eingeplant sind / die Pause fehlt / ein Einsatz am Samstag vorgesehen ist]. Für mich gilt insbesondere: höchstens 8 Stunden täglich und 40 Stunden wöchentlich (§ 8 JArbSchG), Ruhepausen von mindestens 30 beziehungsweise 60 Minuten (§ 11 JArbSchG), mindestens 12 Stunden Freizeit zwischen zwei Arbeitstagen (§ 13 JArbSchG) und die Fünf-Tage-Woche (§ 15 JArbSchG).
+
+Ich bitte Sie, den Plan entsprechend anzupassen, und bitte um eine kurze Rückmeldung bis [Datum + 2 Wochen].
+
+[Falls zutreffend: Außerdem bitte ich um Bestätigung, dass meine ärztliche Bescheinigung nach § 32 JArbSchG vorliegt und wann die Nachuntersuchung nach § 33 JArbSchG fällig ist.]
+
+Mit freundlichen Grüßen
+[Dein Name]`
+        }
+    },
+    {
+        id: 'berufsbildungsgesetz-ueberblick',
+        cat: 'ausbildung',
+        title: '"Das Berufsbildungsgesetz? Interessiert hier keinen."',
+        desc: 'Das BBiG als Wegweiser: Welcher Paragraph regelt Vertrag, Vergütung, Probezeit, Kündigung, Prüfung und Eignung des Betriebs?',
+        law: '§ 10 BBiG / § 17 BBiG / § 22 BBiG',
+        severity: 2,
+        verdict: 'nein',
+        verdictShort: 'Falsch: Das BBiG gilt für jeden Ausbildungsvertrag und lässt sich nicht zu deinen Ungunsten ändern.',
+        verdictDetail: '**Der Aufbau:** Das Berufsbildungsgesetz (BBiG) regelt die betriebliche Ausbildung. Für Handwerksberufe gelten die Vorschriften zum Ausbildungsverhältnis ebenso, Eignung, Verzeichnis, Verkürzung und Prüfung stehen dort aber in der Handwerksordnung (§ 3 Abs. 3 BBiG). Unter 18 gilt zusätzlich das Jugendarbeitsschutzgesetz (§ 15 Abs. 3 BBiG). **Wo steht was?** **§ 5:** Die Ausbildungsordnung legt fest, was du lernen sollst. **§ 7a:** Ausbildung in Teilzeit. **§ 8:** Verkürzen und Verlängern der Ausbildung. **§ 10 und § 11:** Der Vertrag. Der Betrieb muss den Inhalt **spätestens vor Beginn** in Textform abfassen und dir aushändigen. Pflicht-Angaben sind unter anderem Probezeit, Vergütung, Überstundenausgleich, Urlaub und Kündigungsvoraussetzungen. **§ 12:** Nichtig sind Vertragsstrafen, eine Gebühr für die Ausbildung und ein Ausschluss von Schadensersatz. Auch eine Bindung für die Zeit nach der Ausbildung ist nichtig, außer du verpflichtest dich in den **letzten sechs Monaten**, danach in einem Arbeitsverhältnis zu bleiben. **§ 13 und § 14:** Pflichten von dir und vom Betrieb. Dazu gehören kostenlose Ausbildungsmittel und nur Aufgaben, die der Ausbildung dienen. **§ 15:** Freistellung für Berufsschule und Prüfungen, mit Anrechnung auf die Ausbildungszeit. **§ 16:** Zeugnis. **§ 17 bis § 19:** Vergütung. Sie muss angemessen sein, jährlich steigen und spätestens am letzten Arbeitstag des Monats kommen (§ 18 Abs. 2). Mehrarbeit ist zu vergüten oder durch Freizeit auszugleichen (§ 17 Abs. 7), und bei unverschuldeter Verhinderung zahlt der Betrieb bis zu sechs Wochen weiter (§ 19). **§ 20:** Probezeit von einem bis vier Monaten. **§ 21:** Ende der Ausbildung. Bestehst du früher, endet sie mit der Bekanntgabe des Ergebnisses, und bei Nichtbestehen verlängert sie sich auf Verlangen bis zur nächsten Prüfung, höchstens um ein Jahr. **§ 22 und § 23:** Kündigung und Schadensersatz. **§ 24:** Arbeitest du ohne neue Vereinbarung weiter, entsteht ein unbefristetes Arbeitsverhältnis. **§ 25:** Eine Abmachung zu deinen Ungunsten ist nichtig. **§§ 27 bis 33:** Der Betrieb und die Ausbilder müssen geeignet sein. **§§ 34 bis 36:** Der Vertrag wird bei der Kammer eingetragen, kostenlos für dich, und der Betrieb muss das unverzüglich beantragen. **§ 37, § 43 bis § 48:** Prüfungen. Die Abschlussprüfung ist für dich gebührenfrei, kann zweimal wiederholt werden und setzt unter anderem den Ausbildungsnachweis voraus. **§ 76:** Die Kammer überwacht die Ausbildung und berät beide Seiten. **§ 101:** Verstöße des Betriebs sind Ordnungswidrigkeiten mit Bußgeldern bis 5.000 Euro. Wo sich eine Regel nur im Tarifvertrag oder im Vertrag findet, gilt: Sie darf **nicht schlechter** sein als das Gesetz.',
+        laws: [
+            { title: '§ 10 Abs. 1 und 2 BBiG – Vertrag', text: 'Wer andere Personen zur Berufsausbildung einstellt (Ausbildende), hat mit den Auszubildenden einen Berufsausbildungsvertrag zu schließen. Auf den Berufsausbildungsvertrag sind, soweit sich aus seinem Wesen und Zweck und aus diesem Gesetz nichts anderes ergibt, die für den Arbeitsvertrag geltenden Rechtsvorschriften und Rechtsgrundsätze anzuwenden.' },
+            { title: '§ 11 Abs. 1 BBiG – Vertragsabfassung', text: 'Ausbildende haben unverzüglich nach Abschluss des Berufsausbildungsvertrages, spätestens vor Beginn der Berufsausbildung, den wesentlichen Inhalt des Vertrages gemäß Satz 2 in Textform abzufassen.' },
+            { title: '§ 12 Abs. 2 BBiG – Nichtige Vereinbarungen', text: 'Nichtig ist eine Vereinbarung über 1. die Verpflichtung Auszubildender, für die Berufsausbildung eine Entschädigung zu zahlen, 2. Vertragsstrafen, 3. den Ausschluss oder die Beschränkung von Schadensersatzansprüchen, 4. die Festsetzung der Höhe eines Schadensersatzes in Pauschbeträgen.' },
+            { title: '§ 15 Abs. 1 BBiG – Freistellung', text: 'Ausbildende dürfen Auszubildende vor einem vor 9 Uhr beginnenden Berufsschulunterricht nicht beschäftigen. Sie haben Auszubildende freizustellen 1. für die Teilnahme am Berufsschulunterricht, 2. an einem Berufsschultag mit mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten, einmal in der Woche, 3. in Berufsschulwochen mit einem planmäßigen Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen.' },
+            { title: '§ 17 Abs. 1 und 7 BBiG – Vergütung', text: 'Ausbildende haben Auszubildenden eine angemessene Vergütung zu gewähren. Die Vergütung steigt mit fortschreitender Berufsausbildung, mindestens jährlich, an. Eine über die vereinbarte regelmäßige tägliche Ausbildungszeit hinausgehende Beschäftigung ist besonders zu vergüten oder durch die Gewährung entsprechender Freizeit auszugleichen.' },
+            { title: '§ 20 BBiG – Probezeit', text: 'Das Berufsausbildungsverhältnis beginnt mit der Probezeit. Sie muss mindestens einen Monat und darf höchstens vier Monate betragen.' },
+            { title: '§ 21 Abs. 2 und 3 BBiG – Beendigung', text: 'Bestehen Auszubildende vor Ablauf der Ausbildungsdauer die Abschlussprüfung, so endet das Berufsausbildungsverhältnis mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss. Bestehen Auszubildende die Abschlussprüfung nicht, so verlängert sich das Berufsausbildungsverhältnis auf ihr Verlangen bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr.' },
+            { title: '§ 22 Abs. 1 und 2 BBiG – Kündigung', text: 'Während der Probezeit kann das Berufsausbildungsverhältnis jederzeit ohne Einhalten einer Kündigungsfrist gekündigt werden. Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden 1. aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist, 2. von Auszubildenden mit einer Kündigungsfrist von vier Wochen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.' },
+            { title: '§ 25 BBiG – Unabdingbarkeit', text: 'Eine Vereinbarung, die zuungunsten Auszubildender von den Vorschriften dieses Teils des Gesetzes abweicht, ist nichtig.' }
+        ],
+        tips: [
+            'Hol dir den Gesetzestext kostenlos auf gesetze-im-internet.de (Suche: BBiG). Ein Zitat mit Paragraph wirkt im Gespräch mit dem Betrieb besser als „ich habe gehört“.',
+            'Prüfe deinen Ausbildungsvertrag gegen die Pflicht-Angaben in § 11 BBiG: Fehlen Probezeit, Urlaub oder Überstundenregelung, sag es dem Betrieb schriftlich.',
+            'Steht im Vertrag etwas, das schlechter ist als das Gesetz, gilt es nicht (§ 25 BBiG). Das musst du nicht erst vor Gericht klären lassen: Weise den Betrieb darauf hin.',
+            'Erste Anlaufstelle bei Problemen ist die Ausbildungsberatung deiner IHK oder Handwerkskammer (§ 76 BBiG, im Handwerk die Handwerksordnung).',
+            'Mit dem BBiG allein ist es nicht getan: Gehalt, Urlaub und Arbeitszeit können im Tarifvertrag besser geregelt sein. Schau dort nach, was für deinen Betrieb gilt.',
+            'Zu fast jedem Paragraphen gibt es im Rechte-Checker einen eigenen Fall, zum Beispiel zu Vergütung, Probezeit, Kündigung, Zeugnis, Prüfung, Berufsschule und Ausbildungsplan.'
+        ],
+        email: {
+            subject: 'Mein Ausbildungsvertrag und das Berufsbildungsgesetz — Bitte um Klärung',
+            body: `Sehr geehrte/r [Name des Ausbilders],
+
+bei der Durchsicht meines Ausbildungsvertrags vom [Datum] ist mir aufgefallen, dass [Punkt, z. B. eine Regelung zu Überstunden / zur Rückzahlung von Kosten / zum Urlaub] fehlt oder von den Vorgaben des Berufsbildungsgesetzes (BBiG) abweicht.
+
+Nach § 11 Abs. 1 BBiG muss der wesentliche Inhalt des Vertrags vollständig in Textform festgehalten sein. Nach § 25 BBiG sind Abmachungen, die für mich als Auszubildende/n schlechter sind als das Gesetz, nichtig.
+
+Ich bitte Sie, mir bis zum [Datum + 2 Wochen] mitzuteilen, wie Sie diesen Punkt regeln möchten, und die Vertragsabfassung gegebenenfalls zu ergänzen.
+
+[Falls zutreffend: Eine Kopie dieses Schreibens geht zur Kenntnis an die Ausbildungsberatung meiner Kammer.]
+
+Mit freundlichen Grüßen
+[Dein Name]`
+        }
+    },
+    {
+        id: 'ferienjob-schueler-praktikum',
+        cat: 'arbeitszeit',
+        title: '"Ferienjob mit 15? Klar, Vollzeit, den ganzen Sommer."',
+        desc: 'Ferienjob, Schülerjob und Schulpraktikum: Wie viel dürfen 13-, 14-, 15- und 16-Jährige arbeiten, und wo liegen die Grenzen?',
+        law: '§ 5 JArbSchG / § 2 JArbSchG / § 7 JArbSchG',
+        severity: 2,
+        verdict: 'jein',
+        verdictShort: 'Es hängt vom Alter und von der Schulpflicht ab: unter 15 fast nichts, danach mit festen Grenzen.',
+        verdictDetail: '**Unter 15 (Kinder):** Arbeit ist **grundsätzlich verboten** (§ 5 Abs. 1 JArbSchG). Ausnahmen: Ab **13** darfst du mit **Einwilligung deiner Eltern** leichte, für dich geeignete Arbeiten machen, höchstens **2 Stunden am Tag**, nicht zwischen 18 und 8 Uhr, nicht vor und nicht während des Unterrichts (§ 5 Abs. 3). Welche Arbeiten das sein können, steht in der Kinderarbeitsschutzverordnung: Zeitungen und Prospekte austragen, Hilfe in Haushalt und Garten, Botengänge, Kinderbetreuung, Nachhilfe, Haustiere, Einkaufen (nicht Alkohol und Tabak), Ernte und Tierversorgung in der Landwirtschaft, Handreichungen beim Sport und Hilfe bei Vereinsaktionen (§ 2 KindArbSchV). Dabei darfst du regelmäßig nicht mehr als 7,5 kg tragen. **15 bis 17, aber noch vollzeitschulpflichtig:** Du giltst rechtlich noch als Kind (§ 2 Abs. 3). Ein Ferienjob ist **nur in den Schulferien und höchstens vier Wochen im Kalenderjahr** erlaubt, dann gelten die Regeln für Jugendliche: **8 Stunden am Tag, 40 in der Woche**, Pausen, Fünf-Tage-Woche, Nachtruhe (§ 5 Abs. 4 mit §§ 8 bis 31). Wie lange die Vollzeitschulpflicht dauert, regelt jedes Bundesland selbst, meist neun oder zehn Schuljahre. **Nicht mehr vollzeitschulpflichtig, 15 bis 17:** Du bist Jugendlicher mit allen Rechten aus dem Jugendarbeitsschutzgesetz, ohne die Vier-Wochen-Grenze. Also: 8 Stunden, 40 Stunden, 6 bis 20 Uhr, Pausen, Fünf-Tage-Woche, Urlaub. **Praktikum in der Schulzeit:** Ein Betriebspraktikum während der Vollzeitschulpflicht ist erlaubt (§ 5 Abs. 2 Nr. 2). Es dürfen nur leichte, geeignete Tätigkeiten bis zu **7 Stunden täglich und 35 Stunden wöchentlich** sein, und die Schutzregeln der §§ 9 bis 46 gelten sinngemäß. **Untersuchung:** Die ärztliche Erstuntersuchung (§ 32 Abs. 1) entfällt bei einer geringfügigen oder höchstens zwei Monate dauernden Beschäftigung mit leichten Arbeiten (§ 32 Abs. 2). **Lohn:** Der gesetzliche **Mindestlohn gilt nicht** für Personen unter 18 ohne abgeschlossene Berufsausbildung (§ 22 Abs. 2 MiLoG). Was du bekommst, steht in deiner Vereinbarung. **Wer dagegen verstößt:** Der Betrieb begeht eine Ordnungswidrigkeit (§ 58 JArbSchG), und die Aufsichtsbehörde des Landes kann einschreiten.',
+        laws: [
+            { title: '§ 2 JArbSchG – Kind, Jugendlicher', text: 'Kind im Sinne dieses Gesetzes ist, wer noch nicht 15 Jahre alt ist. Jugendlicher im Sinne dieses Gesetzes ist, wer 15, aber noch nicht 18 Jahre alt ist. Auf Jugendliche, die der Vollzeitschulpflicht unterliegen, finden die für Kinder geltenden Vorschriften Anwendung.' },
+            { title: '§ 5 Abs. 1 JArbSchG – Verbot für Kinder', text: 'Die Beschäftigung von Kindern (§ 2 Abs. 1) ist verboten.' },
+            { title: '§ 5 Abs. 3 JArbSchG – Kinder über 13', text: 'Das Verbot des Absatzes 1 gilt ferner nicht für die Beschäftigung von Kindern über 13 Jahre mit Einwilligung des Personensorgeberechtigten, soweit die Beschäftigung leicht und für Kinder geeignet ist. Die Kinder dürfen nicht mehr als zwei Stunden täglich, in landwirtschaftlichen Familienbetrieben nicht mehr als drei Stunden täglich, nicht zwischen 18 und 8 Uhr, nicht vor dem Schulunterricht und nicht während des Schulunterrichts beschäftigt werden.' },
+            { title: '§ 5 Abs. 4 JArbSchG – Ferienjob', text: 'Das Verbot des Absatzes 1 gilt ferner nicht für die Beschäftigung von Jugendlichen (§ 2 Abs. 3) während der Schulferien für höchstens vier Wochen im Kalenderjahr. Auf die Beschäftigung finden die §§ 8 bis 31 entsprechende Anwendung.' },
+            { title: '§ 5 Abs. 2 JArbSchG – Betriebspraktikum', text: 'Das Verbot des Absatzes 1 gilt nicht für die Beschäftigung von Kindern im Rahmen des Betriebspraktikums während der Vollzeitschulpflicht. Auf die Beschäftigung finden § 7 Satz 1 Nr. 2 und die §§ 9 bis 46 entsprechende Anwendung.' },
+            { title: '§ 7 Satz 1 Nr. 2 JArbSchG – Leichte Tätigkeiten', text: 'Kinder, die der Vollzeitschulpflicht nicht mehr unterliegen, dürfen außerhalb eines Berufsausbildungsverhältnisses nur mit leichten und für sie geeigneten Tätigkeiten bis zu sieben Stunden täglich und 35 Stunden wöchentlich beschäftigt werden.' },
+            { title: '§ 32 Abs. 2 JArbSchG – Keine Erstuntersuchung', text: 'Absatz 1 gilt nicht für eine nur geringfügige oder eine nicht länger als zwei Monate dauernde Beschäftigung mit leichten Arbeiten, von denen keine gesundheitlichen Nachteile für den Jugendlichen zu befürchten sind.' },
+            { title: '§ 2 Abs. 1 KindArbSchV – Zulässige Beschäftigungen', text: 'Kinder über 13 Jahre und vollzeitschulpflichtige Jugendliche dürfen nur beschäftigt werden mit dem Austragen von Zeitungen, Zeitschriften, Anzeigenblättern und Werbeprospekten, in privaten und landwirtschaftlichen Haushalten mit Tätigkeiten in Haushalt und Garten, Botengängen, der Betreuung von Kindern, Nachhilfeunterricht, der Betreuung von Haustieren, Einkaufstätigkeiten, in landwirtschaftlichen Betrieben bei der Ernte, der Feldbestellung, der Selbstvermarktung und der Versorgung von Tieren, mit Handreichungen beim Sport und mit Tätigkeiten bei nichtgewerblichen Aktionen und Veranstaltungen von Kirchen, Verbänden, Vereinen und Parteien, wenn die Beschäftigung leicht und für sie geeignet ist.' },
+            { title: '§ 22 Abs. 2 MiLoG – Mindestlohn', text: 'Personen im Sinne von § 2 Absatz 1 und 2 des Jugendarbeitsschutzgesetzes ohne abgeschlossene Berufsausbildung gelten nicht als Arbeitnehmerinnen und Arbeitnehmer im Sinne dieses Gesetzes.' }
+        ],
+        tips: [
+            'Frag zuerst deine Schule, ob du noch vollzeitschulpflichtig bist. Davon hängt ab, ob die Vier-Wochen-Grenze für Ferienjobs für dich gilt.',
+            'Lass dir Arbeitszeit, Pausen und Lohn schriftlich geben, am besten vor dem ersten Arbeitstag, und von deinen Eltern gegenlesen.',
+            'Schreib dir Beginn, Ende und Pausen jeden Tag auf. Mehr als 8 Stunden am Tag sind für Jugendliche tabu, mehr als 2 Stunden für 13- und 14-Jährige.',
+            'Bei einem Praktikum für die Schule klärt die Schule mit dem Betrieb, was du tun darfst. Sag sofort Bescheid, wenn dir Arbeiten zugeteilt werden, die gefährlich wirken.',
+            'Bei Verstößen helfen deine Eltern, deine Schule oder die Aufsichtsbehörde deines Landes (Gewerbeaufsicht oder Arbeitsschutzamt).',
+            'Willst du danach eine Ausbildung beginnen: Mehr zu Arbeitszeit, Pausen und Urlaub unter 18 findest du im Rechte-Checker im Überblick zum Jugendarbeitsschutzgesetz, bei Nebenjob und bei Überstunden.'
+        ],
+        email: {
+            subject: 'Mein Ferienjob / Praktikum — Rückfrage zu Arbeitszeit und Pausen',
+            body: `Sehr geehrte/r [Name der Ansprechperson],
+
+ich freue mich auf meine Tätigkeit als [Ferienjobber/in / Praktikant/in] vom [Beginn] bis [Ende]. Ich bin [Alter] Jahre alt und [noch / nicht mehr] vollzeitschulpflichtig.
+
+Damit alles den Vorgaben des Jugendarbeitsschutzgesetzes (JArbSchG) entspricht, bitte ich um eine Bestätigung der folgenden Punkte: tägliche Arbeitszeit von [Uhrzeit] bis [Uhrzeit] (höchstens 8 Stunden, § 8 JArbSchG), Pausen nach § 11 JArbSchG, keine Arbeit zwischen 20 und 6 Uhr (§ 14 JArbSchG) und eine Tätigkeit, die für mein Alter geeignet ist (§ 5 JArbSchG).
+
+[Falls unter 15: Meine Eltern haben in die Beschäftigung eingewilligt (§ 5 Abs. 3 JArbSchG). Die Einwilligung reiche ich nach.]
+
+Bitte schicken Sie mir die Vereinbarung zu Arbeitszeit und Vergütung bis zum [Datum + 2 Wochen] schriftlich zu.
+
+Mit freundlichen Grüßen
+[Dein Name]`
+        }
+    },
+    {
+        id: 'ausbildungsbetrieb-wechseln',
+        cat: 'ausbildung',
+        title: '"Betrieb wechseln? Dann fängst du wieder bei null an."',
+        desc: 'Du willst die Ausbildung in einem anderen Betrieb fortsetzen. Welcher Weg ist sauber, und was nimmst du mit?',
+        law: '§ 22 BBiG / § 8 BBiG / § 20 BBiG',
+        severity: 2,
+        verdict: 'jein',
+        verdictShort: 'Du fängst nicht bei null an, aber der Wechsel braucht einen sauberen Weg und neue Papiere.',
+        verdictDetail: '**Rechtlich** endet bei einem Wechsel in denselben Beruf das alte Ausbildungsverhältnis, und im neuen Betrieb beginnt ein neues. Dein Ausbildungsvertrag bindet dich an den bisherigen Betrieb, ein Wechsel ohne dessen Mitwirkung ist deshalb nicht einfach „kündigen und gehen“. **Die drei Wege:** **1. Aufhebungsvertrag:** Beide Seiten beenden die Ausbildung zu einem gemeinsamen Datum. Das ist der übliche, saubere Weg, besonders wenn der neue Betrieb dich schon zugesagt hat. Unterschreib erst, wenn der **neue Vertrag steht**, und bist du unter 18, müssen deine Eltern mitunterschreiben. **2. Kündigung in der Probezeit:** Sie geht jederzeit ohne Frist und ohne Grund (§ 22 Abs. 1 BBiG). **3. Kündigung nach der Probezeit:** Du kannst mit **vier Wochen Frist** nur kündigen, wenn du die Ausbildung **ganz aufgibst** oder dich für einen **anderen Beruf** ausbilden lassen willst (§ 22 Abs. 2 Nr. 2 BBiG). „Derselbe Beruf, anderer Betrieb“ fällt nach der üblichen Auslegung **nicht** darunter. Bleibt ein **wichtiger Grund**, etwa wenn der Betrieb nicht ausbildet, Pflichten schwer verletzt oder dich mobbt, dann geht es fristlos (Nr. 1), und hat der Betrieb den Grund zu vertreten, kannst du Schadensersatz verlangen (§ 23 BBiG). Eine Kündigung muss immer **schriftlich** sein, nach der Probezeit **mit Gründen**. **Was im neuen Betrieb gilt:** Ein neuer Vertrag, der bei der Kammer eingetragen wird (§ 36 Abs. 1 BBiG), und grundsätzlich beginnt er mit einer **neuen Probezeit** von einem bis vier Monaten (§ 20 BBiG). Ob und wie die bisherige Ausbildungszeit angerechnet wird, entscheidet die Kammer, meist über eine **Verkürzung** auf gemeinsamen Antrag (§ 8 Abs. 1 BBiG). Kläre das vor dem Wechsel mit der Ausbildungsberatung. **Was du mitnimmst:** ein **Zeugnis** (§ 16 BBiG), eine **Urlaubsbescheinigung** (§ 6 Abs. 2 BUrlG), die Berichtshefte, und, wenn du **unter 18** bist, die **ärztlichen Bescheinigungen** (§ 41 Abs. 2 JArbSchG), ohne die der neue Betrieb dich nicht beschäftigen darf (§ 36 JArbSchG). Nicht genommener Urlaub wird abgegolten (§ 7 Abs. 4 BUrlG). **Geld:** Mit dem letzten Tag endet die Vergütung. **Kindergeld** bekommst du ab 18 weiter, solange du in Ausbildung bist, höchstens vier Monate zwischen zwei Ausbildungsabschnitten überbrückst oder mangels Ausbildungsplatz nicht weitermachen kannst, bis zum 25. Geburtstag (§ 32 Abs. 4 EStG). Vertragsstrafen oder eine Entschädigung für die Ausbildung sind nichtig (§ 12 Abs. 2 BBiG), der Betrieb kann dir den Wechsel also nicht mit einer Strafzahlung verbauen.',
+        laws: [
+            { title: '§ 22 Abs. 1 und 2 BBiG – Kündigung', text: 'Während der Probezeit kann das Berufsausbildungsverhältnis jederzeit ohne Einhalten einer Kündigungsfrist gekündigt werden. Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden 1. aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist, 2. von Auszubildenden mit einer Kündigungsfrist von vier Wochen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.' },
+            { title: '§ 23 Abs. 1 BBiG – Schadensersatz', text: 'Wird das Berufsausbildungsverhältnis nach der Probezeit vorzeitig gelöst, so können Ausbildende oder Auszubildende Ersatz des Schadens verlangen, wenn die andere Person den Grund für die Auflösung zu vertreten hat. Dies gilt nicht im Falle des § 22 Absatz 2 Nummer 2.' },
+            { title: '§ 12 Abs. 2 BBiG – Nichtige Vereinbarungen', text: 'Nichtig ist eine Vereinbarung über 1. die Verpflichtung Auszubildender, für die Berufsausbildung eine Entschädigung zu zahlen, 2. Vertragsstrafen, 3. den Ausschluss oder die Beschränkung von Schadensersatzansprüchen, 4. die Festsetzung der Höhe eines Schadensersatzes in Pauschbeträgen.' },
+            { title: '§ 20 BBiG – Probezeit', text: 'Das Berufsausbildungsverhältnis beginnt mit der Probezeit. Sie muss mindestens einen Monat und darf höchstens vier Monate betragen.' },
+            { title: '§ 8 Abs. 1 BBiG – Verkürzung', text: 'Auf gemeinsamen Antrag der Auszubildenden und der Ausbildenden hat die zuständige Stelle die Ausbildungsdauer zu kürzen, wenn zu erwarten ist, dass das Ausbildungsziel in der gekürzten Dauer erreicht wird.' },
+            { title: '§ 16 Abs. 1 BBiG – Zeugnis', text: 'Ausbildende haben den Auszubildenden bei Beendigung des Berufsausbildungsverhältnisses ein schriftliches Zeugnis auszustellen.' },
+            { title: '§ 6 Abs. 2 BUrlG – Urlaubsbescheinigung', text: 'Der Arbeitgeber ist verpflichtet, bei Beendigung des Arbeitsverhältnisses dem Arbeitnehmer eine Bescheinigung über den im laufenden Kalenderjahr gewährten oder abgegoltenen Urlaub auszuhändigen.' },
+            { title: '§ 36 JArbSchG – Wechsel des Arbeitgebers', text: 'Wechselt der Jugendliche den Arbeitgeber, so darf ihn der neue Arbeitgeber erst beschäftigen, wenn ihm die Bescheinigung über die Erstuntersuchung (§ 32 Abs. 1) und, falls seit der Aufnahme der Beschäftigung ein Jahr vergangen ist, die Bescheinigung über die erste Nachuntersuchung (§ 33) vorliegen.' },
+            { title: '§ 32 Abs. 4 EStG – Kindergeld', text: 'Ein Kind, das das 18. Lebensjahr vollendet hat, wird berücksichtigt, wenn es noch nicht das 25. Lebensjahr vollendet hat und für einen Beruf ausgebildet wird, sich in einer Übergangszeit von höchstens vier Monaten zwischen zwei Ausbildungsabschnitten befindet oder eine Berufsausbildung mangels Ausbildungsplatzes nicht beginnen oder fortsetzen kann.' }
+        ],
+        tips: [
+            'Such dir den neuen Ausbildungsplatz zuerst und lass dir die Zusage schriftlich geben. Kündige oder unterschreib den Aufhebungsvertrag erst, wenn der neue Vertrag unterschrieben ist.',
+            'Ruf vor dem Wechsel die Ausbildungsberatung deiner IHK oder Handwerkskammer an. Sie sagt dir, was angerechnet wird und was der neue Vertrag enthalten muss.',
+            'Bitte den bisherigen Betrieb schriftlich um Zeugnis, Urlaubsbescheinigung und, falls du unter 18 bist, deine ärztlichen Bescheinigungen. Kopiere alle Berichtshefte, solange du Zugriff hast.',
+            'Für die Zeit dazwischen kannst du dich bei der Berufsberatung der Agentur für Arbeit melden. Eine Pflicht, sich arbeitsuchend zu melden, gibt es bei betrieblicher Ausbildung nicht (§ 38 SGB III), die Beratung hilft aber bei der Suche.',
+            'Sag der Berufsschule Bescheid, damit Klasse und Unterrichtszeiten zum neuen Vertrag passen. Die Schulpflicht läuft je nach Bundesland weiter.',
+            'Mehr zur Kündigung selbst findest du im Rechte-Checker unter selbst kündigen, Aufhebungsvertrag, Kündigungsschutz, Zeugnis, Ausbildungskosten und Urlaubsabgeltung.'
+        ],
+        email: {
+            subject: 'Bitte um einvernehmliche Beendigung meiner Ausbildung zum [Datum]',
+            body: `Sehr geehrte/r [Name des Ausbilders],
+
+ich habe die Möglichkeit, meine Ausbildung zum/zur [Beruf] zum [Datum] bei [Name des neuen Betriebs] fortzusetzen. Der neue Ausbildungsvertrag liegt mir vor.
+
+Ich bitte Sie daher um einen Aufhebungsvertrag, der das Ausbildungsverhältnis einvernehmlich zum [Datum] beendet. Mein bisheriger Ausbildungsstand soll dadurch nicht gefährdet werden.
+
+Zum Ende des Ausbildungsverhältnisses bitte ich außerdem um:
+1) mein Ausbildungszeugnis (§ 16 BBiG),
+2) die Bescheinigung über gewährten oder abgegoltenen Urlaub (§ 6 Abs. 2 BUrlG) und die Abgeltung meines Resturlaubs von [Anzahl] Tagen (§ 7 Abs. 4 BUrlG),
+3) die Bestätigung der bisherigen Ausbildungszeit für die Kammer.
+
+[Falls minderjährig: Außerdem bitte ich um die Herausgabe meiner ärztlichen Bescheinigungen nach dem Jugendarbeitsschutzgesetz (§ 41 Abs. 2 JArbSchG).]
+
+Für ein Gespräch bin ich gern bereit. Bitte geben Sie mir bis zum [Datum + 2 Wochen] eine Rückmeldung.
+
+Mit freundlichen Grüßen
+[Dein Name]`
+        }
+    },
 ];
 
 // Umgangssprache → Fall-ids, fuer die Suche.
@@ -4356,6 +4541,53 @@ window.RC_STICHWORTE = {
     '22 bbig': ['kuendigungsschutz-azubi'],
     '§ 22 bbig': ['kuendigungsschutz-azubi'],
     'wann darf der betrieb kündigen': ['kuendigungsschutz-azubi'],
+    'jugendarbeitsschutzgesetz': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'jarbschg': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'jugendarbeitsschutz': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'jugendschutzgesetz arbeitszeiten': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'jugendarbeitsschutzgesetz arbeitszeit': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'jugendarbeitsschutzgesetz urlaub': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'jugendarbeitsschutzgesetz pausenzeiten': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'jugendarbeitsschutzgesetz berufsschule': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'jugendarbeitsschutzgesetz zusammenfassung': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'arbeitszeit unter 18': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'jugendliche arbeitszeit': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'arbeitsschutzgesetz für jugendliche': ['jugendarbeitsschutzgesetz-ueberblick'],
+    'bbig': ['berufsbildungsgesetz-ueberblick'],
+    'berufsbildungsgesetz': ['berufsbildungsgesetz-ueberblick'],
+    'bbig gesetz': ['berufsbildungsgesetz-ueberblick'],
+    'berufsbildungsgesetz bbig': ['berufsbildungsgesetz-ueberblick'],
+    'bundesbildungsgesetz': ['berufsbildungsgesetz-ueberblick'],
+    'bbig paragraphen': ['berufsbildungsgesetz-ueberblick'],
+    'bbig ausbildung': ['berufsbildungsgesetz-ueberblick'],
+    'bbig ausbildungsvertrag': ['berufsbildungsgesetz-ueberblick'],
+    'bbig probezeit': ['berufsbildungsgesetz-ueberblick'],
+    'bbig ausbildungsvergütung': ['berufsbildungsgesetz-ueberblick'],
+    '15 bbig': ['berufsbildungsgesetz-ueberblick'],
+    '21 bbig': ['berufsbildungsgesetz-ueberblick'],
+    'schülerjob': ['ferienjob-schueler-praktikum'],
+    'ferienjob': ['ferienjob-schueler-praktikum'],
+    'ferienjob arbeitszeit': ['ferienjob-schueler-praktikum'],
+    'ferienjob 15 jahre': ['ferienjob-schueler-praktikum'],
+    'mit 14 arbeiten': ['ferienjob-schueler-praktikum'],
+    'ab wann darf man arbeiten': ['ferienjob-schueler-praktikum'],
+    'jugendarbeitsschutzgesetz 14 jahre': ['ferienjob-schueler-praktikum'],
+    'jugendschutzgesetz arbeitszeiten 14 jahre': ['ferienjob-schueler-praktikum'],
+    'jugendschutzgesetz arbeitszeiten 15 jahre': ['ferienjob-schueler-praktikum'],
+    'jugendschutzgesetz arbeitszeiten 16 jahre': ['ferienjob-schueler-praktikum'],
+    'jugendarbeitsschutzgesetz praktikum': ['ferienjob-schueler-praktikum'],
+    'praktikum jugendarbeitsschutzgesetz': ['ferienjob-schueler-praktikum'],
+    'schülerpraktikum arbeitszeit': ['ferienjob-schueler-praktikum'],
+    'wechsel ausbildungsbetrieb': ['ausbildungsbetrieb-wechseln'],
+    'wechsel des ausbildungsbetriebes': ['ausbildungsbetrieb-wechseln'],
+    'betrieb wechseln ausbildung': ['ausbildungsbetrieb-wechseln'],
+    'ausbildungsbetrieb wechseln': ['ausbildungsbetrieb-wechseln'],
+    'lehrbetrieb wechseln': ['ausbildungsbetrieb-wechseln'],
+    'ausbildung bei anderer firma fortsetzen': ['ausbildungsbetrieb-wechseln'],
+    'ausbildung abgebrochen was dann': ['ausbildungsbetrieb-wechseln'],
+    'ausbildung abbrechen folgen': ['ausbildungsbetrieb-wechseln'],
+    'ausbildung abbrechen und neu anfangen': ['ausbildungsbetrieb-wechseln'],
+    'ausbildungsplatz wechseln ohne kündigung': ['ausbildungsbetrieb-wechseln'],
 };
 
 // Titel fuer Google (<title>, og:title, FAQ-Frage, H1 bis zum ersten „?“).
@@ -4389,6 +4621,10 @@ window.RC_SEO_TEXT = {
     'betriebsurlaub': 'Ja, aber nur für einen Teil deines Urlaubs und mit Betriebsrat. Hast du keinen Urlaub mehr, zahlt der Betrieb trotzdem (§ 7 BUrlG, § 19 BBiG).',
     'rechte-pflichten-ausbildung': 'Die Pflichten des Azubis (§ 13 BBiG) und des Betriebs (§ 14 BBiG) im Überblick: Ausbildungsmittel, Berichtsheft, Freistellung, Vergütung, Zeugnis.',
     'kuendigungsschutz-azubi': 'In der Probezeit ohne Grund, danach nur aus wichtigem Grund, schriftlich und mit Begründung (§ 22 BBiG). Dazu: Sonderschutz und wie du dich wehrst.',
+    'jugendarbeitsschutzgesetz-ueberblick': 'Unter 18 gilt: höchstens 8 Stunden am Tag, 40 pro Woche, Pausen, 12 Stunden Ruhe, 25 bis 30 Werktage Urlaub (JArbSchG). Alles im Überblick.',
+    'berufsbildungsgesetz-ueberblick': 'Das BBiG als Wegweiser: Vertrag (§ 11), Vergütung (§ 17), Probezeit (§ 20), Kündigung (§ 22), Prüfung (§ 37). Welcher Paragraph gilt wofür?',
+    'ferienjob-schueler-praktikum': 'Unter 15 grundsätzlich verboten, ab 13 leichte Arbeit bis 2 Stunden. Ferienjob ab 15 höchstens 4 Wochen, 8 Stunden am Tag (§ 5 JArbSchG).',
+    'ausbildungsbetrieb-wechseln': 'Wechsel im selben Beruf: am besten per Aufhebungsvertrag und mit neuem Vertrag in der Hand (§ 22 BBiG). Probezeit, Anrechnung, Zeugnis und Kindergeld.',
 };
 
 window.RC_SEO = {
@@ -4510,4 +4746,8 @@ window.RC_SEO = {
     'betriebsurlaub': 'Betriebsurlaub als Azubi: Darf der Chef Urlaub festlegen?',
     'rechte-pflichten-ausbildung': 'Rechte und Pflichten in der Ausbildung (§ 13, § 14 BBiG)',
     'kuendigungsschutz-azubi': 'Kündigungsschutz Ausbildung: Wann darf der Betrieb kündigen?',
+    'jugendarbeitsschutzgesetz-ueberblick': 'Jugendarbeitsschutzgesetz: Was gilt für Azubis unter 18?',
+    'berufsbildungsgesetz-ueberblick': 'BBiG: Welcher Paragraph gilt für Azubis wofür?',
+    'ferienjob-schueler-praktikum': 'Ferienjob und Praktikum: Ab welchem Alter darf man arbeiten?',
+    'ausbildungsbetrieb-wechseln': 'Ausbildungsbetrieb wechseln: Geht das ohne Abbruch?',
 };
