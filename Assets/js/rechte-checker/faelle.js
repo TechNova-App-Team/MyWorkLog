@@ -711,7 +711,7 @@ Mit freundlichen Grüßen
         laws: [
             { title: '§ 22 Abs. 1 BBiG – Kündigung in der Probezeit', text: 'Während der Probezeit kann das Berufsausbildungsverhältnis jederzeit ohne Einhalten einer Kündigungsfrist und ohne Begründung gekündigt werden.' },
             { title: '§ 22 Abs. 2 BBiG – Kündigung nach der Probezeit', text: 'Nach der Probezeit kann das Berufsausbildungsverhältnis nur aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist gekündigt werden. Der Kündigungsgrund muss schriftlich angegeben werden.' },
-            { title: '§ 22 Abs. 3 BBiG – Kündigung durch Azubi', text: 'Auszubildende können mit einer Frist von 4 Wochen kündigen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.' }
+            { title: '§ 22 Abs. 2 Nr. 2 BBiG – Kündigung durch Azubi', text: 'Auszubildende können mit einer Frist von 4 Wochen kündigen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.' }
         ],
         tips: [
             'In der Probezeit (1–4 Monate) kann ohne Grund gekündigt werden – von beiden Seiten.',
@@ -3521,7 +3521,181 @@ Mit freundlichen Grüßen
             'Nutze die Versammlung, um Ausbildungsthemen anzusprechen.',
             'Die Zeit zählt als Arbeitszeit — notiere sie im Zeitnachweis.'
         ]
-    }
+    },
+    {
+        id: 'heiligabend-silvester',
+        cat: 'arbeitszeit',
+        title: '"An Heiligabend und Silvester arbeitest du ganz normal."',
+        desc: 'Du bist für den 24. oder 31. Dezember eingeplant und fragst dich, ob du da frei hast.',
+        law: '§ 18 JArbSchG / § 9 ArbZG / § 17 Abs. 7 BBiG',
+        severity: 2,
+        verdict: 'jein',
+        verdictShort: 'Keine Feiertage, also normale Arbeitstage — außer Vertrag oder Tarif sagen etwas anderes. Unter 18 ist nach 14 Uhr Schluss.',
+        verdictDetail: 'Der 24. und der 31. Dezember sind **keine gesetzlichen Feiertage**. Rechtlich sind es normale Werktage, an denen du ausgebildet wirst, wenn dein Dienstplan dich einteilt. **Frei hast du nur, wenn es irgendwo steht:** im Tarifvertrag, im Ausbildungsvertrag, in einer Betriebsvereinbarung oder aus einer **betrieblichen Übung** (der Betrieb hat dich mehrere Jahre in Folge vorbehaltlos freigestellt). Viele Betriebe schenken diese Tage oder halbieren sie, ein Gesetz verlangt das aber nicht. **Unter 18** gilt ein fester Riegel: Am 24. und 31. Dezember dürfen Jugendliche **nach 14 Uhr nicht mehr beschäftigt werden**, auch nicht mit deiner Zustimmung (§ 18 Abs. 1 JArbSchG); bis 14 Uhr ist Arbeit erlaubt. **Ab 18** gibt es diese Grenze nicht, es gelten die normalen Regeln für Arbeitszeit und Pausen. Fällt der Tag auf einen **Sonntag**, greift die Sonntagsruhe (§ 9 ArbZG, für Jugendliche § 17 JArbSchG), mit denselben Branchenausnahmen wie sonst (siehe „Samstag kommst du auch rein!“). 2026 fallen beide Tage auf einen Donnerstag, 2027 auf einen Freitag, 2028 auf einen Sonntag. **Urlaub:** Nimmst du an diesen Tagen Urlaub, zählt grundsätzlich ein **ganzer Urlaubstag**. Ein halber Tag wird nur abgezogen, wenn Tarif, Vertrag, Betriebsvereinbarung oder Übung das so vorsehen. Schließt der Betrieb und ordnet **Betriebsurlaub** an, gilt, was bei „Du nimmst Urlaub, wann ICH sage!“ steht. Schickt er dich nur heim, weil nichts los ist, **ohne Urlaub anzuordnen**, trägt er das Risiko des Arbeitsausfalls, und deine Vergütung läuft weiter (§ 615 BGB, für Azubis über § 10 Abs. 2 BBiG). Sollst du länger bleiben als vereinbart, etwa für eine Inventur, ist das **zu vergüten oder mit Freizeit auszugleichen** (§ 17 Abs. 7 BBiG).',
+        laws: [
+            { title: '§ 18 Abs. 1 JArbSchG – Feiertagsruhe', text: 'Am 24. und 31. Dezember nach 14 Uhr und an gesetzlichen Feiertagen dürfen Jugendliche nicht beschäftigt werden.' },
+            { title: '§ 9 Abs. 1 ArbZG – Sonn- und Feiertagsruhe', text: 'Arbeitnehmer dürfen an Sonn- und gesetzlichen Feiertagen von 0 bis 24 Uhr nicht beschäftigt werden.' },
+            { title: '§ 17 Abs. 7 BBiG – Mehrarbeit', text: 'Eine über die vereinbarte regelmäßige tägliche Ausbildungszeit hinausgehende Beschäftigung ist besonders zu vergüten oder durch die Gewährung entsprechender Freizeit auszugleichen.' },
+            { title: '§ 615 BGB – Annahmeverzug und Betriebsrisiko', text: 'Kommt der Dienstberechtigte mit der Annahme der Dienste in Verzug, so kann der Verpflichtete für die infolge des Verzugs nicht geleisteten Dienste die vereinbarte Vergütung verlangen (Satz 1). Das gilt entsprechend in den Fällen, in denen der Arbeitgeber das Risiko des Arbeitsausfalls trägt (Satz 3).' }
+        ],
+        tips: [
+            'Schau in Ausbildungsvertrag, Tarifvertrag und Betriebsvereinbarung nach „24. und 31. Dezember" oder „Heiligabend/Silvester".',
+            'Frag Kollegen und Betriebsrat, wie die Tage in den letzten Jahren gehandhabt wurden — mehrjährig vorbehaltlos gewährte freie Tage können eine betriebliche Übung sein.',
+            'Unter 18: Notiere, wann du am 24. und 31.12. gehst. Nach 14 Uhr darf dich niemand mehr einsetzen.',
+            'Willst du die Tage frei haben, reiche den Urlaubsantrag früh und schriftlich ein, bevor der Dienstplan steht.',
+            'Lass dir schriftlich geben, ob die Tage als ganzer oder halber Urlaubstag zählen.',
+            'Länger bleiben als geplant? Trag die Stunden im Berichtsheft oder in der Zeiterfassung ein, damit du sie ausgleichen kannst.'
+        ],
+        email: {
+            subject: 'Arbeitszeit am 24. und 31. Dezember',
+            body: `Sehr geehrte/r [Name des Ausbilders],
+
+laut Dienstplan bin ich am [24./31. Dezember, Datum] eingeteilt. Ich würde gern klären, wie diese beiden Tage bei uns geregelt sind: Gibt es dazu eine Regelung im Tarifvertrag, in einer Betriebsvereinbarung oder eine bisherige Praxis im Betrieb, etwa einen freien Tag oder einen halben Arbeitstag?
+
+[Falls minderjährig: Da ich noch nicht 18 bin, darf ich nach § 18 Abs. 1 JArbSchG am 24. und 31. Dezember nach 14 Uhr nicht beschäftigt werden. Ich bitte darum, den Dienstplan entsprechend anzupassen.]
+
+[Falls Urlaub geplant: Ich möchte für diese Tage Urlaub beantragen und bitte um Auskunft, ob sie als ganzer oder halber Urlaubstag zählen.]
+
+Vielen Dank für kurze Rückmeldung.
+
+Mit freundlichen Grüßen
+[Dein Name]`
+        }
+    },
+    {
+        id: 'betriebsurlaub',
+        cat: 'urlaub',
+        title: '"Zwischen den Jahren ist Betriebsurlaub – da nimmst du Urlaub!"',
+        desc: 'Der Betrieb macht zwischen Weihnachten und Neujahr zu und schreibt dir die Tage als Urlaub ab. Oder du hast gar keinen Urlaub mehr dafür.',
+        law: '§ 7 Abs. 1 BUrlG / § 87 Abs. 1 Nr. 5 BetrVG / § 19 Abs. 1 BBiG',
+        severity: 2,
+        verdict: 'jein',
+        verdictShort: 'Erlaubt, aber nur für einen Teil deines Urlaubs. Ohne Urlaubstage zahlt der Betrieb trotzdem.',
+        verdictDetail: 'Ein Betrieb darf zwischen den Jahren **schließen und dafür Urlaub festlegen**. Betriebsferien gelten als **dringende betriebliche Belange** (§ 7 Abs. 1 BUrlG), wenn es einen echten Grund gibt, etwa kaum Aufträge oder Kunden, die selbst geschlossen haben. Gibt es einen **Betriebsrat**, muss er **mitbestimmen** (§ 87 Abs. 1 Nr. 5 BetrVG); oft steht die Regel auch im **Tarifvertrag** oder in einer Betriebsvereinbarung. Für Azubis gilt das genauso wie für alle anderen. **Die Grenzen:** Der Termin muss **rechtzeitig** bekannt sein. Eine feste Frist nennt das Gesetz nicht, aber je kurzfristiger die Ansage, desto schwerer ist ein „dringender" Grund zu begründen. Außerdem darf der Betrieb nur **einen Teil** deines Jahresurlaubs festlegen, ein Rest muss für **deine eigenen Wünsche** bleiben. Eine gesetzliche Quote gibt es nicht; in der Rechtsprechung (BAG, 1981) wurden Betriebsferien bis etwa **drei Fünftel** des Jahresurlaubs nicht beanstandet. Die Tage zwischen Weihnachten und Neujahr liegen meist deutlich darunter. **Feiertage** (25. und 26.12., 1.1.) sind keine Urlaubstage und werden nicht abgezogen; der 24. und 31.12. sind normale Werktage, sofern der Betrieb sie nicht freigibt (§ 3 Abs. 2 BUrlG). **Hast du keinen Urlaub mehr** (typisch im ersten Ausbildungsjahr: Wartezeit und Teilurlaub, §§ 4, 5 BUrlG), darf der Betrieb dir keinen Urlaub vorschreiben, den du nicht hast. Urlaub „auf Vorschuss" geht nur mit deinem Einverständnis. Dann bleibt die **Ausbildungsvergütung** bestehen: Hältst du dich bereit und die Ausbildung fällt aus, zahlt der Betrieb bis zu sechs Wochen weiter (§ 19 Abs. 1 Nr. 2 a BBiG), darüber hinaus trägt er das Betriebsrisiko (§ 615 BGB). **Unbezahlte Freistellung** oder **Minusstunden** kann er nicht einseitig anordnen, es sei denn, du stimmst freiwillig zu. Alternativ muss er dich ausbilden, etwa an einem anderen Standort oder mit Lernaufgaben. **Berufsschule:** Schultage sind kein Urlaub. Unter 18 soll der Urlaub in die **Berufsschulferien** fallen; fällt er trotzdem in die Schulzeit, bekommst du für jeden besuchten Schultag einen weiteren Urlaubstag (§ 19 Abs. 3 JArbSchG). Die Weihnachtsferien der Schule sind je Bundesland verschieden, sie decken die Tage zwischen den Jahren oft, aber nicht immer ab.',
+        laws: [
+            { title: '§ 7 Abs. 1 BUrlG – Zeitpunkt des Urlaubs', text: 'Bei der zeitlichen Festlegung des Urlaubs sind die Urlaubswünsche des Arbeitnehmers zu berücksichtigen, es sei denn, dass ihrer Berücksichtigung dringende betriebliche Belange oder Urlaubswünsche anderer Arbeitnehmer, die unter sozialen Gesichtspunkten den Vorrang verdienen, entgegenstehen.' },
+            { title: '§ 87 Abs. 1 Nr. 5 BetrVG – Mitbestimmung beim Urlaub', text: 'Der Betriebsrat hat, soweit eine gesetzliche oder tarifliche Regelung nicht besteht, mitzubestimmen bei der Aufstellung allgemeiner Urlaubsgrundsätze und des Urlaubsplans sowie der Festsetzung der zeitlichen Lage des Urlaubs für einzelne Arbeitnehmer, wenn zwischen dem Arbeitgeber und den beteiligten Arbeitnehmern kein Einverständnis erzielt wird.' },
+            { title: '§ 3 Abs. 2 BUrlG – Werktage', text: 'Als Werktage gelten alle Kalendertage, die nicht Sonn- oder gesetzliche Feiertage sind.' },
+            { title: '§ 4 BUrlG – Wartezeit', text: 'Der volle Urlaubsanspruch wird erstmalig nach sechsmonatigem Bestehen des Arbeitsverhältnisses erworben.' },
+            { title: '§ 19 Abs. 1 Nr. 2 a BBiG – Fortzahlung der Vergütung', text: 'Auszubildenden ist die Vergütung auch zu zahlen bis zur Dauer von sechs Wochen, wenn sie sich für die Berufsausbildung bereithalten, diese aber ausfällt.' },
+            { title: '§ 615 BGB – Annahmeverzug und Betriebsrisiko', text: 'Kommt der Dienstberechtigte mit der Annahme der Dienste in Verzug, so kann der Verpflichtete für die infolge des Verzugs nicht geleisteten Dienste die vereinbarte Vergütung verlangen, ohne zur Nachleistung verpflichtet zu sein. Dies gilt entsprechend in den Fällen, in denen der Arbeitgeber das Risiko des Arbeitsausfalls trägt.' },
+            { title: '§ 19 Abs. 3 JArbSchG – Berufsschule', text: 'Der Urlaub soll Berufsschülern in der Zeit der Berufsschulferien gegeben werden. Soweit er nicht in den Berufsschulferien gegeben wird, ist für jeden Berufsschultag, an dem die Berufsschule während des Urlaubs besucht wird, ein weiterer Urlaubstag zu gewähren.' }
+        ],
+        tips: [
+            'Frag früh im Jahr nach den Betriebsferien. Steht der Termin im Aushang, in der Betriebsvereinbarung oder im Tarifvertrag?',
+            'Rechne nach: Wie viele Tage zieht der Betrieb ab, und was bleibt dir für eigene Wünsche? Die Feiertage dürfen nicht mitgezählt sein.',
+            'Hast du keinen Urlaub mehr: Unterschreibe keinen unbezahlten Urlaub und keine Minusstunden, ohne dass du es wirklich willst.',
+            'Frag, ob du in der Zeit ausgebildet wirst, etwa Lernaufgaben oder ein anderer Standort. Sonst ist es ein bezahlter Ausfalltag.',
+            'Betriebsrat oder JAV fragen, ob die Betriebsferien dort abgestimmt wurden. Mehr zur Planung: „Du nimmst Urlaub, wann ICH sage!"',
+            'Berufsschule: Prüfe die Schulferien deines Bundeslandes. Schultage dürfen nicht von deinem Urlaub abgezogen werden (siehe „Nimm doch an deinem Berufsschultag Urlaub.").'
+        ],
+        email: {
+            subject: 'Betriebsurlaub zwischen den Jahren: Anrechnung auf meinen Urlaub',
+            body: `Sehr geehrte/r [Name des Ausbilders],
+
+für den Betriebsurlaub vom [Datum] bis [Datum] möchte ich klären, wie die Tage bei mir verbucht werden.
+
+Nach § 7 Abs. 1 BUrlG ist der Betriebsurlaub zulässig, wenn dringende betriebliche Belange ihn erfordern. Dabei muss mir ein Teil meines Jahresurlaubs für eigene Wünsche bleiben. Bitte teilen Sie mir mit:
+
+1. Wie viele Urlaubstage werden mir für den Betriebsurlaub abgezogen? (Gesetzliche Feiertage zählen nicht als Urlaubstage, § 3 Abs. 2 BUrlG.)
+2. Wie viele Urlaubstage bleiben mir danach für das Jahr [Jahr]?
+[3. Mein Urlaubsanspruch reicht für den Zeitraum nicht aus. Ich bitte um Mitteilung, wie ich in dieser Zeit ausgebildet werde. Andernfalls gehe ich davon aus, dass meine Ausbildungsvergütung nach § 19 Abs. 1 Nr. 2 a BBiG bzw. § 615 BGB weitergezahlt wird. Unbezahlten Urlaub oder Minusstunden möchte ich nicht vereinbaren.]
+[4. In der Zeit liegen Berufsschultage: [Daten]. Diese Tage bitte nicht als Urlaub zählen.]
+
+Vielen Dank für die Klärung.
+
+Mit freundlichen Grüßen
+[Dein Name]`
+        }
+    },
+    {
+        id: 'rechte-pflichten-ausbildung',
+        cat: 'ausbildung',
+        title: '"Du hast hier nur Pflichten, keine Rechte."',
+        desc: 'Überblick: Was der Betrieb dir schuldet, was du ihm schuldest und wo es im Gesetz steht.',
+        law: '§§ 13–17, 19 BBiG',
+        severity: 2,
+        verdict: 'nein',
+        verdictShort: 'Falsch: Ausbildung ist ein Geben und Nehmen, und das Gesetz nennt beide Seiten genau.',
+        verdictDetail: '**Deine Pflichten (§ 13 BBiG):** Du sollst dich bemühen, das Ausbildungsziel zu erreichen, aufgetragene Aufgaben **sorgfältig** erledigen, an Ausbildungsmaßnahmen und **Berufsschule** teilnehmen, den **Weisungen** deiner Ausbilder folgen (soweit sie zur Ausbildung gehören und rechtmäßig sind), die **Betriebsordnung** beachten, Werkzeug und Maschinen **pfleglich** behandeln, über **Betriebs- und Geschäftsgeheimnisse** schweigen und den **Ausbildungsnachweis** (Berichtsheft) führen. **Die Pflichten des Betriebs (§ 14 BBiG):** Er muss die Ausbildung **planmäßig, zeitlich und sachlich gegliedert** durchführen, damit du das Ziel in der vorgesehenen Zeit erreichst. Er bildet selbst aus oder **beauftragt ausdrücklich einen Ausbilder**. Er stellt alle **Ausbildungsmittel kostenlos** (Werkzeug, Werkstoffe, Fachliteratur, auch für Zwischen- und Abschlussprüfung). Er **hält dich zum Besuch der Berufsschule an**, **hält dich zum Berichtsheft an**, **sieht es regelmäßig durch** und gibt dir **Gelegenheit, es am Arbeitsplatz zu führen**. Er sorgt dafür, dass du **charakterlich gefördert** und **sittlich wie körperlich nicht gefährdet** wirst. Und er darf dir nur **Aufgaben übertragen, die dem Ausbildungszweck dienen** und deinen **körperlichen Kräften angemessen** sind. **Dazu kommen:** **Freistellung** für Berufsschule und Prüfungen (§ 15 BBiG), ein **Zeugnis** am Ende (§ 16), eine **angemessene Vergütung** (§ 17) und **Fortzahlung** der Vergütung bei Freistellung, bei Ausfall der Ausbildung und bis zu sechs Wochen bei unverschuldetem Verhinderungsgrund (§ 19). Unter 18 gilt zusätzlich das Jugendarbeitsschutzgesetz, Tarifvertrag oder Betriebsrat können mehr regeln, aber nie weniger als das Gesetz (§ 25 BBiG).',
+        laws: [
+            { title: '§ 13 BBiG – Verhalten während der Berufsausbildung', text: 'Auszubildende haben sich zu bemühen, die berufliche Handlungsfähigkeit zu erwerben, die zum Erreichen des Ausbildungsziels erforderlich ist. Sie sind insbesondere verpflichtet, die ihnen im Rahmen ihrer Berufsausbildung aufgetragenen Aufgaben sorgfältig auszuführen, an Ausbildungsmaßnahmen teilzunehmen, für die sie nach § 15 freigestellt werden, den Weisungen zu folgen, die ihnen im Rahmen der Berufsausbildung von Ausbildenden, von Ausbildern oder von anderen weisungsberechtigten Personen erteilt werden, die für die Ausbildungsstätte geltende Ordnung zu beachten, Werkzeug, Maschinen und sonstige Einrichtungen pfleglich zu behandeln, über Betriebs- und Geschäftsgeheimnisse Stillschweigen zu wahren und einen schriftlichen oder elektronischen Ausbildungsnachweis zu führen.' },
+            { title: '§ 14 Abs. 1 BBiG – Berufsausbildung (Pflichten der Ausbildenden)', text: 'Ausbildende haben dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird und die Berufsausbildung planmäßig, zeitlich und sachlich gegliedert so durchgeführt wird, dass das Ausbildungsziel in der vorgesehenen Ausbildungszeit erreicht werden kann; selbst auszubilden oder einen Ausbilder ausdrücklich damit zu beauftragen; den Auszubildenden kostenlos die Ausbildungsmittel, insbesondere Werkzeuge, Werkstoffe und Fachliteratur, zur Verfügung zu stellen, die zur Berufsausbildung und zum Ablegen von Zwischen- und Abschlussprüfungen erforderlich sind; Auszubildende zum Besuch der Berufsschule anzuhalten; dafür zu sorgen, dass Auszubildende charakterlich gefördert sowie sittlich und körperlich nicht gefährdet werden.' },
+            { title: '§ 14 Abs. 2 BBiG – Ausbildungsnachweis', text: 'Ausbildende haben Auszubildende zum Führen der Ausbildungsnachweise anzuhalten und diese regelmäßig durchzusehen. Den Auszubildenden ist Gelegenheit zu geben, den Ausbildungsnachweis am Arbeitsplatz zu führen.' },
+            { title: '§ 14 Abs. 3 BBiG – Aufgaben', text: 'Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und ihren körperlichen Kräften angemessen sind.' },
+            { title: '§ 15 BBiG – Freistellung', text: 'Ausbildende haben Auszubildende für die Teilnahme am Berufsschulunterricht und an Prüfungen freizustellen, ebenso an dem Arbeitstag, der der schriftlichen Abschlussprüfung unmittelbar vorangeht. Vor einem vor 9 Uhr beginnenden Berufsschulunterricht dürfen sie Auszubildende nicht beschäftigen. Die Zeit der Freistellung wird auf die Ausbildungszeit angerechnet.' },
+            { title: '§ 16 Abs. 1 BBiG – Zeugnis', text: 'Ausbildende haben den Auszubildenden bei Beendigung des Berufsausbildungsverhältnisses ein schriftliches Zeugnis auszustellen.' },
+            { title: '§ 17 Abs. 1 BBiG – Vergütungsanspruch', text: 'Ausbildende haben den Auszubildenden eine angemessene Vergütung zu gewähren.' },
+            { title: '§ 19 Abs. 1 BBiG – Fortzahlung der Vergütung', text: 'Auszubildenden ist die Vergütung auch zu zahlen für die Zeit der Freistellung nach § 15 sowie bis zur Dauer von sechs Wochen, wenn sie sich für die Berufsausbildung bereithalten, diese aber ausfällt, oder wenn sie aus einem sonstigen, in ihrer Person liegenden Grund unverschuldet verhindert sind, ihre Pflichten aus dem Berufsausbildungsverhältnis zu erfüllen.' }
+        ],
+        tips: [
+            'Lies § 13 und § 14 BBiG einmal komplett durch, beide zusammen sind nur eine Bildschirmseite lang.',
+            'Wer Rechte einfordert, sollte seine Pflichten erfüllt haben: Berichtsheft führen, pünktlich zur Berufsschule, Weisungen aus der Ausbildung befolgen.',
+            'Bei einem konkreten Mangel zuerst freundlich und schriftlich ansprechen, dabei den Paragraphen nennen (Vorlage unten).',
+            'Hilft das nicht: Ausbildungsberater der IHK oder Handwerkskammer, Jugend- und Auszubildendenvertretung oder Betriebsrat, Gewerkschaft.',
+            'Dokumentiere Verstöße mit Datum, zum Beispiel im Schatten-Berichtsheft, bevor du eskalierst.'
+        ],
+        email: {
+            subject: 'Pflichten aus dem Berufsausbildungsvertrag: Bitte um Klärung',
+            body: `Sehr geehrte/r [Name des Ausbilders / der Geschäftsführung],
+
+ich möchte meine Ausbildung zum/zur [Beruf] gut abschließen und komme meinen Pflichten aus § 13 BBiG nach. Damit das gelingt, bitte ich Sie, in folgendem Punkt die Pflichten des Ausbildenden aus § 14 BBiG umzusetzen: [konkreter Punkt, z. B. Ausbildungsmittel / Zeit für den Ausbildungsnachweis / Ausbildungsplan].
+
+Seit [Datum] ist das nicht der Fall: [kurze, sachliche Schilderung].
+
+Ich bitte um eine Rückmeldung bis [Datum + 2 Wochen] und bin für ein klärendes Gespräch gern bereit.
+
+Mit freundlichen Grüßen
+[Dein Name]`
+        }
+    },
+    {
+        id: 'kuendigungsschutz-azubi',
+        cat: 'kuendigung',
+        title: '"Wir können dich jederzeit rauswerfen."',
+        desc: 'Kündigungsschutz in der Ausbildung im Überblick: Wann darf der Betrieb kündigen, und wann nicht?',
+        law: '§ 22 BBiG / § 20 BBiG',
+        severity: 2,
+        verdict: 'jein',
+        verdictShort: 'In der Probezeit ja — danach nur noch aus wichtigem Grund.',
+        verdictDetail: '**In der Probezeit** (ein bis vier Monate, § 20 BBiG) kann der Betrieb **jederzeit ohne Frist und ohne Grund** kündigen, du übrigens auch (§ 22 Abs. 1 BBiG). **Danach** geht es für den Betrieb **nur noch aus wichtigem Grund** und fristlos (§ 22 Abs. 2 Nr. 1 BBiG). Eine Kündigung mit Frist gibt es für ihn nicht mehr, und der Grund muss so schwer wiegen, dass die Fortsetzung bis zum Ausbildungsende unzumutbar ist, meist nach einer Abmahnung. Die Kündigung muss **innerhalb von zwei Wochen** nach Kenntnis des Grundes kommen (§ 22 Abs. 4 BBiG). **Immer** gilt: Sie muss **schriftlich** sein, also Papier mit Unterschrift, nach der Probezeit zusätzlich **mit den Gründen** (§ 22 Abs. 3 BBiG). WhatsApp, E-Mail oder ein mündliches „du bist raus“ beenden nichts. Bist du unter 18, muss das Schreiben an **deine Eltern** gehen (§ 131 BGB). **Zusätzlich geschützt** sind unter anderem Schwangere bis vier Monate nach der Geburt (§ 17 MuSchG), schwerbehinderte Azubis in der Regel nach sechs Monaten, dann nur mit Zustimmung des Integrationsamts (§ 168 SGB IX), und Mitglieder von JAV und Betriebsrat (§ 15 KSchG). **Wehren:** Gibt es bei deiner Kammer einen Schlichtungsausschuss, rufst du zuerst ihn an (§ 111 Abs. 2 ArbGG); für diese Anrufung gilt die dreiwöchige Frist des § 4 KSchG nach der Rechtsprechung nicht, trotzdem solltest du schnell handeln, sonst droht Verwirkung. Nach dem Spruch bleiben dir zwei Wochen für die Klage. Gibt es keinen, musst du **binnen drei Wochen** Klage beim Arbeitsgericht erheben. Ob es bei dir einen gibt, sagt dir die Kammer, und im Zweifel ist die Klage innerhalb der drei Wochen der sichere Weg.',
+        laws: [
+            { title: '§ 22 Abs. 1 BBiG – Probezeit', text: 'Während der Probezeit kann das Berufsausbildungsverhältnis jederzeit ohne Einhalten einer Kündigungsfrist gekündigt werden.' },
+            { title: '§ 22 Abs. 2 BBiG – Nach der Probezeit', text: 'Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden 1. aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist, 2. von Auszubildenden mit einer Kündigungsfrist von vier Wochen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.' },
+            { title: '§ 22 Abs. 3 und 4 BBiG – Form und Frist', text: 'Die Kündigung muss schriftlich und in den Fällen des Absatzes 2 unter Angabe der Kündigungsgründe erfolgen; die elektronische Form ist ausgeschlossen. Eine Kündigung aus wichtigem Grund ist unwirksam, wenn die ihr zugrunde liegenden Tatsachen dem zur Kündigung Berechtigten länger als zwei Wochen bekannt sind.' },
+            { title: '§ 111 Abs. 2 ArbGG – Schlichtungsausschuss', text: 'In Streitigkeiten aus einem bestehenden Berufsausbildungsverhältnis kann die Anrufung des Arbeitsgerichts erst dann erfolgen, wenn vorher der Ausschuss zur Behandlung der Streitigkeit angerufen worden ist.' },
+            { title: '§ 17 Abs. 1 MuSchG – Schwangerschaft', text: 'Die Kündigung gegenüber einer Frau ist unzulässig während ihrer Schwangerschaft und bis zum Ende von vier Monaten nach der Entbindung, wenn dem Arbeitgeber die Schwangerschaft bekannt ist oder innerhalb von zwei Wochen mitgeteilt wird.' },
+            { title: '§ 168 SGB IX – Schwerbehinderung', text: 'Die Kündigung des Arbeitsverhältnisses eines schwerbehinderten Menschen durch den Arbeitgeber bedarf der vorherigen Zustimmung des Integrationsamtes.' },
+            { title: '§ 15 Abs. 1 KSchG – JAV und Betriebsrat', text: 'Die Kündigung eines Mitglieds eines Betriebsrats oder einer Jugend- und Auszubildendenvertretung ist unzulässig, es sei denn, es liegen Tatsachen vor, die zur Kündigung aus wichtigem Grund berechtigen, und die nach § 103 BetrVG erforderliche Zustimmung liegt vor oder ist gerichtlich ersetzt. Nach Ende der Amtszeit besteht der Schutz ein Jahr weiter.' },
+            { title: '§ 131 Abs. 2 BGB – Minderjährige', text: 'Eine Willenserklärung, die einem in der Geschäftsfähigkeit Beschränkten gegenüber abgegeben wird, wird nicht wirksam, bevor sie dem gesetzlichen Vertreter zugeht; ausgenommen sind Erklärungen, die nur einen rechtlichen Vorteil bringen, oder wenn der gesetzliche Vertreter einwilligt.' }
+        ],
+        tips: [
+            'Kündigung bekommen? Notiere Tag und Uhrzeit des Zugangs und hebe Brief und Umschlag auf. Ab dem Zugang laufen die Fristen.',
+            'Warte nicht ab. Ruf bei der IHK oder Handwerkskammer an und frag, ob es einen Schlichtungsausschuss gibt; wenn nicht, gilt die Klagefrist von drei Wochen.',
+            'Ist die Kündigung formal falsch (WhatsApp, kein Grund, nicht an die Eltern), biete deine Arbeit schriftlich weiter an und geh weiter zur Ausbildung.',
+            'Unterschreibe nichts, was „nur den Empfang“ bestätigen soll, und keinen Aufhebungsvertrag, bevor du beraten wurdest.',
+            'Bist du schwanger, schwerbehindert oder in der JAV, sag es dem Betrieb schriftlich. Bei Schwangerschaft zählt die Mitteilung binnen zwei Wochen nach der Kündigung.',
+            'Mehr zu den einzelnen Fällen findest du im Rechte-Checker unter Probezeit, fristlose Kündigung, Krankheit, Kündigung per WhatsApp, Schlichtungsausschuss, Aufhebungsvertrag, selbst kündigen, Schwangerschaft und Abmahnung.'
+        ],
+        email: {
+            subject: 'Ihr Schreiben vom [Datum] — Rückfragen zur Kündigung',
+            body: `Sehr geehrte/r [Name des Ausbilders],
+
+ich habe am [Datum] Ihr Schreiben erhalten, mit dem Sie mein Ausbildungsverhältnis kündigen.
+
+Damit ich die Wirksamkeit prüfen kann, bitte ich Sie um folgende Angaben:
+1) Auf welche Vorschrift stützen Sie die Kündigung, und ist die Probezeit nach Ihrer Auffassung beendet?
+2) Falls die Probezeit vorbei ist: den wichtigen Grund (§ 22 Abs. 2 Nr. 1, Abs. 3 BBiG) und den Zeitpunkt, an dem Sie davon erfuhren (§ 22 Abs. 4 BBiG),
+3) eine Kopie etwaiger früherer Abmahnungen.
+
+[Falls zutreffend: Ich weise darauf hin, dass ich schwanger bin / schwerbehindert bin / Mitglied der JAV bin.]
+
+Ich behalte mir vor, den Schlichtungsausschuss anzurufen und Klage vor dem Arbeitsgericht zu erheben. Bis zur Klärung biete ich meine Arbeitsleistung weiterhin an.
+
+Mit freundlichen Grüßen
+[Dein Name]`
+        }
+    },
 ];
 
 // Umgangssprache → Fall-ids, fuer die Suche.
@@ -3583,7 +3757,7 @@ window.RC_STICHWORTE = {
     'werkzeug':        ['arbeitsmaterial'], 'arbeitsmaterial': ['arbeitsmaterial'],
     'material':        ['arbeitsmaterial'], 'selber kaufen': ['arbeitsmaterial'],
     'bücher':          ['arbeitsmaterial'], 'fachbuch': ['arbeitsmaterial'],
-    'arbeitskleidung': ['arbeitsmaterial'], 'sicherheitsschuhe': ['arbeitsmaterial'],
+    'arbeitskleidung': ['arbeitsmaterial'], 'sicherheitsschuhe': ['arbeitsmaterial', 'schutzkleidung'],
     'krank':           ['krank-kein-geld'], 'krankheit': ['krank-kein-geld'],
     'krank kein geld': ['krank-kein-geld'], 'lohnfortzahlung': ['krank-kein-geld'],
     'arbeitsunfähig':  ['krank-kein-geld'], 'krankgeschrieben': ['krank-kein-geld'],
@@ -3680,7 +3854,7 @@ window.RC_STICHWORTE = {
     'me too':          ['sexuelle-belaestigung'],
 
     // ── Sicherheit (neu) ──
-    'schutzkleidung':  ['schutzkleidung'], 'sicherheitsschuhe': ['schutzkleidung'],
+    'schutzkleidung':  ['schutzkleidung'],
     'helm':            ['schutzkleidung'], 'schutzbrille':    ['schutzkleidung'],
     'handschuhe':      ['schutzkleidung'], 'psa':             ['schutzkleidung'],
     'gehörschutz':     ['schutzkleidung'], 'atemschutz':      ['schutzkleidung'],
@@ -4143,7 +4317,45 @@ window.RC_STICHWORTE = {
     'jugendversammlung': ['betriebsversammlung'],
     'azubiversammlung': ['betriebsversammlung'],
     'versammlung': ['betriebsversammlung'],
-    'belegschaftsversammlung': ['betriebsversammlung']
+    'belegschaftsversammlung': ['betriebsversammlung'],
+    'heiligabend': ['heiligabend-silvester'],
+    'heiligabend arbeiten': ['heiligabend-silvester'],
+    'heiligabend frei': ['heiligabend-silvester'],
+    'heiligabend azubi': ['heiligabend-silvester'],
+    'heiligabend urlaub': ['heiligabend-silvester'],
+    'silvester frei': ['heiligabend-silvester'],
+    'silvester azubi': ['heiligabend-silvester'],
+    'silvester urlaub': ['heiligabend-silvester'],
+    '24. dezember arbeiten': ['heiligabend-silvester'],
+    '31. dezember arbeiten': ['heiligabend-silvester'],
+    'halber urlaubstag': ['heiligabend-silvester'],
+    'zwischen den jahren': ['heiligabend-silvester', 'betriebsurlaub'],
+    'betriebsurlaub': ['betriebsurlaub'], 'betriebsferien': ['betriebsurlaub'],
+    'betriebsruhe': ['betriebsurlaub'],
+    'betriebsurlaub azubi': ['betriebsurlaub'], 'betriebsurlaub weihnachten': ['betriebsurlaub'],
+    'urlaub zwischen weihnachten und neujahr': ['betriebsurlaub'], 'zwangsurlaub': ['betriebsurlaub'],
+    'betriebsurlaub kein urlaub mehr': ['betriebsurlaub'], 'betriebsurlaub minusstunden': ['betriebsurlaub'],
+    'chef bestimmt urlaub': ['betriebsurlaub', 'urlaub-bestimmen'], 'betrieb geschlossen urlaub': ['betriebsurlaub'],
+    'rechte und pflichten': ['rechte-pflichten-ausbildung'], 'rechte und pflichten azubi': ['rechte-pflichten-ausbildung'],
+    'rechte und pflichten ausbilder': ['rechte-pflichten-ausbildung'], 'pflichten des ausbildenden': ['rechte-pflichten-ausbildung'],
+    'pflichten des auszubildenden': ['rechte-pflichten-ausbildung'], 'pflichten azubi': ['rechte-pflichten-ausbildung'],
+    'pflichten ausbilder': ['rechte-pflichten-ausbildung'], 'pflichten ausbildungsbetrieb': ['rechte-pflichten-ausbildung'],
+    'azubi rechte': ['rechte-pflichten-ausbildung'], 'nur pflichten': ['rechte-pflichten-ausbildung'],
+    'paragraph 13 bbig': ['rechte-pflichten-ausbildung'], 'paragraph 14 bbig': ['rechte-pflichten-ausbildung'],
+    'bbig paragraph 14': ['rechte-pflichten-ausbildung'], '§ 13 bbig': ['rechte-pflichten-ausbildung'],
+    '§ 14 bbig': ['rechte-pflichten-ausbildung'], '§ 15 bbig': ['rechte-pflichten-ausbildung'],
+    'kündigungsschutz azubi': ['kuendigungsschutz-azubi'],
+    'kündigungsschutz auszubildende': ['kuendigungsschutz-azubi'],
+    'kündigungsschutz in der ausbildung': ['kuendigungsschutz-azubi'],
+    'kündigungsschutz ausbildung': ['kuendigungsschutz-azubi'],
+    'kann man azubis kündigen': ['kuendigungsschutz-azubi'],
+    'darf man azubis kündigen': ['kuendigungsschutz-azubi'],
+    'azubi kündigen': ['kuendigungsschutz-azubi'],
+    'azubi unkündbar': ['kuendigungsschutz-azubi'],
+    'sonderkündigungsschutz azubi': ['kuendigungsschutz-azubi'],
+    '22 bbig': ['kuendigungsschutz-azubi'],
+    '§ 22 bbig': ['kuendigungsschutz-azubi'],
+    'wann darf der betrieb kündigen': ['kuendigungsschutz-azubi'],
 };
 
 // Titel fuer Google (<title>, og:title, FAQ-Frage) — die H1 bleibt das Chef-Zitat.
@@ -4159,6 +4371,10 @@ window.RC_SEO_TEXT = {
     'kuendigung-wegen-krankheit': 'In der Probezeit ja, ohne Grund. Danach braucht der Betrieb einen wichtigen Grund, und Krankheit ist das grundsätzlich nicht (§ 22 BBiG).',
     'krank-berufsschule': 'Nein: Wer arbeitsunfähig ist, muss auch nicht zur Schule. Dort musst du dich aber meist extra abmelden und entschuldigen. Auch: was bei Prüfungen gilt.',
     'krankmeldung-ab-tag-eins': 'Ja: Der Betrieb darf die Bescheinigung ab dem ersten Tag verlangen, sonst ist sie ab dem vierten Kalendertag nötig (§ 5 EntgFG). So läuft es mit der eAU.',
+    'heiligabend-silvester': 'Meist ja: Der 24. und 31.12. sind keine Feiertage. Unter 18 ist nach 14 Uhr Schluss (§ 18 JArbSchG). Was Tarif, Vertrag und Urlaub dazu regeln.',
+    'betriebsurlaub': 'Ja, aber nur für einen Teil deines Urlaubs und mit Betriebsrat. Hast du keinen Urlaub mehr, zahlt der Betrieb trotzdem (§ 7 BUrlG, § 19 BBiG).',
+    'rechte-pflichten-ausbildung': 'Die Pflichten des Azubis (§ 13 BBiG) und des Betriebs (§ 14 BBiG) im Überblick: Ausbildungsmittel, Berichtsheft, Freistellung, Vergütung, Zeugnis.',
+    'kuendigungsschutz-azubi': 'In der Probezeit ohne Grund, danach nur aus wichtigem Grund, schriftlich und mit Begründung (§ 22 BBiG). Dazu: Sonderschutz und wie du dich wehrst.',
 };
 
 window.RC_SEO = {
@@ -4211,7 +4427,7 @@ window.RC_SEO = {
     'diagnose-chef': 'Muss ich dem Chef meine Diagnose sagen? Rechte als Azubi',
     'krank-arbeiten': 'Krankgeschrieben: Muss ich als Azubi von zu Hause arbeiten?',
     'krankheit-urlaub-abziehen': 'Krankheitstage vom Urlaub abziehen – darf der Betrieb das?',
-    'kuendigung-drohung': 'Kündigungsschutz für Azubis: Darf der Chef mir kündigen?',
+    'kuendigung-drohung': 'Mit Kündigung gedroht: Was darf der Chef in der Ausbildung?',
     'abmahnung': 'Abmahnung in der Ausbildung: Was bedeutet sie für dich?',
     'aufhebungsvertrag': 'Aufhebungsvertrag in der Ausbildung: Muss ich unterschreiben?',
     'mobbing': 'Mobbing in der Ausbildung: Was kannst du tun?',
@@ -4276,4 +4492,8 @@ window.RC_SEO = {
     'gewerkschaft': 'Gewerkschaft als Azubi: Darf der Betrieb das verbieten?',
     'streik-azubi': 'Dürfen Azubis streiken? Warnstreik in der Ausbildung',
     'betriebsversammlung': 'Betriebsversammlung: Dürfen Azubis teilnehmen?',
+    'heiligabend-silvester': 'Heiligabend und Silvester arbeiten: Muss ich als Azubi?',
+    'betriebsurlaub': 'Betriebsurlaub als Azubi: Darf der Chef Urlaub festlegen?',
+    'rechte-pflichten-ausbildung': 'Rechte und Pflichten in der Ausbildung (§ 13, § 14 BBiG)',
+    'kuendigungsschutz-azubi': 'Kündigungsschutz Ausbildung: Wann darf der Betrieb kündigen?',
 };

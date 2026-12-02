@@ -473,7 +473,7 @@ Kind regards
             laws: [
                 { title: '§ 22 (1) BBiG – Termination during the probationary period', text: 'During the probationary period, the training relationship can be terminated at any time without notice and without giving reasons.' },
                 { title: '§ 22 (2) BBiG – Termination after the probationary period', text: 'After the probationary period, the training relationship can only be terminated for good cause without notice. The reason for termination must be stated in writing.' },
-                { title: '§ 22 (3) BBiG – Termination by the trainee', text: 'Trainees may terminate with 4 weeks\' notice if they wish to give up the training or be trained for a different occupation.' }
+                { title: '§ 22 (2) no. 2 BBiG – Termination by the trainee', text: 'Trainees may terminate with 4 weeks\' notice if they wish to give up the training or be trained for a different occupation.' }
             ],
             tips: [
                 'During the probationary period (1–4 months), termination without reason is possible — by both sides.',
@@ -2940,7 +2940,161 @@ Kind regards
                 'Use the meeting to raise training topics.',
                 'The time counts as working time — record it in your time sheet.'
             ]
-        }
+        },
+        'heiligabend-silvester': {
+            title: '"You work Christmas Eve and New Year\'s Eve like any other day."',
+            desc: 'You are scheduled for 24 or 31 December and wonder whether you are entitled to the day off.',
+            verdictShort: 'They are not public holidays, so normal working days — unless contract or collective agreement says otherwise. Under 18, work ends at 2 pm.',
+            verdictDetail: '24 and 31 December are **not statutory public holidays**. Legally they are ordinary working days, and you are trained on them if the rota includes you. **You only have the day off if it is written down somewhere:** in a collective agreement, your training contract, a works agreement or through **company practice** (the company has released you unconditionally several years in a row). Many companies give these days off or halve them, but no law requires it. **Under 18** there is a hard limit: on 24 and 31 December young people **may not be employed after 2 pm**, not even with your consent (§ 18 (1) JArbSchG); work until 2 pm is allowed. **From 18** that limit does not apply; the normal rules on working time and breaks do. If the day falls on a **Sunday**, Sunday rest applies (§ 9 ArbZG, for under-18s § 17 JArbSchG), with the same sector exceptions as usual (see "You\'re coming in Saturday too!"). In 2026 both days are Thursdays, in 2027 Fridays, in 2028 Sundays. **Leave:** if you take leave on these days, it generally counts as a **full day of leave**. Only half a day is deducted if a collective agreement, contract, works agreement or practice says so. If the company closes and orders **company shutdown leave**, see "You take holiday when I say!". If it merely sends you home because things are quiet, **without ordering leave**, it bears the risk of the lost work and your pay continues (§ 615 BGB, for trainees via § 10 (2) BBiG). If you are asked to stay longer than agreed, for example for stocktaking, that must be **paid or compensated with time off** (§ 17 (7) BBiG).',
+            laws: [
+                { title: '§ 18 (1) JArbSchG – Public holiday rest', text: 'On 24 and 31 December after 2 pm and on statutory public holidays, young people may not be employed.' },
+                { title: '§ 9 (1) ArbZG – Sunday and public holiday rest', text: 'Employees may not be employed on Sundays and statutory public holidays from 0 to 24 hours.' },
+                { title: '§ 17 (7) BBiG – Extra time', text: 'Work beyond the agreed regular daily training time must be specially paid or compensated by granting corresponding time off.' },
+                { title: '§ 615 BGB – Default of acceptance and operating risk', text: 'If the employer defaults in accepting the work, the employee can demand the agreed pay for the work not done as a result (sentence 1). This applies accordingly where the employer bears the risk of the work being lost (sentence 3).' }
+            ],
+            tips: [
+                'Look in your training contract, collective agreement and works agreement for "24 and 31 December" or "Christmas Eve / New Year\'s Eve".',
+                'Ask colleagues and the works council how these days were handled in past years — days off granted unconditionally over several years can become company practice.',
+                'Under 18: note when you leave on 24 and 31 December. Nobody may deploy you after 2 pm.',
+                'If you want the days off, submit your leave request early and in writing, before the rota is made.',
+                'Get it in writing whether the days count as a full or half day of leave.',
+                'Asked to stay longer than planned? Log the hours in your training record or time tracking so you can claim compensation.'
+            ],
+            email: {
+                subject: 'Working hours on 24 and 31 December',
+                body: `Dear [Name of trainer],
+
+According to the rota I am scheduled for [24/31 December, date]. I would like to clarify how these two days are handled here: is there a rule in the collective agreement, a works agreement or an established practice in the company, for example a day off or a half working day?
+
+[If under 18: As I am under 18, I may not be employed after 2 pm on 24 and 31 December under § 18 (1) JArbSchG. Please adjust the rota accordingly.]
+
+[If leave is planned: I would like to request leave for these days and ask whether they count as a full or half day of leave.]
+
+Thank you for a short reply.
+
+Kind regards
+[Your name]`
+            }
+        },
+        'betriebsurlaub': {
+            title: '"Between the years is company holiday – you take leave then!"',
+            desc: 'The company closes between Christmas and New Year and deducts the days from your holiday. Or you have no holiday left for it.',
+            verdictShort: 'Allowed, but only for part of your holiday. With no days left, the company still has to pay you.',
+            verdictDetail: 'A company may **close between the years and set holiday for it**. Company shutdowns count as **urgent operational reasons** (§ 7 (1) BUrlG) if there is a real reason, for example hardly any orders or customers who are closed themselves. If there is a **works council**, it has a **say** (§ 87 (1) no. 5 BetrVG); the rule is often also found in a **collective agreement** or a works agreement. This applies to trainees just as to everyone else. **The limits:** the dates must be announced **in good time**. The law names no fixed deadline, but the shorter the notice, the harder it is to justify an "urgent" reason. The company may also fix only **part** of your annual holiday; a remainder must stay free for **your own wishes**. There is no statutory quota; in case law (BAG, 1981) company shutdowns of up to about **three fifths** of the annual holiday were not objected to. The days between Christmas and New Year are usually well below that. **Public holidays** (25 and 26 December, 1 January) are not holiday days and are not deducted; 24 and 31 December are ordinary working days unless the company gives them off (§ 3 (2) BUrlG). **If you have no holiday left** (typical in the first year of training: waiting period and partial leave, §§ 4, 5 BUrlG), the company may not prescribe holiday you do not have. Holiday "in advance" is only possible with your consent. In that case your **training pay** continues: if you stand ready and the training does not take place, the company keeps paying for up to six weeks (§ 19 (1) no. 2 a BBiG), and beyond that it bears the operating risk (§ 615 BGB). It cannot unilaterally order **unpaid leave** or **negative hours**, unless you agree voluntarily. Alternatively it must train you, for example at another site or with study tasks. **Vocational school:** school days are not holiday. Under 18, holiday should fall in the **school holidays**; if it falls in term time anyway, you get one further holiday day for every school day you attend (§ 19 (3) JArbSchG). School Christmas holidays differ by federal state; they often, but not always, cover the days between the years.',
+            laws: [
+                { title: '§ 7 (1) BUrlG – Timing of holiday', text: 'When scheduling holiday, the employee\'s holiday wishes must be taken into account, unless urgent operational reasons or the holiday wishes of other employees, who deserve priority on social grounds, conflict with them.' },
+                { title: '§ 87 (1) no. 5 BetrVG – Co-determination on holiday', text: 'Unless there is a statutory or collective regulation, the works council has a right of co-determination in drawing up general holiday principles and the holiday schedule, and in fixing the timing of holiday for individual employees if the employer and the employees concerned do not agree.' },
+                { title: '§ 3 (2) BUrlG – Working days', text: 'Working days are all calendar days that are not Sundays or statutory public holidays.' },
+                { title: '§ 4 BUrlG – Waiting period', text: 'The full holiday entitlement is acquired for the first time after the employment relationship has existed for six months.' },
+                { title: '§ 19 (1) no. 2 a BBiG – Continued payment', text: 'Trainees must also be paid for up to six weeks if they stand ready for training but it does not take place.' },
+                { title: '§ 615 BGB – Default of acceptance and operating risk', text: 'If the employer is in default of acceptance of the services, the employee may demand the agreed pay for the services not rendered as a result, without having to make them up. This applies accordingly where the employer bears the risk of the work not being available.' },
+                { title: '§ 19 (3) JArbSchG – Vocational school', text: 'Holiday should be given to vocational school pupils during the school holidays. Where it is not given in the school holidays, a further holiday day must be granted for every school day attended during the holiday.' }
+            ],
+            tips: [
+                'Ask early in the year about the company shutdown. Is the date on the notice board, in a works agreement or in the collective agreement?',
+                'Do the maths: how many days does the company deduct, and what is left for your own wishes? Public holidays must not be counted.',
+                'If you have no holiday left: do not sign unpaid leave or negative hours unless you really want to.',
+                'Ask whether you will be trained during that time, for example study tasks or another site. Otherwise it is a paid day off.',
+                'Ask the works council or youth representation whether the shutdown was agreed there. More on planning: "You take holiday when I say!"',
+                'Vocational school: check the school holidays in your federal state. School days may not be deducted from your holiday (see "Just take vacation on your school day.").'
+            ],
+            email: {
+                subject: 'Company shutdown between the years: deduction from my holiday',
+                body: `Dear [name of trainer],
+
+regarding the company shutdown from [date] to [date], I would like to clarify how the days are booked for me.
+
+Under § 7 (1) BUrlG, a company shutdown is permissible if urgent operational reasons require it. Part of my annual holiday must remain available for my own wishes. Please let me know:
+
+1. How many holiday days will be deducted for the company shutdown? (Statutory public holidays do not count as holiday days, § 3 (2) BUrlG.)
+2. How many holiday days will remain for [year]?
+[3. My holiday entitlement does not cover this period. Please tell me how I will be trained during that time. Otherwise I assume that my training pay continues under § 19 (1) no. 2 a BBiG and § 615 BGB. I do not wish to agree to unpaid leave or negative hours.]
+[4. School days fall in that period: [dates]. Please do not count these days as holiday.]
+
+Thank you for clarifying.
+
+Kind regards
+[Your name]`
+            }
+        },
+        'rechte-pflichten-ausbildung': {
+            title: '"You only have duties here, no rights."',
+            desc: 'Overview: what the company owes you, what you owe it, and where the law says so.',
+            verdictShort: 'Wrong: training works both ways, and the law names both sides precisely.',
+            verdictDetail: '**Your duties (§ 13 BBiG):** You must make an effort to reach the training goal, carry out assigned tasks **carefully**, take part in training measures and **vocational school**, follow the **instructions** of your trainers (as far as they relate to the training and are lawful), observe the **company rules**, treat tools and machines **with care**, keep **business and trade secrets** confidential and keep the **training record** (Berichtsheft). **The company\'s duties (§ 14 BBiG):** It must run the training **in a planned way, structured in time and content**, so that you reach the goal within the set period. It trains you itself or **expressly appoints a trainer**. It provides all **training materials free of charge** (tools, materials, specialist literature, also for the intermediate and final exams). It **makes sure you attend vocational school**, **makes sure you keep the training record**, **reviews it regularly** and gives you **the opportunity to keep it at your workplace**. It makes sure you are **supported in your character development** and **not put at moral or physical risk**. And it may only assign you **tasks that serve the training purpose** and are **suited to your physical strength**. **In addition:** **release from work** for vocational school and exams (§ 15 BBiG), a **reference** at the end (§ 16), **appropriate pay** (§ 17) and **continued pay** during release, when training is cancelled, and for up to six weeks if you are prevented through no fault of your own (§ 19). Under 18 the Youth Employment Protection Act also applies; a collective agreement or works council can add more, but never less than the law (§ 25 BBiG).',
+            laws: [
+                { title: '§ 13 BBiG – Conduct during training', text: 'Trainees must make an effort to acquire the professional competence needed to reach the training goal. They are in particular obliged to carry out the tasks assigned to them carefully, to take part in training measures for which they are released under § 15, to follow the instructions given to them by the training company, trainers or other authorised persons, to observe the rules of the training site, to treat tools, machines and other equipment with care, to keep business and trade secrets confidential and to keep a written or electronic training record.' },
+                { title: '§ 14 (1) BBiG – Duties of the training company', text: 'The training company must ensure that trainees acquire the professional competence required, and that the training is carried out in a planned way, structured in time and content, so that the training goal can be reached within the set period; train themselves or expressly appoint a trainer; provide trainees free of charge with the training materials, in particular tools, materials and specialist literature, needed for the training and for the intermediate and final exams; make sure trainees attend vocational school; and ensure that trainees are supported in their character development and not put at moral or physical risk.' },
+                { title: '§ 14 (2) BBiG – Training record', text: 'Training companies must make sure trainees keep the training records and must review them regularly. Trainees must be given the opportunity to keep the training record at their workplace.' },
+                { title: '§ 14 (3) BBiG – Tasks', text: 'Trainees may only be assigned tasks that serve the training purpose and are suited to their physical strength.' },
+                { title: '§ 15 BBiG – Release from work', text: 'Training companies must release trainees to attend vocational school and exams, and on the working day immediately before the written final exam. They may not employ trainees before vocational school lessons that begin before 9 a.m. Time of release counts towards training time.' },
+                { title: '§ 16 (1) BBiG – Reference', text: 'When the training relationship ends, the training company must issue the trainee a written reference.' },
+                { title: '§ 17 (1) BBiG – Right to pay', text: 'Training companies must pay trainees appropriate remuneration.' },
+                { title: '§ 19 (1) BBiG – Continued pay', text: 'Trainees must also be paid for the time of release under § 15 and for up to six weeks if they are available for training but it is cancelled, or if they are prevented through no fault of their own from fulfilling their duties under the training relationship.' }
+            ],
+            tips: [
+                'Read §§ 13 and 14 BBiG once in full: together they are only about one screen long.',
+                'If you want your rights, meet your duties first: keep the training record, be on time at school, follow instructions that belong to the training.',
+                'With a concrete problem, first raise it politely in writing and name the paragraph (template below).',
+                'If that does not help: the IHK or chamber of crafts training advisor, the youth and trainee representation or works council, a union.',
+                'Document violations with dates, for example in the shadow log, before you escalate.'
+            ],
+            email: {
+                subject: 'Duties under the training contract: request for clarification',
+                body: `Dear [name of trainer / management],
+
+I want to complete my training as [occupation] successfully and I meet my duties under § 13 BBiG. To make that possible, I ask you to fulfil the training company's duties under § 14 BBiG on the following point: [specific point, e.g. training materials / time for the training record / training plan].
+
+This has not been the case since [date]: [short, factual description].
+
+I would appreciate a reply by [date + 2 weeks] and am happy to talk it through.
+
+Kind regards
+[Your name]`
+            }
+        },
+        'kuendigungsschutz-azubi': {
+            title: '"We can throw you out any time."',
+            desc: 'Protection against dismissal during training at a glance: when may the company terminate, and when not?',
+            verdictShort: 'During probation yes — afterwards only for good cause.',
+            verdictDetail: '**During probation** (one to four months, § 20 BBiG) the company can terminate **at any time, without notice and without a reason**, and so can you (§ 22 (1) BBiG). **Afterwards** the company can terminate **only for good cause** and without notice (§ 22 (2) no. 1 BBiG). Termination with a notice period is no longer open to it, and the reason must be so serious that continuing until the end of the training cannot reasonably be expected, usually after a warning. Termination must come **within two weeks** of learning of the reason (§ 22 (4) BBiG). **Always** applies: it must be **in writing**, meaning paper with a signature, and after probation it must **state the reasons** (§ 22 (3) BBiG). WhatsApp, e-mail or a spoken "you\'re out" end nothing. If you are under 18, the letter must go to **your parents** (§ 131 BGB). **Additionally protected** are, among others, pregnant trainees until four months after birth (§ 17 MuSchG), severely disabled trainees, as a rule after six months, then only with the consent of the integration office (§ 168 SGB IX), and members of the youth and trainee representation or works council (§ 15 KSchG). **Defending yourself:** if your chamber has an arbitration committee, you call it first (§ 111 (2) ArbGG); according to case law the three-week period of § 4 KSchG does not apply to that step, but you should still act quickly or risk forfeiting your claim. After its ruling you have two weeks to sue. If there is none, you must file suit at the labour court **within three weeks**. The chamber can tell you whether there is one, and if in doubt, filing within the three weeks is the safe route.',
+            laws: [
+                { title: '§ 22 (1) BBiG – Probation', text: 'During probation the training relationship can be terminated at any time without observing a notice period.' },
+                { title: '§ 22 (2) BBiG – After probation', text: 'After probation the training relationship can only be terminated 1. for good cause without observing a notice period, 2. by the trainee with four weeks\' notice if they give up the training or want to be trained for a different occupation.' },
+                { title: '§ 22 (3) and (4) BBiG – Form and deadline', text: 'Termination must be in writing and, in the cases of paragraph 2, state the reasons; electronic form is excluded. Termination for good cause is invalid if the facts it is based on have been known to the person entitled to terminate for more than two weeks.' },
+                { title: '§ 111 (2) ArbGG – Arbitration committee', text: 'In disputes arising from an existing training relationship, the labour court can only be called once the committee for handling the dispute has been called beforehand.' },
+                { title: '§ 17 (1) MuSchG – Pregnancy', text: 'Dismissing a woman is not permitted during her pregnancy and until four months after giving birth if the employer knows about the pregnancy or is told within two weeks.' },
+                { title: '§ 168 SGB IX – Severe disability', text: 'Termination of the employment of a severely disabled person by the employer requires the prior consent of the integration office.' },
+                { title: '§ 15 (1) KSchG – Youth representation and works council', text: 'Terminating a member of a works council or youth and trainee representation is not permitted unless facts justify termination for good cause and the consent required under § 103 BetrVG has been given or replaced by a court. After the term of office ends, protection continues for one year.' },
+                { title: '§ 131 (2) BGB – Minors', text: 'A declaration made to a person of limited legal capacity does not take effect until it reaches the legal representative; exceptions are declarations that only bring a legal advantage, or where the legal representative consents.' }
+            ],
+            tips: [
+                'Received notice? Write down the day and time you got it and keep the letter and envelope. Deadlines run from receipt.',
+                'Do not wait. Call the IHK or chamber of crafts and ask whether there is an arbitration committee; if not, the three-week deadline to sue applies.',
+                'If the notice is formally wrong (WhatsApp, no reason, not sent to your parents), offer your work in writing and keep going to training.',
+                'Do not sign anything that "only confirms receipt", and no termination agreement, before you have had advice.',
+                'If you are pregnant, severely disabled or in the youth representation, tell the company in writing. For pregnancy, telling them within two weeks of the notice counts.',
+                'More on the individual cases in the Rights Checker: probation, immediate dismissal, illness, dismissal by WhatsApp, arbitration committee, termination agreement, quitting yourself, pregnancy and warnings.'
+            ],
+            email: {
+                subject: 'Your letter of [date] — questions about the termination',
+                body: `Dear [Name of trainer],
+
+On [date] I received your letter terminating my training relationship.
+
+So that I can check whether it is valid, please tell me:
+1) Which provision you base the termination on, and whether in your view probation has ended,
+2) If probation is over: the good cause (§ 22 (2) no. 1, (3) BBiG) and the date you learned of it (§ 22 (4) BBiG),
+3) A copy of any earlier warnings.
+
+[If applicable: Please note that I am pregnant / severely disabled / a member of the youth representation.]
+
+I reserve the right to call the arbitration committee and to bring an action before the labour court. Until this is resolved I continue to offer my work.
+
+Kind regards
+[Your name]`
+            }
+        },
     };
 
     // English keyword map (colloquial search terms → scenario ids).
@@ -3431,7 +3585,39 @@ Kind regards
                                                          'staff meeting': ['betriebsversammlung'],
                                                          'youth meeting': ['betriebsversammlung'],
                                                          'trainee meeting': ['betriebsversammlung'],
-                                                         'employee meeting': ['betriebsversammlung']
+                                                         'employee meeting': ['betriebsversammlung'],
+                                                         'christmas eve': ['heiligabend-silvester'],
+                                                         'christmas eve work': ['heiligabend-silvester'],
+                                                         'christmas eve off': ['heiligabend-silvester'],
+                                                         "new year's eve": ['heiligabend-silvester'],
+                                                         "new year's eve off": ['heiligabend-silvester'],
+                                                         'work on 24 december': ['heiligabend-silvester'],
+                                                         'work on 31 december': ['heiligabend-silvester'],
+                                                         'half day of leave': ['heiligabend-silvester'],
+                                                         'christmas eve leave': ['heiligabend-silvester'],
+                                                         'between the years': ['heiligabend-silvester', 'betriebsurlaub'],
+        'company holiday': ['betriebsurlaub'], 'company shutdown': ['betriebsurlaub'],
+        'christmas shutdown': ['betriebsurlaub'],
+        'forced holiday': ['betriebsurlaub'], 'forced leave': ['betriebsurlaub'],
+        'holiday between christmas and new year': ['betriebsurlaub'], 'company closed holiday': ['betriebsurlaub'],
+        'no holiday left shutdown': ['betriebsurlaub'], 'negative hours shutdown': ['betriebsurlaub'],
+        'rights and duties': ['rechte-pflichten-ausbildung'], 'rights and duties trainee': ['rechte-pflichten-ausbildung'],
+        'duties of the trainee': ['rechte-pflichten-ausbildung'], 'duties of the trainer': ['rechte-pflichten-ausbildung'],
+        'trainee rights': ['rechte-pflichten-ausbildung'], 'trainee duties': ['rechte-pflichten-ausbildung'],
+        'apprentice rights': ['rechte-pflichten-ausbildung'], 'employer obligations trainee': ['rechte-pflichten-ausbildung'],
+        'only duties': ['rechte-pflichten-ausbildung'], 'section 13 bbig': ['rechte-pflichten-ausbildung'],
+        'section 14 bbig': ['rechte-pflichten-ausbildung'], '§ 13 bbig': ['rechte-pflichten-ausbildung'],
+        '§ 14 bbig': ['rechte-pflichten-ausbildung'],
+        'dismissal protection trainee': ['kuendigungsschutz-azubi'],
+        'dismissal protection apprentice': ['kuendigungsschutz-azubi'],
+        'dismissal protection during training': ['kuendigungsschutz-azubi'],
+        'can trainees be fired': ['kuendigungsschutz-azubi'],
+        'can an apprentice be fired': ['kuendigungsschutz-azubi'],
+        'can apprentices be dismissed': ['kuendigungsschutz-azubi'],
+        'section 22 bbig': ['kuendigungsschutz-azubi'],
+        '22 bbig': ['kuendigungsschutz-azubi'],
+        'when can the company terminate': ['kuendigungsschutz-azubi'],
+        'trainee unfireable': ['kuendigungsschutz-azubi'],
     };
 
     // Google titles, same keys as window.RC_SEO in faelle.js.
@@ -3483,7 +3669,7 @@ Kind regards
         'diagnose-chef': 'Do I have to tell my boss my diagnosis as a trainee?',
         'krank-arbeiten': 'On sick leave: do I have to work from home as a trainee?',
         'krankheit-urlaub-abziehen': 'Deducting sick days from leave – is that allowed?',
-        'kuendigung-drohung': 'Dismissal protection for trainees: can my boss fire me?',
+        'kuendigung-drohung': 'Threatened with dismissal: what can the boss do in training?',
         'abmahnung': 'Formal warning during training: what does it mean?',
         'aufhebungsvertrag': 'Termination agreement in training: do I have to sign?',
         'mobbing': 'Bullying during training: what can you do?',
@@ -3548,6 +3734,10 @@ Kind regards
         'gewerkschaft': 'Joining a union as a trainee: can the company forbid it?',
         'streik-azubi': 'Can trainees strike? Warning strikes during training',
         'betriebsversammlung': 'Staff meeting: are trainees allowed to attend?',
+        'heiligabend-silvester': 'Working Christmas Eve and New Year\'s Eve as a trainee?',
+        'betriebsurlaub': 'Company shutdown as a trainee: can my boss set my leave?',
+        'rechte-pflichten-ausbildung': 'Rights and duties in training (§ 13, § 14 BBiG)',
+        'kuendigungsschutz-azubi': 'Dismissal protection in training: when can they fire you?',
     };
 
     window.RC_EN = {
@@ -3555,6 +3745,10 @@ Kind regards
         keywords: keywords,
         seo: seo,
         seoText: {
+            'kuendigungsschutz-azubi': 'In probation without a reason, afterwards only for good cause, in writing and with reasons (§ 22 BBiG). Plus special protection and how to fight back.',
+            'rechte-pflichten-ausbildung': 'The trainee\'s duties (§ 13 BBiG) and the company\'s duties (§ 14 BBiG) at a glance: materials, training record, release, pay, reference.',
+            'betriebsurlaub': 'Yes, but only for part of your holiday and with the works council. With no holiday left, the company still has to pay (§ 7 BUrlG, § 19 BBiG).',
+            'heiligabend-silvester': 'Usually yes: 24 and 31 December are not public holidays. Under 18, work ends at 2 pm (§ 18 JArbSchG). What contract, collective agreement and leave say.',
             'weihnachtsgeld-azubi': 'No law requires it, but a collective agreement, your contract or company practice can give you a right to it. What sectors pay and how to check.',
             'kuendigung-wegen-krankheit': 'During probation, yes, without a reason. After that the company needs good cause, and illness generally is not one (§ 22 BBiG).',
             'krank-berufsschule': 'No: if you are unfit for work, you do not have to go to school either. You usually still have to report your absence there. Also: what applies to exams.',
