@@ -94,11 +94,11 @@
   }
 }
     </script>
-    <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
-    <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=67a2569ab8">
-    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=66c641bac7">
-    <script defer src="/Assets/js/ph-init.js?v=57b1cbe27a"></script>
-    <script defer src="/Assets/js/rechte-checker/brief.js?v=cf0dec296f"></script>
+    <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css">
+    <link rel="stylesheet" href="/Assets/css/rechte-checker.css">
+    <link rel="stylesheet" href="/Assets/css/rechte-fall.css">
+    <script defer src="/Assets/js/ph-init.js"></script>
+    <script defer src="/Assets/js/rechte-checker/brief.js"></script>
 </head>
 <body class="fall-seite" data-fall="abmahnung">
     <div class="ambient"></div>
@@ -244,7 +244,16 @@ Mit freundlichen Grüßen
     function rcKopieren(btn) {
         var text = btn.closest('.email-output').querySelector('.email-text').textContent;
         var fertig = function () { var alt = btn.textContent; btn.textContent = btn.getAttribute('data-kopiert'); setTimeout(function () { btn.textContent = alt; }, 1800); };
-        if (navigator.clipboard) navigator.clipboard.writeText(text).then(fertig, function () {});
+        // Ersatzweg: ohne navigator.clipboard (kein https, altes WebView) oder bei abgelehntem Schreiben
+        var notnagel = function () {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+            document.body.appendChild(ta); ta.select();
+            var ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* bleibt false */ }
+            document.body.removeChild(ta);
+            if (ok) fertig();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(fertig, notnagel); else notnagel();
         if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'mustermail_kopiert', fall: document.body.getAttribute('data-fall'), ort: 'fallseite' });
     }
     // Teilen: am Handy das System-Menü (WhatsApp & Co.), sonst den Link kopieren.

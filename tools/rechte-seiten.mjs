@@ -76,15 +76,37 @@ if (unbekannt.length) { console.error('[rechte-seiten] unbekannte Kategorie: ' +
 //  - gemeinsame Wörter (ab 5 Buchstaben) aus RC_STICHWORTE + Titel, je 1, höchstens 3.
 //    Die ganzen Stichwort-Phrasen teilen sich praktisch nie zwei Fälle (gemessen: 0 Treffer
 //    für kuendigung-wegen-krankheit) — erst die Wörter verbinden „krank“ mit „krank“.
-// Höchstens 3 aus der eigenen Kategorie, wenn es einen Fall von anderswo mit ≥ 2 Punkten
-// gibt: sonst landet in großen Kategorien (Kündigung, 17 Fälle) nie ein Querverweis.
+// ÜBER DIE KATEGORIE HINAUS gibt es nur mit einem echten Grund (erster Durchlauf 12/2026
+// hatte „Mobbing → keine Zeiterfassung“, „Handyverbot → Überstunden“: ein einzelnes
+// Allerwelts-Wort oder § 17 BBiG reichte): entweder dieselbe Vorschrift MIT Absatz, die in
+// höchstens 6 Fällen vorkommt, oder dieselbe Vorschrift ohne Absatz in höchstens 4 Fällen UND ein gemeinsames Themenwort,
+// oder mindestens zwei gemeinsame Themenwörter (ohne FUELLWORT). Sonst bleibt der Fall in
+// seiner Kategorie; die Kategorie-Liste „Weitere Fälle“ darunter fängt den Rest auf.
 // Gleichstand → Reihenfolge in faelle.js (thematisch sortiert). Kein Zufall: die Seiten
 // werden eingecheckt und --check vergleicht byteweise.
 // Die zwei Übersichtsfälle sind das Ziel, auf das ein Leser aus dem Thema kommen soll —
 // Search Console 11/2026: kuendigung-wegen-krankheit +108 Klicks, aber die Übersicht dazu
 // bekam von dort keinen Link.
+// Kein Fall darf ohne eingehenden Link bleiben (vorher 10 von 116, z. B. zeugnis, ausland):
+// Google findet eine Seite, die nur über die Sitemap hängt, schlechter und gewichtet sie
+// geringer. Waisen holt ein Nachlauf heran, siehe unten.
 const UEBERSICHT = { kuendigung: 'kuendigungsschutz-azubi', ausbildung: 'rechte-pflichten-ausbildung' };
 const VERWANDT_ANZAHL = 4;
+// Paare, die dieselbe Vorschrift zitieren und trotzdem nichts miteinander zu tun haben (bei
+// der Durchsicht der 116 Seiten gefunden; kein Eintrag in faelle.js, dort arbeitet ein anderer
+// Strang an den SEO-Karten). § 14 Abs. 2 BBiG steht bei „putzen“ (Ausbildungszweck) UND beim
+// Berichtsheft, § 14 Abs. 1 Nr. 1 bei „Putzen“ UND „Homeoffice“, § 19 Abs. 1 Nr. 1 bei
+// Prüfungsfreistellung UND Schulfahrtkosten, § 2 Abs. 1 ArbZG bei Nebenjob UND Bereitschaft.
+const KEIN_QUERVERWEIS = [
+  ['putzen', 'berichtsheft-zuhause'], ['putzen', 'berichtsheft-unterschrift'],
+  ['putzen', 'homeoffice-azubi'], ['eintoenig', 'homeoffice-azubi'],
+  ['berufsschule-fahrtkosten', 'pruefungsfreistellung'], ['nebenjob', 'bereitschaftsdienst'],
+  ['ausbildungszeit-verkuerzung', 'nach-pruefung-weiterarbeiten'],
+  ['schutzkleidung', 'homeoffice-azubi'], ['pruefungsgebuehr', 'homeoffice-azubi'], ['schulbuecher-kosten', 'homeoffice-azubi'],
+].map(([a, b]) => [a + '|' + b, b + '|' + a]).flat();
+const QUER_MIN_WOERTER = 2;
+const QUER_GENAU_MAX = 6;
+const QUER_GROB_MAX = 4;
 const paragraphenVon = (s) => {
   const roh = [s.law || '', ...(s.laws || []).map((l) => l.title)].join(' ; ');
   const genau = new Set(), grob = new Set();
@@ -96,43 +118,100 @@ const paragraphenVon = (s) => {
   return { genau, grob };
 };
 // Wörter, die in fast jedem Fall stecken und deshalb nichts verbinden
-const FUELLWORT = new Set(['azubi', 'azubis', 'ausbildung', 'auszubildende', 'auszubildender', 'betrieb', 'chef', 'chefin', 'darf', 'muss', 'mein', 'meine', 'meinen', 'einen', 'eine', 'nicht', 'immer', 'wegen', 'während', 'trotz', 'obwohl', 'arbeit', 'arbeiten', 'ausbilder', 'werden', 'wird', 'kann', 'soll', 'machen', 'bekommen', 'keine', 'kein']);
+const FUELLWORT = new Set(['azubi', 'azubis', 'ausbildung', 'auszubildende', 'auszubildender', 'betrieb', 'chef', 'chefin', 'darf', 'muss', 'mein', 'meine', 'meinen', 'einen', 'eine', 'nicht', 'immer', 'wegen', 'während', 'trotz', 'obwohl', 'arbeit', 'arbeiten', 'ausbilder', 'werden', 'wird', 'kann', 'soll', 'machen', 'bekommen', 'keine', 'kein',
+  // zweite Runde: Wörter, die in vielen Themen vorkommen und nur scheinbar verbinden
+  'stunde', 'stunden', 'zeit', 'tage', 'woche', 'wochen', 'recht', 'rechte', 'pflicht', 'pflichten', 'geld', 'frei', 'sagt', 'will', 'dürfen', 'müssen', 'ohne', 'nach', 'vorher', 'auch', 'ganz', 'mehr', 'gibt', 'lassen', 'verlangt', 'verboten', 'erlaubt', 'regeln', 'gelten', 'darf', 'zahlen', 'bezahlt', 'deine', 'deinen', 'monate', 'jahres', 'jahren', 'kommt', 'später', 'gehalt', 'nimmst', 'brauch', 'selbst', 'zahlst', 'kaufen', 'hause', 'zwisch', 'schrif', 'mündli', 'sonder']);
 // Verglichen wird der Wortanfang (6 Zeichen), damit „krank“ und „Krankheit“ zusammenfinden.
 const FUELLSTAMM = new Set([...FUELLWORT].map((w) => w.slice(0, 6)));
 const woerterVon = (txt) => String(txt).toLowerCase().replace(/[^a-zäöüß0-9]+/g, ' ').split(' ')
   .filter((w) => w.length >= 5 && !FUELLWORT.has(w)).map((w) => w.slice(0, 6)).filter((w) => !FUELLSTAMM.has(w));
+// Das Ergebnis je Fall: { id: [verwandte ids] }. Die Gründe (für Prüfung und Durchsicht)
+// landen in VERWANDT_GRUND[von][nach] = { genau, grob, woerter, gleicheKat }.
+const VERWANDT_GRUND = {};
 function verwandteBerechnen() {
   const woerterJeFall = new Map(faelle.map((s) => [s.id, new Set(woerterVon(ohneAnf(s.title)))]));
   for (const [w, liste] of Object.entries(KW)) for (const id of liste) for (const x of woerterVon(w)) woerterJeFall.get(id)?.add(x);
   const para = new Map(faelle.map((s) => [s.id, paragraphenVon(s)]));
-  const haeufig = {};
-  for (const p of para.values()) for (const q of p.grob) haeufig[q] = (haeufig[q] || 0) + 1;
+  const haeufig = {}, haeufigGenau = {};
+  for (const p of para.values()) {
+    for (const q of p.grob) haeufig[q] = (haeufig[q] || 0) + 1;
+    for (const q of p.genau) haeufigGenau[q] = (haeufigGenau[q] || 0) + 1;
+  }
   const pos = new Map(faelle.map((s, i) => [s.id, i]));
+  const byId = new Map(faelle.map((s) => [s.id, s]));
+  const bewerte = (s, x) => {
+    const gleicheKat = x.cat === s.cat;
+    let p = gleicheKat ? 2 : 0;
+    const a = para.get(s.id), b = para.get(x.id);
+    const genau = [...a.genau].filter((q) => b.genau.has(q));
+    const grob = [...a.grob].filter((q) => b.grob.has(q));
+    for (const q of genau) p += 3;
+    for (const q of grob) p += haeufig[q] > 8 ? 0.5 : 1;
+    const woerter = [...woerterJeFall.get(s.id)].filter((q) => woerterJeFall.get(x.id).has(q));
+    p += Math.min(woerter.length, 3);
+    // „echter Grund“ für einen Querverweis (siehe Kopf)
+    const echt = genau.some((q) => haeufigGenau[q] <= QUER_GENAU_MAX)
+      || (grob.some((q) => haeufig[q] <= QUER_GROB_MAX) && woerter.length >= 1)
+      || woerter.length >= QUER_MIN_WOERTER;
+    const gesperrt = !gleicheKat && (KEIN_QUERVERWEIS.includes(s.id + '|' + x.id) || Object.values(UEBERSICHT).includes(x.id));
+    return { id: x.id, cat: x.cat, p, echt: echt && !gesperrt, gleicheKat, genau, grob, woerter };
+  };
+  const roh = {};
+  for (const s of faelle) {
+    roh[s.id] = faelle.filter((x) => x.id !== s.id).map((x) => bewerte(s, x))
+      .filter((k) => k.p >= 1 && (k.gleicheKat || k.echt))
+      .sort((a, b) => b.p - a.p || pos.get(a.id) - pos.get(b.id));
+  }
   const aus = {};
   for (const s of faelle) {
-    const kand = faelle.filter((x) => x.id !== s.id).map((x) => {
-      let p = x.cat === s.cat ? 2 : 0;
-      const a = para.get(s.id), b = para.get(x.id);
-      for (const q of a.genau) if (b.genau.has(q)) p += 3;
-      for (const q of a.grob) if (b.grob.has(q)) p += haeufig[q] > 8 ? 0.5 : 1;
-      let w = 0;
-      for (const q of woerterJeFall.get(s.id)) if (woerterJeFall.get(x.id).has(q)) w++;
-      return { id: x.id, cat: x.cat, p: p + Math.min(w, 3) };
-    }).filter((k) => k.p >= 1).sort((a, b) => b.p - a.p || pos.get(a.id) - pos.get(b.id));
-    let wahl = kand.slice(0, VERWANDT_ANZAHL);
-    const quer = kand.find((k) => k.cat !== s.cat && k.p >= 2);
-    if (quer && wahl.every((k) => k.cat === s.cat)) wahl = [...wahl.slice(0, VERWANDT_ANZAHL - 1), quer];
+    let wahl = roh[s.id].slice(0, VERWANDT_ANZAHL);
+    const quer = roh[s.id].find((k) => !k.gleicheKat && k.p >= 3);
+    if (quer && wahl.every((k) => k.gleicheKat)) wahl = [...wahl.slice(0, VERWANDT_ANZAHL - 1), quer];
     wahl = wahl.map((k) => k.id);
     const hub = UEBERSICHT[s.cat];
     if (hub && hub !== s.id && !wahl.includes(hub)) {
       // Platz macht der schwächste Fall aus der eigenen Kategorie, nicht der Querverweis
       if (wahl.length >= VERWANDT_ANZAHL) {
-        const raus = wahl.map((id) => faelle.find((x) => x.id === id).cat === s.cat).lastIndexOf(true);
+        const raus = wahl.map((id) => byId.get(id).cat === s.cat).lastIndexOf(true);
         wahl.splice(raus < 0 ? wahl.length - 1 : raus, 1);
       }
       wahl = [hub, ...wahl];
     }
     aus[s.id] = wahl;
+  }
+  // Waisen: ein Fall ohne eingehenden Link bekommt einen von dem Fall, der ihn am
+  // stärksten bewertet (gleiche Kategorie zuerst, sonst nur mit echtem Grund). Platz macht
+  // der schwächste Eintrag des Spenders, der selbst noch von einem anderen Fall verlinkt
+  // wird und weder Übersicht noch der einzige Querverweis ist.
+  const eingehend = () => { const n = {}; for (const l of Object.values(aus)) for (const id of l) n[id] = (n[id] || 0) + 1; return n; };
+  const hubs = new Set(Object.values(UEBERSICHT));
+  for (let runde = 0; runde < 5; runde++) {
+    const n = eingehend();
+    const waisen = faelle.filter((s) => !n[s.id]);
+    if (!waisen.length) break;
+    for (const w of waisen) {
+      const spender = faelle.filter((x) => x.id !== w.id).map((x) => ({ x, k: bewerte(x, w) }))
+        .filter(({ k }) => k.p >= 1 && (k.gleicheKat || k.echt))
+        .sort((u, v) => v.k.p - u.k.p || pos.get(u.x.id) - pos.get(v.x.id));
+      for (const { x } of spender) {
+        const liste = aus[x.id];
+        if (liste.includes(w.id)) break;
+        const nn = eingehend();
+        const opfer = liste.map((id, i) => ({ id, i, k: bewerte(x, byId.get(id)) }))
+          .filter(({ id, k }) => !hubs.has(id) && nn[id] > 1 && k.gleicheKat)
+          .sort((u, v) => u.k.p - v.k.p || v.i - u.i)[0];
+        if (!opfer) continue;
+        liste.splice(opfer.i, 1, w.id);
+        break;
+      }
+    }
+  }
+  for (const s of faelle) {
+    VERWANDT_GRUND[s.id] = {};
+    for (const id of aus[s.id]) {
+      const k = bewerte(s, byId.get(id));
+      VERWANDT_GRUND[s.id][id] = { gleicheKat: k.gleicheKat, genau: k.genau, grob: k.grob, woerter: k.woerter, echt: k.echt };
+    }
   }
   return aus;
 }
@@ -255,6 +334,7 @@ function linkMap() {
 const LINKMAP = JSON.stringify(linkMap());
 
 const VERWANDT = verwandteBerechnen();
+if (process.argv.includes('--verwandt-json')) { console.log(JSON.stringify({ wahl: VERWANDT, grund: VERWANDT_GRUND, cat: Object.fromEntries(faelle.map((s) => [s.id, s.cat])) })); process.exit(0); }
 
 // JSON in <script>: "</" darf nicht roh stehen, sonst endet das Skript-Element.
 const ldJson = (o) => JSON.stringify(o, null, 2).replace(/<\//g, '<\\/');
@@ -296,7 +376,7 @@ function seite(s, lang) {
   // '"Weihnachtsgeld bekommen nur die Festangestellten."' — kein Wort der Suche
   // („bekommen azubis weihnachtsgeld“), 5.771 Einblendungen in 28 Tagen bei 0,4 % Klickrate.
   // Das Zitat bleibt als Sprechblase direkt darunter. Hinter dem ersten „?“ steht im
-  // SEO-Titel nur noch der Zusatz fürs Suchergebnis („Anspruch und Höhe“).
+  // SEO-Titel nur noch der Zusatz fürs Suchergebnis (z. B. „Höhe je Branche“).
   const frage = frageVon(s, lang);
   const paragraphen = String(s.law || '').split(/\s*\/\s*/).filter(Boolean);
   const gesetze = (d.laws || []).map((l) => `
@@ -476,7 +556,16 @@ ${nachbarn.length ? `
     function rcKopieren(btn) {
         var text = btn.closest('.email-output').querySelector('.email-text').textContent;
         var fertig = function () { var alt = btn.textContent; btn.textContent = btn.getAttribute('data-kopiert'); setTimeout(function () { btn.textContent = alt; }, 1800); };
-        if (navigator.clipboard) navigator.clipboard.writeText(text).then(fertig, function () {});
+        // Ersatzweg: ohne navigator.clipboard (kein https, altes WebView) oder bei abgelehntem Schreiben
+        var notnagel = function () {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+            document.body.appendChild(ta); ta.select();
+            var ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* bleibt false */ }
+            document.body.removeChild(ta);
+            if (ok) fertig();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(fertig, notnagel); else notnagel();
         if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'mustermail_kopiert', fall: document.body.getAttribute('data-fall'), ort: 'fallseite' });
     }
     // Teilen: am Handy das System-Menü (WhatsApp & Co.), sonst den Link kopieren.

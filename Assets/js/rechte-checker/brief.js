@@ -116,9 +116,9 @@
         function absatzFuer(inhalt, rest) {
             var m = inhalt.match(BEDINGUNG), label, an;
             if (m) { label = m[1]; an = false; }
-            else { label = kuerzen(inhalt.replace(/\[([^\]]*)\]/g, '$1'), 72); an = true; }
+            else { label = kuerzen(inhalt.replace(/\[([^\]]*)\]/g, '$1'), 200); an = true; }
             var key = 'a' + absaetze.length;
-            var a = { key: key, label: label, vorschau: m ? kuerzen((inhalt.slice(m[0].length) || rest).replace(/\[([^\]]*)\]/g, '$1'), 90) : '', an: an };
+            var a = { key: key, label: label, vorschau: m ? kuerzen((inhalt.slice(m[0].length) || rest).replace(/\[([^\]]*)\]/g, '$1'), 320) : '', an: an };
             absaetze.push(a);
             return a;
         }

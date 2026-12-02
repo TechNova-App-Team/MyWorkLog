@@ -94,11 +94,11 @@
   }
 }
     </script>
-    <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
-    <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=67a2569ab8">
-    <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=66c641bac7">
-    <script defer src="/Assets/js/ph-init.js?v=57b1cbe27a"></script>
-    <script defer src="/Assets/js/rechte-checker/brief.js?v=cf0dec296f"></script>
+    <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css">
+    <link rel="stylesheet" href="/Assets/css/rechte-checker.css">
+    <link rel="stylesheet" href="/Assets/css/rechte-fall.css">
+    <script defer src="/Assets/js/ph-init.js"></script>
+    <script defer src="/Assets/js/rechte-checker/brief.js"></script>
 </head>
 <body class="fall-seite" data-fall="mobbing">
     <div class="ambient"></div>
@@ -200,7 +200,6 @@ Mit freundlichen Grüßen
                     <li><a href="/rechte-checker/sexuelle-belaestigung/" data-urteil="nein" data-verwandt="sexuelle-belaestigung"><span class="rf-verwandt-frage">Sexuelle Belästigung in der Ausbildung: Was kannst du tun?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Mobbing</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
                     <li><a href="/rechte-checker/anschreien-beleidigung/" data-urteil="nein" data-verwandt="anschreien-beleidigung"><span class="rf-verwandt-frage">Vom Chef angeschrien und beleidigt: Was darf der Ausbilder?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Mobbing</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
                     <li><a href="/rechte-checker/diskriminierung/" data-urteil="nein" data-verwandt="diskriminierung"><span class="rf-verwandt-frage">Diskriminierung in der Ausbildung: Welche Rechte hast du?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Mobbing</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-                    <li><a href="/rechte-checker/keine-zeiterfassung/" data-urteil="nein" data-verwandt="keine-zeiterfassung"><span class="rf-verwandt-frage">Keine Zeiterfassung im Betrieb: Was gilt für Azubis?</span><span class="rf-verwandt-kat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Arbeitszeit</span><svg class="rf-verwandt-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
                         </ul>
                     </section>
                 </article>
@@ -232,7 +231,16 @@ Mit freundlichen Grüßen
     function rcKopieren(btn) {
         var text = btn.closest('.email-output').querySelector('.email-text').textContent;
         var fertig = function () { var alt = btn.textContent; btn.textContent = btn.getAttribute('data-kopiert'); setTimeout(function () { btn.textContent = alt; }, 1800); };
-        if (navigator.clipboard) navigator.clipboard.writeText(text).then(fertig, function () {});
+        // Ersatzweg: ohne navigator.clipboard (kein https, altes WebView) oder bei abgelehntem Schreiben
+        var notnagel = function () {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+            document.body.appendChild(ta); ta.select();
+            var ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* bleibt false */ }
+            document.body.removeChild(ta);
+            if (ok) fertig();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(fertig, notnagel); else notnagel();
         if (typeof mwlEvent === 'function') mwlEvent('rechte_checker', { aktion: 'mustermail_kopiert', fall: document.body.getAttribute('data-fall'), ort: 'fallseite' });
     }
     // Teilen: am Handy das System-Menü (WhatsApp & Co.), sonst den Link kopieren.

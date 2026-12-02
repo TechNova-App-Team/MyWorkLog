@@ -177,7 +177,7 @@ gruppe('Verwandte Fälle');
   const doppelt = de.filter((x) => new Set(x.v.map((l) => l.id)).size !== x.v.length).map((x) => x.s.id);
   t(doppelt.length === 0, 'kein verwandter Fall doppelt', doppelt.join(','));
   const quer = de.filter((x) => x.v.some((l) => kat[l.id] !== x.s.cat)).length;
-  t(quer >= F.length / 2, 'mindestens die Hälfte der Seiten verlinkt über die eigene Kategorie hinaus', quer + ' von ' + F.length);
+  t(quer >= F.length / 3, 'mindestens ein Drittel der Seiten verlinkt über die eigene Kategorie hinaus', quer + ' von ' + F.length);
   for (const [cat, hub] of [['kuendigung', 'kuendigungsschutz-azubi'], ['ausbildung', 'rechte-pflichten-ausbildung']]) {
     const thema = de.filter((x) => x.s.cat === cat && x.s.id !== hub);
     const ohne = thema.filter((x) => !x.v.some((l) => l.id === hub)).map((x) => x.s.id);
@@ -189,6 +189,24 @@ gruppe('Verwandte Fälle');
     return v.some((l) => mehr.includes(`/rechte-checker/${l.id}/"`));
   }).map(({ s }) => s.id);
   t(wiederholt.length === 0, '„Weitere Fälle“ wiederholt keinen verwandten Fall', wiederholt.join(','));
+
+  // Eingehende Links: kein Fall hängt nur an der Sitemap (vor 12/2026: 10 von 116 ohne Link)
+  const eingehend = {};
+  for (const x of de) for (const l of x.v) eingehend[l.id] = (eingehend[l.id] || 0) + 1;
+  const waisen = F.filter((s) => !eingehend[s.id]).map((s) => s.id);
+  t(waisen.length === 0, 'jeder Fall wird von mindestens einem anderen Fall verlinkt', waisen.join(','));
+  // Querverweise brauchen einen echten Grund (Daten aus rechte-seiten.mjs --verwandt-json)
+  const rj = JSON.parse(execFileSync('node', ['tools/rechte-seiten.mjs', '--verwandt-json'], { encoding: 'utf8', maxBuffer: 1 << 24 }));
+  const alleQuer = de.flatMap((x) => x.v.filter((l) => kat[l.id] !== x.s.cat).map((l) => ({ von: x.s.id, nach: l.id })));
+  t(alleQuer.length > 0, 'Gegenprobe: es gibt überhaupt Querverweise zu prüfen', alleQuer.length);
+  const ohneGrund = alleQuer.filter(({ von, nach }) => {
+    const g = rj.grund[von] && rj.grund[von][nach];
+    return !g || !g.echt || !(g.genau.length || g.woerter.length >= 2 || (g.grob.length && g.woerter.length >= 1));
+  }).map((q) => q.von + '→' + q.nach);
+  t(ohneGrund.length === 0, 'jeder Querverweis über die Kategorie hinaus teilt eine Vorschrift mit Absatz oder mindestens zwei Themenwörter', ohneGrund.join(', '));
+  t(JSON.stringify(Object.keys(rj.wahl).map((k) => rj.wahl[k])) === JSON.stringify(F.map((s) => de.find((x) => x.s.id === s.id).v.map((l) => l.id))), 'Seiten zeigen genau die berechneten Verwandten');
+  const bekannteSchlechte = [['mobbing', 'keine-zeiterfassung'], ['handyverbot', 'ueberstunden']];
+  t(bekannteSchlechte.every(([v, n]) => !rj.wahl[v].includes(n)), 'bekannte Fehlgriffe (Mobbing→Zeiterfassung, Handyverbot→Überstunden) bleiben draußen');
 
   // EN: pages/en ist gitignored und wird in CI nicht gebaut (tests.yml fährt rechte-seiten.mjs nicht)
   if (process.env.CI && !fs.existsSync('pages/en/rechte-checker')) console.log('  skip  EN-Fallseiten (in CI nicht gebaut)');

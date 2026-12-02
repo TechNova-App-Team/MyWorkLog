@@ -4358,7 +4358,12 @@ window.RC_STICHWORTE = {
     'wann darf der betrieb kündigen': ['kuendigungsschutz-azubi'],
 };
 
-// Titel fuer Google (<title>, og:title, FAQ-Frage) — die H1 bleibt das Chef-Zitat.
+// Titel fuer Google (<title>, og:title, FAQ-Frage, H1 bis zum ersten „?“).
+// Ein Titel bis 52 Zeichen bekommt „ | MyWorkLog“ angehaengt — fuer hoechstens 60 Zeichen im
+// Suchergebnis also <= 48 oder 53–60 Zeichen.
+// 02.12.2026: 12 Faelle nach Suchanfragen JE SEITE neu (GSC 02.11.–01.12.), Vorher/Nachher und
+// Messplan in Lokales/werbung/seo-titel-2026-12-02.md. Kontrollgruppe (pruefungsfreistellung,
+// berufsschule-fahrtkosten, blockunterricht, schulbuecher-kosten) bewusst NICHT angefasst.
 // Grund (Search Console 29.09.–26.10.2026): Fallseiten standen im Schnitt auf
 // Position 6,8, aber die CTR lag bei 0,8 %. Wer "bekommen azubis weihnachtsgeld"
 // sucht, sah "Weihnachtsgeld bekommen nur die Festangestellten." — klingt wie die
@@ -4367,10 +4372,19 @@ window.RC_STICHWORTE = {
 // Eigene Meta-Beschreibung fuer die Faelle mit den meisten Impressionen (Search Console 11/2026).
 // Sonst setzt rechte-seiten.mjs sie aus dem Urteil zusammen. Hoechstens 160 Zeichen, DE und EN Pflicht.
 window.RC_SEO_TEXT = {
-    'weihnachtsgeld-azubi': 'Kein Gesetz schreibt es vor, aber Tarif, Vertrag oder betriebliche Übung können dir einen Anspruch geben. Was Branchen zahlen und wie du es prüfst.',
+    'weihnachtsgeld-azubi': 'Nicht per Gesetz, aber oft per Tarif oder Vertrag. In Metall und Chemie gibt es mit dem Urlaubsgeld zusammen 100 % einer Monatsvergütung und mehr (WSI).',
     'kuendigung-wegen-krankheit': 'In der Probezeit ja, ohne Grund. Danach braucht der Betrieb einen wichtigen Grund, und Krankheit ist das grundsätzlich nicht (§ 22 BBiG).',
-    'krank-berufsschule': 'Nein: Wer arbeitsunfähig ist, muss auch nicht zur Schule. Dort musst du dich aber meist extra abmelden und entschuldigen. Auch: was bei Prüfungen gilt.',
-    'krankmeldung-ab-tag-eins': 'Ja: Der Betrieb darf die Bescheinigung ab dem ersten Tag verlangen, sonst ist sie ab dem vierten Kalendertag nötig (§ 5 EntgFG). So läuft es mit der eAU.',
+    'krank-berufsschule': 'Krankgeschrieben heißt: auch keine Berufsschule. Bei der Schule meldest du dich trotzdem meist am ersten Tag ab und reichst eine eigene Entschuldigung ein.',
+    'krankmeldung-ab-tag-eins': 'Sobald dein Betrieb es verlangt: § 5 EntgFG erlaubt die AU ab Tag eins, sonst gilt der vierte Kalendertag. Melden musst du dich möglichst vor Arbeitsbeginn.',
+    'berichtsheft-unterschrift': 'Dein Ausbilder muss die Nachweise regelmäßig durchsehen, in der Praxis abzeichnen (§ 14 BBiG). Fehlen Unterschriften, wackelt die Prüfungszulassung.',
+    'berufsschule-fehlen': 'Unentschuldigtes Fehlen ist eine Pflichtverletzung: Abmahnung, kein Geld für die Fehlzeit, im Wiederholungsfall sogar die Kündigung (§ 22 BBiG).',
+    'wochenende': 'Unter 18 nur in Branchen wie Handel, Gastronomie, Bäckerei oder Klinik, dann mit freiem Ersatztag (§ 16 JArbSchG). Ab 18 ist Samstag ein normaler Werktag.',
+    'nachtarbeit': 'Unter 18 nur von 6 bis 20 Uhr (§ 14 JArbSchG), ab 16 mit Ausnahmen wie Gastronomie bis 22 und Schichtbetrieb bis 23 Uhr. Ab 18 ist Nachtschicht erlaubt.',
+    'arzttermin': 'Geht der Termin nicht außerhalb der Arbeitszeit, stellt dich der Betrieb bezahlt frei, mit Weg (§ 19 BBiG). Nacharbeiten oder Urlaub nehmen musst du nicht.',
+    'feiertagsarbeit': 'Grundsätzlich nicht (§ 9 ArbZG), nur in Branchen wie Gastronomie oder Klinik, mit Ersatzruhetag. Unter 18 sind 25.12., 1.1., Ostersonntag und 1.5. immer frei.',
+    'kassenfehlbetrag': 'Nur bei nachgewiesenem Verschulden, bei leichter Fahrlässigkeit gar nicht. Pauschale Abzüge und Schadenspauschalen im Vertrag sind unzulässig (§ 12 BBiG).',
+    'krankheit-urlaub-abziehen': 'Nein. Krankheitstage sind kein Urlaub und werden nicht verrechnet, auch nicht bei vielen Fehltagen. Krank im Urlaub? Mit AU zählt der Tag nicht (§ 9 BUrlG).',
+    'berichtsheft-zuhause': 'Ja. Der Betrieb muss dir Gelegenheit geben, das Berichtsheft am Arbeitsplatz zu führen (§ 14 BBiG). Es ist Ausbildungszeit, zuhause musst du es nicht schreiben.',
     'heiligabend-silvester': 'Meist ja: Der 24. und 31.12. sind keine Feiertage. Unter 18 ist nach 14 Uhr Schluss (§ 18 JArbSchG). Was Tarif, Vertrag und Urlaub dazu regeln.',
     'betriebsurlaub': 'Ja, aber nur für einen Teil deines Urlaubs und mit Betriebsrat. Hast du keinen Urlaub mehr, zahlt der Betrieb trotzdem (§ 7 BUrlG, § 19 BBiG).',
     'rechte-pflichten-ausbildung': 'Die Pflichten des Azubis (§ 13 BBiG) und des Betriebs (§ 14 BBiG) im Überblick: Ausbildungsmittel, Berichtsheft, Freistellung, Vergütung, Zeugnis.',
@@ -4378,29 +4392,29 @@ window.RC_SEO_TEXT = {
 };
 
 window.RC_SEO = {
-    'weihnachtsgeld-azubi': 'Bekommen Azubis Weihnachtsgeld? Anspruch und Höhe',
+    'weihnachtsgeld-azubi': 'Bekommen Azubis Weihnachtsgeld? Höhe je Branche',
     'pruefungsfreistellung': 'Prüfung in der Ausbildung: Muss ich dafür Urlaub nehmen?',
-    'krank-berufsschule': 'Krankgeschrieben: Muss ich als Azubi in die Berufsschule?',
-    'krankmeldung-ab-tag-eins': 'Krankmeldung ab dem ersten Tag: Darf der Betrieb das?',
-    'nachtarbeit': 'Dürfen Azubis nachts arbeiten? Nachtarbeit unter 18',
-    'berichtsheft-zuhause': 'Berichtsheft zuhause schreiben – muss ich das?',
+    'krank-berufsschule': 'Krankmeldung für die Berufsschule: Reicht die AU aus?',
+    'krankmeldung-ab-tag-eins': 'Krankschreibung ab dem 1. Tag: Ab wann gilt das?',
+    'nachtarbeit': 'Dürfen Azubis Nachtschicht machen? Regeln unter und ab 18',
+    'berichtsheft-zuhause': 'Berichtsheft in der Arbeitszeit schreiben: Darf ich das?',
     'berufsschule-fahrtkosten': 'Fahrtkosten zur Berufsschule: Wer zahlt beim Azubi?',
-    'arzttermin': 'Arzttermin während der Arbeitszeit – was gilt für Azubis?',
+    'arzttermin': 'Arzttermin während der Arbeitszeit: Bezahlt als Azubi?',
     'schulbuecher-kosten': 'Schulbücher in der Ausbildung: Wer muss sie zahlen?',
     'akkordarbeit': 'Akkordarbeit in der Ausbildung – ist das erlaubt?',
     'kuendigung-wegen-krankheit': 'Kündigung wegen Krankheit in der Ausbildung – geht das?',
-    'berichtsheft-unterschrift': 'Wer muss das Berichtsheft unterschreiben – und wann?',
+    'berichtsheft-unterschrift': 'Wer unterschreibt das Berichtsheft – und wann?',
     'urlaub-schulzeit': 'Urlaub an Berufsschultagen nehmen – muss ich das?',
     'blockunterricht': 'Blockunterricht: Muss ich danach noch in den Betrieb?',
-    'kassenfehlbetrag': 'Kassendifferenz als Azubi: Muss ich das Minus zahlen?',
+    'kassenfehlbetrag': 'Kassendifferenz als Azubi: Muss ich das Minus selbst zahlen?',
     'nebenjob': 'Nebenjob in der Ausbildung – ist das erlaubt?',
     'probezeit-verlaengert': 'Probezeit in der Ausbildung verlängern – geht das?',
     'fahrtkosten-arbeit': 'Fahrtkosten zur Arbeit als Azubi: Wer zahlt?',
     'ausbildungskosten-zurueck': 'Ausbildung abbrechen: Muss ich Geld zurückzahlen?',
-    'feiertagsarbeit': 'Arbeiten am Feiertag als Azubi – ist das erlaubt?',
+    'feiertagsarbeit': 'Dürfen Azubis an Feiertagen arbeiten? Regeln unter 18',
     'urlaubsabgeltung': 'Urlaubsabgeltung für Azubis: Wird Resturlaub ausgezahlt?',
     'lehrgeld': 'Lehrgeld für die Ausbildung zahlen – ist das erlaubt?',
-    'wochenende': 'Samstags arbeiten als Azubi – ist das erlaubt?',
+    'wochenende': 'Dürfen Azubis samstags arbeiten? Regeln fürs Wochenende',
     'jav-wahlrecht': 'JAV-Wahl im Betrieb: Ab wann ist sie Pflicht?',
     'putzen': 'Putzen als Azubi – muss ich das machen?',
     'verguetung-zu-spaet': 'Ausbildungsvergütung zu spät – wann muss sie da sein?',
@@ -4426,7 +4440,7 @@ window.RC_SEO = {
     'krank-kein-geld': 'Krank in der Ausbildung: Bekomme ich weiter Geld?',
     'diagnose-chef': 'Muss ich dem Chef meine Diagnose sagen? Rechte als Azubi',
     'krank-arbeiten': 'Krankgeschrieben: Muss ich als Azubi von zu Hause arbeiten?',
-    'krankheit-urlaub-abziehen': 'Krankheitstage vom Urlaub abziehen – darf der Betrieb das?',
+    'krankheit-urlaub-abziehen': 'Urlaub wegen Krankheit abziehen: Darf der Betrieb das?',
     'kuendigung-drohung': 'Mit Kündigung gedroht: Was darf der Chef in der Ausbildung?',
     'abmahnung': 'Abmahnung in der Ausbildung: Was bedeutet sie für dich?',
     'aufhebungsvertrag': 'Aufhebungsvertrag in der Ausbildung: Muss ich unterschreiben?',
