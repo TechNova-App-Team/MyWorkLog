@@ -138,7 +138,7 @@
         if (root.classList.contains('mwl-silvester-deko') && szene()) szene().start();
         gruss();
         const karte = document.getElementById('svCard');
-        if (!karte || !root.classList.contains('mwl-silvester-karte')) return;
+        if (!karte) return;
 
         const kopf = el('div', 'sv-kopf');
         const marke = el('span', 'sv-marke');
@@ -179,6 +179,16 @@
         });
         dekoZeigen();
 
+        // Nach dem X bleibt nur der Schalter stehen (Grund: weihnachten.js, klein()).
+        function klein() {
+            clearInterval(uhr);
+            karte.replaceChildren(deko);
+            karte.removeAttribute('aria-labelledby');
+            karte.setAttribute('aria-label', T('Feuerwerk', 'Fireworks'));
+            root.classList.add('mwl-silvester-klein');
+        }
+        if (!root.classList.contains('mwl-silvester-karte')) { klein(); return; }
+
         const zu = el('button', 'sv-close');
         zu.type = 'button';
         zu.appendChild(icon(ICON_X));
@@ -187,8 +197,8 @@
         zu.title = zuText;
         zu.addEventListener('click', function () {
             lsSet(LS_STAND, 'weg');
-            clearInterval(uhr);
             root.classList.remove('mwl-silvester-karte');   // Feuerwerk bleibt, wie bei Weihnachten
+            klein();
             ereignis('weg');
         });
         kopf.append(marke, text, deko, zu);

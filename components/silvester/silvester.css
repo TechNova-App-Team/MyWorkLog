@@ -110,6 +110,8 @@ html.mwl-silvester-deko .view-section:not(#view-dashboard) {
 
 /* ─── Karte: Countdown + Rueckblick ─────────────────────────────────── */
 .sv-card { display: none; }
+/* Nach dem X nur der Schalter, rechtsbündig (links schwebt am Handy #mobileMenuToggle). */
+html.mwl-silvester-klein:not(.mwl-silvester-karte) .sv-card { display: flex; justify-content: flex-end; margin: 0 0 0.5rem; }
 html.mwl-silvester-karte .sv-card {
     display: block;
     /* Das JS fuellt die Karte erst nach dem Laden; ohne Mindesthoehe schoebe sie das Dashboard. */

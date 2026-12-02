@@ -489,6 +489,8 @@
 
 /* --- AUTOSAVE INDICATOR --- */
 .autosave-indicator {
+    /* Unsichtbar (opacity 0) lag die Anzeige über dem Schalter „Deko aus“ unten links und schluckte jeden Klick. */
+    pointer-events: none;
     position: fixed;
     bottom: 20px;
     left: 20px;

@@ -10,7 +10,7 @@
 // Die Zeile baut sich hier auf (DE/EN direkt im Code), weil der i18n-Walk nur festes Markup sieht.
 // Das X blendet NUR die Zeile aus, die Deko bleibt (wie bei Halloween). Bis v9.8.19 nahm es die Deko mit;
 // der Nutzer wollte die Deko behalten und die Meldung loswerden und war beides los (01.12.2026).
-// Ausschalten danach: „Deko aus“ auf den eigenständigen Seiten (gleicher Schlüssel).
+// Ausschalten danach: der Schalter bleibt allein und klein stehen (klein(), Klasse mwl-weihnachten-klein).
 (function () {
     'use strict';
 
@@ -110,7 +110,7 @@
         if (root.classList.contains('mwl-weihnachten-deko') && szene()) szene().start();
         gruss();
         const karte = document.getElementById('wnCard');
-        if (!karte || !root.classList.contains('mwl-weihnachten-karte')) return;
+        if (!karte) return;
 
         const [titelText, untenText] = zeile();
         const marke = el('span', 'wn-marke');
@@ -138,6 +138,16 @@
         });
         dekoZeigen();
 
+        // Nach dem X bleibt nur der Schalter stehen, klein am rechten Rand: ohne ihn gab es im Dashboard
+        // keinen Weg mehr, die Deko aus- oder wieder einzuschalten (Meldung des Nutzers, 02.12.2026).
+        function klein() {
+            karte.replaceChildren(deko);
+            karte.removeAttribute('aria-labelledby');
+            karte.setAttribute('aria-label', T('Winter-Deko', 'Winter decorations'));
+            root.classList.add('mwl-weihnachten-klein');
+        }
+        if (!root.classList.contains('mwl-weihnachten-karte')) { klein(); return; }
+
         const zu = el('button', 'wn-close');
         zu.type = 'button';
         zu.appendChild(icon(ICON_X));
@@ -147,6 +157,7 @@
         zu.addEventListener('click', function () {
             lsSet(LS_STAND, 'weg');
             root.classList.remove('mwl-weihnachten-karte');
+            klein();
             ereignis('weg');
         });
 

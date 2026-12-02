@@ -114,6 +114,13 @@ html.mwl-weihnachten-karte .wn-card {
     border-radius: 14px;
     box-shadow: var(--edge-top);
 }
+/* Nach dem X: nur noch der Schalter, rechtsbündig, ohne Rahmen. Rechts, weil am Handy oben links
+   #mobileMenuToggle schwebt. */
+html.mwl-weihnachten-klein:not(.mwl-weihnachten-karte) .wn-card {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 0.5rem;
+}
 .wn-ico { display: block; width: 16px; height: 16px; flex-shrink: 0; }
 .wn-ico svg { display: block; width: 100%; height: 100%; }
 .wn-marke { color: var(--wn-eis, var(--text-muted)); }

@@ -5,6 +5,7 @@
 // Begründung, welche Seiten bewusst OHNE Deko bleiben: Kopf von weihnachten-seite.js.
 //
 // Gleicher Speicherschlüssel wie „Feuerwerk aus“ im Dashboard. „Ausblenden“ dort betrifft nur den Countdown.
+// Der Schalter bleibt stehen und wechselt nur die Beschriftung (Grund: weihnachten-seite.js).
 (function () {
     'use strict';
     try {
@@ -14,32 +15,53 @@
         if (!imFenster) return;
         // Schlüssel tragen das NEUE Jahr (siehe silvester.js)
         const NEU = M === 0 ? d.getFullYear() : d.getFullYear() + 1;
-        if (localStorage.getItem('mwl_silvester_ruhe_' + NEU) === '1') return;
+        const LS_RUHE = 'mwl_silvester_ruhe_' + NEU;
 
         const root = document.documentElement;
-        root.classList.add('mwl-silvester', 'mwl-silvester-deko', 'mwl-silvester-seite');
+        const EN = function () { return root.lang === 'en'; };
+        root.classList.add('mwl-silvester');
+        if (localStorage.getItem(LS_RUHE) !== '1') root.classList.add('mwl-silvester-deko', 'mwl-silvester-seite');
+        // Stylesheet auch bei ausgeschalteter Deko: es trägt den Schalter (siehe weihnachten-seite.js).
         const css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = '/components/silvester/silvester-seite.css?v=dd050f67a5';
+        css.href = '/components/silvester/silvester-seite.css?v=71c6f54eea';
         document.head.appendChild(css);
 
-        const start = function () {
+        let szeneGeladen = false;
+        function szeneStart() {
+            if (window.SilvesterSzene) { window.SilvesterSzene.start(); return; }
+            if (szeneGeladen) return;
+            szeneGeladen = true;
             const s = document.createElement('script');
             s.src = '/components/silvester/silvester-szene.js?v=1d606426c3';
-            s.onload = function () { if (window.SilvesterSzene) window.SilvesterSzene.start(); };
+            s.onload = function () {
+                if (window.SilvesterSzene && root.classList.contains('mwl-silvester-deko')) window.SilvesterSzene.start();
+            };
             document.head.appendChild(s);
+        }
+
+        const start = function () {
+            if (root.classList.contains('mwl-silvester-deko')) szeneStart();
 
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'sv-seite-aus';
-            b.textContent = root.lang === 'en' ? 'Fireworks off' : 'Feuerwerk aus';
+            function zeigen() {
+                const an = root.classList.contains('mwl-silvester-deko');
+                b.textContent = an ? (EN() ? 'Fireworks off' : 'Feuerwerk aus') : (EN() ? 'Fireworks on' : 'Feuerwerk an');
+                b.setAttribute('aria-pressed', an ? 'true' : 'false');
+            }
             b.addEventListener('click', function () {
-                try { localStorage.setItem('mwl_silvester_ruhe_' + NEU, '1'); } catch (e) {}
-                root.classList.remove('mwl-silvester-deko', 'mwl-silvester-seite');
-                if (window.SilvesterSzene) window.SilvesterSzene.stop();
-                b.remove();
-                if (typeof mwlEvent === 'function') mwlEvent('silvester', { aktion: 'deko_aus' });
+                const an = !root.classList.contains('mwl-silvester-deko');
+                root.classList.toggle('mwl-silvester-deko', an);
+                root.classList.toggle('mwl-silvester-seite', an);
+                try { localStorage.setItem(LS_RUHE, an ? '' : '1'); } catch (e) {}
+                if (an) szeneStart();
+                else if (window.SilvesterSzene) window.SilvesterSzene.stop();
+                zeigen();
+                if (typeof mwlEvent === 'function') mwlEvent('silvester', { aktion: an ? 'deko_an' : 'deko_aus' });
             });
+            zeigen();
             document.body.appendChild(b);
         };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
