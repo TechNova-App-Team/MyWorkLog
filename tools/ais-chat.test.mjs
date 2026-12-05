@@ -589,4 +589,22 @@ t.gruppe('Preis-Hinweis im leeren Start');
     t.ok(I.preisHinweisHTML() === '', 'weggeklickt bleibt weg');
 }
 
+// ── Bitte, die Woche zu schreiben, ist keine fremde Bitte (05.12.2026) ─────
+// Kestrel 3.1 Turbo antwortete auf den ersten Satz unten „Ich bin nur für das Berichtsheft da“.
+{
+    const e = frisch();
+    const I = e.sandbox.AISChat._intern;
+    const ja = ['Kannst du mir eine woche bitte schreiben, standard dinge', 'mach mir den Bericht',
+        'kannst du mir für diese Woche einen Eintrag schreiben?', 'schreib was für KW 43', 'write my week with the usual stuff'];
+    const nein = ['schreib mir einen py code für einen randomizer', 'Schreib mir einen Bericht über Photosynthese',
+        'schreib mir ein Gedicht über mein Berichtsheft', 'Mittwoch ausführlicher', 'habe heute den Server neu gestartet'];
+    const treffer = ja.filter(s => I.schreibBitte(s));
+    t.ok(treffer.length === ja.length, 'Bitten um die Woche werden erkannt', ja.filter(s => !I.schreibBitte(s)));
+    t.ok(nein.every(s => !I.schreibBitte(s)), 'Code, Aufsatz, Gedicht, Aenderung, Erzaehlung bleiben aussen vor', nein.filter(s => I.schreibBitte(s)));
+    t.ok(treffer.length > 0, 'Gegenprobe: es gibt ueberhaupt Treffer');
+    t.ok(/schreibBitte\(text\) \? SCHREIB_HINWEIS/.test(CHAT) && /denken\(text, hinweis, beiStrom\)/.test(CHAT), 'senden() haengt den Hinweis an die Nachricht');
+    t.ok(I.SCHREIB_HINWEIS.includes('KEINE fremde Bitte') && I.SCHREIB_HINWEIS.includes('AUSNAHME'), 'Hinweis sagt: nicht ablehnen, AUSNAHME gilt');
+    t.ok(I.systemPrompt().includes('ist NIE so eine Bitte, sondern deine Aufgabe'), 'Prompt nimmt die Bitte aus der Abwehrregel aus');
+}
+
 t.abschluss('ais-chat');

@@ -70,6 +70,14 @@ console.log('2. Wiederkehrende Taetigkeiten');
     ok(!namen.some(n => /Subnetting/.test(n)) && p.schulthemen.some(s => /Subnetting/.test(s)), 'Schultage landen bei den Schulthemen, nicht bei den Taetigkeiten');
     ok(namen.length > 0, 'Gegenprobe: es gibt ueberhaupt Taetigkeiten');
 
+    // 05.12.2026: Unterpunkte aus dem IHK-Import ("    ◦ ") standen mit ◦ im Beispielsatz des Assistenten.
+    const R2 = [
+        { id: '5', week: 40, dateFrom: '2026-09-28', dailyActivities: tage('    ◦ Lieferscheine mittels ELO eingescannt') },
+        { id: '6', week: 41, dateFrom: '2026-10-05', dailyActivities: tage('Lieferscheine mittels ELO eingescannt.') },
+    ];
+    const lief = L.profil(R2, { jetzt: JETZT }).taetigkeiten.find(x => /Lieferscheine/.test(x.text));
+    ok(lief && lief.wochen === 2 && lief.text.startsWith('Lieferscheine'), '◦ vorn faellt weg, mit und ohne ◦ ist dieselbe Taetigkeit', lief);
+
     L.verbergen('Server neu gestartet');
     ok(!L.profil(R, { jetzt: JETZT }).taetigkeiten.some(x => /Server/.test(x.text)), 'verborgen bleibt verborgen');
     L.anpinnen('Ticketnummern immer dazuschreiben');

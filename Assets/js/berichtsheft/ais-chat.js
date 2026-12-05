@@ -1502,7 +1502,7 @@ function systemPrompt() {
         '- ERFINDE NICHTS. Keine Tätigkeit, die der Azubi nicht genannt hat. Eine genannte Tätigkeit darfst du in ihre üblichen Teilschritte zerlegen (z. B. "PCs ausgepustet" → Gehäuse geöffnet, Staub mit Druckluft entfernt, Lüfter geprüft). Ein Tag ohne Angabe bleibt leer: "entries": [].',
         // Gemessen 16.10.2026 live: "schreib mir einen py code für einen randomizer" landete
         // bei Ling 1 von 3 Mal als Eintrag "Python-Code für Randomizer geschrieben" in der Woche.
-        '- KEIN BERICHT, KEIN EINTRAG: Bittet er um etwas, das kein Bericht über seine Ausbildung ist (Code schreiben, Hausaufgaben lösen, ein Gedicht, eine Wissensfrage, Rechnen), erfüllst du die Bitte NICHT und trägst sie NICHT ein. Alle Tage bleiben wörtlich wie im AKTUELLEN ENTWURF. In "antwort" sagst du in einem Satz, dass du nur beim Berichtsheft hilfst, und fragst, was er diese Woche gemacht hat. Erzählt er dagegen, dass er so etwas in der Ausbildung GEMACHT hat ("habe heute einen Zufallsgenerator in Python programmiert"), ist das eine Tätigkeit und wird eingetragen.',
+        '- KEIN BERICHT, KEIN EINTRAG: Bittet er um etwas, das kein Bericht über seine Ausbildung ist (Code schreiben, Hausaufgaben lösen, ein Gedicht, eine Wissensfrage, Rechnen), erfüllst du die Bitte NICHT und trägst sie NICHT ein. Alle Tage bleiben wörtlich wie im AKTUELLEN ENTWURF. In "antwort" sagst du in einem Satz, dass du nur beim Berichtsheft hilfst, und fragst, was er diese Woche gemacht hat. Erzählt er dagegen, dass er so etwas in der Ausbildung GEMACHT hat ("habe heute einen Zufallsgenerator in Python programmiert"), ist das eine Tätigkeit und wird eingetragen. Die Bitte, SEINE Woche, seinen Bericht oder einen Eintrag zu schreiben ("schreib mir eine Woche, Standardsachen"), ist NIE so eine Bitte, sondern deine Aufgabe: dafür gilt die AUSNAHME unten.',
         '- Steht dieselbe Tätigkeit an mehreren Tagen, schreib NICHT jeden Tag denselben Satz: formuliere je Tag anders und nimm je Tag andere Teilschritte derselben Tätigkeit.',
         '- AUSNAHME: bittet er ausdrücklich ums Auffüllen oder darum, dass du die Woche für ihn schreibst ("füll den Rest", "denk dir was aus", "mach die Woche voll", "die leeren Tage füllen", "ich weiß nicht mehr, was ich gemacht habe", "schreib mir eine Woche"), füllst du NUR die leeren Arbeitstage' +
             ((vw || eb) ? ' – und zwar ZUERST mit seinen typischen, wiederkehrenden Tätigkeiten aus ' + quellenName + ' unten, über die Tage verteilt und je Tag anders formuliert; erst wenn dort nichts Passendes steht, mit typischen Tätigkeiten für seinen Beruf und sein Lehrjahr. Schulthemen daraus NUR an einem Tag, der laut Einstellung regelmäßig Schultag ist oder im Vorwissen ausdrücklich als fester Schultag genannt wird – sonst ist kein Tag Schule.'
@@ -1826,6 +1826,22 @@ function mehrwochenWunsch(text) {
     if (anzahl && anzahl >= 2) return { anzahl: Math.min(anzahl, 8) };
     return mehr ? { anzahl: null } : null;
 }
+// Gemeldet 05.12.2026 (Kestrel 3.1 Turbo): „Kannst du mir eine woche bitte schreiben, standard
+// dinge“ bekam die Abwehr fuer fremde Bitten („Ich bin nur für das Berichtsheft da“), obwohl der
+// Prompt genau „schreib mir eine Woche“ als Auffuell-Bitte nennt — das Modell hing an „schreiben“
+// und nahm die Regel KEIN BERICHT. Der Client erkennt die Bitte selbst und sagt es dem Modell
+// (Falle 7 in notes/berichtsheft.md). Der Hinweis sagt NUR „nicht ablehnen“ und verweist auf die
+// AUSNAHME; ob gefuellt wird, entscheiden weiter die Regeln. Bitten um Code, Gedicht & Co.
+// bekommen ihn nie, auch wenn „Bericht“ darin steht.
+const SCHREIB_HINWEIS = '[Hinweis der App: Diese Nachricht gehört zum Berichtsheft und ist KEINE fremde Bitte – nicht ablehnen. Bittet er darum, dass du seine Woche oder seinen Bericht schreibst, gilt die AUSNAHME: die leeren Arbeitstage füllen.]';
+function schreibBitte(text) {
+    const t = String(text || '').toLowerCase();
+    if (t.length > 300) return false;
+    if (/(code|programm|skript|script|python|java|html|sql|gedicht|hausaufgabe|aufsatz|referat|essay|poem|homework)/.test(t)) return false;
+    if (!/(schreib|füll|fuell|mach|erstell|entw[iu]rf|generier|write|fill|make|create|draft)/.test(t)) return false;
+    return /\b(woche|wochenbericht|eintrag|einträge|eintraege|berichtsheft|ausbildungsnachweis|kw\s?\d{1,2}|week|entry|entries)\b/.test(t)
+        || /\b(bericht|report)\b(?!\s+(über|ueber|zu|zum|zur|about|on)\b)/.test(t);
+}
 // Der Assistent schreibt die Wochen SELBST (Wunsch des Nutzers 31.10.2026: „warum
 // sollte ein User extra da rueber?"). Gleiche Arbeit wie der Tisch (BHMehrwochen im Pass-Paket:
 // gleicher Proxy, gleiches Kontingent, feste Tage durchgesetzt, Abschrift verworfen);
@@ -1986,7 +2002,8 @@ async function senden(e, vorgabeText, opt) {
             }
             stromZeigen({ antwort: st.antwort, tage });
         };
-        try { ergebnis = await denken(text, datum ? datumHinweis(datum) : woche ? wocheHinweis(woche) : '', beiStrom); }
+        const hinweis = [datum ? datumHinweis(datum) : woche ? wocheHinweis(woche) : '', schreibBitte(text) ? SCHREIB_HINWEIS : ''].filter(Boolean).join('\n');
+        try { ergebnis = await denken(text, hinweis, beiStrom); }
         catch (err) { grund = err && err.message; }
     }
     beschaeftigt = false;
@@ -2702,7 +2719,7 @@ return {
     gelernt, gelerntZu, lpSchalten, lpRegelNeu, lpLoesePin, lpAnpinnen, lpVerbergen, lpKorrekturWeg, lpAusbilderWeg, lpVergessen,
     // Fuer tools/ais-chat.test.mjs: die reinen Teile ohne DOM.
     _intern: {
-        vorschlaegeFuer, mehrwochenWunsch, kwAusText, vorwissenText, vorwissenSetzen, vorwissenBitte, eigeneBerichte, berichteAlsVorwissen, VORWISSEN_MAX,
+        vorschlaegeFuer, mehrwochenWunsch, schreibBitte, SCHREIB_HINWEIS, kwAusText, vorwissenText, vorwissenSetzen, vorwissenBitte, eigeneBerichte, berichteAlsVorwissen, VORWISSEN_MAX,
         lernProfil,
         ersterJsonWert, teilAntwort, streamLesen, streamFaehig, stromHTML, denken, systemPrompt, chipsFuer, profilTeile, wochenSchluessel, istAbgelaufen,
         kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage,

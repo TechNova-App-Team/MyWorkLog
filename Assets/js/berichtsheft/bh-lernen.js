@@ -78,9 +78,10 @@ function setzeAn(wert) { const z = lesen(); z.an = !!wert; schreiben(z); }
 
 // ── Text-Helfer ───────────────────────────────────────────────────────
 // Eine Zeile ohne Aufzaehlungszeichen, Leerraum und Schlusspunkt — so gilt
-// "• Server neu gestartet." gleich "Server neu gestartet".
+// "• Server neu gestartet." gleich "Server neu gestartet". Auch ◦ & Co.: der IHK-Import legt
+// Unterpunkte als "    ◦ " an, und bis 05.12.2026 stand das ◦ dann vorn im Beispielsatz des Assistenten.
 function zeileSauber(z) {
-    return String(z || '').replace(/^\s*[•\-*–·]\s*/, '').replace(/\s+/g, ' ').trim();
+    return String(z || '').replace(/^\s*[•◦▪▫‣⁃∙●○■□\-*–·]\s*/, '').replace(/\s+/g, ' ').trim();
 }
 function schluessel(z) {
     return zeileSauber(z).toLowerCase().replace(/[.,;:!]+$/, '');
