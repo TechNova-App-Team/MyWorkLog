@@ -1163,7 +1163,29 @@ function warteSatz(sek) {
 }
 function uhrText(sek) { return Math.floor(sek / 60) + ':' + String(sek % 60).padStart(2, '0'); }
 
+// Mitlesen (denken() → streamLesen): sobald das erste Stueck Antwort da ist, ersetzt es das
+// Wochenblatt. Tage nur so, wie senden() sie uebernehmen wuerde (gleiche Tagessperre) — sonst
+// erschiene ein Tag, der beim Fertigwerden wieder verschwindet.
+let stromStand = null;   // { antwort, tage:[Entwurfstage] } | null
+function stromHTML(st) {
+    return '<div class="aic-n is-assistent is-tippt is-strom"><span class="aic-avatar">' + MARKE + '</span><div class="aic-inhalt">' +
+        (st.antwort ? '<p class="aic-text">' + eintragHtml(st.antwort.slice(0, 600)) + '<span class="aic-strom-feder" aria-hidden="true"></span></p>' : '') +
+        (st.tage.length ? '<div class="aic-strom-tage">' + st.tage.map(t => tagHTML(t, {})).join('') + '</div>' : '') +
+        '</div></div>';
+}
+function stromZeigen(st) {
+    const vorher = !!stromStand;
+    stromStand = st && (st.antwort || st.tage.length) ? st : null;
+    if (!vorher && !stromStand) return;
+    const el = document.querySelector('.aic-n.is-tippt');
+    if (!el) return;
+    el.outerHTML = tippenHTML();
+    if (!stromStand) warteAnimieren();
+    nachUnten();
+}
+
 function tippenHTML() {
+    if (stromStand && beschaeftigt === 'denken') return stromHTML(stromStand);
     // typeof statt window.AIStudio: ein const-Global haengt nicht an window.
     const k = (typeof AIStudio !== 'undefined' && AIStudio.konfig) ? AIStudio.konfig() : {};
     const en = Lx(0, 1);
@@ -1236,7 +1258,7 @@ function wartenBeginnen() {
         if (s) { const neu = warteSatz(sek); if (s.textContent !== neu) s.textContent = neu; }
     }, 1000);
 }
-function wartenEnden() { clearInterval(warteUhr); warteUhr = null; wartenSeit = 0; }
+function wartenEnden() { clearInterval(warteUhr); warteUhr = null; wartenSeit = 0; stromStand = null; }
 function nachUnten() {
     const s = $('aicScroll');
     if (s) requestAnimationFrame(() => { s.scrollTop = s.scrollHeight; });
@@ -1590,7 +1612,110 @@ function ersterJsonWert(text) {
     return null;
 }
 
-async function denken(nachricht, hinweis) {
+// ── Mitlesen: die Antwort erscheint, waehrend sie geschrieben wird (02.12.2026) ──
+// Der Worker antwortet mit text/event-stream, wenn der Chat `X-MWL-Stream: 1` schickt:
+// `delta` je Stueck Modelltext, `neustart` (Gezeigtes verwerfen: frueh abgebrochen oder ein
+// Ersatzmodell uebernimmt), `fertig` mit GENAU der JSON-Antwort des alten Wegs samt den
+// X-MWL-Koepfen (die stehen erst am Ende fest). Aus `fertig` wird eine Response gebaut, und
+// denken() laeuft darauf unveraendert weiter — Kontingent, Stufe, Pruefung, alles wie vorher.
+// Nur Turbo/Thinking liefern Stuecke; die Gratis-Kette laeuft im Worker ohne Stream (CPU-Grenze
+// des Free-Plans, Denk-Tokens), dort kommt nur `fertig`, und die Warte-Animation bleibt.
+// 🔴 Der Kopf ist nur erlaubt, weil der Worker ihn in Access-Control-Allow-Headers fuehrt —
+// ein neuer Kopf ohne CORS-Freigabe bricht JEDEN Preflight (Notiz berichtsheft.md).
+function streamFaehig() {
+    return typeof TextDecoder === 'function' && typeof ReadableStream === 'function' &&
+        typeof Response === 'function' && 'body' in Response.prototype;
+}
+const BS = String.fromCharCode(92);
+const JSON_ESC = { n: String.fromCharCode(10), t: String.fromCharCode(9), r: String.fromCharCode(13), b: String.fromCharCode(8), f: String.fromCharCode(12) };
+// JSON-String ab i (hinter dem oeffnenden Anfuehrungszeichen), auch wenn er noch nicht zu ist.
+// Ein halbes Escape am Ende wird weggelassen, nicht geraten.
+function teilString(s, i) {
+    let out = '';
+    while (i < s.length) {
+        const ch = s[i];
+        if (ch === '"') return { text: out, zu: true };
+        if (ch === BS) {
+            const n = s[i + 1];
+            if (n === undefined) break;
+            if (n === 'u') {
+                const h = s.slice(i + 2, i + 6);
+                if (h.length < 4 || !/^[0-9a-fA-F]{4}$/.test(h)) break;
+                out += String.fromCharCode(parseInt(h, 16)); i += 6; continue;
+            }
+            out += JSON_ESC[n] || n; i += 2; continue;
+        }
+        out += ch; i++;
+    }
+    return { text: out, zu: false };
+}
+// Stelle des Werts hinter "key": (Leerraum uebersprungen) oder -1.
+function wertNach(s, key) {
+    const k = s.indexOf('"' + key + '"');
+    if (k === -1) return -1;
+    let i = k + key.length + 2;
+    while (i < s.length && s[i] !== ':') { if (s[i].trim()) return -1; i++; }
+    i++;
+    while (i < s.length && !s[i].trim()) i++;
+    return i < s.length ? i : -1;
+}
+// Halbes Modell-JSON → { antwort, antwortFertig, days }. days enthaelt nur Tag-Objekte, deren
+// schliessende Klammer schon da ist — ein Tag erscheint also erst, wenn er ganz geschrieben ist.
+function teilAntwort(text) {
+    const s = String(text || '');
+    const aus = { antwort: '', antwortFertig: false, days: [] };
+    const a = wertNach(s, 'antwort');
+    if (a !== -1 && s[a] === '"') { const r = teilString(s, a + 1); aus.antwort = r.text; aus.antwortFertig = r.zu; }
+    const d = wertNach(s, 'days');
+    if (d !== -1 && s[d] === '[') {
+        let tiefe = 0, inStr = false, esc_ = false, start = -1;
+        for (let i = d + 1; i < s.length; i++) {
+            const ch = s[i];
+            if (esc_) { esc_ = false; continue; }
+            if (ch === BS) { if (inStr) esc_ = true; continue; }
+            if (ch === '"') { inStr = !inStr; continue; }
+            if (inStr) continue;
+            if (ch === '{') { if (tiefe++ === 0) start = i; }
+            else if (ch === '}') {
+                if (--tiefe === 0 && start !== -1) { try { aus.days.push(JSON.parse(s.slice(start, i + 1))); } catch (e) { } start = -1; }
+            } else if (ch === ']' && tiefe === 0) break;
+        }
+    }
+    return aus;
+}
+// SSE lesen. beiStrom(stand) bei jedem Stueck, beiStrom(null) bei neustart. Ergebnis: eine
+// Response aus `fertig` — oder ein Fehler, dann fragt denken() einmal ohne Stream nach.
+async function streamLesen(res, beiStrom) {
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let puffer = '', text = '', fertig = null;
+    const block = (b) => {
+        let ev = 'message';
+        const daten = [];
+        b.split('\n').forEach(z => {
+            if (z.startsWith('event:')) ev = z.slice(6).trim();
+            else if (z.startsWith('data:')) daten.push(z.slice(5).replace(/^ /, ''));
+        });
+        if (!daten.length) return;
+        const d = JSON.parse(daten.join('\n'));
+        if (ev === 'delta' && typeof d.t === 'string') { text += d.t; beiStrom(teilAntwort(text)); }
+        else if (ev === 'neustart') { text = ''; beiStrom(null); }
+        else if (ev === 'fertig') fertig = d;
+    };
+    for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        puffer += dec.decode(value, { stream: true }).split('\r').join('');
+        let i;
+        while ((i = puffer.indexOf('\n\n')) !== -1) { const b = puffer.slice(0, i); puffer = puffer.slice(i + 2); block(b); }
+        if (fertig) { try { await reader.cancel(); } catch (e) { } break; }
+    }
+    if (!fertig && puffer.trim()) block(puffer);
+    if (!fertig || !fertig.json || !(fertig.status > 0)) throw new Error('strom');
+    return new Response(JSON.stringify(fertig.json), { status: fertig.status, headers: fertig.kopf || {} });
+}
+
+async function denken(nachricht, hinweis, beiStrom) {
     const KC = window.AIS_CLOUD;
     if (KC && KC.RateLimit.status().erschoepft) throw new Error('limit');
     const proxy = (KC && KC.CLOUD_PROXY) || 'https://ai-proxy.myworklog.de';
@@ -1605,17 +1730,30 @@ async function denken(nachricht, hinweis) {
     runden.push({ role: 'user', parts: [{ text: nachricht + (hinweis ? '\n\n' + hinweis : '') }] });
     const ctrl = new AbortController();
     const uhr = setTimeout(() => ctrl.abort(), 95000);
+    const body = JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt() }] },
+        contents: runden,
+        generationConfig: { temperature: 0.3, topP: 0.9, maxOutputTokens: 3000 },
+    });
+    const schicken = (strom) => fetch(KC && KC.Stufe ? KC.Stufe.url(proxy) : proxy.replace(/\/$/, '') + '/', {
+        method: 'POST',
+        signal: ctrl.signal,
+        headers: { 'Content-Type': 'application/json', 'X-MWL-Art': 'chat', ...(strom ? { 'X-MWL-Stream': '1' } : {}), ...(KC ? (KC.kiKopf ? KC.kiKopf() : { 'X-MWL-Geraet': KC.geraetId() }) : {}) },
+        body,
+    });
+    const strom = typeof beiStrom === 'function' && streamFaehig();
     try {
-        const res = await fetch(KC && KC.Stufe ? KC.Stufe.url(proxy) : proxy.replace(/\/$/, '') + '/', {
-            method: 'POST',
-            signal: ctrl.signal,
-            headers: { 'Content-Type': 'application/json', 'X-MWL-Art': 'chat', ...(KC ? (KC.kiKopf ? KC.kiKopf() : { 'X-MWL-Geraet': KC.geraetId() }) : {}) },
-            body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt() }] },
-                contents: runden,
-                generationConfig: { temperature: 0.3, topP: 0.9, maxOutputTokens: 3000 },
-            }),
-        });
+        let res = await schicken(strom);
+        // Fehlerantworten (429 Kontingent, 413 …) kommen auch im Stream-Fall als JSON.
+        if (strom && res.ok && /text\/event-stream/.test((res.headers && res.headers.get('Content-Type')) || '')) {
+            try { res = await streamLesen(res, beiStrom); }
+            catch (err) {
+                if (ctrl.signal.aborted) throw err;
+                beiStrom(null);
+                if (typeof bhMess === 'function') bhMess('assistent_strom_rueckfall');
+                res = await schicken(false);
+            }
+        }
         if (KC) KC.Kontingent.ausKopf(res);
         if (res.status === 429) {
             let b = null;
@@ -1832,7 +1970,23 @@ async function senden(e, vorgabeText, opt) {
     // abgeschaltet hatte, wurde nicht gefragt.
     if (!AIStudio.konfig().cloud) grund = 'aus';
     else {
-        try { ergebnis = await denken(text, datum ? datumHinweis(datum) : woche ? wocheHinweis(woche) : ''); }
+        const nurTageVorab = opt && Array.isArray(opt.nurTage) ? opt.nurTage : null;
+        // Tage nur neu rechnen, wenn ein Tag dazukam (sonst je Stueck Text: Abschrift-Liste + Zusammenfuehren).
+        let verbote, tageN = -1, tage = [];
+        const beiStrom = (st) => {
+            if (!st) { tageN = -1; tage = []; stromZeigen(null); return; }
+            if (st.days.length !== tageN) {
+                tageN = st.days.length;
+                try {
+                    const k = AIStudio.konfig();
+                    if (verbote === undefined) verbote = abschriftVerbote(k);
+                    const z = entwurfZusammenfuehren(gespraech.entwurf, st.days, k.form, nurTageVorab || erlaubteTage(text, datum, []), verbote);
+                    tage = z.geaendert.slice().sort().map(i => z.entwurf.tage[i]);
+                } catch (e) { tage = []; }
+            }
+            stromZeigen({ antwort: st.antwort, tage });
+        };
+        try { ergebnis = await denken(text, datum ? datumHinweis(datum) : woche ? wocheHinweis(woche) : '', beiStrom); }
         catch (err) { grund = err && err.message; }
     }
     beschaeftigt = false;
@@ -2550,7 +2704,7 @@ return {
     _intern: {
         vorschlaegeFuer, mehrwochenWunsch, kwAusText, vorwissenText, vorwissenSetzen, vorwissenBitte, eigeneBerichte, berichteAlsVorwissen, VORWISSEN_MAX,
         lernProfil,
-        ersterJsonWert, systemPrompt, chipsFuer, profilTeile, wochenSchluessel, istAbgelaufen,
+        ersterJsonWert, teilAntwort, streamLesen, streamFaehig, stromHTML, denken, systemPrompt, chipsFuer, profilTeile, wochenSchluessel, istAbgelaufen,
         kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage,
         leererEntwurf, entwurfLesen, wochenwechsel, schnellHTML, feinHTML, entwurfHTML, tagAlsText, wocheAlsText,
         vorStand: () => vorStand, werHatGeschrieben, hinweisHTML, HINWEIS_KEY, preisHinweisHTML, PREIS_HINWEIS_KEY, stilStufe, stilNaechster,

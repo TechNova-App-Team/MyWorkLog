@@ -347,6 +347,7 @@ var SUB_LABELS = {
     'assistent_fehlerart_zeit': ['KI-Fehler: Zeitüberschreitung', 'AI error: timeout'], 'assistent_fehlerart_netz': ['KI-Fehler: Netz', 'AI error: network'],
     'assistent_fehlerart_server': ['KI-Fehler: Server 5xx', 'AI error: server 5xx'], 'assistent_fehlerart_http': ['KI-Fehler: HTTP', 'AI error: HTTP'],
     'assistent_fehlerart_unlesbar': ['KI-Fehler: Antwort unlesbar', 'AI error: unreadable reply'], 'assistent_fehlerart_sonst': ['KI-Fehler: sonstiges', 'AI error: other'],
+    'assistent_strom_rueckfall': ['Mitlesen abgebrochen, ohne Stream nachgefragt', 'Live reply broke off, asked again without stream'],
     'vorlage_genutzt': ['Vorlage genutzt', 'template used'], 'zeiten_uebernehmen': ['Zeiten aus der App geholt', 'times pulled from app'],
     'ihk_import_offen': ['IHK-Import geöffnet', 'IHK import opened'], 'pdf_offen': ['PDF-Dialog geöffnet', 'PDF dialog opened'],
     'assistent_entwurf_gerettet': ['Entwurf über den Wochenwechsel gerettet', 'draft kept across week change'],

@@ -1222,3 +1222,28 @@ body.aic-offen .ai-studio-fab { display: none; }
 @media (prefers-reduced-motion: reduce) {
     .aic-tag.is-ein { animation: none; }
 }
+
+/* ── Mitlesen (stromHTML, ais-chat.js): die Antwort, waehrend sie geschrieben wird ──
+   Die Blase wird je Stueck Text per outerHTML ersetzt — ohne animation:none spielte
+   aicRein bei jedem Stueck neu ab (Flackern). Fertige Tage stehen schon in Kartenform. */
+.aic-n.is-strom { animation: none; }
+.aic-strom-tage {
+    margin-top: 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    background: var(--bg-card);
+    overflow: hidden;
+}
+.aic-strom-feder {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: var(--primary);
+    animation: aicFeder 1s steps(1) infinite;
+}
+@keyframes aicFeder { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .aic-strom-feder { animation: none; }
+}
