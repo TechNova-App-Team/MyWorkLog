@@ -22,10 +22,10 @@ window.RC_FAELLE = [
         severity: 3,
         verdict: 'jein',
         verdictShort: 'Nur in engen Grenzen — und nie umsonst!',
-        verdictDetail: 'Für **minderjährige** Azubis ist die Grenze hart: höchstens 8 Stunden am Tag und 40 Stunden in der Woche (§ 8 JArbSchG). Überstunden darüber hinaus sind praktisch ausgeschlossen. Für **volljährige** Azubis gilt das Arbeitszeitgesetz: 8 Stunden am Tag, bis zu 10 Stunden nur, wenn es im Schnitt von 6 Monaten wieder auf 8 Stunden ausgeglichen wird (§ 3 ArbZG). Ob du überhaupt länger bleiben musst, hängt von deinem Ausbildungsvertrag und einem Tarifvertrag ab. In jedem Fall gilt: Jede Minute über der vereinbarten Ausbildungszeit muss **besonders vergütet oder durch Freizeit ausgeglichen** werden (§ 17 Abs. 7 BBiG).',
+        verdictDetail: 'Für **minderjährige** Azubis ist die Grenze hart: höchstens 8 Stunden am Tag und 40 Stunden in der Woche (§ 8 JArbSchG). Überstunden darüber hinaus sind praktisch ausgeschlossen. Für **volljährige** Azubis gilt das Arbeitszeitgesetz: 8 Stunden am Tag, bis zu 10 Stunden nur, wenn es im Schnitt von sechs Kalendermonaten oder 24 Wochen wieder auf 8 Stunden ausgeglichen wird (§ 3 ArbZG). Ob du überhaupt länger bleiben musst, hängt von deinem Ausbildungsvertrag und einem Tarifvertrag ab. In jedem Fall gilt: Jede Minute über der vereinbarten Ausbildungszeit muss **besonders vergütet oder durch Freizeit ausgeglichen** werden (§ 17 Abs. 7 BBiG).',
         laws: [
             { title: '§ 8 JArbSchG – Dauer der Arbeitszeit', text: 'Jugendliche dürfen nicht mehr als 8 Stunden täglich und nicht mehr als 40 Stunden wöchentlich beschäftigt werden.' },
-            { title: '§ 3 ArbZG – Arbeitszeit der Arbeitnehmer', text: 'Die werktägliche Arbeitszeit der Arbeitnehmer darf 8 Stunden nicht überschreiten. Sie kann auf bis zu 10 Stunden nur verlängert werden, wenn innerhalb von 6 Monaten ein Ausgleich erfolgt.' },
+            { title: '§ 3 ArbZG – Arbeitszeit der Arbeitnehmer', text: 'Die werktägliche Arbeitszeit der Arbeitnehmer darf 8 Stunden nicht überschreiten. Sie kann auf bis zu 10 Stunden nur verlängert werden, wenn innerhalb von sechs Kalendermonaten oder innerhalb von 24 Wochen im Durchschnitt acht Stunden werktäglich nicht überschritten werden.' },
             { title: '§ 17 Abs. 7 BBiG – Mehrarbeit', text: 'Eine über die vereinbarte regelmäßige tägliche Ausbildungszeit hinausgehende Beschäftigung ist besonders zu vergüten oder durch entsprechende Freizeit auszugleichen.' }
         ],
         tips: [
@@ -62,13 +62,13 @@ Mit freundlichen Grüßen
         verdictDetail: 'Für Minderjährige gilt: Samstags und sonntags ist grundsätzlich frei (§ 16–17 JArbSchG). Ausnahmen gelten nur in bestimmten Branchen (Gastronomie, Krankenhaus, Landwirtschaft etc.). Für Volljährige gilt das Arbeitszeitgesetz – Sonntags- und Feiertagsarbeit ist grundsätzlich verboten (§ 9 ArbZG), mit branchenspezifischen Ausnahmen.',
         laws: [
             { title: '§ 16 JArbSchG – Samstagsruhe', text: 'An Samstagen dürfen Jugendliche nicht beschäftigt werden. Zulässig ist die Beschäftigung Jugendlicher an Samstagen nur in bestimmten Branchen (z.B. Krankenanstalten, Gaststätten, Verkaufsstellen, Bäckereien etc.).' },
-            { title: '§ 17 JArbSchG – Sonntagsruhe', text: 'An Sonntagen dürfen Jugendliche nicht beschäftigt werden. Ausnahmen gelten für die gleichen Branchen wie bei der Samstagsruhe.' },
+            { title: '§ 17 JArbSchG – Sonntagsruhe', text: 'An Sonntagen dürfen Jugendliche nicht beschäftigt werden. Zulässig ist die Beschäftigung an Sonntagen nur in einem engeren Kreis von Bereichen als samstags, z.B. in Krankenanstalten, in der Landwirtschaft, im Gaststätten- und Schaustellergewerbe, beim Sport und im ärztlichen Notdienst, nicht aber in Verkaufsstellen, Bäckereien oder Friseurbetrieben.' },
             { title: '§ 9 ArbZG – Sonn- und Feiertagsruhe', text: 'Arbeitnehmer dürfen an Sonn- und gesetzlichen Feiertagen von 0 bis 24 Uhr nicht beschäftigt werden. Ausnahmen sind gesetzlich geregelt.' }
         ],
         tips: [
             'Prüfe deinen Ausbildungsvertrag: Ist Wochenendarbeit dort erwähnt?',
             'Check, ob deine Branche zu den gesetzlichen Ausnahmen gehört.',
-            'Minderjährige haben Anspruch auf mindestens 2 freie Samstage pro Monat.',
+            'Wo Samstagsarbeit erlaubt ist, sollen mindestens 2 Samstage im Monat beschäftigungsfrei bleiben (§ 16 Abs. 2 JArbSchG).',
             'Bei Samstagsarbeit muss ein anderer Werktag derselben Woche frei sein.'
         ],
         email: {
@@ -130,7 +130,7 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Nein! Nachtarbeit für Minderjährige verboten!',
-        verdictDetail: 'Minderjährige Azubis dürfen nur zwischen 6:00 und 20:00 Uhr beschäftigt werden (§ 14 JArbSchG). Ausnahmen gelten für wenige Branchen (Bäckereien ab 5:00, Gaststätten bis 22:00, Schichtbetrieb bis 23:00). Volljährige Azubis unterliegen dem ArbZG – hier ist Nachtarbeit möglich, aber mit besonderen Schutzvorschriften.',
+        verdictDetail: 'Minderjährige Azubis dürfen nur zwischen 6:00 und 20:00 Uhr beschäftigt werden (§ 14 JArbSchG). Ausnahmen gelten für wenige Branchen (für Jugendliche über 16: Bäckereien ab 5:00, ab 17 Jahren ab 4:00, Gaststätten bis 22:00, Schichtbetrieb bis 23:00). Volljährige Azubis unterliegen dem ArbZG – hier ist Nachtarbeit möglich, aber mit besonderen Schutzvorschriften.',
         laws: [
             { title: '§ 14 JArbSchG – Nachtruhe', text: 'Jugendliche dürfen nur in der Zeit von 6 bis 20 Uhr beschäftigt werden. Abweichend davon dürfen Jugendliche über 16 Jahre im Gaststättengewerbe bis 22 Uhr, in mehrschichtigen Betrieben bis 23 Uhr und in der Landwirtschaft ab 5 Uhr oder bis 21 Uhr beschäftigt werden.' },
             { title: '§ 6 ArbZG – Nacht- und Schichtarbeit', text: 'Die werktägliche Arbeitszeit der Nachtarbeitnehmer darf 8 Stunden nicht überschreiten. Nachtarbeitnehmer sind berechtigt, sich regelmäßig arbeitsmedizinisch untersuchen zu lassen.' }
@@ -168,8 +168,8 @@ Mit freundlichen Grüßen
         verdictShort: 'Nur in Maßen – nicht als Daueraufgabe!',
         verdictDetail: 'Azubis dürfen nur mit Aufgaben betraut werden, die dem Ausbildungszweck dienen (§ 14 BBiG). Gelegentliches Aufräumen des eigenen Arbeitsplatzes ist okay. Regelmäßiges Putzen der gesamten Firma, das nichts mit der Ausbildung zu tun hat, ist eine unzulässige ausbildungsfremde Tätigkeit. Der Ausbilder ist verpflichtet, die Ausbildung nach dem Ausbildungsrahmenplan durchzuführen.',
         laws: [
-            { title: '§ 14 Abs. 1 Nr. 1 BBiG – Pflichten des Ausbildenden', text: 'Ausbildende haben dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird, die zum Erreichen des Ausbildungsziels erforderlich ist. Die Ausbildung muss einem sachlich und zeitlich gegliederten Ausbildungsplan folgen.' },
-            { title: '§ 14 Abs. 2 BBiG – Ausbildungsfremde Aufgaben', text: 'Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und seinen körperlichen Kräften angemessen sind.' }
+            { title: '§ 14 Abs. 1 Nr. 1 BBiG – Pflichten des Ausbildenden', text: 'Ausbildende haben dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird, die zum Erreichen des Ausbildungsziels erforderlich ist. Sie haben die Berufsausbildung in einer durch ihren Zweck gebotenen Form planmäßig, zeitlich und sachlich gegliedert so durchzuführen, dass das Ausbildungsziel in der vorgesehenen Ausbildungszeit erreicht werden kann.' },
+            { title: '§ 14 Abs. 3 BBiG – Ausbildungsfremde Aufgaben', text: 'Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und seinen körperlichen Kräften angemessen sind.' }
         ],
         tips: [
             'Den eigenen Arbeitsplatz sauber halten: völlig normal und erlaubt.',
@@ -183,7 +183,7 @@ Mit freundlichen Grüßen
 
 in letzter Zeit wurde ich wiederholt mit Tätigkeiten beauftragt, die meiner Einschätzung nach nicht im Ausbildungsrahmenplan meines Ausbildungsberufs vorgesehen sind (z.B. [konkrete Tätigkeit beschreiben]).
 
-Gemäß § 14 BBiG haben Ausbildende dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird. Aufgaben, die dem Ausbildungszweck nicht dienen, sollten nur in Ausnahmefällen übertragen werden.
+Gemäß § 14 BBiG haben Ausbildende dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird. Nach § 14 Abs. 3 BBiG dürfen Auszubildenden nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen.
 
 Ich möchte meine Ausbildungszeit bestmöglich nutzen und bitte darum, dass die Aufgabenverteilung stärker am Ausbildungsrahmenplan ausgerichtet wird. Gerne können wir dazu ein Gespräch führen.
 
@@ -202,7 +202,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Nein! Private Besorgungen sind tabu!',
         verdictDetail: 'Private Erledigungen für den Ausbilder haben absolut nichts mit der Ausbildung zu tun und sind klar ausbildungsfremde Tätigkeiten. Du bist kein persönlicher Assistent. Der Ausbildende ist verpflichtet, dir Kenntnisse und Fertigkeiten zu vermitteln, die zum Erreichen des Ausbildungsziels nötig sind – und dazu gehört definitiv nicht das Auto des Chefs zu waschen.',
         laws: [
-            { title: '§ 14 BBiG – Pflichten des Ausbildenden', text: 'Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und seinen körperlichen Kräften angemessen sind.' }
+            { title: '§ 14 Abs. 3 BBiG – Aufgaben der Auszubildenden', text: 'Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und seinen körperlichen Kräften angemessen sind.' }
         ],
         tips: [
             'Private Besorgungen für den Chef sind immer unzulässig – egal wie nett er fragt.',
@@ -236,7 +236,7 @@ Mit freundlichen Grüßen
         verdictDetail: 'Der Ausbilder ist verpflichtet, die Ausbildung nach einem sachlich und zeitlich gegliederten Ausbildungsplan (basierend auf dem Ausbildungsrahmenplan) durchzuführen. Wenn du monatelang die gleiche Tätigkeit machst, wird der Ausbildungsplan nicht eingehalten. Du hast das Recht, alle im Rahmenplan vorgesehenen Bereiche kennenzulernen.',
         laws: [
             { title: '§ 14 Abs. 1 Nr. 1 BBiG – Ausbildungsziel', text: 'Ausbildende haben dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird, die zum Erreichen des Ausbildungsziels erforderlich ist.' },
-            { title: '§ 5 BBiG – Ausbildungsordnung', text: 'Die Ausbildungsordnung hat festzulegen: die sachliche und zeitliche Gliederung der Berufsausbildung (Ausbildungsrahmenplan).' }
+            { title: '§ 5 BBiG – Ausbildungsordnung', text: 'Die Ausbildungsordnung hat festzulegen: eine Anleitung zur sachlichen und zeitlichen Gliederung der Vermittlung der beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten (Ausbildungsrahmenplan).' }
         ],
         tips: [
             'Vergleiche deine aktuellen Aufgaben mit dem Ausbildungsrahmenplan deines Berufs.',
@@ -271,13 +271,13 @@ Mit freundlichen Grüßen
         verdictShort: 'Nein! Genehmigter Urlaub ist bindend!',
         verdictDetail: 'Einmal genehmigter Urlaub kann nur in absoluten Ausnahmefällen widerrufen werden (z.B. Existenzbedrohung des Betriebs). Dein Mindestanspruch als minderjähriger Azubi: 25–30 Werktage/Jahr je nach Alter (§ 19 JArbSchG). Volljährige: mind. 24 Werktage (§ 3 BUrlG). Tarifverträge oder Arbeitsverträge können mehr vorsehen.',
         laws: [
-            { title: '§ 19 JArbSchG – Urlaub', text: 'Der Arbeitgeber hat Jugendlichen für jedes Kalenderjahr einen bezahlten Erholungsurlaub zu gewähren: mind. 30 Werktage (unter 16 J.), 27 Werktage (unter 17 J.), 25 Werktage (unter 18 J.).' },
-            { title: '§ 3 BUrlG – Dauer des Urlaubs', text: 'Der Urlaub beträgt jährlich mindestens 24 Werktage (bei einer 6-Tage-Woche) bzw. 20 Arbeitstage (bei einer 5-Tage-Woche).' },
+            { title: '§ 19 JArbSchG – Urlaub', text: 'Der Arbeitgeber hat Jugendlichen für jedes Kalenderjahr einen bezahlten Erholungsurlaub zu gewähren: mindestens 30 Werktage, wenn der Jugendliche zu Beginn des Kalenderjahrs noch nicht 16 Jahre alt ist, 27 Werktage bei noch nicht 17 und 25 Werktage bei noch nicht 18 Jahren.' },
+            { title: '§ 3 BUrlG – Dauer des Urlaubs', text: 'Der Urlaub beträgt jährlich mindestens 24 Werktage. Als Werktage gelten alle Kalendertage, die nicht Sonn- oder gesetzliche Feiertage sind (bei einer Fünf-Tage-Woche entspricht das 20 Arbeitstagen).' },
             { title: '§ 7 Abs. 1 BUrlG – Zeitpunkt des Urlaubs', text: 'Bei der zeitlichen Festlegung des Urlaubs sind die Urlaubswünsche des Arbeitnehmers zu berücksichtigen, es sei denn, dringende betriebliche Belange stehen dem entgegen.' }
         ],
         tips: [
             'Lass dir die Urlaubsgenehmigung immer schriftlich geben.',
-            'Ein einmal genehmigter Urlaub ist quasi ein Vertrag – der Chef kann ihn nicht einseitig streichen.',
+            'Ein einmal genehmigter Urlaub ist quasi ein Vertrag – der Chef kann ihn nur in absoluten Notfällen einseitig zurücknehmen.',
             'Entstehen dir durch die Stornierung Kosten (Reise etc.), muss der Arbeitgeber diese erstatten.',
             'Berufsschulferien sollten für Urlaub genutzt werden können – sprich es rechtzeitig an.'
         ],
@@ -306,7 +306,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Teilweise – deine Wünsche zählen!',
         verdictDetail: 'Der Arbeitgeber muss deine Urlaubswünsche berücksichtigen (§ 7 BUrlG), kann aber aus dringenden betrieblichen Gründen ablehnen. Betriebsurlaub (z.B. Weihnachten) ist zulässig, darf aber nicht den gesamten Urlaub aufbrauchen. Mindestens ein Teil muss frei verplanbar sein.',
         laws: [
-            { title: '§ 7 BUrlG – Zeitpunkt, Übertragung', text: 'Bei der zeitlichen Festlegung des Urlaubs sind die Urlaubswünsche des Arbeitnehmers zu berücksichtigen, es sei denn, dass ihrer Berücksichtigung dringende betriebliche Belange oder Urlaubswünsche anderer Arbeitnehmer entgegenstehen.' }
+            { title: '§ 7 BUrlG – Zeitpunkt, Übertragung', text: 'Bei der zeitlichen Festlegung des Urlaubs sind die Urlaubswünsche des Arbeitnehmers zu berücksichtigen, es sei denn, dass ihrer Berücksichtigung dringende betriebliche Belange oder Urlaubswünsche anderer Arbeitnehmer, die unter sozialen Gesichtspunkten den Vorrang verdienen, entgegenstehen.' }
         ],
         tips: [
             'Reiche deine Urlaubswünsche immer schriftlich ein (E-Mail = Nachweis).',
@@ -354,7 +354,7 @@ Mit freundlichen Grüßen
 
 am [Datum] findet meine [Zwischen-/Abschluss-]Prüfung statt. Ich möchte darauf hinweisen, dass ich gemäß § 15 BBiG für die Teilnahme an Prüfungen vom Betrieb freizustellen bin.
 
-Zusätzlich steht mir gemäß § 15 Abs. 2 BBiG am Tag vor der schriftlichen Abschlussprüfung ein freier Tag zu.
+Zusätzlich steht mir gemäß § 15 Abs. 1 Satz 2 Nr. 5 BBiG am Tag vor der schriftlichen Abschlussprüfung ein freier Tag zu.
 
 Es handelt sich dabei um eine bezahlte Freistellung, die nicht auf meinen Urlaubsanspruch angerechnet werden darf.
 
@@ -379,12 +379,12 @@ Mit freundlichen Grüßen
         laws: [
             { title: '§ 15 Abs. 1 BBiG – Freistellung', text: 'Auszubildende dürfen nicht beschäftigt werden vor einem vor 9 Uhr beginnenden Berufsschulunterricht und an einem Berufsschultag mit mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten, einmal in der Woche.' },
             { title: '§ 15 Abs. 2 BBiG – Anrechnung', text: 'Die Berufsschulunterrichtszeit einschließlich der Pausen und der notwendigen Wegezeiten wird angerechnet; der lange Berufsschultag mit der durchschnittlichen täglichen Ausbildungszeit.' },
-            { title: '§ 9 JArbSchG – Berufsschule', text: 'Für Jugendliche gilt zusätzlich das Jugendarbeitsschutzgesetz mit denselben Grundregeln.' }
+            { title: '§ 9 JArbSchG – Berufsschule', text: 'Der Arbeitgeber darf Jugendliche nicht beschäftigen an einem Berufsschultag mit mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten, einmal in der Woche (Abs. 1 Satz 2 Nr. 2). Für Auszubildende unter 18 Jahren gilt das Jugendarbeitsschutzgesetz (§ 15 Abs. 3 BBiG).' }
         ],
         tips: [
             'Ein langer Schultag (mehr als 5 Stunden) pro Woche = danach frei, auch für Volljährige.',
             'Notiere Schulzeiten und Wege im Berichtsheft — dann ist die Anrechnung belegt.',
-            'Bei Blockunterricht (mind. 25 Stunden an 5 Tagen) bist du die ganze Woche freigestellt.',
+            'Bei Blockunterricht (mind. 25 Stunden an 5 Tagen) bist du die ganze Woche freigestellt; zusätzliche betriebliche Ausbildungsveranstaltungen bis zu 2 Stunden wöchentlich sind aber zulässig.',
             'Vor Unterricht, der vor 9 Uhr beginnt, darf dich niemand in den Betrieb holen.'
         ],
         email: {
@@ -393,7 +393,7 @@ Mit freundlichen Grüßen
 
 am [Datum/Wochentag] habe ich Berufsschule von [Uhrzeit] bis [Uhrzeit], was [X] Unterrichtsstunden entspricht.
 
-[Falls minderjährig: ] Gemäß § 9 Abs. 1 JArbSchG bin ich an Berufsschultagen mit mehr als 5 Unterrichtsstunden von der betrieblichen Ausbildung befreit.
+[Falls minderjährig: ] Gemäß § 9 Abs. 1 JArbSchG bin ich an einem Berufsschultag pro Woche mit mehr als 5 Unterrichtsstunden von der betrieblichen Ausbildung befreit.
 
 Gemäß § 15 BBiG wird die Berufsschulzeit einschließlich Pausen und Schulweg auf die Arbeitszeit angerechnet. Ich bitte um Verständnis, dass ich an diesem Tag nicht mehr im Betrieb erscheinen kann.
 
@@ -412,7 +412,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Falsch! Berufsschule = Arbeitszeit!',
         verdictDetail: 'Seit der BBiG-Reform 2020 gilt für **alle** Azubis, minderjährig wie volljährig: Berufsschule ist Ausbildungszeit. Angerechnet werden die Unterrichtszeit **einschließlich der Pausen und der notwendigen Wegezeiten** zwischen Schule und Betrieb (§ 15 Abs. 2 BBiG). Ein Berufsschultag mit mehr als fünf Unterrichtsstunden zählt einmal pro Woche mit deiner durchschnittlichen täglichen Ausbildungszeit, eine Blockwoche mit mindestens 25 Stunden mit der durchschnittlichen wöchentlichen. Nicht dazu gehört der Weg von zu Hause zur Schule.',
         laws: [
-            { title: '§ 15 BBiG – Anrechnung', text: 'Ausbildende haben Auszubildende für die Teilnahme am Berufsschulunterricht freizustellen. Die Berufsschulzeit wird auf die betriebliche Ausbildungszeit angerechnet.' }
+            { title: '§ 15 Abs. 2 BBiG – Anrechnung', text: 'Auf die Ausbildungszeit werden angerechnet: die Berufsschulunterrichtszeit einschließlich der Pausen und der notwendigen Wegezeiten zwischen Berufsschule und Ausbildungsstätte; Berufsschultage mit mehr als fünf Unterrichtsstunden mit der durchschnittlichen täglichen und Berufsschulwochen mit Blockunterricht mit der durchschnittlichen wöchentlichen Ausbildungszeit.' }
         ],
         tips: [
             'Diese Regelung gilt seit 2020 für ALLE Azubis – minderjährig und volljährig.',
@@ -445,15 +445,15 @@ Mit freundlichen Grüßen
         severity: 2,
         verdict: 'jein',
         verdictShort: 'Es gibt eine Mindestausbildungsvergütung!',
-        verdictDetail: 'Seit 2020 gibt es eine **Mindestausbildungsvergütung** (§ 17 Abs. 2 BBiG). Sie richtet sich nach dem Jahr, in dem deine Ausbildung **begonnen** hat: Bei Beginn 2026 sind es mindestens **724 €** im 1. Ausbildungsjahr, 854 € im 2., 977 € im 3. und 1.014 € im 4. Jahr. Bei Beginn 2025: 682 / 805 / 921 / 955 €. Bei Beginn 2027: 764 / 902 / 1.031 / 1.070 €. Ausnahme: Ist dein Betrieb an einen Tarifvertrag gebunden, gilt dessen Vergütung — auch wenn sie darunter liegt (§ 17 Abs. 3 BBiG). Ohne Tarifbindung darf die Vergütung den Branchentarif um höchstens 20 % unterschreiten. Gezahlt wird spätestens am letzten Arbeitstag des Monats (§ 18 Abs. 2 BBiG).',
+        verdictDetail: 'Seit 2020 gibt es eine **Mindestausbildungsvergütung** (§ 17 Abs. 2 BBiG). Sie richtet sich nach dem Jahr, in dem deine Ausbildung **begonnen** hat: Bei Beginn 2026 sind es mindestens **724 €** im 1. Ausbildungsjahr, 854 € im 2., 977 € im 3. und 1.014 € im 4. Jahr. Bei Beginn 2025: 682 / 805 / 921 / 955 €. Bei Beginn 2027: 764 / 902 / 1.031 / 1.070 €. Ausnahme: Ist dein Betrieb an einen Tarifvertrag gebunden, gilt dessen Vergütung — auch wenn sie darunter liegt (§ 17 Abs. 3 BBiG). Ohne Tarifbindung ist die Vergütung in der Regel nicht mehr angemessen, wenn sie den Branchentarif um mehr als 20 % unterschreitet (§ 17 Abs. 4 BBiG). Gezahlt wird spätestens am letzten Arbeitstag des Monats (§ 18 Abs. 2 BBiG).',
         laws: [
-            { title: '§ 17 BBiG – Vergütungsanspruch', text: 'Ausbildende haben Auszubildenden eine angemessene Vergütung zu gewähren. Sie muss mit fortschreitender Berufsausbildung, mindestens jährlich, ansteigen. Eine Mindestausbildungsvergütung ist gesetzlich festgelegt.' },
-            { title: '§ 18 BBiG – Bemessung und Fälligkeit', text: 'Die Vergütung ist für den laufenden Kalendermonat zu berechnen und spätestens am letzten Arbeitstag des Monats zu zahlen.' }
+            { title: '§ 17 BBiG – Vergütungsanspruch', text: 'Ausbildende haben Auszubildenden eine angemessene Vergütung zu gewähren. Die Vergütung steigt mit fortschreitender Berufsausbildung, mindestens jährlich, an. Die Angemessenheit ist ausgeschlossen, wenn sie die gesetzliche monatliche Mindestvergütung unterschreitet (Abs. 2).' },
+            { title: '§ 18 Abs. 2 BBiG – Fälligkeit', text: 'Ausbildende haben die Vergütung für den laufenden Kalendermonat spätestens am letzten Arbeitstag des Monats zu zahlen.' }
         ],
         tips: [
             'Maßgeblich ist das Jahr deines Ausbildungsbeginns, nicht das aktuelle Kalenderjahr.',
             'Prüfe, ob ein Tarifvertrag für deinen Betrieb gilt — der geht vor.',
-            'Ohne Tarifbindung: höchstens 20 % unter dem Branchentarif.',
+            'Ohne Tarifbindung: in der Regel höchstens 20 % unter dem Branchentarif.',
             'Zahlung muss spätestens am letzten Arbeitstag des Monats auf deinem Konto sein.'
         ],
         email: {
@@ -514,14 +514,14 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Falsch! Entgeltfortzahlung ist Gesetz!',
-        verdictDetail: 'Bei Krankheit hast du Anspruch auf Weiterzahlung deiner Vergütung für bis zu 6 Wochen (§ 19 BBiG in Verbindung mit dem Entgeltfortzahlungsgesetz). Voraussetzung: Du bist länger als 4 Wochen im Betrieb und meldest dich korrekt krank (Arbeitgeber informieren + AU-Bescheinigung).',
+        verdictDetail: 'Bei Krankheit hast du Anspruch auf Weiterzahlung deiner Vergütung für bis zu 6 Wochen (§ 3 EntgFG, das nach § 1 Abs. 2 EntgFG auch für Auszubildende gilt). Voraussetzung: Dein Ausbildungsverhältnis besteht seit mindestens 4 Wochen (§ 3 Abs. 3 EntgFG) und du meldest dich korrekt krank (Betrieb informieren, Arbeitsunfähigkeit ärztlich feststellen lassen; bei gesetzlich Versicherten ruft der Betrieb die eAU ab).',
         laws: [
-            { title: '§ 19 Abs. 1 Nr. 2 BBiG – Fortzahlung der Vergütung', text: 'Auszubildenden ist die Vergütung auch zu zahlen für die Zeit der Freistellung gemäß § 15 sowie bei Arbeitsunfähigkeit bis zur Dauer von 6 Wochen.' },
-            { title: '§ 3 EntgFG – Entgeltfortzahlung im Krankheitsfall', text: 'Wird ein Arbeitnehmer durch Arbeitsunfähigkeit infolge Krankheit ohne sein Verschulden an seiner Arbeitsleistung verhindert, so hat er Anspruch auf Entgeltfortzahlung durch den Arbeitgeber für die Dauer von 6 Wochen.' }
+            { title: '§ 1 Abs. 2 EntgFG – Geltung für Auszubildende', text: 'Arbeitnehmer im Sinne dieses Gesetzes sind Arbeiter und Angestellte sowie die zu ihrer Berufsbildung Beschäftigten.' },
+            { title: '§ 3 EntgFG – Entgeltfortzahlung im Krankheitsfall', text: 'Wird ein Arbeitnehmer durch Arbeitsunfähigkeit infolge Krankheit an seiner Arbeitsleistung verhindert, ohne dass ihn ein Verschulden trifft, so hat er Anspruch auf Entgeltfortzahlung im Krankheitsfall durch den Arbeitgeber für die Zeit der Arbeitsunfähigkeit bis zur Dauer von sechs Wochen.' }
         ],
         tips: [
             'Melde dich am ersten Krankheitstag VOR Arbeitsbeginn beim Betrieb.',
-            'Ab dem 3. Krankheitstag (bzw. wie im Vertrag vereinbart) brauchst du eine AU vom Arzt.',
+            'Dauert die Krankheit länger als 3 Kalendertage, brauchst du eine ärztliche Feststellung (ab dem 4. Tag, § 5 EntgFG); der Betrieb darf sie auch früher verlangen.',
             'Die 6-Wochen-Regel gilt pro Krankheit, nicht pro Jahr.',
             'Falls der Betrieb nicht zahlt: Schriftlich auffordern und Frist setzen.'
         ],
@@ -531,7 +531,7 @@ Mit freundlichen Grüßen
 
 ich war vom [Datum] bis [Datum] arbeitsunfähig erkrankt und habe eine entsprechende Arbeitsunfähigkeitsbescheinigung vorgelegt. In meiner Vergütungsabrechnung für [Monat] fehlt jedoch die Fortzahlung für diesen Zeitraum.
 
-Gemäß § 19 BBiG in Verbindung mit § 3 EntgFG habe ich bei Arbeitsunfähigkeit infolge Krankheit Anspruch auf Fortzahlung der Vergütung für die Dauer von bis zu 6 Wochen.
+Gemäß § 3 EntgFG (der nach § 1 Abs. 2 EntgFG auch für Auszubildende gilt) habe ich bei Arbeitsunfähigkeit infolge Krankheit Anspruch auf Fortzahlung der Vergütung für die Dauer von bis zu 6 Wochen.
 
 Ich bitte um Prüfung und Nachzahlung des ausstehenden Betrags.
 
@@ -550,8 +550,8 @@ Mit freundlichen Grüßen
         verdictShort: 'Wenn es nicht anders geht, hast du bezahlt frei.',
         verdictDetail: 'Grundsätzlich sollst du Arzttermine **außerhalb der Arbeitszeit** legen, wenn das möglich ist. Geht es **nicht anders** — etwa bei akuten Beschwerden, einem Facharzt, der nur vormittags Termine vergibt, oder einer Untersuchung, die nüchtern morgens stattfinden muss —, bist du für den Termin samt Weg **bezahlt freizustellen** (§ 19 Abs. 1 Nr. 2 BBiG; bei Arbeitnehmern § 616 BGB). Nacharbeiten oder Urlaub nehmen musst du dafür nicht. **Minderjährige** müssen für die vorgeschriebenen Untersuchungen nach dem Jugendarbeitsschutzgesetz ohne Entgeltausfall freigestellt werden (§ 43 JArbSchG). Bist du arbeitsunfähig krank, gilt ohnehin die Krankmeldung.',
         laws: [
-            { title: '§ 19 Abs. 1 Nr. 2 BBiG – Fortzahlung', text: 'Die Vergütung ist weiterzuzahlen, wenn Auszubildende aus einem in ihrer Person liegenden Grund unverschuldet an der Ausbildung verhindert sind.' },
-            { title: '§ 43 JArbSchG – Freistellung', text: 'Der Arbeitgeber hat Jugendliche für die Durchführung der ärztlichen Untersuchungen nach diesem Gesetz freizustellen; ein Entgeltausfall darf nicht eintreten.' }
+            { title: '§ 19 Abs. 1 Nr. 2 BBiG – Fortzahlung', text: 'Auszubildenden ist die Vergütung bis zur Dauer von sechs Wochen weiterzuzahlen, wenn sie aus einem sonstigen, in ihrer Person liegenden Grund unverschuldet verhindert sind, ihre Pflichten aus dem Berufsausbildungsverhältnis zu erfüllen.' },
+            { title: '§ 43 JArbSchG – Freistellung', text: 'Der Arbeitgeber hat Jugendliche für die Durchführung der ärztlichen Untersuchungen nach diesem Abschnitt freizustellen; ein Entgeltausfall darf nicht eintreten.' }
         ],
         tips: [
             'Versuche zuerst einen Termin außerhalb der Arbeitszeit — das stärkt deine Position.',
@@ -602,7 +602,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Nein — die Diagnose geht den Betrieb nichts an.',
         verdictDetail: 'Du musst dem Betrieb nur mitteilen, **dass** du arbeitsunfähig bist und **wie lange** voraussichtlich (§ 5 EntgFG). Die **Diagnose musst du nicht nennen** — deshalb steht sie auch nicht auf der Ausfertigung für den Arbeitgeber und nicht in der eAU, die er abruft. Gesundheitsdaten sind besonders geschützt (Art. 9 DSGVO). **Ausnahmen** sind selten: etwa bei ansteckenden Krankheiten, die Kollegen gefährden, wenn eine Fortsetzungserkrankung für die Entgeltfortzahlung geklärt werden muss (das läuft über die Krankenkasse) oder wenn es um einen Arbeitsunfall geht. Freiwillig darfst du natürlich erzählen, was du möchtest.',
         laws: [
-            { title: '§ 5 Abs. 1 EntgFG – Mitteilung', text: 'Mitzuteilen sind die Arbeitsunfähigkeit und deren voraussichtliche Dauer — nicht deren Ursache.' },
+            { title: '§ 5 Abs. 1 EntgFG – Mitteilung', text: 'Der Arbeitnehmer ist verpflichtet, dem Arbeitgeber die Arbeitsunfähigkeit und deren voraussichtliche Dauer unverzüglich mitzuteilen. (Eine Pflicht, die Diagnose zu nennen, sieht das Gesetz nicht vor.)' },
             { title: 'Art. 9 Abs. 1 DSGVO – Gesundheitsdaten', text: 'Die Verarbeitung von Gesundheitsdaten ist grundsätzlich untersagt, soweit keine Ausnahme greift.' }
         ],
         tips: [
@@ -654,7 +654,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Arbeitsunfähig gilt auch für die Berufsschule.',
         verdictDetail: 'Eine Arbeitsunfähigkeit bezieht sich auf deine **Ausbildung insgesamt** — dazu gehört der Berufsschulunterricht. Wer arbeitsunfähig krank ist, muss auch **nicht zur Schule**. Umgekehrt gilt: Wer gesund genug für die Schule ist, ist in der Regel auch nicht arbeitsunfähig. Für die **Schule** gelten zusätzlich deren Regeln: Du musst dich dort meist am ersten Tag abmelden und eine **Entschuldigung** vorlegen, oft unabhängig von der AU für den Betrieb. Fällt eine Prüfung in die Krankheitszeit, brauchst du für den Rücktritt in der Regel ein ärztliches Attest für die Kammer.',
         laws: [
-            { title: '§ 3 EntgFG – Arbeitsunfähigkeit', text: 'Arbeitsunfähig ist, wer seine vertraglich geschuldete Tätigkeit wegen Krankheit nicht ausüben kann; für Azubis gehört dazu die Teilnahme am Berufsschulunterricht.' },
+            { title: 'Arbeitsunfähigkeit – Begriff (Rechtsprechung)', text: 'Das Gesetz definiert den Begriff nicht; nach der Rechtsprechung ist arbeitsunfähig, wer seine vertraglich geschuldete Tätigkeit wegen Krankheit nicht ausüben kann. Zu den Pflichten von Azubis gehört auch die Teilnahme am Berufsschulunterricht (§ 13 Satz 2 Nr. 2 BBiG).' },
             { title: 'Schulgesetze der Länder', text: 'Berufsschülerinnen und Berufsschüler müssen Fehlzeiten nach den Regeln ihrer Schule entschuldigen.' }
         ],
         tips: [
@@ -710,14 +710,14 @@ Mit freundlichen Grüßen
         verdictDetail: 'Nach der Probezeit kann dein Ausbildungsverhältnis nur aus wichtigem Grund fristlos gekündigt werden (§ 22 BBiG). "Wichtiger Grund" bedeutet: schwere Pflichtverletzung (z.B. Diebstahl, wiederholtes unentschuldigtes Fehlen). Vorher muss in der Regel abgemahnt werden. Eine ordentliche Kündigung durch den Betrieb ist nach der Probezeit nicht möglich!',
         laws: [
             { title: '§ 22 Abs. 1 BBiG – Kündigung in der Probezeit', text: 'Während der Probezeit kann das Berufsausbildungsverhältnis jederzeit ohne Einhalten einer Kündigungsfrist und ohne Begründung gekündigt werden.' },
-            { title: '§ 22 Abs. 2 BBiG – Kündigung nach der Probezeit', text: 'Nach der Probezeit kann das Berufsausbildungsverhältnis nur aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist gekündigt werden. Der Kündigungsgrund muss schriftlich angegeben werden.' },
+            { title: '§ 22 Abs. 2 und 3 BBiG – Kündigung nach der Probezeit', text: 'Nach der Probezeit kann das Berufsausbildungsverhältnis nur aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist gekündigt werden (Abs. 2 Nr. 1). Die Kündigung muss schriftlich und unter Angabe der Kündigungsgründe erfolgen; die elektronische Form ist ausgeschlossen (Abs. 3).' },
             { title: '§ 22 Abs. 2 Nr. 2 BBiG – Kündigung durch Azubi', text: 'Auszubildende können mit einer Frist von 4 Wochen kündigen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.' }
         ],
         tips: [
             'In der Probezeit (1–4 Monate) kann ohne Grund gekündigt werden – von beiden Seiten.',
             'Nach der Probezeit: Es braucht einen „wichtigen Grund" UND vorherige Abmahnung (bei Pflichtverletzungen).',
-            'Die Kündigung muss zwingend schriftlich erfolgen + Grund angeben.',
-            'Du kannst innerhalb von 3 Wochen beim Arbeitsgericht Klage einreichen.'
+            'Die Kündigung muss immer schriftlich erfolgen (E-Mail reicht nicht); nach der Probezeit muss sie außerdem den Grund nennen (§ 22 Abs. 3 BBiG).',
+            'Gibt es bei deiner IHK/HWK keinen Schlichtungsausschuss, musst du innerhalb von 3 Wochen nach Zugang der Kündigung Klage beim Arbeitsgericht erheben (§ 4 KSchG). Gibt es einen, musst du zuerst ihn anrufen; die Klage folgt dann innerhalb von 2 Wochen nach dem Spruch (§ 111 Abs. 2 ArbGG).'
         ],
         email: {
             subject: 'Bitte um Klärungsgespräch',
@@ -747,7 +747,7 @@ Mit freundlichen Grüßen
             { title: 'Abmahnungsvoraussetzungen (Arbeitsrecht)', text: 'Eine wirksame Abmahnung muss: (1) das Fehlverhalten konkret beschreiben (Datum, Art, Umstände), (2) die verletzte Pflicht benennen, (3) zur künftigen vertragsgemäßen Leistung auffordern, (4) Konsequenzen bei erneuter Pflichtverletzung androhen.' }
         ],
         tips: [
-            'Prüfe, ob die Abmahnung die drei Elemente enthält: Fehlverhalten, Pflicht, Konsequenz.',
+            'Prüfe, ob die Abmahnung alle vier Bausteine enthält: konkretes Fehlverhalten, verletzte Pflicht, Aufforderung zu vertragsgemäßem Verhalten, Androhung von Konsequenzen.',
             'Du darfst eine Gegendarstellung schreiben und zur Personalakte nehmen lassen.',
             'Unterschreibe bei Erhalt nur den EMPFANG, nicht das Einverständnis!',
             'Lass dich beraten: Gewerkschaft, IHK-Ausbildungsberater oder Fachanwalt.'
@@ -779,11 +779,11 @@ Mit freundlichen Grüßen
         verdictShort: 'STOPP – niemals sofort unterschreiben!',
         verdictDetail: 'Ein Aufhebungsvertrag beendet dein Ausbildungsverhältnis einvernehmlich. ABER: Du bist nicht verpflichtet zu unterschreiben! Achtung: Ein Aufhebungsvertrag kann zu einer Sperrzeit beim Arbeitsamt führen (bis zu 12 Wochen kein ALG). Du verlierst deinen Kündigungsschutz. Lass dich IMMER vorher beraten!',
         laws: [
-            { title: '§ 22 BBiG – Kündigung', text: 'Das Ausbildungsverhältnis kann nach der Probezeit nur aus wichtigem Grund gekündigt werden. Alternativ kann es durch einen Aufhebungsvertrag einvernehmlich beendet werden – hierzu ist aber die Zustimmung des Azubis erforderlich.' },
-            { title: '§ 159 SGB III – Sperrzeit', text: 'Hat der Arbeitnehmer durch eigenes Verhalten die Arbeitslosigkeit herbeigeführt (z.B. Aufhebungsvertrag), kann eine Sperrzeit von bis zu 12 Wochen beim Arbeitslosengeld verhängt werden.' }
+            { title: '§ 22 Abs. 2 BBiG – Kündigung nach der Probezeit', text: 'Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden 1. aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist, 2. von Auszubildenden mit einer Kündigungsfrist von vier Wochen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.' },
+            { title: '§ 159 SGB III – Sperrzeit', text: 'Hat der Arbeitnehmer das Beschäftigungsverhältnis gelöst und dadurch vorsätzlich oder grob fahrlässig die Arbeitslosigkeit herbeigeführt (z.B. durch einen Aufhebungsvertrag), ohne dafür einen wichtigen Grund zu haben, ruht der Anspruch auf Arbeitslosengeld für die Dauer einer Sperrzeit; sie beträgt in der Regel zwölf Wochen (§ 159 Abs. 1 und 3 SGB III).' }
         ],
         tips: [
-            'NIEMALS sofort unterschreiben – nimm dir Bedenkzeit (mind. 3 Tage).',
+            'NIEMALS sofort unterschreiben – nimm dir Bedenkzeit. Ein gesetzliches Widerrufsrecht gibt es nicht: Wer unterschrieben hat, ist grundsätzlich gebunden.',
             'Lass den Vertrag von einem Experten prüfen (Gewerkschaft, IHK, Anwalt).',
             'Ein Aufhebungsvertrag kann eine Sperrzeit beim ALG auslösen!',
             'Frag dich: Will ICH das? Du musst nicht unterschreiben, wenn du bleiben willst.',
@@ -816,9 +816,9 @@ Mit freundlichen Grüßen
         verdictShort: 'Nein! Mobbing ist nie okay!',
         verdictDetail: 'Der Arbeitgeber hat eine Fürsorgepflicht und muss dich vor Mobbing schützen (§ 241 BGB). Mobbing kann arbeitsrechtliche, zivilrechtliche und sogar strafrechtliche Konsequenzen haben. Du bist nicht schuld und musst das nicht aushalten. Systematische Beleidigungen, Ausgrenzung und Schikane sind kein "normaler Umgangston".',
         laws: [
-            { title: '§ 241 Abs. 2 BGB – Fürsorgepflicht', text: 'Das Schuldverhältnis (Arbeitsverhältnis) kann jeden Teil zur Rücksicht auf die Rechte und Interessen des anderen Teils verpflichten. Der Arbeitgeber ist verpflichtet, die Persönlichkeitsrechte des Arbeitnehmers zu schützen.' },
+            { title: '§ 241 Abs. 2 BGB – Fürsorgepflicht', text: 'Das Schuldverhältnis kann nach seinem Inhalt jeden Teil zur Rücksicht auf die Rechte, Rechtsgüter und Interessen des anderen Teils verpflichten. Daraus folgt nach der Rechtsprechung die Pflicht des Arbeitgebers, die Persönlichkeitsrechte der Beschäftigten zu schützen.' },
             { title: '§ 3 ArbSchG – Grundpflichten des Arbeitgebers', text: 'Der Arbeitgeber ist verpflichtet, die erforderlichen Maßnahmen des Arbeitsschutzes zu treffen, unter Berücksichtigung der Umstände, die die Sicherheit und Gesundheit der Beschäftigten beeinflussen.' },
-            { title: '§ 12 AGG – Maßnahmen bei Belästigung', text: 'Der Arbeitgeber ist verpflichtet, die erforderlichen Maßnahmen zum Schutz vor Benachteiligungen zu treffen. Bei Verstößen hat er geeignete Maßnahmen zu ergreifen (Abmahnung, Versetzung, Kündigung des Täters).' }
+            { title: '§ 12 AGG – Maßnahmen und Pflichten des Arbeitgebers', text: 'Der Arbeitgeber ist verpflichtet, die erforderlichen Maßnahmen zum Schutz vor Benachteiligungen wegen eines in § 1 AGG genannten Grundes zu treffen. Verstoßen Beschäftigte gegen das Benachteiligungsverbot, hat er die geeigneten, erforderlichen und angemessenen Maßnahmen zu ergreifen, wie Abmahnung, Umsetzung, Versetzung oder Kündigung.' }
         ],
         tips: [
             'Führe ein Mobbing-Tagebuch: Datum, Uhrzeit, was passiert ist, wer dabei war.',
@@ -864,7 +864,7 @@ Mit freundlichen Grüßen
         tips: [
             'Diskriminierende Äußerungen sofort dokumentieren (Zeugen, Datum, Wortlaut).',
             'Nutze dein Beschwerderecht nach § 13 AGG – jeder Betrieb muss eine Beschwerdestelle haben.',
-            'Schadensersatzansprüche müssen innerhalb von 2 Monaten geltend gemacht werden!',
+            'Schadensersatz- und Entschädigungsansprüche musst du innerhalb von 2 Monaten schriftlich geltend machen (§ 15 Abs. 4 AGG); die Klage folgt dann innerhalb von 3 Monaten (§ 61b ArbGG)!',
             'Die Antidiskriminierungsstelle des Bundes berät kostenlos: antidiskriminierungsstelle.de'
         ],
         email: {
@@ -893,7 +893,7 @@ Mit freundlichen Grüßen
         severity: 2,
         verdict: 'nein',
         verdictShort: 'Doch! Du hast einen Anspruch darauf!',
-        verdictDetail: 'Bei Beendigung des Ausbildungsverhältnisses hat der Ausbildende dir ein Zeugnis auszustellen (§ 16 BBiG). Das ist Pflicht und nicht optional! Das Zeugnis muss Angaben über Art, Dauer und Ziel der Ausbildung sowie die erworbenen Fertigkeiten enthalten. Auf dein Verlangen auch über Führung und Leistung (qualifiziertes Zeugnis).',
+        verdictDetail: 'Bei Beendigung des Ausbildungsverhältnisses hat der Ausbildende dir ein Zeugnis auszustellen (§ 16 BBiG). Das ist Pflicht und nicht optional! Das Zeugnis muss Angaben über Art, Dauer und Ziel der Ausbildung sowie die erworbenen Fertigkeiten enthalten. Auf dein Verlangen auch über Verhalten und Leistung (qualifiziertes Zeugnis).',
         laws: [
             { title: '§ 16 BBiG – Zeugnis', text: 'Ausbildende haben den Auszubildenden bei Beendigung des Berufsausbildungsverhältnisses ein schriftliches Zeugnis auszustellen. Es muss Angaben enthalten über Art, Dauer und Ziel der Berufsausbildung sowie über die erworbenen beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten. Auf Verlangen sind auch Angaben über Verhalten und Leistung aufzunehmen.' }
         ],
@@ -930,16 +930,16 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Nein, ungestörte Ruhezeit ist Pflicht!',
-        verdictDetail: 'Zwischen zwei Arbeitstagen muss eine ununterbrochene Ruhezeit von mindestens 12 Stunden (Jugendliche, § 13 JArbSchG) bzw. 11 Stunden (Volljährige, § 5 ArbZG) liegen. Das gilt auch, wenn am Vortag Überstunden anfielen. Verstöße sind eine Ordnungswidrigkeit (§ 22 ArbZG) — dem Betrieb droht ein Bußgeld.',
+        verdictDetail: 'Zwischen zwei Arbeitstagen muss eine ununterbrochene Ruhezeit von mindestens 12 Stunden (Jugendliche, § 13 JArbSchG) bzw. 11 Stunden (Volljährige, § 5 ArbZG) liegen. Das gilt auch, wenn am Vortag Überstunden anfielen. Verstöße sind eine Ordnungswidrigkeit (§ 22 Abs. 1 Nr. 3 ArbZG, bei Jugendlichen § 58 Abs. 1 Nr. 10 JArbSchG) — dem Betrieb droht ein Bußgeld.',
         laws: [
-            { title: '§ 13 JArbSchG – Schichtzeit', text: 'Jugendlichen ist nach Beendigung der täglichen Arbeitszeit eine ununterbrochene Freizeit von mindestens 12 Stunden zu gewähren.' },
+            { title: '§ 13 JArbSchG – Tägliche Freizeit', text: 'Nach Beendigung der täglichen Arbeitszeit dürfen Jugendliche nicht vor Ablauf einer ununterbrochenen Freizeit von mindestens 12 Stunden beschäftigt werden.' },
             { title: '§ 5 ArbZG – Ruhezeit', text: 'Die Arbeitnehmer müssen nach Beendigung der täglichen Arbeitszeit eine ununterbrochene Ruhezeit von mindestens elf Stunden haben.' }
         ],
         tips: [
             'Rechne nach: Ende gestern + 11 (oder 12) Stunden = frühester Beginn heute.',
             'Bei wiederholten Verstößen: Aufsichtsbehörde (Gewerbeaufsicht) informieren — die kontrolliert das.',
-            'Notiere Anfang und Ende jeder Schicht — eigene Aufzeichnungen reichen vor Gericht.',
-            'In wenigen Branchen (Krankenhaus, Gaststätten, Landwirtschaft) sind Reduzierungen auf 10 h möglich — nur mit Ausgleich.'
+            'Notiere Anfang und Ende jeder Schicht — eigene Aufzeichnungen sind vor Gericht ein wichtiges Beweismittel.',
+            'Nur für Volljährige: In wenigen Branchen (Krankenhaus, Gaststätten, Verkehrsbetriebe, Rundfunk, Landwirtschaft) kann die Ruhezeit um bis zu eine Stunde auf 10 h verkürzt werden — nur mit Ausgleich (§ 5 Abs. 2 ArbZG). Für Jugendliche gibt es das nicht.'
         ],
         email: {
             subject: 'Einhaltung der Mindest-Ruhezeit zwischen den Schichten',
@@ -962,10 +962,10 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Nein, das ist klar rechtswidrig!',
-        verdictDetail: 'Der Arbeitgeber muss die gesamte tatsächlich geleistete Arbeitszeit aufzeichnen — das stellte der EuGH 2019 (C-55/18) klar, das BAG bestätigte 2022 (1 ABR 22/21). Nachträgliches Streichen, Frisieren oder Manipulieren der Aufzeichnung ist rechtswidrig und kann den Tatbestand des Vorenthaltens von Arbeitsentgelt erfüllen (§ 266a StGB bei Sozialabgaben).',
+        verdictDetail: 'Der Arbeitgeber muss ein System zur Erfassung der tatsächlich geleisteten Arbeitszeit einführen — das stellte der EuGH 2019 (C-55/18) klar, das BAG leitete es 2022 aus § 3 Abs. 2 Nr. 1 ArbSchG ab (1 ABR 22/21). Das Arbeitszeitgesetz selbst verlangt ausdrücklich nur die Aufzeichnung der über 8 Stunden hinausgehenden Zeit (§ 16 Abs. 2 ArbZG). Nachträgliches Streichen, Frisieren oder Manipulieren der Aufzeichnung ist rechtswidrig und kann den Tatbestand des Vorenthaltens von Arbeitsentgelt erfüllen (§ 266a StGB bei Sozialabgaben).',
         laws: [
             { title: '§ 16 ArbZG – Aushang, Arbeitszeitnachweise', text: 'Der Arbeitgeber ist verpflichtet, die über die werktägliche Arbeitszeit von acht Stunden hinausgehende Arbeitszeit der Arbeitnehmer aufzuzeichnen. Die Aufzeichnungen sind mindestens zwei Jahre aufzubewahren.' },
-            { title: 'BAG 13.09.2022 – 1 ABR 22/21', text: 'Arbeitgeber sind gesetzlich verpflichtet, die Arbeitszeit ihrer Arbeitnehmer vollständig zu erfassen.' },
+            { title: 'BAG 13.09.2022 – 1 ABR 22/21', text: 'Der Arbeitgeber ist nach § 3 Abs. 2 Nr. 1 ArbSchG verpflichtet, ein System einzuführen, mit dem die von den Arbeitnehmern geleistete Arbeitszeit erfasst werden kann.' },
             { title: '§ 17 BBiG – Vergütungsanspruch', text: 'Über die vereinbarte Ausbildungszeit hinausgehende Beschäftigung ist besonders zu vergüten oder durch Freizeit auszugleichen.' }
         ],
         tips: [
@@ -980,7 +980,7 @@ Mit freundlichen Grüßen
 
 bei der Durchsicht meines Arbeitszeitkontos / der Lohnabrechnung ist mir aufgefallen, dass am [Datum] [X Stunden] nicht erfasst bzw. nachträglich abgezogen wurden. Nach meiner eigenen Dokumentation habe ich an diesem Tag von [Uhrzeit] bis [Uhrzeit] gearbeitet.
 
-Nach § 16 ArbZG ist der Arbeitgeber zur vollständigen Erfassung verpflichtet, nach § 17 Abs. 7 BBiG müssen Mehrarbeitsstunden vergütet oder ausgeglichen werden.
+Nach der Rechtsprechung des Bundesarbeitsgerichts (BAG 13.09.2022 – 1 ABR 22/21) ist der Arbeitgeber zur Erfassung der Arbeitszeit verpflichtet, nach § 17 Abs. 7 BBiG müssen Mehrarbeitsstunden vergütet oder ausgeglichen werden.
 
 Ich bitte um Korrektur und Übermittlung einer schriftlichen Übersicht meines Arbeitszeitkontos.
 
@@ -997,16 +997,16 @@ Mit freundlichen Grüßen
         severity: 2,
         verdict: 'jein',
         verdictShort: 'Kommt darauf an: Bereitschaftsdienst = Arbeitszeit, Rufbereitschaft nur teilweise.',
-        verdictDetail: '**Bereitschaftsdienst** (Anwesenheit am Arbeitsplatz, sofort einsatzbereit): zählt vollständig als Arbeitszeit (EuGH C-303/98, BAG). **Rufbereitschaft** (zu Hause, mit Reaktionszeit): zählt grundsätzlich NICHT als Arbeitszeit — aber nur, wenn du deine Freizeit weitgehend frei gestalten kannst. Wenn du innerhalb von 5 Min. da sein musst, kann auch Rufbereitschaft zu Arbeitszeit werden (EuGH C-518/15 Matzak). Für Jugendliche zählt Bereitschaft voll in die Grenze von 8 Stunden am Tag, und das Nachtarbeitsverbot gilt auch dafür.',
+        verdictDetail: '**Bereitschaftsdienst** (Anwesenheit am Arbeitsplatz, sofort einsatzbereit): zählt vollständig als Arbeitszeit (EuGH C-303/98, BAG). **Rufbereitschaft** (zu Hause, mit Reaktionszeit): zählt grundsätzlich NICHT als Arbeitszeit — aber nur, wenn du deine Freizeit weitgehend frei gestalten kannst. Musst du innerhalb weniger Minuten vor Ort sein (im Fall Matzak: acht Minuten) und kannst du deine Freizeit dadurch kaum noch gestalten, kann auch Rufbereitschaft zu Arbeitszeit werden (EuGH C-518/15 Matzak). Für Jugendliche zählt Bereitschaft voll in die Grenze von 8 Stunden am Tag, und das Nachtarbeitsverbot gilt auch dafür.',
         laws: [
             { title: '§ 2 Abs. 1 ArbZG – Begriffsbestimmungen', text: 'Arbeitszeit im Sinne dieses Gesetzes ist die Zeit vom Beginn bis zum Ende der Arbeit ohne die Ruhepausen.' },
-            { title: 'EuGH C-518/15 (Matzak)', text: 'Bereitschaftszeit, während der ein Arbeitnehmer physisch an einem vom Arbeitgeber bestimmten Ort anwesend sein muss und seinen Verpflichtungen sehr eingeschränkt nachkommen kann, ist als Arbeitszeit anzusehen.' }
+            { title: 'EuGH C-518/15 (Matzak)', text: 'Die Bereitschaftszeit, die ein Arbeitnehmer zu Hause verbringt und während der er verpflichtet ist, Anordnungen seines Arbeitgebers innerhalb von acht Minuten Folge zu leisten, was seine Möglichkeiten, anderen Tätigkeiten nachzugehen, erheblich einschränkt, ist als Arbeitszeit anzusehen.' }
         ],
         tips: [
-            'Bereitschaftsdienst im Betrieb → Arbeitszeit, voll zu vergüten (mindestens Mindestlohn).',
-            'Rufbereitschaft mit kurzer Reaktionszeit (< 30 Min.) → meist Arbeitszeit nach EuGH.',
+            'Bereitschaftsdienst im Betrieb → Arbeitszeit; was über die vereinbarte tägliche Ausbildungszeit hinausgeht, ist nach § 17 Abs. 7 BBiG zu vergüten oder durch Freizeit auszugleichen.',
+            'Rufbereitschaft mit sehr kurzer Reaktionszeit (im Fall Matzak: 8 Minuten) → kann nach EuGH als Arbeitszeit gelten; entscheidend ist, wie stark du deine Freizeit einschränken musst.',
             'Echte Einsätze während Rufbereitschaft sind IMMER vergütungspflichtig.',
-            'Als Azubi unter 18: Bereitschaft ist grundsätzlich unzulässig (§ 22 JArbSchG analog).'
+            'Als Azubi unter 18: Bereitschaftsdienst im Betrieb zählt voll als Arbeitszeit und muss in die Grenzen des Jugendarbeitsschutzes passen (§ 8 JArbSchG: 8 Stunden täglich, § 14: nur 6 bis 20 Uhr).'
         ],
         email: {
             subject: 'Bewertung der Bereitschaft als Arbeitszeit',
@@ -1014,7 +1014,7 @@ Mit freundlichen Grüßen
 
 ich übernehme seit [Datum] [Bereitschaft/Rufbereitschaft], die bisher nicht als Arbeitszeit gewertet wird.
 
-Nach § 2 ArbZG sowie der EuGH-Rechtsprechung (C-303/98 und C-518/15) zählt Bereitschaftsdienst vollständig zur Arbeitszeit. Bei Rufbereitschaft mit kurzer Reaktionszeit ist die ganze Zeit als Arbeitszeit anzusehen.
+Nach § 2 ArbZG sowie der EuGH-Rechtsprechung (C-303/98 und C-518/15) zählt Bereitschaftsdienst vollständig zur Arbeitszeit. Bei Rufbereitschaft mit sehr kurzer Reaktionszeit kann nach C-518/15 die ganze Zeit als Arbeitszeit anzusehen sein.
 
 Ich bitte um Klärung der Vergütung und Anrechnung auf meine Arbeitszeit-Konten.
 
@@ -1033,11 +1033,11 @@ Mit freundlichen Grüßen
         verdictShort: 'Zur ersten Tätigkeitsstätte = Privatsache. Wechselnde Einsatzorte = Arbeitszeit!',
         verdictDetail: 'Der Weg von zu Hause zur **ersten regelmäßigen Tätigkeitsstätte** (z.B. Betrieb) ist Privatsache. Aber: Wenn dich der Arbeitgeber direkt an wechselnde Einsatzorte (Kunde, Baustelle, Außenstelle) schickt, ist die Fahrtzeit **Arbeitszeit und vergütungspflichtig** (BAG 17.10.2018). Auch wenn du Werkzeug/Material transportierst oder Fahrgemeinschaften vom AG angeordnet sind, gilt die Fahrt als Arbeitszeit.',
         laws: [
-            { title: 'BAG 17.10.2018 – 5 AZR 553/17', text: 'Fahrten zu auswärtigen Tätigkeitsstätten gehören zur vertraglich geschuldeten Arbeitsleistung, soweit es sich nicht um die erste regelmäßige Tätigkeitsstätte handelt.' },
+            { title: 'BAG 17.10.2018 – 5 AZR 553/17', text: 'Nach dem EuGH (C-266/14, Tyco) ist die Fahrtzeit zwischen Wohnort und erstem bzw. letztem Kunden Arbeitszeit, wenn es keinen festen Arbeitsort gibt. Das BAG hat Reisezeit zu einem auswärtigen Einsatz als vergütungspflichtig behandelt, wenn der Arbeitgeber sie veranlasst (5 AZR 553/17, dort: Auslandsentsendung).' },
             { title: '§ 2 ArbZG – Begriffsbestimmungen', text: 'Arbeitszeit ist die Zeit vom Beginn bis zum Ende der Arbeit ohne die Ruhepausen.' }
         ],
         tips: [
-            'Direkter Weg zum Kunden/Baustelle ab Wohnung = Arbeitszeit (BAG).',
+            'Direkter Weg von der Wohnung zum Kunden bzw. zur Baustelle: bei Einsatz ohne festen Arbeitsort Arbeitszeit (EuGH Tyco); sonst hängt es vom Einzelfall und vom Tarifvertrag ab.',
             'Werkzeug abholen im Betrieb → Arbeitstag beginnt dort, nicht beim Kunden.',
             'Notiere Abfahrt und Ankunft pro Einsatzort.',
             'Im Ausbildungsvertrag kann eine pauschale Regelung stehen — die darf aber nicht unter den BAG-Maßstab fallen.'
@@ -1068,7 +1068,7 @@ Mit freundlichen Grüßen
         verdictDetail: '**Minderjährige** dürfen nur an **fünf Tagen pro Woche** beschäftigt werden, die zwei freien Tage sollen möglichst aufeinander folgen (§ 15 JArbSchG). Wer samstags arbeiten muss (nur in bestimmten Branchen erlaubt), bekommt dafür einen anderen Tag in der Woche frei (§ 16 Abs. 3 JArbSchG). Für **Volljährige** sind Werktage nach dem Arbeitszeitgesetz Montag bis Samstag; erlaubt sind bis zu 48 Stunden in der Woche (6 × 8 Stunden). Steht im Ausbildungsvertrag eine Fünf-Tage-Woche, ist jeder sechste Tag aber Mehrarbeit und muss vergütet oder durch Freizeit ausgeglichen werden (§ 17 Abs. 7 BBiG).',
         laws: [
             { title: '§ 15 JArbSchG – Fünf-Tage-Woche', text: 'Jugendliche dürfen nur an fünf Tagen in der Woche beschäftigt werden. Die beiden wöchentlichen Ruhetage sollen nach Möglichkeit aufeinander folgen.' },
-            { title: '§ 3 ArbZG – Arbeitszeit', text: 'Die werktägliche Arbeitszeit darf acht Stunden nicht überschreiten; Werktage sind Montag bis Samstag.' },
+            { title: '§ 3 ArbZG – Arbeitszeit', text: 'Die werktägliche Arbeitszeit der Arbeitnehmer darf acht Stunden nicht überschreiten. (Werktage sind nach allgemeiner Auslegung Montag bis Samstag.)' },
             { title: '§ 17 Abs. 7 BBiG – Mehrarbeit', text: 'Beschäftigung über die vereinbarte regelmäßige Ausbildungszeit hinaus ist besonders zu vergüten oder durch Freizeit auszugleichen.' }
         ],
         tips: [
@@ -1137,7 +1137,7 @@ Mit freundlichen Grüßen
         laws: [
             { title: '§ 15 Abs. 1 BBiG – Freistellung', text: 'Ausbildende dürfen Auszubildende vor einem vor 9 Uhr beginnenden Berufsschulunterricht nicht beschäftigen.' },
             { title: '§ 15 Abs. 2 BBiG – Anrechnung', text: 'Auf die Ausbildungszeit werden die Berufsschulunterrichtszeit einschließlich der Pausen und notwendigen Wegezeiten angerechnet.' },
-            { title: '§ 13 Nr. 2 BBiG – Teilnahmepflicht', text: 'Auszubildende sind verpflichtet, an Ausbildungsmaßnahmen teilzunehmen, für die sie freigestellt werden — also auch pünktlich am Unterricht.' }
+            { title: '§ 13 Nr. 2 BBiG – Teilnahmepflicht', text: 'Auszubildende sind insbesondere verpflichtet, an Ausbildungsmaßnahmen teilzunehmen, für die sie nach § 15 freigestellt werden.' }
         ],
         tips: [
             'Schau auf deinen Stundenplan: Beginn vor 9 Uhr = vorher kein Betrieb.',
@@ -1168,7 +1168,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Musst du die Kleidung im Betrieb anziehen, ist Umziehen Arbeitszeit.',
         verdictDetail: 'Das Bundesarbeitsgericht unterscheidet: Schreibt der Betrieb eine **bestimmte Kleidung** vor und musst du sie **im Betrieb anlegen** (Hygiene, Schutzkleidung, auffällige Dienstkleidung, die man nicht zu Hause anziehen kann oder soll), dann gehört das Umziehen samt dem Weg zur Umkleide **zur Arbeitszeit** und ist zu vergüten. Darfst du die Kleidung zu Hause anziehen und unauffällig auf dem Weg tragen, ist Umziehen Privatsache. Tarifverträge können eigene Regeln haben. Für Azubis zählt die so entstehende Zeit zur Ausbildungszeit — und damit auch zu den Höchstgrenzen.',
         laws: [
-            { title: '§ 611a BGB – Arbeitsvertrag', text: 'Vergütet wird die vom Arbeitgeber verlangte Tätigkeit; dazu gehört auch das fremdnützige Umkleiden, wenn die Kleidung im Betrieb anzulegen ist.' },
+            { title: '§ 611a BGB – Arbeitsvertrag', text: 'Der Arbeitgeber ist zur Zahlung der vereinbarten Vergütung verpflichtet (Abs. 2). Nach der Rechtsprechung gehört dazu auch das fremdnützige Umkleiden, wenn die Kleidung im Betrieb anzulegen ist.' },
             { title: 'BAG 19.09.2012 – 5 AZR 678/11', text: 'Umkleidezeiten und innerbetriebliche Wege dazu sind vergütungspflichtige Arbeitszeit, wenn das Umkleiden im Betrieb erfolgen muss.' }
         ],
         tips: [
@@ -1198,9 +1198,9 @@ Mit freundlichen Grüßen
         severity: 2,
         verdict: 'jein',
         verdictShort: 'Mobiles Ausbilden ist erlaubt — Alleinlassen nicht.',
-        verdictDetail: 'Einen **Anspruch auf Homeoffice** hast du nicht, und der Betrieb darf dich auch nicht einfach nach Hause schicken, wenn dein Vertrag es nicht vorsieht. **Mobiles Ausbilden** ist aber zulässig, wenn es dem Ausbildungsziel dient und du dort tatsächlich ausgebildet wirst: mit Aufgaben aus dem Ausbildungsplan, einem erreichbaren Ausbilder und Feedback (§ 14 Abs. 1 BBiG). Die nötige Hard- und Software muss der Betrieb **kostenlos** stellen (§ 14 Abs. 1 Nr. 3 BBiG). Arbeitszeitgesetz, Pausen und Höchstgrenzen gelten zu Hause genauso.',
+        verdictDetail: 'Einen **Anspruch auf Homeoffice** hast du nicht, und der Betrieb darf dich auch nicht einfach nach Hause schicken, wenn dein Vertrag es nicht vorsieht. **Mobiles Ausbilden** ist aber zulässig, wenn es dem Ausbildungsziel dient und du dort tatsächlich ausgebildet wirst: mit Aufgaben aus dem Ausbildungsplan, einem erreichbaren Ausbilder und Feedback (§ 14 Abs. 1 Nr. 1 BBiG; zur Erreichbarkeit zu den betriebsüblichen Zeiten und zur Lernkontrolle § 28 Abs. 2 Satz 2 Nr. 3 BBiG). Die nötige Hard- und Software muss der Betrieb **kostenlos** stellen (§ 14 Abs. 1 Nr. 3 BBiG). Arbeitszeitgesetz, Pausen und Höchstgrenzen gelten zu Hause genauso.',
         laws: [
-            { title: '§ 14 Abs. 1 Nr. 1 BBiG – Ausbildungspflicht', text: 'Ausbildende haben dafür zu sorgen, dass die berufliche Handlungsfähigkeit planmäßig und zeitlich und sachlich gegliedert vermittelt wird.' },
+            { title: '§ 14 Abs. 1 Nr. 1 BBiG – Ausbildungspflicht', text: 'Ausbildende haben dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird, die zum Erreichen des Ausbildungsziels erforderlich ist, und die Berufsausbildung planmäßig, zeitlich und sachlich gegliedert durchzuführen.' },
             { title: '§ 14 Abs. 1 Nr. 3 BBiG – Ausbildungsmittel', text: 'Ausbildungsmittel sind kostenlos zu stellen; beim digitalen mobilen Ausbilden auch die erforderliche Hard- und Software.' }
         ],
         tips: [
@@ -1269,15 +1269,15 @@ Mit freundlichen Grüßen
         verdictShort: 'Rechtswidrige Weisungen darfst — musst — du verweigern!',
         verdictDetail: 'Das Weisungsrecht des Arbeitgebers endet dort, wo Gesetze oder gute Sitten verletzt werden (§ 106 GewO). Du bist nicht verpflichtet, rechtswidrige Anweisungen zu befolgen — und kannst sie sogar verweigern, ohne dass dir gekündigt werden darf (§ 22 BBiG: kein "wichtiger Grund"). Du machst dich sogar selbst strafbar, wenn du z.B. Steuern hinterziehst oder Sicherheitsvorschriften ignorierst.',
         laws: [
-            { title: '§ 106 GewO – Weisungsrecht', text: 'Der Arbeitgeber kann Inhalt, Ort und Zeit der Arbeitsleistung nach billigem Ermessen bestimmen, soweit diese Arbeitsbedingungen nicht durch den Arbeitsvertrag, Bestimmungen einer Betriebsvereinbarung, eines anwendbaren Tarifvertrages oder gesetzliche Vorschriften festgelegt sind.' },
-            { title: '§ 14 BBiG – Pflichten des Ausbildenden', text: 'Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und seinen körperlichen Kräften angemessen sind.' },
+            { title: '§ 106 GewO – Weisungsrecht', text: 'Der Arbeitgeber kann Inhalt, Ort und Zeit der Arbeitsleistung nach billigem Ermessen näher bestimmen, soweit diese Arbeitsbedingungen nicht durch den Arbeitsvertrag, Bestimmungen einer Betriebsvereinbarung, eines anwendbaren Tarifvertrages oder gesetzliche Vorschriften festgelegt sind.' },
+            { title: '§ 14 Abs. 3 BBiG – Aufgaben der Auszubildenden', text: 'Dem Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und seinen körperlichen Kräften angemessen sind.' },
             { title: '§ 138 BGB – Sittenwidriges Rechtsgeschäft', text: 'Ein Rechtsgeschäft, das gegen die guten Sitten verstößt, ist nichtig.' }
         ],
         tips: [
             'Frag im Zweifel höflich nach: "Ist das so wirklich gewollt? Ich bin unsicher."',
             'Notiere Anweisung wörtlich + Datum/Uhrzeit/Zeugen — wichtig für Beweissicherung.',
             'Bei eindeutig strafrechtlich relevanten Aufgaben (Betrug, Diebstahl, Manipulation): konsequent ablehnen.',
-            'Holst du dir die Anweisung schriftlich, hast du eine perfekte Verteidigung.'
+            'Lass dir die Anweisung schriftlich geben: Das ist ein Beleg, vor eigener Strafbarkeit schützt es dich aber nicht.'
         ],
         email: {
             subject: 'Klärung einer Anweisung',
@@ -1302,9 +1302,9 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Für Minderjährige verboten — für Volljährige nur mit Schutz!',
-        verdictDetail: 'Jugendliche (unter 18 J.) dürfen NICHT mit Akkordarbeit oder sonstigen Arbeiten beschäftigt werden, bei denen durch ein gesteigertes Arbeitstempo höherer Verdienst erzielt werden kann (§ 23 JArbSchG). Das gilt auch für tempogetriebene Fließbandarbeit. Bei Volljährigen ist Akkord erlaubt, aber Gesundheitsgefährdung muss ausgeschlossen sein (§ 3 ArbSchG).',
+        verdictDetail: 'Jugendliche (unter 18 J.) dürfen NICHT mit Akkordarbeit oder sonstigen Arbeiten beschäftigt werden, bei denen durch ein gesteigertes Arbeitstempo höherer Verdienst erzielt werden kann (§ 23 JArbSchG). Verboten sind auch Arbeiten, bei denen das Arbeitstempo nicht nur gelegentlich vorgegeben oder erzwungen wird (z.B. Fließband). In einer Gruppe mit erwachsenen Akkordarbeitern darf ein Azubi nur ausnahmsweise arbeiten, soweit das für das Ausbildungsziel erforderlich ist (§ 23 Abs. 2 Nr. 1 JArbSchG). Bei Volljährigen ist Akkord erlaubt, aber Gesundheitsgefährdung muss ausgeschlossen sein (§ 3 ArbSchG).',
         laws: [
-            { title: '§ 23 JArbSchG – Akkordarbeit, tempoabhängige Arbeiten', text: 'Jugendliche dürfen nicht mit Akkordarbeit und sonstigen Arbeiten, bei denen durch ein gesteigertes Arbeitstempo ein höherer Verdienst erzielt werden kann, beschäftigt werden. Sie dürfen auch nicht bei Fließarbeit mit vorgeschriebenem Arbeitstempo eingesetzt werden.' },
+            { title: '§ 23 JArbSchG – Akkordarbeit, tempoabhängige Arbeiten', text: 'Jugendliche dürfen nicht mit Akkordarbeit und sonstigen Arbeiten, bei denen durch ein gesteigertes Arbeitstempo ein höherer Verdienst erzielt werden kann, beschäftigt werden. Sie dürfen auch nicht in einer Arbeitsgruppe mit erwachsenen Akkordarbeitern (Ausnahme nach Abs. 2: soweit für das Ausbildungsziel erforderlich) oder mit Arbeiten beschäftigt werden, bei denen ihr Arbeitstempo nicht nur gelegentlich vorgeschrieben, vorgegeben oder auf andere Weise erzwungen wird.' },
             { title: '§ 3 ArbSchG – Grundpflichten', text: 'Der Arbeitgeber ist verpflichtet, die erforderlichen Maßnahmen des Arbeitsschutzes zu treffen.' }
         ],
         tips: [

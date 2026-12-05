@@ -16,10 +16,10 @@
             title: '"You\'re working overtime today!"',
             desc: 'Your boss demands that you stay longer than your training contract states.',
             verdictShort: 'Only within narrow limits — and never for free!',
-            verdictDetail: 'For trainees who are **minors** the limit is strict: at most 8 hours a day and 40 hours a week (§ 8 JArbSchG). Overtime beyond that is practically ruled out. For trainees **of legal age** the Working Hours Act applies: 8 hours a day, up to 10 hours only if it averages out to 8 hours over 6 months (§ 3 ArbZG). Whether you have to stay longer at all depends on your training contract and any collective agreement. In every case, each minute beyond the agreed training time must be **specially paid or compensated with time off** (§ 17 (7) BBiG).',
+            verdictDetail: 'For trainees who are **minors** the limit is strict: at most 8 hours a day and 40 hours a week (§ 8 JArbSchG). Overtime beyond that is practically ruled out. For trainees **of legal age** the Working Hours Act applies: 8 hours a day, up to 10 hours only if it averages out to 8 hours over six calendar months or 24 weeks (§ 3 ArbZG). Whether you have to stay longer at all depends on your training contract and any collective agreement. In every case, each minute beyond the agreed training time must be **specially paid or compensated with time off** (§ 17 (7) BBiG).',
             laws: [
                 { title: '§ 8 JArbSchG – Duration of working hours', text: 'Young people may not be employed for more than 8 hours per day and no more than 40 hours per week.' },
-                { title: '§ 3 ArbZG – Working hours of employees', text: 'An employee\'s daily working time may not exceed 8 hours. It can be extended to up to 10 hours only if it is balanced out to an average of 8 hours within 6 months.' },
+                { title: '§ 3 ArbZG – Working hours of employees', text: 'An employee\'s daily working time may not exceed 8 hours. It can be extended to up to 10 hours only if an average of eight hours per working day is not exceeded within six calendar months or within 24 weeks.' },
                 { title: '§ 17 (7) BBiG – Additional hours', text: 'Employment beyond the agreed regular daily training time must be specially remunerated or compensated with corresponding time off.' }
             ],
             tips: [
@@ -51,13 +51,13 @@ Kind regards
             verdictDetail: 'For minors: Saturdays and Sundays are generally off (§§ 16–17 JArbSchG). Exceptions apply only in certain industries (hospitality, hospitals, agriculture, etc.). For adults, the Working Hours Act applies — Sunday and public-holiday work is generally prohibited (§ 9 ArbZG), with industry-specific exceptions.',
             laws: [
                 { title: '§ 16 JArbSchG – Saturday rest', text: 'Young people may not be employed on Saturdays. Employing young people on Saturdays is only permitted in certain industries (e.g. hospitals, restaurants, retail outlets, bakeries, etc.).' },
-                { title: '§ 17 JArbSchG – Sunday rest', text: 'Young people may not be employed on Sundays. Exceptions apply to the same industries as for the Saturday rest.' },
+                { title: '§ 17 JArbSchG – Sunday rest', text: 'Young people may not be employed on Sundays. Employment on Sundays is permitted only in a narrower range of areas than on Saturdays, e.g. hospitals, agriculture, restaurants and the showground trade, sport and the emergency medical service, but not in retail outlets, bakeries or hairdressers.' },
                 { title: '§ 9 ArbZG – Sunday and public-holiday rest', text: 'Employees may not be employed on Sundays and public holidays from 0:00 to 24:00. Exceptions are regulated by law.' }
             ],
             tips: [
                 'Check your training contract: is weekend work mentioned there?',
                 'Check whether your industry is one of the statutory exceptions.',
-                'Minors are entitled to at least 2 free Saturdays per month.',
+                'Where Saturday work is allowed, at least 2 Saturdays a month should stay free of work (§ 16 (2) JArbSchG).',
                 'For Saturday work, another working day in the same week must be free.'
             ],
             email: {
@@ -109,7 +109,7 @@ Kind regards
             title: '"You\'re taking the late shift!"',
             desc: 'You are supposed to work in the evening or at night — is that even allowed for a trainee?',
             verdictShort: 'No! Night work is prohibited for minors!',
-            verdictDetail: 'Trainees who are minors may only be employed between 6:00 and 20:00 (§ 14 JArbSchG). Exceptions apply to a few industries (bakeries from 5:00, restaurants until 22:00, shift operations until 23:00). Trainees of legal age are subject to the ArbZG — night work is possible here, but with special protective rules.',
+            verdictDetail: 'Trainees who are minors may only be employed between 6:00 and 20:00 (§ 14 JArbSchG). Exceptions apply to a few industries (for young people over 16: bakeries from 5:00, from age 17 from 4:00, restaurants until 22:00, shift operations until 23:00). Trainees of legal age are subject to the ArbZG — night work is possible here, but with special protective rules.',
             laws: [
                 { title: '§ 14 JArbSchG – Night rest', text: 'Young people may only be employed between 6:00 and 20:00. By way of exception, young people over 16 may be employed in the hospitality trade until 22:00, in multi-shift operations until 23:00, and in agriculture from 5:00 or until 21:00.' },
                 { title: '§ 6 ArbZG – Night and shift work', text: 'The daily working time of night workers may not exceed 8 hours. Night workers are entitled to regular occupational-health check-ups.' }
@@ -142,8 +142,8 @@ Kind regards
             verdictShort: 'Only in moderation — not as a permanent task!',
             verdictDetail: 'Trainees may only be assigned tasks that serve the purpose of the training (§ 14 BBiG). Occasionally tidying up your own workstation is fine. Regularly cleaning the entire company, which has nothing to do with the training, is an impermissible non-training activity. The trainer is obliged to carry out the training according to the training framework plan.',
             laws: [
-                { title: '§ 14 (1) no. 1 BBiG – Duties of the training company', text: 'Training companies must ensure that trainees are taught the vocational competence required to achieve the training goal. The training must follow a training plan structured by subject matter and time.' },
-                { title: '§ 14 (2) BBiG – Non-training tasks', text: 'Trainees may only be assigned tasks that serve the purpose of the training and are appropriate to their physical strength.' }
+                { title: '§ 14 (1) no. 1 BBiG – Duties of the training company', text: 'Training companies must ensure that trainees are taught the vocational competence required to achieve the training goal. They must carry out the vocational training in the form required by its purpose, in a planned way, structured in time and by subject matter, so that the training goal can be achieved within the intended training period.' },
+                { title: '§ 14 (3) BBiG – Non-training tasks', text: 'Trainees may only be assigned tasks that serve the purpose of the training and are appropriate to their physical strength.' }
             ],
             tips: [
                 'Keeping your own workstation clean: completely normal and allowed.',
@@ -157,7 +157,7 @@ Kind regards
 
 recently I have repeatedly been assigned tasks that, in my assessment, are not provided for in the training framework plan of my occupation (e.g. [describe specific task]).
 
-Under § 14 BBiG, training companies must ensure that trainees are taught vocational competence. Tasks that do not serve the training purpose should only be assigned in exceptional cases.
+Under § 14 BBiG, training companies must ensure that trainees are taught vocational competence. Under § 14 (3) BBiG, trainees may only be assigned tasks that serve the purpose of the training.
 
 I would like to make the best possible use of my training time and kindly ask that task allocation be aligned more closely with the training framework plan. I am happy to discuss this.
 
@@ -171,7 +171,7 @@ Kind regards
             verdictShort: 'No! Private errands are off-limits!',
             verdictDetail: 'Private errands for the trainer have absolutely nothing to do with the training and are clearly non-training activities. You are not a personal assistant. The training company is obliged to teach you the knowledge and skills needed to achieve the training goal — and washing the boss\'s car is definitely not one of them.',
             laws: [
-                { title: '§ 14 BBiG – Duties of the training company', text: 'Trainees may only be assigned tasks that serve the purpose of the training and are appropriate to their physical strength.' }
+                { title: '§ 14 (3) BBiG – Tasks assigned to trainees', text: 'Trainees may only be assigned tasks that serve the purpose of the training and are appropriate to their physical strength.' }
             ],
             tips: [
                 'Private errands for the boss are always impermissible — no matter how nicely he asks.',
@@ -200,7 +200,7 @@ Kind regards
             verdictDetail: 'The trainer is obliged to carry out the training according to a plan structured by subject and time (based on the training framework plan). If you do the same activity for months, the training plan is not being observed. You have the right to get to know all the areas provided for in the framework plan.',
             laws: [
                 { title: '§ 14 (1) no. 1 BBiG – Training goal', text: 'Training companies must ensure that trainees are taught the vocational competence required to achieve the training goal.' },
-                { title: '§ 5 BBiG – Training regulations', text: 'The training regulations must set out the structure by subject and time of the vocational training (training framework plan).' }
+                { title: '§ 5 BBiG – Training regulations', text: 'The training regulations must set out a guide to the structure by subject and time of the teaching of the vocational skills, knowledge and abilities (training framework plan).' }
             ],
             tips: [
                 'Compare your current tasks with the training framework plan for your occupation.',
@@ -230,13 +230,13 @@ Kind regards
             verdictShort: 'No! Approved holiday is binding!',
             verdictDetail: 'Once approved, holiday can only be revoked in absolute exceptional cases (e.g. a threat to the company\'s existence). Your minimum entitlement as a trainee who is a minor: 25–30 working days/year depending on age (§ 19 JArbSchG). Adults: at least 24 working days (§ 3 BUrlG). Collective or employment agreements may provide for more.',
             laws: [
-                { title: '§ 19 JArbSchG – Holiday', text: 'The employer must grant young people paid recreational holiday for each calendar year: at least 30 working days (under 16), 27 working days (under 17), 25 working days (under 18).' },
-                { title: '§ 3 BUrlG – Duration of holiday', text: 'Holiday amounts to at least 24 working days per year (for a 6-day week) or 20 working days (for a 5-day week).' },
+                { title: '§ 19 JArbSchG – Holiday', text: 'The employer must grant young people paid recreational holiday for each calendar year: at least 30 working days if the young person is not yet 16 at the start of the calendar year, 27 working days if not yet 17 and 25 working days if not yet 18.' },
+                { title: '§ 3 BUrlG – Duration of holiday', text: 'Holiday amounts to at least 24 working days per year. Working days are all calendar days that are not Sundays or public holidays (for a five-day week this corresponds to 20 working days).' },
                 { title: '§ 7 (1) BUrlG – Timing of the holiday', text: 'When scheduling holiday, the employee\'s holiday wishes must be taken into account, unless urgent operational reasons conflict with them.' }
             ],
             tips: [
                 'Always get the holiday approval in writing.',
-                'Once approved, holiday is virtually a contract — the boss cannot cancel it unilaterally.',
+                'Once approved, holiday is virtually a contract — the boss can only withdraw it unilaterally in absolute emergencies.',
                 'If cancellation causes you costs (travel etc.), the employer must reimburse them.',
                 'Vocational-school holidays should be usable for leave — raise it in good time.'
             ],
@@ -303,7 +303,7 @@ Kind regards
 
 my [interim/final] exam takes place on [date]. I would like to point out that, under § 15 BBiG, I must be released from company duties to take part in exams.
 
-In addition, under § 15 (2) BBiG, I am entitled to a day off on the day before the written final exam.
+In addition, under § 15 (1) sentence 2 no. 5 BBiG, I am entitled to a day off on the day before the written final exam.
 
 This is paid release that may not be credited against my holiday entitlement.
 
@@ -323,12 +323,12 @@ Kind regards
             laws: [
                 { title: '§ 15 (1) BBiG – Release', text: 'Trainees may not be employed before vocational school lessons beginning before 9 a.m., nor on one school day per week with more than five lessons of at least 45 minutes each.' },
                 { title: '§ 15 (2) BBiG – Crediting', text: 'Vocational school time including breaks and necessary travel time is credited; the long school day counts with the average daily training time.' },
-                { title: '§ 9 JArbSchG – Vocational school', text: 'For minors, the Youth Employment Protection Act additionally applies with the same basic rules.' }
+                { title: '§ 9 JArbSchG – Vocational school', text: 'The employer may not employ young people on a vocational-school day with more than five lessons of at least 45 minutes each, once a week (para. 1 sentence 2 no. 2). The Youth Employment Protection Act applies to trainees under 18 (§ 15 (3) BBiG).' }
             ],
             tips: [
                 'One long school day (more than 5 lessons) per week = off afterwards, also for adults.',
                 'Record school times and travel in your training record — that documents the credit.',
-                'With block teaching (at least 25 hours on 5 days) you are released for the whole week.',
+                'With block teaching (at least 25 hours on 5 days) you are released for the whole week; additional in-company training events of up to 2 hours a week are, however, permitted.',
                 'Nobody may call you into work before lessons that start before 9 a.m.'
             ],
             email: {
@@ -337,7 +337,7 @@ Kind regards
 
 on [date/weekday] I have vocational school from [time] to [time], which corresponds to [X] lessons.
 
-[If a minor:] Under § 9 (1) JArbSchG, on school days with more than 5 lessons I am exempt from company training.
+[If a minor:] Under § 9 (1) JArbSchG, on one school day per week with more than 5 lessons I am exempt from company training.
 
 Under § 15 BBiG, vocational-school time including breaks and the journey to school is credited towards working time. I ask for your understanding that I cannot come in to the company on this day.
 
@@ -351,7 +351,7 @@ Kind regards
             verdictShort: 'Wrong! Vocational school = working time!',
             verdictDetail: 'Since the 2020 BBiG reform this applies to **all** trainees, minors and adults alike: vocational school is training time. Lesson time is credited **including breaks and the necessary travel time** between school and company (§ 15 (2) BBiG). A school day with more than five lessons counts once a week with your average daily training time, a block week of at least 25 hours with the average weekly one. The way from home to school is not included.',
             laws: [
-                { title: '§ 15 BBiG – Crediting', text: 'Training companies must release trainees to attend vocational-school lessons. The vocational-school time is credited towards the company training time.' }
+                { title: '§ 15 (2) BBiG – Crediting', text: 'The following are credited towards the training time: vocational-school lesson time including breaks and the necessary travel time between school and training site; school days with more than five lessons with the average daily training time and school weeks with block teaching with the average weekly training time.' }
             ],
             tips: [
                 'This rule has applied to ALL trainees since 2020 – minors and adults.',
@@ -379,15 +379,15 @@ Kind regards
             title: '"More money? Be glad you\'re learning!"',
             desc: 'Your training allowance is suspiciously low — is there a limit?',
             verdictShort: 'There is a minimum training allowance!',
-            verdictDetail: 'Since 2020 there has been a **statutory minimum training allowance** (§ 17 (2) BBiG). It depends on the year your training **started**: for a 2026 start it is at least **€724** in the 1st year, €854 in the 2nd, €977 in the 3rd and €1,014 in the 4th year. For a 2025 start: €682 / 805 / 921 / 955. For a 2027 start: €764 / 902 / 1,031 / 1,070. Exception: if your company is bound by a collective agreement, its pay applies — even if it is lower (§ 17 (3) BBiG). Without such a binding, pay may be at most 20% below the sector agreement. It is due no later than the last working day of the month (§ 18 (2) BBiG).',
+            verdictDetail: 'Since 2020 there has been a **statutory minimum training allowance** (§ 17 (2) BBiG). It depends on the year your training **started**: for a 2026 start it is at least **€724** in the 1st year, €854 in the 2nd, €977 in the 3rd and €1,014 in the 4th year. For a 2025 start: €682 / 805 / 921 / 955. For a 2027 start: €764 / 902 / 1,031 / 1,070. Exception: if your company is bound by a collective agreement, its pay applies — even if it is lower (§ 17 (3) BBiG). Without such a binding, pay is as a rule no longer appropriate if it is more than 20% below the sector agreement (§ 17 (4) BBiG). It is due no later than the last working day of the month (§ 18 (2) BBiG).',
             laws: [
-                { title: '§ 17 BBiG – Right to remuneration', text: 'Training companies must grant trainees appropriate remuneration. It must increase with the progress of the training, at least annually. A minimum training allowance is set by law.' },
-                { title: '§ 18 BBiG – Calculation and due date', text: 'The allowance is calculated for the current calendar month and must be paid at the latest on the last working day of the month.' }
+                { title: '§ 17 BBiG – Right to remuneration', text: 'Training companies must grant trainees appropriate remuneration. It increases as the vocational training progresses, at least annually. It is not appropriate if it falls below the statutory monthly minimum remuneration (para. 2).' },
+                { title: '§ 18 (2) BBiG – Due date', text: 'Training companies must pay the allowance for the current calendar month no later than the last working day of the month.' }
             ],
             tips: [
                 'What counts is the year your training started, not the current calendar year.',
                 'Check whether a collective agreement applies to your company — it takes precedence.',
-                'Without a collective agreement: at most 20% below the sector rate.',
+                'Without a collective agreement: as a rule at most 20% below the sector rate.',
                 'Payment must reach your account by the last working day of the month.'
             ],
             email: {
@@ -438,14 +438,14 @@ Kind regards
             title: '"Sick = no pay!"',
             desc: 'You are ill and the boss says you then get no pay.',
             verdictShort: 'Wrong! Continued pay is the law!',
-            verdictDetail: 'When ill you are entitled to continued payment of your allowance for up to 6 weeks (§ 19 BBiG in conjunction with the Continued Remuneration Act). Condition: you have been with the company for more than 4 weeks and report sick correctly (inform the employer + provide a doctor\'s certificate).',
+            verdictDetail: 'When ill you are entitled to continued payment of your allowance for up to 6 weeks (§ 3 EntgFG, which under § 1 (2) EntgFG also applies to trainees). Condition: your training relationship has lasted at least 4 weeks (§ 3 (3) EntgFG) and you report sick correctly (inform the company, have the incapacity for work certified by a doctor; for people in statutory health insurance the company retrieves the eAU).',
             laws: [
-                { title: '§ 19 (1) no. 2 BBiG – Continued payment of the allowance', text: 'Trainees must also be paid the allowance for the period of release under § 15 and in the event of incapacity for work for up to 6 weeks.' },
-                { title: '§ 3 EntgFG – Continued remuneration in case of illness', text: 'If an employee is prevented from working due to incapacity resulting from illness through no fault of their own, they are entitled to continued remuneration from the employer for 6 weeks.' }
+                { title: '§ 1 (2) EntgFG – Application to trainees', text: 'Employees within the meaning of this Act are manual and salaried workers and those employed for their vocational training.' },
+                { title: '§ 3 EntgFG – Continued remuneration in case of illness', text: 'If an employee is prevented from working by incapacity for work resulting from illness, without being at fault, they are entitled to continued remuneration in case of illness from the employer for the period of incapacity for up to six weeks.' }
             ],
             tips: [
                 'Report sick on the first day of illness BEFORE the start of work.',
-                'From the 3rd day of illness (or as agreed in the contract) you need a doctor\'s certificate.',
+                'If the illness lasts longer than 3 calendar days you need a medical certification (from day 4, § 5 EntgFG); the company may demand it earlier.',
                 'The 6-week rule applies per illness, not per year.',
                 'If the company does not pay: request it in writing and set a deadline.'
             ],
@@ -455,7 +455,7 @@ Kind regards
 
 I was unable to work due to illness from [date] to [date] and submitted a corresponding certificate of incapacity for work. However, my allowance statement for [month] is missing the continued payment for this period.
 
-Under § 19 BBiG in conjunction with § 3 EntgFG, in the event of incapacity for work due to illness I am entitled to continued payment of the allowance for up to 6 weeks.
+Under § 3 EntgFG (which under § 1 (2) EntgFG also applies to trainees), in the event of incapacity for work due to illness I am entitled to continued payment of the allowance for up to 6 weeks.
 
 I kindly ask you to check this and pay the outstanding amount.
 
@@ -472,14 +472,14 @@ Kind regards
             verdictDetail: 'After the probationary period, your training relationship can only be terminated without notice for good cause (§ 22 BBiG). "Good cause" means a serious breach of duty (e.g. theft, repeated unexcused absence). A warning is usually required beforehand. Ordinary termination by the company is not possible after the probationary period!',
             laws: [
                 { title: '§ 22 (1) BBiG – Termination during the probationary period', text: 'During the probationary period, the training relationship can be terminated at any time without notice and without giving reasons.' },
-                { title: '§ 22 (2) BBiG – Termination after the probationary period', text: 'After the probationary period, the training relationship can only be terminated for good cause without notice. The reason for termination must be stated in writing.' },
+                { title: '§ 22 (2) and (3) BBiG – Termination after the probationary period', text: 'After the probationary period, the training relationship can only be terminated for good cause without notice (para. 2 no. 1). Notice must be given in writing and state the reasons; electronic form is excluded (para. 3).' },
                 { title: '§ 22 (2) no. 2 BBiG – Termination by the trainee', text: 'Trainees may terminate with 4 weeks\' notice if they wish to give up the training or be trained for a different occupation.' }
             ],
             tips: [
                 'During the probationary period (1–4 months), termination without reason is possible — by both sides.',
                 'After the probationary period: a "good cause" AND a prior warning are needed (for breaches of duty).',
-                'Termination must always be in writing + state the reason.',
-                'You can file a claim with the labour court within 3 weeks.'
+                'Termination must always be in writing (email is not enough); after the probationary period it must also state the reason (§ 22 (3) BBiG).',
+                'If your IHK/HWK has no arbitration committee, you must file a claim with the labour court within 3 weeks of receiving the notice (§ 4 KSchG). If it has one, you must call it first; the claim then follows within 2 weeks of its ruling (§ 111 (2) ArbGG).'
             ],
             email: {
                 subject: 'Request for a clarifying conversation',
@@ -504,7 +504,7 @@ Kind regards
                 { title: 'Requirements for a valid warning (employment law)', text: 'A valid warning must: (1) describe the misconduct specifically (date, type, circumstances), (2) name the duty breached, (3) call for future contract-compliant performance, (4) threaten consequences in the event of a further breach of duty.' }
             ],
             tips: [
-                'Check whether the warning contains the three elements: misconduct, duty, consequence.',
+                'Check whether the warning contains all four elements: specific misconduct, duty breached, call for contract-compliant conduct, threatened consequences.',
                 'You may write a rebuttal statement and have it added to your personnel file.',
                 'When receiving it, only sign for RECEIPT, not for agreement!',
                 'Get advice: union, IHK training advisor or a specialist lawyer.'
@@ -531,11 +531,11 @@ Kind regards
             verdictShort: 'STOP — never sign on the spot!',
             verdictDetail: 'A termination agreement ends your training relationship by mutual consent. BUT: you are not obliged to sign! Warning: a termination agreement can lead to a blocking period at the employment agency (up to 12 weeks with no unemployment benefit). You lose your protection against dismissal. Always get advice first!',
             laws: [
-                { title: '§ 22 BBiG – Termination', text: 'After the probationary period, the training relationship can only be terminated for good cause. Alternatively, it can be ended by mutual consent through a termination agreement — but this requires the trainee\'s consent.' },
-                { title: '§ 159 SGB III – Blocking period', text: 'If the employee has caused their own unemployment through their own conduct (e.g. a termination agreement), a blocking period of up to 12 weeks for unemployment benefit may be imposed.' }
+                { title: '§ 22 (2) BBiG – Termination after the probationary period', text: 'After the probationary period, the training relationship can only be terminated 1. for good cause without notice, 2. by the trainee with four weeks\' notice if they wish to give up the training or be trained for a different occupation.' },
+                { title: '§ 159 SGB III – Blocking period', text: 'If the employee terminated the employment relationship and thereby intentionally or through gross negligence caused unemployment (e.g. through a termination agreement) without good cause, the entitlement to unemployment benefit is suspended for a blocking period; it is normally twelve weeks (§ 159 (1) and (3) SGB III).' }
             ],
             tips: [
-                'NEVER sign on the spot — take time to consider (at least 3 days).',
+                'NEVER sign on the spot — take time to consider. There is no statutory right of withdrawal: once you have signed, you are generally bound.',
                 'Have the agreement checked by an expert (union, IHK, lawyer).',
                 'A termination agreement can trigger a blocking period for unemployment benefit!',
                 'Ask yourself: do I want this? You do not have to sign if you want to stay.',
@@ -563,9 +563,9 @@ Kind regards
             verdictShort: 'No! Bullying is never okay!',
             verdictDetail: 'The employer has a duty of care and must protect you from bullying (§ 241 BGB). Bullying can have consequences under employment, civil and even criminal law. It is not your fault and you do not have to endure it. Systematic insults, exclusion and harassment are not a "normal tone".',
             laws: [
-                { title: '§ 241 (2) BGB – Duty of care', text: 'The obligation (employment relationship) may require each party to have regard for the rights and interests of the other. The employer is obliged to protect the personality rights of the employee.' },
+                { title: '§ 241 (2) BGB – Duty of care', text: 'By its nature, the obligation may require each party to have regard for the rights, legal interests and interests of the other. According to case law, this gives rise to the employer\'s duty to protect employees\' personality rights.' },
                 { title: '§ 3 ArbSchG – Basic duties of the employer', text: 'The employer is obliged to take the necessary occupational-safety measures, taking into account circumstances that affect the safety and health of employees.' },
-                { title: '§ 12 AGG – Measures against harassment', text: 'The employer is obliged to take the necessary measures to protect against discrimination. In the event of violations, they must take suitable measures (warning, transfer, dismissal of the perpetrator).' }
+                { title: '§ 12 AGG – Measures and duties of the employer', text: 'The employer is obliged to take the necessary measures to protect against discrimination on one of the grounds named in § 1 AGG. If employees breach the prohibition of discrimination, the employer must take the suitable, necessary and proportionate measures, such as a warning, reassignment, transfer or dismissal.' }
             ],
             tips: [
                 'Keep a bullying diary: date, time, what happened, who was present.',
@@ -606,7 +606,7 @@ Kind regards
             tips: [
                 'Document discriminatory statements immediately (witnesses, date, exact wording).',
                 'Use your right to complain under § 13 AGG — every company must have a complaints body.',
-                'Claims for damages must be asserted within 2 months!',
+                'Claims for damages and compensation must be asserted in writing within 2 months (§ 15 (4) AGG); a lawsuit must then follow within 3 months (§ 61b ArbGG)!',
                 'The Federal Anti-Discrimination Agency advises free of charge: antidiskriminierungsstelle.de'
             ],
             email: {
@@ -630,7 +630,7 @@ Kind regards
             title: '"A reference? You don\'t need that!"',
             desc: 'Your boss refuses to issue you a training reference.',
             verdictShort: 'Yes you do! You are entitled to one!',
-            verdictDetail: 'On termination of the training relationship, the training company must issue you a reference (§ 16 BBiG). This is mandatory and not optional! The reference must include details of the type, duration and goal of the training as well as the skills acquired. At your request, also conduct and performance (a qualified reference).',
+            verdictDetail: 'On termination of the training relationship, the training company must issue you a reference (§ 16 BBiG). This is mandatory and not optional! The reference must include details of the type, duration and goal of the training as well as the skills acquired. At your request, also behaviour and performance (a qualified reference).',
             laws: [
                 { title: '§ 16 BBiG – Reference', text: 'Training companies must issue trainees a written reference on termination of the training relationship. It must include details of the type, duration and goal of the vocational training as well as the vocational skills, knowledge and abilities acquired. At request, details of conduct and performance must also be included.' }
             ],
@@ -660,16 +660,16 @@ Kind regards
             title: '"Back at 6 tomorrow morning — you were here until 10pm yesterday."',
             desc: 'There are fewer than 11 hours between the end of work and the next start of work.',
             verdictShort: 'No, uninterrupted rest is mandatory!',
-            verdictDetail: 'Between two working days there must be an uninterrupted rest period of at least 12 hours (young people, § 13 JArbSchG) or 11 hours (adults, § 5 ArbZG). This also applies if overtime was worked the previous day. Violations are an administrative offence (§ 22 ArbZG) — the company faces a fine.',
+            verdictDetail: 'Between two working days there must be an uninterrupted rest period of at least 12 hours (young people, § 13 JArbSchG) or 11 hours (adults, § 5 ArbZG). This also applies if overtime was worked the previous day. Violations are an administrative offence (§ 22 (1) no. 3 ArbZG, for young people § 58 (1) no. 10 JArbSchG) — the company faces a fine.',
             laws: [
-                { title: '§ 13 JArbSchG – Shift time', text: 'After the end of the daily working time, young people must be granted an uninterrupted rest period of at least 12 hours.' },
+                { title: '§ 13 JArbSchG – Daily rest period', text: 'After the end of the daily working time, young people may not be employed before an uninterrupted rest period of at least 12 hours has elapsed.' },
                 { title: '§ 5 ArbZG – Rest period', text: 'After the end of the daily working time, employees must have an uninterrupted rest period of at least eleven hours.' }
             ],
             tips: [
                 'Do the maths: end yesterday + 11 (or 12) hours = earliest start today.',
                 'For repeated violations: inform the supervisory authority (trade inspectorate) — they monitor this.',
-                'Note the start and end of each shift — your own records are sufficient in court.',
-                'In a few industries (hospitals, restaurants, agriculture) reductions to 10 h are possible — only with compensation.'
+                'Note the start and end of each shift — your own records are important evidence in court.',
+                'Adults only: in a few industries (hospitals, restaurants, transport operations, broadcasting, agriculture) the rest period may be shortened by up to one hour to 10 h — only with compensation (§ 5 (2) ArbZG). There is no such option for young people.'
             ],
             email: {
                 subject: 'Compliance with the minimum rest period between shifts',
@@ -687,10 +687,10 @@ Kind regards
             title: '"We\'re taking those two hours off you again."',
             desc: 'Hours worked are removed from the working-time account after the fact, or the time-clock data is "corrected".',
             verdictShort: 'No, that is clearly unlawful!',
-            verdictDetail: 'The employer must record all actual working time — this was made clear by the ECJ in 2019 (C-55/18) and confirmed by the German Federal Labour Court in 2022 (1 ABR 22/21). Deleting, doctoring or manipulating the records after the fact is unlawful and may constitute withholding of wages (§ 266a StGB in the case of social-security contributions).',
+            verdictDetail: 'The employer must introduce a system for recording the working time actually worked — the ECJ made this clear in 2019 (C-55/18), and the German Federal Labour Court derived it in 2022 from § 3 (2) no. 1 ArbSchG (1 ABR 22/21). The Working Hours Act itself expressly requires only the recording of time beyond 8 hours (§ 16 (2) ArbZG). Deleting, doctoring or manipulating the records after the fact is unlawful and may constitute withholding of wages (§ 266a StGB in the case of social-security contributions).',
             laws: [
                 { title: '§ 16 ArbZG – Notice, working-time records', text: 'The employer is obliged to record working time exceeding the daily working time of eight hours. The records must be kept for at least two years.' },
-                { title: 'Federal Labour Court 13.09.2022 – 1 ABR 22/21', text: 'Employers are legally obliged to record their employees\' working time in full.' },
+                { title: 'Federal Labour Court 13.09.2022 – 1 ABR 22/21', text: 'Under § 3 (2) no. 1 ArbSchG the employer is obliged to introduce a system with which the working time worked by employees can be recorded.' },
                 { title: '§ 17 BBiG – Right to remuneration', text: 'Employment beyond the agreed training time must be specially remunerated or compensated with time off.' }
             ],
             tips: [
@@ -705,7 +705,7 @@ Kind regards
 
 reviewing my working-time account / pay statement, I noticed that on [date] [X hours] were not recorded or were deducted after the fact. According to my own records, I worked from [time] to [time] on that day.
 
-Under § 16 ArbZG the employer must record all working time, and under § 17 (7) BBiG additional hours must be remunerated or compensated.
+Under the case law of the Federal Labour Court (BAG 13.09.2022 – 1 ABR 22/21) the employer must record working time, and under § 17 (7) BBiG additional hours must be remunerated or compensated.
 
 I kindly ask you to correct this and provide a written overview of my working-time account.
 
@@ -717,16 +717,16 @@ Kind regards
             title: '"You just have to be reachable — that doesn\'t count."',
             desc: 'On-call duty, standby duty or constant availability is not counted as working time.',
             verdictShort: 'It depends: standby duty = working time, on-call only partly.',
-            verdictDetail: 'Standby duty (present at the workplace, ready to work immediately): counts fully as working time (ECJ C-303/98, Federal Labour Court). On-call duty (at home, with a response time): generally does NOT count as working time — but only if you can largely organise your free time freely. If you must be there within 5 minutes, on-call can also become working time (ECJ C-518/15 Matzak). For minors, standby counts fully towards the 8-hour daily limit, and the ban on night work applies to it as well.',
+            verdictDetail: 'Standby duty (present at the workplace, ready to work immediately): counts fully as working time (ECJ C-303/98, Federal Labour Court). On-call duty (at home, with a response time): generally does NOT count as working time — but only if you can largely organise your free time freely. If you must be on site within a few minutes (in Matzak: eight minutes) and can hardly organise your free time as a result, on-call can also become working time (ECJ C-518/15 Matzak). For minors, standby counts fully towards the 8-hour daily limit, and the ban on night work applies to it as well.',
             laws: [
                 { title: '§ 2 (1) ArbZG – Definitions', text: 'Working time within the meaning of this Act is the time from the start to the end of work, excluding rest breaks.' },
-                { title: 'ECJ C-518/15 (Matzak)', text: 'Standby time during which a worker must be physically present at a place determined by the employer and can pursue their own interests only to a very limited extent is to be regarded as working time.' }
+                { title: 'ECJ C-518/15 (Matzak)', text: 'Standby time that a worker spends at home and during which they must obey the employer\'s instructions within eight minutes, which considerably restricts their ability to pursue other activities, is to be regarded as working time.' }
             ],
             tips: [
-                'Standby duty at the company → working time, must be paid (at least the minimum wage).',
-                'On-call duty with a short response time (< 30 min.) → usually working time under ECJ case law.',
+                'Standby duty at the company → working time; anything beyond the agreed daily training time must be paid or compensated with time off under § 17 (7) BBiG.',
+                'On-call duty with a very short response time (in Matzak: 8 minutes) → can count as working time under ECJ case law; what matters is how much you must restrict your free time.',
                 'Actual call-outs during on-call duty are ALWAYS subject to remuneration.',
-                'As a trainee under 18: standby duty is generally impermissible (§ 22 JArbSchG by analogy).'
+                'As a trainee under 18: standby duty at the company counts fully as working time and must fit within the limits of youth employment protection (§ 8 JArbSchG: 8 hours a day, § 14: only 6 a.m. to 8 p.m.).'
             ],
             email: {
                 subject: 'Treatment of standby duty as working time',
@@ -734,7 +734,7 @@ Kind regards
 
 since [date] I have been taking on [standby/on-call duty], which so far has not been counted as working time.
 
-Under § 2 ArbZG and ECJ case law (C-303/98 and C-518/15), standby duty counts fully as working time. For on-call duty with a short response time, the entire period is to be regarded as working time.
+Under § 2 ArbZG and ECJ case law (C-303/98 and C-518/15), standby duty counts fully as working time. For on-call duty with a very short response time, the entire period may be regarded as working time under C-518/15.
 
 I kindly ask you to clarify the remuneration and crediting towards my working-time accounts.
 
@@ -748,11 +748,11 @@ Kind regards
             verdictShort: 'Journey to the first workplace = private matter. Changing sites = working time!',
             verdictDetail: 'The journey from home to the first regular workplace (e.g. the company) is a private matter. But: if the employer sends you directly to changing sites (customer, construction site, branch), the travel time is working time and subject to remuneration (Federal Labour Court 17.10.2018). Even if you transport tools/material or car-pooling is ordered by the employer, the journey counts as working time.',
             laws: [
-                { title: 'Federal Labour Court 17.10.2018 – 5 AZR 553/17', text: 'Journeys to external workplaces are part of the contractually owed work, unless it is the first regular workplace.' },
+                { title: 'Federal Labour Court 17.10.2018 – 5 AZR 553/17', text: 'According to the ECJ (C-266/14, Tyco), travel time between home and the first or last customer is working time where there is no fixed place of work. The Federal Labour Court has treated travel to an external assignment as remunerable where the employer orders it (5 AZR 553/17, there: posting abroad).' },
                 { title: '§ 2 ArbZG – Definitions', text: 'Working time is the time from the start to the end of work, excluding rest breaks.' }
             ],
             tips: [
-                'A direct journey to the customer/construction site from home = working time (Federal Labour Court).',
+                'Direct journey from home to the customer/construction site: working time where there is no fixed place of work (ECJ Tyco); otherwise it depends on the individual case and the collective agreement.',
                 'Picking up tools at the company → the working day starts there, not at the customer.',
                 'Note departure and arrival per site.',
                 'The training contract may contain a flat-rate rule — but it may not fall below the Federal Labour Court standard.'
@@ -779,15 +779,15 @@ Kind regards
             verdictShort: 'Unlawful instructions you may — must — refuse!',
             verdictDetail: 'The employer\'s right to give instructions ends where laws or public morals are violated (§ 106 GewO). You are not obliged to follow unlawful instructions — and you can even refuse them without being dismissed for it (§ 22 BBiG: no "good cause"). You even make yourself liable if, for example, you evade taxes or ignore safety rules.',
             laws: [
-                { title: '§ 106 GewO – Right to give instructions', text: 'The employer may determine the content, place and time of the work performance at their reasonable discretion, insofar as these working conditions are not laid down by the employment contract, a works agreement, an applicable collective agreement or statutory provisions.' },
-                { title: '§ 14 BBiG – Duties of the training company', text: 'Trainees may only be assigned tasks that serve the purpose of the training and are appropriate to their physical strength.' },
+                { title: '§ 106 GewO – Right to give instructions', text: 'The employer may determine the content, place and time of the work performance at their reasonable discretion in more detail, insofar as these working conditions are not laid down by the employment contract, a works agreement, an applicable collective agreement or statutory provisions.' },
+                { title: '§ 14 (3) BBiG – Tasks assigned to trainees', text: 'Trainees may only be assigned tasks that serve the purpose of the training and are appropriate to their physical strength.' },
                 { title: '§ 138 BGB – Transaction contrary to public policy', text: 'A legal transaction that is contrary to public policy is void.' }
             ],
             tips: [
                 'When in doubt, ask politely: "Is this really intended? I\'m unsure."',
                 'Note the instruction verbatim + date/time/witnesses — important for securing evidence.',
                 'For clearly criminally relevant tasks (fraud, theft, manipulation): consistently refuse.',
-                'If you get the instruction in writing, you have a perfect defence.'
+                'Have the instruction put in writing: it is evidence, but it does not protect you from criminal liability of your own.'
             ],
             email: {
                 subject: 'Clarification of an instruction',
@@ -807,9 +807,9 @@ Kind regards
             title: '"You\'re working piece-rate now, or no bonus."',
             desc: 'You are supposed to do piece-work or performance-based work under time pressure.',
             verdictShort: 'Prohibited for minors — for adults only with protection!',
-            verdictDetail: 'Young people (under 18) may NOT be employed on piece-work or other work where higher earnings can be achieved through an increased work pace (§ 23 JArbSchG). This also applies to pace-driven assembly-line work. For adults, piece-work is permitted, but health hazards must be excluded (§ 3 ArbSchG).',
+            verdictDetail: 'Young people (under 18) may NOT be employed on piece-work or other work where higher earnings can be achieved through an increased work pace (§ 23 JArbSchG). Work where the pace is set or forced not merely occasionally (e.g. assembly line) is also prohibited. A trainee may work in a group with adult piece-workers only exceptionally, insofar as this is necessary for the training goal (§ 23 (2) no. 1 JArbSchG). For adults, piece-work is permitted, but health hazards must be excluded (§ 3 ArbSchG).',
             laws: [
-                { title: '§ 23 JArbSchG – Piece-work, pace-dependent work', text: 'Young people may not be employed on piece-work or other work where a higher wage can be achieved through an increased work pace. They may also not be deployed on assembly-line work with a prescribed pace.' },
+                { title: '§ 23 JArbSchG – Piece-work, pace-dependent work', text: 'Young people may not be employed on piece-work or other work where a higher wage can be achieved through an increased work pace. They may also not be employed in a work group with adult piece-workers (exception under para. 2: insofar as necessary to reach the training goal) or on work where their pace is prescribed, set or otherwise forced not merely occasionally.' },
                 { title: '§ 3 ArbSchG – Basic duties', text: 'The employer is obliged to take the necessary occupational-safety measures.' }
             ],
             tips: [
@@ -1560,7 +1560,7 @@ Kind regards
             verdictDetail: '**Minors** may only be employed on **five days a week**; the two days off should be consecutive if possible (§ 15 JArbSchG). Anyone who has to work on Saturday (only allowed in certain industries) gets another day off that week (§ 16 (3) JArbSchG). For **adults**, working days under the Working Hours Act are Monday to Saturday; up to 48 hours a week are allowed (6 × 8 hours). If your training contract says five days a week, however, every sixth day is additional work and must be paid or compensated with time off (§ 17 (7) BBiG).',
             laws: [
                 { title: '§ 15 JArbSchG – Five-day week', text: 'Young people may only be employed on five days a week. The two weekly rest days should be consecutive where possible.' },
-                { title: '§ 3 ArbZG – Working time', text: 'Daily working time on working days may not exceed eight hours; working days are Monday to Saturday.' },
+                { title: '§ 3 ArbZG – Working time', text: 'An employee\'s working time per working day may not exceed eight hours. (Working days are, by general interpretation, Monday to Saturday.)' },
                 { title: '§ 17 (7) BBiG – Additional work', text: 'Employment beyond the agreed regular training time must be specially paid or compensated with time off.' }
             ],
             tips: [
@@ -1619,7 +1619,7 @@ Kind regards
             laws: [
                 { title: '§ 15 (1) BBiG – Release', text: 'Trainers may not employ trainees before vocational school lessons that begin before 9 a.m.' },
                 { title: '§ 15 (2) BBiG – Crediting', text: 'Vocational school time including breaks and necessary travel time is credited to the training time.' },
-                { title: '§ 13 no. 2 BBiG – Duty to attend', text: 'Trainees must attend the training measures they are released for — including arriving at lessons on time.' }
+                { title: '§ 13 no. 2 BBiG – Duty to attend', text: 'Trainees are in particular obliged to attend training measures for which they are released under § 15.' }
             ],
             tips: [
                 'Check your timetable: start before 9 a.m. = no work beforehand.',
@@ -1645,7 +1645,7 @@ Kind regards
             verdictShort: 'If you must change at work, changing is working time.',
             verdictDetail: 'The Federal Labour Court distinguishes: if the company prescribes **specific clothing** and you must **put it on at work** (hygiene, protective clothing, conspicuous uniforms you cannot or should not put on at home), then changing, including the way to the changing room, **counts as working time** and must be paid. If you may put the clothes on at home and wear them inconspicuously on the way, changing is your own business. Collective agreements may have their own rules. For trainees, this time counts as training time — and therefore also towards the maximum limits.',
             laws: [
-                { title: '§ 611a BGB – Employment contract', text: 'The activity demanded by the employer is remunerated; this includes changing for the employer\'s benefit when clothing must be put on at work.' },
+                { title: '§ 611a BGB – Employment contract', text: 'The employer is obliged to pay the agreed remuneration (para. 2). According to case law, this also includes changing for the employer\'s benefit when clothing must be put on at work.' },
                 { title: 'BAG 19 Sep 2012 – 5 AZR 678/11', text: 'Changing times and the internal walks to change are paid working time if changing must take place at work.' }
             ],
             tips: [
@@ -1670,9 +1670,9 @@ Kind regards
             title: '"Work from home today, but don\'t keep asking."',
             desc: 'You are supposed to work from home — without tasks, without a contact person.',
             verdictShort: 'Mobile training is allowed — leaving you alone is not.',
-            verdictDetail: 'You have **no right to work from home**, and the company may not simply send you home if your contract does not provide for it. **Mobile training** is permitted, however, if it serves the training goal and you are actually trained there: with tasks from the training plan, a reachable trainer and feedback (§ 14 (1) BBiG). The company must provide the necessary hardware and software **free of charge** (§ 14 (1) no. 3 BBiG). The Working Hours Act, breaks and maximum limits apply at home just the same.',
+            verdictDetail: 'You have **no right to work from home**, and the company may not simply send you home if your contract does not provide for it. **Mobile training** is permitted, however, if it serves the training goal and you are actually trained there: with tasks from the training plan, a reachable trainer and feedback (§ 14 (1) no. 1 BBiG; on availability during normal company hours and monitoring of progress, § 28 (2) sentence 2 no. 3 BBiG). The company must provide the necessary hardware and software **free of charge** (§ 14 (1) no. 3 BBiG). The Working Hours Act, breaks and maximum limits apply at home just the same.',
             laws: [
-                { title: '§ 14 (1) no. 1 BBiG – Duty to train', text: 'Trainers must ensure that professional competence is taught in a planned way, structured in time and content.' },
+                { title: '§ 14 (1) no. 1 BBiG – Duty to train', text: 'Training companies must ensure that trainees are taught the vocational competence required to achieve the training goal and must carry out the training in a planned way, structured in time and by subject matter.' },
                 { title: '§ 14 (1) no. 3 BBiG – Training materials', text: 'Training materials must be provided free of charge; for digital mobile training also the necessary hardware and software.' }
             ],
             tips: [
@@ -2054,8 +2054,8 @@ Kind regards
             verdictShort: 'If there is no other way, you get paid time off.',
             verdictDetail: 'In principle you should schedule doctor\'s appointments **outside working hours** where possible. If there is **no other way** — e.g. acute symptoms, a specialist who only offers morning appointments, or a test that must take place in the morning on an empty stomach — you must be given **paid time off** for the appointment including travel (§ 19 (1) no. 2 BBiG; for employees § 616 BGB). You do not have to make up the time or take leave. **Minors** must be released without loss of pay for the examinations required under the Youth Employment Protection Act (§ 43 JArbSchG). If you are unfit for work, the normal sick note applies anyway.',
             laws: [
-                { title: '§ 19 (1) no. 2 BBiG – Continued pay', text: 'Pay continues if trainees are prevented from training through no fault of their own for a reason relating to them personally.' },
-                { title: '§ 43 JArbSchG – Release', text: 'The employer must release young people for the medical examinations under this Act; there may be no loss of pay.' }
+                { title: '§ 19 (1) no. 2 BBiG – Continued pay', text: 'Trainees must continue to be paid for up to six weeks if they are prevented, through no fault of their own and for another reason relating to them personally, from performing their duties under the training relationship.' },
+                { title: '§ 43 JArbSchG – Release', text: 'The employer must release young people for the medical examinations under this Section; there may be no loss of pay.' }
             ],
             tips: [
                 'First try for an appointment outside working hours — that strengthens your position.',
@@ -2511,7 +2511,7 @@ Kind regards
             verdictShort: 'No — the diagnosis is none of the company\'s business.',
             verdictDetail: 'You only have to tell the company **that** you are unfit for work and for **how long** you expect to be (§ 5 EntgFG). You **do not have to name the diagnosis** — which is why it does not appear on the employer\'s copy or in the eAU it retrieves. Health data are specially protected (Art. 9 GDPR). **Exceptions** are rare: e.g. contagious diseases that endanger colleagues, when a continuing illness has to be clarified for continued pay (that goes through the health insurer), or in the case of a work accident. Of course you may voluntarily tell whatever you want.',
             laws: [
-                { title: '§ 5 (1) EntgFG – Notification', text: 'The incapacity for work and its expected duration must be reported — not its cause.' },
+                { title: '§ 5 (1) EntgFG – Notification', text: 'The employee must notify the employer without delay of the incapacity for work and its expected duration. (The Act does not provide for any duty to state the diagnosis.)' },
                 { title: 'Art. 9 (1) GDPR – Health data', text: 'Processing of health data is prohibited in principle unless an exception applies.' }
             ],
             tips: [
@@ -2553,7 +2553,7 @@ Kind regards
             verdictShort: 'Being unfit for work also covers vocational school.',
             verdictDetail: 'Incapacity for work relates to your **training as a whole** — which includes vocational school. Anyone unfit for work due to illness also does **not have to go to school**. Conversely: anyone well enough for school is usually not unfit for work either. The **school\'s** own rules apply in addition: you usually have to report your absence there on the first day and provide an **excuse**, often regardless of the sick note for the company. If an exam falls during your illness, you usually need a medical certificate for the chamber to withdraw.',
             laws: [
-                { title: '§ 3 EntgFG – Incapacity for work', text: 'Anyone who cannot perform their contractual activity due to illness is unfit for work; for trainees this includes attending vocational school.' },
+                { title: 'Incapacity for work – concept (case law)', text: 'The Act does not define the term; according to case law, a person is unfit for work if they cannot perform their contractual activity because of illness. Trainees\' duties also include attending vocational school (§ 13 sentence 2 no. 2 BBiG).' },
                 { title: 'State school laws', text: 'Vocational students must excuse absences according to their school\'s rules.' }
             ],
             tips: [
