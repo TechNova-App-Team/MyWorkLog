@@ -103,16 +103,18 @@
     padding: .22rem .6rem;
     background: rgba(var(--primary-rgb, 85,120,168),.07);
     border: 1px solid rgba(var(--primary-rgb, 85,120,168),.18);
-    border-radius: 20px; font-size: .6rem; font-weight: 700;
-    letter-spacing: .09em; text-transform: uppercase;
+    border-radius: 20px; font-size: .75rem; font-weight: 500;
     color: var(--primary, #5578a8);
   }
   .footer-badge-green { background:rgba(16,185,129,.07); border-color:rgba(16,185,129,.18); color:#10b981; }
 
   /* ── COLUMN HEADINGS ──────────────────────────────── */
+  /* Satzschreibung in Linkgroesse, Rang ueber die Helligkeit (Markenregel 04.10.2026:
+     keine Grossbuchstaben-Etiketten; bis v9.9.4 hier .6rem = 9,6 px, gesperrt, VERSAL).
+     Die Logo-Welle oben bleibt — die ist ein Wunsch des Nutzers, kein Vorlagen-Rest. */
   .footer-col-title {
-    font-size: .6rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
-    color: rgba(255,255,255,.22); margin-bottom: 1.1rem; padding-bottom: .55rem;
+    font-size: .84rem; font-weight: 600;
+    color: rgba(255,255,255,.78); margin-bottom: 1.1rem; padding-bottom: .55rem;
     border-bottom: 1px solid rgba(255,255,255,.05);
   }
 
@@ -200,7 +202,7 @@
   [data-theme="light"] .footer-logo-mark svg { stroke: rgba(7,16,35,.7); }
   [data-theme="light"] .footer-logo { --flm-text-ruhe: rgba(7,16,35,.45); --flm-text-hell: rgba(7,16,35,.95); --flm-text-glow: rgba(7,16,35,.12); }
   [data-theme="light"] .footer-tagline { color: rgba(7,16,35,.55); }
-  [data-theme="light"] .footer-col-title { color: rgba(7,16,35,.4); border-color: rgba(7,16,35,.08); }
+  [data-theme="light"] .footer-col-title { color: rgba(7,16,35,.82); border-color: rgba(7,16,35,.08); }
   [data-theme="light"] .footer-nav a,
   [data-theme="light"] .footer-contact-link { color: rgba(7,16,35,.62); }
   [data-theme="light"] .footer-contact-link--main { color: rgba(7,16,35,.85); text-decoration-color: rgba(7,16,35,.25); }
@@ -250,7 +252,7 @@
       </div>
       <p class="footer-tagline">Die kostenlose Zeiterfassung für Auszubildende. Open Source, DSGVO-konform &amp; offline-first.</p>
       <div class="footer-badges">
-        <span class="footer-badge" data-app-version translate="no">v9.9.4</span>
+        <span class="footer-badge" data-app-version translate="no">v9.9.5</span>
         <span class="footer-badge footer-badge-green">Open Source</span>
       </div>
     </div>

@@ -1119,11 +1119,9 @@
             background: rgba(var(--primary-rgb), 0.55);
         }
         .ab-way-note { font-size: 0.84rem; color: var(--text-faint); margin-top: 14px; max-width: 62ch; }
-        .ab-roles li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding-left: 18px; }
         .ab-role { color: var(--text-main); font-weight: 600; }
         .ab-inl { color: var(--primary); text-decoration: none; border-bottom: 1px solid rgba(var(--primary-rgb), 0.35); }
         .ab-inl:hover { border-bottom-color: var(--primary); }
-        @media (max-width: 480px) { .ab-roles li { grid-template-columns: 1fr; gap: 2px; } }
         .ab-foot-link { margin-top: 32px; font-size: 0.88rem; }
         .ab-foot-link a {
             color: var(--text-muted); text-decoration: underline;
@@ -1136,7 +1134,7 @@
             padding: 12px 20px; border-radius: var(--radius-sm);
             background: var(--primary); color: #fff;
             font-size: 0.92rem; font-weight: 600; text-decoration: none;
-            transition: all 0.2s ease;
+            transition: background-color 0.2s ease;
         }
         .ab-cta:hover { background: color-mix(in srgb, var(--primary) 88%, #fff); }
         .ab-cta svg { width: 16px; height: 16px; }
@@ -1155,7 +1153,7 @@
         }
 
         /* ═══ EINSTIEG (#abIntro) — Handschrift der Infoseiten ═══════════
-           Alles hier ist auf #abIntro begrenzt: .ab-eyebrow und .ab-title
+           Alles hier ist auf #abIntro begrenzt: .ab-title und .ab-cta
            benutzen auch die Wochenpruefung und das Cockpit (per JS), und
            die sollen bleiben, wie sie sind. Die Aufnahmen zeichnet der
            echte Code dieser Seite mit Beispieldaten
@@ -1166,100 +1164,100 @@
         #abIntro {
             --fd: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
             --ease-out: cubic-bezier(.22, 1, .36, 1);
-            --ease-spring: cubic-bezier(.32, .72, 0, 1);
             --edge: rgba(255, 255, 255, 0.07);
-            --shadow-deep: 0 40px 100px -40px rgba(0, 0, 0, 0.85);
             position: relative;
             width: min(1120px, calc(100vw - 48px));
             margin-left: calc(50% - min(560px, 50vw - 24px));
             font-family: 'Geist', var(--font-main);
         }
-        [data-theme="light"] #abIntro { --edge: rgba(255, 255, 255, 0.9); --shadow-deep: 0 30px 80px -40px rgba(40, 20, 80, 0.25); }
-        /* right: 0 statt -10 %: der Schein ragte rechts ueber die Seite und gab bei 1280 px 32 px
-           Querscrollen (gemessen 13.11.2026). overflow-x: clip am body hilft NICHT — der Wert wandert
-           auf den Viewport und scrollt trotzdem. Sein Zentrum liegt bei 35 %, rechts fehlt nichts. */
-        #abIntro::before {
-            content: ''; position: absolute; left: -10%; right: 0; top: -120px; height: 900px; z-index: -1; pointer-events: none;
-            background: radial-gradient(50% 50% at 35% 0%, rgba(var(--primary-rgb), 0.2), transparent 70%);
-        }
+        [data-theme="light"] #abIntro { --edge: rgba(255, 255, 255, 0.9); }
+        /* Bewusst KEIN Lichtschein hinter dem Titel (bis v9.9.5 ein blauer Radialverlauf
+           an #abIntro::before): er gab dem Kopf den Vorlagen-Ton, den der Nutzer ablehnte. */
 
-        #abIntro .ab-eyebrow {
-            display: inline-flex; align-items: center; gap: 8px; margin: clamp(24px, 5vw, 56px) 0 22px;
-            padding: 6px 13px 6px 10px; border-radius: 999px;
-            background: var(--bg-card); border: 1px solid var(--border);
-            font-size: 0.8rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted);
-        }
-        #abIntro .ab-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2); }
+        /* Bewusst KEIN Etikett ueber dem Titel (bis v9.9.4 eine Pille mit Punkt
+           „Für Ausbilderinnen und Ausbilder“): der Titel sagt schon, fuer wen
+           die Seite ist, und die Pille ist das haeufigste KI-Vorlagen-Muster. */
+        /* Ruhiger Titel (v9.9.5, Nutzer: die Ueberschrift hatte einen „schau mich an“-Ton):
+           500 statt 600 — Bricolage ist nur in 400–500 geladen, 600 wurde vom Browser
+           kuenstlich nachgefettet. Dazu -0.02em statt -0.045em und KEIN 'opsz' 96
+           (der enge Display-Schnitt). Gilt genauso fuer die h2 (.ab-way-t) weiter unten. */
         #abIntro .ab-title {
-            font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(2.4rem, 5.6vw, 4.6rem); font-weight: 600;
-            letter-spacing: -0.045em; line-height: 0.98; max-width: 16ch; text-wrap: balance;
+            font-family: var(--fd);
+            font-size: clamp(2rem, 4.2vw, 2.75rem); font-weight: 500;
+            letter-spacing: -0.02em; line-height: 1.1; max-width: 22ch; text-wrap: balance;
+            margin-top: clamp(32px, 6vw, 64px);
         }
-        #abIntro .ab-lead { font-size: clamp(1.02rem, 1.4vw, 1.14rem); line-height: 1.65; max-width: 62ch; margin-top: 24px; text-wrap: pretty; }
+        #abIntro .ab-lead { font-size: 1.125rem; line-height: 1.65; max-width: 62ch; margin-top: 24px; text-wrap: pretty; }
 
-        /* Bilder im Rahmen; das obere kippt beim Scrollen flach (--hp auf .tilt-in). */
-        .abi-tilt { perspective: 2000px; margin-top: clamp(40px, 6vw, 64px); }
-        .abi-tilt .tilt-in {
-            --hp: 0; transform-origin: 50% 0%;
-            transform: rotateX(calc((1 - var(--hp)) * 20deg)) scale(calc(0.92 + var(--hp) * 0.08));
-        }
+        /* Aufnahmen: flach, Haarlinie, ohne Bewegung. Bis v9.9.4 lag das Cockpit
+           gekippt in einem Tablet-Rahmen, der sich beim Scrollen aufrichtete, mit
+           Glanzstreifen, und jedes Bild flog einzeln herein — der Nutzer las das als
+           Vorlagen-Look. Die zwei unteren Bilder zeigen einen AUSSCHNITT in
+           Lesegroesse: das ganze 1440-px-Cockpit auf 559 px hatte ~5 px Schrift. */
+        .abi-shot { margin-top: clamp(40px, 6vw, 64px); }
         .abi-frame {
-            position: relative; margin: 0; padding: 8px; border-radius: 26px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-            border: 1px solid var(--border-strong);
-            box-shadow: inset 0 1px 0 var(--edge), var(--shadow-deep), 0 0 100px -30px rgba(var(--primary-rgb), 0.4);
+            position: relative; margin: 0; overflow: hidden;
+            border: 1px solid var(--border-strong); border-radius: 16px;
+            background: var(--bg-card);
         }
-        .abi-frame-in { position: relative; border-radius: 18px; overflow: hidden; background: var(--bg-card); }
-        .abi-frame-in img { display: block; width: 100%; height: auto; }
-        .abi-tilt .abi-frame-in::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none;
-            background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 45%, transparent 60%);
-            background-size: 250% 100%; background-position: calc(100% - var(--hp) * 100%) 0;
+        .abi-frame img { display: block; width: 100%; height: auto; }
+        /* Ausschnitt: --x/--y/--w/--h = Lage im Bild als Anteil (0..1). Die
+           aspect-ratio am Element MUSS (w*1440)/(h*900) sein, sonst stimmt top nicht
+           (top in % rechnet gegen die Hoehe des Rahmens). Neue Aufnahme mit anderem
+           Aufbau = Werte neu ablesen. */
+        .abi-frame.is-crop img {
+            position: absolute; max-width: none;
+            width: calc(100% / var(--w));
+            left: calc(-100% * var(--x) / var(--w));
+            top: calc(-100% * var(--y) / var(--h));
         }
-        .abi-cap { margin: 14px 4px 0; font-size: 0.88rem; color: var(--text-faint); max-width: 70ch; }
+        .abi-cap { margin: 16px 4px 0; font-size: 0.875rem; color: var(--text-faint); max-width: 70ch; }
         .abi-cap b { color: var(--text-main); font-weight: 600; }
 
         /* Zwei Wege, jeder neben seiner Aufnahme; das Bild klebt, der Text laeuft. */
         .abi-split {
             display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-            gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: clamp(80px, 11vw, 130px);
+            gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: clamp(80px, 9vw, 128px);
         }
         .abi-split.is-rev { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
         .abi-split .abi-frame { position: sticky; top: 90px; }
         #abIntro .ab-way { margin-top: 0; }
         #abIntro .ab-way.is-lead { padding: 0; background: none; border: 0; border-radius: 0; }
         #abIntro .ab-way-t {
-            font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.02;
+            font-family: var(--fd);
+            font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15;
             text-wrap: balance;
         }
-        #abIntro .ab-way.is-lead .ab-way-t { font-size: clamp(1.8rem, 3.2vw, 2.7rem); }
         #abIntro .ab-way-s { font-size: 1rem; line-height: 1.7; margin-top: 16px; }
-        #abIntro .ab-feats { margin-top: 22px; }
-        #abIntro .ab-feats li { padding: 13px 0 13px 30px; font-size: 0.95rem; line-height: 1.55; }
+        #abIntro .ab-way-note { font-size: 0.875rem; margin-top: 16px; }
+        #abIntro .ab-feats { margin-top: 24px; }
+        #abIntro .ab-feats li { padding: 12px 0 12px 32px; font-size: 0.9375rem; line-height: 1.55; }
         #abIntro .ab-feats:not(.ab-roles) li::before {
             top: 15px; width: 18px; height: 18px; border-radius: 6px;
             background: rgba(var(--success-rgb), 0.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 11px no-repeat;
         }
+        /* Kein farbiger Schein unter dem Knopf (bis v9.9.4 ein blauer Glow, der beim
+           Hover wuchs): Tinte auf Grund traegt den Hauptknopf allein. Hover = ein
+           Hauch Akzent in der Flaeche, wie in ausbilder-heft.css. */
         #abIntro .ab-cta {
-            margin-top: 28px; padding: 13px 22px; border-radius: 999px;
-            background: var(--text-main); color: var(--bg-deep);
-            box-shadow: 0 12px 40px -10px rgba(var(--primary-rgb), 0.6);
-            transition: box-shadow 0.3s var(--ease-out), transform 0.16s var(--ease-out);
+            margin-top: 28px; padding: 12px 24px; border-radius: 999px;
+            background: var(--text-main); color: var(--bg-deep); font-size: 0.9375rem;
+            transition: background-color 0.2s ease, transform 0.16s var(--ease-out);
         }
-        #abIntro .ab-cta:hover { background: var(--text-main); box-shadow: 0 16px 50px -10px rgba(var(--primary-rgb), 0.85); }
+        #abIntro .ab-cta:hover { background: color-mix(in srgb, var(--text-main) 86%, var(--primary)); }
         #abIntro .ab-cta:active { transform: scale(0.97); }
+        #abIntro .ab-cta:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.6); outline-offset: 3px; }
 
         /* Erster Bildschirm: Knopf + drei Schritte (echte Reihenfolge, deshalb Nummern) */
         #abIntro .abi-start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-        #abIntro .abi-start .ab-cta { gap: 10px; }
+        #abIntro .abi-start .ab-cta { gap: 8px; }
         #abIntro .abi-start .ab-cta svg { width: 17px; height: 17px; transition: transform 0.3s var(--ease-out); }
         #abIntro .abi-start .ab-cta:hover svg { transform: translateX(3px); }
         #abIntro .abi-demo {
-            display: inline-flex; align-items: center; gap: 9px;
-            margin-top: 28px; padding: 13px 22px; border-radius: 999px;
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-top: 28px; padding: 12px 24px; border-radius: 999px;
             border: 1px solid var(--border-strong); color: var(--text-main);
-            font-size: 0.95rem; font-weight: 600; text-decoration: none;
+            font-size: 0.9375rem; font-weight: 600; text-decoration: none;
             transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
         }
         #abIntro .abi-demo svg { width: 14px; height: 14px; }
@@ -1267,90 +1265,81 @@
         [data-theme="light"] #abIntro .abi-demo:hover { background: rgba(22, 23, 26, 0.04); }
         #abIntro .abi-demo:active { transform: scale(0.97); }
         #abIntro .abi-demo:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.6); outline-offset: 3px; }
+        /* Drei Schritte als ruhige Zeile OHNE Kaesten (bis v9.9.4 drei gleiche
+           Karten): Karten traegt auf dieser Seite nur das Papier (Rollen,
+           Nachweiswege). Die Haarlinie oben bindet die Schritte zur Folge. */
         .abi-drei {
-            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-            margin: clamp(32px, 4vw, 44px) 0 0; padding: 0; list-style: none; max-width: 60rem;
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px;
+            margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; max-width: 60rem;
         }
         .abi-drei li {
             display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 4px;
-            padding: 16px 18px 18px; border-radius: 18px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)), var(--bg-card);
-            border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--edge);
+            padding: 16px 0 0; border-top: 1px solid var(--border-strong);
         }
         .abi-drei-n {
             grid-row: 1 / span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-            border: 1px solid var(--border-strong); font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+            border: 1px solid var(--border-strong); font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
             font-variant-numeric: tabular-nums;
         }
-        .abi-drei b { font-size: 0.95rem; font-weight: 600; color: var(--text-main); line-height: 1.3; }
-        .abi-drei span:not(.abi-drei-n) { font-size: 0.86rem; line-height: 1.5; color: var(--text-muted); }
-        @media (max-width: 760px) { .abi-drei { grid-template-columns: 1fr; } }
+        .abi-drei b { font-size: 1rem; font-weight: 600; color: var(--text-main); line-height: 1.75; }
+        .abi-drei span:not(.abi-drei-n) { font-size: 0.875rem; line-height: 1.5; color: var(--text-muted); }
+        @media (max-width: 760px) {
+            .abi-drei { grid-template-columns: 1fr; }
+            .abi-drei li { padding-bottom: 16px; }
+        }
 
         /* Ohne Konto: eine echte Reihenfolge, deshalb nummeriert. */
         #abIntro .ab-steps { margin-top: 24px; }
         #abIntro .ab-step { gap: 16px; padding: 16px 0; align-items: flex-start; }
-        #abIntro .ab-step-n {
-            width: 34px; height: 34px; border-radius: 11px; font-size: 0.9rem;
-            background: rgba(var(--primary-rgb), 0.12); border-color: rgba(var(--primary-rgb), 0.3); color: var(--primary);
-        }
-        #abIntro .ab-step-t { font-size: 1rem; line-height: 1.55; padding-top: 5px; color: var(--text-main); }
-        #abIntro .ab-note { border-radius: 16px; border-left-width: 1px; border-color: rgba(var(--primary-rgb), 0.3); background: rgba(var(--primary-rgb), 0.07); }
+        #abIntro .ab-step-n { width: 32px; height: 32px; }
+        #abIntro .ab-step-t { font-size: 1rem; line-height: 1.55; padding-top: 4px; color: var(--text-main); }
+        #abIntro .ab-note { margin-top: 24px; padding: 16px 20px; border-radius: 16px; border-left-width: 1px; }
+        #abIntro .ab-note-t { font-size: 0.875rem; }
 
         /* Wer was sieht: drei Rollen nebeneinander, keine davon hervorgehoben. */
         /* #abIntro davor: sonst schlaegt "#abIntro .ab-way { margin-top: 0 }" (1,1,0) die Regel. */
-        #abIntro .abi-roles { margin-top: clamp(80px, 11vw, 130px); }
+        #abIntro .abi-roles { margin-top: clamp(80px, 9vw, 128px); }
         /* Zweiter Kartenblock direkt unter "Wer was sieht": weniger Abstand,
            sonst zerfaellt die Seite in lauter gleich grosse Luecken. */
         #abIntro .abi-roles.abi-nachweis { margin-top: clamp(56px, 7vw, 88px); }
-        #abIntro .abi-nachweis .ab-way-note { margin-top: 18px; }
 
+        /* Aussehen der Karten (Papier, roter Kopfstrich): ausbilder-heft.css */
         #abIntro .ab-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
-        #abIntro .ab-roles li {
-            display: block; padding: 24px 24px 22px; border: 1px solid var(--border); border-radius: 20px; max-width: none;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
-            box-shadow: inset 0 1px 0 var(--edge);
-        }
+        #abIntro .ab-roles li { display: block; max-width: none; }
         #abIntro .ab-roles li::before { display: none; }
-        #abIntro .ab-role { display: block; font-family: var(--fd); font-size: 1.4rem; letter-spacing: -0.035em; margin-bottom: 10px; }
+        #abIntro .ab-role { display: block; font-family: var(--fd); letter-spacing: -0.035em; }
 
-        /* Was der Betrieb davon hat: das Schlusswort, gross gesetzt. */
+        /* Was der Betrieb davon hat: das Schlusswort, gross gesetzt, danach
+           noch einmal die zwei Knoepfe vom Anfang — ohne sie endete die Seite
+           ~4200 px unter dem letzten „Betrieb kostenlos einrichten“.
+           Bewusst ohne Farbschein, wie der Kopf der Seite. */
         #abIntro .abi-nutzen {
-            margin-top: clamp(80px, 11vw, 130px); padding: clamp(28px, 5vw, 56px); border-radius: 28px;
+            margin-top: clamp(80px, 9vw, 128px); padding: clamp(28px, 5vw, 56px); border-radius: 28px;
             border: 1px solid var(--border);
-            background:
-                radial-gradient(70% 90% at 100% 0%, rgba(var(--primary-rgb), 0.16), transparent 60%),
-                linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
             box-shadow: inset 0 1px 0 var(--edge);
         }
         #abIntro .abi-nutzen .ab-way-s:first-of-type {
-            font-family: var(--fd); font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.35;
+            font-family: var(--fd); font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.4;
             letter-spacing: -0.02em; color: var(--text-main); max-width: 44ch;
         }
-        #abIntro .ab-foot-link { margin-top: 40px; }
+        #abIntro .abi-ende { margin-top: 32px; }
+        #abIntro .abi-ende .ab-cta, #abIntro .abi-ende .abi-demo { margin-top: 0; }
+        #abIntro .ab-foot-link { margin-top: 40px; font-size: 0.875rem; }
 
-        /* Einblenden beim Scrollen: EIN Schreiber (der Observer setzt .is-in). */
-        .js #abIntro [data-reveal] {
-            opacity: 0; transform: translate3d(0, 32px, 0);
-            transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-spring);
-            transition-delay: calc(var(--i, 0) * 0.08s);
-        }
-        .js #abIntro [data-reveal].is-in { opacity: 1; transform: none; }
+        /* Bewusst KEIN Einblenden beim Scrollen mehr (bis v9.9.4 [data-reveal]):
+           der Einstieg steht still, und das LCP-Bild lag vorher bei opacity 0. */
 
         @media (max-width: 900px) {
             .abi-split, .abi-split.is-rev { grid-template-columns: 1fr; }
-            .abi-split .abi-frame { position: static; }
+            .abi-split .abi-frame { position: relative; top: auto; }   /* nicht static: der Ausschnitt (is-crop) braucht den Rahmen als Bezug */
             .abi-split.is-rev .abi-frame { order: -1; }
             #abIntro .ab-roles { grid-template-columns: 1fr; }
         }
         @media (max-width: 560px) {
-            .abi-frame { padding: 5px; border-radius: 18px; }
-            .abi-frame-in { border-radius: 13px; }
+            .abi-frame { border-radius: 12px; }
             #abIntro .ab-cta { width: 100%; justify-content: center; }
             #abIntro .abi-demo { width: 100%; justify-content: center; margin-top: 0; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .abi-tilt .tilt-in { transform: none; }
-            .js #abIntro [data-reveal] { transform: none; }
         }
         /* ══ Cockpit als Arbeitsplatz (v7.8.0) ══════════════════════════
            Steht bewusst am ENDE des Stylesheets: `.ab-btn { flex: 1 1 0 }`
@@ -1739,7 +1728,7 @@
     </style>
     <!-- Heft-Stilschicht (Papier, Kuli, Rotstift, Stempel). Muss NACH dem Inline-Style
          stehen: sie ueberschreibt dessen Tokens und Bauteile bei gleicher Spezifitaet. -->
-    <link rel="stylesheet" href="/Assets/css/ausbilder-heft.css?v=d89b0a7c5e">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-heft.css?v=02d6271607">
     <link rel="stylesheet" href="/Assets/css/ausbilder-pruefen.css?v=30cd36a131">
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=73dad496e9"></script>
@@ -1764,7 +1753,6 @@
              genau das als Beschreibung der Seite wieder. Wer hier kuerzt,
              kuerzt an der oeffentlichen Beschreibung des Produkts. -->
         <section id="abIntro">
-            <p class="ab-eyebrow">Für Ausbilderinnen und Ausbilder</p>
             <h1 class="ab-title">Berichtshefte Ihrer Azubis prüfen und abzeichnen</h1>
             <!-- Seit 13.11.2026: Versprechen + Knopf + drei Schritte VOR den Bildern. Vorher erklaerte der
                  erste Satz die „zwei Betriebsarten“ der Seite, und der erste Knopf stand erst nach einem
@@ -1780,7 +1768,7 @@
                 <!-- Demo-Durchgang ohne Konto: erfundener Betrieb, nichts geht an den Server
                      (Assets/js/ausbilder-demo.js). Text im <span>, damit der i18n-Schluessel
                      nicht am Icon haengt. -->
-                <a class="abi-demo" href="/ausbilder/?demo" onclick="if(typeof mwlEvent==='function')mwlEvent('ausbilder_demo',{schritt:'knopf'},{transport:'sendBeacon'})">
+                <a class="abi-demo" href="/ausbilder/?demo" onclick="if(typeof mwlEvent==='function')mwlEvent('ausbilder_demo',{schritt:'knopf',ort:'oben'},{transport:'sendBeacon'})">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
                     <span>Demo ansehen</span>
                 </a>
@@ -1795,25 +1783,22 @@
                  KEINE id an den neuen Huellen: der i18n-Schluessel haengt an der
                  naechsten id darueber (#abIntro), eine neue id verschoebe alle
                  Texte in eine neue Gruppe. -->
-            <div class="abi-tilt" data-reveal>
-                <div class="tilt-in">
-                    <figure class="abi-frame">
-                        <div class="abi-frame-in">
-                            <img src="/Grafiken/ausbilder/cockpit.webp?v=d032ea649d" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Übersicht eines Ausbildungsbetriebs in MyWorkLog: oben Kennzahlen, links die offenen Wochen aller Azubis als Liste, rechts die gewählte Woche mit Tagen, Stunden und den Knöpfen Zurückgeben und Bestätigen">
-                        </div>
-                    </figure>
-                </div>
+            <div class="abi-shot">
+                <!-- Ausschnitt ohne die Kopfleiste der Aufnahme: sonst stuende das Logo
+                     zweimal untereinander (Seitenkopf + Bild) -->
+                <figure class="abi-frame is-crop" style="--x:0;--y:.078;--w:1;--h:.922;aspect-ratio:1.735">
+                    <img src="/Grafiken/ausbilder/cockpit.webp?v=7995d6815b" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Übersicht eines Ausbildungsbetriebs in MyWorkLog: oben Kennzahlen, links die offenen Wochen aller Azubis als Liste, rechts die gewählte Woche mit Tagen, Stunden und den Knöpfen Zurückgeben und Bestätigen">
+                </figure>
                 <p class="abi-cap"><b>Die Übersicht eines Betriebs.</b> <span>Links alle Wochen, die auf eine Entscheidung warten, die älteste zuerst; rechts die gewählte Woche mit Tagen und Tätigkeiten. Aufgenommen mit Beispieldaten.</span></p>
             </div>
 
             <div class="abi-split">
-                <figure class="abi-frame" data-reveal>
-                    <div class="abi-frame-in">
-                        <img src="/Grafiken/ausbilder/azubi.webp?v=9ead9995e0" width="2880" height="1800" loading="lazy" decoding="async" alt="Reiter Azubis: je Azubi eine Karte mit abgezeichneten und offenen Wochen als Balken und Wochenstreifen und einem Knopf zu seinen offenen Wochen">
-                    </div>
+                <!-- Ausschnitt: Reiter + linke Kartenspalte (Anna, Mira), je ~16 px Rand zum Rahmen -->
+                <figure class="abi-frame is-crop" style="--x:.042;--y:.275;--w:.466;--h:.70;aspect-ratio:1.065">
+                    <img src="/Grafiken/ausbilder/azubi.webp?v=abd4f8f11b" width="2880" height="1800" loading="lazy" decoding="async" alt="Reiter Azubis: je Azubi eine Karte mit abgezeichneten und offenen Wochen als Balken und Wochenstreifen und einem Knopf zu seinen offenen Wochen">
                 </figure>
 
-            <section class="ab-way is-lead" data-reveal style="--i:1">
+            <section class="ab-way is-lead">
                 <h2 class="ab-way-t">Mit Konto: alle Azubis an einem Ort</h2>
                 <p class="ab-way-s">Ihre Azubis verbinden ihr Berichtsheft einmalig über einen Einladungscode mit Ihrem Betrieb. Danach erscheint jede fertige Woche hier von selbst. Sie sammeln nichts ein, drucken nichts aus und verwalten keine Links.</p>
                 <ul class="ab-feats">
@@ -1836,7 +1821,7 @@
 
             <div class="abi-split is-rev">
 
-            <section class="ab-way" data-reveal>
+            <section class="ab-way">
                 <h2 class="ab-way-t">Ohne Konto: eine einzelne Woche über den Link</h2>
                 <p class="ab-way-s">Für Betriebe, die kein Konto anlegen möchten. Es genügt der Link oder der QR-Code aus dem Berichtsheft.</p>
 
@@ -1859,17 +1844,16 @@
                     <p class="ab-note-t">Bei diesem Weg steckt die Woche im Link selbst. Sie wird nicht an einen Server übertragen und nirgends gespeichert — der Teil einer Adresse hinter dem Rautezeichen verlässt das Gerät nicht.</p>
                 </div>
             </section>
-                <figure class="abi-frame" data-reveal style="--i:1">
-                    <div class="abi-frame-in">
-                        <img src="/Grafiken/ausbilder/woche.webp?v=62200f25ff" width="2880" height="1800" loading="lazy" decoding="async" alt="Link-Ansicht einer Woche: Zeitraum, Name und Betrieb des Azubis, darunter die Tage mit Tätigkeiten und Stunden, unten die Leiste zum Antworten">
-                    </div>
+                <!-- Ausschnitt: Bitte des Azubis, das Blatt und die Antwortleiste -->
+                <figure class="abi-frame is-crop" style="--x:.248;--y:.086;--w:.496;--h:.914;aspect-ratio:.868">
+                    <img src="/Grafiken/ausbilder/woche.webp?v=62a324767d" width="2880" height="1800" loading="lazy" decoding="async" alt="Link-Ansicht einer Woche: Zeitraum, Name und Betrieb des Azubis, darunter die Tage mit Tätigkeiten und Stunden, unten die Leiste zum Antworten">
                 </figure>
             </div>
 
             <!-- Rollen und Betriebsnutzen standen bis v7.4.1 nur in der Datenbank
                  (RLS) und im Kopf — hier als Text, damit ein Betrieb vor dem
                  Anmelden weiss, wer was sieht. -->
-            <section class="ab-way abi-roles" data-reveal>
+            <section class="ab-way abi-roles">
                 <h2 class="ab-way-t">Wer was sieht</h2>
                 <p class="ab-way-s">Drei Rollen, jede sieht nur, was sie braucht. Der Betrieb sieht nie die Zeiterfassung, das Gleitzeitkonto oder die Notizen eines Azubis — nur die Berichtsheft-Wochen, die der Azubi verbunden hat, mit dem, was im Nachweis steht.</p>
                 <ul class="ab-feats ab-roles">
@@ -1883,7 +1867,7 @@
                  Anmelden. Vorher stand das nur im angemeldeten Cockpit — die
                  oeffentliche Seite sagte nichts dazu, und ein Betrieb wusste
                  nicht, was ihn nach der Anmeldung erwartet. -->
-            <section class="ab-way abi-roles abi-nachweis" data-reveal>
+            <section class="ab-way abi-roles abi-nachweis">
                 <h2 class="ab-way-t">Wie ein Betrieb bestätigt wird</h2>
                 <p class="ab-way-s">Ansehen, Einladen und Zurückgeben geht sofort nach dem Anlegen. Für das Abzeichnen bestätigen Sie Ihren Betrieb einmal auf einem von drei Wegen, denn einen Betriebsnamen kann jeder eintippen. Welcher Weg es war, sehen Ihre Azubis, und er steht auf jedem abgezeichneten Nachweis.</p>
                 <ul class="ab-feats ab-roles">
@@ -1894,10 +1878,23 @@
                 <p class="ab-way-note">Was keiner der Wege leisten kann: bestätigen, dass eine bestimmte Person Ausbilder ist — dafür gibt es keine Stelle, die man fragen könnte. Deshalb trägt jede Freigabe die Adresse dessen, der abgezeichnet hat, und wie der Betrieb zu diesem Zeitpunkt bestätigt war.</p>
             </section>
 
-            <section class="ab-way abi-nutzen" data-reveal>
+            <section class="ab-way abi-nutzen">
                 <h2 class="ab-way-t">Was der Betrieb davon hat</h2>
                 <p class="ab-way-s">Kein Papier, das eingesammelt und abgeheftet wird. Eine Übersicht statt einer Mail je Azubi und Woche, und die Monatsfrist nach §14 BBiG meldet sich von selbst. Keine Kosten, keine Tarife, kein Vertrag — und die Daten der Azubis liegen weiter bei den Azubis, nicht auf einem Server des Betriebs.</p>
                 <p class="ab-way-s"><span>Das Digitale Berichtsheft der IHK endet zum 31. Dezember 2026. Wer dort Azubis betreut, findet auf der Seite</span> <a class="ab-inl" href="/ihk-berichtsheft/">IHK-Berichtsheft endet 2026</a> <span>Frist, Exportweg und wie der Export hier weitergeführt wird.</span></p>
+                <!-- Dieselben zwei Knoepfe wie oben. Weil sie NACH den gleichlautenden oben
+                     stehen, bekommen nur sie die i18n-Dublettennummer (_2); die Schluessel oben
+                     bleiben, wie sie sind (notes/i18n.md). Nie davor einfuegen. -->
+                <div class="abi-start abi-ende">
+                    <a class="ab-cta" href="/?cloud=login&amp;back=ausbilder" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_einrichten_klick',{ort:'unten'},{transport:'sendBeacon'})">
+                        <span>Betrieb kostenlos einrichten</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a class="abi-demo" href="/ausbilder/?demo" onclick="if(typeof mwlEvent==='function')mwlEvent('ausbilder_demo',{schritt:'knopf',ort:'unten'},{transport:'sendBeacon'})">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+                        <span>Demo ansehen</span>
+                    </a>
+                </div>
                 <p class="ab-way-note"><span>Fragen zur betrieblichen Nutzung, zu Datenschutz oder zu mehreren Standorten:</span> <a class="ab-inl" href="mailto:info@myworklog.de?subject=Betriebliche%20Nutzung%20von%20MyWorkLog">info@myworklog.de</a> <span>— eine Antwort kommt von der Person, die die App baut.</span></p>
             </section>
 
@@ -2016,48 +2013,6 @@
     </div>
 
     <div id="page-footer"></div>
-
-    <script>
-    /* Einstieg: Einblenden beim Scrollen und das Kippen der oberen Aufnahme.
-       Laeuft auch, wenn die Seite in Cockpit oder Wochenpruefung wechselt —
-       dann ist #abIntro ausgeblendet, der Observer meldet nichts und die
-       Neigung misst eine Hoehe von 0; beides kostet nichts. */
-    (function () {
-        var intro = document.getElementById('abIntro');
-        if (!intro) return;
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var els = intro.querySelectorAll('[data-reveal]');
-        if ('IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (!e.isIntersecting) return;
-                    e.target.classList.add('is-in');
-                    io.unobserve(e.target);
-                });
-            }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-            els.forEach(function (el) { io.observe(el); });
-        }
-        /* Fallback: haengt alles am Observer und der feuert nicht
-           (Hintergrund-Tab, Automations-Browser), bliebe der Einstieg leer. */
-        setTimeout(function () { els.forEach(function (el) {
-            if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in');
-        }); }, 2500);
-
-        var tilt = intro.querySelector('.tilt-in');
-        var hp = -1, pending = false;
-        function frame() {
-            pending = false;
-            if (!tilt) return;
-            var vh = window.innerHeight;
-            var next = reduce ? 1 : Math.round(Math.min(1, Math.max(0, (vh - tilt.getBoundingClientRect().top) / (vh * 0.85))) * 1000) / 1000;
-            if (next !== hp) { hp = next; tilt.style.setProperty('--hp', next); }
-        }
-        function schedule() { if (!pending) { pending = true; requestAnimationFrame(frame); } }
-        window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', schedule);
-        frame();
-    })();
-    </script>
 
     <script defer src="/Assets/js/mwl-codec.js?v=2ddb0a0bc0"></script>
     <script defer src="/Assets/js/mwl-sign.js?v=64ca22415c"></script>

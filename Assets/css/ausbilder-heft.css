@@ -238,8 +238,9 @@ body { background: var(--bg-deep); }
 .ab-weiter .ab-cta { margin-top: 14px; padding: 10px 18px; font-size: 0.88rem; }
 
 /* ── Einstieg (#abIntro) ────────────────────────────────────── */
-#abIntro .ab-title { font-size: clamp(2.2rem, 5.6vw, 3.6rem); line-height: 1.04; }
-.abi-frame { box-shadow: inset 0 1px 0 var(--edge, rgba(255,255,255,0.06)), var(--shadow-deep, 0 30px 80px -30px rgba(0,0,0,0.7)); }
+/* Titelgroesse und Bildrahmen stehen allein in pages/ausbilder/index.html — hier
+   standen bis v9.9.5 eine groessere Titelgroesse und ein tiefer Schatten am
+   Rahmen, die die ruhigere Fassung dort wieder ueberschrieben. */
 
 /* Merkmale: Haken in Kuli statt gruener Kaestchen. Maske, damit die Farbe aus
    dem Token kommt (Theme-Sync setzt --primary) statt fest im SVG zu stehen. */
@@ -250,10 +251,12 @@ body { background: var(--bg-deep); }
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
 
-/* Schritte: Kaestchen wie im Vordruck */
-#abIntro .ab-step-n {
+/* Schritte: Kaestchen wie im Vordruck — beide nummerierten Folgen der Seite
+   (drei Schritte oben, Link-Weg unten) gleich, damit „Nummer" eine Form hat. */
+#abIntro .ab-step-n,
+#abIntro .abi-drei-n {
     border-radius: 4px; background: transparent; border: 1px solid var(--border-strong);
-    color: var(--text-main); font-family: var(--font-vordruck); font-size: 0.78rem;
+    color: var(--text-main); font-family: var(--font-vordruck); font-size: 0.75rem;
 }
 #abIntro .ab-note { border-color: var(--border-strong); background: color-mix(in srgb, var(--bg-card) 60%, transparent); }
 
@@ -266,9 +269,9 @@ body { background: var(--bg-deep); }
         var(--papier);
     box-shadow: var(--papier-schatten);
     color: rgba(22, 23, 26, 0.74);
-    padding: 16px 22px 22px;
+    padding: 16px 24px 24px;
 }
-#abIntro .ab-roles li .ab-role { color: var(--papier-tinte); font-size: 1.25rem; margin-bottom: 22px; }
+#abIntro .ab-roles li .ab-role { color: var(--papier-tinte); font-size: 1.25rem; margin-bottom: 24px; }
 #abIntro .ab-roles li > span:not(.ab-role) { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
