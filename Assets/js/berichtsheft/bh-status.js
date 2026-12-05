@@ -1,9 +1,13 @@
 // ═══ BH-STATUS MODULE ═══
 // „Verfügbarkeit prüfen" (Beta, 02.12.2026, Wunsch des Nutzers): wer sich fragt, warum
-// Turbo gerade nicht schreibt, sieht hier je Stufe, ob ihr erstes Modell antwortet.
-// Daten: GET <Proxy>/status (ai-proxy). Der Worker cached die Antwort 60 s am Edge —
-// „Erneut prüfen" innerhalb der Minute liefert dieselbe Messung, deshalb steht
-// „geprüft vor X s" aus dem Feld `geprueft` daneben und nicht die Klickzeit.
+// Turbo gerade nicht schreibt, sieht hier je Stufe, wie verfügbar ihr erstes Modell ist.
+// Daten: GET <Proxy>/status (ai-proxy). Seit 05.12.2026 liest der Worker dafür nur die
+// öffentlichen Verfügbarkeitsdaten des Modell-Vermittlers (uptime der letzten 5 Min., Kopf
+// von handleStatus im Worker) — kein Modellaufruf, keine Kosten, kein Kontingent. Deshalb
+// gibt es keine Antwortzeit mehr (ms null); an ihrer Stelle steht der Anteil in der Zeile.
+// Der Worker cached die Antwort 60 s am Edge — „Erneut prüfen" innerhalb der Minute liefert
+// dieselbe Messung, deshalb steht „geprüft vor X s" aus dem Feld `geprueft` daneben und nicht
+// die Klickzeit.
 // Einziger Haken im Chat: menueZeichnen() in ais-chat.js haengt menueEintrag() an.
 // 🔴 Keine Modellnamen: der Worker liefert nur stufe = schnell|denken|frei, die
 // Namen kommen aus AIS_CLOUD.STUFEN (Test tools/ki-kontingent.test.mjs prueft das).
@@ -27,19 +31,36 @@
     let daten = null, fehler = '', laedt = false, uhr = 0;
 
     // Ton + Wort je Ergebnis. Farbe allein traegt nichts: das Wort steht immer daneben.
+    // grund 'fehler' = die Verfuegbarkeitsdaten fehlen, NICHT das Modell — deshalb grau
+    // ('unklar') und kein „gestört“. Unbekannte Gruende (alte Worker-Fassung im 60-s-Cache,
+    // z. B. 'zeitueberschreitung') landen ebenfalls dort.
     function zustand(z) {
-        if (z.ok && z.grund === 'langsam') return { ton: 'warn', wort: T('langsam', 'slow') };
-        if (z.ok) return { ton: 'gut', wort: T('verfügbar', 'available') };
-        if (z.ersatz) {
-            const was = z.grund === 'ueberlastet' ? T('überlastet', 'overloaded')
-                : z.grund === 'kein-budget' ? T('für heute ausgeschöpft', 'used up for today')
-                : T('nicht erreichbar', 'not reachable');
-            return { ton: 'warn', wort: was + T(' – Ersatzmodell springt ein', ' – a backup model steps in') };
+        const ersatz = T(' – Ersatzmodell springt ein', ' – a backup model steps in');
+        const st = (ton, wort) => ({ ton, wort, anteil: anteil(z) });
+        if (z.grund === 'ok') return st('gut', T('verfügbar', 'available'));
+        if (z.grund === 'langsam') return st('warn', T('eingeschränkt', 'limited'));
+        if (z.grund === 'ueberlastet') {
+            return z.ersatz ? st('warn', T('überlastet', 'overloaded') + ersatz)
+                : st('weg', T('gerade gestört', 'disrupted right now'));
         }
-        return { ton: 'weg', wort: T('gerade nicht erreichbar', 'not reachable right now') };
+        if (z.grund === 'kein-budget') {
+            return z.ersatz ? st('warn', T('Kontingent aufgebraucht – ' + name('frei') + ' schreibt', 'Quota used up – ' + name('frei') + ' writes instead'))
+                : st('weg', T('Kontingent aufgebraucht', 'Quota used up'));
+        }
+        if (z.grund === 'weg') {
+            return z.ersatz ? st('warn', T('nicht erreichbar', 'not reachable') + ersatz)
+                : st('weg', T('gerade nicht erreichbar', 'not reachable right now'));
+        }
+        return { ton: 'unklar', wort: T('Status gerade nicht abrufbar', 'Status unavailable right now'), anteil: '' };
     }
-    const sekunden = (ms) => ms == null ? '–'
-        : (ms / 1000).toLocaleString(T('de-DE', 'en-GB'), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s';
+    // „100 % in den letzten 5 Min.“ — das Fenster sagt der Worker (5, ohne Verkehr dort 30).
+    // \xa0 statt Leerzeichen: Zahl und Einheit sollen am Handy nicht auseinanderbrechen.
+    function anteil(z) {
+        if (typeof z.uptime !== 'number') return '';
+        const min = z.fenster === 30 ? 30 : 5;
+        return T(z.uptime + '\xa0% in den letzten ' + min + '\xa0Min.', z.uptime + '% in the last ' + min + '\xa0min');
+    }
+    const zeile = (st) => st.wort + (st.anteil ? ' · ' + st.anteil : '');
 
     function vorText() {
         if (!daten) return '';
@@ -53,11 +74,10 @@
     function zeilenHTML() {
         return REIHE.map(s => {
             const z = daten && daten.stufen ? daten.stufen.find(x => x.stufe === s) : null;
-            const st = laedt || !z ? { ton: 'leer', wort: laedt ? T('wird geprüft …', 'checking …') : '–' } : zustand(z);
+            const st = laedt || !z ? { ton: 'leer', wort: laedt ? T('wird geprüft …', 'checking …') : '–', anteil: '' } : zustand(z);
             return '<li class="bhs-zeile">' +
                 '<span class="bhs-name">' + esc(name(s)) + '</span>' +
-                '<span class="bhs-zustand is-' + st.ton + '"><span class="bhs-punkt" aria-hidden="true"></span>' + esc(st.wort) + '</span>' +
-                '<span class="bhs-zeit">' + (laedt || !z ? '' : esc(sekunden(z.ms))) + '</span>' +
+                '<span class="bhs-zustand is-' + st.ton + '"><span class="bhs-punkt" aria-hidden="true"></span>' + esc(zeile(st)) + '</span>' +
                 '</li>';
         }).join('');
     }

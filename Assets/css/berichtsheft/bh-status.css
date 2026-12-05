@@ -75,15 +75,12 @@
 .bhs-liste { margin: 0; padding: 0; list-style: none; }
 .bhs-zeile {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "name zeit" "zustand zustand";
-    gap: 2px 12px;
+    gap: 2px;
     padding: 10px 0;
     border-bottom: 1px solid var(--border-light);
 }
-.bhs-name { grid-area: name; font-size: 0.9rem; font-weight: 600; }
-.bhs-zeit { grid-area: zeit; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.bhs-zustand { grid-area: zustand; display: flex; align-items: baseline; gap: 7px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.4; }
+.bhs-name { font-size: 0.9rem; font-weight: 600; }
+.bhs-zustand { display: flex; align-items: baseline; gap: 7px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.4; font-variant-numeric: tabular-nums; }
 .bhs-punkt { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); transform: translateY(-1px); }
 .bhs-zustand.is-gut .bhs-punkt { background: var(--success); }
 .bhs-zustand.is-warn .bhs-punkt { background: var(--warning); }
