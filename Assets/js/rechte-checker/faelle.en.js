@@ -1171,7 +1171,7 @@ Kind regards
             laws: [
                 { title: '§ 3 (4) AGG – Definition of sexual harassment', text: 'Sexual harassment is discrimination where unwanted conduct of a sexual nature — including unwanted sexual acts and requests for them, sexually determined physical contact, remarks of a sexual nature, and the unwanted showing and visible display of pornographic images — has the purpose or effect of violating the dignity of the person concerned.' },
                 { title: '§ 12 AGG – Measures by the employer', text: 'The employer is obliged to take the necessary measures to protect against discrimination. In the event of violations, they must take the measures appropriate in the individual case (warning, reassignment, transfer or dismissal of the person responsible).' },
-                { title: '§ 14 AGG – Right to refuse to work', text: 'If the employer takes no measures, or obviously unsuitable measures, to stop harassment or sexual harassment at the workplace, the affected employees are entitled to stop their work without loss of pay.' },
+                { title: '§ 14 AGG – Right to refuse to work', text: 'If the employer takes no measures, or obviously unsuitable measures, to stop harassment or sexual harassment at the workplace, the affected employees are entitled to stop their work without loss of pay, insofar as this is necessary for their protection.' },
                 { title: '§ 15 AGG – Damages and compensation', text: 'For non-pecuniary damage, the employee may claim appropriate compensation in money.' }
             ],
             tips: [
@@ -1214,7 +1214,7 @@ Kind regards
                 'PPE = ANY protective equipment — whether expensive (safety shoes) or cheap (gloves).',
                 'Cleaning and replacement due to wear are also paid by the company.',
                 'If refused: complain to the safety officer, the works council, the employers\' liability insurance association.',
-                'Working without PPE: you may refuse the work (§ 14 AGG by analogy).'
+                'Working without PPE: with an immediate serious danger you may leave the workplace (§ 9 (3) ArbSchG); otherwise get advice first.'
             ],
             email: {
                 subject: 'Provision of personal protective equipment',
@@ -1232,10 +1232,10 @@ Kind regards
             title: '"Just stir the acid, it won\'t take five minutes."',
             desc: 'As a minor you are supposed to work with hazardous substances, dangerous machines or in heat/noise.',
             verdictShort: 'Young people may not carry out dangerous work!',
-            verdictDetail: 'Young people (under 18) may NOT be employed on work that exceeds their capacity, poses moral hazards or entails dangers to life/health (§ 22 JArbSchG): hazardous substances, noise > 85 dB, heat/cold/wetness to a hazardous extent, biological agents of risk group 2–4. EXCEPTION: to achieve the training goal, if competent supervision is present (§ 22 (2) JArbSchG).',
+            verdictDetail: 'Young people (under 18) may NOT be employed on work that exceeds their capacity, poses moral hazards or entails dangers to life/health (§ 22 JArbSchG): harmful exposure to hazardous substances, noise, vibration or radiation, exceptional heat or cold or heavy wetness, and harmful exposure to biological agents (§ 22 (1) JArbSchG). EXCEPTION only for para. 1 nos. 3 to 7 (not for excessive demands and moral hazards): where necessary to achieve the training goal, a competent person ensures protection and, for hazardous substances, the airborne limit value is not exceeded (§ 22 (2) JArbSchG); there is no exception for biological agents of risk groups 3 and 4.',
             laws: [
-                { title: '§ 22 JArbSchG – Dangerous work', text: 'Young people may not be employed on work that exceeds their physical or psychological capacity, on work that entails moral hazards, or on work involving accident risks which young people, due to a lack of safety awareness or experience, cannot be expected to recognise or avert.' },
-                { title: '§ 22 (2) JArbSchG – Exception for training', text: 'Paragraph 1 does not apply to the employment of young people insofar as this is necessary to achieve their training goal and their protection is ensured by the supervision of a competent person.' }
+                { title: '§ 22 JArbSchG – Dangerous work', text: 'Young people may not be employed 1. on work that exceeds their physical or psychological capacity, 2. on work that exposes them to moral hazards, 3. on work involving accident risks which young people, due to a lack of safety awareness or experience, cannot be expected to recognise or avert, and, under nos. 4 to 7, on work where their health is endangered by exceptional heat or cold or heavy wetness, or where they are exposed to harmful effects of noise, vibration, radiation, hazardous substances or biological agents.' },
+                { title: '§ 22 (2) JArbSchG – Exception for training', text: 'Paragraph 1 nos. 3 to 7 does not apply to the employment of young people insofar as this is necessary to achieve their training goal, their protection is ensured by the supervision of a competent person, and the airborne limit value for hazardous substances is not exceeded.' }
             ],
             tips: [
                 'List of prohibited substances/activities: TRGS 905 (Hazardous Substances Ordinance).',
@@ -1263,8 +1263,8 @@ Kind regards
             verdictShort: 'Every workplace accident with > 3 days\' incapacity MUST be reported!',
             verdictDetail: 'A workplace accident (including a commuting accident) must be reported by the employer to the employers\' liability insurance association (BG) within 3 days if it leads to more than 3 days of incapacity for work (§ 193 SGB VII). For any need for treatment, go to the "Durchgangsarzt" (D-Arzt, a specially authorised doctor) — not the family doctor. A first-aid-book entry ALWAYS (even for minor injuries, kept for 5 years). Waiving or concealing makes the employer liable.',
             laws: [
-                { title: '§ 193 SGB VII – Accident report', text: 'Employers must report accidents involving insured persons in their companies through which an insured person is killed or so injured that they become unable to work for more than three days, within three days.' },
-                { title: '§ 14 ArbSchG – Duties of the employer', text: 'The employer must instruct employees about safety and health protection at work.' }
+                { title: '§ 193 SGB VII – Accident report', text: 'Employers must report to the accident insurance institution accidents of insured persons in their companies where insured persons are killed or so injured that they become unable to work for more than three days. The report must be made within three days after the employer learns of the accident.' },
+                { title: '§ 12 ArbSchG – Instruction', text: 'The employer must give employees sufficient and appropriate instruction on safety and health protection at work during their working time.' }
             ],
             tips: [
                 'A first-aid book is mandatory — have EVERY incident recorded (even a cut on the finger).',
@@ -1317,7 +1317,7 @@ Kind regards
             }
         },
         'arbeitsmedizinische-untersuchung': {
-            title: '"A youth health check-up (J1)? You don\'t need that."',
+            title: '"A medical examination? You don\'t need that."',
             desc: 'You are a young person and are supposed to work without a first examination having taken place.',
             verdictShort: 'The first examination is mandatory — no certificate, no employment!',
             verdictDetail: 'Young people may only be employed if they have been medically examined before starting employment (first examination, § 32 JArbSchG). After one year of employment: a follow-up examination (§ 33). The examinations are free of charge (certificate reimbursement via the federal state). The employer MUST have the certificate — otherwise there is an employment ban. Violations are an administrative offence (§ 58 JArbSchG).',
@@ -1353,7 +1353,7 @@ Kind regards
                 { title: '§ 618 BGB – Duty of care', text: 'The person entitled to the services must set up and maintain rooms, equipment or apparatus that they have to provide for the performance of the services, and regulate services performed under their direction, so that the obligated person is protected against dangers to life and health as far as the nature of the service allows.' }
             ],
             tips: [
-                'A family-doctor appointment → a certificate of incapacity with a diagnosis protects you under employment law.',
+                'A family-doctor appointment → a sick note (certificate of incapacity) protects you under employment law; the diagnosis is not on the copy for the company.',
                 'The telephone counselling service is free 24/7: 0800 111 0 111 or 0800 111 0 222.',
                 'Involve the JAV / works council / a person of trust — they can relieve the pressure.',
                 'Changing training company is possible (§ 22 BBiG, possibly with a termination agreement) — get advice first.'
@@ -1376,10 +1376,10 @@ Kind regards
             title: '"A training plan? We do whatever comes up."',
             desc: 'There is no written training plan; you are deployed as needed.',
             verdictShort: 'A plan structured by subject and time is mandatory!',
-            verdictDetail: 'The training regulations (centrally defined for each occupation) provide for a training framework plan (§ 5 (1) no. 4 BBiG). From this, the company must derive a company training plan and document it in the training contract (§ 11 (1) no. 4 BBiG). The plan must be structured by SUBJECT (which content) and by TIME (when). Without a plan there is no proper training → this deficiency can lead to extraordinary termination by the trainee (§ 22 BBiG).',
+            verdictDetail: 'The training regulations (centrally defined for each occupation) provide for a training framework plan (§ 5 (1) no. 4 BBiG). From this, the company must derive a company training plan and document it in the training contract (§ 11 (1) sentence 2 no. 2 BBiG). The plan must be structured by SUBJECT (which content) and by TIME (when). Without a plan there is no proper training → this deficiency can lead to extraordinary termination by the trainee (§ 22 BBiG).',
             laws: [
-                { title: '§ 5 (1) no. 4 BBiG – Training regulations', text: 'The training regulations must set out the structure by subject and time of the transfer of vocational skills, knowledge and abilities (training framework plan).' },
-                { title: '§ 11 (1) no. 4 BBiG – Record of the training contract', text: 'The record must contain: the structure by subject and time of the vocational training.' },
+                { title: '§ 5 (1) no. 4 BBiG – Training regulations', text: 'The training regulations must set out guidance on the structure by subject and time of the transfer of vocational skills, knowledge and abilities (training framework plan).' },
+                { title: '§ 11 (1) sentence 2 no. 2 BBiG – Contract record', text: 'The contract record must contain at least: the nature, structure by subject and time, and goal of the vocational training, in particular the occupation for which training is given.' },
                 { title: '§ 14 (1) no. 1 BBiG – Duties', text: 'Training companies must ensure that trainees are taught the vocational competence required to achieve the training goal, and carry out the vocational training in a form dictated by its purpose, planned and structured by time and subject, so that the training goal can be achieved within the intended training time.' }
             ],
             tips: [
@@ -1392,7 +1392,7 @@ Kind regards
                 subject: 'Request for the company training plan',
                 body: `Dear [name of trainer],
 
-to ensure structured training in accordance with § 5, § 11 (1) no. 4 and § 14 (1) no. 1 BBiG, I request the written provision of the company training plan or the subject/time structure of my training.
+to ensure structured training in accordance with § 5, § 11 (1) sentence 2 no. 2 and § 14 (1) no. 1 BBiG, I request the written provision of the company training plan or the subject/time structure of my training.
 
 I kindly ask for it to be provided by [date + 4 weeks].
 
@@ -1406,9 +1406,9 @@ Kind regards
             verdictShort: 'The trainer must be personally + professionally + pedagogically qualified and present!',
             verdictDetail: 'Anyone who trains must be **personally and professionally suitable** (§ 28 BBiG); professional suitability includes vocational and work-related teaching skills, usually proven by the trainer aptitude exam (AEVO, § 30 BBiG). The company must carry out the training itself or expressly appoint a trainer (§ 14 (1) no. 2 BBiG) — one who is practically never there does not meet that. The IHK/HWK monitors suitability (§ 32 BBiG) and can object to shortcomings; in serious cases the responsible state authority can prohibit training (§ 33 BBiG).',
             laws: [
-                { title: '§ 28 BBiG – Personal suitability', text: 'Anyone who hires or trains trainees must be personally suitable. Personally unsuitable is in particular anyone who is not allowed to employ children and young people.' },
-                { title: '§ 30 BBiG – Professional suitability', text: 'Professionally suitable is anyone who possesses the vocational skills, knowledge and abilities as well as the occupational and work-pedagogical skills.' },
-                { title: '§ 32 BBiG – Prohibition', text: 'The competent body must prohibit the hiring and training of trainees if the personal or professional suitability is lacking.' }
+                { title: '§ 28 (1), § 29 BBiG – Personal suitability', text: 'Only a person who is personally suitable may hire trainees. Only a person who is personally and professionally suitable may train trainees. Personally unsuitable is in particular anyone who may not employ children and young people or who has repeatedly or seriously violated the BBiG.' },
+                { title: '§ 30 BBiG – Professional suitability', text: 'Professionally suitable is anyone who possesses the vocational and the occupational and work-pedagogical skills, knowledge and abilities required for teaching the training content.' },
+                { title: '§ 33 (2) BBiG – Prohibition', text: 'The authority responsible under state law must prohibit hiring and training if the personal or professional suitability is not or no longer present.' }
             ],
             tips: [
                 'Record the dates + hours during which no trainer was available.',
@@ -1469,15 +1469,15 @@ Kind regards
             verdictShort: 'You may visit the works council/JAV DURING working hours — without loss of pay!',
             verdictDetail: 'Every employee (including a trainee) may visit the works council / the JAV during working hours without loss of pay (§ 39 (3) BetrVG). Concerns can be: a complaint, advice, a conflict with the employer. Consultation hours are to be organised at the company. JAV members themselves are released for their duties (§ 65 BetrVG in conjunction with § 37 BetrVG).',
             laws: [
-                { title: '§ 39 (3) BetrVG – Works council consultation hours', text: 'Every employee has the right to visit the works council during consultation hours.' },
-                { title: '§ 39 (2) BetrVG – Loss of working time', text: 'Loss of working time required to make use of works-council consultation hours does not entitle the employer to reduce pay.' },
-                { title: '§ 65 BetrVG – Status of the JAV', text: 'The provisions on the works council apply to the JAV accordingly.' }
+                { title: '§ 39 (1) BetrVG – Works council consultation hours', text: 'The works council may set up consultation hours during working time.' },
+                { title: '§ 39 (3) BetrVG – Loss of working time', text: 'Loss of working time necessary to attend consultation hours or otherwise to consult the works council does not entitle the employer to reduce the employee\'s pay.' },
+                { title: '§ 65 (1) BetrVG – Conduct of business of the JAV', text: 'Among others, §§ 37, 40 and 41 BetrVG apply to the JAV accordingly.' }
             ],
             tips: [
                 'Note the works-council/JAV consultation appointment — as proof of the recorded working time.',
                 'JAV meetings / training are also paid release time (§ 65 in conjunction with § 37 BetrVG).',
                 'A concern can also be pursued urgently outside the consultation hour (§ 39 (3)).',
-                'No works council? You have the right to initiate an election (§ 17a BetrVG).'
+                'No works council? You have the right to initiate an election (§ 17 (3) BetrVG).'
             ],
             email: {
                 subject: 'JAV / works-council consultation hour — release',
@@ -1485,7 +1485,7 @@ Kind regards
 
 on [date] I will make use of the works council\'s / JAV\'s consultation hour (approx. [time from – to]).
 
-Under § 39 (2) BetrVG, this time is to be treated as working time and does not lead to a reduction in pay.
+Under § 39 (3) BetrVG, this time is to be treated as working time and does not lead to a reduction in pay.
 
 Kind regards
 [Your name]`
@@ -1495,23 +1495,23 @@ Kind regards
             title: '"Elections? We don\'t need those, we\'re too small."',
             desc: 'No JAV is elected at the company even though there are trainees and younger employees.',
             verdictShort: 'A JAV election is mandatory from 5 eligible young people/trainees!',
-            verdictDetail: 'A **youth and trainee representation (JAV)** is elected if the company has at least 5 employees under 18 **or** trainees under 25 (§ 60 BetrVG). **Requirement:** there is a works council. Employees under 18 and all trainees may vote; employees under 25 and — since 2021 — **all trainees regardless of age** may stand for election (§ 61 BetrVG). The term of office is 2 years.',
+            verdictDetail: 'A **youth and trainee representation (JAV)** is elected if the company has at least 5 employees under 18 **or** trainees of any age (§ 60 BetrVG). **Requirement:** there is a works council. Employees under 18 and all trainees may vote; employees under 25 and — since 2021 — **all trainees regardless of age** may stand for election (§ 61 BetrVG). The term of office is 2 years.',
             laws: [
-                { title: '§ 60 BetrVG – Establishment and task', text: 'In companies with usually at least five employees who have not yet reached the age of 18 or who are employed for their vocational training, JAVs are formed.' },
-                { title: '§ 61 BetrVG – Voting entitlement and eligibility', text: 'Entitled to vote are all employees of the company who have not yet reached the age of 18, as well as employees who are employed for their vocational training and have not yet reached the age of 25.' },
+                { title: '§ 60 BetrVG – Establishment and task', text: 'In companies with usually at least five employees who have not yet reached the age of 18 or who are employed for their vocational training, youth and trainee representations are elected.' },
+                { title: '§ 61 BetrVG – Voting entitlement and eligibility', text: 'Entitled to vote are all employees of the company named in § 60 (1). Eligible to stand are all employees who have not yet reached the age of 25 or who are employed for their vocational training.' },
                 { title: '§ 70 BetrVG – Tasks of the JAV', text: 'The JAV must in particular apply for measures that serve young employees and those employed for their vocational training.' }
             ],
             tips: [
-                'No works council + > 5 trainees: first initiate a works-council election (§ 17a BetrVG), then the JAV.',
+                'No works council + > 5 trainees: first initiate a works-council election (§ 17 BetrVG), then the JAV.',
                 'An election initiative can come from THREE eligible trainees.',
-                'Term of office 2 years — the dates are always in Q1 (typically March/April).',
+                'Term of office 2 years — regular elections take place every two years from 1 October to 30 November (§ 64 (1) BetrVG).',
                 'The JAV has strong participation rights on take-over, training and complaints.'
             ],
             email: {
                 subject: 'JAV election at the company',
                 body: `Dear members of the works council,
 
-as a trainee at the company, I would like to suggest the election of a youth and trainee representation (§ 60 BetrVG). In our assessment, the conditions (at least 5 eligible employees under 25 / 18) are met.
+as a trainee at the company, I would like to suggest the election of a youth and trainee representation (§ 60 BetrVG). In our assessment, the conditions (at least 5 eligible employees under 18 or in vocational training) are met.
 
 I kindly ask for information about the next steps to prepare the election.
 
@@ -1523,17 +1523,17 @@ Kind regards
             title: '"We monitor all PCs, that\'s normal."',
             desc: 'The company secretly monitors PC activity, emails, cameras or location.',
             verdictShort: 'Covert monitoring is prohibited — the works council must agree!',
-            verdictDetail: 'The use of technical devices for monitoring conduct or performance (cameras, keyloggers, GPS, email analysis) requires the works council\'s consent (§ 87 (1) no. 6 BetrVG). Processing employees\' data is only permitted insofar as it is necessary and with information (§ 26 BDSG). Covert monitoring is almost always unlawful — evidence from it is inadmissible, and compensation for pain and suffering is possible (Federal Labour Court 27.07.2017 – 2 AZR 681/16).',
+            verdictDetail: 'The use of technical devices for monitoring conduct or performance (cameras, keyloggers, GPS, email analysis) requires the works council\'s consent (§ 87 (1) no. 6 BetrVG). Processing employees\' data is only permitted insofar as it is necessary and with information (§ 26 BDSG). Covert monitoring is usually unlawful. Evidence from it may be inadmissible in court (as with a covert keylogger: Federal Labour Court 27.07.2017 – 2 AZR 681/16), but a ban on using it does not apply in every case; compensation for pain and suffering is possible.',
             laws: [
                 { title: '§ 26 BDSG – Processing of employee data', text: 'Personal data of employees may be processed for the purposes of the employment relationship if this is necessary for carrying out the employment relationship.' },
                 { title: '§ 87 (1) no. 6 BetrVG – Co-determination on monitoring', text: 'The works council has a right of co-determination over the introduction and use of technical devices intended to monitor the conduct or performance of employees.' },
-                { title: 'Federal Labour Court 27.07.2017 – 2 AZR 681/16', text: 'Covertly created records of employees\' conduct are inadmissible in dismissal-protection proceedings.' }
+                { title: 'Federal Labour Court 27.07.2017 – 2 AZR 681/16', text: 'Findings from the covert use of a keylogger are inadmissible in dismissal-protection proceedings.' }
             ],
             tips: [
                 'Ask: which data is collected? Where is it stored? Who has access?',
                 'Call the company data protection officer — free of charge for employees.',
                 'In case of violations: inform your federal state\'s data protection supervisory authority (free of charge).',
-                'Covert monitoring → compensation is realistic (typically €2,000–8,000).'
+                'Covert monitoring → compensation may be possible; the amount depends on the individual case.'
             ],
             email: {
                 subject: 'Information request under Art. 15 GDPR',
@@ -1857,9 +1857,9 @@ Kind regards
             verdictShort: 'Clothing: often yes. Interfering with your appearance outside work: rarely.',
             verdictDetail: 'The company may set rules on appearance if there is a **legitimate reason**: safety (no rings at machines), hygiene (tie hair back in the kitchen), customer contact (uniform clothing). Covering tattoos during work can be required in customer-facing roles. The more a rule interferes with your **personality rights** and affects you beyond working hours — e.g. cutting your hair or removing a tattoo — the weightier the reason must be; that is rarely permissible. Rules may not discriminate, e.g. on grounds of religion (AGG). Where there is a works council, a dress code is subject to co-determination.',
             laws: [
-                { title: '§ 106 GewO – Right to give instructions', text: 'Instructions on order and conduct must be reasonable, i.e. weigh the interests of both sides.' },
-                { title: 'Art. 2 (1) GG – Personality rights', text: 'Everyone has the right to the free development of their personality; this includes outward appearance.' },
-                { title: '§ 1 AGG – Ban on discrimination', text: 'Discrimination on grounds of religion, belief, origin or sex is prohibited — including through dress rules.' }
+                { title: '§ 106 GewO – Right to give instructions', text: 'The employer may specify the content, place and time of work at its reasonable discretion, insofar as these working conditions are not fixed by the employment contract, a works agreement, an applicable collective agreement or statute. This also applies to order and conduct in the company.' },
+                { title: 'Art. 2 (1) GG – Personality rights', text: 'Everyone has the right to the free development of their personality insofar as they do not violate the rights of others or offend against the constitutional order or the moral law.' },
+                { title: '§ 7 (1) AGG – Ban on discrimination', text: 'Employees may not be discriminated against on any of the grounds named in § 1 (race, ethnic origin, sex, religion, belief, disability, age, sexual identity).' }
             ],
             tips: [
                 'Ask for the reason behind the rule — safety and hygiene are usually justified.',
@@ -2661,13 +2661,13 @@ Kind regards
             verdictDetail: 'There is **no general right** to be kept on: the training relationship ends when you pass the exam or at the end of the contract. **Exceptions:** if you are a member of the **JAV, the works council** or another employee representation, the company must tell you in writing **three months before the end** if it does not intend to keep you; if you request continued employment in writing in the last three months, a permanent employment relationship is deemed established (§ 78a BetrVG), unless a court decides otherwise. Many **collective agreements** (e.g. metal and electrical industry) provide for fixed-term retention. And: if you keep working after the end without an arrangement, you are permanently employed (§ 24 BBiG).',
             laws: [
                 { title: '§ 78a (2) BetrVG – Continued employment', text: 'If a trainee who is a member of the youth and trainee representation or the works council requests continued employment in writing within the last three months before the end, a permanent employment relationship is deemed established.' },
-                { title: '§ 12 (1) BBiG – Commitment', text: 'In the last six months of training, trainees can validly commit to entering into employment with the training company afterwards.' }
+                { title: '§ 12 (1) BBiG – Commitment', text: 'An agreement that restricts trainees in the exercise of their occupation after the end of the training relationship is void. This does not apply if, within the last six months of the training relationship, trainees undertake to enter into an employment relationship with the trainer after it ends.' }
             ],
             tips: [
                 'Ask about your chances no later than six months before the end.',
                 'Check the collective agreement for a retention rule.',
                 'As a JAV or works council member: request continued employment in writing in the last three months.',
-                'Register as a job seeker with the employment agency no later than three months before the end.'
+                'If you are not kept on, contact the employment agency early; there is no duty to register as a job seeker for in-company training (§ 38 (1) SGB III).'
             ]
         },
         'kuendigung-wegen-krankheit': {
@@ -2706,9 +2706,9 @@ Kind regards
             title: '"The company is bankrupt — what happens to you?"',
             desc: 'Your training company is insolvent or closing.',
             verdictShort: 'Your pay is secured for three months — and the chamber helps you switch.',
-            verdictDetail: 'Insolvency does **not automatically** end your training relationship. Outstanding pay for the **three months before insolvency proceedings open** is paid by the employment agency as **insolvency benefit** (§§ 165 ff. SGB III) — you must apply within **two months**. If the company closes down completely, training may become impossible; then termination for good cause is conceivable. The **IHK/HWK** helps you find a new training company, and your previous training time is **credited**. If the company is sold, you usually transfer to the new owner.',
+            verdictDetail: 'Insolvency does **not automatically** end your training relationship. Outstanding pay for the **three months before the insolvency event (e.g. the opening of proceedings)** is paid by the employment agency as **insolvency benefit** (§§ 165 ff. SGB III) — you must apply within **two months**. If the company closes down completely, training may become impossible; then termination for good cause is conceivable. The **IHK/HWK** helps you find a new training company, and your previous training time is **credited**. If the company is sold, you usually transfer to the new owner.',
             laws: [
-                { title: '§ 165 SGB III – Insolvency benefit', text: 'Employees are entitled to insolvency benefit for the preceding three months of employment if they still have pay claims when insolvency occurs; trainees are included.' },
+                { title: '§ 165 SGB III – Insolvency benefit', text: 'Employees are entitled to insolvency benefit if they were employed in Germany and, at the time of an insolvency event, still have pay claims for the preceding three months of the employment relationship.' },
                 { title: '§ 324 (3) SGB III – Deadline', text: 'Insolvency benefit must be applied for within an exclusion period of two months after the insolvency event.' }
             ],
             tips: [
@@ -2780,7 +2780,7 @@ Kind regards
             verdictDetail: 'There is no right to a **heat day off**. The **technical rule for workplaces ASR A3.5** sets thresholds, however: in work rooms the air temperature **should** not exceed **26 °C**. Above 26 °C measures **should**, above **30 °C must** be taken — e.g. blinds, ventilating in the morning, flexitime, relaxed dress rules and drinks. Above **35 °C**, a room is **not suitable as a work room** without special measures (air showers, cooling breaks, heat protection clothing). For **young people** and pregnant women a special risk assessment applies. If there is a concrete health hazard, you may stop working at that spot and must report it immediately.',
             laws: [
                 { title: 'ASR A3.5 – Room temperature', text: 'Air temperature in work rooms should not exceed +26 °C; above +30 °C effective measures must be taken, above +35 °C the room is not suitable as a work room without technical or organisational measures.' },
-                { title: '§ 3a ArbStättV – Setting up and operating', text: 'The employer must ensure that workplaces are operated in such a way that they pose no hazards to safety and health.' }
+                { title: '§ 3a ArbStättV – Setting up and operating', text: 'The employer must ensure that workplaces are set up and operated so that hazards to the safety and health of employees are avoided as far as possible and remaining hazards are kept as low as possible.' }
             ],
             tips: [
                 'Measure the temperature and note readings with the time.',
@@ -2808,7 +2808,7 @@ Kind regards
             laws: [
                 { title: '§ 31 (2) JArbSchG – Alcohol and tobacco', text: 'The employer may not give young people alcoholic drinks, tobacco products or other products named in §§ 9, 10 JuSchG whose sale to them is prohibited.' },
                 { title: '§ 15 (2) DGUV Regulation 1 – Intoxicants', text: 'Insured persons may not put themselves, through alcohol, drugs or other intoxicants, into a state in which they can endanger themselves or others.' },
-                { title: '§ 5 ArbStättV – Protection of non-smokers', text: 'The employer must take the necessary measures to effectively protect non-smoking employees from the health hazards of tobacco smoke.' }
+                { title: '§ 5 ArbStättV – Protection of non-smokers', text: 'The employer must take the necessary measures to effectively protect non-smoking employees in workplaces from the health hazards of smoke and vapours from tobacco and cannabis products and electronic cigarettes.' }
             ],
             tips: [
                 'A friendly "no thanks" is enough — nobody may pressure you.',
@@ -2821,9 +2821,9 @@ Kind regards
             title: '"We don\'t need a written contract."',
             desc: 'You have started but received no training contract, or it is not registered with the chamber.',
             verdictShort: 'Yes you do — without a written record and registration, your exam admission is at risk.',
-            verdictDetail: 'The company must set down the essential content of the training contract **in writing before training begins**, sign it and **hand it to you** (for minors also to the parents) (§ 11 BBiG). This includes occupation, start and duration, training plan, daily training time, probation, pay and leave. It must also **apply without delay for registration** in the register of training relationships at the IHK/HWK (§ 36 BBiG). This is crucial for you: only those whose training relationship is **registered** are admitted to the final exam — or those who prove that the missing registration is not their fault (§ 43 (1) no. 3 BBiG).',
+            verdictDetail: 'The company must set down the essential content of the training contract **in text form before training begins** and **hand it to you** or send it so that you can save and print it (for minors also to the parents) (§ 11 BBiG). This includes occupation, start and duration, training plan, daily training time, probation, pay and leave. It must also **apply without delay for registration** in the register of training relationships at the IHK/HWK (§ 36 BBiG). This is crucial for you: only those whose training relationship is **registered** are admitted to the final exam — or those who prove that the missing registration is not their fault (§ 43 (1) no. 3 BBiG).',
             laws: [
-                { title: '§ 11 (1) BBiG – Written record', text: 'Trainers must set down the essential content in writing without delay after concluding the training contract, at the latest before training begins.' },
+                { title: '§ 11 (1) BBiG – Contract record', text: 'Trainers must set down the essential content of the contract in text form without delay after concluding the training contract, at the latest before training begins.' },
                 { title: '§ 36 (1) BBiG – Registration', text: 'Trainers must apply for entry in the register of training relationships without delay after concluding the contract.' },
                 { title: '§ 43 (1) no. 3 BBiG – Admission', text: 'Anyone whose training relationship is registered, or is not registered for a reason they are not responsible for, is to be admitted to the final exam.' }
             ],
@@ -2839,7 +2839,7 @@ Kind regards
 
 I have been training as a [occupation] since [date]. I have not yet received a written training contract.
 
-Under § 11 BBiG the essential content of the contract must be set down in writing and handed over before training begins; under § 36 BBiG registration with the [IHK/HWK] must be applied for. Please hand over the contract and briefly confirm the registration by [date].
+Under § 11 BBiG the essential content of the contract must be set down in text form and handed over before training begins; under § 36 BBiG registration with the [IHK/HWK] must be applied for. Please hand over the contract and briefly confirm the registration by [date].
 
 Kind regards
 [Your name]`
@@ -2853,7 +2853,7 @@ Kind regards
             laws: [
                 { title: '§ 7a (1) BBiG – Part-time', text: 'Vocational training can be carried out part-time. The reduction of daily or weekly training time must be agreed in the training contract; it may not exceed 50 percent.' },
                 { title: '§ 7a (2) BBiG – Duration', text: 'The duration of part-time training is extended accordingly, but at most to one and a half times the duration set in the training regulation.' },
-                { title: '§ 17 (5) BBiG – Pay', text: 'In part-time training, pay may be reduced appropriately; the reduction may not exceed the reduction in training time.' }
+                { title: '§ 17 (5) BBiG – Pay', text: 'In part-time training, pay owed under paras. 2 to 4 may be undercut. However, the pay is not appropriate if the percentage reduction in pay is greater than the percentage reduction in daily or weekly working time.' }
             ],
             tips: [
                 'Raise the wish early — ideally before signing the contract.',
@@ -2914,7 +2914,7 @@ Kind regards
             verdictShort: 'Yes they are — if it concerns your training conditions and the union calls for it.',
             verdictDetail: 'Trainees may take part in **strikes** if the union calls for them and the strike **also concerns their training conditions**, e.g. because training pay is being negotiated in the collective agreement. The Federal Labour Court has expressly recognised this for **short warning strikes**. During the strike there is **no pay**; union members usually receive **strike pay**. You may **not be dismissed** or warned for taking part in a lawful strike. A **"wildcat" strike** without a union call, on the other hand, is not protected, and **vocational school** remains compulsory even on strike days.',
             laws: [
-                { title: 'Art. 9 (3) GG – Freedom of association', text: 'Freedom of association also protects union activity, including industrial action.' },
+                { title: 'Art. 9 (3) GG – Freedom of association', text: 'The right to form associations to safeguard and improve working and economic conditions is guaranteed to everyone and to all occupations. (That this also covers industrial action follows from the case law of the Federal Constitutional Court.)' },
                 { title: 'Federal Labour Court case law', text: 'Trainees may take part in short, time-limited warning strikes if the union is also negotiating their training pay.' }
             ],
             tips: [
@@ -3027,7 +3027,7 @@ Kind regards
                 { title: '§ 14 (1) BBiG – Duties of the training company', text: 'The training company must ensure that trainees acquire the professional competence required, and that the training is carried out in a planned way, structured in time and content, so that the training goal can be reached within the set period; train themselves or expressly appoint a trainer; provide trainees free of charge with the training materials, in particular tools, materials and specialist literature, needed for the training and for the intermediate and final exams; make sure trainees attend vocational school; and ensure that trainees are supported in their character development and not put at moral or physical risk.' },
                 { title: '§ 14 (2) BBiG – Training record', text: 'Training companies must make sure trainees keep the training records and must review them regularly. Trainees must be given the opportunity to keep the training record at their workplace.' },
                 { title: '§ 14 (3) BBiG – Tasks', text: 'Trainees may only be assigned tasks that serve the training purpose and are suited to their physical strength.' },
-                { title: '§ 15 BBiG – Release from work', text: 'Training companies must release trainees to attend vocational school and exams, and on the working day immediately before the written final exam. They may not employ trainees before vocational school lessons that begin before 9 a.m. Time of release counts towards training time.' },
+                { title: '§ 15 BBiG – Release from work', text: 'Training companies may not employ trainees before vocational school lessons that begin before 9 a.m. They must release trainees 1. to attend vocational school, 2. on a school day with more than five lessons of at least 45 minutes each, once a week, 3. in school weeks with scheduled block teaching of at least 25 hours on at least five days, 4. to take exams and training measures outside the training site, and 5. on the working day immediately before the written final exam. Release time counts towards training time under para. 2.' },
                 { title: '§ 16 (1) BBiG – Reference', text: 'When the training relationship ends, the training company must issue the trainee a written reference.' },
                 { title: '§ 17 (1) BBiG – Right to pay', text: 'Training companies must pay trainees appropriate remuneration.' },
                 { title: '§ 19 (1) BBiG – Continued pay', text: 'Trainees must also be paid for the time of release under § 15 and for up to six weeks if they are available for training but it is cancelled, or if they are prevented through no fault of their own from fulfilling their duties under the training relationship.' }
@@ -3062,7 +3062,7 @@ Kind regards
                 { title: '§ 22 (1) BBiG – Probation', text: 'During probation the training relationship can be terminated at any time without observing a notice period.' },
                 { title: '§ 22 (2) BBiG – After probation', text: 'After probation the training relationship can only be terminated 1. for good cause without observing a notice period, 2. by the trainee with four weeks\' notice if they give up the training or want to be trained for a different occupation.' },
                 { title: '§ 22 (3) and (4) BBiG – Form and deadline', text: 'Termination must be in writing and, in the cases of paragraph 2, state the reasons; electronic form is excluded. Termination for good cause is invalid if the facts it is based on have been known to the person entitled to terminate for more than two weeks.' },
-                { title: '§ 111 (2) ArbGG – Arbitration committee', text: 'In disputes arising from an existing training relationship, the labour court can only be called once the committee for handling the dispute has been called beforehand.' },
+                { title: '§ 111 (2) ArbGG – Arbitration committee', text: 'If the committee\'s ruling is not accepted by both parties within one week, an action may be brought before the competent labour court within two weeks of the ruling. The hearing before the committee must in all cases precede the action.' },
                 { title: '§ 17 (1) MuSchG – Pregnancy', text: 'Dismissing a woman is not permitted during her pregnancy and until four months after giving birth if the employer knows about the pregnancy or is told within two weeks.' },
                 { title: '§ 168 SGB IX – Severe disability', text: 'Termination of the employment of a severely disabled person by the employer requires the prior consent of the integration office.' },
                 { title: '§ 15 (1) KSchG – Youth representation and works council', text: 'Terminating a member of a works council or youth and trainee representation is not permitted unless facts justify termination for good cause and the consent required under § 103 BetrVG has been given or replaced by a court. After the term of office ends, protection continues for one year.' },
@@ -3099,7 +3099,7 @@ Kind regards
             title: '"The Youth Employment Protection Act? That does not apply here."',
             desc: 'The Youth Employment Protection Act at a glance: working hours, breaks, rest, vocational school, leave and medical check for everyone under 18.',
             verdictShort: 'Wrong: it applies until your 18th birthday, at work and in training.',
-            verdictDetail: '**Who it protects:** everyone **under 18** who works in vocational training, as an employee or in a similar arrangement such as an internship (§ 1 JArbSchG). For trainees it applies **in addition** to the Vocational Training Act (§ 15 (3) BBiG). On your 18th birthday you move to the Working Time Act. **Working time:** at most **8 hours a day and 40 a week** (§ 8). If fewer than 8 hours are planned on some days, 8.5 hours are allowed on the other days of that week. The shift length including breaks must not exceed **10 hours**, or 11 in restaurants, farming and on construction and assembly sites (§ 12). **Breaks:** 30 minutes for more than 4.5 up to 6 hours of work, **60 minutes** for more than 6 hours. They must be fixed in advance, last at least 15 minutes, start no earlier than one hour after the start and end no later than one hour before the end of work, and you must not work more than 4.5 hours in a row without a break (§ 11). **Between two working days** there must be **12 hours of rest** (§ 13). You may only be employed **between 6 am and 8 pm** (§ 14), with exceptions for those over 16, for example in restaurants until 10 pm or in bakeries from 5 am. The **five-day week** applies (§ 15); **Saturdays, Sundays and public holidays** are generally off, except in the sectors listed in the law (§§ 16 to 18). **Vocational school:** you must not work before classes that start before 9 am. A school day with more than five lessons of 45 minutes, once a week, and a block week with at least 25 hours on five days are free of work. School time counts as working time, without any pay deduction (§ 9). **Leave:** at least **30 working days** if you are not yet 16 at the start of the calendar year, **27** if not yet 17, **25** if not yet 18 (§ 19). Working days here means Monday to Saturday, so for a five-day week you multiply by five sixths. **Health:** before you start you need the medical **initial examination** (not older than 14 months, § 32) and after one year the **follow-up examination** (§ 33). You must be released for it with pay (§ 43), and the state bears the costs (§ 44). On top of that there are bans on dangerous work (§ 22), piecework (§ 23) and alcohol and tobacco (§ 31), and safety instruction at least every six months (§ 29). **Deviations** are only possible through a **collective agreement** (§ 21a) or in real emergencies (§ 21): then up to 9 hours a day and 44 a week are possible, but only 40 on average over two months. Violations are administrative offences (§ 58). The supervisory authority of your state is responsible, usually the trade supervisory office or occupational safety office (§ 51).',
+            verdictDetail: '**Who it protects:** everyone **under 18** who works in vocational training, as an employee or in a similar arrangement such as an internship (§ 1 JArbSchG). For trainees it applies **in addition** to the Vocational Training Act (§ 15 (3) BBiG). On your 18th birthday you move to the Working Time Act. **Working time:** at most **8 hours a day and 40 a week** (§ 8). If fewer than 8 hours are planned on some days, 8.5 hours are allowed on the other days of that week. The shift length including breaks must not exceed **10 hours**, or 11 in restaurants, farming and on construction and assembly sites (§ 12). **Breaks:** 30 minutes for more than 4.5 up to 6 hours of work, **60 minutes** for more than 6 hours. They must be fixed in advance, last at least 15 minutes, start no earlier than one hour after the start and end no later than one hour before the end of work, and you must not work more than 4.5 hours in a row without a break (§ 11). **Between two working days** there must be **12 hours of rest** (§ 13). You may only be employed **between 6 am and 8 pm** (§ 14), with exceptions for those over 16, for example in restaurants until 10 pm or in bakeries from 5 am. The **five-day week** applies (§ 15); **Saturdays, Sundays and public holidays** are generally off, except in the sectors listed in the law (§§ 16 to 18). **Vocational school:** you must not work before classes that start before 9 am. A school day with more than five lessons of 45 minutes, once a week, and a block week with at least 25 hours on five days are free of work. School time counts as working time, without any pay deduction (§ 9). **Leave:** at least **30 working days** if you are not yet 16 at the start of the calendar year, **27** if not yet 17, **25** if not yet 18 (§ 19). Working days here means Monday to Saturday, so for a five-day week you multiply by five sixths. **Health:** before you start you need the medical **initial examination** (not older than 14 months, § 32) and after one year the **follow-up examination** (§ 33). You must be released for it with pay (§ 43), and the state bears the costs (§ 44). On top of that there are bans on dangerous work (§ 22), piecework (§ 23) and alcohol and tobacco (§ 31), and safety instruction at least every six months (§ 29). **Deviations** are only possible through a **collective agreement** (§ 21a): then up to 9 hours a day and 44 a week are possible, but only 40 on average over two months. In real emergencies (§ 21) the working-time limits do not apply to temporary, urgent work if no adults are available; the extra hours must be compensated within three weeks. Violations are administrative offences (§ 58). The supervisory authority of your state is responsible, usually the trade supervisory office or occupational safety office (§ 51).',
             laws: [
                 { title: '§ 1 (1) JArbSchG – Who is protected', text: 'This Act applies to the employment of persons under 18 years of age 1. in vocational training, 2. as employees or home workers, 3. in other services similar to the work of employees or home workers, 4. in a training relationship similar to vocational training.' },
                 { title: '§ 8 (1) JArbSchG – Working time', text: 'Young persons may not be employed for more than eight hours a day and not more than 40 hours a week.' },
@@ -3913,7 +3913,7 @@ Kind regards
         'schutzkleidung': 'Safety shoes and protective gear: who pays for trainees?',
         'gefahrenstoffe': 'Dangerous work under 18: what is banned for trainees?',
         'arbeitsunfall': 'Accident at work as a trainee: must it be reported?',
-        'arbeitsmedizinische-untersuchung': 'Youth health check (J1): is it required under 18?',
+        'arbeitsmedizinische-untersuchung': 'Youth employment health check: is it required under 18?',
         'psychische-belastung': 'Mental pressure during training: what can you do?',
         'hitze-arbeitsplatz': 'Heat at work: what must the company do for trainees?',
         'alkohol-rauchen': 'Alcohol and smoking during training: what is allowed?',

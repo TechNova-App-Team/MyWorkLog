@@ -2599,13 +2599,13 @@ Mit freundlichen Grüßen
         verdictDetail: 'Ein **allgemeiner Anspruch** auf Übernahme besteht nicht: Das Ausbildungsverhältnis endet mit dem Bestehen der Prüfung bzw. zum Vertragsende. **Ausnahmen:** Bist du Mitglied der **JAV, des Betriebsrats** oder einer anderen Arbeitnehmervertretung, muss der Betrieb dir **drei Monate vor Ende** schriftlich mitteilen, wenn er dich nicht übernehmen will; verlangst du in den letzten drei Monaten schriftlich die Weiterbeschäftigung, gilt ein unbefristetes Arbeitsverhältnis als begründet (§ 78a BetrVG), außer ein Gericht entscheidet anders. Viele **Tarifverträge** (z. B. Metall- und Elektroindustrie) sehen eine befristete Übernahme vor. Und: Arbeitest du nach dem Ende ohne Absprache weiter, bist du unbefristet angestellt (§ 24 BBiG).',
         laws: [
             { title: '§ 78a Abs. 2 BetrVG – Weiterbeschäftigung', text: 'Verlangt ein Auszubildender, der Mitglied der Jugend- und Auszubildendenvertretung oder des Betriebsrats ist, innerhalb der letzten drei Monate vor Beendigung schriftlich die Weiterbeschäftigung, so gilt ein Arbeitsverhältnis auf unbestimmte Zeit als begründet.' },
-            { title: '§ 12 Abs. 1 BBiG – Verpflichtung', text: 'In den letzten sechs Monaten der Ausbildung können sich Auszubildende wirksam verpflichten, danach ein Arbeitsverhältnis mit dem Ausbildungsbetrieb einzugehen.' }
+            { title: '§ 12 Abs. 1 BBiG – Verpflichtung', text: 'Eine Vereinbarung, die Auszubildende für die Zeit nach Beendigung des Berufsausbildungsverhältnisses in der Ausübung ihrer beruflichen Tätigkeit beschränkt, ist nichtig. Dies gilt nicht, wenn sich Auszubildende innerhalb der letzten sechs Monate des Berufsausbildungsverhältnisses dazu verpflichten, nach dessen Beendigung mit den Ausbildenden ein Arbeitsverhältnis einzugehen.' }
         ],
         tips: [
             'Frag spätestens sechs Monate vor dem Ende nach deinen Chancen.',
             'Schau in den Tarifvertrag nach einer Übernahmeregel.',
             'Als JAV-/Betriebsratsmitglied: Weiterbeschäftigung in den letzten drei Monaten schriftlich verlangen.',
-            'Melde dich spätestens drei Monate vor Ende bei der Agentur für Arbeit arbeitsuchend.'
+            'Wirst du nicht übernommen, melde dich frühzeitig bei der Agentur für Arbeit; eine Pflicht zur Arbeitsuchendmeldung gibt es bei betrieblicher Ausbildung nicht (§ 38 Abs. 1 SGB III).'
         ]
     },
     {
@@ -2620,7 +2620,7 @@ Mit freundlichen Grüßen
         verdictDetail: '**In der Probezeit** kann der Betrieb ohne Grund kündigen, also auch wegen Krankheit (§ 22 Abs. 1 BBiG). **Nach der Probezeit** geht eine Kündigung durch den Betrieb nur noch **aus wichtigem Grund** (§ 22 Abs. 2 Nr. 1 BBiG), und **Krankheit ist grundsätzlich kein wichtiger Grund**: Du kannst nichts dafür. Nur in extremen Ausnahmefällen, etwa wenn feststeht, dass das Ausbildungsziel wegen der Krankheit dauerhaft nicht mehr erreicht werden kann, kommt eine Kündigung in Betracht. Langes Fehlen kann allerdings dazu führen, dass die Ausbildung **verlängert** werden muss (§ 8 Abs. 2 BBiG). Vorgetäuschte Krankheit ist dagegen eine schwere Pflichtverletzung.',
         laws: [
             { title: '§ 22 Abs. 2 Nr. 1 BBiG – Wichtiger Grund', text: 'Nach der Probezeit kann das Berufsausbildungsverhältnis vom Ausbildenden nur aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist gekündigt werden.' },
-            { title: '§ 8 Abs. 2 BBiG – Verlängerung', text: 'In Ausnahmefällen kann die zuständige Stelle auf Antrag Auszubildender die Ausbildungszeit verlängern, wenn die Verlängerung erforderlich ist, um das Ausbildungsziel zu erreichen.' }
+            { title: '§ 8 Abs. 2 BBiG – Verlängerung', text: 'In Ausnahmefällen kann die zuständige Stelle auf Antrag Auszubildender die Ausbildungsdauer verlängern, wenn die Verlängerung erforderlich ist, um das Ausbildungsziel zu erreichen.' }
         ],
         tips: [
             'Melde jede Krankheit korrekt und rechtzeitig — das nimmt dem Betrieb Argumente.',
@@ -2659,9 +2659,9 @@ Mit freundlichen Grüßen
         severity: 2,
         verdict: 'jein',
         verdictShort: 'Dein Geld ist für drei Monate gesichert — und die Kammer hilft beim Wechsel.',
-        verdictDetail: 'Eine Insolvenz beendet dein Ausbildungsverhältnis **nicht automatisch**. Ausstehende Vergütung der letzten **drei Monate vor der Insolvenzeröffnung** zahlt die Agentur für Arbeit als **Insolvenzgeld** (§§ 165 ff. SGB III) — den Antrag musst du innerhalb von **zwei Monaten** stellen. Stellt der Betrieb den Betrieb ganz ein, kann ihm die Ausbildung unmöglich werden; dann ist eine Kündigung aus wichtigem Grund denkbar. Die **IHK/HWK** hilft dir, einen neuen Ausbildungsbetrieb zu finden, und deine bisherige Ausbildungszeit wird **angerechnet**. Wird der Betrieb verkauft, gehst du in der Regel mit auf den neuen Inhaber über.',
+        verdictDetail: 'Eine Insolvenz beendet dein Ausbildungsverhältnis **nicht automatisch**. Ausstehende Vergütung der letzten **drei Monate vor dem Insolvenzereignis (etwa der Eröffnung des Verfahrens)** zahlt die Agentur für Arbeit als **Insolvenzgeld** (§§ 165 ff. SGB III) — den Antrag musst du innerhalb von **zwei Monaten** stellen. Stellt der Betrieb den Betrieb ganz ein, kann ihm die Ausbildung unmöglich werden; dann ist eine Kündigung aus wichtigem Grund denkbar. Die **IHK/HWK** hilft dir, einen neuen Ausbildungsbetrieb zu finden, und deine bisherige Ausbildungszeit wird **angerechnet**. Wird der Betrieb verkauft, gehst du in der Regel mit auf den neuen Inhaber über.',
         laws: [
-            { title: '§ 165 SGB III – Insolvenzgeld', text: 'Beschäftigte haben Anspruch auf Insolvenzgeld für die vorausgehenden drei Monate des Arbeitsverhältnisses, wenn sie bei Eintritt eines Insolvenzereignisses noch Ansprüche auf Arbeitsentgelt haben; Azubis sind eingeschlossen.' },
+            { title: '§ 165 SGB III – Insolvenzgeld', text: 'Arbeitnehmerinnen und Arbeitnehmer haben Anspruch auf Insolvenzgeld, wenn sie im Inland beschäftigt waren und bei einem Insolvenzereignis für die vorausgegangenen drei Monate des Arbeitsverhältnisses noch Ansprüche auf Arbeitsentgelt haben.' },
             { title: '§ 324 Abs. 3 SGB III – Frist', text: 'Insolvenzgeld ist innerhalb einer Ausschlussfrist von zwei Monaten nach dem Insolvenzereignis zu beantragen.' }
         ],
         tips: [
@@ -2720,7 +2720,7 @@ Mit freundlichen Grüßen
         laws: [
             { title: '§ 3 Abs. 4 AGG – Begriff sexuelle Belästigung', text: 'Eine sexuelle Belästigung ist eine Benachteiligung, wenn ein unerwünschtes, sexuell bestimmtes Verhalten, dazu gehören auch unerwünschte sexuelle Handlungen und Aufforderungen zu diesen, sexuell bestimmte körperliche Berührungen, Bemerkungen sexuellen Inhalts sowie unerwünschtes Zeigen und sichtbares Anbringen von pornographischen Darstellungen, bezweckt oder bewirkt, dass die Würde der betreffenden Person verletzt wird.' },
             { title: '§ 12 AGG – Maßnahmen des Arbeitgebers', text: 'Der Arbeitgeber ist verpflichtet, die erforderlichen Maßnahmen zum Schutz vor Benachteiligungen zu treffen. Bei Verstößen muss er die im Einzelfall geeigneten Maßnahmen ergreifen (Abmahnung, Umsetzung, Versetzung oder Kündigung des Verursachers).' },
-            { title: '§ 14 AGG – Leistungsverweigerungsrecht', text: 'Ergreift der Arbeitgeber keine oder offensichtlich ungeeignete Maßnahmen zur Unterbindung einer Belästigung oder sexuellen Belästigung am Arbeitsplatz, sind die betroffenen Beschäftigten berechtigt, ihre Tätigkeit ohne Verlust des Arbeitsentgelts einzustellen.' },
+            { title: '§ 14 AGG – Leistungsverweigerungsrecht', text: 'Ergreift der Arbeitgeber keine oder offensichtlich ungeeignete Maßnahmen zur Unterbindung einer Belästigung oder sexuellen Belästigung am Arbeitsplatz, sind die betroffenen Beschäftigten berechtigt, ihre Tätigkeit ohne Verlust des Arbeitsentgelts einzustellen, soweit dies zu ihrem Schutz erforderlich ist.' },
             { title: '§ 15 AGG – Schadensersatz und Entschädigung', text: 'Wegen eines Schadens, der nicht Vermögensschaden ist, kann der oder die Beschäftigte eine angemessene Entschädigung in Geld verlangen.' }
         ],
         tips: [
@@ -2803,7 +2803,7 @@ Mit freundlichen Grüßen
             'PSA = JEDE Schutzausrüstung — egal ob teuer (Sicherheitsschuhe) oder günstig (Handschuhe).',
             'Auch Reinigung und Ersatz bei Verschleiß zahlt der Betrieb.',
             'Bei Weigerung: Beschwerde an Sicherheitsbeauftragten, Betriebsrat, Berufsgenossenschaft.',
-            'Ohne PSA arbeiten: Du darfst die Arbeit verweigern (§ 14 AGG analog).'
+            'Ohne PSA arbeiten: Bei unmittelbarer erheblicher Gefahr darfst du den Arbeitsplatz verlassen (§ 9 Abs. 3 ArbSchG); sonst lass dich vorher beraten.'
         ],
         email: {
             subject: 'Bereitstellung persönlicher Schutzausrüstung',
@@ -2826,10 +2826,10 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Jugendliche dürfen keine gefährlichen Arbeiten ausführen!',
-        verdictDetail: 'Jugendliche (unter 18 J.) dürfen NICHT beschäftigt werden mit Arbeiten, die ihre Leistungsfähigkeit übersteigen, sittliche Gefahren bringen oder Gefahren für Leben/Gesundheit ausgehen (§ 22 JArbSchG): gefährliche Stoffe, Lärm > 85 dB, Hitze/Kälte/Nässe in gefahrbringendem Ausmaß, biologische Arbeitsstoffe der Risikogruppe 2-4. AUSNAHME: zur Erreichung des Ausbildungsziels, wenn fachkundige Aufsicht vorhanden ist (§ 22 Abs. 2 JArbSchG).',
+        verdictDetail: 'Jugendliche (unter 18 J.) dürfen NICHT beschäftigt werden mit Arbeiten, die ihre Leistungsfähigkeit übersteigen, sittliche Gefahren bringen oder Gefahren für Leben/Gesundheit ausgehen (§ 22 JArbSchG): schädliche Einwirkungen von Gefahrstoffen, Lärm, Erschütterungen oder Strahlen, außergewöhnliche Hitze oder Kälte oder starke Nässe sowie schädliche Einwirkungen von biologischen Arbeitsstoffen (§ 22 Abs. 1 JArbSchG). AUSNAHME nur für Abs. 1 Nr. 3 bis 7 (nicht für Überforderung und sittliche Gefahren): wenn es zur Erreichung des Ausbildungsziels erforderlich ist, ein Fachkundiger den Schutz gewährleistet und bei Gefahrstoffen der Luftgrenzwert unterschritten wird (§ 22 Abs. 2 JArbSchG); bei biologischen Arbeitsstoffen der Risikogruppen 3 und 4 gibt es keine Ausnahme.',
         laws: [
-            { title: '§ 22 JArbSchG – Gefährliche Arbeiten', text: 'Jugendliche dürfen nicht beschäftigt werden mit Arbeiten, die ihre physische oder psychische Leistungsfähigkeit übersteigen, mit Arbeiten, die sittliche Gefahren mit sich bringen, mit Arbeiten, die mit Unfallgefahren verbunden sind, von denen anzunehmen ist, dass Jugendliche sie wegen mangelnden Sicherheitsbewusstseins oder mangelnder Erfahrung nicht erkennen oder nicht abwenden können.' },
-            { title: '§ 22 Abs. 2 JArbSchG – Ausnahme zur Ausbildung', text: 'Absatz 1 gilt nicht für die Beschäftigung Jugendlicher, soweit dies zur Erreichung ihres Ausbildungsziels erforderlich ist und ihr Schutz durch die Aufsicht eines Fachkundigen gewährleistet ist.' }
+            { title: '§ 22 JArbSchG – Gefährliche Arbeiten', text: 'Jugendliche dürfen nicht beschäftigt werden 1. mit Arbeiten, die ihre physische oder psychische Leistungsfähigkeit übersteigen, 2. mit Arbeiten, bei denen sie sittlichen Gefahren ausgesetzt sind, 3. mit Arbeiten, die mit Unfallgefahren verbunden sind, von denen anzunehmen ist, dass Jugendliche sie wegen mangelnden Sicherheitsbewusstseins oder mangelnder Erfahrung nicht erkennen oder nicht abwenden können, sowie nach Nr. 4 bis 7 mit Arbeiten, bei denen sie durch außergewöhnliche Hitze oder Kälte oder starke Nässe gefährdet oder schädlichen Einwirkungen von Lärm, Erschütterungen, Strahlen, Gefahrstoffen oder biologischen Arbeitsstoffen ausgesetzt sind.' },
+            { title: '§ 22 Abs. 2 JArbSchG – Ausnahme zur Ausbildung', text: 'Absatz 1 Nr. 3 bis 7 gilt nicht für die Beschäftigung Jugendlicher, soweit dies zur Erreichung ihres Ausbildungszieles erforderlich ist, ihr Schutz durch die Aufsicht eines Fachkundigen gewährleistet ist und der Luftgrenzwert bei gefährlichen Stoffen unterschritten wird.' }
         ],
         tips: [
             'Liste verbotener Stoffe/Tätigkeiten: TRGS 905 (Gefahrstoffverordnung).',
@@ -2856,14 +2856,14 @@ Mit freundlichen Grüßen
         cat: 'sicherheit',
         title: '"Pflaster drauf, weitermachen — keine große Sache."',
         desc: 'Du hast dich am Arbeitsplatz verletzt — der Betrieb will das nicht als Unfall melden.',
-        law: '§ 193 SGB VII / § 14 ArbSchG',
+        law: '§ 193 SGB VII / § 24 DGUV Vorschrift 1',
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Jeder Arbeitsunfall mit > 3 Tagen AU MUSS gemeldet werden!',
         verdictDetail: 'Ein Arbeitsunfall (auch Wegeunfall) muss vom Arbeitgeber binnen 3 Tagen an die Berufsgenossenschaft (BG) gemeldet werden, wenn er zu mehr als 3 Tagen Arbeitsunfähigkeit führt (§ 193 SGB VII). Bist du über den Unfalltag hinaus arbeitsunfähig oder länger in Behandlung, gehst du zum **Durchgangsarzt** (D-Arzt) — nicht zum Hausarzt. Verbandbuch-Eintrag IMMER (auch bei Bagatellen, 5 Jahre Aufbewahrung). Verzichten oder verschleiern macht den AG haftbar.',
         laws: [
-            { title: '§ 193 SGB VII – Unfallanzeige', text: 'Die Unternehmer haben Unfälle von Versicherten in ihren Unternehmen, durch die ein Versicherter getötet oder so verletzt wird, dass er mehr als drei Tage arbeitsunfähig wird, binnen drei Tagen anzuzeigen.' },
-            { title: '§ 14 ArbSchG – Aufgaben des Arbeitgebers', text: 'Der Arbeitgeber hat die Beschäftigten über Sicherheit und Gesundheitsschutz bei der Arbeit zu unterweisen.' }
+            { title: '§ 193 SGB VII – Unfallanzeige', text: 'Die Unternehmer haben Unfälle von Versicherten in ihren Unternehmen dem Unfallversicherungsträger anzuzeigen, wenn Versicherte getötet oder so verletzt sind, dass sie mehr als drei Tage arbeitsunfähig werden. Die Anzeige ist binnen drei Tagen zu erstatten, nachdem die Unternehmer von dem Unfall Kenntnis erlangt haben.' },
+            { title: '§ 12 ArbSchG – Unterweisung', text: 'Der Arbeitgeber hat die Beschäftigten über Sicherheit und Gesundheitsschutz bei der Arbeit während ihrer Arbeitszeit ausreichend und angemessen zu unterweisen.' }
         ],
         tips: [
             'Verbandbuch ist Pflicht — JEDEN Vorfall eintragen lassen (auch Schnitt am Finger).',
@@ -2923,7 +2923,7 @@ Mit freundlichen Grüßen
     {
         id: 'arbeitsmedizinische-untersuchung',
         cat: 'sicherheit',
-        title: '"J1-Untersuchung? Brauchst du nicht."',
+        title: '"Eine ärztliche Untersuchung? Brauchst du nicht."',
         desc: 'Du bist Jugendliche/r und sollst arbeiten, ohne dass eine Erstuntersuchung stattgefunden hat.',
         law: '§ 32 JArbSchG',
         severity: 3,
@@ -2967,7 +2967,7 @@ Mit freundlichen Grüßen
             { title: '§ 618 BGB – Fürsorgepflicht', text: 'Der Dienstberechtigte hat Räume, Vorrichtungen oder Gerätschaften, die er zur Verrichtung der Dienste zu beschaffen hat, so einzurichten und zu unterhalten und Dienstleistungen, die unter seiner Anordnung oder seiner Leitung vorzunehmen sind, so zu regeln, dass der Verpflichtete gegen Gefahr für Leben und Gesundheit soweit geschützt ist, als die Natur der Dienstleistung es gestattet.' }
         ],
         tips: [
-            'Hausarzt-Termin → AU-Bescheinigung mit Diagnose schützt arbeitsrechtlich.',
+            'Hausarzt-Termin → Krankschreibung (AU-Bescheinigung) schützt arbeitsrechtlich; die Diagnose steht auf der Fassung für den Betrieb nicht.',
             'Telefonseelsorge 24/7 kostenfrei: 0800 111 0 111 oder 0800 111 0 222.',
             'JAV / Betriebsrat / Vertrauensperson einbeziehen — sie können Druck rausnehmen.',
             'Wechsel des Ausbildungsbetriebs ist möglich (§ 22 BBiG ggf. mit Aufhebung) — vorher Beratung.'
@@ -2996,7 +2996,7 @@ Mit freundlichen Grüßen
         verdictDetail: 'Einen Anspruch auf **Hitzefrei** gibt es nicht. Die **Technische Regel für Arbeitsstätten ASR A3.5** legt aber Stufen fest: In Arbeitsräumen **soll** die Lufttemperatur **26 °C** nicht überschreiten. Über 26 °C **sollen**, über **30 °C müssen** Maßnahmen getroffen werden — etwa Jalousien, Lüften am Morgen, Gleitzeit, lockerere Kleiderregeln und Getränke. Über **35 °C** ist ein Raum ohne besondere Maßnahmen (Luftduschen, Entwärmungsphasen, Hitzeschutzkleidung) **nicht als Arbeitsraum geeignet**. Für **Jugendliche** und Schwangere gilt eine besondere Gefährdungsbeurteilung. Bei konkreter Gesundheitsgefahr darfst du die Arbeit an dieser Stelle unterbrechen und musst das sofort melden.',
         laws: [
             { title: 'ASR A3.5 – Raumtemperatur', text: 'Die Lufttemperatur in Arbeitsräumen soll +26 °C nicht überschreiten; bei über +30 °C müssen wirksame Maßnahmen ergriffen werden, über +35 °C ist der Raum ohne technische oder organisatorische Maßnahmen nicht als Arbeitsraum geeignet.' },
-            { title: '§ 3a ArbStättV – Einrichten und Betreiben', text: 'Der Arbeitgeber hat dafür zu sorgen, dass Arbeitsstätten so betrieben werden, dass von ihnen keine Gefährdungen für Sicherheit und Gesundheit ausgehen.' }
+            { title: '§ 3a ArbStättV – Einrichten und Betreiben', text: 'Der Arbeitgeber hat dafür zu sorgen, dass Arbeitsstätten so eingerichtet und betrieben werden, dass Gefährdungen für die Sicherheit und die Gesundheit der Beschäftigten möglichst vermieden und verbleibende Gefährdungen möglichst gering gehalten werden.' }
         ],
         tips: [
             'Miss die Temperatur und notiere Werte mit Uhrzeit.',
@@ -3029,7 +3029,7 @@ Mit freundlichen Grüßen
         laws: [
             { title: '§ 31 Abs. 2 JArbSchG – Genussmittel', text: 'Der Arbeitgeber darf Jugendlichen keine alkoholischen Getränke, Tabakwaren und anderen in § 9 bzw. § 10 JuSchG genannten Erzeugnisse geben, deren Abgabe danach verboten ist.' },
             { title: '§ 15 Abs. 2 DGUV Vorschrift 1 – Rauschmittel', text: 'Versicherte dürfen sich durch den Konsum von Alkohol, Drogen oder anderen berauschenden Mitteln nicht in einen Zustand versetzen, durch den sie sich selbst oder andere gefährden können.' },
-            { title: '§ 5 ArbStättV – Nichtraucherschutz', text: 'Der Arbeitgeber hat die erforderlichen Maßnahmen zu treffen, damit die nichtrauchenden Beschäftigten wirksam vor den Gesundheitsgefahren durch Tabakrauch geschützt sind.' }
+            { title: '§ 5 ArbStättV – Nichtraucherschutz', text: 'Der Arbeitgeber hat die erforderlichen Maßnahmen zu treffen, damit die nicht rauchenden Beschäftigten in Arbeitsstätten wirksam vor den Gesundheitsgefahren durch Rauche und Dämpfe von Tabak- und Cannabisprodukten sowie elektronischen Zigaretten geschützt sind.' }
         ],
         tips: [
             'Ein freundliches „Nein danke" reicht — niemand darf dich drängen.',
@@ -3051,10 +3051,10 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Ein sachlich und zeitlich gegliederter Plan ist Pflicht!',
-        verdictDetail: 'Die Ausbildungsordnung (für jeden Beruf zentral festgelegt) sieht einen **Ausbildungsrahmenplan** vor (§ 5 Abs. 1 Nr. 4 BBiG). Daraus muss der Betrieb einen betrieblichen Ausbildungsplan ableiten und im Ausbildungsvertrag dokumentieren (§ 11 Abs. 1 Nr. 4 BBiG). Der Plan muss SACHLICH (welche Inhalte) und ZEITLICH (wann) gegliedert sein. Ohne Plan keine ordnungsgemäße Ausbildung → Mangel kann zur außerordentlichen Kündigung durch den Azubi führen (§ 22 BBiG).',
+        verdictDetail: 'Die Ausbildungsordnung (für jeden Beruf zentral festgelegt) sieht einen **Ausbildungsrahmenplan** vor (§ 5 Abs. 1 Nr. 4 BBiG). Daraus muss der Betrieb einen betrieblichen Ausbildungsplan ableiten und im Ausbildungsvertrag dokumentieren (§ 11 Abs. 1 Satz 2 Nr. 2 BBiG). Der Plan muss SACHLICH (welche Inhalte) und ZEITLICH (wann) gegliedert sein. Ohne Plan keine ordnungsgemäße Ausbildung → Mangel kann zur außerordentlichen Kündigung durch den Azubi führen (§ 22 BBiG).',
         laws: [
-            { title: '§ 5 Abs. 1 Nr. 4 BBiG – Ausbildungsordnung', text: 'Die Ausbildungsordnung hat festzulegen die sachliche und zeitliche Gliederung der Vermittlung der beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten (Ausbildungsrahmenplan).' },
-            { title: '§ 11 Abs. 1 Nr. 4 BBiG – Niederschrift Ausbildungsvertrag', text: 'Die Niederschrift muss enthalten: sachliche und zeitliche Gliederung der Berufsausbildung.' },
+            { title: '§ 5 Abs. 1 Nr. 4 BBiG – Ausbildungsordnung', text: 'Die Ausbildungsordnung hat festzulegen eine Anleitung zur sachlichen und zeitlichen Gliederung der Vermittlung der beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten (Ausbildungsrahmenplan).' },
+            { title: '§ 11 Abs. 1 Satz 2 Nr. 2 BBiG – Vertragsabfassung', text: 'In die Vertragsabfassung sind mindestens aufzunehmen: Art, sachliche und zeitliche Gliederung sowie Ziel der Berufsausbildung, insbesondere die Berufstätigkeit, für die ausgebildet werden soll.' },
             { title: '§ 14 Abs. 1 Nr. 1 BBiG – Pflichten', text: 'Ausbildende haben dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird, die zum Erreichen des Ausbildungsziels erforderlich ist, und die Berufsausbildung in einer durch ihren Zweck gebotenen Form planmäßig, zeitlich und sachlich gegliedert so durchzuführen, dass das Ausbildungsziel in der vorgesehenen Ausbildungszeit erreicht werden kann.' }
         ],
         tips: [
@@ -3067,7 +3067,7 @@ Mit freundlichen Grüßen
             subject: 'Anforderung des betrieblichen Ausbildungsplans',
             body: `Sehr geehrte/r [Name des Ausbilders],
 
-zur Sicherstellung einer strukturierten Ausbildung gemäß § 5, § 11 Abs. 1 Nr. 4 und § 14 Abs. 1 Nr. 1 BBiG bitte ich um schriftliche Übermittlung des betrieblichen Ausbildungsplans bzw. der sachlich-zeitlichen Gliederung meiner Ausbildung.
+zur Sicherstellung einer strukturierten Ausbildung gemäß § 5, § 11 Abs. 1 Satz 2 Nr. 2 und § 14 Abs. 1 Nr. 1 BBiG bitte ich um schriftliche Übermittlung des betrieblichen Ausbildungsplans bzw. der sachlich-zeitlichen Gliederung meiner Ausbildung.
 
 Ich bitte um Übermittlung bis [Datum + 4 Wochen].
 
@@ -3086,9 +3086,9 @@ Mit freundlichen Grüßen
         verdictShort: 'Ausbilder muss persönlich + fachlich + pädagogisch geeignet anwesend sein!',
         verdictDetail: 'Wer ausbildet, muss **persönlich und fachlich geeignet** sein (§ 28 BBiG); zur fachlichen Eignung gehören auch berufs- und arbeitspädagogische Kenntnisse, meist nachgewiesen über die Ausbildereignungsprüfung (AEVO, § 30 BBiG). Der Betrieb muss die Ausbildung selbst durchführen oder einen Ausbilder ausdrücklich beauftragen (§ 14 Abs. 1 Nr. 2 BBiG) — einer, der praktisch nie da ist, erfüllt das nicht. Die IHK/HWK überwacht die Eignung (§ 32 BBiG) und kann Mängel beanstanden; im Ernstfall kann die zuständige Landesbehörde das Ausbilden untersagen (§ 33 BBiG).',
         laws: [
-            { title: '§ 28 BBiG – Persönliche Eignung', text: 'Wer Auszubildende einstellt oder ausbildet, muss persönlich geeignet sein. Persönlich nicht geeignet ist insbesondere, wer Kinder und Jugendliche nicht beschäftigen darf.' },
-            { title: '§ 30 BBiG – Fachliche Eignung', text: 'Fachlich geeignet ist, wer die beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten sowie berufs- und arbeitspädagogische Fertigkeiten besitzt.' },
-            { title: '§ 32 BBiG – Untersagung', text: 'Die zuständige Stelle hat die Einstellung und Ausbildung von Auszubildenden zu untersagen, wenn die persönliche oder fachliche Eignung fehlt.' }
+            { title: '§ 28 Abs. 1, § 29 BBiG – Persönliche Eignung', text: 'Auszubildende darf nur einstellen, wer persönlich geeignet ist. Auszubildende darf nur ausbilden, wer persönlich und fachlich geeignet ist. Persönlich nicht geeignet ist insbesondere, wer Kinder und Jugendliche nicht beschäftigen darf oder wiederholt oder schwer gegen das BBiG verstoßen hat.' },
+            { title: '§ 30 BBiG – Fachliche Eignung', text: 'Fachlich geeignet ist, wer die beruflichen sowie die berufs- und arbeitspädagogischen Fertigkeiten, Kenntnisse und Fähigkeiten besitzt, die für die Vermittlung der Ausbildungsinhalte erforderlich sind.' },
+            { title: '§ 33 Abs. 2 BBiG – Untersagung', text: 'Die nach Landesrecht zuständige Behörde hat das Einstellen und Ausbilden zu untersagen, wenn die persönliche oder fachliche Eignung nicht oder nicht mehr vorliegt.' }
         ],
         tips: [
             'Erfasse Daten + Stunden, in denen kein Ausbilder verfügbar war.',
@@ -3121,7 +3121,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Verkürzung möglich — bei Antrag + Zustimmung der Kammer!',
         verdictDetail: 'Die Ausbildungszeit kann auf gemeinsamen Antrag von Azubi und Betrieb durch die zuständige Stelle (IHK/HWK) verkürzt werden, wenn zu erwarten ist, dass das Ausbildungsziel in der gekürzten Zeit erreicht wird (§ 8 Abs. 1 BBiG). Anrechnungsgründe: Abitur/Fachabitur, einschlägige Vorbildung, gute Leistung. Faustregel: bis zu 12 Monate Verkürzung üblich. Auch eine Verlängerung bei Bedarf möglich (§ 8 Abs. 2). Im Zweifel: vorzeitige Zulassung zur Prüfung (§ 45 Abs. 1 BBiG) prüfen.',
         laws: [
-            { title: '§ 8 Abs. 1 BBiG – Verkürzung', text: 'Auf gemeinsamen Antrag der Auszubildenden und Ausbildenden hat die zuständige Stelle die Ausbildungszeit zu kürzen, wenn zu erwarten ist, dass das Ausbildungsziel in der gekürzten Zeit erreicht wird.' },
+            { title: '§ 8 Abs. 1 BBiG – Verkürzung', text: 'Auf gemeinsamen Antrag der Auszubildenden und Ausbildenden hat die zuständige Stelle die Ausbildungsdauer zu kürzen, wenn zu erwarten ist, dass das Ausbildungsziel in der gekürzten Dauer erreicht wird.' },
             { title: '§ 45 Abs. 1 BBiG – Vorzeitige Zulassung zur Prüfung', text: 'Auszubildende können vor Ablauf ihrer Ausbildungszeit zur Abschlussprüfung zugelassen werden, wenn ihre Leistungen dies rechtfertigen.' }
         ],
         tips: [
@@ -3155,9 +3155,9 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Doch — ohne Niederschrift und Eintragung droht dir die Prüfungszulassung.',
-        verdictDetail: 'Der Betrieb muss den wesentlichen Inhalt des Ausbildungsvertrags **vor Beginn der Ausbildung schriftlich** niederlegen, unterschreiben und dir (bei Minderjährigen auch den Eltern) **aushändigen** (§ 11 BBiG). Dazu gehören u. a. Beruf, Beginn und Dauer, Ausbildungsplan, tägliche Ausbildungszeit, Probezeit, Vergütung und Urlaub. Außerdem muss er **unverzüglich die Eintragung** ins Verzeichnis der Ausbildungsverhältnisse bei der IHK/HWK **beantragen** (§ 36 BBiG). Das ist für dich entscheidend: Zur Abschlussprüfung wird nur zugelassen, wessen Ausbildungsverhältnis **eingetragen** ist — oder wer nachweist, dass die fehlende Eintragung nicht seine Schuld ist (§ 43 Abs. 1 Nr. 3 BBiG).',
+        verdictDetail: 'Der Betrieb muss den wesentlichen Inhalt des Ausbildungsvertrags **vor Beginn der Ausbildung in Textform** abfassen und dir (bei Minderjährigen auch den Eltern) **aushändigen** oder so übermitteln, dass du ihn speichern und ausdrucken kannst (§ 11 BBiG). Dazu gehören u. a. Beruf, Beginn und Dauer, Ausbildungsplan, tägliche Ausbildungszeit, Probezeit, Vergütung und Urlaub. Außerdem muss er **unverzüglich die Eintragung** ins Verzeichnis der Ausbildungsverhältnisse bei der IHK/HWK **beantragen** (§ 36 BBiG). Das ist für dich entscheidend: Zur Abschlussprüfung wird nur zugelassen, wessen Ausbildungsverhältnis **eingetragen** ist — oder wer nachweist, dass die fehlende Eintragung nicht seine Schuld ist (§ 43 Abs. 1 Nr. 3 BBiG).',
         laws: [
-            { title: '§ 11 Abs. 1 BBiG – Niederschrift', text: 'Ausbildende haben unverzüglich nach Abschluss des Berufsausbildungsvertrages, spätestens vor Beginn der Berufsausbildung, den wesentlichen Inhalt schriftlich niederzulegen.' },
+            { title: '§ 11 Abs. 1 BBiG – Vertragsabfassung', text: 'Ausbildende haben unverzüglich nach Abschluss des Berufsausbildungsvertrages, spätestens vor Beginn der Berufsausbildung, den wesentlichen Inhalt des Vertrages in Textform abzufassen.' },
             { title: '§ 36 Abs. 1 BBiG – Eintragung', text: 'Ausbildende haben unverzüglich nach Abschluss des Berufsausbildungsvertrages die Eintragung in das Verzeichnis der Berufsausbildungsverhältnisse zu beantragen.' },
             { title: '§ 43 Abs. 1 Nr. 3 BBiG – Zulassung', text: 'Zur Abschlussprüfung ist zuzulassen, wessen Berufsausbildungsverhältnis eingetragen oder aus einem nicht von ihm zu vertretenden Grund nicht eingetragen ist.' }
         ],
@@ -3173,7 +3173,7 @@ Mit freundlichen Grüßen
 
 seit dem [Datum] befinde ich mich in der Ausbildung zum/zur [Beruf]. Einen schriftlichen Ausbildungsvertrag habe ich bisher nicht erhalten.
 
-Nach § 11 BBiG ist der wesentliche Vertragsinhalt vor Beginn der Ausbildung schriftlich niederzulegen und auszuhändigen; nach § 36 BBiG ist die Eintragung bei der [IHK/HWK] zu beantragen. Ich bitte um Übergabe des Vertrags und um kurze Bestätigung der Eintragung bis [Datum].
+Nach § 11 BBiG ist der wesentliche Vertragsinhalt vor Beginn der Ausbildung in Textform abzufassen und auszuhändigen; nach § 36 BBiG ist die Eintragung bei der [IHK/HWK] zu beantragen. Ich bitte um Übergabe des Vertrags und um kurze Bestätigung der Eintragung bis [Datum].
 
 Mit freundlichen Grüßen
 [Dein Name]`
@@ -3192,7 +3192,7 @@ Mit freundlichen Grüßen
         laws: [
             { title: '§ 7a Abs. 1 BBiG – Teilzeit', text: 'Die Berufsausbildung kann in Teilzeit durchgeführt werden. Im Berufsausbildungsvertrag ist dafür die Verkürzung der täglichen oder wöchentlichen Ausbildungszeit zu vereinbaren; sie darf nicht mehr als 50 Prozent betragen.' },
             { title: '§ 7a Abs. 2 BBiG – Dauer', text: 'Die Dauer der Teilzeitberufsausbildung verlängert sich entsprechend, höchstens jedoch bis zum Eineinhalbfachen der Dauer, die in der Ausbildungsordnung festgelegt ist.' },
-            { title: '§ 17 Abs. 5 BBiG – Vergütung', text: 'Bei einer Teilzeitberufsausbildung kann eine angemessene Verringerung der Vergütung vorgenommen werden; sie darf nicht stärker sein als die Verringerung der Ausbildungszeit.' }
+            { title: '§ 17 Abs. 5 BBiG – Vergütung', text: 'Bei einer Teilzeitberufsausbildung kann eine nach den Absätzen 2 bis 4 zu gewährende Vergütung unterschritten werden. Die Angemessenheit der Vergütung ist jedoch ausgeschlossen, wenn die prozentuale Kürzung der Vergütung höher ist als die prozentuale Kürzung der täglichen oder der wöchentlichen Arbeitszeit.' }
         ],
         tips: [
             'Sprich den Wunsch früh an — am besten schon vor Vertragsschluss.',
@@ -3232,7 +3232,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Auf deinen Antrag kann die Kammer verlängern — der Betrieb wird nur angehört.',
         verdictDetail: 'In Ausnahmefällen **verlängert die Kammer** die Ausbildungszeit **auf deinen Antrag**, wenn das nötig ist, um das Ausbildungsziel zu erreichen (§ 8 Abs. 2 BBiG). Typische Gründe sind **längere Krankheit**, Schwangerschaft, erhebliche Ausbildungsmängel im Betrieb oder Lernschwierigkeiten. Der Betrieb wird **angehört**, muss aber nicht zustimmen. Davon zu unterscheiden: Fällst du durch die Abschlussprüfung, verlängert sich das Ausbildungsverhältnis auf dein **Verlangen** automatisch bis zur nächsten Wiederholungsprüfung, höchstens um ein Jahr (§ 21 Abs. 3 BBiG).',
         laws: [
-            { title: '§ 8 Abs. 2 BBiG – Verlängerung', text: 'In Ausnahmefällen kann die zuständige Stelle auf Antrag Auszubildender die Ausbildungszeit verlängern, wenn die Verlängerung erforderlich ist, um das Ausbildungsziel zu erreichen. Vor der Entscheidung sind die Ausbildenden zu hören.' },
+            { title: '§ 8 Abs. 2 BBiG – Verlängerung', text: 'In Ausnahmefällen kann die zuständige Stelle auf Antrag Auszubildender die Ausbildungsdauer verlängern, wenn die Verlängerung erforderlich ist, um das Ausbildungsziel zu erreichen. Vor der Entscheidung über die Verlängerung sind die Ausbildenden zu hören.' },
             { title: '§ 21 Abs. 3 BBiG – Nicht bestanden', text: 'Bestehen Auszubildende die Abschlussprüfung nicht, so verlängert sich das Berufsausbildungsverhältnis auf ihr Verlangen bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr.' }
         ],
         tips: [
@@ -3257,15 +3257,15 @@ Mit freundlichen Grüßen
         verdictShort: 'Du darfst BR/JAV WÄHREND der Arbeitszeit aufsuchen — ohne Lohnabzug!',
         verdictDetail: 'Jeder Beschäftigte (auch Azubi) darf den Betriebsrat / die JAV während der Arbeitszeit ohne Minderung des Lohns aufsuchen (§ 39 Abs. 3 BetrVG). Anliegen können sein: Beschwerde, Beratung, Konflikt mit AG. Die Sprechstunden sind im Betrieb zu organisieren. JAV-Mitglieder selbst werden für ihre Tätigkeit freigestellt (§ 65 BetrVG i.V.m. § 37 BetrVG).',
         laws: [
-            { title: '§ 39 Abs. 3 BetrVG – Sprechstunden des Betriebsrats', text: 'Jeder Arbeitnehmer hat das Recht, während der Sprechstunden den Betriebsrat aufzusuchen.' },
-            { title: '§ 39 Abs. 2 BetrVG – Versäumnis von Arbeitszeit', text: 'Versäumnis von Arbeitszeit, das zur Wahrnehmung von Sprechstunden des Betriebsrats erforderlich ist, ist nicht zu einer Lohnminderung berechtigt.' },
-            { title: '§ 65 BetrVG – Stellung der JAV', text: 'Die Vorschriften über den Betriebsrat finden auf die JAV sinngemäße Anwendung.' }
+            { title: '§ 39 Abs. 1 BetrVG – Sprechstunden des Betriebsrats', text: 'Der Betriebsrat kann während der Arbeitszeit Sprechstunden einrichten.' },
+            { title: '§ 39 Abs. 3 BetrVG – Versäumnis von Arbeitszeit', text: 'Versäumnis von Arbeitszeit, die zum Besuch der Sprechstunden oder durch sonstige Inanspruchnahme des Betriebsrats erforderlich ist, berechtigt den Arbeitgeber nicht zur Minderung des Arbeitsentgelts des Arbeitnehmers.' },
+            { title: '§ 65 Abs. 1 BetrVG – Geschäftsführung der JAV', text: 'Für die Jugend- und Auszubildendenvertretung gelten unter anderem die §§ 37, 40 und 41 BetrVG entsprechend.' }
         ],
         tips: [
             'Termin BR/JAV-Sprechstunde notieren — als Beweis der erfassten Arbeitszeit.',
             'Auch JAV-Sitzungen / Schulungen sind bezahlte Freistellungszeit (§ 65 i.V.m. § 37 BetrVG).',
             'Anliegen kann auch außerhalb der Sprechstunde dringend nachgegangen werden (§ 39 Abs. 3).',
-            'Kein Betriebsrat? Du hast Wahl-Initiativrecht (§ 17a BetrVG).'
+            'Kein Betriebsrat? Du hast Wahl-Initiativrecht (§ 17 Abs. 3 BetrVG).'
         ],
         email: {
             subject: 'JAV / Betriebsrat-Sprechstunde — Freistellung',
@@ -3273,7 +3273,7 @@ Mit freundlichen Grüßen
 
 am [Datum] werde ich die Sprechstunde des Betriebsrats / der JAV in Anspruch nehmen (ca. [Zeit von - bis]).
 
-Nach § 39 Abs. 2 BetrVG ist diese Zeit als Arbeitszeit zu werten und führt nicht zu einer Vergütungsminderung.
+Nach § 39 Abs. 3 BetrVG ist diese Zeit als Arbeitszeit zu werten und führt nicht zu einer Vergütungsminderung.
 
 Mit freundlichen Grüßen
 [Dein Name]`
@@ -3288,23 +3288,23 @@ Mit freundlichen Grüßen
         severity: 2,
         verdict: 'ja',
         verdictShort: 'JAV-Wahl ist Pflicht ab 5 wahlberechtigten Jugendlichen/Azubis!',
-        verdictDetail: 'Eine **Jugend- und Auszubildendenvertretung (JAV)** wird gewählt, wenn im Betrieb mindestens 5 Beschäftigte unter 18 Jahren **oder** zur Berufsausbildung Beschäftigte unter 25 Jahren arbeiten (§ 60 BetrVG). **Voraussetzung:** Es gibt einen Betriebsrat. Wahlberechtigt sind Beschäftigte unter 18 und alle Azubis, wählbar sind Beschäftigte unter 25 und — seit 2021 — **alle Azubis unabhängig vom Alter** (§ 61 BetrVG). Die Amtszeit beträgt 2 Jahre.',
+        verdictDetail: 'Eine **Jugend- und Auszubildendenvertretung (JAV)** wird gewählt, wenn im Betrieb mindestens 5 Beschäftigte unter 18 Jahren **oder** zur Berufsausbildung Beschäftigte (ohne Altersgrenze) arbeiten (§ 60 BetrVG). **Voraussetzung:** Es gibt einen Betriebsrat. Wahlberechtigt sind Beschäftigte unter 18 und alle Azubis, wählbar sind Beschäftigte unter 25 und — seit 2021 — **alle Azubis unabhängig vom Alter** (§ 61 BetrVG). Die Amtszeit beträgt 2 Jahre.',
         laws: [
-            { title: '§ 60 BetrVG – Errichtung und Aufgabe', text: 'In Betrieben mit in der Regel mindestens fünf Arbeitnehmern, die das 18. Lebensjahr noch nicht vollendet haben oder die zu ihrer Berufsausbildung beschäftigt sind, werden JAV gebildet.' },
-            { title: '§ 61 BetrVG – Wahlberechtigung und Wählbarkeit', text: 'Wahlberechtigt sind alle Arbeitnehmer des Betriebs, die das 18. Lebensjahr noch nicht vollendet haben, sowie die Arbeitnehmer, die zu ihrer Berufsausbildung beschäftigt sind und das 25. Lebensjahr noch nicht vollendet haben.' },
+            { title: '§ 60 BetrVG – Errichtung und Aufgabe', text: 'In Betrieben mit in der Regel mindestens fünf Arbeitnehmern, die das 18. Lebensjahr noch nicht vollendet haben oder die zu ihrer Berufsausbildung beschäftigt sind, werden Jugend- und Auszubildendenvertretungen gewählt.' },
+            { title: '§ 61 BetrVG – Wahlberechtigung und Wählbarkeit', text: 'Wahlberechtigt sind alle in § 60 Abs. 1 genannten Arbeitnehmer des Betriebs. Wählbar sind alle Arbeitnehmer des Betriebs, die das 25. Lebensjahr noch nicht vollendet haben oder die zu ihrer Berufsausbildung beschäftigt sind.' },
             { title: '§ 70 BetrVG – Aufgaben der JAV', text: 'Die JAV hat insbesondere Maßnahmen zu beantragen, die den jugendlichen Arbeitnehmern und den zu ihrer Berufsausbildung Beschäftigten dienen.' }
         ],
         tips: [
-            'Kein BR + > 5 Azubis: Erst BR-Wahl initiieren (§ 17a BetrVG), dann JAV.',
+            'Kein BR + > 5 Azubis: Erst BR-Wahl initiieren (§ 17 BetrVG), dann JAV.',
             'Wahlinitiative kann von DREI wahlberechtigten Azubis ausgehen.',
-            'Wahlperiode 2 Jahre — Termine immer Q1 (typisch März/April).',
+            'Wahlperiode 2 Jahre — Die regelmäßigen Wahlen finden alle zwei Jahre vom 1. Oktober bis 30. November statt (§ 64 Abs. 1 BetrVG).',
             'JAV hat starke Mitspracherechte bei Übernahme, Schulungen, Beschwerden.'
         ],
         email: {
             subject: 'JAV-Wahl im Betrieb',
             body: `Sehr geehrte Beschäftigte des Betriebsrats,
 
-als Azubi im Betrieb möchte ich die Wahl einer Jugend- und Auszubildendenvertretung (§ 60 BetrVG) anregen. Nach unserer Einschätzung sind die Voraussetzungen (mindestens 5 wahlberechtigte Beschäftigte unter 25 / 18 J.) erfüllt.
+als Azubi im Betrieb möchte ich die Wahl einer Jugend- und Auszubildendenvertretung (§ 60 BetrVG) anregen. Nach unserer Einschätzung sind die Voraussetzungen (mindestens 5 wahlberechtigte Beschäftigte unter 18 Jahren oder in Berufsausbildung) erfüllt.
 
 Ich bitte um Information über die nächsten Schritte zur Wahlvorbereitung.
 
@@ -3321,17 +3321,17 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Heimliche Überwachung ist verboten — Betriebsrat muss zustimmen!',
-        verdictDetail: 'Der Einsatz von technischen Einrichtungen zur Verhaltens- oder Leistungskontrolle (Kameras, Keylogger, GPS, Email-Auswertung) bedarf der Zustimmung des Betriebsrats (§ 87 Abs. 1 Nr. 6 BetrVG). Datenverarbeitung von Beschäftigten ist nur erlaubt, soweit erforderlich und mit Information (§ 26 BDSG). Heimliche Überwachung ist nahezu immer rechtswidrig — Beweise daraus unverwertbar, Schmerzensgeld möglich (BAG 27.07.2017 – 2 AZR 681/16).',
+        verdictDetail: 'Der Einsatz von technischen Einrichtungen zur Verhaltens- oder Leistungskontrolle (Kameras, Keylogger, GPS, Email-Auswertung) bedarf der Zustimmung des Betriebsrats (§ 87 Abs. 1 Nr. 6 BetrVG). Datenverarbeitung von Beschäftigten ist nur erlaubt, soweit erforderlich und mit Information (§ 26 BDSG). Heimliche Überwachung ist meist rechtswidrig. Erkenntnisse daraus können vor Gericht unverwertbar sein (so beim heimlichen Keylogger: BAG 27.07.2017 – 2 AZR 681/16), ein Verwertungsverbot gibt es aber nicht in jedem Fall; Schmerzensgeld kommt in Betracht.',
         laws: [
             { title: '§ 26 BDSG – Datenverarbeitung Beschäftigte', text: 'Personenbezogene Daten von Beschäftigten dürfen für Zwecke des Beschäftigungsverhältnisses verarbeitet werden, wenn dies für die Durchführung des Beschäftigungsverhältnisses erforderlich ist.' },
             { title: '§ 87 Abs. 1 Nr. 6 BetrVG – Mitbestimmung Überwachung', text: 'Der Betriebsrat hat mitzubestimmen über die Einführung und Anwendung von technischen Einrichtungen, die dazu bestimmt sind, das Verhalten oder die Leistung der Arbeitnehmer zu überwachen.' },
-            { title: 'BAG 27.07.2017 – 2 AZR 681/16', text: 'Heimlich erstellte Aufzeichnungen über das Verhalten von Arbeitnehmern sind im Kündigungsschutzprozess unverwertbar.' }
+            { title: 'BAG 27.07.2017 – 2 AZR 681/16', text: 'Erkenntnisse aus dem heimlichen Einsatz eines Keyloggers sind im Kündigungsschutzprozess unverwertbar.' }
         ],
         tips: [
             'Frage nach: Welche Daten werden gesammelt? Wo gespeichert? Wer hat Zugriff?',
             'Datenschutzbeauftragten im Unternehmen anrufen — kostenfrei für Beschäftigte.',
             'Bei Verstößen: Datenschutz-Aufsichtsbehörde des Bundeslandes informieren (kostenfrei).',
-            'Heimliche Überwachung → Schmerzensgeld realistisch (typisch 2.000–8.000 €).'
+            'Heimliche Überwachung → Schmerzensgeld kann in Betracht kommen; die Höhe hängt vom Einzelfall ab.'
         ],
         email: {
             subject: 'Auskunft gem. Art. 15 DSGVO',
@@ -3383,9 +3383,9 @@ Mit freundlichen Grüßen
         verdictShort: 'Kleidung: oft ja. Eingriffe in dein Aussehen außerhalb der Arbeit: kaum.',
         verdictDetail: 'Der Betrieb darf Vorgaben zum Erscheinungsbild machen, wenn es dafür einen **sachlichen Grund** gibt: Sicherheit (keine Ringe an Maschinen), Hygiene (Haare zusammenbinden in der Küche), Kundenkontakt (einheitliche Kleidung). Das Abdecken von Tattoos während der Arbeit kann im Kundenkontakt verlangt werden. Je stärker eine Vorgabe in dein **Persönlichkeitsrecht** eingreift und über die Arbeitszeit hinauswirkt — etwa Haare abschneiden oder ein Tattoo entfernen —, desto gewichtiger muss der Grund sein; das ist nur selten zulässig. Vorgaben dürfen nicht diskriminieren, z. B. wegen Religion (AGG). Mit Betriebsrat ist eine Kleiderordnung mitbestimmungspflichtig.',
         laws: [
-            { title: '§ 106 GewO – Weisungsrecht', text: 'Weisungen zu Ordnung und Verhalten müssen billigem Ermessen entsprechen, also die Interessen beider Seiten abwägen.' },
-            { title: 'Art. 2 Abs. 1 GG – Persönlichkeitsrecht', text: 'Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit; dazu gehört auch das äußere Erscheinungsbild.' },
-            { title: '§ 1 AGG – Benachteiligungsverbot', text: 'Benachteiligungen wegen Religion, Weltanschauung, Herkunft oder Geschlecht sind verboten — auch über Kleiderregeln.' }
+            { title: '§ 106 GewO – Weisungsrecht', text: 'Der Arbeitgeber kann Inhalt, Ort und Zeit der Arbeitsleistung nach billigem Ermessen näher bestimmen, soweit diese Arbeitsbedingungen nicht durch den Arbeitsvertrag, Bestimmungen einer Betriebsvereinbarung, eines anwendbaren Tarifvertrages oder gesetzliche Vorschriften festgelegt sind. Dies gilt auch hinsichtlich der Ordnung und des Verhaltens der Arbeitnehmer im Betrieb.' },
+            { title: 'Art. 2 Abs. 1 GG – Persönlichkeitsrecht', text: 'Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit, soweit er nicht die Rechte anderer verletzt und nicht gegen die verfassungsmäßige Ordnung oder das Sittengesetz verstößt.' },
+            { title: '§ 7 Abs. 1 AGG – Benachteiligungsverbot', text: 'Beschäftigte dürfen nicht wegen eines in § 1 genannten Grundes (Rasse, ethnische Herkunft, Geschlecht, Religion, Weltanschauung, Behinderung, Alter, sexuelle Identität) benachteiligt werden.' }
         ],
         tips: [
             'Frag nach dem Grund der Vorgabe — Sicherheit und Hygiene sind meist berechtigt.',
@@ -3490,7 +3490,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Doch — wenn es um eure Ausbildungsbedingungen geht und die Gewerkschaft aufruft.',
         verdictDetail: 'Azubis dürfen sich an **Streiks** beteiligen, wenn die Gewerkschaft dazu aufruft und der Streik **auch ihre Ausbildungsbedingungen** betrifft, etwa weil im Tarifvertrag die Ausbildungsvergütung verhandelt wird. Das Bundesarbeitsgericht hat das für **kurze Warnstreiks** ausdrücklich anerkannt. Während des Streiks gibt es **keine Vergütung**; Gewerkschaftsmitglieder bekommen meist **Streikgeld**. Wegen der Teilnahme an einem rechtmäßigen Streik darf dir **nicht gekündigt** oder abgemahnt werden. Ein **„wilder" Streik** ohne Gewerkschaftsaufruf ist dagegen nicht geschützt, und die **Berufsschule** bleibt auch an Streiktagen Pflicht.',
         laws: [
-            { title: 'Art. 9 Abs. 3 GG – Koalitionsfreiheit', text: 'Die Koalitionsfreiheit schützt auch die Betätigung der Gewerkschaften, einschließlich des Arbeitskampfs.' },
+            { title: 'Art. 9 Abs. 3 GG – Koalitionsfreiheit', text: 'Das Recht, zur Wahrung und Förderung der Arbeits- und Wirtschaftsbedingungen Vereinigungen zu bilden, ist für jedermann und für alle Berufe gewährleistet. (Dass das auch den Arbeitskampf umfasst, folgt aus der Rechtsprechung des Bundesverfassungsgerichts.)' },
             { title: 'Rechtsprechung des Bundesarbeitsgerichts', text: 'Auszubildende dürfen sich an kurzen, zeitlich begrenzten Warnstreiks beteiligen, wenn die Gewerkschaft auch über ihre Ausbildungsvergütung verhandelt.' }
         ],
         tips: [
@@ -3623,7 +3623,7 @@ Mit freundlichen Grüßen
             { title: '§ 14 Abs. 1 BBiG – Berufsausbildung (Pflichten der Ausbildenden)', text: 'Ausbildende haben dafür zu sorgen, dass den Auszubildenden die berufliche Handlungsfähigkeit vermittelt wird und die Berufsausbildung planmäßig, zeitlich und sachlich gegliedert so durchgeführt wird, dass das Ausbildungsziel in der vorgesehenen Ausbildungszeit erreicht werden kann; selbst auszubilden oder einen Ausbilder ausdrücklich damit zu beauftragen; den Auszubildenden kostenlos die Ausbildungsmittel, insbesondere Werkzeuge, Werkstoffe und Fachliteratur, zur Verfügung zu stellen, die zur Berufsausbildung und zum Ablegen von Zwischen- und Abschlussprüfungen erforderlich sind; Auszubildende zum Besuch der Berufsschule anzuhalten; dafür zu sorgen, dass Auszubildende charakterlich gefördert sowie sittlich und körperlich nicht gefährdet werden.' },
             { title: '§ 14 Abs. 2 BBiG – Ausbildungsnachweis', text: 'Ausbildende haben Auszubildende zum Führen der Ausbildungsnachweise anzuhalten und diese regelmäßig durchzusehen. Den Auszubildenden ist Gelegenheit zu geben, den Ausbildungsnachweis am Arbeitsplatz zu führen.' },
             { title: '§ 14 Abs. 3 BBiG – Aufgaben', text: 'Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und ihren körperlichen Kräften angemessen sind.' },
-            { title: '§ 15 BBiG – Freistellung', text: 'Ausbildende haben Auszubildende für die Teilnahme am Berufsschulunterricht und an Prüfungen freizustellen, ebenso an dem Arbeitstag, der der schriftlichen Abschlussprüfung unmittelbar vorangeht. Vor einem vor 9 Uhr beginnenden Berufsschulunterricht dürfen sie Auszubildende nicht beschäftigen. Die Zeit der Freistellung wird auf die Ausbildungszeit angerechnet.' },
+            { title: '§ 15 BBiG – Freistellung', text: 'Ausbildende dürfen Auszubildende vor einem vor 9 Uhr beginnenden Berufsschulunterricht nicht beschäftigen. Sie haben Auszubildende freizustellen 1. für die Teilnahme am Berufsschulunterricht, 2. an einem Berufsschultag mit mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten, einmal in der Woche, 3. in Berufsschulwochen mit einem planmäßigen Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen, 4. für die Teilnahme an Prüfungen und Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte und 5. an dem Arbeitstag, der der schriftlichen Abschlussprüfung unmittelbar vorangeht. Die Freistellungszeiten werden nach Absatz 2 auf die Ausbildungszeit angerechnet.' },
             { title: '§ 16 Abs. 1 BBiG – Zeugnis', text: 'Ausbildende haben den Auszubildenden bei Beendigung des Berufsausbildungsverhältnisses ein schriftliches Zeugnis auszustellen.' },
             { title: '§ 17 Abs. 1 BBiG – Vergütungsanspruch', text: 'Ausbildende haben den Auszubildenden eine angemessene Vergütung zu gewähren.' },
             { title: '§ 19 Abs. 1 BBiG – Fortzahlung der Vergütung', text: 'Auszubildenden ist die Vergütung auch zu zahlen für die Zeit der Freistellung nach § 15 sowie bis zur Dauer von sechs Wochen, wenn sie sich für die Berufsausbildung bereithalten, diese aber ausfällt, oder wenn sie aus einem sonstigen, in ihrer Person liegenden Grund unverschuldet verhindert sind, ihre Pflichten aus dem Berufsausbildungsverhältnis zu erfüllen.' }
@@ -3663,7 +3663,7 @@ Mit freundlichen Grüßen
             { title: '§ 22 Abs. 1 BBiG – Probezeit', text: 'Während der Probezeit kann das Berufsausbildungsverhältnis jederzeit ohne Einhalten einer Kündigungsfrist gekündigt werden.' },
             { title: '§ 22 Abs. 2 BBiG – Nach der Probezeit', text: 'Nach der Probezeit kann das Berufsausbildungsverhältnis nur gekündigt werden 1. aus einem wichtigen Grund ohne Einhalten einer Kündigungsfrist, 2. von Auszubildenden mit einer Kündigungsfrist von vier Wochen, wenn sie die Berufsausbildung aufgeben oder sich für eine andere Berufstätigkeit ausbilden lassen wollen.' },
             { title: '§ 22 Abs. 3 und 4 BBiG – Form und Frist', text: 'Die Kündigung muss schriftlich und in den Fällen des Absatzes 2 unter Angabe der Kündigungsgründe erfolgen; die elektronische Form ist ausgeschlossen. Eine Kündigung aus wichtigem Grund ist unwirksam, wenn die ihr zugrunde liegenden Tatsachen dem zur Kündigung Berechtigten länger als zwei Wochen bekannt sind.' },
-            { title: '§ 111 Abs. 2 ArbGG – Schlichtungsausschuss', text: 'In Streitigkeiten aus einem bestehenden Berufsausbildungsverhältnis kann die Anrufung des Arbeitsgerichts erst dann erfolgen, wenn vorher der Ausschuss zur Behandlung der Streitigkeit angerufen worden ist.' },
+            { title: '§ 111 Abs. 2 ArbGG – Schlichtungsausschuss', text: 'Wird der vom Ausschuss gefällte Spruch nicht innerhalb einer Woche von beiden Parteien anerkannt, so kann binnen zwei Wochen nach ergangenem Spruch Klage beim zuständigen Arbeitsgericht erhoben werden. Der Klage muß in allen Fällen die Verhandlung vor dem Ausschuß vorangegangen sein.' },
             { title: '§ 17 Abs. 1 MuSchG – Schwangerschaft', text: 'Die Kündigung gegenüber einer Frau ist unzulässig während ihrer Schwangerschaft und bis zum Ende von vier Monaten nach der Entbindung, wenn dem Arbeitgeber die Schwangerschaft bekannt ist oder innerhalb von zwei Wochen mitgeteilt wird.' },
             { title: '§ 168 SGB IX – Schwerbehinderung', text: 'Die Kündigung des Arbeitsverhältnisses eines schwerbehinderten Menschen durch den Arbeitgeber bedarf der vorherigen Zustimmung des Integrationsamtes.' },
             { title: '§ 15 Abs. 1 KSchG – JAV und Betriebsrat', text: 'Die Kündigung eines Mitglieds eines Betriebsrats oder einer Jugend- und Auszubildendenvertretung ist unzulässig, es sei denn, es liegen Tatsachen vor, die zur Kündigung aus wichtigem Grund berechtigen, und die nach § 103 BetrVG erforderliche Zustimmung liegt vor oder ist gerichtlich ersetzt. Nach Ende der Amtszeit besteht der Schutz ein Jahr weiter.' },
@@ -3705,7 +3705,7 @@ Mit freundlichen Grüßen
         severity: 2,
         verdict: 'nein',
         verdictShort: 'Falsch: Bis zum 18. Geburtstag gilt es immer, im Betrieb wie in der Ausbildung.',
-        verdictDetail: '**Wen es schützt:** alle, die **noch nicht 18** sind und in einer Berufsausbildung, als Arbeitnehmer oder in einem ähnlichen Verhältnis wie einem Praktikum arbeiten (§ 1 JArbSchG). Für Azubis gilt es **zusätzlich** zum Berufsbildungsgesetz (§ 15 Abs. 3 BBiG). Mit dem 18. Geburtstag wechselst du ins Arbeitszeitgesetz. **Arbeitszeit:** höchstens **8 Stunden am Tag und 40 in der Woche** (§ 8). Sind an einzelnen Tagen weniger als 8 Stunden geplant, sind an den übrigen Tagen derselben Woche 8,5 Stunden erlaubt. Die Schichtzeit samt Pausen darf **10 Stunden** nicht überschreiten, im Gaststättengewerbe, in der Landwirtschaft und auf Bau- und Montagestellen 11 (§ 12). **Pausen:** 30 Minuten bei mehr als 4,5 bis 6 Stunden Arbeit, **60 Minuten** bei mehr als 6 Stunden. Sie müssen im Voraus feststehen, mindestens 15 Minuten dauern, frühestens eine Stunde nach Beginn und spätestens eine Stunde vor Ende liegen, und länger als 4,5 Stunden am Stück darfst du nicht ohne Pause arbeiten (§ 11). **Zwischen zwei Arbeitstagen** müssen **12 Stunden Freizeit** liegen (§ 13). Beschäftigt werden darfst du nur **zwischen 6 und 20 Uhr** (§ 14), mit Ausnahmen für über 16-Jährige, etwa in Gaststätten bis 22 Uhr oder in Bäckereien ab 5 Uhr. Es gilt die **Fünf-Tage-Woche** (§ 15); **Samstag, Sonntag und Feiertage** sind grundsätzlich frei, außer in den im Gesetz genannten Branchen (§§ 16 bis 18). **Berufsschule:** Vor einem Unterricht, der vor 9 Uhr beginnt, darfst du nicht arbeiten. Ein Schultag mit mehr als fünf Stunden zu je 45 Minuten, einmal pro Woche, und eine Blockwoche mit mindestens 25 Stunden an fünf Tagen sind arbeitsfrei. Die Schulzeit zählt als Arbeitszeit, ohne Lohnabzug (§ 9). **Urlaub:** mindestens **30 Werktage**, wenn du zu Beginn des Kalenderjahres noch nicht 16 bist, **27**, wenn du noch nicht 17 bist, **25**, wenn du noch nicht 18 bist (§ 19). Werktage zählen Montag bis Samstag, bei einer Fünf-Tage-Woche rechnest du also mal fünf Sechstel. **Gesundheit:** Vor dem Start brauchst du die ärztliche **Erstuntersuchung** (nicht älter als 14 Monate, § 32) und nach einem Jahr die **Nachuntersuchung** (§ 33). Du bist dafür bezahlt freizustellen (§ 43), und das Land trägt die Kosten (§ 44). Dazu kommen Verbote für gefährliche Arbeiten (§ 22), Akkord (§ 23) sowie Alkohol und Tabak (§ 31), und eine Unterweisung mindestens halbjährlich (§ 29). **Abweichungen** gibt es nur über einen **Tarifvertrag** (§ 21a) oder in echten Notfällen (§ 21): Dann sind bis zu 9 Stunden am Tag und 44 in der Woche möglich, im Schnitt aber nur 40 über zwei Monate. Wer dagegen verstößt, begeht eine Ordnungswidrigkeit (§ 58). Zuständig ist die Aufsichtsbehörde deines Landes, meist Gewerbeaufsicht oder Arbeitsschutzamt (§ 51).',
+        verdictDetail: '**Wen es schützt:** alle, die **noch nicht 18** sind und in einer Berufsausbildung, als Arbeitnehmer oder in einem ähnlichen Verhältnis wie einem Praktikum arbeiten (§ 1 JArbSchG). Für Azubis gilt es **zusätzlich** zum Berufsbildungsgesetz (§ 15 Abs. 3 BBiG). Mit dem 18. Geburtstag wechselst du ins Arbeitszeitgesetz. **Arbeitszeit:** höchstens **8 Stunden am Tag und 40 in der Woche** (§ 8). Sind an einzelnen Tagen weniger als 8 Stunden geplant, sind an den übrigen Tagen derselben Woche 8,5 Stunden erlaubt. Die Schichtzeit samt Pausen darf **10 Stunden** nicht überschreiten, im Gaststättengewerbe, in der Landwirtschaft und auf Bau- und Montagestellen 11 (§ 12). **Pausen:** 30 Minuten bei mehr als 4,5 bis 6 Stunden Arbeit, **60 Minuten** bei mehr als 6 Stunden. Sie müssen im Voraus feststehen, mindestens 15 Minuten dauern, frühestens eine Stunde nach Beginn und spätestens eine Stunde vor Ende liegen, und länger als 4,5 Stunden am Stück darfst du nicht ohne Pause arbeiten (§ 11). **Zwischen zwei Arbeitstagen** müssen **12 Stunden Freizeit** liegen (§ 13). Beschäftigt werden darfst du nur **zwischen 6 und 20 Uhr** (§ 14), mit Ausnahmen für über 16-Jährige, etwa in Gaststätten bis 22 Uhr oder in Bäckereien ab 5 Uhr. Es gilt die **Fünf-Tage-Woche** (§ 15); **Samstag, Sonntag und Feiertage** sind grundsätzlich frei, außer in den im Gesetz genannten Branchen (§§ 16 bis 18). **Berufsschule:** Vor einem Unterricht, der vor 9 Uhr beginnt, darfst du nicht arbeiten. Ein Schultag mit mehr als fünf Stunden zu je 45 Minuten, einmal pro Woche, und eine Blockwoche mit mindestens 25 Stunden an fünf Tagen sind arbeitsfrei. Die Schulzeit zählt als Arbeitszeit, ohne Lohnabzug (§ 9). **Urlaub:** mindestens **30 Werktage**, wenn du zu Beginn des Kalenderjahres noch nicht 16 bist, **27**, wenn du noch nicht 17 bist, **25**, wenn du noch nicht 18 bist (§ 19). Werktage zählen Montag bis Samstag, bei einer Fünf-Tage-Woche rechnest du also mal fünf Sechstel. **Gesundheit:** Vor dem Start brauchst du die ärztliche **Erstuntersuchung** (nicht älter als 14 Monate, § 32) und nach einem Jahr die **Nachuntersuchung** (§ 33). Du bist dafür bezahlt freizustellen (§ 43), und das Land trägt die Kosten (§ 44). Dazu kommen Verbote für gefährliche Arbeiten (§ 22), Akkord (§ 23) sowie Alkohol und Tabak (§ 31), und eine Unterweisung mindestens halbjährlich (§ 29). **Abweichungen** gibt es nur über einen **Tarifvertrag** (§ 21a): Dann sind bis zu 9 Stunden am Tag und 44 in der Woche möglich, im Schnitt aber nur 40 über zwei Monate. In echten Notfällen (§ 21) gelten die Arbeitszeitgrenzen für vorübergehende, unaufschiebbare Arbeiten nicht, soweit keine Erwachsenen zur Verfügung stehen; die Mehrarbeit ist innerhalb von drei Wochen auszugleichen. Wer dagegen verstößt, begeht eine Ordnungswidrigkeit (§ 58). Zuständig ist die Aufsichtsbehörde deines Landes, meist Gewerbeaufsicht oder Arbeitsschutzamt (§ 51).',
         laws: [
             { title: '§ 1 Abs. 1 JArbSchG – Wer geschützt ist', text: 'Dieses Gesetz gilt für die Beschäftigung von Personen, die noch nicht 18 Jahre alt sind, 1. in der Berufsausbildung, 2. als Arbeitnehmer oder Heimarbeiter, 3. mit sonstigen Dienstleistungen, die der Arbeitsleistung von Arbeitnehmern oder Heimarbeitern ähnlich sind, 4. in einem der Berufsausbildung ähnlichen Ausbildungsverhältnis.' },
             { title: '§ 8 Abs. 1 JArbSchG – Arbeitszeit', text: 'Jugendliche dürfen nicht mehr als acht Stunden täglich und nicht mehr als 40 Stunden wöchentlich beschäftigt werden.' },
@@ -4724,7 +4724,7 @@ window.RC_SEO = {
     'schutzkleidung': 'Sicherheitsschuhe und Schutzkleidung: Wer zahlt für Azubis?',
     'gefahrenstoffe': 'Gefährliche Arbeiten unter 18: Was ist für Azubis verboten?',
     'arbeitsunfall': 'Arbeitsunfall als Azubi: Muss der Betrieb ihn melden?',
-    'arbeitsmedizinische-untersuchung': 'Jugendarbeitsschutzuntersuchung (J1): Pflicht unter 18?',
+    'arbeitsmedizinische-untersuchung': 'Jugendarbeitsschutzuntersuchung: Pflicht unter 18?',
     'psychische-belastung': 'Psychischer Druck in der Ausbildung: Was kannst du tun?',
     'hitze-arbeitsplatz': 'Hitze am Arbeitsplatz: Was muss der Betrieb für Azubis tun?',
     'alkohol-rauchen': 'Alkohol und Rauchen in der Ausbildung: Was ist erlaubt?',
