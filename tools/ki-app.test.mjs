@@ -333,10 +333,16 @@ ok(sp.einstellungen.sollstunden.montag === 8 && sp.einstellungen.sollstunden.son
 ok(sp.eintraege.every(x => typeof x.id === 'string') && sp.eintraege.some(x => x.art === 'schule'), 'Eintraege mit id als Text und Art auf Deutsch');
 ok(!JSON.stringify(sp).includes('schatten'), 'kein Schatten-Inhalt in der Kopie');
 ok(Array.isArray(sp.offene_tage) && sp.offene_tage.every(d => [1, 2, 3, 4, 5].includes(new Date(d + 'T12:00:00').getDay())), 'fehlende Tage nur an Tagen mit Soll');
-// Gegenprobe: einen Arbeitstag herausnehmen — er muss als fehlend erscheinen
-// (sonst waere die Pruefung darueber mit einer leeren Liste gruen).
-app.__a('data.entries = data.entries.filter(x => x.date !== "2026-10-21")');
-ok(A.kiaSpiegel().offene_tage.includes('2026-10-21'), 'Gegenprobe: herausgenommener Arbeitstag steht als fehlend da');
+// Gegenprobe in beide Richtungen (sonst waere die Pruefung darueber mit einer leeren
+// Liste gruen). Der Tag kommt aus der Liste selbst: das Fenster sind die letzten 42 Tage
+// relativ zu HEUTE — ein festes Datum (bis 05.12.2026: 2026-10-21) fiel nach sechs
+// Wochen heraus und machte den Test rot, ohne dass am Code etwas falsch war.
+const offenTag = sp.offene_tage[sp.offene_tage.length - 1];
+ok(typeof offenTag === 'string', `es gibt ueberhaupt fehlende Tage im Fenster (${sp.offene_tage.length})`);
+app.__a(`data.entries.push(Object.assign({}, data.entries[0], { id: 'gegenprobe', date: '${offenTag}' }))`);
+ok(!A.kiaSpiegel().offene_tage.includes(offenTag), `Gegenprobe: eingetragener Tag ${offenTag} faellt aus der Liste`);
+app.__a(`data.entries = data.entries.filter(x => x.id !== 'gegenprobe')`);
+ok(A.kiaSpiegel().offene_tage.includes(offenTag), `Gegenprobe: wieder herausgenommen steht ${offenTag} als fehlend da`);
 
 console.log('4. Verdrahtung');
 const tpl = lies('index.template.html');
