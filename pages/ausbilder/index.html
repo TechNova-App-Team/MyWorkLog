@@ -1160,12 +1160,12 @@
            (tools/ausbilder-screenshots.mjs).
            Breiter als .ab-wrap (680 px Lesebreite fuer EINEN Nachweis):
            der Einstieg bricht per margin nach beiden Seiten aus. 48 px
-           Luft statt 100vw, weil 100vw den Scrollbalken mitzaehlt. */
+           Luft statt 100vw, weil 100vw den Scrollbalken mitzaehlt.
+           🔴 KEIN position an #abIntro: daran haengt die volle Breite von .abi-bg. */
         #abIntro {
             --fd: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
             --ease-out: cubic-bezier(.22, 1, .36, 1);
             --edge: rgba(255, 255, 255, 0.07);
-            position: relative;
             width: min(1120px, calc(100vw - 48px));
             margin-left: calc(50% - min(560px, 50vw - 24px));
             font-family: 'Geist', var(--font-main);
@@ -1189,12 +1189,172 @@
         }
         #abIntro .ab-lead { font-size: 1.125rem; line-height: 1.65; max-width: 62ch; margin-top: 24px; text-wrap: pretty; }
 
-        /* Aufnahmen: flach, Haarlinie, ohne Bewegung. Bis v9.9.4 lag das Cockpit
-           gekippt in einem Tablet-Rahmen, der sich beim Scrollen aufrichtete, mit
-           Glanzstreifen, und jedes Bild flog einzeln herein — der Nutzer las das als
-           Vorlagen-Look. Die zwei unteren Bilder zeigen einen AUSSCHNITT in
-           Lesegroesse: das ganze 1440-px-Cockpit auf 559 px hatte ~5 px Schrift. */
-        .abi-shot { margin-top: clamp(40px, 6vw, 64px); }
+        /* ── Kopf: Buehne mit Blatt und Stempel (v9.9.5, Richtung vom Nutzer gewaehlt 05.12.2026) ──
+           Hinten das echte Cockpit, abgedunkelt und leicht unscharf (Tiefe: das Blatt liegt
+           davor), vorn ein Berichtsheft-Blatt auf einem zweiten. Beim Laden faellt EINMAL der
+           Stempel — das ist der eine Effekt der Seite (Kopf von ausbilder-heft.css); ein Klick
+           aufs Blatt stempelt noch einmal. Davor verworfen: Cockpit im gekippten Tablet-Rahmen,
+           danach flach im Kasten („einfach nur so standard reingeknallt“).
+           Volle Breite OHNE Querscrollen: .abi-bg ist absolut und hat KEINEN positionierten
+           Vorfahren (#abIntro, main), haengt also am Initial Containing Block. left/right: 0
+           ist damit die Fensterbreite ohne Scrollbalken — 100vw zaehlt ihn mit und gab hier
+           am 13.11.2026 32 px Querscrollen. height: 100% ist die Fensterhoehe; oben setzt
+           die Flaeche an ihrer statischen Lage an (im Raster: Oberkante des Inhalts von
+           .abi-hero; am Handy, wo .abi-hero ein Block ist: dort, wo das Blatt beginnt).
+           🔴 z-index -1 OHNE isolation an .abi-hero: so liegt die Flaeche im Stapel der
+           ganzen Seite unter ALLEM Inhalt. Mit isolation (bis zum ersten Entwurf) malte der
+           Kopf als Ganzes nach dem Fluss — der Teil der Flaeche, der unter den Kopf
+           hinausragt, deckte die 1-2-3-Zeile zu. Geht nur, weil zwischen hier und body
+           niemand eine Hintergrundfarbe hat (die von body liegt auf der Leinwand): bekommt
+           main oder #abIntro eine, verschwindet das Bild darunter. */
+        .abi-hero {
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center; gap: clamp(32px, 4vw, 56px);
+            min-height: min(700px, calc(100svh - 64px));
+            padding: clamp(32px, 5vw, 56px) 0 clamp(40px, 5vw, 64px);
+        }
+        .abi-bg {
+            position: absolute; left: 0; right: 0; height: 100%;
+            z-index: -1; overflow: hidden; pointer-events: none;
+        }
+        .abi-bg img {
+            position: absolute; top: -2%; right: -6%;
+            width: max(1080px, 84%); height: auto; max-width: none;
+            opacity: 0.7; filter: blur(1.5px);
+        }
+        /* Text liegt auf ruhigem Grund: links, oben und unten laeuft die Aufnahme in den
+           Seitengrund aus. Grund aus dem Token, damit es im hellen Thema mitgeht. */
+        .abi-bg::after {
+            content: ''; position: absolute; inset: 0;
+            background:
+                linear-gradient(90deg, var(--bg-deep) 26%, color-mix(in srgb, var(--bg-deep) 72%, transparent) 50%, color-mix(in srgb, var(--bg-deep) 20%, transparent) 100%),
+                linear-gradient(0deg, var(--bg-deep) 4%, transparent 42%),
+                linear-gradient(180deg, var(--bg-deep), transparent 14%);
+        }
+        /* Hell: dieselbe (dunkle) Aufnahme umgekehrt — sonst steht ein grauer Block mit Kante auf dem
+           hellen Grund. hue-rotate(180deg) dreht die Farben nach dem invert zurueck, Blau bleibt Blau. */
+        [data-theme="light"] .abi-bg img { opacity: 0.55; filter: blur(1.5px) invert(1) hue-rotate(180deg) saturate(0.7); }
+        #abIntro .abi-hero .ab-title { margin-top: 0; }
+        #abIntro .abi-hero .ab-lead { max-width: 54ch; }
+        #abIntro .abi-hero + .abi-drei { margin-top: 0; }
+
+        /* Das Blatt: dieselbe Papiersprache wie die Wochen im Cockpit (Rotrand, Vordruck-
+           Schrift, Kuli fuer den Azubi, Rotstift fuer den Ausbilder), aber eigene Klassen —
+           die Seite sucht .ab-wk-card/.ab-stempel per JS, ein Zierblatt darf da nicht
+           mitgezaehlt werden. aria-hidden + data-nosnippet: Beispielinhalt, kein Seitentext. */
+        .abi-stapel {
+            position: relative; justify-self: end; width: min(100%, 500px);
+            cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none;
+        }
+        .abi-blatt, .abi-blatt-unter {
+            background:
+                linear-gradient(to right, transparent 33px, var(--papier-rand) 33px, var(--papier-rand) 34px, transparent 34px),
+                var(--papier);
+            border-radius: 5px; box-shadow: var(--papier-schatten);
+        }
+        .abi-blatt-unter { position: absolute; inset: 0; transform: rotate(3deg) translate(12px, 10px); filter: brightness(0.9); }
+        .abi-blatt {
+            position: relative; transform: rotate(-1.5deg);
+            padding: 20px 24px 20px 52px; color: var(--papier-tinte);
+        }
+        .abi-blatt-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+        .abi-vd, .abi-felder small, .abi-tage small, .abi-tage .abi-h, .abi-zeichen small {
+            font-family: var(--font-vordruck); font-size: 0.6875rem; letter-spacing: 0.02em;
+            color: var(--papier-tinte-2);
+        }
+        .abi-kw { font-family: var(--fd); font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+        .abi-blatt-wer { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; font-size: 0.8125rem; color: var(--papier-tinte-2); }
+        .abi-blatt-wer span:first-child { color: var(--papier-tinte); font-weight: 500; }
+        .abi-felder { display: flex; margin-top: 12px; }
+        .abi-felder > span { display: grid; gap: 2px; padding: 4px 12px 6px; border: 1px solid rgba(22, 23, 26, 0.16); margin-right: -1px; }
+        .abi-felder b { font-size: 0.875rem; font-weight: 600; color: var(--kuli); }
+        .abi-tage { list-style: none; margin: 12px 0 0; padding: 0; }
+        .abi-tage li {
+            display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 12px; align-items: baseline;
+            padding: 8px 0; border-top: 1px solid var(--papier-linie);
+        }
+        .abi-tage span:not(.abi-h) { font-size: 0.8125rem; line-height: 1.45; color: var(--kuli); }
+        .abi-tage .abi-h { white-space: nowrap; }
+        .abi-zeichen {
+            display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+            margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(22, 23, 26, 0.22);
+        }
+        .abi-unterschrift {
+            font-family: var(--font-hand); font-size: 1.75rem; line-height: 1; color: var(--rotstift);
+            transform: rotate(-4deg); margin-right: 8px; white-space: nowrap;
+        }
+        /* Der Stempel. Rauhe Kante ueber den SVG-Filter #abiTinte (steht im Markup am Blatt). */
+        .abi-stempel {
+            position: absolute; right: 28px; bottom: 68px;
+            display: grid; justify-items: center; gap: 2px;
+            padding: 10px 22px 8px; border: 5px double rgba(200, 70, 60, 0.9); border-radius: 12px;
+            color: rgba(200, 70, 60, 0.94); font-family: var(--font-vordruck);
+            transform: rotate(-10deg); mix-blend-mode: multiply; filter: url(#abiTinte);
+        }
+        .abi-stempel b { font-size: 1.5rem; font-weight: 500; letter-spacing: 0.12em; line-height: 1.2; text-transform: uppercase; }
+        .abi-stempel small { font-size: 0.8125rem; letter-spacing: 0.08em; }
+
+        /* ZACK: Stempel faellt, Blatt gibt nach, die Unterschrift schreibt sich. Nur Stempel
+           und Unterschrift warten unsichtbar — Titel und Blatt stehen sofort (sonst wuerfelt
+           der LCP, .claude/notes/performance.md). Ausgeloest wird erst, wenn der Stempel
+           ganz im Bild ist: am Handy liegt er unter dem ersten Bildschirm, beim Laden
+           abgespielt haette ihn dort niemand gesehen. Ohne JS (.js fehlt) oder bei ruhiger
+           Bewegung liegt alles fertig da. */
+        @media (prefers-reduced-motion: no-preference) {
+            .js .abi-stapel:not(.is-stempeln) .abi-stempel { opacity: 0; }
+            .js .abi-stapel:not(.is-stempeln) .abi-unterschrift { clip-path: inset(-20% 100% -20% 0); }
+            .abi-stapel.is-stempeln .abi-stempel { animation: abiStempel 0.5s cubic-bezier(0.3, 0.9, 0.3, 1) 0.4s both; }
+            .abi-stapel.is-stempeln .abi-blatt { animation: abiAufprall 0.36s ease-out 0.62s; }
+            .abi-stapel.is-stempeln .abi-unterschrift { animation: abiSchreiben 0.9s cubic-bezier(0.4, 0, 0.2, 1) 1s both; }
+        }
+        @keyframes abiStempel {
+            0%   { opacity: 0; transform: translateY(-36px) rotate(-18deg) scale(2.3); }
+            30%  { opacity: 1; }
+            45%  { transform: translateY(0) rotate(-9deg) scale(0.9); }
+            70%  { transform: rotate(-10.5deg) scale(1.03); }
+            100% { opacity: 1; transform: rotate(-10deg) scale(1); }
+        }
+        @keyframes abiAufprall {
+            0%, 100% { transform: rotate(-1.5deg); }
+            30% { transform: rotate(-1.5deg) translateY(3px) scale(0.992); }
+        }
+        @keyframes abiSchreiben {
+            from { clip-path: inset(-20% 100% -20% 0); }
+            to   { clip-path: inset(-20% 0 -20% 0); }
+        }
+        /* Nochmal per Klick: ohne die Wartezeit vom Seitenaufruf */
+        @media (prefers-reduced-motion: no-preference) {
+            .abi-stapel.is-stempeln.is-nochmal .abi-stempel { animation-delay: 0.05s; }
+            .abi-stapel.is-stempeln.is-nochmal .abi-blatt { animation-delay: 0.27s; }
+            .abi-stapel.is-stempeln.is-nochmal .abi-unterschrift { animation-delay: 0.6s; }
+        }
+        /* Handy: Block statt Raster — nur im Block richtet sich die statische Lage von
+           .abi-bg nach der Reihenfolge im Markup (Text, Flaeche, Blatt), die Aufnahme liegt
+           dann hinter dem Blatt statt hinter dem Text. */
+        @media (max-width: 900px) {
+            .abi-hero { display: block; min-height: 0; padding-top: 24px; }
+            .abi-bg { margin-top: -24px; height: min(100%, 600px); }   /* Blatt + 72 px Luft; laenger lief das Bild unter die Schritte */
+            .abi-bg img { top: 0; right: auto; left: -12%; width: 1040px; }
+            .abi-bg::after {
+                background: linear-gradient(180deg, var(--bg-deep), color-mix(in srgb, var(--bg-deep) 45%, transparent) 20%, color-mix(in srgb, var(--bg-deep) 45%, transparent) 66%, var(--bg-deep) 96%);
+            }
+            .abi-stapel { width: min(100% - 24px, 480px); margin: 48px auto 0; }
+        }
+        @media (max-width: 560px) {
+            .abi-blatt { padding: 16px 16px 16px 48px; }
+            .abi-tage li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+            .abi-tage span:not(.abi-h) { grid-column: 1 / -1; grid-row: 2; }
+            /* Am Handy drei Tage statt fuenf: das Blatt soll unter die Knoepfe passen, nicht
+               einen zweiten Bildschirm fuellen. Der Stempel sitzt unten und bleibt sichtbar. */
+            .abi-tage li:nth-child(n+4) { display: none; }
+            .abi-felder > span:nth-child(3) { display: none; }
+            .abi-stempel { right: 12px; bottom: 64px; padding: 8px 16px 6px; }
+            .abi-stempel b { font-size: 1.125rem; }
+            .abi-stempel small { font-size: 0.75rem; }
+        }
+
+        /* Aufnahmen neben den zwei Wegen: flach, Haarlinie, ohne Einfliegen, und als
+           AUSSCHNITT in Lesegroesse — die ganze 1440-px-Aufnahme auf 559 px hatte ~5 px Schrift. */
         .abi-frame {
             position: relative; margin: 0; overflow: hidden;
             border: 1px solid var(--border-strong); border-radius: 16px;
@@ -1211,8 +1371,6 @@
             left: calc(-100% * var(--x) / var(--w));
             top: calc(-100% * var(--y) / var(--h));
         }
-        .abi-cap { margin: 16px 4px 0; font-size: 0.875rem; color: var(--text-faint); max-width: 70ch; }
-        .abi-cap b { color: var(--text-main); font-weight: 600; }
 
         /* Zwei Wege, jeder neben seiner Aufnahme; das Bild klebt, der Text laeuft. */
         .abi-split {
@@ -1753,44 +1911,102 @@
              genau das als Beschreibung der Seite wieder. Wer hier kuerzt,
              kuerzt an der oeffentlichen Beschreibung des Produkts. -->
         <section id="abIntro">
-            <h1 class="ab-title">Berichtshefte Ihrer Azubis prüfen und abzeichnen</h1>
-            <!-- Seit 13.11.2026: Versprechen + Knopf + drei Schritte VOR den Bildern. Vorher erklaerte der
-                 erste Satz die „zwei Betriebsarten“ der Seite, und der erste Knopf stand erst nach einem
-                 Bildschirm Aufnahmen und Listen. Anlass: Google-Ads-Test zur IHK-Abschaltung, der hierher
-                 fuehrt (Lokales/werbung/google-ads-plan.md). Die Link-Variante ohne Konto muss im Text
-                 bleiben (siehe Kommentar oben, Googles Beschreibung der Seite). -->
-            <p class="ab-lead">Das Digitale Berichtsheft der IHK endet am 31. Dezember 2026. Hier sehen Sie die Wochen aller Azubis Ihres Betriebs an einem Ort, geben mit Anmerkung zurück und zeichnen digital ab. Kostenlos und ohne Vertrag. Es geht auch ganz ohne Konto: Dann prüfen Sie eine einzelne Woche über den Link aus dem Berichtsheft.</p>
-            <div class="abi-start">
-                <a class="ab-cta" href="/?cloud=login&amp;back=ausbilder" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_einrichten_klick',{ort:'oben'},{transport:'sendBeacon'})">
-                    <span>Betrieb kostenlos einrichten</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </a>
-                <!-- Demo-Durchgang ohne Konto: erfundener Betrieb, nichts geht an den Server
-                     (Assets/js/ausbilder-demo.js). Text im <span>, damit der i18n-Schluessel
-                     nicht am Icon haengt. -->
-                <a class="abi-demo" href="/ausbilder/?demo" onclick="if(typeof mwlEvent==='function')mwlEvent('ausbilder_demo',{schritt:'knopf',ort:'oben'},{transport:'sendBeacon'})">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
-                    <span>Demo ansehen</span>
-                </a>
+            <!-- Kopf: Buehne (CSS-Kommentar „Kopf: Buehne mit Blatt und Stempel“). Die Aufnahmen zeichnet
+                 tools/ausbilder-screenshots.mjs (echter Code, Beispieldaten). KEINE id an den neuen
+                 Huellen: der i18n-Schluessel haengt an der naechsten id darueber (#abIntro). -->
+            <div class="abi-hero">
+                <div class="abi-text">
+                    <h1 class="ab-title">Berichtshefte Ihrer Azubis prüfen und abzeichnen</h1>
+                    <!-- Seit 13.11.2026: Versprechen + Knopf + drei Schritte VOR den Bildern. Vorher erklaerte der
+                         erste Satz die „zwei Betriebsarten“ der Seite, und der erste Knopf stand erst nach einem
+                         Bildschirm Aufnahmen und Listen. Anlass: Google-Ads-Test zur IHK-Abschaltung, der hierher
+                         fuehrt (Lokales/werbung/google-ads-plan.md). Die Link-Variante ohne Konto muss im Text
+                         bleiben (siehe Kommentar oben, Googles Beschreibung der Seite). -->
+                    <p class="ab-lead">Das Digitale Berichtsheft der IHK endet am 31. Dezember 2026. Hier sehen Sie die Wochen aller Azubis Ihres Betriebs an einem Ort, geben mit Anmerkung zurück und zeichnen digital ab. Kostenlos und ohne Vertrag. Es geht auch ganz ohne Konto: Dann prüfen Sie eine einzelne Woche über den Link aus dem Berichtsheft.</p>
+                    <div class="abi-start">
+                        <a class="ab-cta" href="/?cloud=login&amp;back=ausbilder" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_einrichten_klick',{ort:'oben'},{transport:'sendBeacon'})">
+                            <span>Betrieb kostenlos einrichten</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                        <!-- Demo-Durchgang ohne Konto: erfundener Betrieb, nichts geht an den Server
+                             (Assets/js/ausbilder-demo.js). Text im <span>, damit der i18n-Schluessel
+                             nicht am Icon haengt. -->
+                        <a class="abi-demo" href="/ausbilder/?demo" onclick="if(typeof mwlEvent==='function')mwlEvent('ausbilder_demo',{schritt:'knopf',ort:'oben'},{transport:'sendBeacon'})">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+                            <span>Demo ansehen</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="abi-bg">
+                    <img src="/Grafiken/ausbilder/cockpit.webp?v=7995d6815b" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Übersicht eines Ausbildungsbetriebs in MyWorkLog: oben Kennzahlen, links die offenen Wochen aller Azubis als Liste, rechts die gewählte Woche mit Tagen, Stunden und den Knöpfen Zurückgeben und Bestätigen">
+                </div>
+                <!-- Zierblatt: Beispielwoche aus den Demodaten (Anna Beispiel, KW 46, abgezeichnet
+                     von M. Weber). Fuenf Tage = 39,26 h wie auf der Aufnahme. -->
+                <div class="abi-stapel" aria-hidden="true" data-nosnippet>
+                    <svg width="0" height="0" style="position:absolute" focusable="false">
+                        <filter id="abiTinte" x="-5%" y="-5%" width="110%" height="110%">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="rauschen"/>
+                            <feDisplacementMap in="SourceGraphic" in2="rauschen" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="kante"/>
+                            <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="poren"/>
+                            <feColorMatrix in="poren" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.3" result="maske"/>
+                            <feComposite in="kante" in2="maske" operator="in"/>
+                        </filter>
+                    </svg>
+                    <div class="abi-blatt-unter"></div>
+                    <div class="abi-blatt">
+                        <div class="abi-blatt-kopf">
+                            <span class="abi-vd">Ausbildungsnachweis</span>
+                            <b class="abi-kw">KW 46</b>
+                        </div>
+                        <p class="abi-blatt-wer"><span translate="no">Anna Beispiel</span> <span>9.–13. November 2026</span></p>
+                        <div class="abi-felder">
+                            <span><small>Stunden</small><b>39,26 h</b></span>
+                            <span><small>Abteilung</small><b>IT-Support</b></span>
+                            <span><small>Ausbildungsjahr</small><b>3.</b></span>
+                        </div>
+                        <ul class="abi-tage">
+                            <li><small>Montag</small><span>Switch-Konfiguration gesichert, VLAN für die Buchhaltung angelegt</span><span class="abi-h">8,62 h</span></li>
+                            <li><small>Dienstag</small><span>Berufsschule: Netzwerktechnik, Subnetting</span><span class="abi-h">8,75 h</span></li>
+                            <li><small>Mittwoch</small><span>Monitoring-Alarme ausgewertet und zwei Schwellwerte angepasst</span><span class="abi-h">8,57 h</span></li>
+                            <li><small>Donnerstag</small><span>Patchfeld im Serverraum dokumentiert und Beschriftung erneuert</span><span class="abi-h">8,58 h</span></li>
+                            <li><small>Freitag</small><span>Neuen Arbeitsplatz-PC aufgesetzt und an die Domäne angebunden</span><span class="abi-h">4,74 h</span></li>
+                        </ul>
+                        <div class="abi-zeichen">
+                            <small>Unterschrift Ausbilder/in</small>
+                            <span class="abi-unterschrift" translate="no">M. Weber</span>
+                        </div>
+                        <div class="abi-stempel"><b>Abgezeichnet</b><small>16.11.2026</small></div>
+                    </div>
+                </div>
+                <script>
+                /* Stempel erst, wenn er ganz zu sehen ist und die Schriften da sind (sonst springt
+                   die Vordruck-Schrift mitten im Fall um). Klick aufs Blatt stempelt noch einmal. */
+                (function () {
+                    var s = document.currentScript.previousElementSibling;
+                    if (!s || !s.classList.contains('abi-stapel')) return;
+                    function los(nochmal) {
+                        s.classList.remove('is-stempeln');
+                        void s.offsetWidth;   // Animation neu starten
+                        s.classList.add('is-stempeln');
+                        s.classList.toggle('is-nochmal', !!nochmal);
+                    }
+                    var stempel = s.querySelector('.abi-stempel');
+                    if (!('IntersectionObserver' in window) || !stempel) { los(); return; }
+                    var io = new IntersectionObserver(function (e) {
+                        if (!e[0].isIntersecting) return;
+                        io.disconnect();
+                        (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { los(); });
+                    }, { threshold: 1 });
+                    io.observe(stempel);
+                    s.addEventListener('click', function () { los(true); });
+                })();
+                </script>
             </div>
             <ol class="abi-drei">
                 <li><span class="abi-drei-n" aria-hidden="true">1</span><b>Anmelden und Betrieb anlegen</b><span>Der Name des Betriebs genügt für den Anfang.</span></li>
                 <li><span class="abi-drei-n" aria-hidden="true">2</span><b>Azubis einladen</b><span>Einmal je Azubi per Link oder QR-Code. Danach kommt jede fertige Woche von selbst.</span></li>
                 <li><span class="abi-drei-n" aria-hidden="true">3</span><b>Wochen prüfen</b><span>Ansehen und zurückgeben sofort, abzeichnen nach einer kurzen Bestätigung Ihres Betriebs.</span></li>
             </ol>
-
-            <!-- Aufnahmen: tools/ausbilder-screenshots.mjs (echter Code, Beispieldaten).
-                 KEINE id an den neuen Huellen: der i18n-Schluessel haengt an der
-                 naechsten id darueber (#abIntro), eine neue id verschoebe alle
-                 Texte in eine neue Gruppe. -->
-            <div class="abi-shot">
-                <!-- Ausschnitt ohne die Kopfleiste der Aufnahme: sonst stuende das Logo
-                     zweimal untereinander (Seitenkopf + Bild) -->
-                <figure class="abi-frame is-crop" style="--x:0;--y:.078;--w:1;--h:.922;aspect-ratio:1.735">
-                    <img src="/Grafiken/ausbilder/cockpit.webp?v=7995d6815b" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Übersicht eines Ausbildungsbetriebs in MyWorkLog: oben Kennzahlen, links die offenen Wochen aller Azubis als Liste, rechts die gewählte Woche mit Tagen, Stunden und den Knöpfen Zurückgeben und Bestätigen">
-                </figure>
-                <p class="abi-cap"><b>Die Übersicht eines Betriebs.</b> <span>Links alle Wochen, die auf eine Entscheidung warten, die älteste zuerst; rechts die gewählte Woche mit Tagen und Tätigkeiten. Aufgenommen mit Beispieldaten.</span></p>
-            </div>
 
             <div class="abi-split">
                 <!-- Ausschnitt: Reiter + linke Kartenspalte (Anna, Mira), je ~16 px Rand zum Rahmen -->
