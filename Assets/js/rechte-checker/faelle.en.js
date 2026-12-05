@@ -847,7 +847,7 @@ Kind regards
                 'Working days = Mon–Sat. For a 5-day week: 24 working days = 20 working days.',
                 'Age at the start of the year decides — anyone still 17 in January has 25 days for the whole year.',
                 'Extra holiday from a collective agreement/contract = binding, not unilaterally reducible.',
-                'When switching from probation to full employment: holiday pro rata until year-end, then full entitlement.'
+                'If you start in the middle of the year, your entitlement in the first year can be pro rata (§ 5 BUrlG).'
             ],
             email: {
                 subject: 'Clarification of the holiday entitlement',
@@ -894,11 +894,11 @@ Kind regards
         'urlaub-zusammenhaengend': {
             title: '"You take a week off at most!"',
             desc: 'The company only allows individual holiday days or short periods, but no longer continuous holiday.',
-            verdictShort: 'A continuous holiday of at least 12 working days is mandatory!',
-            verdictDetail: 'Holiday is to be granted continuously, unless urgent operational or personal reasons justify splitting it (§ 7 (2) BUrlG). For more than 12 working days of holiday, at least one part must comprise 12 consecutive working days. For young people: holiday should be given continuously and during the vocational school\'s lesson-free period (§ 19 (3) JArbSchG).',
+            verdictShort: 'In principle continuous — and if it has to be split, one block of at least 12 working days!',
+            verdictDetail: 'Holiday is to be granted continuously, unless urgent operational or personal reasons justify splitting it (§ 7 (2) BUrlG). If splitting is necessary and you are entitled to more than 12 working days, at least one part must comprise 12 consecutive working days. For young people § 7 BUrlG applies accordingly (§ 19 (4) JArbSchG); in addition, holiday should be placed in the vocational-school holidays (§ 19 (3) JArbSchG).',
             laws: [
                 { title: '§ 7 (2) BUrlG – Splitting the holiday', text: 'Holiday is to be granted continuously, unless urgent operational reasons or reasons relating to the person of the employee make splitting the holiday necessary. If the holiday cannot be granted continuously for these reasons and the employee is entitled to more than twelve working days\' holiday, one of the holiday parts must comprise at least twelve consecutive working days.' },
-                { title: '§ 19 (3) JArbSchG', text: 'Holiday should be given to young people who are still subject to compulsory vocational schooling, as far as possible during the vocational-school holidays.' }
+                { title: '§ 19 (3) JArbSchG', text: 'Holiday should be given to vocational students during the vocational-school holidays.' }
             ],
             tips: [
                 'Plan at least one block of 12 working days (≈ 2 weeks) per year.',
@@ -912,7 +912,7 @@ Kind regards
 
 I would like to take continuous holiday from [date] to [date] ([X working days]).
 
-Under § 7 (2) BUrlG, holiday is in principle to be granted continuously. For more than 12 working days of annual holiday, at least one part must comprise 12 consecutive working days.
+Under § 7 (2) BUrlG, holiday is in principle to be granted continuously. If it has to be split for urgent reasons, at least one part must comprise 12 consecutive working days where the annual holiday exceeds 12 working days.
 
 I kindly ask you to approve the application.
 
@@ -930,7 +930,7 @@ Kind regards
             laws: [
                 { title: 'BAG 26 Sep 2002 – 6 AZR 486/00', text: 'The trainer bears the costs of in-company training, but not the costs arising from attending vocational school.' },
                 { title: '§ 14 (1) no. 3 BBiG – Training materials', text: 'Trainers must provide trainees free of charge with the materials required for the training and for taking the exams.' },
-                { title: '§ 19 (1) no. 1 BBiG – Pay', text: 'Pay continues for the time of release under § 15 — including vocational school and inter-company measures.' }
+                { title: '§ 19 (1) no. 1 BBiG – Pay', text: 'Trainees are also to be paid for the time of release (§ 15).' }
             ],
             tips: [
                 'Ask the school authority or district about travel or accommodation subsidies for vocational students.',
@@ -987,10 +987,10 @@ Kind regards
             title: '"€550 a month is fine for a trainee."',
             desc: 'You receive less than the statutory minimum training allowance.',
             verdictShort: 'Below the minimum? Then your pay is too low!',
-            verdictDetail: 'The **minimum training allowance** (§ 17 (2) BBiG) depends on the year your training **started** and rises with each training year by fixed surcharges (+18%, +35%, +40%). 2025 start: €682 / 805 / 921 / 955. 2026 start: **€724 / 854 / 977 / 1,014**. 2027 start: €764 / 902 / 1,031 / 1,070 (published by the federal ministry in the Federal Law Gazette). A company bound by a collective agreement may pay the agreed rate even if it is lower (§ 17 (3) BBiG). A company without such a binding may be at most 20% below the sector rate (§ 17 (4) BBiG). Paid too little? You can claim the difference — watch out for cut-off periods in your contract.',
+            verdictDetail: 'The **minimum training allowance** (§ 17 (2) BBiG) depends on the year your training **started** and rises with each training year by fixed surcharges (+18%, +35%, +40%). 2025 start: €682 / 805 / 921 / 955. 2026 start: **€724 / 854 / 977 / 1,014**. 2027 start: €764 / 902 / 1,031 / 1,070 (published by the federal ministry in the Federal Law Gazette). A company bound by a collective agreement may pay the agreed rate even if it is lower (§ 17 (3) BBiG). For a company without such a binding, pay that is more than 20% below the sector rate is as a rule not appropriate (§ 17 (4) BBiG). Paid too little? You can claim the difference — watch out for cut-off periods in your contract.',
             laws: [
                 { title: '§ 17 (1) BBiG – Appropriate pay', text: 'Trainers must grant trainees appropriate pay. It rises as the training progresses, at least annually.' },
-                { title: '§ 17 (2) BBiG – Minimum pay', text: 'Pay below the statutory minimum amounts is not appropriate. The amounts are updated annually and published in the Federal Law Gazette.' },
+                { title: '§ 17 (2) BBiG – Minimum pay', text: 'Pay is not appropriate if it falls below the statutory monthly minimum pay. The amount of the minimum pay is updated as of 1 January each year and published in the Federal Law Gazette.' },
                 { title: '§ 17 (3) BBiG – Collective agreement', text: 'Pay under a collective agreement binding the trainer is also appropriate, even if it is below the minimum.' }
             ],
             tips: [
@@ -1017,7 +1017,7 @@ Kind regards
             verdictShort: 'An increase is mandatory — at least annually!',
             verdictDetail: 'Training pay must **rise at least once a year** as the training progresses (§ 17 (1) BBiG). That is not a favour but an obligation. The amount is set by an applicable collective agreement; otherwise at least the statutory minimum of your start year applies with its fixed surcharges (+18% in the 2nd, +35% in the 3rd, +40% in the 4th year compared with the 1st, § 17 (2) BBiG). Pay that stays the same across the training years is unlawful.',
             laws: [
-                { title: '§ 17 (1) BBiG – Remuneration', text: 'The allowance is to be assessed according to the trainee\'s age so that it increases with the progress of the training, at least annually.' }
+                { title: '§ 17 (1) BBiG – Remuneration', text: 'The allowance rises as the vocational training progresses, at least annually.' }
             ],
             tips: [
                 'When moving into the new training year, actively ask when the increase is coming.',
@@ -1049,7 +1049,7 @@ Kind regards
             ],
             tips: [
                 'Flat-rate clauses in the training contract are ineffective — you can still make a claim.',
-                'Your choice: money OR time off in lieu. You cannot have both, but you choose.',
+                'Money OR time off in lieu — not both at once. The law does not say expressly who chooses; agree it with the company.',
                 'Precise recording of the overtime is worth gold (date, occasion, duration).',
                 'Amount: hourly value = monthly allowance / agreed monthly hours, plus any premium.'
             ],
@@ -1059,7 +1059,7 @@ Kind regards
 
 in the last [weeks/months] I have worked [X] hours of overtime (list attached).
 
-Under § 17 (7) BBiG, these hours must be compensated either by remuneration or by time off. I opt for [time off in lieu / payment].
+Under § 17 (7) BBiG, these hours must be compensated either by remuneration or by time off. I ask for [time off in lieu / payment].
 
 I kindly ask for written confirmation of the compensation.
 
@@ -1073,7 +1073,7 @@ Kind regards
             title: '"During the probationary period you can be sacked any time."',
             desc: 'You are still in the probationary period and the boss threatens dismissal at any time.',
             verdictShort: 'True — but the probationary period is limited to 1–4 months!',
-            verdictDetail: 'During the probationary period, the training relationship can be terminated by both sides at any time without notice and without giving reasons (§ 22 (1) BBiG). BUT: the probationary period must be between 1 and 4 months (§ 20 BBiG) — longer is impermissible. Once the probationary period is over, the company can only terminate for good cause. Dismissals due to discrimination are prohibited even during the probationary period (§ 7 AGG). Even during probation, notice must be given **in writing** — via WhatsApp or email it is invalid (§ 22 (3) BBiG).',
+            verdictDetail: 'During the probationary period, the training relationship can be terminated by both sides at any time without notice and without giving reasons (§ 22 (1) BBiG). BUT: the probationary period must be between 1 and 4 months (§ 20 BBiG) — longer is impermissible. Once the probationary period is over, the company can only terminate for good cause. A dismissal that discriminates against you on a protected ground (e.g. origin, sex, religion) can be ineffective even during the probationary period; for dismissals the AGG\'s values work through the general rules (§ 2 (4) AGG). Even during probation, notice must be given **in writing** — via WhatsApp or email it is invalid (§ 22 (3) BBiG).',
             laws: [
                 { title: '§ 20 BBiG – Probationary period', text: 'The training relationship begins with the probationary period. It must be at least one month and no more than four months.' },
                 { title: '§ 22 (1) BBiG – Termination during the probationary period', text: 'During the probationary period, the training relationship can be terminated at any time without notice.' }
@@ -1081,8 +1081,8 @@ Kind regards
             tips: [
                 'Note the end of the probationary period (4 months after the start of the contract = at the latest).',
                 'Termination must be IN WRITING — verbal is ineffective (§ 22 (3) BBiG, § 623 BGB).',
-                'In case of an AGG violation (discrimination): the termination is contestable, damages are possible.',
-                'The JAV / works council can be consulted on terminations (§ 102 BetrVG).'
+                'In case of discrimination: the termination can be ineffective (claim at the labour court, if applicable after the conciliation committee); compensation under § 15 AGG may also be possible.',
+                'If there is a works council, it must be heard before every termination — otherwise the termination is invalid (§ 102 (1) BetrVG).'
             ],
             email: {
                 subject: 'Clarification of the end of the probationary period',
@@ -1109,7 +1109,7 @@ Kind regards
             tips: [
                 'Check the termination letter: in writing? reason stated? date?',
                 '2-week deadline since learning of the cause — otherwise the termination is ineffective.',
-                'In case of an economically existential conflict: file a claim with the labour court IMMEDIATELY (3-week deadline, § 4 KSchG by analogy with § 22 BBiG).',
+                'If your chamber has a conciliation committee, call it first (§ 111 (2) ArbGG): the 3-week period of § 4 KSchG does not apply to that, and after the ruling a 2-week deadline for suing applies. If there is no committee, you must sue at the labour court within 3 weeks of receiving the termination (§§ 4, 13 KSchG). Get advice immediately.',
                 'The IHK conciliation committee before a lawsuit — often mandatory, helps reach agreement.'
             ],
             email: {
@@ -1135,12 +1135,12 @@ Kind regards
             verdictShort: 'The IHK/HWK have conciliation committees — free and before any lawsuit!',
             verdictDetail: 'If your chamber has an **arbitration committee** for training disputes, you must go there before suing at the labour court (§ 111 (2) ArbGG). The procedure is free of charge and usually faster than a lawsuit. The committee\'s ruling only becomes effective if **both sides accept it within one week**; it can then be enforced. If it is not accepted, you can sue at the labour court within **two weeks** of the ruling.',
             laws: [
-                { title: '§ 111 (2) ArbGG – Conciliation committee', text: 'In disputes arising from an existing training relationship, the labour court may only be called upon once the committee for dealing with the dispute has been called upon beforehand.' }
+                { title: '§ 111 (2) ArbGG – Conciliation committee', text: 'If the committee\'s ruling is not accepted by both parties within one week, a claim may be brought before the competent labour court within two weeks of the ruling. In all cases the hearing before the committee must have preceded the lawsuit.' }
             ],
             tips: [
                 'Point of contact: the IHK / Chamber of Crafts in your region (see ihk.de / hwk.de).',
                 'Free of charge, in most cases without the need for a lawyer.',
-                'In a dismissal dispute: still observe the 3-week deadline (§ 4 KSchG).',
+                'In a dismissal dispute: the 3-week period of § 4 KSchG does not apply to calling the committee, but after the ruling a 2-week deadline for suing applies. Still act promptly.',
                 'Union members often receive legal protection and advice on top.'
             ],
             email: {
@@ -1829,7 +1829,7 @@ Kind regards
 
 on [date], [device] was damaged while I was [activity]. I regret this. I have recorded what happened as follows: [short description].
 
-Under the principles of employee liability, I would only bear the costs in the case of gross negligence or intent, which is not the case here. I would therefore ask you not to make a deduction.
+Under the principles of employee liability, I am not liable for slight negligence and only partly liable for moderate negligence; full liability arises only in the case of gross negligence or intent, which is not the case here. I would therefore ask you not to make a deduction.
 
 Kind regards
 [Your name]`
@@ -1930,7 +1930,7 @@ Kind regards
             verdictDetail: 'You acquire your **full annual leave** after **six months** at the company (waiting period, § 4 BUrlG). During that time the company does not have to grant leave, but it **may**, and many do. This has nothing to do with probation, which is often shorter (1–4 months). Important: if you start in the middle of the year, you are entitled to a pro-rata share in the first year — one twelfth per full month if you no longer complete the waiting period that year (§ 5 BUrlG). If the training ends earlier, untaken leave is paid out.',
             laws: [
                 { title: '§ 4 BUrlG – Waiting period', text: 'The full leave entitlement is first acquired after the employment relationship has existed for six months.' },
-                { title: '§ 5 (1) BUrlG – Partial leave', text: 'There is an entitlement to one twelfth of the annual leave for each full month, among other things for periods in which no full entitlement arises because the waiting period is not met.' }
+                { title: '§ 5 (1) BUrlG – Partial leave', text: 'The employee is entitled to one twelfth of the annual leave for each full month of the employment relationship for periods of a calendar year in which no full leave entitlement is acquired because the waiting period is not met in that calendar year.' }
             ],
             tips: [
                 'Just ask — many companies grant leave in the first months.',
@@ -1945,7 +1945,7 @@ Kind regards
             verdictShort: 'School days are not vacation — school remains compulsory.',
             verdictDetail: 'Vocational school is compulsory and **training time**, not vacation: you are released for school days (§ 15 BBiG), and they may not be deducted from your leave. Vacation only applies to days when you would otherwise be at work. For **minors** it is written into law: leave **should be given during the school holidays**, and for every school day you attend during your leave you get an **extra day of leave** (§ 19 (3) JArbSchG). For adults the same applies in effect: leave during school time is practically worthless, because compulsory schooling continues.',
             laws: [
-                { title: '§ 19 (3) JArbSchG – Vocational school', text: 'Leave should be given to vocational students during the school holidays. Where it is not, an extra day of leave must be granted for every school day attended during the leave.' },
+                { title: '§ 19 (3) JArbSchG – Vocational school', text: 'Leave should be given to vocational students during the school holidays. Where it is not given in the vocational-school holidays, an additional day of leave must be granted for every vocational-school day attended during the leave.' },
                 { title: '§ 15 (1) BBiG – Release', text: 'Trainers must release trainees to attend vocational school lessons.' }
             ],
             tips: [
@@ -2004,7 +2004,7 @@ Kind regards
             ],
             tips: [
                 'Plan remaining leave early, but keep exam dates in mind.',
-                'The training ends when you pass the final exam — even before the contract end date.',
+                'If you pass the final exam early, the training ends when the result is announced (§ 21 (2) BBiG) — even before the contract end date.',
                 'Check your last payslip for the leave payment.',
                 'Watch the cut-off periods in your contract: claim promptly in writing.'
             ],
@@ -2151,8 +2151,8 @@ Kind regards
             verdictShort: 'In a block week of at least 25 hours you are off for the whole week.',
             verdictDetail: 'With **block teaching** of at least **25 scheduled hours on at least five days**, the company may **not employ you** that week (§ 15 (1) BBiG) — this has applied to all trainees since 2020. Only **in-company training sessions** of up to **two hours a week** are allowed, e.g. a short lesson at the company, not normal work. The block week counts with your average weekly training time (§ 15 (2) BBiG), so you have no minus hours.',
             laws: [
-                { title: '§ 15 (1) BBiG – Block teaching', text: 'Trainees may not be employed in school weeks with scheduled block teaching of at least 25 hours on at least five days; additional in-company training sessions of up to two hours a week are permitted.' },
-                { title: '§ 15 (2) BBiG – Crediting', text: 'School weeks under paragraph 1 are credited with the average weekly training time.' }
+                { title: '§ 15 (1) BBiG – Block teaching', text: 'Trainers must release trainees in vocational-school weeks with scheduled block teaching of at least 25 hours on at least five days. In that case, additional in-company training sessions of up to two hours a week are permitted.' },
+                { title: '§ 15 (2) BBiG – Crediting', text: 'The following are credited to the trainees\' training time: vocational-school weeks under paragraph 1 sentence 2 no. 3 at the average weekly training time.' }
             ],
             tips: [
                 'Check the block plan: at least 25 hours on five days?',
@@ -2211,7 +2211,7 @@ Kind regards
             verdictDetail: 'Taking part in the **intermediate exam** is a requirement for **admission to the final exam** (§ 43 (1) no. 2 BBiG) — even if its result does not count towards the grade in many occupations. In the **stretched final exam** there is "Part 1" instead of the intermediate exam, and it **does count** towards the final result. You must be **released with pay** for the exam (§ 15 (1) BBiG, § 19 (1) BBiG), and the company must register you with the chamber. Keeping you from it puts your qualification at risk.',
             laws: [
                 { title: '§ 43 (1) no. 2 BBiG – Admission', text: 'Anyone who has taken part in the prescribed intermediate exams is to be admitted to the final exam.' },
-                { title: '§ 15 (1) BBiG – Release', text: 'Trainers must release trainees to take part in exams.' }
+                { title: '§ 15 (1) BBiG – Release', text: 'Trainers must release trainees to take part in exams and training measures that must be carried out outside the training site under public-law or contractual provisions.' }
             ],
             tips: [
                 'Pass on the exam date early and get it confirmed in writing.',
@@ -2235,7 +2235,7 @@ Kind regards
             title: '"You pay the exam fee."',
             desc: 'The company wants you to repay the cost of the intermediate or final exam.',
             verdictShort: 'No — the training company bears the cost of exams.',
-            verdictDetail: 'The chamber\'s **exam fees** for intermediate and final exams are borne by the **training company**; they are part of the cost of training. Everything you need **for the exam** (exam materials, workpieces, tools) must also be provided free of charge (§ 14 (1) no. 3 BBiG). An agreement under which you pay for your training is **void** (§ 12 (2) no. 1 BBiG). This also applies to a **retake** as long as you are still in training. After the training relationship ends — e.g. if you retake an exam later without a contract — it may be different.',
+            verdictDetail: 'The chamber\'s **exam fees** for intermediate and final exams are borne by the **training company**; they are part of the cost of training. For you as a trainee the final exam is expressly **free of charge** (§ 37 (4) BBiG; this applies to the intermediate exam accordingly via § 48 (1) BBiG). Everything you need **for the exam** (exam materials, workpieces, tools) must also be provided free of charge (§ 14 (1) no. 3 BBiG). An agreement under which you pay for your training is **void** (§ 12 (2) no. 1 BBiG). This also applies to a **retake** as long as you are still in training. After the training relationship ends — e.g. if you retake an exam later without a contract — it may be different.',
             laws: [
                 { title: '§ 14 (1) no. 3 BBiG – Training materials', text: 'Trainers must provide free of charge the materials required for taking intermediate and final exams.' },
                 { title: '§ 12 (2) no. 1 BBiG – Void', text: 'An agreement obliging trainees to pay compensation for their vocational training is void.' }
@@ -2309,7 +2309,7 @@ Kind regards
             verdictDetail: 'Training pay for the current month must be paid **no later than the last working day of the month** (§ 18 (2) BBiG). That is a fixed statutory deadline — payment "in the middle of next month" is not allowed for trainees, not even by contract (§ 25 BBiG). If the company does not pay, it is **in default** from the following day and owes **default interest** (§§ 286, 288 BGB). If pay is repeatedly or permanently withheld, that can be a **good cause** for you to terminate the training yourself (§ 22 (2) no. 1 BBiG) — get advice before doing so.',
             laws: [
                 { title: '§ 18 (2) BBiG – Due date', text: 'Pay for the current calendar month is due no later than the last working day of the month.' },
-                { title: '§ 286 BGB – Default', text: 'If a calendar date is set for performance, the debtor is in default without a reminder if it does not perform on time.' },
+                { title: '§ 286 (2) no. 1 BGB – Default', text: 'A reminder is not required if a time determined by the calendar is set for performance.' },
                 { title: '§ 25 BBiG – Mandatory', text: 'Agreements deviating from these provisions to the trainee\'s disadvantage are void.' }
             ],
             tips: [
@@ -2337,7 +2337,7 @@ Kind regards
             verdictDetail: 'The Vocational Training Act expressly prohibits trainees paying for their training. **Void** are agreements on **compensation for the vocational training**, **contractual penalties**, **excluding or limiting damage claims** and **damages as flat amounts** (§ 12 (2) BBiG). A clause "if you quit you pay €X" or "repayment of course costs" is therefore invalid — whether or not you signed it. The rest of the contract remains valid. Only for genuine, proven damage after an unjustified ending of the contract can the company claim compensation, and strict deadlines apply (§ 23 BBiG).',
             laws: [
                 { title: '§ 12 (2) BBiG – Void agreements', text: 'Agreements obliging trainees to pay compensation for their training, contractual penalties, excluding or limiting damage claims and setting damages as flat amounts are void.' },
-                { title: '§ 23 BBiG – Damages', text: 'If the training relationship is ended early after probation, damage claims can only be asserted within three months of its end.' }
+                { title: '§ 23 BBiG – Damages', text: 'If the training relationship is ended early after probation, the trainer or trainee may claim damages if the other party is responsible for the reason for the termination. This does not apply to termination under § 22 (2) no. 2. The claim lapses if it is not asserted within three months of the end of the training relationship.' }
             ],
             tips: [
                 'Do not sign a repayment agreement — it would be void anyway.',
@@ -2422,7 +2422,7 @@ Kind regards
             verdictDetail: 'There is no **statutory** Christmas or holiday bonus. A right can arise, however, from a **collective agreement** (often expressly including trainees), your **training contract**, a **works agreement** or **company practice** (the company has paid it without reservation for several years). If the company pays voluntarily, it must observe the **principle of equal treatment**: it may only exclude groups for an **objective reason**. Such a reason can lie in the purpose of the payment (e.g. rewarding company loyalty); a mere "trainees get nothing" is not always enough. **How much?** There is no statutory amount; it is set in the collective agreement or your contract and varies widely. WSI reports Christmas bonus and holiday pay together at sometimes over 120% of a monthly allowance, for example in the chemical industry, and 100% or more in the metal and electrical industry, depending on the region. Without a collective agreement it can also be nothing.',
             laws: [
                 { title: 'Principle of equal treatment (BAG)', text: 'If an employer grants voluntary benefits according to a recognisable system, it may not exclude individual employees or groups without an objective reason.' },
-                { title: '§ 10 (2) BBiG – Applicable law', text: 'The legal provisions and principles applicable to employment contracts apply to the training contract.' },
+                { title: '§ 10 (2) BBiG – Applicable law', text: 'Unless the nature and purpose of the training contract or this Act provide otherwise, the legal provisions and principles applicable to employment contracts apply to it.' },
                 { title: 'WSI collective agreement archive, 20 large sectors (September 2026)', text: 'In all sectors examined, except hairdressing and floristry in eastern Germany, collective agreements set a Christmas bonus, holiday pay or both for trainees. Together sometimes over 120% of a monthly allowance, for example in the chemical industry, and 100% or more in the metal and electrical industry, depending on the region.' }
             ],
             tips: [
@@ -2453,7 +2453,7 @@ Kind regards
             verdictShort: 'Yes you do — during your first training there is child benefit, however much you earn.',
             verdictDetail: 'For children in their **first vocational training** there is **child benefit until the 25th birthday**, **regardless of how much training pay you earn** (§ 32 (4) EStG). It is usually paid to your parents, who can pass it on to you. If, because of the training, you **no longer live with your parents** because the company is too far away, you can apply for **vocational training allowance (BAB)** at the employment agency (§§ 56 ff. SGB III); whether and how much you receive depends on your income and your parents\'. For your own flat, housing benefit may also be an option.',
             laws: [
-                { title: '§ 32 (4) EStG – Children in training', text: 'A child aged 18 but not yet 25 is taken into account if being trained for an occupation; in first training without any check of employment.' },
+                { title: '§ 32 (4) EStG – Children in training', text: 'A child who has completed their 18th year is taken into account if they have not yet completed their 25th year and are being trained for an occupation. After completing a first vocational training, they are taken into account only if they are not in gainful employment.' },
                 { title: '§ 56 SGB III – Vocational training allowance', text: 'Trainees are entitled to vocational training allowance during eligible training if they belong to the eligible group and do not have the necessary funds otherwise.' }
             ],
             tips: [

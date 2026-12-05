@@ -1455,7 +1455,7 @@ Mit freundlichen Grüßen
 
 am [Datum] ist mir bei [Tätigkeit] [Gerät] beschädigt worden. Ich bedaure das. Den Ablauf habe ich so festgehalten: [kurze Schilderung].
 
-Eine Kostenübernahme durch mich kommt nach den Grundsätzen der Arbeitnehmerhaftung nur bei grober Fahrlässigkeit oder Vorsatz in Betracht, die hier nicht vorliegen. Ich bitte darum, von einem Abzug abzusehen.
+Nach den Grundsätzen der Arbeitnehmerhaftung hafte ich bei leichter Fahrlässigkeit nicht und bei mittlerer nur anteilig; eine volle Haftung kommt nur bei grober Fahrlässigkeit oder Vorsatz in Betracht, die hier nicht vorliegen. Ich bitte darum, von einem Abzug abzusehen.
 
 Mit freundlichen Grüßen
 [Dein Name]`
@@ -1483,7 +1483,7 @@ Mit freundlichen Grüßen
             'Werktage = Mo–Sa. Bei 5-Tage-Woche: 24 Werktage = 20 Arbeitstage.',
             'Alter zu Jahresbeginn entscheidet — wer im Januar noch 17 ist, hat das ganze Jahr 25 Tage.',
             'Mehrurlaub aus Tarif/Vertrag = bindend, nicht kürzbar einseitig.',
-            'Bei Wechsel Probezeit → Vollzeit: Urlaub anteilig bis Jahresende, danach voller Anspruch.'
+            'Fängst du mitten im Jahr an, kann dein Anspruch im ersten Jahr anteilig sein (§ 5 BUrlG).'
         ],
         email: {
             subject: 'Klärung des Urlaubsanspruchs',
@@ -1540,11 +1540,11 @@ Mit freundlichen Grüßen
         law: '§ 7 Abs. 2 BUrlG / § 19 Abs. 3 JArbSchG',
         severity: 2,
         verdict: 'nein',
-        verdictShort: 'Ein zusammenhängender Urlaub von mind. 12 Werktagen ist Pflicht!',
-        verdictDetail: 'Der Urlaub ist zusammenhängend zu gewähren, es sei denn, dringende betriebliche oder persönliche Gründe rechtfertigen die Teilung (§ 7 Abs. 2 BUrlG). Bei mehr als 12 Werktagen Urlaub muss mindestens ein Teil 12 zusammenhängende Werktage umfassen. Für Jugendliche: Urlaub soll zusammenhängend und in der unterrichtsfreien Zeit der Berufsschule gegeben werden (§ 19 Abs. 3 JArbSchG).',
+        verdictShort: 'Grundsätzlich zusammenhängend — und bei Teilung ein Block von mind. 12 Werktagen!',
+        verdictDetail: 'Der Urlaub ist zusammenhängend zu gewähren, es sei denn, dringende betriebliche oder persönliche Gründe rechtfertigen die Teilung (§ 7 Abs. 2 BUrlG). Ist eine Teilung nötig und hast du Anspruch auf mehr als 12 Werktage, muss mindestens ein Teil 12 zusammenhängende Werktage umfassen. Für Jugendliche gilt § 7 BUrlG entsprechend (§ 19 Abs. 4 JArbSchG); außerdem soll der Urlaub in die Berufsschulferien gelegt werden (§ 19 Abs. 3 JArbSchG).',
         laws: [
             { title: '§ 7 Abs. 2 BUrlG – Teilung des Urlaubs', text: 'Der Urlaub ist zusammenhängend zu gewähren, es sei denn, dass dringende betriebliche oder in der Person des Arbeitnehmers liegende Gründe eine Teilung des Urlaubs erforderlich machen. Kann der Urlaub aus diesen Gründen nicht zusammenhängend gewährt werden und hat der Arbeitnehmer Anspruch auf Urlaub von mehr als zwölf Werktagen, so muss einer der Urlaubsteile mindestens zwölf aufeinanderfolgende Werktage umfassen.' },
-            { title: '§ 19 Abs. 3 JArbSchG', text: 'Der Urlaub soll Jugendlichen, die noch der Berufsschulpflicht unterliegen, möglichst in der Berufsschulferien gegeben werden.' }
+            { title: '§ 19 Abs. 3 JArbSchG', text: 'Der Urlaub soll Berufsschülern in der Zeit der Berufsschulferien gegeben werden.' }
         ],
         tips: [
             'Plane mindestens einen Block von 12 Werktagen (≈ 2 Wochen) im Jahr ein.',
@@ -1558,7 +1558,7 @@ Mit freundlichen Grüßen
 
 ich möchte vom [Datum] bis [Datum] ([X Werktage]) zusammenhängenden Urlaub nehmen.
 
-Nach § 7 Abs. 2 BUrlG ist der Urlaub grundsätzlich zusammenhängend zu gewähren. Bei mehr als 12 Werktagen Jahresurlaub muss mindestens ein Teil 12 aufeinanderfolgende Werktage umfassen.
+Nach § 7 Abs. 2 BUrlG ist der Urlaub grundsätzlich zusammenhängend zu gewähren. Muss er aus dringenden Gründen geteilt werden, muss bei mehr als 12 Werktagen Jahresurlaub mindestens ein Teil 12 aufeinanderfolgende Werktage umfassen.
 
 Ich bitte um Genehmigung des Antrags.
 
@@ -1578,7 +1578,7 @@ Mit freundlichen Grüßen
         verdictDetail: 'Den **vollen Jahresurlaub** erwirbst du nach **sechs Monaten** im Betrieb (Wartezeit, § 4 BUrlG). In dieser Zeit muss der Betrieb Urlaub nicht gewähren, er **darf** es aber, und viele tun es. Mit der Probezeit hat das nichts zu tun, sie ist oft kürzer (1–4 Monate). Wichtig: Fängst du mitten im Jahr an, hast du im ersten Jahr anteilig Anspruch — ein Zwölftel pro vollem Monat, wenn du die Wartezeit in diesem Jahr nicht mehr erfüllst (§ 5 BUrlG). Endet die Ausbildung vorher, wird nicht genommener Urlaub in Geld abgegolten.',
         laws: [
             { title: '§ 4 BUrlG – Wartezeit', text: 'Der volle Urlaubsanspruch wird erstmalig nach sechsmonatigem Bestehen des Arbeitsverhältnisses erworben.' },
-            { title: '§ 5 Abs. 1 BUrlG – Teilurlaub', text: 'Anspruch auf ein Zwölftel des Jahresurlaubs für jeden vollen Monat besteht u. a. für Zeiten, für die wegen Nichterfüllung der Wartezeit kein voller Urlaubsanspruch entsteht.' }
+            { title: '§ 5 Abs. 1 BUrlG – Teilurlaub', text: 'Anspruch auf ein Zwölftel des Jahresurlaubs für jeden vollen Monat des Bestehens des Arbeitsverhältnisses hat der Arbeitnehmer für Zeiten eines Kalenderjahrs, für die er wegen Nichterfüllung der Wartezeit in diesem Kalenderjahr keinen vollen Urlaubsanspruch erwirbt.' }
         ],
         tips: [
             'Frag einfach — viele Betriebe gewähren Urlaub schon in den ersten Monaten.',
@@ -1598,7 +1598,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Schultage sind kein Urlaub — die Schule bleibt Pflicht.',
         verdictDetail: 'Berufsschule ist Pflicht und **Ausbildungszeit**, kein Urlaub: Für Schultage bist du freigestellt (§ 15 BBiG), sie dürfen nicht von deinem Urlaub abgezogen werden. Urlaub gilt nur für Tage, an denen du sonst im Betrieb wärst. Für **Minderjährige** steht es ausdrücklich im Gesetz: Urlaub **soll in den Berufsschulferien** gegeben werden, und für jeden Berufsschultag, an dem du während des Urlaubs zur Schule gehst, bekommst du einen **zusätzlichen Urlaubstag** (§ 19 Abs. 3 JArbSchG). Für Volljährige gilt sinngemäß dasselbe: In der Schulzeit ist Urlaub praktisch wertlos, weil die Schulpflicht bleibt.',
         laws: [
-            { title: '§ 19 Abs. 3 JArbSchG – Berufsschule', text: 'Der Urlaub soll Berufsschülern in der Zeit der Berufsschulferien gegeben werden. Soweit er nicht in den Ferien gegeben wird, ist für jeden Berufsschultag, an dem die Schule während des Urlaubs besucht wird, ein weiterer Urlaubstag zu gewähren.' },
+            { title: '§ 19 Abs. 3 JArbSchG – Berufsschule', text: 'Der Urlaub soll Berufsschülern in der Zeit der Berufsschulferien gegeben werden. Soweit er nicht in den Berufsschulferien gegeben wird, ist für jeden Berufsschultag, an dem die Berufsschule während des Urlaubs besucht wird, ein weiterer Urlaubstag zu gewähren.' },
             { title: '§ 15 Abs. 1 BBiG – Freistellung', text: 'Ausbildende haben Auszubildende für die Teilnahme am Berufsschulunterricht freizustellen.' }
         ],
         tips: [
@@ -1667,7 +1667,7 @@ Mit freundlichen Grüßen
         ],
         tips: [
             'Plane Resturlaub früh, aber denk an Prüfungstermine.',
-            'Die Ausbildung endet mit dem Bestehen der Abschlussprüfung — auch vor dem Vertragsende.',
+            'Bestehst du die Abschlussprüfung früher, endet die Ausbildung mit der Bekanntgabe des Ergebnisses (§ 21 Abs. 2 BBiG) — auch vor dem Vertragsende.',
             'Prüfe deine letzte Abrechnung auf die Urlaubsabgeltung.',
             'Ausschlussfristen im Vertrag beachten: Ansprüche zügig schriftlich geltend machen.'
         ],
@@ -1753,7 +1753,7 @@ Mit freundlichen Grüßen
         laws: [
             { title: 'BAG 26.09.2002 – 6 AZR 486/00', text: 'Der Ausbildende trägt die Kosten der betrieblichen Ausbildung, nicht aber die Kosten, die im Zusammenhang mit dem Besuch der Berufsschule entstehen.' },
             { title: '§ 14 Abs. 1 Nr. 3 BBiG – Ausbildungsmittel', text: 'Ausbildende haben Auszubildenden kostenlos die Ausbildungsmittel zur Verfügung zu stellen, die zur Berufsausbildung und zum Ablegen der Prüfungen erforderlich sind.' },
-            { title: '§ 19 Abs. 1 Nr. 1 BBiG – Vergütung', text: 'Für die Zeit der Freistellung nach § 15 — also auch für Berufsschule und überbetriebliche Maßnahmen — ist die Vergütung weiterzuzahlen.' }
+            { title: '§ 19 Abs. 1 Nr. 1 BBiG – Vergütung', text: 'Auszubildenden ist die Vergütung auch zu zahlen für die Zeit der Freistellung (§ 15).' }
         ],
         tips: [
             'Frag beim Schulträger bzw. Landkreis nach Fahrtkosten- oder Unterkunftszuschüssen für Berufsschüler.',
@@ -1851,8 +1851,8 @@ Mit freundlichen Grüßen
         verdictShort: 'In einer Blockwoche mit mindestens 25 Stunden bist du die ganze Woche frei.',
         verdictDetail: 'Bei **Blockunterricht** mit planmäßig mindestens **25 Stunden an mindestens fünf Tagen** darf der Betrieb dich in dieser Woche **nicht beschäftigen** (§ 15 Abs. 1 BBiG) — das gilt seit 2020 für alle Azubis. Erlaubt sind nur **betriebliche Ausbildungsveranstaltungen** von bis zu **zwei Stunden pro Woche**, also z. B. ein kurzer Unterricht im Betrieb, keine normale Arbeit. Die Blockwoche wird mit deiner durchschnittlichen wöchentlichen Ausbildungszeit angerechnet (§ 15 Abs. 2 BBiG), du hast also keine Minusstunden.',
         laws: [
-            { title: '§ 15 Abs. 1 BBiG – Blockunterricht', text: 'Auszubildende dürfen nicht beschäftigt werden in Berufsschulwochen mit einem planmäßigen Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen; zusätzliche betriebliche Ausbildungsveranstaltungen bis zu zwei Stunden wöchentlich sind zulässig.' },
-            { title: '§ 15 Abs. 2 BBiG – Anrechnung', text: 'Berufsschulwochen nach Absatz 1 werden mit der durchschnittlichen wöchentlichen Ausbildungszeit angerechnet.' }
+            { title: '§ 15 Abs. 1 BBiG – Blockunterricht', text: 'Ausbildende haben Auszubildende freizustellen in Berufsschulwochen mit einem planmäßigen Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen. Im Fall von Satz 2 Nummer 3 sind zusätzliche betriebliche Ausbildungsveranstaltungen bis zu zwei Stunden wöchentlich zulässig.' },
+            { title: '§ 15 Abs. 2 BBiG – Anrechnung', text: 'Auf die Ausbildungszeit der Auszubildenden werden angerechnet: Berufsschulwochen nach Absatz 1 Satz 2 Nummer 3 mit der durchschnittlichen wöchentlichen Ausbildungszeit.' }
         ],
         tips: [
             'Prüfe den Blockplan: mindestens 25 Stunden an fünf Tagen?',
@@ -1905,7 +1905,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Du hast Anspruch auf Wiederholung — Vertrag verlängert sich auf Verlangen!',
         verdictDetail: 'Wer die Abschlussprüfung nicht besteht, kann sie zweimal wiederholen (§ 37 Abs. 1 BBiG). Auf dein Verlangen verlängert sich das Ausbildungsverhältnis bis zur nächsten Wiederholungsprüfung, höchstens um 1 Jahr (§ 21 Abs. 3 BBiG). Der Betrieb darf dich nicht "rausschmeißen" — die Verlängerung ist dein Recht. Vergütung läuft weiter.',
         laws: [
-            { title: '§ 21 Abs. 3 BBiG – Beendigung', text: 'Besteht der Auszubildende die Abschlussprüfung nicht, so verlängert sich das Berufsausbildungsverhältnis auf sein Verlangen bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr.' },
+            { title: '§ 21 Abs. 3 BBiG – Beendigung', text: 'Bestehen Auszubildende die Abschlussprüfung nicht, so verlängert sich das Berufsausbildungsverhältnis auf ihr Verlangen bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr.' },
             { title: '§ 37 Abs. 1 BBiG – Abschlussprüfung', text: 'Die Abschlussprüfung kann zweimal wiederholt werden.' }
         ],
         tips: [
@@ -1940,7 +1940,7 @@ Mit freundlichen Grüßen
         verdictDetail: 'Die Teilnahme an der **Zwischenprüfung** ist Voraussetzung für die **Zulassung zur Abschlussprüfung** (§ 43 Abs. 1 Nr. 2 BBiG) — auch wenn ihr Ergebnis in vielen Berufen nicht in die Note eingeht. Bei der **gestreckten Abschlussprüfung** gibt es statt der Zwischenprüfung „Teil 1", und der **zählt** schon für das Endergebnis. Für die Prüfung musst du **bezahlt freigestellt** werden (§ 15 Abs. 1 BBiG, § 19 Abs. 1 BBiG), und der Betrieb muss dich bei der Kammer anmelden. Dich davon abzuhalten, gefährdet deinen Abschluss.',
         laws: [
             { title: '§ 43 Abs. 1 Nr. 2 BBiG – Zulassung', text: 'Zur Abschlussprüfung ist zuzulassen, wer an den vorgeschriebenen Zwischenprüfungen teilgenommen hat.' },
-            { title: '§ 15 Abs. 1 BBiG – Freistellung', text: 'Ausbildende haben Auszubildende für die Teilnahme an Prüfungen freizustellen.' }
+            { title: '§ 15 Abs. 1 BBiG – Freistellung', text: 'Ausbildende haben Auszubildende freizustellen für die Teilnahme an Prüfungen und Ausbildungsmaßnahmen, die auf Grund öffentlich-rechtlicher oder vertraglicher Bestimmungen außerhalb der Ausbildungsstätte durchzuführen sind.' }
         ],
         tips: [
             'Prüfungstermin früh weitergeben und schriftlich bestätigen lassen.',
@@ -1969,7 +1969,7 @@ Mit freundlichen Grüßen
         severity: 2,
         verdict: 'nein',
         verdictShort: 'Nein — die Kosten der Prüfungen trägt der Ausbildungsbetrieb.',
-        verdictDetail: 'Die **Prüfungsgebühren** der Kammer für Zwischen- und Abschlussprüfung trägt der **Ausbildungsbetrieb**; sie gehören zu den Kosten der Ausbildung. Auch alles, was du **für die Prüfung** brauchst (Prüfungsmaterial, Werkstücke, Werkzeug), muss er kostenlos stellen (§ 14 Abs. 1 Nr. 3 BBiG). Eine Vereinbarung, nach der du für deine Ausbildung zahlst, ist **nichtig** (§ 12 Abs. 2 Nr. 1 BBiG). Das gilt auch für eine **Wiederholungsprüfung**, solange du noch in Ausbildung bist. Nach dem Ende des Ausbildungsverhältnisses — etwa wenn du eine Prüfung später ohne Vertrag wiederholst — kann das anders aussehen.',
+        verdictDetail: 'Die **Prüfungsgebühren** der Kammer für Zwischen- und Abschlussprüfung trägt der **Ausbildungsbetrieb**; sie gehören zu den Kosten der Ausbildung. Für dich als Azubi ist die Abschlussprüfung ausdrücklich **gebührenfrei** (§ 37 Abs. 4 BBiG; für die Zwischenprüfung gilt das über § 48 Abs. 1 BBiG entsprechend). Auch alles, was du **für die Prüfung** brauchst (Prüfungsmaterial, Werkstücke, Werkzeug), muss er kostenlos stellen (§ 14 Abs. 1 Nr. 3 BBiG). Eine Vereinbarung, nach der du für deine Ausbildung zahlst, ist **nichtig** (§ 12 Abs. 2 Nr. 1 BBiG). Das gilt auch für eine **Wiederholungsprüfung**, solange du noch in Ausbildung bist. Nach dem Ende des Ausbildungsverhältnisses — etwa wenn du eine Prüfung später ohne Vertrag wiederholst — kann das anders aussehen.',
         laws: [
             { title: '§ 14 Abs. 1 Nr. 3 BBiG – Ausbildungsmittel', text: 'Ausbildende haben die Mittel kostenlos zur Verfügung zu stellen, die zum Ablegen von Zwischen- und Abschlussprüfungen erforderlich sind.' },
             { title: '§ 12 Abs. 2 Nr. 1 BBiG – Nichtig', text: 'Nichtig ist eine Vereinbarung über die Verpflichtung Auszubildender, für die Berufsausbildung eine Entschädigung zu zahlen.' }
@@ -2004,7 +2004,7 @@ Mit freundlichen Grüßen
         verdictDetail: 'Rechtfertigen deine **Leistungen** es, kannst du **vor Ablauf der Ausbildungszeit** zur Abschlussprüfung zugelassen werden (§ 45 Abs. 1 BBiG). Der Betrieb und die Berufsschule werden **angehört**, entscheiden tut aber die Kammer. Üblich sind gute Noten in der Berufsschule und gute Leistungen im Betrieb; viele Kammern ziehen um bis zu sechs Monate vor. Davon zu unterscheiden ist die **Verkürzung** der Ausbildungszeit schon beim oder kurz nach Vertragsschluss, die Betrieb und Azubi **gemeinsam** beantragen (§ 8 Abs. 1 BBiG). Wer vorzeitig besteht, beendet die Ausbildung mit der Bekanntgabe des Ergebnisses.',
         laws: [
             { title: '§ 45 Abs. 1 BBiG – Vorzeitige Zulassung', text: 'Auszubildende können nach Anhörung der Ausbildenden und der Berufsschule vor Ablauf ihrer Ausbildungszeit zur Abschlussprüfung zugelassen werden, wenn ihre Leistungen dies rechtfertigen.' },
-            { title: '§ 8 Abs. 1 BBiG – Verkürzung', text: 'Auf gemeinsamen Antrag hat die zuständige Stelle die Ausbildungszeit zu kürzen, wenn zu erwarten ist, dass das Ausbildungsziel in der gekürzten Zeit erreicht wird.' }
+            { title: '§ 8 Abs. 1 BBiG – Verkürzung', text: 'Auf gemeinsamen Antrag der Auszubildenden und der Ausbildenden hat die zuständige Stelle die Ausbildungsdauer zu kürzen, wenn zu erwarten ist, dass das Ausbildungsziel in der gekürzten Dauer erreicht wird.' }
         ],
         tips: [
             'Frag deine Kammer nach ihren Kriterien (oft Notenschnitt 2,0 oder besser).',
@@ -2026,10 +2026,10 @@ Mit freundlichen Grüßen
         severity: 3,
         verdict: 'nein',
         verdictShort: 'Unter dem Mindestbetrag? Dann ist die Vergütung zu niedrig!',
-        verdictDetail: 'Die **Mindestausbildungsvergütung** (§ 17 Abs. 2 BBiG) hängt am Jahr deines **Ausbildungsbeginns** und steigt mit jedem Ausbildungsjahr um feste Aufschläge (+18 %, +35 %, +40 %). Beginn 2025: 682 / 805 / 921 / 955 €. Beginn 2026: **724 / 854 / 977 / 1.014 €**. Beginn 2027: 764 / 902 / 1.031 / 1.070 € (vom Bundesministerium im Bundesgesetzblatt bekannt gemacht). Ein tarifgebundener Betrieb darf den Tarif zahlen, auch wenn er darunter liegt (§ 17 Abs. 3 BBiG). Ein Betrieb ohne Tarifbindung darf den Branchentarif um höchstens 20 % unterschreiten (§ 17 Abs. 4 BBiG). Zu wenig gezahlt? Die Differenz kannst du nachfordern — achte auf Ausschlussfristen im Vertrag.',
+        verdictDetail: 'Die **Mindestausbildungsvergütung** (§ 17 Abs. 2 BBiG) hängt am Jahr deines **Ausbildungsbeginns** und steigt mit jedem Ausbildungsjahr um feste Aufschläge (+18 %, +35 %, +40 %). Beginn 2025: 682 / 805 / 921 / 955 €. Beginn 2026: **724 / 854 / 977 / 1.014 €**. Beginn 2027: 764 / 902 / 1.031 / 1.070 € (vom Bundesministerium im Bundesgesetzblatt bekannt gemacht). Ein tarifgebundener Betrieb darf den Tarif zahlen, auch wenn er darunter liegt (§ 17 Abs. 3 BBiG). Bei einem Betrieb ohne Tarifbindung ist die Vergütung in der Regel nicht angemessen, wenn sie den Branchentarif um mehr als 20 % unterschreitet (§ 17 Abs. 4 BBiG). Zu wenig gezahlt? Die Differenz kannst du nachfordern — achte auf Ausschlussfristen im Vertrag.',
         laws: [
             { title: '§ 17 Abs. 1 BBiG – Angemessene Vergütung', text: 'Ausbildende haben Auszubildenden eine angemessene Vergütung zu gewähren. Sie steigt mit fortschreitender Berufsausbildung, mindestens jährlich, an.' },
-            { title: '§ 17 Abs. 2 BBiG – Mindestvergütung', text: 'Eine Vergütung unter den gesetzlichen Mindestbeträgen ist nicht angemessen. Die Beträge werden jährlich fortgeschrieben und im Bundesgesetzblatt bekannt gemacht.' },
+            { title: '§ 17 Abs. 2 BBiG – Mindestvergütung', text: 'Die Angemessenheit der Vergütung ist ausgeschlossen, wenn sie die gesetzliche monatliche Mindestvergütung unterschreitet. Die Höhe der Mindestvergütung wird zum 1. Januar eines jeden Jahres fortgeschrieben und im Bundesgesetzblatt bekannt gemacht.' },
             { title: '§ 17 Abs. 3 BBiG – Tarifvertrag', text: 'Angemessen ist auch eine für den Ausbildenden geltende tarifvertragliche Vergütung, selbst wenn sie die Mindestvergütung unterschreitet.' }
         ],
         tips: [
@@ -2061,7 +2061,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Steigerung ist Pflicht — mindestens jährlich!',
         verdictDetail: 'Die Ausbildungsvergütung muss mit fortschreitender Ausbildung **mindestens einmal jährlich ansteigen** (§ 17 Abs. 1 BBiG). Das ist keine Kulanz, sondern Pflicht. Wie hoch, regelt ein geltender Tarifvertrag; sonst gilt mindestens die gesetzliche Mindestvergütung deines Beginn-Jahrgangs mit ihren festen Aufschlägen (+18 % im 2., +35 % im 3., +40 % im 4. Jahr gegenüber dem 1. Jahr, § 17 Abs. 2 BBiG). Eine Vergütung, die über die Lehrjahre gleich bleibt, ist rechtswidrig.',
         laws: [
-            { title: '§ 17 Abs. 1 BBiG – Vergütung', text: 'Die Vergütung ist nach dem Lebensalter des Auszubildenden so zu bemessen, dass sie mit fortschreitender Berufsausbildung, mindestens jährlich, ansteigt.' }
+            { title: '§ 17 Abs. 1 BBiG – Vergütung', text: 'Die Vergütung steigt mit fortschreitender Berufsausbildung, mindestens jährlich, an.' }
         ],
         tips: [
             'Beim Wechsel ins neue Lehrjahr aktiv nachfragen, wann die Erhöhung kommt.',
@@ -2098,7 +2098,7 @@ Mit freundlichen Grüßen
         ],
         tips: [
             'Pauschalklauseln im Ausbildungsvertrag sind unwirksam — du kannst trotzdem fordern.',
-            'Wahlrecht: Geld ODER Freizeit-Ausgleich. Du kannst nicht beides, aber du wählst.',
+            'Geld ODER Freizeit-Ausgleich — beides zugleich gibt es nicht. Wer wählt, regelt das Gesetz nicht ausdrücklich; sprich es mit dem Betrieb ab.',
             'Genaue Aufzeichnung der Überstunden ist Gold wert (Datum, Anlass, Dauer).',
             'Höhe: Stundenwert = monatliche Vergütung / vereinbarte Monatsstunden, ggf. zzgl. Zuschlag.'
         ],
@@ -2108,7 +2108,7 @@ Mit freundlichen Grüßen
 
 in den letzten [Wochen/Monaten] habe ich [X] Überstunden geleistet (Aufstellung im Anhang).
 
-Nach § 17 Abs. 7 BBiG sind diese Stunden entweder durch Vergütung oder durch Freizeit auszugleichen. Ich entscheide mich für [Freizeitausgleich / Auszahlung].
+Nach § 17 Abs. 7 BBiG sind diese Stunden entweder durch Vergütung oder durch Freizeit auszugleichen. Ich bitte um [Freizeitausgleich / Auszahlung].
 
 Ich bitte um schriftliche Bestätigung des Ausgleichs.
 
@@ -2148,7 +2148,7 @@ Mit freundlichen Grüßen
         verdictDetail: 'Die Ausbildungsvergütung für den laufenden Monat ist **spätestens am letzten Arbeitstag des Monats** zu zahlen (§ 18 Abs. 2 BBiG). Das ist eine feste gesetzliche Frist — eine Zahlung „Mitte nächsten Monats" ist für Azubis nicht zulässig, auch nicht per Vertrag (§ 25 BBiG). Zahlt der Betrieb nicht, ist er ab dem Folgetag **in Verzug** und schuldet **Verzugszinsen** (§§ 286, 288 BGB). Bleibt die Vergütung wiederholt oder dauerhaft aus, kann das ein **wichtiger Grund** sein, das Ausbildungsverhältnis selbst zu kündigen (§ 22 Abs. 2 Nr. 1 BBiG) — davor solltest du dich beraten lassen.',
         laws: [
             { title: '§ 18 Abs. 2 BBiG – Fälligkeit', text: 'Die Vergütung für den laufenden Kalendermonat ist spätestens am letzten Arbeitstag des Monats zu zahlen.' },
-            { title: '§ 286 BGB – Verzug', text: 'Ist für die Leistung eine Zeit nach dem Kalender bestimmt, kommt der Schuldner ohne Mahnung in Verzug, wenn er nicht zur bestimmten Zeit leistet.' },
+            { title: '§ 286 Abs. 2 Nr. 1 BGB – Verzug', text: 'Der Mahnung bedarf es nicht, wenn für die Leistung eine Zeit nach dem Kalender bestimmt ist.' },
             { title: '§ 25 BBiG – Unabdingbarkeit', text: 'Vereinbarungen, die zuungunsten Auszubildender von diesen Vorschriften abweichen, sind nichtig.' }
         ],
         tips: [
@@ -2181,7 +2181,7 @@ Mit freundlichen Grüßen
         verdictDetail: 'Das Berufsbildungsgesetz verbietet ausdrücklich, dass Azubis für ihre Ausbildung zahlen. **Nichtig** sind Vereinbarungen über eine **Entschädigung für die Berufsausbildung**, **Vertragsstrafen**, den **Ausschluss oder die Beschränkung von Schadensersatzansprüchen** und **Schadensersatz in Pauschbeträgen** (§ 12 Abs. 2 BBiG). Eine Klausel „bei Abbruch zahlst du X €" oder „Rückzahlung der Lehrgangskosten" ist deshalb unwirksam — egal, ob du sie unterschrieben hast. Der Rest des Vertrags bleibt gültig. Nur bei einem echten, nachgewiesenen Schaden nach einer unberechtigten Vertragsauflösung kann der Betrieb Ersatz verlangen, und dafür gelten enge Fristen (§ 23 BBiG).',
         laws: [
             { title: '§ 12 Abs. 2 BBiG – Nichtige Vereinbarungen', text: 'Nichtig sind Vereinbarungen über die Verpflichtung Auszubildender, für die Berufsausbildung eine Entschädigung zu zahlen, Vertragsstrafen, den Ausschluss oder die Beschränkung von Schadensersatzansprüchen und die Festsetzung von Schadensersatz in Pauschbeträgen.' },
-            { title: '§ 23 BBiG – Schadensersatz', text: 'Wird das Berufsausbildungsverhältnis nach der Probezeit vorzeitig gelöst, können Schadensersatzansprüche nur innerhalb von drei Monaten nach Beendigung geltend gemacht werden.' }
+            { title: '§ 23 BBiG – Schadensersatz', text: 'Wird das Berufsausbildungsverhältnis nach der Probezeit vorzeitig gelöst, so können Ausbildende oder Auszubildende Ersatz des Schadens verlangen, wenn die andere Person den Grund für die Auflösung zu vertreten hat. Dies gilt nicht im Falle des § 22 Absatz 2 Nummer 2. Der Anspruch erlischt, wenn er nicht innerhalb von drei Monaten nach Beendigung des Berufsausbildungsverhältnisses geltend gemacht wird.' }
         ],
         tips: [
             'Unterschreibe keine Rückzahlungsvereinbarung — sie wäre ohnehin nichtig.',
@@ -2266,7 +2266,7 @@ Mit freundlichen Grüßen
         verdictDetail: 'Ein **gesetzliches** Weihnachts- oder Urlaubsgeld gibt es nicht. Ein Anspruch kann sich aber ergeben aus: einem **Tarifvertrag** (oft auch ausdrücklich für Azubis), deinem **Ausbildungsvertrag**, einer **Betriebsvereinbarung** oder einer **betrieblichen Übung** (der Betrieb zahlt mehrere Jahre vorbehaltlos). Zahlt der Betrieb freiwillig, muss er den **Gleichbehandlungsgrundsatz** beachten: Er darf Gruppen nur aus einem **sachlichen Grund** ausnehmen. Ein solcher Grund kann im unterschiedlichen Zweck der Zahlung liegen (z. B. Belohnung für Betriebstreue), ein bloßes „Azubis kriegen nichts" reicht nicht immer. **Wie viel?** Eine gesetzliche Höhe gibt es nicht, sie steht im Tarifvertrag oder in deinem Vertrag und schwankt stark. Das WSI nennt für Weihnachts- und Urlaubsgeld zusammen teils über 120 % einer Monatsvergütung, etwa in der Chemischen Industrie, in der Metall- und Elektroindustrie 100 % oder mehr, je nach Region. Ohne Tarifbindung kann es auch nichts sein.',
         laws: [
             { title: 'Gleichbehandlungsgrundsatz (BAG)', text: 'Gewährt der Arbeitgeber freiwillige Leistungen nach einem erkennbaren System, darf er einzelne Beschäftigte oder Gruppen nicht ohne sachlichen Grund ausnehmen.' },
-            { title: '§ 10 Abs. 2 BBiG – Anwendbares Recht', text: 'Auf den Berufsausbildungsvertrag sind die für den Arbeitsvertrag geltenden Rechtsvorschriften und Rechtsgrundsätze anzuwenden.' },
+            { title: '§ 10 Abs. 2 BBiG – Anwendbares Recht', text: 'Auf den Berufsausbildungsvertrag sind, soweit sich aus seinem Wesen und Zweck und aus diesem Gesetz nichts anderes ergibt, die für den Arbeitsvertrag geltenden Rechtsvorschriften und Rechtsgrundsätze anzuwenden.' },
             { title: 'WSI-Tarifarchiv, 20 große Tarifbranchen (September 2026)', text: 'In allen untersuchten Branchen außer dem Friseurhandwerk und der Floristik in Ostdeutschland stehen Weihnachtsgeld, Urlaubsgeld oder beides für Azubis im Tarifvertrag. Zusammen teils über 120 % einer Monatsvergütung, etwa in der Chemischen Industrie, in der Metall- und Elektroindustrie 100 % oder mehr, je nach Region.' }
         ],
         tips: [
@@ -2307,7 +2307,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Doch — in der ersten Ausbildung gibt es Kindergeld, egal wie viel du verdienst.',
         verdictDetail: 'Für Kinder in der **ersten Berufsausbildung** gibt es **Kindergeld bis zum 25. Geburtstag**, und zwar **unabhängig von der Höhe deiner Ausbildungsvergütung** (§ 32 Abs. 4 EStG). Ausgezahlt wird es in der Regel an deine Eltern, die es dir weitergeben können. Wohnst du wegen der Ausbildung **nicht mehr bei deinen Eltern**, weil der Betrieb zu weit weg ist, kannst du **Berufsausbildungsbeihilfe (BAB)** bei der Agentur für Arbeit beantragen (§§ 56 ff. SGB III); ob und wie viel du bekommst, hängt von deinem und dem Einkommen deiner Eltern ab. Für eine eigene Wohnung kann außerdem Wohngeld infrage kommen.',
         laws: [
-            { title: '§ 32 Abs. 4 EStG – Kinder in Ausbildung', text: 'Ein Kind, das das 18., aber noch nicht das 25. Lebensjahr vollendet hat, wird berücksichtigt, wenn es für einen Beruf ausgebildet wird; in der Erstausbildung ohne Prüfung einer Erwerbstätigkeit.' },
+            { title: '§ 32 Abs. 4 EStG – Kinder in Ausbildung', text: 'Ein Kind, das das 18. Lebensjahr vollendet hat, wird berücksichtigt, wenn es noch nicht das 25. Lebensjahr vollendet hat und für einen Beruf ausgebildet wird. Nach Abschluss einer erstmaligen Berufsausbildung wird es nur berücksichtigt, wenn es keiner Erwerbstätigkeit nachgeht.' },
             { title: '§ 56 SGB III – Berufsausbildungsbeihilfe', text: 'Auszubildende haben Anspruch auf Berufsausbildungsbeihilfe während einer förderungsfähigen Berufsausbildung, wenn sie zum förderungsberechtigten Personenkreis gehören und ihnen die erforderlichen Mittel nicht anderweitig zur Verfügung stehen.' }
         ],
         tips: [
@@ -2362,7 +2362,7 @@ Mit freundlichen Grüßen
         severity: 2,
         verdict: 'ja',
         verdictShort: 'Stimmt — aber die Probezeit ist auf 1–4 Monate begrenzt!',
-        verdictDetail: 'Während der Probezeit kann das Ausbildungsverhältnis von beiden Seiten jederzeit ohne Frist und ohne Begründung gekündigt werden (§ 22 Abs. 1 BBiG). ABER: Probezeit muss zwischen 1 und 4 Monaten liegen (§ 20 BBiG) — länger ist unzulässig. Sobald die Probezeit vorbei ist, kann der Betrieb nur noch aus **wichtigem Grund** kündigen. Kündigungen wegen Diskriminierung sind auch in der Probezeit verboten (§ 7 AGG). Auch in der Probezeit muss die Kündigung **schriftlich** erfolgen — per WhatsApp oder E-Mail ist sie unwirksam (§ 22 Abs. 3 BBiG).',
+        verdictDetail: 'Während der Probezeit kann das Ausbildungsverhältnis von beiden Seiten jederzeit ohne Frist und ohne Begründung gekündigt werden (§ 22 Abs. 1 BBiG). ABER: Probezeit muss zwischen 1 und 4 Monaten liegen (§ 20 BBiG) — länger ist unzulässig. Sobald die Probezeit vorbei ist, kann der Betrieb nur noch aus **wichtigem Grund** kündigen. Eine Kündigung, die dich wegen eines geschützten Merkmals (z. B. Herkunft, Geschlecht, Religion) benachteiligt, kann auch in der Probezeit unwirksam sein; bei Kündigungen wirken die AGG-Wertungen über die allgemeinen Vorschriften (§ 2 Abs. 4 AGG). Auch in der Probezeit muss die Kündigung **schriftlich** erfolgen — per WhatsApp oder E-Mail ist sie unwirksam (§ 22 Abs. 3 BBiG).',
         laws: [
             { title: '§ 20 BBiG – Probezeit', text: 'Das Berufsausbildungsverhältnis beginnt mit der Probezeit. Sie muss mindestens einen Monat und darf höchstens vier Monate betragen.' },
             { title: '§ 22 Abs. 1 BBiG – Kündigung Probezeit', text: 'Während der Probezeit kann das Berufsausbildungsverhältnis jederzeit ohne Einhalten einer Kündigungsfrist gekündigt werden.' }
@@ -2370,8 +2370,8 @@ Mit freundlichen Grüßen
         tips: [
             'Probezeit-Ende notieren (4 Monate nach Vertragsbeginn = Spätestens).',
             'Kündigung muss SCHRIFTLICH erfolgen — mündlich ist unwirksam (§ 22 Abs. 3 BBiG, § 623 BGB).',
-            'Bei AGG-Verstoß (Diskriminierung): Kündigung anfechtbar, Schadensersatz möglich.',
-            'JAV / Betriebsrat können bei Kündigungen angehört werden (§ 102 BetrVG).'
+            'Bei Diskriminierung: Die Kündigung kann unwirksam sein (Klage beim Arbeitsgericht, vorher ggf. Schlichtungsausschuss); eine Entschädigung nach § 15 AGG kann hinzukommen.',
+            'Gibt es einen Betriebsrat, muss er vor jeder Kündigung angehört werden — sonst ist sie unwirksam (§ 102 Abs. 1 BetrVG).'
         ],
         email: {
             subject: 'Klärung des Probezeit-Endes',
@@ -2403,7 +2403,7 @@ Mit freundlichen Grüßen
         tips: [
             'Kündigungsschreiben prüfen: schriftlich? Grund angegeben? Datum?',
             '2-Wochen-Frist seit Kenntnis vom Grund — sonst Kündigung unwirksam.',
-            'Bei wirtschaftlich-existenziellem Konflikt: SOFORT Klage beim Arbeitsgericht (3 Wochen Frist, § 4 KSchG analog § 22 BBiG).',
+            'Gibt es bei deiner Kammer einen Schlichtungsausschuss, ruf zuerst ihn an (§ 111 Abs. 2 ArbGG): Die 3-Wochen-Frist des § 4 KSchG gilt dafür nicht, nach dem Spruch läuft eine Klagefrist von 2 Wochen. Gibt es keinen Ausschuss, musst du innerhalb von 3 Wochen nach Zugang der Kündigung Klage beim Arbeitsgericht erheben (§§ 4, 13 KSchG). Lass dich sofort beraten.',
             'Schlichtungsausschuss der IHK vor Klage — oft Pflicht, hilft bei Einigung.'
         ],
         email: {
@@ -2434,12 +2434,12 @@ Mit freundlichen Grüßen
         verdictShort: 'IHK/HWK haben Schlichtungsausschüsse — kostenlos und vor Klage!',
         verdictDetail: 'Gibt es bei deiner Kammer einen **Schlichtungsausschuss** für Ausbildungsstreitigkeiten, musst du ihn vor einer Klage beim Arbeitsgericht anrufen (§ 111 Abs. 2 ArbGG). Das Verfahren ist kostenfrei und meist schneller als ein Prozess. Der Spruch des Ausschusses wird nur wirksam, wenn **beide Seiten ihn innerhalb einer Woche anerkennen**; dann kann daraus vollstreckt werden. Wird er nicht anerkannt, kannst du innerhalb von **zwei Wochen** nach dem Spruch Klage beim Arbeitsgericht erheben.',
         laws: [
-            { title: '§ 111 Abs. 2 ArbGG – Schlichtungsausschuss', text: 'In Streitigkeiten aus einem bestehenden Berufsausbildungsverhältnis kann die Anrufung des Arbeitsgerichts erst dann erfolgen, wenn vorher der Ausschuss zur Behandlung der Streitigkeit angerufen worden ist.' }
+            { title: '§ 111 Abs. 2 ArbGG – Schlichtungsausschuss', text: 'Wird der von ihm gefällte Spruch nicht innerhalb einer Woche von beiden Parteien anerkannt, so kann binnen zwei Wochen nach ergangenem Spruch Klage beim zuständigen Arbeitsgericht erhoben werden. Der Klage muß in allen Fällen die Verhandlung vor dem Ausschuß vorangegangen sein.' }
         ],
         tips: [
             'Anlaufstelle: IHK / Handwerkskammer deiner Region (siehe ihk.de / hwk.de).',
             'Kostenlos, in den meisten Fällen ohne Anwaltszwang.',
-            'Bei Kündigungsstreit: trotzdem 3-Wochen-Frist beachten (§ 4 KSchG).',
+            'Bei Kündigungsstreit: Die 3-Wochen-Frist des § 4 KSchG gilt für die Anrufung des Ausschusses nicht, nach dem Spruch läuft aber eine Klagefrist von 2 Wochen. Trotzdem zügig handeln.',
             'Gewerkschafts-Mitglieder bekommen oft Rechtsschutz und Beratung dazu.'
         ],
         email: {
@@ -2471,7 +2471,7 @@ Mit freundlichen Grüßen
         verdictShort: 'Dann hast du automatisch einen unbefristeten Arbeitsvertrag.',
         verdictDetail: 'Die Ausbildung endet mit der **Bekanntgabe des Prüfungsergebnisses**, wenn du vor dem vertraglichen Ende bestehst (§ 21 Abs. 2 BBiG). Arbeitest du danach **weiter**, ohne dass ausdrücklich etwas anderes vereinbart wurde, entsteht automatisch ein **Arbeitsverhältnis auf unbestimmte Zeit** (§ 24 BBiG) — mit Gehalt als Fachkraft statt Ausbildungsvergütung. Ein später nachgeschobener befristeter Vertrag ändert daran nichts mehr, weil eine Befristung vor Arbeitsbeginn schriftlich vereinbart sein muss. Dein Gehalt richtet sich dann nach Tarif, Vereinbarung oder dem, was im Betrieb für vergleichbare Fachkräfte üblich ist.',
         laws: [
-            { title: '§ 21 Abs. 2 BBiG – Ende', text: 'Bestehen Auszubildende vor Ablauf der Ausbildungszeit die Abschlussprüfung, so endet das Berufsausbildungsverhältnis mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss.' },
+            { title: '§ 21 Abs. 2 BBiG – Ende', text: 'Bestehen Auszubildende vor Ablauf der Ausbildungsdauer die Abschlussprüfung, so endet das Berufsausbildungsverhältnis mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss.' },
             { title: '§ 24 BBiG – Weiterarbeit', text: 'Werden Auszubildende im Anschluss an das Berufsausbildungsverhältnis beschäftigt, ohne dass hierüber ausdrücklich etwas vereinbart worden ist, so gilt ein Arbeitsverhältnis auf unbestimmte Zeit als begründet.' },
             { title: '§ 14 Abs. 4 TzBfG – Schriftform', text: 'Die Befristung eines Arbeitsvertrages bedarf zu ihrer Wirksamkeit der Schriftform.' }
         ],
