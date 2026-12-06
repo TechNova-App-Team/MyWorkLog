@@ -1,13 +1,16 @@
 # ═══════════════════════════════════════════════════════════
 # MyWorkLog — robots.txt
 # https://myworklog.de/
-# Last updated: 2026-09-28
+# Last updated: 2026-12-06
 # ═══════════════════════════════════════════════════════════
 
 Sitemap: https://myworklog.de/sitemap.xml
 
 # Alle Crawler (Suchmaschinen, KI, Social, SEO-Tools) dürfen alles
+# Content-Signal (contentsignals.org) sagt dasselbe maschinenlesbar: Suche, KI-Antworten
+# und KI-Training erlaubt. Cloudflares Agent-Readiness-Pruefung zaehlt die Zeile.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /config/supabase-config.js
 
