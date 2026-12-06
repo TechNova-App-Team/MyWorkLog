@@ -267,7 +267,9 @@
 
         <!-- Scenarios Grid -->
         <main>
-            <div class="scenarios-grid" id="scenariosGrid" role="list" aria-label="Szenarien zur Azubi-Rechtslage"></div>
+            <!-- Zwischen den Markern setzt tools/rechte-seiten.mjs beim Deploy alle Fälle als Karten ein
+                 (tools/rechte-liste.mjs): für Crawler ohne JS. Im Browser ersetzt renderScenarios() sie. -->
+            <div class="scenarios-grid" id="scenariosGrid" role="list" aria-label="Szenarien zur Azubi-Rechtslage"><!-- rc-liste:start --><!-- rc-liste:end --></div>
 
             <!-- No Results -->
             <div class="no-results" id="noResults" style="display:none;" aria-live="polite">

@@ -287,5 +287,29 @@ gruppe('Brief zum Ausfüllen');
   t(ohneMailSkript.length === 0, 'Seiten ohne Vorlage laden brief.js nicht', ohneMailSkript.join(','));
 }
 
+// ── 9. Fallliste ohne JS (seit 06.12.2026: KI-Crawler sahen auf der Übersicht 0 Fälle) ──
+gruppe('Fallliste ohne JS');
+{
+  const { karten, einsetzen, START, ENDE } = await import('./rechte-liste.mjs');
+  const quelle = fs.readFileSync('pages/rechte-checker/index.html', 'utf8');
+  t(quelle.split(START).length === 2 && quelle.split(ENDE).length === 2, 'Übersicht trägt die Marker genau einmal');
+  t(quelle.includes(START + ENDE), 'Quelle bleibt leer zwischen den Markern (Liste kommt erst beim Deploy)');
+  const textVon = (html) => new JSDOM('<div>' + html + '</div>').window.document;
+  for (const lang of ['de', 'en']) {
+    const doc = textVon(karten(lang));
+    const links = [...doc.querySelectorAll('article.scenario-card a.scenario-link')];
+    t(links.length > 0, lang + ': Gegenprobe, Karten gerendert');
+    const pre = lang === 'en' ? '/en' : '';
+    const fehlt = F.filter((s) => !links.some((a) => a.getAttribute('href') === pre + '/rechte-checker/' + s.id + '/'));
+    t(links.length === F.length && fehlt.length === 0, lang + ': jede der ' + F.length + ' Fallseiten verlinkt', fehlt.map((s) => s.id).slice(0, 8).join(','));
+    const titel = new Map(links.map((a) => [a.getAttribute('href').split('/').slice(-2)[0], a.textContent]));
+    const falscheSprache = F.filter((s) => titel.get(s.id) !== (lang === 'en' ? EN[s.id].title : s.title)).map((s) => s.id);
+    t(falscheSprache.length === 0, lang + ': Titel aus den Daten der Sprache', falscheSprache.slice(0, 8).join(','));
+  }
+  const einmal = einsetzen(quelle, 'de');
+  t(einmal.length > quelle.length + 50000 && einsetzen(einmal, 'de') === einmal, 'Einsetzen füllt zwischen den Markern und ist wiederholbar');
+  t(fs.readFileSync('tools/rechte-seiten.mjs', 'utf8').includes("process.env.CF_PAGES === '1'"), 'rechte-seiten setzt die Liste beim Deploy ein (CF_PAGES)');
+}
+
 console.log(`\nRechte-Checker: ${ok} ok, ${fehl} fehlgeschlagen`);
 process.exit(fehl ? 1 : 0);

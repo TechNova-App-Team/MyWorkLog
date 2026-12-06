@@ -10,6 +10,8 @@
 //         pages/en/rechte-checker/<id>/index.html  — Artefakt (pages/en ist gitignored)
 //         sitemap.xml zwischen <!-- rechte-faelle:start/end -->
 //         Fallzahl/Kategorienzahl auf pages/rechte-checker/index.html
+//         nur beim Deploy (CF_PAGES=1) oder mit --liste: alle Faelle als Karten in die
+//         Uebersicht DE + EN, fuer Crawler ohne JS (tools/rechte-liste.mjs)
 //
 // Warum eigene Seiten: Bis v8.6.3 war der Checker EINE Seite, deren Faelle erst
 // per JS entstanden. Google sah 51 Fragen hinter einer Adresse und fand ueber
@@ -702,6 +704,25 @@ const hpNeu = hpRoh
   .replace(/(id="rcStand" datetime=")[\d-]+(">)[^<]*(<)/, '$1' + STAND + '$2' + datumDe(STAND) + '$3');
 if (hpNeu !== hpRoh) { if (CHECK) abweichungen.push('pages/rechte-checker/index.html (Kennzahlen)'); else fs.writeFileSync(hpDatei, hpNeu); }
 
+// ── Alle Faelle als Karten ins Markup der Uebersicht — nur beim Deploy (Grund: tools/rechte-liste.mjs) ──
+const MIT_LISTE = !CHECK && (process.env.CF_PAGES === '1' || process.env.CF_PAGES === 'true' || process.argv.includes('--liste'));
+if (MIT_LISTE) {
+  const { einsetzen } = await import('./rechte-liste.mjs');
+  for (const [rel, lang] of [['pages/rechte-checker/index.html', 'de'], ['pages/en/rechte-checker/index.html', 'en']]) {
+    const datei = path.join(ROOT, rel);
+    if (!fs.existsSync(datei)) { console.warn('[rechte-seiten] ' + rel + ' fehlt (i18n:build nicht gelaufen?) — Liste dort nicht gesetzt.'); continue; }
+    try {
+      fs.writeFileSync(datei, einsetzen(fs.readFileSync(datei, 'utf8'), lang));
+    } catch (e) {
+      // Beim Deploy nie den ganzen Build an der Crawler-Liste scheitern lassen: die Seite
+      // funktioniert ohne sie (renderScenarios). Den Fehler selbst faengt vorher
+      // tools/rechte-checker.test.mjs in CI. Lokal mit --liste: laut abbrechen.
+      if (!process.argv.includes('--liste')) console.error('[rechte-seiten] ✗ Fallliste ' + lang + ' NICHT gesetzt: ' + e.message);
+      else throw e;
+    }
+  }
+}
+
 if (CHECK) {
   if (abweichungen.length) {
     console.error('[rechte-seiten] nicht aktuell — node tools/rechte-seiten.mjs ausfuehren:\n  ' + abweichungen.slice(0, 20).join('\n  ') + (abweichungen.length > 20 ? '\n  … und ' + (abweichungen.length - 20) + ' weitere' : ''));
@@ -709,5 +730,5 @@ if (CHECK) {
   }
   console.log('[rechte-seiten] ✓ ' + faelle.length + ' Fallseiten, Sitemap und Kennzahlen aktuell.');
 } else {
-  console.log('[rechte-seiten] ✓ ' + faelle.length + ' Fälle → DE + EN, Sitemap ' + (smNeu !== smRoh ? 'aktualisiert' : 'unverändert') + '.');
+  console.log('[rechte-seiten] ✓ ' + faelle.length + ' Fälle → DE + EN, Sitemap ' + (smNeu !== smRoh ? 'aktualisiert' : 'unverändert') + (MIT_LISTE ? ', Fallliste in der Übersicht' : '') + '.');
 }
