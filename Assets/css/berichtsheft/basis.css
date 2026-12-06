@@ -285,27 +285,16 @@ body {
     flex-wrap: wrap;
 }
 
-/* Marke: das Zifferblatt des App-Symbols (Memory "Markenbild": zu drei
-   Vierteln geschlossener Ring, Punkt im Spalt) — als CSS, kein Bild. */
+/* Marke: das MyWorkLog-Symbol, Form 1:1 aus /favicon.svg (Dreiviertelring + Punkt im
+   Spalt), aber in currentColor statt fester Graphit-Toene: favicon.svg schaltet nach dem
+   SYSTEM-Farbschema, die Seite nach data-theme — als <img> waere es auf dunklem Theme
+   bei hellem System unsichtbar. Bis 06.12.2026 stand hier ein duenner CSS-Ring mit
+   blauem Punkt, der wie ein „C" bzw. Ladekreis aussah (Hinweis des Nutzers). */
 .hf-marke {
-    position: relative;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 2.5px solid currentColor;
-    border-right-color: transparent;
-    transform: rotate(45deg);
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
-}
-.hf-marke::after {
-    content: '';
-    position: absolute;
-    right: -4px;
-    top: 5.5px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: rgb(var(--primary-rgb));
+    color: var(--text-main);
 }
 
 .page-title-wrap {

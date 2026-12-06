@@ -1585,7 +1585,10 @@ function systemPrompt() {
             beruf: k.beruf, berufName: k.berufName, lehrjahr: k.bereit ? k.lehrjahr : null, form: k.form, umfang: k.umfang,
             vorgabe: k.vorgabe, abteilung: k.abteilung, tage: k.tage, schultage: k.schultage, kw: gespraech.entwurf.kw || k.kw,
         }),
-        'Regelmäßige Schultage (' + (k.schultage.length ? k.schultage.map(i => TAG_DE[i]).join(', ') : 'keine') + ') sind nur ein Hinweis: ist dort noch nichts erzählt, bleibt der Tag leer.',
+        'Regelmäßige Schultage (' + (k.schultage.length ? k.schultage.map(i => TAG_DE[i]).join(', ') : 'keine') + ') sind nur ein Hinweis: ist dort noch nichts erzählt, bleibt der Tag leer – AUSSER er bittet, die Woche zu füllen: dann wird ein leerer regelmäßiger Schultag als Schultag gefüllt ("schule": true, typisches Thema seines Lehrjahrs in "thema", entries = was in der Schule dran war).',
+        // Bis 06.12.2026 stand hier nur „bleibt der Tag leer" — absolut formuliert und NACH der
+        // Fuell-Regel oben, also gewann sie: auf „standard dinge bitte" blieb der Mittwoch leer
+        // (Bildschirmfoto des Nutzers). Beide Regeln muessen dasselbe sagen.
         'AKTUELLER ENTWURF (KW ' + (gespraech.entwurf.kw || k.kw) + '): ' + entwurfFuerPrompt(gespraech.entwurf),
         'Berufsliste: ' + berufsliste(),
         'Heute ist ' + heute.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '.',
