@@ -223,6 +223,10 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 /* Ausgleich fuer das Polster des Knopfs an der UEBERSCHRIFT, nicht am Knopf: ein negativer
    Rand am Knopf in einem inhaltsbreiten h2 schnitt den Namen ab ("Kestrel 3.1 Tu..."). */
 .aic-kopf .aic-titel { min-width: 0; margin-left: -10px; }
+/* MyWorkLog-Symbol (Form 1:1 aus /favicon.svg, in currentColor: favicon.svg schaltet nach dem
+   SYSTEM-Farbschema, die Seite nach data-theme). Wunsch des Nutzers 06.12.2026: im Assistenten,
+   nicht nur im Berichtsheft-Kopf. */
+.aic-marke { flex: none; width: 20px; height: 20px; margin: 0 2px 0 4px; color: var(--text-main); }
 .aic-modell {
     display: inline-flex;
     align-items: center;

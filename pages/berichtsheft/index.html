@@ -79,7 +79,7 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-quellen.css?v=2369ef12fd">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-generieren.css?v=1474275118">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-kontingent.css?v=3118daa1b5">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-chat.css?v=08ef228a50">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-chat.css?v=c3cd0b82c9">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/bh-status.css?v=dc9e2cf89c">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/b2b.css?v=6c8a5110af">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ihk-import.css?v=c026ac1991">
@@ -1828,7 +1828,7 @@ An der Teambesprechung teilgenommen" required></textarea>
         <header class="ais-header">
             <div class="ais-header-top">
                 <span class="ais-logo" aria-hidden="true">
-                    <svg class="icon"><use href="#i-sparkles" /></svg>
+                    <svg class="icon" viewBox="2 2 60 60"><defs><linearGradient id="aisMarkeVerlauf" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".55"/></linearGradient></defs><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="url(#aisMarkeVerlauf)" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="url(#aisMarkeVerlauf)"/></svg>
                 </span>
                 <div class="ais-header-text">
                     <h2 id="aisTitel">Berichtsheft-Assistent</h2>
@@ -2275,6 +2275,7 @@ An der Teambesprechung teilgenommen" required></textarea>
                 <button type="button" class="aic-kopf-knopf aic-menue" onclick="AISChat.rail()" aria-label="Verlauf">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
                 </button>
+                <svg class="aic-marke" viewBox="2 2 60 60" aria-hidden="true"><defs><linearGradient id="aicMarkeVerlauf" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".55"/></linearGradient></defs><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="url(#aicMarkeVerlauf)" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="url(#aicMarkeVerlauf)"/></svg>
                 <!-- Modellwahl (seit v8.5.12): der Titel IST der Schalter, wie bei einem Chatbot.
                      Name + Menue schreibt ais-chat.js (modellZeichnen); "Assistent" steht nur bis dahin. -->
                 <h2 class="aic-titel" id="aicTitel">
