@@ -30,8 +30,12 @@ const fetchAttrappe = async () => {
     return { ok: true, status: 200, headers: { get: () => null }, json: async () => body, clone() { return this; } };
 };
 
+// Seit 06.12.2026 ist der Feinschliff Pass: „Kürzer“, „Fachlicher“, „Tag neu“ nur mit
+// MWLPass.frei(). Standard hier MIT Pass (die Gruppen 1–9 pruefen die Funktion selbst),
+// Gruppe 10 ohne Pass die Sperre.
 function frisch(opts = {}) {
-    const mess = [], toasts = [];
+    const mess = [], toasts = [], siegel = [];
+    const pass = { frei: opts.ohnePass ? false : true };
     const e = ladeEngine({
         fetchImpl: fetchAttrappe, lang: opts.lang,
         globals: {
@@ -39,13 +43,14 @@ function frisch(opts = {}) {
             // bhMess kommt echt aus bh-basis.js und ruft mwlEvent — hier mitschreiben.
             mwlEvent: (name, p) => { if (name === 'berichtsheft') mess.push(p.aktion); },
             showToast: (text, art, aktion) => toasts.push({ text, art, aktion }),
+            MWLPass: { frei: () => pass.frei, oeffnen: (name) => { siegel.push(name); } },
         },
     });
     runInContext(CHAT, e.sandbox, { filename: 'ais-chat.js' });
     e.AIStudio.init();
     e.sandbox.getWeekNumber = () => 49;
     e.AIStudio.konfigSetzen({ beruf: 'sysadmin', lehrjahr: 2, umfang: 'ausfuehrlich', form: 'stichpunkte' });
-    return { e, A: e.sandbox.AISChat, I: e.sandbox.AISChat._intern, mess, toasts };
+    return { e, A: e.sandbox.AISChat, I: e.sandbox.AISChat._intern, mess, toasts, siegel, pass };
 }
 const woche = (I, tage) => I.entwurfLesen({ kw: 49, tage });
 const VOLL = [
@@ -87,7 +92,7 @@ t.gruppe('Feinschliff unter dem Entwurf');
     I.setzeEntwurf(woche(I, VOLL));
     const h = I.feinHTML();
     t.ok(h.includes('AISChat.kuerzer()') && h.includes('AISChat.fachlicher()') && h.includes('AISChat.wocheKopieren()'), 'volle Woche: Kürzer, Fachlicher, Woche kopieren');
-    t.ok(h.includes('class="aic-beta">Beta<'), 'als Beta markiert');
+    t.ok(h.includes('class="aic-beta">Beta<'), 'mit Pass als Beta markiert');
     t.ok(!h.includes('rueckgaengig()'), 'ohne vorherigen Stand kein Rückgängig');
     t.ok(I.schnellHTML() === '', 'schnellHTML bleibt bei voller, ausführlicher Woche leer (alter Vertrag)');
     e.AIStudio.konfigSetzen({ umfang: 'kurz' });
@@ -214,6 +219,37 @@ t.gruppe('Englisch');
     const h = I.feinHTML() + I.entwurfHTML();
     t.ok(h.includes('>Polish<') && h.includes('More technical') && h.includes('Copy week') && h.includes('aria-label="Rewrite Monday"'), 'Feinschliff und Tag-Knöpfe auf Englisch');
     t.ok(!/Feinschliff|Fachlicher|neu schreiben|kopieren/.test(h.replace(/aria-label="[^"]*"/g, (a) => a.includes('Rewrite') || a.includes('Copy') || a.includes('Clear') || a.includes('Polish') || a.includes('Week draft') ? '' : a)), 'keine deutschen Beschriftungen');
+}
+
+// ── 10. Ohne Pass: Modell-Knöpfe zeigen das Pass-Blatt, der Rest bleibt frei ──
+t.gruppe('Ohne Pass');
+{
+    const { I, A, siegel, mess, pass } = frisch({ ohnePass: true });
+    I.setzeEntwurf(woche(I, VOLL));
+    const h = I.feinHTML();
+    t.ok(h.includes('class="aic-beta">Pass<') && !h.includes('>Beta<'), 'Etikett „Pass“ statt „Beta“');
+    t.ok(h.includes('AISChat.kuerzer()') && h.includes('AISChat.wocheKopieren()'), 'Knöpfe bleiben sichtbar (Klick zeigt das Blatt)');
+    const vor = aufrufe;
+    naechsteAntwort = { antwort: 'x', einstellungen: {}, days: [] };
+    await A.kuerzer();
+    await A.fachlicher();
+    await A.tagNeu(1);
+    t.ok(aufrufe === vor, 'kein Modellaufruf ohne Pass', String(aufrufe - vor));
+    t.ok(siegel.join() === 'feinschliff,feinschliff,feinschliff', 'jeder Klick öffnet das Pass-Blatt „feinschliff“', siegel.join());
+    t.ok(!mess.includes('assistent_fein_kuerzer') && !mess.includes('assistent_tag_neu'), 'kein Nutzungs-Messpunkt für einen gesperrten Klick');
+    t.ok(I.gespraech().entwurf.tage[1].entries[0] === 'VLANs angelegt', 'Entwurf unverändert');
+    // Frei bleibt: Leeren (lokal) und Rückgängig
+    A.tagLeeren(2);
+    t.ok(!I.gespraech().entwurf.tage[2].entries.length, 'Leeren geht ohne Pass');
+    A.rueckgaengig();
+    t.ok(I.gespraech().entwurf.tage[2].entries[0] === 'Verkabelung geprüft', 'Rückgängig geht ohne Pass');
+    // Gegenprobe: derselbe Aufbau mit Pass ruft das Modell
+    pass.frei = true;
+    naechsteAntwort = { antwort: 'Dienstag ist neu formuliert.', einstellungen: {}, days: [{ day: 'Dienstag', entries: ['VLANs sauber getrennt'], schule: false, thema: '', status: '' }] };
+    await A.tagNeu(1);
+    t.ok(aufrufe === vor + 1 && siegel.length === 3, 'Gegenprobe: mit Pass genau ein Modellaufruf, kein Blatt');
+    const quelle = readFileSync(new URL('../Assets/js/berichtsheft/bh-siegel.js', import.meta.url), 'utf8');
+    t.ok(/\bfeinschliff:\s*\{/.test(quelle), 'das Pass-Blatt kennt „feinschliff“ (sonst zeigt BHSiegel.zeigen nichts)');
 }
 
 // ── 9. CSS: Einblenden respektiert reduzierte Bewegung, Knöpfe haben Regeln ──

@@ -654,6 +654,19 @@ function ausfuehrlicher() {
 // „Ins Heft speichern“ bleibt die Hauptaktion. Alle Bitten gelten nur fuer Tage
 // mit Inhalt (nurTage) — leere Tage bleiben leer (Entscheidung 27.09.2026).
 const gefuellteTage = () => gespraech.entwurf.tage.filter(t => t.entries.length).map(t => t.index);
+// Seit 06.12.2026 Ausbildungs-Pass (Entscheidung des Nutzers; vom 03.12. an war es als Beta
+// fuer alle offen): NUR die Knoepfe, die das Modell rufen — „Kürzer“, „Fachlicher“, „Tag neu
+// schreiben“. Kopieren, Leeren und Rückgängig bleiben kostenlos: Rückgängig greift auch nach
+// getippten Bitten, und eine Sicherheitsleine sperrt man nicht. Die Sperre steht bewusst hier
+// im oeffentlichen Code statt im Pass-Paket (pass/): die Funktion war schon oeffentlich, und
+// wer sie per Konsole aufmacht, schreibt nur mit dem Kontingent, das jeder hat — dieselben
+// Bitten darf jeder auch selbst tippen. /preise/ (FAQ prF4) nennt das als Ausnahme.
+const feinFrei = () => !!(window.MWLPass && MWLPass.frei());
+function feinGesperrt() {
+    if (feinFrei()) return false;
+    if (window.MWLPass) MWLPass.oeffnen('feinschliff');
+    return true;
+}
 function feinHTML() {
     if (beschaeftigt || !entwurfHatInhalt(gespraech.entwurf)) return '';
     const k = studioDa() ? AIStudio.konfig() : { umfang: 'mittel' };
@@ -667,14 +680,16 @@ function feinHTML() {
     k1.push(knopf('wocheKopieren', 'copy', 'Woche kopieren', 'Copy week'));
     if (vorStand) k1.push(knopf('rueckgaengig', 'back', 'Rückgängig', 'Undo'));
     return '<div class="aic-fein" role="group" aria-label="' + esc(Lx('Feinschliff', 'Polish')) + '">' +
-        '<span class="aic-fein-t">' + esc(Lx('Feinschliff', 'Polish')) + '<span class="aic-beta">Beta</span></span>' +
+        '<span class="aic-fein-t">' + esc(Lx('Feinschliff', 'Polish')) + '<span class="aic-beta">' + (feinFrei() ? 'Beta' : 'Pass') + '</span></span>' +
         k1.join('') + '</div>';
 }
 function kuerzer() {
+    if (feinGesperrt()) return;
     if (typeof bhMess === 'function') bhMess('assistent_fein_kuerzer');
     return senden(null, Lx('Schreib die eingetragenen Tage kürzer. Lass keine Tätigkeit weg.', 'Make the filled-in days shorter. Do not drop any task.'), { nurTage: gefuellteTage() });
 }
 function fachlicher() {
+    if (feinGesperrt()) return;
     if (typeof bhMess === 'function') bhMess('assistent_fein_fachlicher');
     return senden(null, Lx('Formuliere die eingetragenen Tage fachlicher, mit den Fachbegriffen meines Berufs. Erfinde keine neuen Tätigkeiten.',
         'Word the filled-in days more technically, with the terms of my trade. Do not invent new tasks.'), { nurTage: gefuellteTage() });
@@ -682,6 +697,7 @@ function fachlicher() {
 function tagNeu(i) {
     const t = gespraech.entwurf.tage[i];
     if (beschaeftigt || !t || !tagHatInhalt(t)) return;
+    if (feinGesperrt()) return;
     if (typeof bhMess === 'function') bhMess('assistent_tag_neu');
     const tag = TAGE()[i];
     return senden(null, Lx(tag + ' bitte neu formulieren. Gleiche Tätigkeiten, nichts dazuerfinden.',

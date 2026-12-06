@@ -1,5 +1,5 @@
 // ═══ BH-SIEGEL MODULE ═══
-// Was man ohne Pass sieht, wenn man „Pruefungs-Check" oder „Mehrere Wochen" anklickt:
+// Was man ohne Pass sieht, wenn man eine Pass-Funktion (Schluessel in TEXTE) anklickt:
 // ein Blatt mit einem Satz, was die Funktion tut, und dem Feld fuer den Pass-Code.
 // Oeffentlich — die Funktionen selbst kommen erst nach der Freischaltung vom Server
 // (mwl-pass.js). Hier steht deshalb nur Beschreibung, keine Logik der Funktionen.
@@ -57,6 +57,14 @@ const TEXTE = {
         punkte: [['Gliederung mit Leitfragen und Satzanfängen für jedes Kapitel', 'An outline with guiding questions and sentence starters for every chapter'],
                  ['Soll-Ist-Vergleich und Chronik aus deinem Heft und deiner Zeiterfassung', 'Planned vs. actual and a timeline from your record book and time tracking'],
                  ['Hinweise zu deinen Sätzen und eine Prüfung, die deine Doku mit deinem Heft abgleicht', 'Notes on your sentences and a review that checks your documentation against your record book']],
+    },
+    // Seit 06.12.2026 Pass (ais-chat.js, feinGesperrt). Kopieren/Leeren/Rückgängig bleiben frei.
+    feinschliff: {
+        titel: ['Feinschliff', 'Polish'],
+        satz: ['Ein Klick, und der Entwurf sitzt.', 'One click, and the draft fits.'],
+        punkte: [['Alle Tage kürzer oder fachlicher, ohne neue Tätigkeiten', 'Every day shorter or more technical, with no new tasks'],
+                 ['Einen einzelnen Tag neu schreiben, der Rest bleibt', 'Rewrite a single day, the rest stays as it is'],
+                 ['Kopieren, Leeren und Rückgängig bleiben kostenlos', 'Copy, clear and undo stay free']],
     },
     wochenvorschlag: {
         titel: ['Woche vorschlagen', 'Suggest the week'],

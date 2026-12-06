@@ -143,7 +143,7 @@
     "warum_steht_bei_manchen_feldern": "Why do some cells say “not mentioned” instead of “no”?",
     "weil_nur_zaehlt_was_der": "Because only what the provider writes itself counts. A feature that is not on the page may still exist — we do not claim its absence. “No” appears only where the provider’s site documents it, for example BLok, whose account requires a registered company.",
     "ist_myworklog_auch_fuer_betriebe": "Is MyWorkLog free for employers too?",
-    "ja_fuer_betriebe_gibt_es": "Yes. There are no plans for employers: the trainer creates an account, links up with the apprentice and approves weeks with a digital signature, without an invoice. Apprentices get two add-on books; what is free today stays free, except Kestrel Thinking, which belongs to the training pass. The source code is open under the MIT licence.",
+    "ja_fuer_betriebe_gibt_es": "Yes. There are no plans for employers: the trainer creates an account, links up with the apprentice and approves weeks with a digital signature, without an invoice. Apprentices get two add-on books; what is free today stays free, except Kestrel Thinking and the polish in the assistant, which belong to the training pass. The source code is open under the MIT licence.",
     "erkennt_die_ihk_ein_berichtsheft": "Will the IHK accept a report book from MyWorkLog?",
     "ob_ein_heft_elektronisch_gefuehrt": "Whether a report book may be kept electronically is set in the training contract. For the examination, chambers usually ask for a PDF; MyWorkLog produces it on the form of your IHK. When in doubt, ask your chamber — that applies to all four tools.",
     "kann_ich_meine_eintraege_von": "Can I bring my entries over from one of the other providers?",
@@ -190,7 +190,7 @@
     "was_kostenlos_bleibt_und_was": "What stays free and what comes next"
   },
   "plaeneText": {
-    "das_berichtsheft_ist_kostenlos_fuer": "The record book is free, for apprentices and employers alike. Apprentices get two add-on books: the training pass, paid once for two to four years and fully built, and Plus, cancellable monthly. What is free today does not move into them, with one exception: Kestrel Thinking belongs to the pass, because its stronger models cost several times as much; one Thinking answer a month stays free to try it. The pass costs €9.99 to €17.99 depending on the length of the apprenticeship, Plus €1.49 a month; the pass has been on sale since November 2026, Plus follows. The current state is on the page",
+    "das_berichtsheft_ist_kostenlos_fuer": "The record book is free, for apprentices and employers alike. Apprentices get two add-on books: the training pass, paid once for two to four years and fully built, and Plus, cancellable monthly. What is free today does not move into them, with two exceptions: Kestrel Thinking belongs to the pass, because its stronger models cost several times as much; one Thinking answer a month stays free to try it. And the polish in the assistant was only open as a beta for a few days in early December 2026. The pass costs €9.99 to €17.99 depending on the length of the apprenticeship, Plus €1.49 a month; the pass has been on sale since November 2026, Plus follows. The current state is on the page",
     "preise": "Pricing"
   },
   "vgPlaene": {
@@ -255,38 +255,43 @@
     "nein_3": "nein",
     "ja_28": "ja",
     "ja_29": "ja",
-    "pruefung_und_zulassung": "Exam and admission",
-    "pruefungscheck_vor_der_abgabe": "Exam check before handing in",
+    "feinschliff_kuerzer_fachlicher_einzelne_": "Polish: shorter, more technical, single days rewritten",
     "neu_5": "neu",
     "nein_4": "nein",
     "ja_30": "ja",
     "ja_31": "ja",
-    "welche_lernziele_des_rahmenplans_noch": "Which learning goals of the training framework are still missing",
+    "pruefung_und_zulassung": "Exam and admission",
+    "pruefungscheck_vor_der_abgabe": "Exam check before handing in",
     "neu_6": "neu",
     "nein_5": "nein",
     "ja_32": "ja",
     "ja_33": "ja",
-    "fachgespraech_ueben_mit_prueferfragen_zu": "Practise the oral exam, with examiner questions about your project and occupation",
+    "welche_lernziele_des_rahmenplans_noch": "Which learning goals of the training framework are still missing",
     "neu_7": "neu",
     "nein_6": "nein",
-    "nein_7": "nein",
     "ja_34": "ja",
-    "hilfe_bei_der_projektdoku_fuer": "Help with the project documentation for the final exam",
-    "neu_8": "neu",
-    "nein_8": "nein",
-    "nein_9": "nein",
     "ja_35": "ja",
+    "fachgespraech_ueben_mit_prueferfragen_zu": "Practise the oral exam, with examiner questions about your project and occupation",
+    "neu_8": "neu",
+    "nein_7": "nein",
+    "nein_8": "nein",
+    "ja_36": "ja",
+    "hilfe_bei_der_projektdoku_fuer": "Help with the project documentation for the final exam",
+    "neu_9": "neu",
+    "nein_9": "nein",
+    "nein_10": "nein",
+    "ja_37": "ja",
     "dazu": "Also",
     "erinnerung_aufs_handy_tag_und": "Reminder on your phone, day and time of your choice",
-    "neu_9": "neu",
-    "ja_36": "ja",
-    "ja_37": "ja",
-    "ja_38": "ja",
-    "neue_funktionen_zuerst_ausprobieren": "Try new features first",
     "neu_10": "neu",
-    "nein_10": "nein",
+    "ja_38": "ja",
+    "ja_39": "ja",
+    "ja_40": "ja",
+    "neue_funktionen_zuerst_ausprobieren": "Try new features first",
+    "neu_11": "neu",
     "nein_11": "nein",
-    "ja_39": "ja"
+    "nein_12": "nein",
+    "ja_41": "ja"
   },
   "wofuer": {
     "wofuer_welches_werkzeug": "Which tool for what"
@@ -347,7 +352,7 @@
           "name": "Is MyWorkLog free for employers too?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. There are no plans for employers: the trainer creates an account, links up with the apprentice and approves weeks with a digital signature. Apprentices get two add-on books; what is free today stays free, except Kestrel Thinking, which belongs to the training pass. The source code is open under the MIT licence."
+            "text": "Yes. There are no plans for employers: the trainer creates an account, links up with the apprentice and approves weeks with a digital signature. Apprentices get two add-on books; what is free today stays free, except Kestrel Thinking and the polish in the assistant, which belong to the training pass. The source code is open under the MIT licence."
           }
         },
         {
