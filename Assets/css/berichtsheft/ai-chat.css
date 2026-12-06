@@ -46,7 +46,6 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     gap: 10px;
     padding: 4px 8px 14px;
 }
-.aic-rail-marke,
 .aic-avatar,
 .aic-leer-marke {
     display: grid;
@@ -56,8 +55,11 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     border: 1px solid rgba(var(--primary-rgb), 0.18);
     color: var(--primary-light);
 }
-.aic-rail-marke { width: 28px; height: 28px; border-radius: 8px; }
-.aic-rail-marke .icon { width: 15px; height: 15px; }
+/* MyWorkLog-Symbol links neben "Berichtsheft" (Form 1:1 aus /favicon.svg, in currentColor:
+   favicon.svg schaltet nach dem SYSTEM-Farbschema, die Seite nach data-theme). Nutzer 06.12.2026:
+   "links neben Berichtsheft" — der Chat-Kopf mit dem Modellnamen war falsch. Ohne Kachel, wie im
+   Seitenkopf (.hf-marke). */
+.aic-rail-marke { flex: none; width: 22px; height: 22px; margin-left: 2px; color: var(--text-main); }
 .aic-rail-titel { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
 
 .aic-neu,
@@ -223,10 +225,6 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 /* Ausgleich fuer das Polster des Knopfs an der UEBERSCHRIFT, nicht am Knopf: ein negativer
    Rand am Knopf in einem inhaltsbreiten h2 schnitt den Namen ab ("Kestrel 3.1 Tu..."). */
 .aic-kopf .aic-titel { min-width: 0; margin-left: -10px; }
-/* MyWorkLog-Symbol (Form 1:1 aus /favicon.svg, in currentColor: favicon.svg schaltet nach dem
-   SYSTEM-Farbschema, die Seite nach data-theme). Wunsch des Nutzers 06.12.2026: im Assistenten,
-   nicht nur im Berichtsheft-Kopf. */
-.aic-marke { flex: none; width: 20px; height: 20px; margin: 0 2px 0 4px; color: var(--text-main); }
 .aic-modell {
     display: inline-flex;
     align-items: center;
