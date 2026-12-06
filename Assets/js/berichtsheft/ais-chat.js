@@ -1618,8 +1618,8 @@ function ersterJsonWert(text) {
 // Ersatzmodell uebernimmt), `fertig` mit GENAU der JSON-Antwort des alten Wegs samt den
 // X-MWL-Koepfen (die stehen erst am Ende fest). Aus `fertig` wird eine Response gebaut, und
 // denken() laeuft darauf unveraendert weiter — Kontingent, Stufe, Pruefung, alles wie vorher.
-// Nur Turbo/Thinking liefern Stuecke; die Gratis-Kette laeuft im Worker ohne Stream (CPU-Grenze
-// des Free-Plans, Denk-Tokens), dort kommt nur `fertig`, und die Warte-Animation bleibt.
+// Alle Stufen liefern Stuecke, Marathon seit 06.12.2026 (Worker auf Workers Paid, vorher riss die
+// Gratis-Kette als Stream das CPU-Limit). Ernie schickt grobe Stuecke, Nemotron feine.
 // 🔴 Der Kopf ist nur erlaubt, weil der Worker ihn in Access-Control-Allow-Headers fuehrt —
 // ein neuer Kopf ohne CORS-Freigabe bricht JEDEN Preflight (Notiz berichtsheft.md).
 function streamFaehig() {
