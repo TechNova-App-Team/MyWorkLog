@@ -4,3 +4,6 @@
 # es (Cloudflare klont mit LF), lokal war der Code-Graph deshalb IMMER leer:
 # kein `vis`, kein `network`, kein Fehler im Bild.
 Assets/js/vendor/** -text
+# Dieselbe Regel fuer das Skill-Verzeichnis: index.json traegt sha256 der SKILL.md
+# (tools/agent-skills.test.mjs).
+.well-known/agent-skills/** -text

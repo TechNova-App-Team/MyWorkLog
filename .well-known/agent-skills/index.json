@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "azubi-rechte",
+      "type": "skill-md",
+      "description": "Answer questions about apprentice rights in Germany (Azubi, Ausbildung, BBiG, JArbSchG, ArbZG) such as overtime, holidays, vocational school, sick leave, pay, probation or dismissal, using the checked cases of the MyWorkLog Rechte-Checker. Use when someone asks \"Darf mein Chef das?\" or what they have to accept as an apprentice.",
+      "url": "/.well-known/agent-skills/azubi-rechte/SKILL.md",
+      "digest": "sha256:78619ad4cdd1970856911fd01482740dfef123414a9d69cb0866957b205e287a"
+    },
+    {
+      "name": "myworklog-verbinden",
+      "type": "skill-md",
+      "description": "Connect an AI assistant to MyWorkLog, the app for apprentices in Germany (time tracking, Berichtsheft report book, shadow report book), through its MCP server with OAuth sign-in. Use when a user wants their assistant to enter working hours, write a report book week or check their flexitime and holiday balance in MyWorkLog.",
+      "url": "/.well-known/agent-skills/myworklog-verbinden/SKILL.md",
+      "digest": "sha256:25e0e4f4eccb4b3e8014836b36790cbbfeb4640ac19f6d8024e17aab83395126"
+    }
+  ]
+}

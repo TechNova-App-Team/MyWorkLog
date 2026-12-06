@@ -28,6 +28,12 @@
 
 /
   Cache-Control: public, max-age=0, must-revalidate
+  # RFC 9727 Abschnitt 3: die Startseite verweist auf den API-Katalog. Den liefert der
+  # mcp-proxy ueber eine Workers-Route aus (kein File im Repo, notes/ki-briefkasten.md).
+  Link: </.well-known/api-catalog>; rel="api-catalog"
+
+/en/
+  Link: </.well-known/api-catalog>; rel="api-catalog"
 
 # JS & CSS assets — MUST revalidate. Filenames sind NICHT gefingerprinted,
 # d.h. Inhalt ändert sich unter gleichem Namen. "immutable" wäre fatal:
