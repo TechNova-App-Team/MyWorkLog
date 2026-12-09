@@ -1169,6 +1169,45 @@ function renderFixes(zeigen) {
 }
 
 // ─── Cloudflare ──────────────────────────────────────────────
+// Seit Business liefert der Proxy bis zu 365 Tageszeilen (vorher fest 3). Ab 9 Tagen
+// werden sie zu Wochen (Mo–So), ab 93 zu Monaten zusammengefasst. EINE Funktion
+// liefert den Kastenanfang, der Schluessel ist dessen lokaler ISO-Tag (Falle in
+// .claude/notes/auswertungen.md: Schluessel und Kastenanfang im selben Format).
+function cfKastenAnfang(d, modus) {
+    if (modus === 'monat') return new Date(d.getFullYear(), d.getMonth(), 1);
+    if (modus === 'woche') return new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7);
+    return d;
+}
+function cfIsoTag(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function cfKaesten(hist, modus) {
+    var nach = {}, liste = [];
+    hist.forEach(function (r) {
+        var tag = parseDay(r.date), k = cfIsoTag(cfKastenAnfang(tag, modus));
+        var b = nach[k];
+        if (!b) { b = nach[k] = { von: tag, bis: tag, requests: 0, cachedRequests: 0, bytes: 0 }; liste.push(b); }
+        if (tag < b.von) b.von = tag;
+        if (tag > b.bis) b.bis = tag;
+        b.requests += r.requests || 0;
+        b.cachedRequests += r.cachedRequests || 0;
+        b.bytes += r.bytes || 0;
+    });
+    return liste;
+}
+// Angeschnittene Wochen/Monate (Anfang des Zeitraums, laufender Monat) nennen ihre
+// echten Tage, damit niemand eine halbe Woche fuer eine ganze haelt.
+function cfKastenName(b, modus) {
+    var L = mwlLocale();
+    if (modus === 'tag') return b.von.toLocaleDateString(L, { weekday: 'short', day: 'numeric', month: 'short' });
+    var monatsEnde = new Date(b.von.getFullYear(), b.von.getMonth() + 1, 0).getDate();
+    if (modus === 'monat' && b.von.getDate() === 1 && b.bis.getDate() === monatsEnde)
+        return b.von.toLocaleDateString(L, { month: 'short', year: 'numeric' });
+    if (b.von.getTime() === b.bis.getTime()) return b.von.toLocaleDateString(L, { day: 'numeric', month: 'short' });
+    return b.von.toLocaleDateString(L, { day: 'numeric', month: 'short' }) + ' – ' +
+        b.bis.toLocaleDateString(L, modus === 'monat' ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' });
+}
+
 function renderCloudflare(cf) {
     var days = document.getElementById('cfDays');
     var set = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
@@ -1179,9 +1218,10 @@ function renderCloudflare(cf) {
     }
     var t = cf.totals;
     var req = t.requests || 0, cached = t.cachedRequests || 0, bytes = t.bytes || 0, cbytes = t.cachedBytes || 0;
-    set('cfWindow', EN ? 'Last ' + (cf.days || 3) + ' days' : 'Letzte ' + (cf.days || 3) + ' Tage');
+    var nTage = cf.days || 1;
+    set('cfWindow', nTage === 1 ? T('Heute', 'Today') : (EN ? 'Last ' + nTage + ' days' : 'Letzte ' + nTage + ' Tage'));
     set('cfRequests', fmtNum(req));
-    set('cfRequestsSub', fmtInt(Math.round(req / (cf.days || 3))) + T(' pro Tag', ' per day'));
+    set('cfRequestsSub', fmtInt(Math.round(req / nTage)) + T(' pro Tag', ' per day'));
     set('cfBytes', fmtBytes(bytes));
     set('cfBytesSub', fmtBytes(cbytes) + T(' davon aus dem Cache', ' of it from cache'));
     set('cfCache', fmtPct(req ? cached / req : 0, 0));
@@ -1192,11 +1232,14 @@ function renderCloudflare(cf) {
     if (!days) return;
     var hist = Array.isArray(cf.history) ? cf.history : [];
     if (!hist.length) { days.innerHTML = ''; return; }
-    days.innerHTML = '<div class="cf-day is-head"><span>' + T('Tag', 'Day') + '</span><span class="cf-split">' + T('Cache / Server', 'Cache / origin') +
+    var modus = hist.length <= 8 ? 'tag' : hist.length <= 92 ? 'woche' : 'monat';
+    var zeilen = cfKaesten(hist, modus);
+    days.innerHTML = '<div class="cf-day is-head"><span>' + (modus === 'tag' ? T('Tag', 'Day') : modus === 'woche' ? T('Woche', 'Week') : T('Monat', 'Month')) +
+        '</span><span class="cf-split">' + T('Cache / Server', 'Cache / origin') +
         '</span><span>' + T('Anfragen', 'Requests') + '</span><span>Cache</span><span>' + T('Daten', 'Data') + '</span></div>' +
-        hist.map(function (r) {
+        zeilen.map(function (r) {
             var hit = r.requests ? r.cachedRequests / r.requests : 0;
-            return '<div class="cf-day"><span>' + esc(parseDay(r.date).toLocaleDateString(mwlLocale(), { weekday: 'short', day: 'numeric', month: 'short' })) + '</span>' +
+            return '<div class="cf-day"><span>' + esc(cfKastenName(r, modus)) + '</span>' +
                 '<span class="cf-split"><span class="cf-track"><i class="cached" style="flex:' + (r.cachedRequests || 0) + '"></i><i class="origin" style="flex:' + Math.max(0, (r.requests || 0) - (r.cachedRequests || 0)) + '"></i></span></span>' +
                 '<span>' + esc(fmtInt(r.requests)) + '</span><span>' + esc(fmtPct(hit, 0)) + '</span><span>' + esc(fmtBytes(r.bytes)) + '</span></div>';
         }).join('');
