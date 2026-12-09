@@ -285,6 +285,8 @@ Nutzen, verändern, weitergeben, auch kommerziell — der Lizenzhinweis bleibt d
 
 <sub>Gebaut ohne Framework, mit Kaffee und der Überzeugung, dass Zeiterfassung nicht kompliziert sein muss.</sub>
 
+[![PostHog](https://brand.posthog.com/badges/posthog-badge-dark.svg)](https://posthog.com/?utm_source=badge&utm_medium=referral&utm_content=posthog-badge-dark)
+
 <br>
 
 [Website](https://myworklog.de/) · [Impressum](https://myworklog.de/Impressum/) · [Datenschutz](https://myworklog.de/DSGVO/) · [Datenschutz der App](Rechtliches/PRIVACY.md) · [Security](Rechtliches/SECURITY.md)
