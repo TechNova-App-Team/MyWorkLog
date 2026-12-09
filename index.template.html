@@ -54,6 +54,9 @@
     // Besucher genauso — der Cookie braeuchte es nur fuer Subdomain-uebergreifendes
     // Tracking, das hier niemand will.
     persistence: 'localStorage',
+    // Die Datenschutzerklaerung nennt "Do Not Track" als Widerspruchsweg; posthog-js
+    // ignoriert DNT ohne diese Zeile (Default false). Bis 09.12.2026 fehlte sie.
+    respect_dnt: true,
   });
   })();
 

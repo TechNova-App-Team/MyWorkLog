@@ -167,5 +167,8 @@ window.mwlPassWerben = function () {
         capture_pageleave: true,
         capture_performance: true,   // Web Vitals (LCP/FCP/INP) — reine Messwerte, keine Personendaten
         persistence: 'localStorage',  // kein Cookie (Cookie-frei-Versprechen der Seite)
+        // Die Datenschutzerklaerung nennt "Do Not Track" als Widerspruchsweg; posthog-js
+        // ignoriert DNT ohne diese Zeile (Default false). Bis 09.12.2026 fehlte sie.
+        respect_dnt: true,
     });
 })();
