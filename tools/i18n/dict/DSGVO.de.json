@@ -212,6 +212,9 @@
   "dsKiL5": {
     "zur_fehlersuche_haelt_der_worker": "Zur Fehlersuche hält der Worker außerdem je Anfrage fest: Zeitpunkt, Art (Woche, Tag\n                    oder Assistent), welches Modell geantwortet hat, Zahl der Tokens, Dauer und welche Modelle davor\n                    nicht geliefert haben. Kein Text, keine Gerätekennung, keine IP-Adresse. Diese Einträge\n                    löschen sich nach 31 Tagen."
   },
+  "dsKiL6": {
+    "dieselben_technischen_messwerte_gehen_je": "Dieselben technischen Messwerte gehen je Modellversuch auch an die Produktanalyse\n                    (PostHog, EU-Server in Frankfurt, siehe Abschnitt 2): Modell, Dauer, Zahl der Tokens, Kosten und ob\n                    bzw. warum der Versuch gescheitert ist. Kein Text, keine Gerätekennung, keine IP-Adresse, kein Standort;\n                    jede Anfrage bekommt eine neue Zufallskennung, sodass sich Anfragen keiner Person zuordnen lassen.\n                    Sendet Ihr Browser „Do Not Track“ oder „Global Privacy Control“, unterbleibt diese Übermittlung."
+  },
   "dsKiL4": {
     "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: das berechtigte Interesse, die angeforderte\n                    Textgenerierung bereitzustellen und das gemeinsame Kontingent vor Missbrauch zu schützen."
   },

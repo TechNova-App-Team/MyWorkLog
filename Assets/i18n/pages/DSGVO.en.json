@@ -212,6 +212,9 @@
   "dsKiL5": {
     "zur_fehlersuche_haelt_der_worker": "For troubleshooting, the worker also records per request: the time, the kind (week, day or assistant), which model answered, the number of tokens, the duration and which models before it did not deliver. No text, no device identifier, no IP address. These entries delete themselves after 31 days."
   },
+  "dsKiL6": {
+    "dieselben_technischen_messwerte_gehen_je": "The same technical measurements are also sent per model attempt to our product analytics (PostHog, EU servers in Frankfurt, see section 2): model, duration, number of tokens, cost, and whether and why the attempt failed. No text, no device identifier, no IP address, no location; each request gets a new random identifier, so requests cannot be linked to a person. If your browser sends “Do Not Track” or “Global Privacy Control”, nothing is sent."
+  },
   "dsKiL4": {
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(f) GDPR: the legitimate interest in providing the requested text generation and protecting the shared quota from abuse."
   },
