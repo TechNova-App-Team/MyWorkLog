@@ -762,7 +762,7 @@ function dnSelectDay(k) {
 // ── Analysen (in der Wochenkarte) ──
 // Ein Zeitraum fuer alle vier Analysen. Nenner sind immer echte Groessen aus den
 // Eintraegen und Einstellungen; wo es nichts zu rechnen gibt, steht "–".
-function dnRanges() { return [[30, dnT('30 T', '30 d')], [90, dnT('90 T', '90 d')], [365, dnT('12 M', '12 mo')], ['all', dnT('Alles', 'All')]]; }
+function dnRanges() { return [[7, dnT('7 T', '7 d')], [30, dnT('30 T', '30 d')], [90, dnT('90 T', '90 d')], [365, dnT('12 M', '12 mo')], ['all', dnT('Alles', 'All')]]; }
 function dnRangeStart(today) {
     if (DN.range === 'all') { const f = dnFirstDate(); return f ? dnParse(f) : dnAdd(today, -29); }
     return dnAdd(today, -(DN.range - 1));

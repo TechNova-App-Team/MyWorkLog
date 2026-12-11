@@ -56,6 +56,25 @@ function haengenderBody(signal) {
   });
 }
 
+// Seit 09.12.2026 schickt der Worker je Modellversuch ein $ai_generation an
+// PostHog (kiSenden). Das ist kein Modellaufruf — ohne diese Weiche zaehlte jede
+// Pruefung unten doppelt ("2 Aufruf/e" statt 1, sechs FAIL). Der Setter haengt
+// die Weiche vor jede Attrappe, die der Test spaeter an globalThis.fetch setzt.
+const PH_URL = 'https://eu.i.posthog.com/';
+const phEreignisse = [];
+let modellFetch;
+Object.defineProperty(globalThis, 'fetch', {
+  configurable: true,
+  get: () => (url, init) => {
+    if (String(url).startsWith(PH_URL)) {
+      phEreignisse.push(JSON.parse(init.body));
+      return Promise.resolve(new Response('{}', { status: 200 }));
+    }
+    return modellFetch(url, init);
+  },
+  set: (f) => { modellFetch = f; },
+});
+
 const aufrufe = [];
 globalThis.fetch = async (url, init) => {
   const model = JSON.parse(init.body).model;
@@ -253,6 +272,18 @@ const WIN = { ok: true, data: { usage: {} } };
   const f = [];
   const e = await rennen(KETTE, {}, 'k', 'r', f, { staffelMs: 1000, versuch: fn });
   pruefe(e.gewinner && e.gewinner.model === 'b' && e.salvage && e.salvage.model === 'a', 'Form-Fehler von a gemerkt, b liefert');
+}
+
+// 5. Was an PostHog geht: Kennzahlen ja, Inhalt und Personenbezug nie
+// (Datenschutzerklaerung, Abschnitt 4 d; Kopf von kiEreignis im Worker).
+{
+  console.log('\nPostHog-Ereignisse der Laeufe oben');
+  pruefe(phEreignisse.length > 0, `Gegenprobe: es gab ueberhaupt Ereignisse (${phEreignisse.length})`);
+  const verboten = ['$ai_input', '$ai_output_choices', '$ip', '$current_url'];
+  const mitInhalt = phEreignisse.filter(e => verboten.some(k => k in (e.properties || {})));
+  pruefe(mitInhalt.length === 0, `kein Inhalt, keine IP, keine Adresse (${mitInhalt.length} Treffer)`);
+  pruefe(phEreignisse.every(e => e.event === '$ai_generation' && e.properties.$process_person_profile === false && e.properties.$geoip_disable === true),
+    'jedes Ereignis ist $ai_generation ohne Personenprofil und ohne Standort');
 }
 
 console.log(`\n${ok} OK, ${fail} FAIL`);

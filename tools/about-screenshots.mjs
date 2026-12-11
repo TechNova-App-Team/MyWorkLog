@@ -1,13 +1,20 @@
 #!/usr/bin/env node
-// ═══ DIE VIER AUFNAHMEN AUF /about/ NEU MACHEN ═══
+// ═══ DIE AUFNAHMEN AUF /about/ NEU MACHEN ═══
 //
 // Erzeugt Beispieldaten (ein erfundener Azubi, 18 Wochen Eintraege bis zum
-// letzten Freitag vor heute) und nimmt damit die vier Bilder unter
+// letzten Freitag vor heute) und nimmt damit die Bilder unter
 // /Grafiken/about/ auf: Dashboard am Rechner, Recovery Center, Dashboard am
-// Handy, Berichtsheft-Uebersicht. 2x aufgeloest, WebP. Braucht den lokalen Server (Portman, 5001).
+// Handy, Berichtsheft-Uebersicht, Rechte-Checker-Fall. 2x aufgeloest, WebP.
+// Braucht den lokalen Server (Portman, 5001).
 //
-//   node tools/about-screenshots.mjs            → Grafiken/about/*.webp
-//   node tools/about-screenshots.mjs --nur-seed → schreibt nur die Seed-Datei
+//   node tools/about-screenshots.mjs                  → alle Grafiken/about/*.webp
+//   node tools/about-screenshots.mjs --nur <datei>    → nur diese (mehrfach erlaubt)
+//   node tools/about-screenshots.mjs --nur-seed       → schreibt nur die Seed-Datei
+//
+// recovery.webp steht seit 11.12.2026 nicht mehr auf /about/ (dort jetzt der
+// Rechte-Checker), aber weiter auf /vergleich/, /ihk-berichtsheft/ und in der
+// Station „schloss“ des Intros (index.template.html) — nicht wegraeumen.
+// --nur gibt es, damit ein neues Bild nicht nebenbei die anderen neu aufnimmt.
 //
 // Warum ein Skript und keine Handarbeit: die Bilder werden bei jeder Aenderung
 // der Oberflaeche unter GLEICHEM Namen ersetzt (der Ordner ist immutable
@@ -152,6 +159,11 @@ const seed = {
     mwl_setup_hint_dismissed: '1', mwl_lang_promo_dismissed: '1', tg_school_dismissed: '1',
     mwl_umfrage_id: 'demo', mwl_umfrage_dismissed: '1',
     mwl_last_streak_notification_date: iso(heute), mwl_last_streak_notification_value: '90',
+    // Saison-Deko aus: die Bilder stehen das ganze Jahr, im Dezember aufgenommen
+    // lag sonst Schnee darauf. Schluessel wie in components/{weihnachten,silvester,halloween}.
+    ['mwl_weihnachten_ruhe_' + heute.getFullYear()]: '1',
+    ['mwl_silvester_ruhe_' + (heute.getMonth() === 0 ? heute.getFullYear() : heute.getFullYear() + 1)]: '1',
+    ['mwl_halloween_ruhe_' + heute.getFullYear()]: '1',
 };
 writeFileSync(SEED, JSON.stringify(seed));
 console.log(`Seed: ${entries.length} Eintraege (${iso(start)} – ${iso(ende)}), Saldo ${entries.reduce((a, x) => a + x.diff, 0).toFixed(2)} h, ${reports.length} Berichtsheft-Wochen`);
@@ -159,7 +171,8 @@ if (process.argv.includes('--nur-seed')) process.exit(0);
 
 // ── Aufnahmen ────────────────────────────────────────────────────────────
 mkdirSync(OUT, { recursive: true });
-const CLEAN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();document.querySelectorAll('.toast,.smart-notification').forEach(e=>e.remove());";
+// .wn-seite-aus/.sv-seite-aus: der Deko-Schalter bleibt auch bei Deko aus stehen ("Deko an").
+const CLEAN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();document.querySelectorAll('.toast,.smart-notification,.wn-seite-aus,.sv-seite-aus').forEach(e=>e.remove());";
 const shots = [
     ['dashboard.webp', ['--w', '1440', '--h', '900'], `(function(){${CLEAN}return 'ok'})()`],
     ['recovery.webp', ['--w', '1440', '--h', '900'], `(function(){${CLEAN}openRecoveryModal();return new Promise(r=>setTimeout(()=>r('modal='+document.getElementById('recoveryModal').classList.contains('active')),600))})()`],
@@ -167,12 +180,18 @@ const shots = [
     // Berichtsheft: seit dem Heft-Design (v8.1.12) ist der Seitenanfang selbst die
     // Buehne mit dem Heft — kein Wegscrollen und kein b2bCard-Entfernen mehr noetig.
     ['berichtsheft.webp', ['--w', '1440', '--h', '900'], `(function(){return new Promise(r=>setTimeout(function(){window.scrollTo(0,0);r('ok')},600))})()`, 'http://localhost:5001/berichtsheft/'],
+    // Ein Fall statt der Uebersicht: zeigt Antwort, Paragraphen und Tipp — das,
+    // was der Checker liefert. Ueberstunden passt zur Zeiterfassung daneben.
+    ['rechte-checker.webp', ['--w', '1440', '--h', '900'], `(function(){${CLEAN}window.scrollTo(0,0);return 'ok'})()`, 'http://localhost:5001/rechte-checker/ueberstunden/'],
 ];
+const nur = process.argv.flatMap((a, i, l) => (a === '--nur' ? [l[i + 1]] : []));
+const unbekannt = nur.filter((n) => !shots.some((s) => s[0] === n));
+if (unbekannt.length) { console.error('Unbekannt: ' + unbekannt.join(', ') + ' — es gibt ' + shots.map((s) => s[0]).join(', ')); process.exit(1); }
 let fehler = 0;
-for (const [datei, masse, js, url] of shots) {
+for (const [datei, masse, js, url] of shots.filter((s) => !nur.length || nur.includes(s[0]))) {
     const r = spawnSync(process.execPath, [join(HERE, 'screenshot.mjs'), url || URL_APP, join(OUT, datei), ...masse, '--dpr', '2', '--quality', '88', '--seed', SEED, '--wait', '3500', '--js', js], { cwd: ROOT, encoding: 'utf8' });
     process.stdout.write(r.stdout); process.stderr.write(r.stderr);
     if (r.status !== 0) fehler++;
 }
-console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : 'Vier Aufnahmen unter Grafiken/about/ — danach bumpen, damit die ?v= wechseln.');
+console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : 'Aufnahmen unter Grafiken/about/ — danach bumpen, damit die ?v= wechseln.');
 process.exit(fehler ? 1 : 0);
