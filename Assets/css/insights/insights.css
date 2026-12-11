@@ -599,7 +599,12 @@ button.metric.is-active .metric-label { color: var(--text-main); }
 body.is-loading .band { opacity: 0.55; transition: opacity 0.2s ease; }
 .band { transition: opacity 0.2s ease; }
 
-.source-note { color: var(--text-faint); font-size: 12.5px; margin-top: 8px; }
+.source-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: 8px; }
+.source-note { color: var(--text-faint); font-size: 12.5px; margin: 0; }
+.ph-badge { flex: none; display: block; border-radius: 6px; opacity: .85; transition: opacity .2s ease; }
+.ph-badge img { display: block; }
+.ph-badge:hover, .ph-badge:focus-visible { opacity: 1; }
+.ph-badge:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
 /* ─── Ladezustand ──────────────────────────────────────────── */
 .skeleton {
