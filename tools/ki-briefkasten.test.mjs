@@ -37,7 +37,8 @@ w.eval(schatten.slice(0, schnitt) + '\nlet derivedKey = null;\nlet entries = [];
     'async function saveVault() { window.__saved = (window.__saved || 0) + 1; if (window.__saveFehler) throw new Error("voll"); }\n' +
     'function renderEntries() {}\nfunction updateStats() {}\nfunction populateCategorySelects() {}\n' +
     ['strToU8', 'u8ToB64', 'b64ToU8', 'encrypt', 'decrypt'].map(funktion).join('\n') +
-    '\nfunction escapeHtml(s){return String(s);}\nfunction openModal(){}\nfunction closeModal(){}\nfunction showToast(){}\n' +
+    '\nfunction escapeHtml(s){return String(s);}\nfunction openModal(){}\nfunction closeModal(){}\nfunction showToast(){}\nfunction formatDate(d){return d;}\n' +
+    'let __kiRec = null;\nasync function vsGetKi(){ return __kiRec; }\nasync function vsPutKi(c){ __kiRec = c; }\n' +
     lies('Assets/js/ki-krypto.js') + '\n' +
     lies('Assets/js/berichtsheft/ki-briefkasten.js') + '\n' +
     lies('Assets/js/berichtsheft/vault-journal.js') +
@@ -188,6 +189,155 @@ const tagKi = html.indexOf('<script src="/Assets/js/berichtsheft/ki-briefkasten.
 const tagKrypto = html.indexOf('<script src="/Assets/js/ki-krypto.js');
 ok(tagKrypto > 0 && tagKrypto < tagKi, 'ki-krypto.js laedt vor ki-briefkasten.js');
 ok(tagKi > 0 && tagKi > html.indexOf('<script src="/Assets/js/berichtsheft/schatten-berichtsheft.js'),'ki-briefkasten.js laedt nach dem Schatten-Modul');
+
+console.log('9. Erweiterte Rechte (v9.9.14)');
+{
+    // Server-Attrappe: eine Zeile schatten_ki_freigabe, Briefkasten wie oben.
+    let fz = null, kopien = [], fLoesch = 0;
+    w.vcKi = {
+        entwuerfe: async () => briefkasten,
+        entwurfLoeschen: async id => { geloescht.push(id); briefkasten = briefkasten.filter(z => z.id !== id); },
+        freigabeLesen: async () => fz,
+        freigabeSchreiben: async z => { fz = Object.assign({}, fz || {}, z); },
+        kopieSchreiben: async (k, stand) => { kopien.push(k); if (fz) { fz.kopie = k; fz.kopie_stand = stand; } },
+        freigabeLoeschen: async () => { fz = null; fLoesch++; },
+        kontoId: async () => 'u1',
+    };
+    E('(function (m, k) { derivedKey = m; kiPrivKey = k; kiStatus = "an"; })')(master, priv);
+    await E('kiLogLaden')();
+    await E('kiRechteLaden')();
+    ok(E('kiRechte') === null && !E('kiRechteAktiv')(), 'ohne Zeile: keine Rechte');
+    const ziel = E('entries')[0];
+    const textVorher = ziel.text;
+    const jetztPlus = s => new Date(Date.now() + s * 1000).toISOString();
+    const auftrag = async (id, inhalt, wann) => Object.assign(await zeile(id, inhalt), { created_at: wann || jetztPlus(1) });
+
+    // a) Ohne Recht: abgelehnt, Eintrag bleibt, Auftrag weg, Protokoll vermerkt es.
+    geloescht.length = 0;
+    briefkasten = [await auftrag('a1', { v: 1, art: 'aendern', id: ziel.id, felder: { ergaenzung: 'Nachtrag ohne Recht.' } })];
+    await E('kiEntwuerfeHolen')();
+    ok(E('entries')[0].text === textVorher && geloescht.includes('a1'), 'ohne Recht: nichts geaendert, Auftrag entfernt');
+    ok(E('kiLog').protokoll.some(x => x.art === 'abgelehnt'), 'Ablehnung steht im Protokoll');
+    ok(E('kiEntwuerfe').length === 0, 'Auftraege tauchen nicht als Entwurf zum Pruefen auf');
+
+    // b) Lesen + Aendern geben: Siegel ist Geheimtext, Kopie versiegelt.
+    const vorRecht = jetztPlus(-5);
+    await E('kiRechteSchreiben')(E('kiNeueRechte')({ lesen: true, aendern: true, bis: jetztPlus(7 * 86400) }));
+    ok(fz && fz.lesen === true && fz.aendern === true && fz.loeschen === false, 'Zeile traegt die Merker fuer den Server');
+    ok(fz.rechte_siegel && typeof fz.rechte_siegel === 'object' && !JSON.stringify(fz.rechte_siegel).includes('aendern'), 'Rechte im Siegel sind Geheimtext');
+    ok(kopien.length === 1 && kopien[0].alg === 'ECDH-P256+HKDF-SHA256+A256GCM' && !JSON.stringify(kopien[0]).includes(textVorher.slice(0, 12)), 'Lesekopie hochgeladen, versiegelt');
+    const k = E('kiKopieBauen')();
+    ok(k.user === 'u1' && k.eintraege.length === E('entries').length && k.eintraege[0].text === textVorher, 'Kopie enthaelt Konto und Eintraege');
+    ok(k.eintraege.every(x => x.anhaenge === 0 && !('attachments' in x)), 'Kopie ohne Anhaenge, nur ihre Zahl');
+    E('kiRechte.zeugen = false');
+    ok(E('kiKopieBauen')().eintraege.every(x => x.zeugen.length === 0), 'Zeugen abschaltbar');
+    E('kiRechte.zeugen = true; kiRechte.umfang = "30"');
+    ok(E('kiKopieBauen')().eintraege.length < E('entries').length, 'Umfang 30 Tage laesst Aelteres weg (Gegenprobe: alte Eintraege vom Oktober)');
+    E('kiRechte.umfang = "alle"');
+
+    // c) Alter Auftrag (vor dem Einschalten eingegangen) bleibt wirkungslos, neuer wirkt.
+    geloescht.length = 0;
+    const hVorher = (E('entries')[0].history || []).length;
+    briefkasten = [
+        await auftrag('a2', { v: 1, art: 'aendern', id: ziel.id, felder: { ergaenzung: 'Alter Auftrag.' } }, vorRecht),
+        await auftrag('a3', { v: 1, art: 'aendern', id: ziel.id, felder: { ergaenzung: 'Am 03.12. mit dem Ausbilder gesprochen.', status: 'raised', zeugen: ['Mira Ö.'] }, client: 'Claude' }),
+    ];
+    await E('kiEntwuerfeHolen')();
+    const nach = E('entries').find(e => e.id === ziel.id);
+    ok(!nach.text.includes('Alter Auftrag'), 'Auftrag von VOR dem Einschalten wird abgelehnt');
+    ok(nach.text.startsWith(textVorher) && nach.text.endsWith('mit dem Ausbilder gesprochen.') && nach.status === 'raised' && nach.witnesses[0] === 'Mira Ö.', 'Ergaenzung angehaengt, Status und Zeugen gesetzt');
+    ok(nach.history.length === hVorher + 1 && nach.history[hVorher].text === textVorher && nach.editedBy === 'ai', 'alte Fassung im Verlauf, Vermerk „von KI geaendert"');
+    ok(E('vaultJournal').some(j => j[0] === 'update' && j[1] === ziel.id), 'Aenderung steht in der Hash-Kette');
+    ok(geloescht.includes('a2') && geloescht.includes('a3'), 'beide Auftraege abgeraeumt');
+
+    // d) Derselbe Auftrag noch einmal (Loeschen auf dem Server schlug fehl): laeuft nicht doppelt.
+    const textJetzt = nach.text;
+    briefkasten = [Object.assign({}, await auftrag('a3', { v: 1, art: 'aendern', id: ziel.id, felder: { ergaenzung: 'Am 03.12. mit dem Ausbilder gesprochen.' } }))];
+    await E('kiEntwuerfeHolen')();
+    ok(E('entries').find(e => e.id === ziel.id).text === textJetzt, 'erledigter Auftrag laeuft kein zweites Mal');
+
+    // e) Loeschen ohne Loesch-Recht abgelehnt, mit Recht in den Papierkorb, zurueckholbar.
+    const opfer = E('entries')[1];
+    E('entries[1].attachments = [{ id: "att-1", name: "a.jpg" }]');
+    briefkasten = [await auftrag('a4', { v: 1, art: 'loeschen', id: opfer.id })];
+    await E('kiEntwuerfeHolen')();
+    ok(E('entries').some(e => e.id === opfer.id), 'ohne Loesch-Recht bleibt der Eintrag');
+    await E('kiRechteSchreiben')(E('kiNeueRechte')({ loeschen: true }));
+    briefkasten = [await auftrag('a5', { v: 1, art: 'loeschen', id: opfer.id, grund: 'doppelt' })];
+    await E('kiEntwuerfeHolen')();
+    ok(!E('entries').some(e => e.id === opfer.id) && E('kiLog').papierkorb.some(x => x.entry.id === opfer.id && x.grund === 'doppelt'), 'geloescht und im Papierkorb, mit Grund');
+    ok(E('vaultJournal').some(j => j[0] === 'delete' && j[1] === opfer.id), 'Loeschen steht in der Hash-Kette');
+    ok(E('kiPapierkorbAnhaenge')().includes('att-1'), 'Anhaenge im Papierkorb gelten als benutzt');
+    await E('kiWiederherstellen')(opfer.id);
+    ok(E('entries').some(e => e.id === opfer.id) && E('kiLog').papierkorb.length === 0, 'Wiederherstellen holt ihn zurueck');
+
+    // f) Server schaltet die Merker um, das Siegel sagt etwas anderes: das Siegel gilt.
+    await E('kiRechteSchreiben')(E('kiNeueRechte')({ aendern: false, loeschen: false }));
+    fz.aendern = true; fz.loeschen = true;
+    await E('kiRechteLaden')();
+    ok(E('kiRechte').lesen === true && !E('kiRechte').aendern && !E('kiRechte').loeschen, 'Merker der Zeile sind egal, es gilt das Siegel');
+    const t2 = E('entries').find(e => e.id === ziel.id).text;
+    briefkasten = [await auftrag('a6', { v: 1, art: 'aendern', id: ziel.id, felder: { ergaenzung: 'Untergeschoben.' } })];
+    await E('kiEntwuerfeHolen')();
+    ok(E('entries').find(e => e.id === ziel.id).text === t2, 'umgeschaltete Merker bringen kein Aendern-Recht');
+
+    // g) Gefaelschtes Siegel (anderer Schluessel): Zeile wird geloescht.
+    const fremdSiegel = await E('kiVerpacken')(JSON.stringify({ lesen: true, aendern: true, loeschen: true, bis: jetztPlus(86400), seit: {}, ausgestellt: jetztPlus(10) }), anderer);
+    fz.rechte_siegel = fremdSiegel;
+    const fl1 = fLoesch;
+    await E('kiRechteLaden')();
+    ok(E('kiRechte') === null && fLoesch === fl1 + 1 && fz === null, 'fremdes Siegel: keine Rechte, Zeile geloescht');
+
+    // h) Abgelaufene Frist und wieder eingespieltes altes Siegel werden geloescht.
+    await E('kiRechteSchreiben')(E('kiNeueRechte')({ lesen: true, bis: jetztPlus(86400) }));
+    const altesSiegel = fz.rechte_siegel;
+    await E('kiAlleEntziehen')();
+    ok(fz === null && E('kiRechte') === null, 'Alle entziehen loescht die Zeile');
+    fz = { lesen: true, aendern: false, loeschen: false, gueltig_bis: jetztPlus(86400), rechte_siegel: altesSiegel };
+    await E('kiRechteLaden')();
+    ok(E('kiRechte') === null && fz === null, 'nach dem Entziehen wieder eingespieltes Siegel gilt nicht (ueberholt)');
+    const abgelaufen = await E('kiVerpacken')(JSON.stringify({ lesen: true, bis: jetztPlus(-60), seit: {}, ausgestellt: jetztPlus(30) }), master);
+    fz = { lesen: true, gueltig_bis: jetztPlus(-60), rechte_siegel: abgelaufen };
+    await E('kiRechteLaden')();
+    ok(E('kiRechte') === null && fz === null && E('kiLog').protokoll.some(x => x.art === 'abgelaufen'), 'abgelaufen: geloescht und protokolliert');
+
+    // i) Protokoll liegt verschluesselt im Tresor-Speicher, nicht im Klartext.
+    const rec = E('__kiRec');
+    ok(rec && rec.iv && rec.data && !rec.data.includes('Ausbilder'), 'Protokoll verschluesselt abgelegt');
+    E('kiLog = null');
+    ok(E('kiPapierkorbAnhaenge')() === null, 'Papierkorb nicht geladen: Aufraeumen haelt an (null)');
+    await E('kiLogLaden')();
+    ok(E('kiLog').protokoll.length > 3 && E('kiLog').erledigt.includes('a3'), 'Protokoll und erledigte Auftraege ueberleben das Sperren');
+
+    // j) Oberflaeche: drei Schalter, Zustimmung erst mit Haken.
+    E('kiRenderEinrichten()');
+    const body = w.document.getElementById('kiModalBody');
+    ok(body.querySelectorAll('.ki-recht input[type=checkbox]').length === 3, 'drei Schalter im KI-Fenster');
+    ok(body.querySelectorAll('.ki-recht input:checked').length === 0, 'ohne Freigabe ist keiner an');
+    E('kiZustimmungOeffnen("loeschen")');
+    const okKnopf = w.document.getElementById('kiZustimmungOk');
+    ok(okKnopf && okKnopf.disabled === true, 'Zustimmung: Knopf gesperrt, bis der Haken sitzt');
+    ok(/Lesen wird mit eingeschaltet/.test(w.document.getElementById('kiZustimmungBody').textContent), 'Loeschen sagt, dass Lesen mitkommt');
+    await E('kiRechtGeben')('loeschen');
+    ok(fz === null, 'ohne Haken passiert nichts');
+    E('document.getElementById("kiZustimmungHaken").checked = true');
+    await E('kiRechtGeben')('loeschen');
+    ok(fz && fz.loeschen === true && fz.lesen === true, 'mit Haken: Loeschen samt Lesen erlaubt');
+    E('kiRenderEinrichten()');
+    ok(body.querySelectorAll('.ki-recht input:checked').length === 2 && body.querySelector('.ki-rechte.is-on'), 'Schalter zeigen den neuen Stand');
+    await E('kiAlleEntziehen')();
+    E('derivedKey = null; kiStatus = "aus"');
+}
+
+console.log('10. Verdrahtung der Rechte');
+const kb = lies('Assets/js/berichtsheft/ki-briefkasten.js');
+ok(/if \(typeof kiKopieVormerken === 'function'\) kiKopieVormerken\(\);\n\}/.test(schatten), 'saveVault zieht die Lesekopie nach');
+ok(schatten.indexOf('vcKi.freigabeLoeschen') > schatten.indexOf('async function confirmResetVault'), 'Tresor loeschen nimmt die Freigabe mit');
+const aus = kb.slice(kb.indexOf('async function kiAusschalten'), kb.indexOf('\n}\n', kb.indexOf('async function kiAusschalten')));
+ok(aus.indexOf('freigabeLoeschen') > 0 && aus.indexOf('freigabeLoeschen') < aus.indexOf('schluesselLoeschen'), 'Ausschalten loescht erst die Freigabe, dann den Schluessel');
+ok(/delete updated\.editedBy;/.test(schatten), 'eigenes Bearbeiten nimmt den KI-Vermerk weg');
+ok(!/vom Nutzer geprüft/.test(schatten) && !/reviewed and saved by the user/.test(schatten), 'Export behauptet keine Pruefung, die nicht belegt ist');
+ok(/kiPapierkorbAnhaenge/.test(funktion('cleanupUnusedFiles')), 'Aufraeumen der Dateien schont den Papierkorb');
 
 console.log(`\n${pass} bestanden, ${fail} fehlgeschlagen`);
 if (pass < 20) { console.log('Gegenprobe: zu wenige Pruefungen gelaufen'); process.exit(1); }

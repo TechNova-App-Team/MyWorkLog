@@ -59,6 +59,10 @@
     "fehlende_betreuung": "Fehlende Betreuung",
     "zugesagtes_und_gebrochenes": "Zugesagtes und Gebrochenes",
     "jav_oder_der_ihk": "JAV oder der IHK",
+    "was_du_schreibst": "Was du schreibst",
+    "zufallswert": "Zufallswert",
+    "byte": "Byte",
+    "das_ist_echte_verschluesselung_in": "Das ist echte Verschlüsselung in deinem Browser, mit demselben Verfahren wie im Tresor. Der Schlüssel dieser Probe ist ein Zufallswert und verschwindet mit dem Tab. Derselbe Text ergibt jedes Mal anderen Geheimtext, weil jede Verschlüsselung einen neuen Zufallswert bekommt.",
     "wie_die_verschluesselung_funktioniert": "Wie die Verschlüsselung funktioniert",
     "beim_ersten_oeffnen_legst_du": "Beim ersten Öffnen legst du ein Passwort fest. Daraus leitet der Browser per PBKDF2 mit 600.000 Iterationen einen Schlüssel ab und verschlüsselt damit jeden Eintrag mit AES-256-GCM. Passwort und Schlüssel verlassen dein Gerät nie.",
     "kein_konto_cloudkopie_und_drivesicherung": "Kein Konto; Cloud-Kopie und Drive-Sicherung nur, wenn du sie einschaltest, und nur verschlüsselt",
@@ -80,9 +84,19 @@
     "tresor_anlegen": "Tresor anlegen",
     "berichtsheft": "Berichtsheft",
     "rechtechecker": "Rechte-Checker",
-    "entsperrter_tresor_mit_sechs_eintraegen": "Entsperrter Tresor mit sechs Einträgen: Zähler nach Schweregrad, darunter die Einträge mit Datum des Vorfalls, Kategorie, Beschreibung und Zeugen",
-    "formular_fuer_einen_neuen_eintrag": "Formular für einen neuen Eintrag: Zeitbezug, Schweregrad, Kategorie Ausbildungsfremde Tätigkeiten, Status und die Beschreibung, was passiert ist",
-    "export_als_ihkbeschwerdeprotokoll_zeitbe": "Export als IHK-Beschwerde-Protokoll: Zeitbezug, Zeitraum und Schweregrad-Filter, darunter die Vorschau des Protokolls mit Aktenzeichen und Zusammenfassung"
+    "entsperrter_tresor_oben_die_schnellerfas": "Entsperrter Tresor: oben die Schnellerfassung, rechts das Lagebild mit Zählern nach Schweregrad, darunter die Einträge auf einer Zeitachse mit Datum des Vorfalls, Kategorie und Zeugen",
+    "ein_eintrag_aus_der_naehe": "Ein Eintrag aus der Nähe: Freistellung für die Berufsschule verweigert, Schweregrad kritisch, Status eskaliert, mit Zeugen und Prüfsumme",
+    "anfang_eines_ihkbeschwerdeprotokolls_akt": "Anfang eines IHK-Beschwerde-Protokolls: Aktenzeichen, Zeitraum, Zusammenfassung nach Schweregrad und Status, darunter der erste Vorfall",
+    "formular_fuer_einen_neuen_eintrag": "Formular für einen neuen Eintrag: Zeitbezug, Schweregrad, Kategorie Ausbildungsfremde Tätigkeiten, Status und die Beschreibung, was passiert ist"
+  },
+  "sbCryptIn": {
+    "bis_1830_geblieben_weil_die": "Bis 18:30 geblieben, weil die Inventur nicht fertig war. Keine Erfassung im Stundenzettel."
+  },
+  "sbCryptOutLabel": {
+    "was_davon_gespeichert_wird": "Was davon gespeichert wird"
+  },
+  "sbCryptAgain": {
+    "noch_einmal_verschluesseln": "Noch einmal verschlüsseln"
   },
   "sbSecDocLink": {
     "sicherheitsdokumentation_wie_der_tresor_": "Sicherheitsdokumentation: wie der Tresor gebaut ist und wo seine Grenzen liegen"
@@ -112,7 +126,7 @@
     "chronik_pruefen": "Chronik prüfen",
     "google_drive": "Google Drive",
     "cloudfreigabe": "Cloud-Freigabe",
-    "kientwuerfe": "KI-Entwürfe",
+    "kiassistent": "KI-Assistent",
     "belegt": "Belegt"
   },
   "driveMenuState": {

@@ -405,6 +405,9 @@ body {
 
 .btn-danger { color: var(--danger); border-color: rgba(var(--danger-rgb), 0.22); }
 .btn-danger:hover { background: rgba(var(--danger-rgb), 0.1); border-color: rgba(var(--danger-rgb), 0.4); color: var(--danger); }
+/* Ein gesperrter Knopf muss gesperrt aussehen: die Zustimmung zu KI-Rechten
+   gibt ihn erst mit dem Haken frei, vorher sah er aus wie jeder aktive. */
+.btn:disabled, .btn:disabled:hover { opacity: 0.4; cursor: not-allowed; transform: none; }
 
 /* Alt-Klassen bleiben erhalten (Markup + JS nutzen sie), sind aber
    jetzt neutral — sie sollen keine zweite Akzentfarbe einfuehren. */
@@ -1104,6 +1107,19 @@ body {
     display: flex; justify-content: flex-end; gap: 8px; margin-top: 1.5rem;
     padding-top: 1.15rem; border-top: 1px solid var(--border);
 }
+/* Lange Dialoge (Cloud-Freigabe: 1.000 px bei 900 px Fensterhoehe) schoben
+   ihre Knoepfe unter den Rand. Die Leiste klebt jetzt unten; der negative
+   Rand frisst das Polster von .modal-body, damit am Ende nichts springt. */
+.modal-body > .modal-footer {
+    position: sticky; bottom: 0; z-index: 1; background: var(--bg-1);
+    padding-bottom: 1.5rem; margin-bottom: -1.5rem;
+}
+/* Chronik und Beweismittel tragen die Leiste NEBEN .modal-body: ohne eigenes
+   Polster lagen die Knoepfe direkt am Rand des Dialogs. */
+.modal > .modal-footer {
+    position: sticky; bottom: 0; z-index: 1; background: var(--bg-1);
+    margin-top: 0; padding: 1rem 1.5rem 1.25rem;
+}
 
 .severity-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 .severity-pill {
@@ -1305,6 +1321,54 @@ body {
 .ki-item-text { font-size: 0.85rem; line-height: 1.6; color: var(--text-1); margin: 0 0 10px; white-space: pre-line; }
 .ki-item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .ki-item--kaputt .ki-item-text { color: var(--text-2); }
+
+/* Erweiterte Rechte im KI-Fenster (seit v9.9.14). Die Schalter und Segmente
+   sind dieselben wie in der Sicherheitszentrale — ein Bedienmuster fuer
+   "was darf wer". Eingeschaltet bekommt der Block eine Randlinie in der
+   Akzentfarbe: ein Recht ist ein Zustand, den man aus dem Augenwinkel sehen soll. */
+.ki-rechte {
+    margin: 1.1rem 0 0.4rem; padding: 0.95rem 1rem 0.5rem; border: 1px solid var(--border);
+    border-radius: var(--r-3); background: var(--bg-1);
+}
+.ki-rechte.is-on { border-color: rgba(var(--primary-rgb), 0.45); box-shadow: inset 3px 0 0 var(--primary); }
+.ki-rechte-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ki-rechte-head .sec-h { margin-bottom: 0.3rem; }
+.ki-rechte-frist { font-size: 0.76rem; font-variant-numeric: tabular-nums; color: var(--primary-text); white-space: nowrap; }
+.ki-rechte > .ki-small { margin-bottom: 0.35rem; }
+.ki-rechte .sec-toggle { padding: 0.55rem 0; }
+.ki-rechte .ki-recht + .ki-recht { border-top: 1px solid var(--border); }
+.ki-rechte .sec-line { margin: 0.5rem 0 0.4rem; }
+.ki-kopie-stand { margin: 0.1rem 0 0.6rem; }
+.ki-rechte-weg { display: flex; justify-content: flex-end; padding: 0.2rem 0 0.5rem; }
+.ki-korb, .ki-log-wrap { margin-top: 1.1rem; }
+.ki-korb .sec-h, .ki-log-wrap .sec-h { margin-bottom: 0.6rem; }
+.ki-log { list-style: none; margin: 0 0 0.5rem; padding: 0; border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.ki-log li {
+    display: grid; grid-template-columns: 96px 1fr auto; gap: 10px; align-items: baseline;
+    padding: 0.5rem 0.8rem; font-size: 0.8rem; background: var(--bg-1);
+}
+.ki-log li + li { border-top: 1px solid var(--border); }
+.ki-log-art { font-size: 0.72rem; font-weight: 600; color: var(--text-1); }
+.ki-log-geloescht .ki-log-art, .ki-log-abgelehnt .ki-log-art { color: var(--sev-high); }
+.ki-log-recht .ki-log-art, .ki-log-abgelaufen .ki-log-art { color: var(--primary-text); }
+.ki-log-text { color: var(--text-1); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ki-log-zeit { font-size: 0.72rem; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 560px) {
+    .ki-log li { grid-template-columns: 1fr auto; }
+    .ki-log-text { grid-column: 1 / -1; grid-row: 2; white-space: normal; }
+    .ki-rechte .sec-line { flex-direction: column; align-items: stretch; }
+    .ki-rechte .sec-seg { width: 100%; }
+    .ki-rechte .sec-seg .basis-seg { flex: 1 1 0; }
+}
+/* Zustimmung oeffnet sich ueber dem KI-Fenster (beide z-index 2000 sonst,
+   dann entschiede allein die DOM-Reihenfolge). */
+.ki-consent-overlay { z-index: 2001; }
+.ki-consent-list { margin: 0 0 0.9rem; padding-left: 1.1rem; display: grid; gap: 8px; }
+.ki-consent-list li { font-size: 0.84rem; line-height: 1.6; color: var(--text-1); }
+.ki-consent-frist { font-size: 0.8rem; color: var(--text-0); margin: 0 0 0.7rem; font-variant-numeric: tabular-nums; }
+.ki-consent-overlay .ki-small { margin-bottom: 0.6rem; }
+.ki-consent-check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.84rem; line-height: 1.5; color: var(--text-0); cursor: pointer; padding: 0.7rem 0.8rem; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--bg-1); }
+.ki-consent-check input { margin-top: 3px; accent-color: var(--primary); flex-shrink: 0; }
 .ki-form {
     margin-bottom: 1.1rem; padding: 10px 12px;
     border: 1px solid var(--border); border-left: 2px solid var(--primary);
@@ -1815,7 +1879,9 @@ body {
     --edge: rgba(255, 255, 255, 0.07);
     font-family: 'Geist', var(--font-body);
 }
-#lockScreen .lock-hero { position: relative; }
+#lockScreen .lock-hero { position: relative; overflow: hidden; }
+#lockScreen .lock-cipher { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+#lockScreen .lock-wrap { z-index: 1; }
 #lockScreen .lock-hero::before {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background:
@@ -1833,7 +1899,7 @@ body {
 #lockScreen .lock-title {
     font-family: var(--fd); font-variation-settings: 'opsz' 96;
     font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 600;
-    letter-spacing: -0.05em; line-height: 0.95; margin-bottom: 1.5rem;
+    letter-spacing: -0.04em; line-height: 0.98; margin-bottom: 1.5rem;
 }
 #lockScreen .lock-lede { font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.6; max-width: 36rem; }
 #lockScreen .lock-facts { margin-top: 2.25rem; gap: 1rem; }
@@ -1849,6 +1915,30 @@ body {
                 0 0 90px -30px rgba(var(--primary-rgb), 0.45);
 }
 #lockScreen .lock-card-title { font-family: var(--fd); font-size: 1.05rem; letter-spacing: -0.03em; }
+#lockScreen .lock-mark { transition: color 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease); }
+#lockScreen .lock-card:focus-within .lock-mark {
+    color: var(--primary); border-color: rgba(var(--primary-rgb), 0.4); background: rgba(var(--primary-rgb), 0.08);
+}
+/* Urteil links, Vorschlag rechts, eine Zeile: vorher standen zwischen
+   Staerkebalken und Vorschlag ~40 px Luft fuer ein leeres Urteil. */
+#lockScreen .lock-strength, .form-group .lock-strength { margin-bottom: 0.55rem; }
+.lock-pw-row {
+    display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 12px;
+    min-height: 1.2rem; margin-bottom: 1rem;
+}
+/* Das Urteil ist ein ganzer Satz („Schwach — mit einer starken Grafikkarte
+   …"): neben dem Vorschlag brach er auf drei Zeilen. Deshalb darunter. */
+.lock-pw-row .pw-verdict { order: 2; flex: 1 1 100%; margin: 0; min-height: 0; }
+.lock-pw-row .pw-verdict:empty { display: none; }
+.lock-pw-row .pw-gen { order: 1; margin: 0; }
+/* Leere Fehlerzeile + Hinweis-Abstand ergaben unter „Tresor erstellen"
+   ~64 px Leere. Die Zeile springt beim Fehler auf — das ist gewollt. */
+#lockScreen .lock-error:empty { min-height: 0; margin-top: 0; }
+#lockScreen .lock-hint a {
+    color: var(--text-1); text-decoration: underline; text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px; white-space: nowrap; transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+#lockScreen .lock-hint a:hover { color: var(--text-0); text-decoration-color: currentColor; }
 
 /* — Erklaerung — */
 #lockScreen .sb-info { padding-top: clamp(4rem, 9vw, 7rem); }
@@ -1859,32 +1949,107 @@ body {
 #lockScreen .sb-block > .sb-note { max-width: 68ch; }
 #lockScreen .sb-h2 {
     font-family: var(--fd); font-variation-settings: 'opsz' 96;
-    font-size: clamp(2rem, 3.8vw, 3.1rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02;
+    font-size: clamp(2rem, 3.8vw, 3.1rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04;
     margin-bottom: 1.4rem; max-width: 20ch;
 }
 #lockScreen .sb-p { font-size: 1.02rem; }
 
-/* Aufnahmen im Rahmen; die grosse kippt beim Scrollen flach (--hp). */
-.sb-shot { perspective: 2000px; margin-top: 2.5rem; }
-.sb-shot .tilt-in {
-    --hp: 0; transform-origin: 50% 0%;
-    transform: rotateX(calc((1 - var(--hp)) * 20deg)) scale(calc(0.92 + var(--hp) * 0.08));
+/* Aufnahmen OHNE Geraeterahmen (Nutzer, 12.12.2026: „in nem Kasten sieht so
+   richtig kacke aus"). Der Tresor laeuft unten in die Seite aus, davor liegt
+   ein freigestellter Eintrag. --hp 0…1 schreibt schatten-start.js an
+   [data-tilt]; unter reduce steht es fest auf 1 (= flach, ohne Versatz). */
+.sb-stage {
+    --hp: 0;
+    position: relative; margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: clamp(3rem, 8vw, 6.5rem);
+    perspective: 2200px;
 }
-.sb-frame {
-    position: relative; margin: 0; padding: 8px; border-radius: 26px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-    border: 1px solid var(--border-strong);
-    box-shadow: inset 0 1px 0 var(--edge), 0 40px 100px -40px rgba(0, 0, 0, 0.9), 0 0 100px -30px rgba(var(--primary-rgb), 0.4);
+.sb-stage-base {
+    position: relative; border-radius: 22px 22px 0 0; overflow: hidden;
+    transform-origin: 50% 0%;
+    transform: rotateX(calc((1 - var(--hp)) * 18deg)) scale(calc(0.94 + var(--hp) * 0.06));
+    -webkit-mask-image: linear-gradient(180deg, black 40%, transparent 94%);
+            mask-image: linear-gradient(180deg, black 40%, transparent 94%);
 }
-.sb-frame-in { position: relative; border-radius: 18px; overflow: hidden; background: var(--bg-1); }
-.sb-frame-in img { display: block; width: 100%; height: auto; }
-.sb-shot .sb-frame-in::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 45%, transparent 60%);
-    background-size: 250% 100%; background-position: calc(100% - var(--hp) * 100%) 0;
+.sb-stage-base img { display: block; width: 100%; height: auto; }
+.sb-stage-base::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.sb-stage-float {
+    position: absolute; right: -2%; bottom: 0; width: min(56%, 640px); height: auto;
+    transform: translate3d(0, calc((1 - var(--hp)) * 90px), 0) rotate(calc((1 - var(--hp)) * -2deg));
+    filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 40px rgba(var(--primary-rgb), 0.16));
 }
 .sb-cap { margin: 14px 4px 0; font-size: 0.88rem; color: var(--text-2); max-width: 70ch; }
 .sb-cap b { color: var(--text-0); font-weight: 600; }
+
+/* Eintrag-Formular vor dem Protokoll, das daraus wird. */
+.sb-pair { position: relative; padding-top: 2rem; }
+.sb-pair-sheet {
+    position: absolute; top: 0; right: 0; width: 70%; height: auto; border-radius: 4px;
+    transform: rotate(4deg); transform-origin: 80% 0%;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85);
+}
+/* Das ganze Formular ist 2190 px hoch (Kategorie mit vier Zusatzfeldern) —
+   daneben stehen nur ~830 px Text. Gezeigt wird der obere Teil bis zur
+   Beschreibung, unten ausgeblendet. */
+.sb-pair-form {
+    position: relative; display: block; width: 80%; height: auto; margin-top: 16%;
+    aspect-ratio: 1120 / 1480; object-fit: cover; object-position: top;
+    -webkit-mask-image: linear-gradient(180deg, black 72%, transparent);
+            mask-image: linear-gradient(180deg, black 72%, transparent);
+    filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.8));
+}
+
+/* Verschluesselung zum Ausprobieren (schatten-start.js) */
+.sb-crypt { display: flex; flex-direction: column; }
+.sb-crypt-pane {
+    position: relative; border-radius: 20px; padding: 1.1rem 1.25rem 1.25rem;
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)), var(--bg-1);
+    box-shadow: inset 0 1px 0 var(--edge);
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.sb-crypt-pane:focus-within { border-color: rgba(var(--primary-rgb), 0.5); box-shadow: inset 0 1px 0 var(--edge), 0 0 0 3px rgba(var(--primary-rgb), 0.14); }
+.sb-crypt-pane.is-out {
+    background: var(--bg-0); border-color: rgba(var(--primary-rgb), 0.3);
+    box-shadow: inset 0 1px 0 var(--edge), 0 30px 80px -40px rgba(var(--primary-rgb), 0.55);
+}
+.sb-crypt-label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-2); margin-bottom: 0.55rem; }
+.sb-crypt-in {
+    display: block; width: 100%; resize: none; padding: 0; border: 0; outline: none; background: transparent;
+    color: var(--text-0); font: inherit; font-size: 1.05rem; line-height: 1.55;
+    field-sizing: content; min-height: 4.65em;
+}
+.sb-crypt-step {
+    position: relative; z-index: 1; align-self: center; margin: -0.8rem 0;
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+    background: var(--bg-2); border: 1px solid var(--border-strong);
+    font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-1);
+}
+.sb-crypt-step svg { color: var(--primary); }
+.sb-crypt-out {
+    margin-top: 0.35rem; min-height: 6.8em;
+    font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.7; letter-spacing: 0.02em;
+    color: color-mix(in srgb, var(--primary) 55%, var(--text-1));
+}
+.sb-crypt-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px;
+    margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--border);
+    font-size: 0.74rem; color: var(--text-2);
+}
+.sb-crypt-meta code { font-family: var(--font-mono); color: var(--text-1); }
+.sb-crypt-again {
+    display: inline-flex; margin-top: 1rem; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border-strong); background: transparent; color: var(--text-1);
+    font: inherit; font-size: 0.8rem; font-weight: 500;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.16s var(--ease);
+}
+.sb-crypt-again:hover { color: var(--text-0); border-color: var(--text-2); }
+.sb-crypt-again:active { transform: scale(0.97); }
+.sb-crypt-again:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.6); outline-offset: 2px; }
+.sb-crypt-note { margin: 1.1rem 0.25rem 0; font-size: 0.84rem; line-height: 1.6; color: var(--text-2); max-width: 60ch; }
 
 /* Text neben Bild; das Bild klebt, der Text laeuft. */
 .sb-split {
@@ -1892,7 +2057,7 @@ body {
     gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
 }
 .sb-split.is-rev { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
-.sb-split > .sb-frame { position: sticky; top: 2rem; }
+.sb-split > .sb-pair, .sb-split > .sb-crypt { position: sticky; top: 2rem; }
 
 #lockScreen .sb-compare { gap: 12px; max-width: 900px; }
 #lockScreen .sb-compare-card {
@@ -1949,8 +2114,12 @@ body {
 /* Dieselben Umbrueche wie oben (940 / 700): die Regeln dort haben keine
    #lockScreen-Spezifitaet und verloeren sonst gegen die hier. */
 @media (max-width: 940px) {
-    #lockScreen .lock-wrap { grid-template-columns: 1fr; gap: 2.75rem; max-width: 32rem; }
-    #lockScreen .lock-pitch { max-width: none; }
+    #lockScreen .lock-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 32rem; }
+    #lockScreen .lock-pitch { display: contents; }
+    #lockScreen .lock-eyebrow, #lockScreen .lock-scroll-link { align-self: flex-start; }
+    #lockScreen .lock-card { order: 1; margin-top: 2rem; }
+    #lockScreen .lock-facts { order: 2; margin-top: 2.5rem; }
+    #lockScreen .lock-scroll-link { order: 3; }
 }
 @media (max-width: 700px) {
     #lockScreen .sb-info { padding-top: 3.5rem; }
@@ -1959,16 +2128,25 @@ body {
 }
 @media (max-width: 900px) {
     .sb-split, .sb-split.is-rev { grid-template-columns: 1fr; }
-    .sb-split > .sb-frame { position: static; order: -1; }
+    /* relative, nicht static: das Blatt ist absolut an .sb-pair gehaengt und
+       landete sonst 2.700 px weiter oben (gemessen 390 px). */
+    .sb-split > .sb-pair { position: relative; top: auto; }
+    .sb-split > .sb-crypt { position: static; }
+    .sb-split.is-rev > .sb-crypt { order: 1; }
+    .sb-pair { max-width: 440px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 700px) {
+    .sb-stage { padding-bottom: 16%; }
+    .sb-stage-base { border-radius: 14px 14px 0 0; }
+    .sb-stage-float { width: 86%; right: -3%; }
+    .sb-pair-form { aspect-ratio: 1120 / 1300; }
 }
 @media (max-width: 560px) {
-    .sb-frame { padding: 5px; border-radius: 18px; }
-    .sb-frame-in { border-radius: 13px; }
     #lockScreen .lock-card { border-radius: 22px; padding: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .sb-shot .tilt-in { transform: none; }
     .js #lockScreen [data-reveal] { transform: none; }
+    .sb-stage-base, .sb-stage-float { transform: none; }
 }
 
 /* ══════════════════════════════════════════════

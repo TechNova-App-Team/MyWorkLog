@@ -66,6 +66,9 @@
   "tocFluesse": {
     "wohin_daten_gehen": "Wohin Daten gehen"
   },
+  "tocKiRechte": {
+    "ki_mit_mehr_rechten": "KI mit mehr Rechten"
+  },
   "tocVerfahren": {
     "verfahren_und_zahlen": "Verfahren und Zahlen"
   },
@@ -90,11 +93,11 @@
   },
   "fact2": {
     "wir_koennen_ihn_nicht_oeffnen": "Wir können ihn nicht öffnen",
-    "myworklog_kennt_weder_dein_passwort": "MyWorkLog kennt weder dein Passwort noch deinen Schlüssel. Vergisst du das Passwort, kann den Tresor niemand mehr öffnen."
+    "myworklog_kennt_weder_dein_passwort": "MyWorkLog kennt weder dein Passwort noch deinen Schlüssel. Vergisst du das Passwort, kann den Tresor niemand mehr öffnen. Einzige Ausnahme ist eine Lesekopie, die du deinem KI-Assistenten befristet erlaubst."
   },
   "fact3": {
     "standard_nur_dieses_geraet": "Standard: nur dieses Gerät",
-    "cloudfreigabe_google_drive_und_kientwuer": "Cloud-Freigabe, Google Drive und KI-Entwürfe sind aus, bis du sie selbst einschaltest. Auch dann verlässt nur Geheimtext das Gerät."
+    "cloudfreigabe_google_drive_und_der": "Cloud-Freigabe, Google Drive und der KI-Assistent sind aus, bis du sie selbst einschaltest. Auch dann verlässt nur Geheimtext das Gerät."
   },
   "fact4": {
     "kein_schutz_gegen_ein_verseuchtes": "Kein Schutz gegen ein verseuchtes Gerät",
@@ -119,7 +122,7 @@
   },
   "tm3": {
     "myworklog_wird_aufgefordert_deine_daten": "MyWorkLog wird aufgefordert, deine Daten herauszugeben",
-    "wir_haben_nur_geheimtext_und": "Wir haben nur Geheimtext, und nur dann, wenn du die Cloud-Freigabe eingeschaltet hast."
+    "wir_haben_nur_geheimtext_und": "Wir haben nur Geheimtext, und nur dann, wenn du die Cloud-Freigabe eingeschaltet hast. Erlaubst du deinem KI-Assistenten das Lesen, könnten wir bis zum Ende der Frist auch die Lesekopie öffnen."
   },
   "tm4": {
     "jemand_aendert_am_offenen_geraet": "Jemand ändert am offenen Gerät heimlich einen Eintrag",
@@ -201,9 +204,17 @@
     "kientwuerfe": "KI-Entwürfe",
     "wenn_eingeschaltet": "Wenn eingeschaltet",
     "was_das_geraet_verlaesst": "Was das Gerät verlässt",
-    "nichts_aus_dem_tresor_dein": "Nichts aus dem Tresor. Dein Assistent kann Entwürfe nur einwerfen, nie lesen. Der Entwurf läuft im Klartext über deinen KI-Anbieter und mcp.myworklog.de und wird dort sofort mit deinem öffentlichen Schlüssel verschlüsselt.",
+    "nichts_aus_dem_tresor_ohne": "Nichts aus dem Tresor. Ohne weitere Freigabe kann dein Assistent nur einwerfen, nicht lesen. Der Entwurf läuft im Klartext über deinen KI-Anbieter und mcp.myworklog.de und wird dort sofort mit deinem öffentlichen Schlüssel verschlüsselt.",
     "wer_es_lesen_kann": "Wer es lesen kann",
     "dein_kianbieter_sieht_was_du": "Dein KI-Anbieter sieht, was du ihm erzählst. Gespeichert wird der Entwurf nur verschlüsselt, höchstens 30 Tage."
+  },
+  "dfKiLesen": {
+    "lesekopie_fuer_den_kiassistenten": "Lesekopie für den KI-Assistenten",
+    "nur_mit_zustimmung_befristet": "Nur mit Zustimmung, befristet",
+    "was_das_geraet_verlaesst": "Was das Gerät verlässt",
+    "deine_eintraege_mit_text_datum": "Deine Einträge mit Text, Datum, Kategorie, Schwere und Status, Zeugen nur auf Wunsch. Nie Anhänge, nie die Chronik. Verschlüsselt für den KI-Server von MyWorkLog.",
+    "wer_es_lesen_kann": "Wer es lesen kann",
+    "der_kiserver_von_myworklog_oeffnet": "Der KI-Server von MyWorkLog öffnet die Kopie, wenn dein Assistent fragt, und gibt das Gelesene an deinen KI-Anbieter. Sie liegt bei Supabase in Irland und verschwindet mit der Frist, spätestens nach 30 Tagen."
   },
   "dfBackup": {
     "sicherungsdatei": "Sicherungsdatei",
@@ -231,6 +242,28 @@
   },
   "fluesseWarum": {
     "warum_die_statistik_auf_geraeten": "Warum die Statistik auf Geräten mit Tresor fehlt: Jedes Skript, das auf einer Seite läuft, kann lesen, was dort angezeigt wird. Bei einer Zählung ist das kein Grund, ein Risiko einzugehen."
+  },
+  "kiRechteH": {
+    "wenn_dein_kiassistent_mehr_darf": "Wenn dein KI-Assistent mehr darf"
+  },
+  "kiRechteIntro": {
+    "ohne_weitere_freigabe_kann_ein": "Ohne weitere Freigabe kann ein verbundener Assistent nur Einträge und Kategorien anlegen. Lesen, ändern und löschen schaltest du im Tresor unter „KI-Assistent“ einzeln frei, jeweils mit eigener Zustimmung."
+  },
+  "kr1": {
+    "jedes_recht_laeuft_ab": "Jedes Recht läuft ab.",
+    "du_waehlst_einen_tag_sieben": "Du wählst einen Tag, sieben oder 30 Tage. Mehr als 31 Tage nimmt die Datenbank nicht an, und ein Löschlauf jede Stunde entfernt abgelaufene Freigaben samt Lesekopie. Entziehst du ein Recht, schaltest du den Briefkasten aus oder löschst du den Tresor, ist die Kopie sofort weg."
+  },
+  "kr2": {
+    "lesen_heisst_diese_eine_kopie": "Lesen heißt: diese eine Kopie kann geöffnet werden.",
+    "der_tresor_verschluesselt_sie_fuer": "Der Tresor verschlüsselt sie für den KI-Server von MyWorkLog, nicht für deinen Schlüssel. Wer diesen Server betreibt, könnte sie öffnen, solange sie existiert. Anhänge und Chronik sind nie dabei, Zeugen nur auf Wunsch, und du kannst die Kopie auf die letzten 30 oder 90 Tage begrenzen."
+  },
+  "kr3": {
+    "aendern_und_loeschen_entscheidet_der": "Ändern und Löschen entscheidet der Tresor, nicht der Server.",
+    "auftraege_kommen_verschluesselt_im_brief": "Aufträge kommen verschlüsselt im Briefkasten an und laufen erst beim nächsten Öffnen. Der Tresor prüft dabei sein eigenes Siegel: Nur ein Recht, das du auf einem deiner Geräte erteilt hast und das noch gilt, zählt, und nur für Aufträge, die danach eingegangen sind. Wer die Datenbank verändert, kann sich kein Recht dazuschreiben."
+  },
+  "kr4": {
+    "nichts_geht_still_verloren": "Nichts geht still verloren.",
+    "die_alte_fassung_eines_geaenderten": "Die alte Fassung eines geänderten Eintrags bleibt im Verlauf, und der Eintrag trägt den Vermerk „von KI geändert“. Gelöschte Einträge liegen 30 Tage im Papierkorb dieses Geräts. Beides steht in der Chronik und im Protokoll des Assistenten, das nur auf deinem Gerät liegt."
   },
   "verfahrenH": {
     "verfahren_und_zahlen": "Verfahren und Zahlen"
@@ -273,7 +306,11 @@
     "siegel_am_eintrag": "Siegel am Eintrag",
     "die_ersten_acht_zeichen_seines": "Die ersten acht Zeichen seines letzten Kettenglieds",
     "kientwuerfe": "KI-Entwürfe",
-    "ecdh_p256_hkdfsha256_aes256gcm": "ECDH P-256, HKDF-SHA-256, AES-256-GCM"
+    "ecdh_p256_hkdfsha256_aes256gcm": "ECDH P-256, HKDF-SHA-256, AES-256-GCM",
+    "kilesekopie": "KI-Lesekopie",
+    "dasselbe_verfahren_zum_schluessel_des": "Dasselbe Verfahren zum Schlüssel des KI-Servers, an dein Konto gebunden",
+    "kirechte": "KI-Rechte",
+    "im_tresor_mit_dem_hauptschluessel": "Im Tresor mit dem Hauptschlüssel versiegelt"
   },
   "benchLbl": {
     "passwortversuche_pro_sekunde_auf_einer": "Passwortversuche pro Sekunde auf einer RTX 4090"

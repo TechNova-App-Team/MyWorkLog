@@ -6,6 +6,7 @@
  *
  *   node tools/screenshot.mjs <url> <ausgabe.png> [--w 1280] [--h 900] [--full]
  *        [--seed datei.json] [--pre datei.js] [--dark|--light] [--js "code"] [--wait 800] [--dpr 1] [--quality 85]
+ *        [--clip "css-selektor"] [--transparent]
  *
  * --seed  JSON-Objekt {schluessel: wert}; Werte, die keine Strings sind, werden
  *         per JSON.stringify abgelegt. Gesetzt VOR dem ersten Skript der Seite
@@ -17,6 +18,11 @@
  *         window.BHB2B, damit das Cockpit ohne echtes Konto zeichnet).
  * --js    wird nach dem Laden ausgefuehrt (z. B. einen Dialog oeffnen).
  * --full  ganze Seite statt Viewport.
+ * --clip  nur dieses Element (nach --js, in CSS-Pixeln, mit --dpr skaliert) —
+ *         fuer ausgeschnittene Teile einer Oberflaeche statt Bildschirmfotos.
+ * --transparent  Seitenhintergrund durchsichtig (Chrome-Vorgabe). Wirkt nur,
+ *         wenn html/body selbst keinen Hintergrund malen — das muss --js
+ *         abschalten. WebP und PNG behalten den Alphakanal.
  *
  * Der Automations-Tab der Erweiterung ist meist hidden und malt nicht; hier
  * ist der Browser sichtbar (fuer Chrome), Transitions und rAF laufen also.
@@ -28,7 +34,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const argv = process.argv.slice(2);
-const opt = { w: 1280, h: 900, full: false, seed: null, pre: null, theme: null, js: null, wait: 800, dpr: 1, format: null, quality: 85 };
+const opt = { w: 1280, h: 900, full: false, seed: null, pre: null, theme: null, js: null, wait: 800, dpr: 1, format: null, quality: 85, clip: null, transparent: false };
 const pos = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -43,6 +49,8 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--wait') opt.wait = +argv[++i];
   else if (a === '--dpr') opt.dpr = +argv[++i];   // 2 fuer scharfe Bilder auf Retina-Anzeigen (Seiten-Screenshots)
   else if (a === '--quality') opt.quality = +argv[++i];   // nur fuer jpeg/webp (Endung der Ausgabedatei entscheidet)
+  else if (a === '--clip') opt.clip = argv[++i];
+  else if (a === '--transparent') opt.transparent = true;
   else pos.push(a);
 }
 const [url, out] = pos;
@@ -109,7 +117,14 @@ try {
   // Format aus der Dateiendung: .webp/.jpg fuer Seitenbilder (ein Viertel der PNG-Groesse), sonst PNG.
   const ext = (out.match(/\.(webp|jpe?g)$/i) || [])[1];
   const shot = ext ? { format: ext.toLowerCase().startsWith('jp') ? 'jpeg' : 'webp', quality: opt.quality } : { format: 'png' };
-  if (opt.full) {
+  if (opt.transparent) await cdp.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
+  if (opt.clip) {
+    const r = await cdp.send('Runtime.evaluate', { returnByValue: true, expression: `(function(){var e=document.querySelector(${JSON.stringify(opt.clip)});if(!e)return null;var b=e.getBoundingClientRect();return {x:b.left+scrollX,y:b.top+scrollY,width:b.width,height:b.height};})()` });
+    const b = r.result && r.result.value;
+    if (!b || !b.width) throw new Error('--clip: Element nicht gefunden oder leer: ' + opt.clip);
+    shot.captureBeyondViewport = true;
+    shot.clip = { x: Math.floor(b.x), y: Math.floor(b.y), width: Math.ceil(b.width), height: Math.ceil(b.height), scale: 1 };
+  } else if (opt.full) {
     const { cssContentSize } = await cdp.send('Page.getLayoutMetrics');
     const h = Math.min(Math.ceil(cssContentSize.height), 8000);
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: opt.w, height: h, deviceScaleFactor: opt.dpr, mobile: opt.w < 600 });

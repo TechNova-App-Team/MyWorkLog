@@ -1209,6 +1209,8 @@ async function saveVault() {
     vaultMeta.updatedAt = new Date().toISOString();
     await vsPutMeta(vaultMeta);
     syncCloudMirror();
+    // Lesekopie fuer den KI-Assistenten nachziehen, falls Lesen erlaubt ist.
+    if (typeof kiKopieVormerken === 'function') kiKopieVormerken();
 }
 
 // Spiegel fuer die bestehende Cloud-Freigabe: die synchronisiert
@@ -1760,7 +1762,9 @@ function initLockScreen() {
             badge.style.display = 'none';
         }
     }
-    // Auto-focus
+    // Fokus nur mit Maus/Trackpad: am Handy oeffnete er die Tastatur und
+    // scrollte die Seite am Titel vorbei bis zum Passwortfeld.
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     setTimeout(() => {
         const inp = isFirstTime() ? document.getElementById('newPwInput') : document.getElementById('pwInput');
         if (inp) inp.focus();
@@ -1817,6 +1821,8 @@ async function confirmResetVault() {
     if (val !== RESET_VAULT_CONFIRM_PHRASE) return;
     localStorage.removeItem(STORE_KEY);
     await vsClearAll();          // sonst blieben die Dateien in IndexedDB liegen
+    // Eine Lesekopie des alten Tresors darf den Tresor nicht ueberleben.
+    if (window.vcKi) { try { await window.vcKi.freigabeLoeschen(); } catch (e) { /* abgemeldet: der Cron-Job loescht sie nach Fristende */ } }
     vaultMeta = null;
     legacyVault = null;
     entries = [];
@@ -2465,6 +2471,11 @@ async function cleanupUnusedFiles() {
     for (const e of entries) {
         for (const a of (e.attachments || [])) used.push(a.id);
     }
+    // Vom Assistenten geloeschte Eintraege liegen 30 Tage im Papierkorb —
+    // ihre Dateien muessen so lange bleiben. null = Papierkorb nicht geladen.
+    const korb = typeof kiPapierkorbAnhaenge === 'function' ? kiPapierkorbAnhaenge() : [];
+    if (korb === null) return refreshFileMetaCache();
+    used.push(...korb);
     await vsPruneOrphans(used);
     await refreshFileMetaCache();
 }
@@ -3139,7 +3150,7 @@ async function saveEntry() {
         if (idx !== -1) {
             const prev = entries[idx];
             const history = (prev.history || []).slice();
-            history.push({ ts: prev.updatedAt || prev.createdAt, date: prev.date, time: prev.time, severity: prev.severity, category: prev.category, text: prev.text, witnesses: prev.witnesses || [], status: prev.status || 'open', details: prev.details || {}, timeBasis: prev.timeBasis });
+            history.push({ ts: prev.updatedAt || prev.createdAt, date: prev.date, time: prev.time, severity: prev.severity, category: prev.category, text: prev.text, witnesses: prev.witnesses || [], status: prev.status || 'open', details: prev.details || {}, timeBasis: prev.timeBasis, ...(prev.editedBy ? { by: prev.editedBy } : {}) });
             const updated = Object.assign({}, prev, {
                 date, time, severity: selectedSeverity, category, text,
                 witnesses: witnessList,
@@ -3152,6 +3163,8 @@ async function saveEntry() {
             // sonst mit leerem Wert stehen und `isTimeBasis` faenge ihn zwar
             // ab, im Backup-JSON stuende aber Muell.
             if (basisOverride) updated.timeBasis = basisOverride; else delete updated.timeBasis;
+            // Jetzt hat der Nutzer die letzte Fassung geschrieben, nicht mehr der Assistent.
+            delete updated.editedBy;
             updated.contentHash = await contentFingerprint(updated);
             entries[idx] = updated;
             await journalRecord('update', updated);
@@ -3408,7 +3421,8 @@ function entryCardHtml(e, seal) {
             '</div>' +
             entryAltStampHtml(e) +
             '<div class="entry-category"><span class="cat-icon">' + categoryIcon(cat) + '</span><span translate="no">' + escapeHtml(cat.label) + '</span>' +
-                (e.source === 'ai_assisted' ? '<span class="entry-ai" title="' + L('Aus einem KI-Entwurf, von dir geprüft und gespeichert', 'From an AI draft, reviewed and saved by you') + '">' + L('mit KI formuliert', 'worded with AI') + '</span>' : '') + '</div>' +
+                (e.source === 'ai_assisted' ? '<span class="entry-ai" title="' + L('Mit deinem KI-Assistenten erfasst', 'Recorded with your AI assistant') + '">' + L('mit KI erfasst', 'recorded with AI') + '</span>' : '') +
+                (e.editedBy === 'ai' ? '<span class="entry-ai" title="' + L('Zuletzt von deinem KI-Assistenten geändert. Die frühere Fassung steht im Verlauf.', 'Last changed by your AI assistant. The earlier version is in the history.') + '">' + L('von KI geändert', 'changed by AI') + '</span>' : '') + '</div>' +
             '<div class="entry-text" translate="no">' + escapeHtml(e.text) + '</div>' +
             detailsHtml +
             attachHtml +
@@ -3935,14 +3949,14 @@ function openHistoryModal(id) {
             const cat = getCategory(h.category);
             return '<div class="history-entry">' +
                 '<div class="history-entry-head">' +
-                    '<span>' + L('Fassung ', 'Version ') + (i + 1) + ' · ' + new Date(h.ts).toLocaleString(mwlLocale()) + '</span>' +
+                    '<span>' + L('Fassung ', 'Version ') + (i + 1) + ' · ' + new Date(h.ts).toLocaleString(mwlLocale()) + (h.by === 'ai' ? L(' · vom KI-Assistenten', ' · by the AI assistant') : '') + '</span>' +
                     '<span class="entry-severity sev-' + h.severity + '">' + (SEVERITY_LABELS[h.severity] || h.severity) + '</span>' +
                 '</div>' +
                 '<div class="entry-category"><span class="cat-icon">' + categoryIcon(cat) + '</span><span translate="no">' + escapeHtml(cat.label) + '</span>' + '</div>' +
                 '<div class="entry-text" translate="no">' + escapeHtml(h.text) + '</div>' +
             '</div>';
         }).join('') + '<div class="history-entry history-entry--current">' +
-            '<div class="history-entry-head"><span>' + L('Aktuelle Fassung · ', 'Current version · ') + new Date(entry.updatedAt).toLocaleString(mwlLocale()) + '</span></div>' +
+            '<div class="history-entry-head"><span>' + L('Aktuelle Fassung · ', 'Current version · ') + new Date(entry.updatedAt).toLocaleString(mwlLocale()) + (entry.editedBy === 'ai' ? L(' · vom KI-Assistenten', ' · by the AI assistant') : '') + '</span></div>' +
             '<div class="entry-text" translate="no">' + escapeHtml(entry.text) + '</div>' +
         '</div>';
     }
@@ -4247,7 +4261,8 @@ function buildProtocol(exportEntries) {
         lines.push(L('  Kategorie:   ', '  Category:    ') + catExportLabel(cat));
         lines.push(L('  Status:      ', '  Status:      ') + (STATUS_META[e.status || 'open'] || STATUS_META.open).label);
         if (e.contentHash) lines.push(L('  Fingerprint: ', '  Fingerprint: ') + e.contentHash);
-        if (e.source === 'ai_assisted') lines.push(L('  Herkunft:    Mit KI-Unterstützung formuliert, vom Nutzer geprüft und gespeichert', '  Origin:      Worded with AI assistance, reviewed and saved by the user'));
+        if (e.source === 'ai_assisted') lines.push(L('  Herkunft:    Mit einem KI-Assistenten erfasst', '  Origin:      Recorded with an AI assistant'));
+        if (e.editedBy === 'ai') lines.push(L('  Letzte Änderung durch einen KI-Assistenten', '  Last changed by an AI assistant'));
         if (e.history && e.history.length) lines.push(L('  Änderungen:  ', '  Revisions:   ') + e.history.length + L(' × bearbeitet, zuletzt am ', ' × edited, last on ') + new Date(e.updatedAt).toLocaleString(mwlLocale()));
         const detailRows = resolveCategoryDetails(e.category, e.details);
         if (detailRows.length) {
@@ -4792,7 +4807,8 @@ async function exportAsPDF() {
         html += '</div>';
         html += '<p class="inc-cat"><span class="icon-label">' + catIconHtml(cat) + escapeHtml(catExportLabel(cat)) + '</span></p>';
         html += '<div class="inc-text" translate="no">' + escapeHtml(e.text) + '</div>';
-        if (e.source === 'ai_assisted') html += '<p class="wit">' + L('Mit KI-Unterstützung formuliert, vom Nutzer geprüft und gespeichert.', 'Worded with AI assistance, reviewed and saved by the user.') + '</p>';
+        if (e.source === 'ai_assisted') html += '<p class="wit">' + L('Mit einem KI-Assistenten erfasst.', 'Recorded with an AI assistant.') + '</p>';
+        if (e.editedBy === 'ai') html += '<p class="wit">' + L('Letzte Änderung durch einen KI-Assistenten.', 'Last changed by an AI assistant.') + '</p>';
 
         const detailRows = resolveCategoryDetails(e.category, e.details);
         if (detailRows.length) {

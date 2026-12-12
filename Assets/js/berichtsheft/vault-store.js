@@ -206,6 +206,20 @@ async function vsPutJournal(cipher) {
     return vsTx(VS_ENTRIES, 'readwrite', s => s.put(rec));
 }
 
+// KI-Protokoll und Papierkorb des Assistenten (ki-briefkasten.js, seit v9.9.14):
+// vierter Datensatz im selben Store, verschluesselt wie die anderen. Bleibt auf
+// dem Geraet — ein Backup traegt Eintraege, nicht was der Assistent tat.
+async function vsGetKi() {
+    if (vsUsingFallback) return vsFbGet(VS_ENTRIES, 'ki');
+    return (await vsTx(VS_ENTRIES, 'readonly', s => s.get('ki'))) || null;
+}
+
+async function vsPutKi(cipher) {
+    const rec = { k: 'ki', iv: cipher.iv, data: cipher.data };
+    if (vsUsingFallback) return vsFbPut(VS_ENTRIES, 'ki', rec);
+    return vsTx(VS_ENTRIES, 'readwrite', s => s.put(rec));
+}
+
 // Datei ablegen. `meta` = {id,name,mime,size,createdAt,thumb?}, `cipherBuf` =
 // ArrayBuffer der verschluesselten Bytes, `iv` = Uint8Array.
 // Bytes zuerst, Metadaten danach: bricht der grosse Schreibvorgang ab, steht

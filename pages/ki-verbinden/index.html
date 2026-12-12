@@ -198,11 +198,11 @@
                 '<li>' + ICON_JA + '<span>' + T('Arbeitszeiten eintragen, korrigieren und löschen, die Stempeluhr bedienen', 'add, correct and delete working hours, operate the time clock') + '</span></li>' +
                 '<li>' + ICON_JA + '<span>' + T('Berichtsheft-Wochen schreiben, ändern, löschen und zum Abzeichnen vorbereiten', 'write, change and delete report book weeks and prepare them for sign-off') + '</span></li>' +
                 '<li>' + ICON_JA + '<span>' + T('alle Einstellungen ändern, Aufgaben verwalten, einer Klasse beitreten oder sie verlassen', 'change every setting, manage tasks, join or leave a class') + '</span></li>' +
-                '<li>' + ICON_JA + '<span>' + T('Einträge und Kategorien im Schatten-Berichtsheft anlegen — nur anlegen', 'add entries and categories to the shadow report book — add only') + '</span></li>' +
+                '<li>' + ICON_JA + '<span>' + T('Einträge und Kategorien im Schatten-Berichtsheft anlegen — mehr nur, wenn du es dort eigens erlaubst', 'add entries and categories to the shadow report book — more only if you allow it there separately') + '</span></li>' +
             '</ul>' +
             '<p class="kv-h">' + T('Der Assistent darf nicht', 'The assistant may not') + '</p>' +
             '<ul class="kv-list kv-list--nein">' +
-                '<li>' + ICON_NEIN + '<span>' + T('dein Schatten-Berichtsheft lesen, ändern oder löschen — der Tresor bleibt verschlossen', 'read, change or delete anything in your shadow report book — the vault stays locked') + '</span></li>' +
+                '<li>' + ICON_NEIN + '<span>' + T('dein Schatten-Berichtsheft lesen, ändern oder löschen — außer du erlaubst es im Tresor, mit Frist', 'read, change or delete anything in your shadow report book — unless you allow it in the vault, for a limited time') + '</span></li>' +
                 '<li>' + ICON_NEIN + '<span>' + T('dein verschlüsseltes Cloud-Backup lesen', 'read your encrypted cloud backup') + '</span></li>' +
                 '<li>' + ICON_NEIN + '<span>' + T('abgezeichnete Wochen ändern, an deinen Betrieb oder dein Konto (z. B. Konto löschen)', 'change signed-off weeks, touch your company or account (e.g. delete it)') + '</span></li>' +
             '</ul>' +
@@ -262,8 +262,8 @@
         var id = anfrageId();
         if (!id) {
             fehlerSeite(T('Keine Verbindungsanfrage', 'No connection request'),
-                T('Diese Seite öffnet sich, wenn du in einem KI-Assistenten MyWorkLog verbindest. Die Adresse für den Assistenten findest du im Schatten-Berichtsheft unter „KI-Entwürfe".',
-                  'This page opens when you connect MyWorkLog in an AI assistant. The address for the assistant is in the shadow report book under "AI drafts".'));
+                T('Diese Seite öffnet sich, wenn du in einem KI-Assistenten MyWorkLog verbindest. Die Adresse für den Assistenten findest du im Schatten-Berichtsheft unter „KI-Assistent".',
+                  'This page opens when you connect MyWorkLog in an AI assistant. The address for the assistant is in the shadow report book under "AI assistant".'));
             return;
         }
         try { await ladeBibliothek(); }

@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // ═══ DIE AUFNAHMEN AUF /schatten-berichtsheft/ NEU MACHEN ═══
 //
-// Drei Bilder unter /Grafiken/schatten/ (Tresor 1440 x 900, Dialoge 960 x 900, 2x, WebP): der
-// entsperrte Tresor mit Eintraegen, ein neuer Eintrag im Formular, und das
-// IHK-Beschwerde-Protokoll in der Vorschau. Braucht Portman (5001).
+// Vier Bilder unter /Grafiken/schatten/ (2x, WebP): der entsperrte Tresor
+// (1440 x 900) und drei freigestellte Ausschnitte mit durchsichtigem Rand —
+// ein Eintrag, das Formular, das erste Blatt des IHK-Protokolls. Braucht
+// Portman (5001).
 //
-//   node tools/schatten-screenshots.mjs   → Grafiken/schatten/*.webp, danach bumpen (?v=)
+//   node tools/schatten-screenshots.mjs   → Grafiken/schatten/*.webp, danach node tools/stamp-assets.js (?v=)
 //
 // Jede Aufnahme laeuft in einem FRISCHEN headless Profil (screenshot.mjs legt
 // es an und loescht es): dort wird ein Tresor mit einem erfundenen Passwort
@@ -71,21 +72,29 @@ async function einrichten(){
 }`;
 const lauf = (body) => `(async function(){${EINRICHTEN}await warte(600);await einrichten();${body}})()`;
 
-// Formular und Protokoll sind Dialoge mit ~780 px Breite: auf 1440 px fuellen
-// sie nur die Mitte und waeren im Rahmen auf der Seite kaum lesbar. Deshalb
-// 960 x 900 — die <img> auf der Seite tragen dafuer width=1920 height=1800.
+// Seit v9.9.14 keine Bildschirmfotos im Rahmen mehr (Nutzer: „in nem Kasten
+// sieht so richtig kacke aus"): das grosse Bild ist der ganze Tresor, der
+// Rest sind AUSGESCHNITTENE Teile mit durchsichtigem Hintergrund
+// (screenshot.mjs --clip --transparent), die die Seite frei uebereinanderlegt.
+// FREI schaltet alles ab, was hinter dem Ausschnitt mitgemalt wuerde:
+// Seitenhintergrund, Lichtflaeche, Zeitleisten-Linie, Abdunklung der Dialoge.
+const FREI = `var st=document.createElement('style');st.textContent='html,body{background:transparent!important}.bg-canvas,.entries-list::before{display:none!important}.modal-overlay{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.modal{box-shadow:none!important;animation:none!important}.toast{display:none!important}';document.head.appendChild(st);`;
+// [Datei, Breite, Hoehe, Skript, Ausschnitt]
 const shots = [
-    ['tresor.webp', 1440, lauf(`window.scrollTo(0,0);await warte(500);return document.querySelectorAll('#entriesList > *').length+' Eintraege';`)],
-    ['eintrag.webp', 960, lauf(`openNewEntry();document.getElementById('entryDate').value=${JSON.stringify(tag(1))};document.getElementById('entryTime').value='16:40';selectSeverity('high');document.getElementById('entryCategory').value='unrelated';document.getElementById('entryText').value='Wieder den ganzen Tag Firmenwagen gereinigt und Getränke eingekauft. Laut Ausbildungsplan wäre diese Woche Netzwerkverkabelung dran.';await warte(700);return 'Formular offen: '+document.getElementById('entryModal').classList.contains('active');`)],
-    ['protokoll.webp', 960, lauf(`openExportModal();generatePreview();await warte(900);var p=document.getElementById('exportPreview');return 'Protokoll: '+p.textContent.length+' Zeichen';`)],
+    ['tresor.webp', 1440, 900, lauf(`window.scrollTo(0,0);await warte(500);return document.querySelectorAll('#entriesList > *').length+' Eintraege';`)],
+    ['karte.webp', 1440, 900, lauf(FREI + `var k=document.querySelector('#entriesList .entry-card[data-severity="critical"] .entry-body');k.scrollIntoView({block:'center'});await warte(400);return 'Karte: '+k.textContent.slice(0,40);`), '#entriesList .entry-card[data-severity="critical"] .entry-body'],
+    ['eintrag.webp', 960, 1400, lauf(FREI + `openNewEntry();document.getElementById('entryDate').value=${JSON.stringify(tag(1))};document.getElementById('entryTime').value='16:40';selectSeverity('high');document.getElementById('entryCategory').value='unrelated';document.getElementById('entryCategory').dispatchEvent(new Event('change'));document.getElementById('entryText').value='Wieder den ganzen Tag Firmenwagen gereinigt und Getränke eingekauft. Laut Ausbildungsplan wäre diese Woche Netzwerkverkabelung dran.';var m=document.querySelector('#entryModal .modal');m.style.maxHeight='none';await warte(700);return 'Formular: '+m.offsetHeight+' px';`), '#entryModal .modal'],
+    ['blatt.webp', 1440, 1600, lauf(FREI + `openExportModal();generatePreview();await warte(900);var w=document.querySelector('.export-sheet-wrap');w.style.maxHeight='none';w.style.overflow='visible';document.querySelector('#exportModal .modal').style.maxHeight='none';var b=document.querySelector('.export-sheet');b.style.height=Math.round(b.offsetWidth*1.3)+'px';b.style.overflow='hidden';b.style.boxShadow='none';await warte(300);return 'Blatt: '+b.offsetWidth+' x '+b.offsetHeight;`), '.export-sheet'],
 ];
 
 mkdirSync(OUT, { recursive: true });
 let fehler = 0;
-for (const [datei, breite, js] of shots) {
-    const r = spawnSync(process.execPath, [join(HERE, 'screenshot.mjs'), URL_SB, join(OUT, datei), '--w', String(breite), '--h', '900', '--dpr', '2', '--quality', '88', '--wait', '2500', '--js', js], { cwd: ROOT, encoding: 'utf8' });
+for (const [datei, breite, hoehe, js, clip] of shots) {
+    const args = [join(HERE, 'screenshot.mjs'), URL_SB, join(OUT, datei), '--w', String(breite), '--h', String(hoehe), '--dpr', '2', '--quality', '88', '--wait', '2500', '--js', js];
+    if (clip) args.push('--clip', clip, '--transparent');
+    const r = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8' });
     process.stdout.write(r.stdout); process.stderr.write(r.stderr);
     if (r.status !== 0) fehler++;
 }
-console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : 'Drei Aufnahmen unter Grafiken/schatten/ — danach bumpen, damit die ?v= wechseln.');
+console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : shots.length + ' Aufnahmen unter ' + OUT + ' — danach Hook laufen lassen, damit die ?v= wechseln.');
 process.exit(fehler ? 1 : 0);

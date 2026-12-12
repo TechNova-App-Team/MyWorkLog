@@ -266,8 +266,11 @@
   "dsMcpL5": {
     "der_server_mcpmyworklogde_cloudflare_wor": "The server mcp.myworklog.de (Cloudflare Worker) only passes requests on and does not store any content."
   },
+  "dsMcpL7": {
+    "schattenberichtsheft_ohne_weitere_freiga": "Shadow report book: without further permission the assistant can only add entries and categories there. If you explicitly allow it to read in the vault, your device stores a reading copy of your entries at Supabase (text, date, category, severity, status, witnesses only if you choose, no attachments). It is encrypted for the server mcp.myworklog.de, which opens it when your assistant asks for it. The copy is valid for 30 days at most and is deleted when the period ends, when you remove the right or when you switch off the mailbox. Requests to change or delete are carried out only by your vault; deleted entries can be restored on your device for 30 days."
+  },
   "dsMcpL6": {
-    "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(a) GDPR (your consent when connecting and when switching on “Allow reading”)."
+    "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(a) GDPR (your consent when connecting, when switching on “Allow reading”, or for each extended right in the shadow report book)."
   },
   "dsSprH": {
     "g_spracheingabe_ueber_das_mikrofon": "g) Voice input via the microphone"

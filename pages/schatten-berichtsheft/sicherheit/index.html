@@ -136,6 +136,7 @@
                 <li><a href="#kurz" id="tocKurz">Das Wichtigste</a></li>
                 <li><a href="#schutz" id="tocSchutz">Wovor er schützt</a></li>
                 <li><a href="#datenfluesse" id="tocFluesse">Wohin Daten gehen</a></li>
+                <li><a href="#ki-rechte" id="tocKiRechte">KI mit mehr Rechten</a></li>
                 <li><a href="#verfahren" id="tocVerfahren">Verfahren und Zahlen</a></li>
                 <li><a href="#pruefen" id="tocPruefen">Prüf es selbst</a></li>
                 <li><a href="#grenzen" id="tocGrenzen">Grenzen</a></li>
@@ -155,11 +156,11 @@
                     </div>
                     <div class="sd-fact" id="fact2">
                         <p class="sd-fact-k">Wir können ihn nicht öffnen</p>
-                        <p class="sd-fact-v">MyWorkLog kennt weder dein Passwort noch deinen Schlüssel. Vergisst du das Passwort, kann den Tresor niemand mehr öffnen.</p>
+                        <p class="sd-fact-v">MyWorkLog kennt weder dein Passwort noch deinen Schlüssel. Vergisst du das Passwort, kann den Tresor niemand mehr öffnen. Einzige Ausnahme ist eine Lesekopie, die du deinem KI-Assistenten befristet erlaubst.</p>
                     </div>
                     <div class="sd-fact" id="fact3">
                         <p class="sd-fact-k">Standard: nur dieses Gerät</p>
-                        <p class="sd-fact-v">Cloud-Freigabe, Google Drive und KI-Entwürfe sind aus, bis du sie selbst einschaltest. Auch dann verlässt nur Geheimtext das Gerät.</p>
+                        <p class="sd-fact-v">Cloud-Freigabe, Google Drive und der KI-Assistent sind aus, bis du sie selbst einschaltest. Auch dann verlässt nur Geheimtext das Gerät.</p>
                     </div>
                     <div class="sd-fact" id="fact4">
                         <p class="sd-fact-k">Kein Schutz gegen ein verseuchtes Gerät</p>
@@ -185,7 +186,7 @@
                         </div>
                         <div class="tm-row" id="tm3">
                             <dt>MyWorkLog wird aufgefordert, deine Daten herauszugeben</dt>
-                            <dd>Wir haben nur Geheimtext, und nur dann, wenn du die Cloud-Freigabe eingeschaltet hast.</dd>
+                            <dd>Wir haben nur Geheimtext, und nur dann, wenn du die Cloud-Freigabe eingeschaltet hast. Erlaubst du deinem KI-Assistenten das Lesen, könnten wir bis zum Ende der Frist auch die Lesekopie öffnen.</dd>
                         </div>
                         <div class="tm-row" id="tm4">
                             <dt>Jemand ändert am offenen Gerät heimlich einen Eintrag</dt>
@@ -267,8 +268,14 @@
                             <tr id="dfKi">
                                 <th scope="row">KI-Entwürfe</th>
                                 <td><span class="df-state">Wenn eingeschaltet</span></td>
-                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Nichts aus dem Tresor. Dein Assistent kann Entwürfe nur einwerfen, nie lesen. Der Entwurf läuft im Klartext über deinen KI-Anbieter und mcp.myworklog.de und wird dort sofort mit deinem öffentlichen Schlüssel verschlüsselt.</span></td>
+                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Nichts aus dem Tresor. Ohne weitere Freigabe kann dein Assistent nur einwerfen, nicht lesen. Der Entwurf läuft im Klartext über deinen KI-Anbieter und mcp.myworklog.de und wird dort sofort mit deinem öffentlichen Schlüssel verschlüsselt.</span></td>
                                 <td><span class="df-lbl">Wer es lesen kann</span><span>Dein KI-Anbieter sieht, was du ihm erzählst. Gespeichert wird der Entwurf nur verschlüsselt, höchstens 30 Tage.</span></td>
+                            </tr>
+                            <tr id="dfKiLesen">
+                                <th scope="row">Lesekopie für den KI-Assistenten</th>
+                                <td><span class="df-state">Nur mit Zustimmung, befristet</span></td>
+                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Deine Einträge mit Text, Datum, Kategorie, Schwere und Status, Zeugen nur auf Wunsch. Nie Anhänge, nie die Chronik. Verschlüsselt für den KI-Server von MyWorkLog.</span></td>
+                                <td><span class="df-lbl">Wer es lesen kann</span><span>Der KI-Server von MyWorkLog öffnet die Kopie, wenn dein Assistent fragt, und gibt das Gelesene an deinen KI-Anbieter. Sie liegt bei Supabase in Irland und verschwindet mit der Frist, spätestens nach 30 Tagen.</span></td>
                             </tr>
                             <tr id="dfBackup">
                                 <th scope="row">Sicherungsdatei</th>
@@ -292,6 +299,29 @@
                     </table>
                 </div>
                 <p class="sd-note" id="fluesseWarum">Warum die Statistik auf Geräten mit Tresor fehlt: Jedes Skript, das auf einer Seite läuft, kann lesen, was dort angezeigt wird. Bei einer Zählung ist das kein Grund, ein Risiko einzugehen.</p>
+            </section>
+
+            <section class="sd-sec" id="ki-rechte" aria-labelledby="kiRechteH">
+                <h2 class="sd-h2" id="kiRechteH">Wenn dein KI-Assistent mehr darf</h2>
+                <p class="sd-p" id="kiRechteIntro">Ohne weitere Freigabe kann ein verbundener Assistent nur Einträge und Kategorien anlegen. Lesen, ändern und löschen schaltest du im Tresor unter „KI-Assistent“ einzeln frei, jeweils mit eigener Zustimmung.</p>
+                <ul class="limits">
+                    <li id="kr1">
+                        <p class="lim-h">Jedes Recht läuft ab.</p>
+                        <p class="lim-p">Du wählst einen Tag, sieben oder 30 Tage. Mehr als 31 Tage nimmt die Datenbank nicht an, und ein Löschlauf jede Stunde entfernt abgelaufene Freigaben samt Lesekopie. Entziehst du ein Recht, schaltest du den Briefkasten aus oder löschst du den Tresor, ist die Kopie sofort weg.</p>
+                    </li>
+                    <li id="kr2">
+                        <p class="lim-h">Lesen heißt: diese eine Kopie kann geöffnet werden.</p>
+                        <p class="lim-p">Der Tresor verschlüsselt sie für den KI-Server von MyWorkLog, nicht für deinen Schlüssel. Wer diesen Server betreibt, könnte sie öffnen, solange sie existiert. Anhänge und Chronik sind nie dabei, Zeugen nur auf Wunsch, und du kannst die Kopie auf die letzten 30 oder 90 Tage begrenzen.</p>
+                    </li>
+                    <li id="kr3">
+                        <p class="lim-h">Ändern und Löschen entscheidet der Tresor, nicht der Server.</p>
+                        <p class="lim-p">Aufträge kommen verschlüsselt im Briefkasten an und laufen erst beim nächsten Öffnen. Der Tresor prüft dabei sein eigenes Siegel: Nur ein Recht, das du auf einem deiner Geräte erteilt hast und das noch gilt, zählt, und nur für Aufträge, die danach eingegangen sind. Wer die Datenbank verändert, kann sich kein Recht dazuschreiben.</p>
+                    </li>
+                    <li id="kr4">
+                        <p class="lim-h">Nichts geht still verloren.</p>
+                        <p class="lim-p">Die alte Fassung eines geänderten Eintrags bleibt im Verlauf, und der Eintrag trägt den Vermerk „von KI geändert“. Gelöschte Einträge liegen 30 Tage im Papierkorb dieses Geräts. Beides steht in der Chronik und im Protokoll des Assistenten, das nur auf deinem Gerät liegt.</p>
+                    </li>
+                </ul>
             </section>
 
             <section class="sd-sec" id="verfahren" aria-labelledby="verfahrenH">
@@ -323,6 +353,8 @@
                             <div><dt>Chronik</dt><dd>SHA-256-Kette über alle Ereignisse, selbst verschlüsselt</dd></div>
                             <div><dt>Siegel am Eintrag</dt><dd>Die ersten acht Zeichen seines letzten Kettenglieds</dd></div>
                             <div><dt>KI-Entwürfe</dt><dd>ECDH P-256, HKDF-SHA-256, AES-256-GCM</dd></div>
+                            <div><dt>KI-Lesekopie</dt><dd>Dasselbe Verfahren zum Schlüssel des KI-Servers, an dein Konto gebunden</dd></div>
+                            <div><dt>KI-Rechte</dt><dd>Im Tresor mit dem Hauptschlüssel versiegelt</dd></div>
                         </dl>
                     </div>
                 </div>

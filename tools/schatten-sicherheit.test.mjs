@@ -10,15 +10,19 @@
 //      Generator liefert, was die Doku ausrechnet.
 //   5. Auf einem Geraet mit Tresor laedt die Seite keine fremde Bibliothek.
 //   6. Nutzertext ist fuer die Laufzeit-Uebersetzung tabu (translate="no").
+//   7. KI mit mehr Rechten: was die Doku-Seite zusagt.
+//   8. Startseite: die Probe-Verschluesselung rechnet echt und behauptet
+//      nichts Falsches, das Startskript speichert und sendet nichts, und die
+//      Erklaerung liegt vollstaendig im Sperrbild.
 //
 //   node tools/schatten-sicherheit.test.mjs
 //
 // Die Krypto laeuft ECHT (Node-WebCrypto, 600.000 Runden) — der Lauf dauert
 // deshalb einige Sekunden.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
-import { JSDOM } from 'jsdom';
+import { JSDOM, VirtualConsole } from 'jsdom';
 
 const lies = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8').split('\r\n').join('\n');
 const ohneKommentare = (js) => js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^[ \t]*\/\/.*$/gm, '');
@@ -208,6 +212,105 @@ console.log('\n6. Nutzertext bleibt unveraendert');
     const karte = funktion('entryCardHtml');
     ok('Eintragskarte markiert den Text', karte.includes('class="entry-text" translate="no"'));
     ok('Eintragskarte markiert die Zeugen', /Witnesses:'\) \+ '<span translate="no">'/.test(karte));
+}
+
+console.log('\n7. KI mit mehr Rechten: Zusagen der Doku-Seite');
+{
+    const KB = ohneKommentare(lies('Assets/js/berichtsheft/ki-briefkasten.js'));
+    const DOC = lies('pages/schatten-berichtsheft/sicherheit/index.html');
+    const fristen = (KB.match(/const KI_FRISTEN = \[([^\]]+)\]/) || [])[1];
+    ok('Fristen 1, 7, 30 Tage wie auf der Seite', fristen === '1, 7, 30', fristen);
+    ok('Seite nennt genau diese Fristen', DOC.includes('Du wählst einen Tag, sieben oder 30 Tage.'));
+    ok('Papierkorb 30 Tage', /const KI_PAPIERKORB_TAGE = 30;/.test(KB));
+    const kopie = KB.slice(KB.indexOf('function kiKopieBauen'), KB.indexOf('\n}\n', KB.indexOf('function kiKopieBauen')));
+    ok('es gibt eine Kopie-Funktion zu pruefen', kopie.length > 200, kopie.length);
+    ok('Kopie traegt keine Anhaenge, nur ihre Zahl', !/attachments:|\.attachments\)?\s*[,}]\s*$/m.test(kopie) && /anhaenge: \(e\.attachments \|\| \[\]\)\.length/.test(kopie));
+    ok('Kopie traegt keine Chronik', !/vaultJournal|journal/i.test(kopie));
+    ok('Zeugen nur auf Wunsch', /zeugen: r\.zeugen !== false \? \(e\.witnesses \|\| \[\]\) : \[\]/.test(kopie));
+    ok('Umfang 30/90 Tage waehlbar', /r\.umfang === '30'/.test(kopie) && /r\.umfang === '90'/.test(kopie));
+    ok('Kopie wird fuer den Server versiegelt, nie im Klartext geschrieben', /kiLesekopieVersiegeln\(daten, kiKonto\)/.test(KB) && !/kopieSchreiben\(daten/.test(KB));
+    ok('ausgefuehrt wird nur mit eigenem Siegel', /kiAuspacken\(zeile\.rechte_siegel, derivedKey\)/.test(KB) && !/zeile\.(aendern|loeschen)\b/.test(KB));
+    ok('nur Auftraege nach dem Einschalten zaehlen', /t >= seit && t <= Date\.parse\(kiRechte\.bis\)/.test(KB));
+    ok('Ausschalten und Tresor-Loeschen nehmen die Kopie mit', /freigabeLoeschen/.test(KB.slice(KB.indexOf('async function kiAusschalten'))) && /vcKi\.freigabeLoeschen/.test(SB_CODE));
+    ok('Seite hat Abschnitt und Datenfluss-Zeile', DOC.includes('id="ki-rechte"') && DOC.includes('id="dfKiLesen"') && DOC.includes('href="#ki-rechte"'));
+    const KR = lies('Assets/js/ki-krypto.js');
+    const fest = (KR.match(/const KI_LESE_SCHLUESSEL = (\{[^}]+\});/) || [])[1] || '';
+    ok('fester Lese-Schluessel der Seite ist nur oeffentlich (kein d)', /x: '[A-Za-z0-9_-]{43}'/.test(fest) && !/\bd:/.test(fest), fest.slice(0, 40));
+}
+
+console.log('\n8. Startseite: Probe-Verschluesselung und Aufbau');
+{
+    const ST = lies('Assets/js/berichtsheft/schatten-start.js');
+    const ST_CODE = ohneKommentare(ST);
+    ok('Gegenprobe: das Startskript hat Code', ST_CODE.includes('crypto.subtle') && ST_CODE.length > 2000, ST_CODE.length);
+    ok('Probe-Schluessel ist ein Zufallsschluessel, nicht extrahierbar',
+       ST_CODE.includes("generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt'])") && !ST_CODE.includes('deriveKey') && !ST_CODE.includes('PBKDF2'));
+    const verboten = ['localStorage', 'sessionStorage', 'indexedDB', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'derivedKey', 'vsPut', 'mwlEvent', 'posthog'];
+    const treffer = verboten.filter(w => ST_CODE.includes(w));
+    ok('Startskript speichert nichts, sendet nichts, fasst den Tresor nicht an', treffer.length === 0, treffer.join(', '));
+    const ivSb = (SB.match(/const IV_LENGTH = (\d+);/) || [])[1];
+    ok('Probe nutzt dieselbe IV-Laenge wie der Tresor', ivSb === '12' && ST_CODE.includes('new Uint8Array(' + ivSb + ')'), ivSb);
+
+    const HTML = lies('pages/schatten-berichtsheft/index.html');
+    const doc = new JSDOM(HTML).window.document;
+    const ls = doc.getElementById('lockScreen');
+    const teile = ['.lock-cipher', '.sb-stage', '.sb-pair', '.sb-crypt', '.sb-cta', '#page-footer'];
+    const draussen = teile.filter(sel => !doc.querySelector(sel) || !ls.contains(doc.querySelector(sel)));
+    ok('alle Teile der Erklaerung liegen im Sperrbild (kein verirrtes </div>)', draussen.length === 0, draussen.join(', '));
+    const app = doc.getElementById('mainApp');
+    ok('die Tresor-App liegt daneben, nicht darin', !!app && !ls.contains(app));
+    ok('Geheimtext ist fuer die Uebersetzung tabu', (doc.getElementById('sbCryptOut') || { getAttribute: () => '' }).getAttribute('translate') === 'no');
+    ok('kein Geraeterahmen mehr', !HTML.includes('sb-frame'));
+    ok('Seite laedt das Startskript', HTML.includes('src="/Assets/js/berichtsheft/schatten-start.js'));
+    const satz = 'Der Schlüssel dieser Probe ist ein Zufallswert';
+    ok('Seite sagt, dass der Probe-Schluessel nicht vom Passwort kommt', HTML.includes(satz));
+
+    const bilder = [...ls.querySelectorAll('img')];
+    ok('es gibt Aufnahmen zu pruefen', bilder.length >= 4, bilder.length);
+    const ohne = bilder.filter(i => !i.getAttribute('alt') || !i.getAttribute('width') || !i.getAttribute('height'));
+    ok('jede Aufnahme hat Alt-Text und Masse', ohne.length === 0, ohne.map(i => i.getAttribute('src')).join(', '));
+    const masse = (datei) => {
+        const b = readFileSync(datei);
+        const t = b.toString('ascii', 12, 16);
+        if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+        if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+        const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1];
+    };
+    const falsch = [];
+    for (const i of bilder) {
+        const pfad = new URL('..' + i.getAttribute('src').split('?')[0], import.meta.url);
+        if (!existsSync(pfad)) { falsch.push(i.getAttribute('src') + ' fehlt'); continue; }
+        const [w, h] = masse(pfad);
+        if (String(w) !== i.getAttribute('width') || String(h) !== i.getAttribute('height')) falsch.push(i.getAttribute('src') + ' ist ' + w + 'x' + h);
+    }
+    ok('jede Aufnahme liegt im Repo, width/height = echte Pixel', falsch.length === 0, falsch.join('; '));
+
+    // Echt laufen lassen: jsdom + Node-WebCrypto. reduce = true, damit der
+    // Geheimtext ohne Animation sofort dasteht.
+    const KLAR = 'Bis 18:30 geblieben';
+    const d = new JSDOM('<!doctype html><body><div id="lockScreen"><div class="lock-hero"><canvas class="lock-cipher"></canvas></div>'
+        + '<textarea id="sbCryptIn">' + KLAR + '</textarea><div id="sbCryptOut"></div><code id="sbCryptIv"></code><code id="sbCryptLen"></code>'
+        + '<button id="sbCryptAgain"></button></div></body>', { runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
+    const w = d.window;
+    w.matchMedia = () => ({ matches: true });
+    try { Object.defineProperty(w, 'crypto', { value: globalThis.crypto, configurable: true }); } catch (e) { /* bleibt jsdom-crypto */ }
+    w.TextEncoder = TextEncoder;
+    ok('Gegenprobe: die Sandbox hat WebCrypto', !!(w.crypto && w.crypto.subtle));
+    w.eval(ST);
+    const warteAuf = async (fn) => { for (let i = 0; i < 60; i++) { if (fn()) return true; await new Promise(r => setTimeout(r, 50)); } return false; };
+    const aus = w.document.getElementById('sbCryptOut');
+    await warteAuf(() => aus.textContent.length > 10);
+    const g1 = aus.textContent;
+    const hex = g1.split(' ').join('');
+    const len = new TextEncoder().encode(KLAR).length;
+    ok('Probe zeigt Geheimtext = Klartext + 16 Byte Pruefwert, nur Hex', hex.length === 2 * (len + 16) && /^[0-9a-f]+$/.test(hex), hex.length + ' Zeichen');
+    ok('Klartext steht nicht im Geheimtext', !g1.includes('18:30') && !g1.includes('geblieben'));
+    ok('Zufallswert hat 12 Byte', w.document.getElementById('sbCryptIv').textContent.split(' ').join('').length === 24);
+    ok('Byte-Zahl = IV + Geheimtext + Pruefwert', w.document.getElementById('sbCryptLen').textContent === String(12 + len + 16), w.document.getElementById('sbCryptLen').textContent);
+    w.document.getElementById('sbCryptAgain').click();
+    await warteAuf(() => aus.textContent !== g1);
+    ok('gleicher Text, neuer Zufallswert: anderer Geheimtext (wie die Seite sagt)', aus.textContent !== g1 && aus.textContent.length === g1.length);
+    w.close();
 }
 
 console.log(`\n${gesamt - fehler}/${gesamt} bestanden`);

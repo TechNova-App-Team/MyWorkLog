@@ -215,7 +215,8 @@ function renderLagebild() {
     const drive = window.SchattenDrive && window.SchattenDrive.isConfigured() ? window.SchattenDrive.lastBackupAt() : '';
     const lastBackup = [local, drive].filter(Boolean).sort().pop() || '';
     const changedSince = lastBackup && vaultMeta && vaultMeta.updatedAt && Date.parse(vaultMeta.updatedAt) > Date.parse(lastBackup);
-    const stale = !lastBackup || (changedSince && Date.now() - Date.parse(lastBackup) > 14 * 86400000);
+    // Ein leerer Tresor hat nichts zu sichern — keine Warnfarbe ohne Anlass.
+    const stale = entries.length > 0 && (!lastBackup || (changedSince && Date.now() - Date.parse(lastBackup) > 14 * 86400000));
     const backupTxt = lastBackup
         ? L('Letzte Sicherung ', 'Last backup ') + lbRelative(lastBackup) + (changedSince ? L(', seitdem geändert', ', changed since') : '')
         : L('Noch keine Sicherung', 'No backup yet');
@@ -302,8 +303,7 @@ function renderSecurityCenter() {
     const flows = document.getElementById('secFlows');
     if (!flows) return;
     const cloudOn = typeof isVaultCloudSyncOn === 'function' && isVaultCloudSyncOn();
-    const kiEl = document.getElementById('kiMenuState');
-    const kiOn = !!(kiEl && kiEl.classList.contains('is-on'));
+    const kiOn = typeof kiStatus !== 'undefined' && kiStatus === 'an';
     const D = window.SchattenDrive;
     const driveOn = !!(D && D.isConfigured());
     const driveAt = driveOn ? D.lastBackupAt() : '';
@@ -317,12 +317,21 @@ function renderSecurityCenter() {
         row(cloudOn, L('Cloud-Freigabe', 'Cloud sharing'), cloudOn
             ? L('Der verschlüsselte Tresor liegt zusätzlich bei Supabase (EU). Ohne dein Passwort ist er dort nicht lesbar. Anhänge bleiben auf dem Gerät.', 'The encrypted vault is also stored at Supabase (EU). Without your password it cannot be read there. Attachments stay on the device.')
             : L('Nichts verlässt dieses Gerät über die Cloud.', 'Nothing leaves this device through the cloud.')) +
-        row(kiOn, L('KI-Entwürfe', 'AI drafts'), kiOn
-            ? L('Ein KI-Assistent kann dir Entwürfe einwerfen. Lesen kann er den Tresor nicht.', 'An AI assistant can drop drafts into your inbox. It cannot read the vault.')
-            : L('Kein Assistent ist verbunden.', 'No assistant is connected.')) +
+        row(kiOn, L('KI-Assistent', 'AI assistant'), kiOn ? kiFlussText() : L('Kein Assistent ist verbunden.', 'No assistant is connected.')) +
         row(driveOn, 'Google Drive', driveOn
             ? L('Verschlüsselte Sicherungen in deinem Drive', 'Encrypted backups in your Drive') + (driveAt ? L(', zuletzt ', ', last ') + lbRelative(driveAt) : '') + '.'
             : L('Keine Sicherung in Google Drive.', 'No backup in Google Drive.'));
+}
+
+// Was der Assistent darf, in einem Satz — mit erweiterten Rechten steht hier
+// auch, dass eine lesbare Kopie den Tresor verlaesst (nur fuer den KI-Server).
+function kiFlussText() {
+    const r = typeof kiRechteAktiv === 'function' && kiRechteAktiv() ? kiRechte : null;
+    if (!r) return L('Ein KI-Assistent kann dir Einträge einwerfen. Lesen, ändern oder löschen kann er nicht.', 'An AI assistant can drop entries into your vault. It cannot read, change or delete anything.');
+    const darf = [r.lesen && L('lesen', 'read'), r.aendern && L('ändern', 'change'), r.loeschen && L('löschen', 'delete')].filter(Boolean).join(L(', ', ', '));
+    return L('Dein Assistent darf bis ', 'Your assistant may ') + (L('', darf + ' until ')) + kiZeit(r.bis) + L(' ' + darf + '.', '.') +
+        (r.lesen ? L(' Dafür liegt eine verschlüsselte Lesekopie auf dem Server, die nur der KI-Server von MyWorkLog öffnen kann. Anhänge sind nie dabei.',
+                     ' For this an encrypted reading copy is stored on the server that only MyWorkLog\'s AI server can open. Attachments are never included.') : '');
 }
 
 function setLockMinutes(btn) {

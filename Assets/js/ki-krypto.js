@@ -67,6 +67,40 @@ async function kiEntwurfEntschluesseln(payload, privKey) {
     return JSON.parse(new TextDecoder().decode(pt));
 }
 
+// ── Lesekopie fuer den MCP-Server (Schatten-Berichtsheft, seit v9.9.14) ─────
+// Umgekehrte Richtung zum Entwurf: der TRESOR versiegelt fuer den Server. Der
+// oeffentliche Schluessel ist hier fest eingetragen statt abgerufen — eine
+// Antwort des Servers koennte sonst einen anderen Schluessel unterschieben.
+// Der private Teil liegt nur als Secret KI_LESE_SCHLUESSEL am Worker mcp-proxy
+// (erzeugt 12.12.2026, nie auf einer Platte). Neuer Schluessel = beide Stellen
+// gleichzeitig tauschen, sonst kann der Worker keine Kopie mehr oeffnen.
+// Die Konto-ID steht als AAD im GCM-Tag: eine Kopie laesst sich nicht unter
+// ein anderes Konto legen. Format {v:1, alg, epk, salt, iv, ct} wie der Entwurf.
+const KI_LESE_INFO = 'mwl-ki-lesekopie/1';
+const KI_LESE_SCHLUESSEL = { kty: 'EC', crv: 'P-256', x: 'QPYlPEvK-zn9SqgknP6_lPwtdyYFcXHomRfveN5flsA', y: '38GVLBmSiRB3Gpv8oQWYMOARueoOC33wTnz9tYpnsFA' };
+
+async function kiLesekopieVersiegeln(daten, userId, serverJwk) {
+    const jwk = serverJwk || KI_LESE_SCHLUESSEL;
+    const pub = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: jwk.x, y: jwk.y },
+        { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: pub }, eph.privateKey, 256);
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const hk = await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+        { name: 'HKDF', hash: 'SHA-256', salt, info: new TextEncoder().encode(KI_LESE_INFO) },
+        hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(KI_LESE_INFO + '|' + userId) },
+        key, new TextEncoder().encode(JSON.stringify(daten)));
+    const epk = await crypto.subtle.exportKey('jwk', eph.publicKey);
+    return {
+        v: 1, alg: 'ECDH-P256+HKDF-SHA256+A256GCM',
+        epk: { kty: 'EC', crv: 'P-256', x: epk.x, y: epk.y },
+        salt: kiU8ToB64(salt), iv: kiU8ToB64(iv), ct: kiU8ToB64(new Uint8Array(ct)),
+    };
+}
+
 // Die eine Zeile fuer den Agenten (Vorbild Cloudflare). Die Anleitung samt
 // Wegen je App liefert der Worker unter /setup.md.
 function kiAgentZeile(en) {

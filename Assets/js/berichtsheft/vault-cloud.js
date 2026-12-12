@@ -248,6 +248,29 @@
             const { c, u } = await kiCtx();
             pruefen(await c.from('schatten_ki_entwuerfe').delete().eq('user_id', u.id).eq('id', id));
         },
+        // Erweiterte Rechte (Tabelle schatten_ki_freigabe, seit v9.9.14). Eine
+        // Zeile je Konto; ohne Zeile hat der Assistent nur das Anlegen.
+        async freigabeLesen() {
+            const { c, u } = await kiCtx();
+            return pruefen(await c.from('schatten_ki_freigabe')
+                .select('lesen, aendern, loeschen, gueltig_bis, rechte_siegel, kopie_stand').eq('user_id', u.id).maybeSingle());
+        },
+        async freigabeSchreiben(zeile) {
+            const { c, u } = await kiCtx();
+            pruefen(await c.from('schatten_ki_freigabe').upsert(Object.assign({}, zeile, { user_id: u.id }), { onConflict: 'user_id' }));
+        },
+        async kopieSchreiben(kopie, stand) {
+            const { c, u } = await kiCtx();
+            pruefen(await c.from('schatten_ki_freigabe').update({ kopie, kopie_stand: stand }).eq('user_id', u.id));
+        },
+        async freigabeLoeschen() {
+            const { c, u } = await kiCtx();
+            pruefen(await c.from('schatten_ki_freigabe').delete().eq('user_id', u.id));
+        },
+        async kontoId() {
+            const { u } = await kiCtx();
+            return u.id;
+        },
     };
 
     window.vcAngemeldet = vcAngemeldet;

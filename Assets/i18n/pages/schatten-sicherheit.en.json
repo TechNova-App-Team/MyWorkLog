@@ -66,6 +66,9 @@
   "tocFluesse": {
     "wohin_daten_gehen": "Where data goes"
   },
+  "tocKiRechte": {
+    "ki_mit_mehr_rechten": "AI with more rights"
+  },
   "tocVerfahren": {
     "verfahren_und_zahlen": "Algorithms and numbers"
   },
@@ -90,11 +93,11 @@
   },
   "fact2": {
     "wir_koennen_ihn_nicht_oeffnen": "We cannot open it",
-    "myworklog_kennt_weder_dein_passwort": "MyWorkLog knows neither your password nor your key. If you forget the password, nobody can open the vault again."
+    "myworklog_kennt_weder_dein_passwort": "MyWorkLog knows neither your password nor your key. If you forget the password, nobody can open the vault again. The only exception is a reading copy you allow your AI assistant for a limited time."
   },
   "fact3": {
     "standard_nur_dieses_geraet": "Default: this device only",
-    "cloudfreigabe_google_drive_und_kientwuer": "Cloud sharing, Google Drive and AI drafts stay off until you switch them on yourself. Even then, only ciphertext leaves the device."
+    "cloudfreigabe_google_drive_und_der": "Cloud sharing, Google Drive and the AI assistant stay off until you switch them on yourself. Even then, only ciphertext leaves the device."
   },
   "fact4": {
     "kein_schutz_gegen_ein_verseuchtes": "No protection against an infected device",
@@ -119,7 +122,7 @@
   },
   "tm3": {
     "myworklog_wird_aufgefordert_deine_daten": "MyWorkLog is asked to hand over your data",
-    "wir_haben_nur_geheimtext_und": "We only have ciphertext, and only if you have switched on cloud sharing."
+    "wir_haben_nur_geheimtext_und": "We only have ciphertext, and only if you have switched on cloud sharing. If you allow your AI assistant to read, we could also open the reading copy until the period ends."
   },
   "tm4": {
     "jemand_aendert_am_offenen_geraet": "Someone secretly changes an entry on the open device",
@@ -201,9 +204,17 @@
     "kientwuerfe": "AI drafts",
     "wenn_eingeschaltet": "When switched on",
     "was_das_geraet_verlaesst": "What leaves the device",
-    "nichts_aus_dem_tresor_dein": "Nothing from the vault. Your assistant can only drop drafts in, never read. The draft travels in plain text through your AI provider and mcp.myworklog.de and is encrypted there right away with your public key.",
+    "nichts_aus_dem_tresor_ohne": "Nothing from the vault. Without further permission your assistant can only drop drafts in, not read. The draft travels in plain text through your AI provider and mcp.myworklog.de and is encrypted there right away with your public key.",
     "wer_es_lesen_kann": "Who can read it",
     "dein_kianbieter_sieht_was_du": "Your AI provider sees what you tell it. The draft is only stored encrypted, for 30 days at most."
+  },
+  "dfKiLesen": {
+    "lesekopie_fuer_den_kiassistenten": "Reading copy for the AI assistant",
+    "nur_mit_zustimmung_befristet": "Only with consent, time-limited",
+    "was_das_geraet_verlaesst": "What leaves the device",
+    "deine_eintraege_mit_text_datum": "Your entries with text, date, category, severity and status, witnesses only if you choose. Never attachments, never the chain. Encrypted for MyWorkLog’s AI server.",
+    "wer_es_lesen_kann": "Who can read it",
+    "der_kiserver_von_myworklog_oeffnet": "MyWorkLog’s AI server opens the copy when your assistant asks and passes what it reads to your AI provider. It is stored at Supabase in Ireland and disappears with the period, after 30 days at the latest."
   },
   "dfBackup": {
     "sicherungsdatei": "Backup file",
@@ -231,6 +242,28 @@
   },
   "fluesseWarum": {
     "warum_die_statistik_auf_geraeten": "Why statistics are missing on devices with a vault: every script running on a page can read what that page shows. A page count is no reason to take that risk."
+  },
+  "kiRechteH": {
+    "wenn_dein_kiassistent_mehr_darf": "When your AI assistant may do more"
+  },
+  "kiRechteIntro": {
+    "ohne_weitere_freigabe_kann_ein": "Without further permission a connected assistant can only add entries and categories. You allow reading, changing and deleting one by one in the vault under “AI assistant”, each with its own consent."
+  },
+  "kr1": {
+    "jedes_recht_laeuft_ab": "Every right expires.",
+    "du_waehlst_einen_tag_sieben": "You choose one day, seven or 30 days. The database does not accept more than 31 days, and a cleanup every hour removes expired permissions together with the reading copy. If you remove a right, switch off the mailbox or delete the vault, the copy is gone at once."
+  },
+  "kr2": {
+    "lesen_heisst_diese_eine_kopie": "Reading means: this one copy can be opened.",
+    "der_tresor_verschluesselt_sie_fuer": "The vault encrypts it for MyWorkLog’s AI server, not for your key. Whoever runs that server could open it while it exists. Attachments and the chain are never included, witnesses only if you choose, and you can limit the copy to the last 30 or 90 days."
+  },
+  "kr3": {
+    "aendern_und_loeschen_entscheidet_der": "The vault decides on changes and deletions, not the server.",
+    "auftraege_kommen_verschluesselt_im_brief": "Requests arrive encrypted in the mailbox and only run the next time you open the vault. The vault checks its own seal: only a right you granted on one of your devices and that is still valid counts, and only for requests that arrived afterwards. Whoever alters the database cannot write themselves a right."
+  },
+  "kr4": {
+    "nichts_geht_still_verloren": "Nothing gets lost silently.",
+    "die_alte_fassung_eines_geaenderten": "The old version of a changed entry stays in its history, and the entry is marked “changed by AI”. Deleted entries stay in this device’s bin for 30 days. Both are recorded in the chain and in the assistant’s log, which only exists on your device."
   },
   "verfahrenH": {
     "verfahren_und_zahlen": "Algorithms and numbers"
@@ -273,7 +306,11 @@
     "siegel_am_eintrag": "Seal on the entry",
     "die_ersten_acht_zeichen_seines": "The first eight characters of its latest chain link",
     "kientwuerfe": "AI drafts",
-    "ecdh_p256_hkdfsha256_aes256gcm": "ECDH P-256, HKDF-SHA-256, AES-256-GCM"
+    "ecdh_p256_hkdfsha256_aes256gcm": "ECDH P-256, HKDF-SHA-256, AES-256-GCM",
+    "kilesekopie": "AI reading copy",
+    "dasselbe_verfahren_zum_schluessel_des": "The same method to the AI server’s key, bound to your account",
+    "kirechte": "AI rights",
+    "im_tresor_mit_dem_hauptschluessel": "Sealed in the vault with the master key"
   },
   "benchLbl": {
     "passwortversuche_pro_sekunde_auf_einer": "Password guesses per second on an RTX 4090"
