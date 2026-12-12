@@ -202,11 +202,17 @@ console.log('9. Erweiterte Rechte (v9.9.14)');
         kopieSchreiben: async (k, stand) => { kopien.push(k); if (fz) { fz.kopie = k; fz.kopie_stand = stand; } },
         freigabeLoeschen: async () => { fz = null; fLoesch++; },
         kontoId: async () => 'u1',
+        kontoMail: async () => 'azubi@example.de',
     };
     E('(function (m, k) { derivedKey = m; kiPrivKey = k; kiStatus = "an"; })')(master, priv);
     await E('kiLogLaden')();
     await E('kiRechteLaden')();
     ok(E('kiRechte') === null && !E('kiRechteAktiv')(), 'ohne Zeile: keine Rechte');
+    // Kontoverwechslung 12.12.2026: das Konto muss im Rechte-Abschnitt stehen,
+    // geschuetzt vor der Laufzeit-Uebersetzung.
+    const kontoHtml = E('kiRechteHtml')();
+    ok(kontoHtml.includes('<strong translate="no">azubi@example.de</strong>'), 'Rechte-Abschnitt nennt das Konto (translate=no)');
+    ok(E('kiKontoHinweis')() !== '' && kontoHtml.includes('ki-konto'), 'Gegenprobe: der Hinweis wird ueberhaupt gebaut');
     const ziel = E('entries')[0];
     const textVorher = ziel.text;
     const jetztPlus = s => new Date(Date.now() + s * 1000).toISOString();

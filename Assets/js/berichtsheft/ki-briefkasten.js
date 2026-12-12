@@ -260,6 +260,7 @@ let kiRechte = null;          // aus dem Siegel: {lesen, aendern, loeschen, bis,
 // kontrolliert, koennte ein frueher ausgestelltes wieder einspielen.
 let kiLog = null;
 let kiKonto = '';
+let kiKontoMail = '';         // nur Anzeige, siehe kiKontoHinweis()
 let kiKopieTimer = null;
 let kiKopieStand = '';
 let kiFristWahl = 7;          // gilt fuer das naechste Einschalten/Verlaengern
@@ -316,6 +317,8 @@ async function kiRechteLaden() {
     let zeile = null;
     try { zeile = await window.vcKi.freigabeLesen(); kiKonto = await window.vcKi.kontoId(); }
     catch (e) { console.warn('[KI] Freigabe nicht lesbar:', e && e.message); return; }
+    try { kiKontoMail = typeof window.vcKi.kontoMail === 'function' ? (await window.vcKi.kontoMail()) || '' : ''; }
+    catch (e) { kiKontoMail = ''; }
     if (!zeile) return;
     let r = null;
     try { r = zeile.rechte_siegel ? JSON.parse(await kiAuspacken(zeile.rechte_siegel, derivedKey)) : null; }
@@ -1132,6 +1135,17 @@ function kiSegment(id, werte, aktiv, aufruf) {
         '<button type="button" class="basis-seg' + (wert === aktiv ? ' is-on' : '') + '" role="radio" aria-checked="' + (wert === aktiv) + '" onclick="' + aufruf(wert) + '">' + text + '</button>').join('') + '</div>';
 }
 
+// 🔴 Rechte gelten je MyWorkLog-KONTO. Am 12.12.2026 gab der Nutzer alle Rechte,
+// der Browser war aber mit einem Zweitkonto angemeldet, der Claude-Connector mit
+// dem Hauptkonto — der Assistent bekam „keine Rechte“, und nichts im Bild verriet,
+// warum. Deshalb steht das Konto hier sichtbar; der Worker nennt seines ebenfalls.
+function kiKontoHinweis() {
+    if (!kiKontoMail) return '';
+    return '<p class="ki-small ki-konto">' + L('Gilt nur für einen Assistenten, der mit diesem MyWorkLog-Konto verbunden ist: ',
+        'Applies only to an assistant connected with this MyWorkLog account: ') +
+        '<strong translate="no">' + escapeHtml(kiKontoMail) + '</strong></p>';
+}
+
 function kiRechteHtml() {
     const r = kiRechteAktiv() ? kiRechte : null;
     const tage = KI_FRISTEN.map(t => [t, t === 1 ? L('1 Tag', '1 day') : L(t + ' Tage', t + ' days')]);
@@ -1141,6 +1155,7 @@ function kiRechteHtml() {
         '<p class="ki-small">' + (r
             ? L('Danach erlischt alles von selbst, auch die Lesekopie auf dem Server.', 'After that everything ends by itself, including the reading copy on the server.')
             : L('Für eine begrenzte Zeit kannst du deinem Assistenten mehr erlauben. Jedes Recht fragt einzeln nach deiner Zustimmung.', 'For a limited time you can allow your assistant more. Each right asks for your consent separately.')) + '</p>' +
+        kiKontoHinweis() +
         kiSchalter('lesen', L('Einträge lesen', 'Read entries'), L('Text, Datum, Kategorie, Schwere, Status. Anhänge nie.', 'Text, date, category, severity, status. Never attachments.'), r && r.lesen) +
         kiSchalter('aendern', L('Einträge ändern', 'Change entries'), L('Die alte Fassung bleibt im Verlauf, die Chronik vermerkt jede Änderung.', 'The old version stays in the history, the chain records every change.'), r && r.aendern) +
         kiSchalter('loeschen', L('Einträge löschen', 'Delete entries'), L('Gelöschtes liegt ' + KI_PAPIERKORB_TAGE + ' Tage im Papierkorb dieses Geräts.', 'Deleted entries stay in this device\'s bin for ' + KI_PAPIERKORB_TAGE + ' days.'), r && r.loeschen) +

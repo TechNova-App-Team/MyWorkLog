@@ -1335,6 +1335,8 @@ body {
 .ki-rechte-head .sec-h { margin-bottom: 0.3rem; }
 .ki-rechte-frist { font-size: 0.76rem; font-variant-numeric: tabular-nums; color: var(--primary-text); white-space: nowrap; }
 .ki-rechte > .ki-small { margin-bottom: 0.35rem; }
+.ki-rechte > .ki-konto { margin-bottom: 0.6rem; }
+.ki-konto strong { color: var(--text-0); font-weight: 600; overflow-wrap: anywhere; }
 .ki-rechte .sec-toggle { padding: 0.55rem 0; }
 .ki-rechte .ki-recht + .ki-recht { border-top: 1px solid var(--border); }
 .ki-rechte .sec-line { margin: 0.5rem 0 0.4rem; }

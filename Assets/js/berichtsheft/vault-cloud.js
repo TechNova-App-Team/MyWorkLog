@@ -271,6 +271,12 @@
             const { u } = await kiCtx();
             return u.id;
         },
+        // Nur zur Anzeige im KI-Fenster: Rechte gelten je KONTO, und dieser
+        // Browser kann mit einem anderen angemeldet sein als der Connector.
+        async kontoMail() {
+            const { u } = await kiCtx();
+            return u.email || '';
+        },
     };
 
     window.vcAngemeldet = vcAngemeldet;
