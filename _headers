@@ -230,14 +230,23 @@
 # war. `same-origin-allow-popups` behaelt die Isolation gegenueber fremden
 # Fenstern und laesst nur die selbst geoeffneten antworten.
 # Gilt nur fuer diese eine Seite, nicht fuer die ganze Domain.
+# 🔴 Das `!` davor ist Pflicht: ohne es haengt Pages die globale Zeile mit an,
+# live kamen ZWEI Header (`same-origin` + `same-origin-allow-popups`, gemessen
+# 12.12.2026). Der Browser liest das als eine ungueltige Liste und setzt GAR
+# keine Policy — die Isolation war weg, nicht gelockert. Probe nach dem Deploy:
+# curl -sI https://myworklog.de/schatten-berichtsheft/ | grep -ic cross-origin-opener  → 1
 /schatten-berichtsheft/*
+  ! Cross-Origin-Opener-Policy
   Cross-Origin-Opener-Policy: same-origin-allow-popups
 
 /pages/schatten-berichtsheft/*
+  ! Cross-Origin-Opener-Policy
   Cross-Origin-Opener-Policy: same-origin-allow-popups
 
 /en/schatten-berichtsheft/*
+  ! Cross-Origin-Opener-Policy
   Cross-Origin-Opener-Policy: same-origin-allow-popups
 
 /pages/en/schatten-berichtsheft/*
+  ! Cross-Origin-Opener-Policy
   Cross-Origin-Opener-Policy: same-origin-allow-popups
