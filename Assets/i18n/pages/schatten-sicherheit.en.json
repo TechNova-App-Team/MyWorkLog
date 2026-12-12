@@ -1,0 +1,452 @@
+{
+  "sdSkip": {
+    "zum_inhalt_springen": "Skip to content"
+  },
+  "sdBack": {
+    "schattenberichtsheft": "Shadow Report Book"
+  },
+  "sdOpen": {
+    "tresor_oeffnen": "Open the vault"
+  },
+  "sdKicker": {
+    "sicherheitsdokumentation": "Security documentation"
+  },
+  "sdTitle": {
+    "so_ist_der_tresor_gebaut": "How the vault is built"
+  },
+  "sdLead": {
+    "was_verschluesselt_ist_wer_was": "What is encrypted, who can see what and where the limits are. No marketing language, with numbers you can check."
+  },
+  "sdHeroOpen": {
+    "tresor_oeffnen": "Open the vault"
+  },
+  "sdHeroReport": {
+    "luecke_melden": "Report a flaw"
+  },
+  "sdStand": {
+    "stand_12_dezember_2026_version": "As of 12 December 2026, version 9.9.13"
+  },
+  "kcPw": {
+    "dein_passwort": "Your password",
+    "nur_in_deinem_kopf_wird": "Only in your head. Stored nowhere, not even as a check value."
+  },
+  "kcStep1": {
+    "pbkdf2sha256_600000_runden_32_byte": "PBKDF2-SHA-256, 600,000 rounds, 32-byte salt"
+  },
+  "kcKek": {
+    "schluessel_aus_dem_passwort": "Key from the password",
+    "entsteht_beim_entsperren_im_arbeitsspeic": "Created in memory when you unlock and gone at the latest when you lock."
+  },
+  "kcStep2": {
+    "packt_ein_aes256gcm": "wraps, AES-256-GCM"
+  },
+  "kcMaster": {
+    "hauptschluessel": "Master key",
+    "256_bit_zufall_liegt_nur": "256 random bits. Stored only in wrapped form and cannot be read out of the browser."
+  },
+  "kcStep3": {
+    "verschluesselt_jeden_block_einzeln": "encrypts every block separately"
+  },
+  "kcData": {
+    "eintraege_kategorien_chronik_dateien": "Entries, categories, chain, files",
+    "aes256gcm_mit_neuem_zufallswert_bei": "AES-256-GCM with a fresh random value on every save."
+  },
+  "ketteCap": {
+    "zwei_schluessel_statt_einem_wer": "Two keys instead of one: changing the password only re-wraps the master key. The entries themselves do not have to be encrypted again."
+  },
+  "sdTocH": {
+    "auf_dieser_seite": "On this page"
+  },
+  "tocKurz": {
+    "das_wichtigste": "The essentials"
+  },
+  "tocSchutz": {
+    "wovor_er_schuetzt": "What it protects against"
+  },
+  "tocFluesse": {
+    "wohin_daten_gehen": "Where data goes"
+  },
+  "tocVerfahren": {
+    "verfahren_und_zahlen": "Algorithms and numbers"
+  },
+  "tocPruefen": {
+    "pruef_es_selbst": "Check it yourself"
+  },
+  "tocGrenzen": {
+    "grenzen": "Limits"
+  },
+  "tocAenderungen": {
+    "aenderungen_9913": "Changes in 9.9.13"
+  },
+  "tocMelden": {
+    "luecke_melden": "Report a flaw"
+  },
+  "kurzH": {
+    "das_wichtigste_in_vier_saetzen": "The essentials in four sentences"
+  },
+  "fact1": {
+    "im_browser_verschluesselt": "Encrypted in the browser",
+    "jeder_eintrag_wird_auf_deinem": "Every entry is encrypted on your device before it is stored. Plain text only exists on the screen while the vault is open."
+  },
+  "fact2": {
+    "wir_koennen_ihn_nicht_oeffnen": "We cannot open it",
+    "myworklog_kennt_weder_dein_passwort": "MyWorkLog knows neither your password nor your key. If you forget the password, nobody can open the vault again."
+  },
+  "fact3": {
+    "standard_nur_dieses_geraet": "Default: this device only",
+    "cloudfreigabe_google_drive_und_kientwuer": "Cloud sharing, Google Drive and AI drafts stay off until you switch them on yourself. Even then, only ciphertext leaves the device."
+  },
+  "fact4": {
+    "kein_schutz_gegen_ein_verseuchtes": "No protection against an infected device",
+    "schadsoftware_keylogger_oder_eine_browse": "Malware, keyloggers or a browser extension with page access see what you see. Do not use the vault on a work computer."
+  },
+  "schutzH": {
+    "wovor_der_tresor_schuetzt": "What the vault protects against"
+  },
+  "schutzIntro": {
+    "sicherheit_heisst_immer_gegen_wen": "Security always means: against whom. Here is what happens in which situation."
+  },
+  "tmYesH": {
+    "geschuetzt": "Protected"
+  },
+  "tm1": {
+    "jemand_nimmt_dein_gesperrtes_geraet": "Someone takes your locked device or copies the browser storage",
+    "er_bekommt_nur_geheimtext_um": "They only get ciphertext. To open it they have to guess your password, and every guess costs 600,000 rounds of computation."
+  },
+  "tm2": {
+    "jemand_bricht_in_die_clouddatenbank": "Someone breaks into the cloud database or your Google account",
+    "dort_liegen_dieselben_verschluesselten_b": "The same encrypted blocks are stored there. Neither password nor key is stored next to them."
+  },
+  "tm3": {
+    "myworklog_wird_aufgefordert_deine_daten": "MyWorkLog is asked to hand over your data",
+    "wir_haben_nur_geheimtext_und": "We only have ciphertext, and only if you have switched on cloud sharing."
+  },
+  "tm4": {
+    "jemand_aendert_am_offenen_geraet": "Someone secretly changes an entry on the open device",
+    "die_chronik_verkettet_jede_aenderung": "The chain links every change to the one before. A later edit breaks it, and the check shows where."
+  },
+  "tmPartH": {
+    "teilweise_geschuetzt": "Partly protected"
+  },
+  "tm5": {
+    "jemand_sieht_dir_ueber_die": "Someone looks over your shoulder or grabs the unlocked device",
+    "bis_zur_sperre_ist_alles": "Until it locks, everything is readable. The vault locks after 1 to 30 minutes without input, immediately on tab switch if you want, and can show the tab title \"Notes\"."
+  },
+  "tm6": {
+    "dein_passwort_ist_kurz_oder": "Your password is short or a word with a year",
+    "dann_haelt_auch_die_beste": "Then even the best encryption only holds for minutes to hours. The password meter shows the estimated cracking time, and the suggest button creates a strong password."
+  },
+  "tm7": {
+    "jemand_liest_die_daten_rund": "Someone reads the data around the vault",
+    "lesbar_sind_aktenzeichen_zeitpunkt_der": "Readable are the case number, the time of the last change and backup, the number and size of files and the rough amount of text. Not the contents, file names or thumbnails."
+  },
+  "tmNoH": {
+    "nicht_geschuetzt": "Not protected"
+  },
+  "tm8": {
+    "schadsoftware_keylogger_oder_eine_browse": "Malware, keyloggers or a browser extension with access to all pages",
+    "sie_lesen_mit_was_du": "They read what you type and what is on the screen. No website can prevent that. So do not open the vault on a computer managed by your employer."
+  },
+  "tm9": {
+    "du_vergisst_das_passwort": "You forget the password",
+    "dann_sind_die_daten_verloren": "Then the data is lost. There is no second key and no recovery, not even through us."
+  },
+  "tm10": {
+    "ein_exportiertes_protokoll": "An exported record",
+    "pdf_und_textdatei_sind_absichtlich": "PDF and text file are unencrypted on purpose, so your trainer, youth representatives or the chamber can read them. Only pass them on if you want to."
+  },
+  "fluesseH": {
+    "wohin_deine_daten_gehen": "Where your data goes"
+  },
+  "fluesseIntro": {
+    "jede_funktion_die_daten_vom": "Every feature that takes data off the device is listed here. Anything not in this table stays on the device."
+  },
+  "dfColWeg": {
+    "weg": "Path"
+  },
+  "dfColWann": {
+    "wann": "When"
+  },
+  "dfColWas": {
+    "was_das_geraet_verlaesst": "What leaves the device"
+  },
+  "dfColWer": {
+    "wer_es_lesen_kann": "Who can read it"
+  },
+  "dfGeraet": {
+    "speicher_dieses_browsers": "This browser's storage",
+    "immer": "Always",
+    "was_das_geraet_verlaesst": "What leaves the device",
+    "nichts_eintraege_dateien_und_chronik": "Nothing. Entries, files and chain are stored encrypted in IndexedDB, with a copy of the entries in local storage.",
+    "wer_es_lesen_kann": "Who can read it",
+    "nur_wer_das_passwort_kennt": "Only someone who knows the password."
+  },
+  "dfCloud": {
+    "cloudfreigabe": "Cloud sharing",
+    "wenn_eingeschaltet": "When switched on",
+    "was_das_geraet_verlaesst": "What leaves the device",
+    "eintraege_und_kategorien_als_geheimtext": "Entries and categories as ciphertext, plus salt, wrapped key, case number and timestamps. No files, no chain.",
+    "wer_es_lesen_kann": "Who can read it",
+    "gespeichert_bei_supabase_in_irland": "Stored at Supabase in Ireland, retrievable only by your account. Only someone who knows the password can read it."
+  },
+  "dfDrive": {
+    "sicherung_in_google_drive": "Backup to Google Drive",
+    "auf_klick": "On click",
+    "was_das_geraet_verlaesst": "What leaves the device",
+    "die_komplette_sicherungsdatei_verschlues": "The full backup file, encrypted like the download. In Drive the app can only see files it created itself.",
+    "wer_es_lesen_kann": "Who can read it",
+    "google_speichert_eine_verschluesselte_da": "Google stores an encrypted file. Google's sign-in script only loads on click."
+  },
+  "dfKi": {
+    "kientwuerfe": "AI drafts",
+    "wenn_eingeschaltet": "When switched on",
+    "was_das_geraet_verlaesst": "What leaves the device",
+    "nichts_aus_dem_tresor_dein": "Nothing from the vault. Your assistant can only drop drafts in, never read. The draft travels in plain text through your AI provider and mcp.myworklog.de and is encrypted there right away with your public key.",
+    "wer_es_lesen_kann": "Who can read it",
+    "dein_kianbieter_sieht_was_du": "Your AI provider sees what you tell it. The draft is only stored encrypted, for 30 days at most."
+  },
+  "dfBackup": {
+    "sicherungsdatei": "Backup file",
+    "auf_klick": "On click",
+    "was_das_geraet_verlaesst": "What leaves the device",
+    "eine_datei_mit_allem_auch": "One file with everything, including files and chain, encrypted. You decide where it is kept.",
+    "wer_es_lesen_kann": "Who can read it",
+    "nur_wer_das_passwort_kennt": "Only someone who knows the password it was created with."
+  },
+  "dfExport": {
+    "protokoll_als_pdf_oder_text": "Record as PDF or text",
+    "auf_klick": "On click",
+    "was_das_geraet_verlaesst": "What leaves the device",
+    "die_eintraege_die_du_auswaehlst": "The entries you select, in plain text.",
+    "wer_es_lesen_kann": "Who can read it",
+    "jeder_der_die_datei_bekommt": "Anyone who gets the file."
+  },
+  "dfStat": {
+    "statistik": "Statistics",
+    "ohne_tresor": "Without a vault",
+    "was_das_geraet_verlaesst": "What leaves the device",
+    "auf_geraeten_mit_tresor_gar": "On devices with a vault: nothing at all, the page then loads no third-party script. Without a vault, PostHog and Cloudflare count the page view, without recording and without cookies.",
+    "wer_es_lesen_kann": "Who can read it",
+    "zaehlerstaende_keine_inhalte": "Counts, no contents."
+  },
+  "fluesseWarum": {
+    "warum_die_statistik_auf_geraeten": "Why statistics are missing on devices with a vault: every script running on a page can read what that page shows. A page count is no reason to take that risk."
+  },
+  "verfahrenH": {
+    "verfahren_und_zahlen": "Algorithms and numbers"
+  },
+  "verfahrenIntro": {
+    "alle_verfahren_stammen_aus_der": "All algorithms come from the browser's Web Crypto API. The only self-written part is how they are put together."
+  },
+  "specEncH": {
+    "verschluesselung": "Encryption"
+  },
+  "specEnc": {
+    "verfahren": "Algorithm",
+    "aes256gcm": "AES-256-GCM",
+    "zufallswert": "Random value",
+    "96_bit_neu_bei_jedem": "96 bits, new on every save",
+    "pruefmarke": "Auth tag",
+    "128_bit_erkennt_jede_veraenderung": "128 bits, detects any change to the ciphertext",
+    "hauptschluessel": "Master key",
+    "256_bit_aus_dem_zufallsgenerator": "256 bits from the browser's random generator"
+  },
+  "specPwH": {
+    "passwort": "Password"
+  },
+  "specPw": {
+    "ableitung": "Derivation",
+    "pbkdf2_mit_sha256": "PBKDF2 with SHA-256",
+    "runden": "Rounds",
+    "600000_die_empfehlung_der_owasp": "600,000, the OWASP recommendation for this algorithm",
+    "salz": "Salt",
+    "32_byte_zufall_je_tresor": "32 random bytes per vault",
+    "gespeichert": "Stored",
+    "nichts_was_vom_passwort_abgeleitet": "Nothing derived from the password"
+  },
+  "specProofH": {
+    "nachweis_und_ki": "Evidence and AI"
+  },
+  "specProof": {
+    "chronik": "Chain",
+    "sha256kette_ueber_alle_ereignisse_selbst": "SHA-256 chain over all events, itself encrypted",
+    "siegel_am_eintrag": "Seal on the entry",
+    "die_ersten_acht_zeichen_seines": "The first eight characters of its latest chain link",
+    "kientwuerfe": "AI drafts",
+    "ecdh_p256_hkdfsha256_aes256gcm": "ECDH P-256, HKDF-SHA-256, AES-256-GCM"
+  },
+  "benchLbl": {
+    "passwortversuche_pro_sekunde_auf_einer": "Password guesses per second on an RTX 4090"
+  },
+  "benchText": {
+    "so_schnell_raet_eine_der": "That is how fast one of the strongest consumer graphics cards guesses against this vault. Measured with hashcat 6.2.6 at about 8.87 million guesses per second at 999 rounds, scaled to 600,000 rounds. With 100 rented cards it is a hundred times faster."
+  },
+  "benchCap": {
+    "durchschnittliche_zeit_bis_zum_treffer": "Average time to a hit, one card"
+  },
+  "benchTable": {
+    "vorschlag_des_generators": "Generator suggestion",
+    "rund_460000_jahre": "about 460,000 years",
+    "acht_zufaellige_zeichen_aller_art": "Eight random characters of any kind",
+    "rund_6500_jahre": "about 6,500 years",
+    "wort_mit_jahreszahl": "Word with a year",
+    "minuten_weil_es_in_jeder": "minutes, because it is on every attack list"
+  },
+  "benchSrcLink": {
+    "quelle_hashcatbenchmark_rtx_4090_modus": "Source: hashcat benchmark RTX 4090 (mode 10900)"
+  },
+  "pruefenH": {
+    "pruef_es_selbst": "Check it yourself"
+  },
+  "pruefenIntro": {
+    "du_musst_uns_nichts_glauben": "You do not have to take our word for it. In Chrome, Edge or Firefox, press F12 to open the developer tools."
+  },
+  "step1": {
+    "gespeicherte_daten_ansehen": "Look at the stored data",
+    "reiter_anwendung_chrome_edge_oder": "Open the \"Application\" tab (Chrome, Edge) or \"Storage\" (Firefox), then IndexedDB and the database mwl_schatten_vault. You will find fields like iv and data full of gibberish, but not a single sentence you wrote."
+  },
+  "step2": {
+    "netzwerk_beobachten": "Watch the network",
+    "reiter_netzwerk_offen_lassen_und": "Keep the \"Network\" tab open and save an entry. As long as cloud sharing is off, not a single request goes out."
+  },
+  "step3": {
+    "sicherung_oeffnen": "Open a backup",
+    "lade_eine_sicherung_herunter_und": "Download a backup and open it in a text editor. Only the case number, timestamps and file sizes are readable, the rest is Base64 ciphertext."
+  },
+  "step4": {
+    "chronik_pruefen": "Check the chain",
+    "im_menue_des_tresors_chronik": "Choose \"Check chain\" in the vault menu. The app recomputes every chain link and reports the first one that does not match."
+  },
+  "grenzenH": {
+    "was_der_tresor_nicht_kann": "What the vault cannot do"
+  },
+  "lim1": {
+    "die_chronik_beweist_die_reihenfolge": "The chain proves the order, not the truth.",
+    "wer_das_passwort_hat_kann": "Anyone with the password can recompute the whole chain, and the device clock can be changed. It gets stronger if you record its checksum outside early, for example by mailing it to yourself or to your youth representatives."
+  },
+  "lim2": {
+    "ein_neues_passwort_schuetzt_alte": "A new password does not protect old backups.",
+    "sicherungen_von_vorher_oeffnen_sich": "Earlier backups still open with the old password. If you changed it because someone might know it, delete the old files."
+  },
+  "lim3": {
+    "dateien_reisen_nicht_ueber_die": "Files do not travel through the cloud.",
+    "fotos_und_dokumente_bleiben_auf": "Photos and documents stay on the device. They only get to a second device through a backup file."
+  },
+  "lim4": {
+    "der_browser_kann_bei_platzmangel": "The browser may clear storage when space runs low.",
+    "der_tresor_bittet_um_dauerhaften": "The vault asks for persistent storage, but not every browser grants it. A backup in a second place is the only protection against loss."
+  },
+  "aenderungenH": {
+    "was_sich_mit_version_9913": "What changed in version 9.9.13"
+  },
+  "aenderungenIntro": {
+    "bei_einer_pruefung_des_tresors": "A review of the vault on 11 and 12 December 2026 found seven problems, five of them in security. All of them are fixed."
+  },
+  "fix1": {
+    "kein_pruefwert_des_passworts_mehr": "No more password check value",
+    "bis_version_9912_lag_neben": "Up to version 9.9.12, an unsalted SHA-256 value of the password was stored next to the vault, on the device and, with cloud sharing on, in the cloud as well. It allowed guessing a password about 1.5 million times faster than against the key itself: eight random characters in about a day and a half instead of about 6,500 years. The value is no longer written and is deleted on the first unlock, on the device and in the cloud. Older backup files still contain it."
+  },
+  "fix2": {
+    "dateinamen_und_vorschaubilder_verschlues": "File names and thumbnails encrypted",
+    "name_typ_und_vorschaubild_jeder": "Name, type and thumbnail of every attached file used to be readable in the browser storage. They are now sealed with the master key."
+  },
+  "fix3": {
+    "sperren_leert_die_seite": "Locking clears the page",
+    "nach_dem_sperren_standen_entschluesselte": "After locking, decrypted entries were still held in the page's memory. Now the list, dialogs and caches are cleared on lock."
+  },
+  "fix4": {
+    "keine_fremden_skripte_bei_vorhandenem": "No third-party scripts when a vault exists",
+    "die_statistikskripte_von_posthog_und": "The PostHog and Cloudflare statistics scripts also ran while the vault was open. They did not read any contents, but technically they could have. On devices with a vault the page no longer loads them."
+  },
+  "fix5": {
+    "cloudfreigabe_wieder_einschaltbar": "Cloud sharing can be switched on again",
+    "bei_tresoren_im_neueren_schluesselformat": "For vaults in the newer key format, the password check always failed when switching on cloud sharing. It now checks whether the key can be unwrapped with the password."
+  },
+  "fix6": {
+    "protokoll_ohne_unbelegte_behauptung": "Record without unsupported claims",
+    "der_schlusssatz_des_protokolls_behauptet": "The closing note of the record claimed that every entry was written close in time to the incident, and that the checksum proved the text unchanged. The app cannot know either. It now explains what the two times mean, and that checksum and chain prove the order, not that the content is true."
+  },
+  "fix7": {
+    "englische_ansicht_aendert_keine_eintraeg": "The English version no longer changes entries",
+    "in_der_englischen_fassung_uebersetzte": "In the English version the page also translated words inside your own entries: the German word for Saturday became \"Saturday\". The stored text was correct, but the list and the record preview showed the changed one. Your own text is now excluded from translation."
+  },
+  "todoH": {
+    "was_du_jetzt_tun_solltest": "What you should do now"
+  },
+  "todo1": {
+    "den_tresor_einmal_entsperren_dabei": "Unlock the vault once. This removes the old leftovers."
+  },
+  "todo2": {
+    "eine_neue_sicherung_anlegen_und": "Create a new backup and delete older backup files, including in Downloads and Drive."
+  },
+  "todo3": {
+    "das_passwort_aendern_wenn_es": "Change the password if it was short or a word with a number."
+  },
+  "meldenH": {
+    "eine_luecke_gefunden": "Found a flaw?"
+  },
+  "meldenText": {
+    "schreib_an_die_adresse_unten": "Write to the address below with the subject \"Security\". Describe what you found and how to reproduce it. Please test only with your own vault and do not publish anything before it is fixed."
+  },
+  "meldenMail": {
+    "infomyworklogde": "info@myworklog.de"
+  },
+  "meldenTxtLink": {
+    "maschinenlesbar_securitytxt": "Machine-readable: security.txt"
+  },
+  "sdToc": {
+    "inhalt_dieser_seite": "Contents of this page"
+  },
+  "__title": "Shadow report book security: how the vault is built | MyWorkLog",
+  "__metaDescription": "How the shadow report book protects your entries: keys, algorithms, data flows, what it cannot do and what changed in version 9.9.13. With numbers you can check.",
+  "__ogTitle": "How the shadow report book vault is built",
+  "__ogDescription": "Keys, algorithms, data flows and limits of the encrypted shadow report book. No marketing language, with numbers you can check.",
+  "__twitterTitle": "How the shadow report book vault is built",
+  "__twitterDescription": "Keys, algorithms, data flows and limits, with numbers you can check.",
+  "__jsonLd": {
+    "breadcrumb": {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MyWorkLog",
+          "item": "https://myworklog.de/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Shadow Report Book",
+          "item": "https://myworklog.de/en/schatten-berichtsheft/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Security",
+          "item": "https://myworklog.de/en/schatten-berichtsheft/sicherheit/"
+        }
+      ]
+    },
+    "article": {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "How the shadow report book vault is built",
+      "description": "Keys, algorithms, data flows and limits of the encrypted shadow report book.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": {
+        "@type": "Organization",
+        "name": "MyWorkLog",
+        "url": "https://myworklog.de/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MyWorkLog",
+        "url": "https://myworklog.de/"
+      },
+      "mainEntityOfPage": "https://myworklog.de/en/schatten-berichtsheft/sicherheit/"
+    }
+  }
+}

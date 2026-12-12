@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/Grafiken/apple-touch-icon.png">
+
+<script>
+/* Maintenance-Gate: prueft /config/maintenance.json, leitet bei active:true auf /maintenance/ um. */
+(function(){if(/^\/maintenance/.test(location.pathname))return;document.documentElement.style.visibility='hidden';var r=false;function re(){if(!r){r=true;document.documentElement.style.visibility='';}}fetch('/config/maintenance.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():null;}).then(function(c){if(c && c.active===true){location.replace('/maintenance/');}else{re();}}).catch(re);setTimeout(re,1200);})();
+</script>
+    <link href="/Assets/fonts/bricolage-grotesque-geist-8c66d030.css?v=a796a70230" rel="stylesheet">
+    <title>Sicherheit des Schatten-Berichtshefts: wie der Tresor gebaut ist | MyWorkLog</title>
+    <link rel="canonical" href="https://myworklog.de/schatten-berichtsheft/sicherheit/">
+    <link rel="alternate" hreflang="de" href="https://myworklog.de/schatten-berichtsheft/sicherheit/">
+    <link rel="alternate" hreflang="en" href="https://myworklog.de/en/schatten-berichtsheft/sicherheit/">
+    <link rel="alternate" hreflang="x-default" href="https://myworklog.de/schatten-berichtsheft/sicherheit/">
+
+    <meta name="description" content="Wie das Schatten-Berichtsheft deine Einträge schützt: Schlüssel, Verfahren, Datenflüsse, was es nicht kann und was sich mit Version 9.9.13 geändert hat. Mit Zahlen zum Nachprüfen.">
+    <meta name="author" content="MyWorkLog">
+    <meta name="robots" content="index, follow, max-snippet:-1">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="So ist der Tresor des Schatten-Berichtshefts gebaut">
+    <meta property="og:description" content="Schlüssel, Verfahren, Datenflüsse und Grenzen des verschlüsselten Schatten-Berichtshefts. Ohne Werbesprache, mit Zahlen zum Nachprüfen.">
+    <meta property="og:url" content="https://myworklog.de/schatten-berichtsheft/sicherheit/">
+    <meta property="og:site_name" content="MyWorkLog">
+    <meta property="og:image" content="https://myworklog.de/Grafiken/icon-512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="So ist der Tresor des Schatten-Berichtshefts gebaut">
+    <meta name="twitter:description" content="Schlüssel, Verfahren, Datenflüsse und Grenzen, mit Zahlen zum Nachprüfen.">
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0b0e13">
+
+    <script type="application/ld+json" data-ld-id="breadcrumb">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MyWorkLog", "item": "https://myworklog.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Schatten-Berichtsheft", "item": "https://myworklog.de/schatten-berichtsheft/" },
+        { "@type": "ListItem", "position": 3, "name": "Sicherheit", "item": "https://myworklog.de/schatten-berichtsheft/sicherheit/" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json" data-ld-id="article">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "So ist der Tresor des Schatten-Berichtshefts gebaut",
+      "description": "Schlüssel, Verfahren, Datenflüsse und Grenzen des verschlüsselten Schatten-Berichtshefts.",
+      "inLanguage": "de",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": { "@type": "Organization", "name": "MyWorkLog", "url": "https://myworklog.de/" },
+      "publisher": { "@type": "Organization", "name": "MyWorkLog", "url": "https://myworklog.de/" },
+      "mainEntityOfPage": "https://myworklog.de/schatten-berichtsheft/sicherheit/"
+    }
+    </script>
+
+    <link rel="stylesheet" href="/Assets/css/schatten/sicherheit.css?v=4785710f2a">
+    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <script defer src="/Assets/js/ph-init.js?v=e3995a1832"></script>
+    <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
+    <script defer src="/Assets/js/seitenwechsel.js?v=73dad496e9"></script>
+</head>
+<body>
+<a class="sd-skip" href="#inhalt" id="sdSkip">Zum Inhalt springen</a>
+
+<header class="sd-top" id="sdTop">
+    <div class="sd-top-in">
+        <a class="sd-back" href="/schatten-berichtsheft/" id="sdBack">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Schatten-Berichtsheft</span>
+        </a>
+        <a class="sd-btn" href="/schatten-berichtsheft/" id="sdOpen">Tresor öffnen</a>
+    </div>
+</header>
+
+<main id="inhalt">
+
+    <!-- Kopf: links worum es geht, rechts die Schluesselkette als das eine
+         Bild der Seite. Die Kette ist echter Inhalt (sie IST die Antwort auf
+         „wie ist das gebaut"), deshalb steht sie oben und nicht als Grafik
+         irgendwo im Text. -->
+    <section class="sd-hero" id="sdHero">
+        <div class="sd-hero-text">
+            <p class="sd-kicker" id="sdKicker">Sicherheitsdokumentation</p>
+            <h1 class="sd-h1" id="sdTitle">So ist der Tresor gebaut</h1>
+            <p class="sd-lead" id="sdLead">Was verschlüsselt ist, wer was sehen kann und wo die Grenzen liegen. Ohne Werbesprache, mit Zahlen zum Nachprüfen.</p>
+            <div class="sd-hero-actions">
+                <a class="sd-btn sd-btn-primary" href="/schatten-berichtsheft/" id="sdHeroOpen">Tresor öffnen</a>
+                <a class="sd-btn" href="#melden" id="sdHeroReport">Lücke melden</a>
+            </div>
+            <p class="sd-stand" id="sdStand">Stand: 12. Dezember 2026, Version 9.9.13</p>
+        </div>
+
+        <figure class="kc" id="kette" aria-labelledby="ketteCap">
+            <ol class="kc-chain">
+                <li class="kc-node is-you" id="kcPw">
+                    <span class="kc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span>
+                    <span class="kc-name">Dein Passwort</span>
+                    <span class="kc-desc">Nur in deinem Kopf. Wird nirgends gespeichert, auch nicht als Prüfwert.</span>
+                </li>
+                <li class="kc-step" id="kcStep1"><span>PBKDF2-SHA-256, 600.000 Runden, 32 Byte Salz</span></li>
+                <li class="kc-node" id="kcKek">
+                    <span class="kc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+                    <span class="kc-name">Schlüssel aus dem Passwort</span>
+                    <span class="kc-desc">Entsteht beim Entsperren im Arbeitsspeicher und verschwindet spätestens beim Sperren.</span>
+                </li>
+                <li class="kc-step" id="kcStep2"><span>packt ein, AES-256-GCM</span></li>
+                <li class="kc-node is-key" id="kcMaster">
+                    <span class="kc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                    <span class="kc-name">Hauptschlüssel</span>
+                    <span class="kc-desc">256 Bit Zufall. Liegt nur eingepackt im Speicher und ist im Browser nicht auslesbar.</span>
+                </li>
+                <li class="kc-step" id="kcStep3"><span>verschlüsselt jeden Block einzeln</span></li>
+                <li class="kc-node is-data" id="kcData">
+                    <span class="kc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></span>
+                    <span class="kc-name">Einträge, Kategorien, Chronik, Dateien</span>
+                    <span class="kc-desc">AES-256-GCM mit neuem Zufallswert bei jedem Speichern.</span>
+                </li>
+            </ol>
+            <figcaption class="kc-cap" id="ketteCap">Zwei Schlüssel statt einem: Wer das Passwort ändert, packt nur den Hauptschlüssel neu ein. Die Einträge selbst müssen dafür nicht neu verschlüsselt werden.</figcaption>
+        </figure>
+    </section>
+
+    <div class="sd-body">
+        <nav class="sd-toc" id="sdToc" aria-label="Inhalt dieser Seite">
+            <p class="sd-toc-h" id="sdTocH">Auf dieser Seite</p>
+            <ol>
+                <li><a href="#kurz" id="tocKurz">Das Wichtigste</a></li>
+                <li><a href="#schutz" id="tocSchutz">Wovor er schützt</a></li>
+                <li><a href="#datenfluesse" id="tocFluesse">Wohin Daten gehen</a></li>
+                <li><a href="#verfahren" id="tocVerfahren">Verfahren und Zahlen</a></li>
+                <li><a href="#pruefen" id="tocPruefen">Prüf es selbst</a></li>
+                <li><a href="#grenzen" id="tocGrenzen">Grenzen</a></li>
+                <li><a href="#aenderungen" id="tocAenderungen">Änderungen 9.9.13</a></li>
+                <li><a href="#melden" id="tocMelden">Lücke melden</a></li>
+            </ol>
+        </nav>
+
+        <div class="sd-content">
+
+            <section class="sd-sec" id="kurz" aria-labelledby="kurzH">
+                <h2 class="sd-h2" id="kurzH">Das Wichtigste in vier Sätzen</h2>
+                <div class="sd-facts">
+                    <div class="sd-fact" id="fact1">
+                        <p class="sd-fact-k">Im Browser verschlüsselt</p>
+                        <p class="sd-fact-v">Jeder Eintrag wird auf deinem Gerät verschlüsselt, bevor er gespeichert wird. Klartext liegt nur auf dem Bildschirm, solange der Tresor offen ist.</p>
+                    </div>
+                    <div class="sd-fact" id="fact2">
+                        <p class="sd-fact-k">Wir können ihn nicht öffnen</p>
+                        <p class="sd-fact-v">MyWorkLog kennt weder dein Passwort noch deinen Schlüssel. Vergisst du das Passwort, kann den Tresor niemand mehr öffnen.</p>
+                    </div>
+                    <div class="sd-fact" id="fact3">
+                        <p class="sd-fact-k">Standard: nur dieses Gerät</p>
+                        <p class="sd-fact-v">Cloud-Freigabe, Google Drive und KI-Entwürfe sind aus, bis du sie selbst einschaltest. Auch dann verlässt nur Geheimtext das Gerät.</p>
+                    </div>
+                    <div class="sd-fact" id="fact4">
+                        <p class="sd-fact-k">Kein Schutz gegen ein verseuchtes Gerät</p>
+                        <p class="sd-fact-v">Schadsoftware, Keylogger oder eine Browser-Erweiterung mit Seitenzugriff sehen, was du siehst. Nutze den Tresor nicht auf einem Firmenrechner.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sd-sec" id="schutz" aria-labelledby="schutzH">
+                <h2 class="sd-h2" id="schutzH">Wovor der Tresor schützt</h2>
+                <p class="sd-p" id="schutzIntro">Sicherheit heißt immer: gegen wen. Hier steht, was in welcher Lage passiert.</p>
+
+                <div class="tm-group is-yes" id="tmYes">
+                    <h3 class="tm-h" id="tmYesH"><span class="tm-mark" aria-hidden="true"></span><span>Geschützt</span></h3>
+                    <dl class="tm-list">
+                        <div class="tm-row" id="tm1">
+                            <dt>Jemand nimmt dein gesperrtes Gerät oder kopiert den Speicher des Browsers</dt>
+                            <dd>Er bekommt nur Geheimtext. Um ihn zu öffnen, muss er dein Passwort raten, und jeder Versuch kostet 600.000 Rechenrunden.</dd>
+                        </div>
+                        <div class="tm-row" id="tm2">
+                            <dt>Jemand bricht in die Cloud-Datenbank oder dein Google-Konto ein</dt>
+                            <dd>Dort liegen dieselben verschlüsselten Blöcke. Passwort und Schlüssel liegen nirgends daneben.</dd>
+                        </div>
+                        <div class="tm-row" id="tm3">
+                            <dt>MyWorkLog wird aufgefordert, deine Daten herauszugeben</dt>
+                            <dd>Wir haben nur Geheimtext, und nur dann, wenn du die Cloud-Freigabe eingeschaltet hast.</dd>
+                        </div>
+                        <div class="tm-row" id="tm4">
+                            <dt>Jemand ändert am offenen Gerät heimlich einen Eintrag</dt>
+                            <dd>Die Chronik verkettet jede Änderung mit der vorigen. Ein nachträglicher Eingriff bricht die Kette, und „Prüfen“ zeigt die Stelle.</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="tm-group is-part" id="tmPart">
+                    <h3 class="tm-h" id="tmPartH"><span class="tm-mark" aria-hidden="true"></span><span>Teilweise geschützt</span></h3>
+                    <dl class="tm-list">
+                        <div class="tm-row" id="tm5">
+                            <dt>Jemand sieht dir über die Schulter oder greift zum entsperrten Gerät</dt>
+                            <dd>Bis zur Sperre ist alles lesbar. Der Tresor sperrt nach 1 bis 30 Minuten ohne Eingabe, auf Wunsch sofort beim Tab-Wechsel, und kann im Tab „Notizen“ heißen.</dd>
+                        </div>
+                        <div class="tm-row" id="tm6">
+                            <dt>Dein Passwort ist kurz oder ein Wort mit Jahreszahl</dt>
+                            <dd>Dann hält auch die beste Verschlüsselung nur Minuten bis Stunden. Der Passwortmesser zeigt die geschätzte Knackzeit, der Vorschlag-Knopf erzeugt ein starkes Passwort.</dd>
+                        </div>
+                        <div class="tm-row" id="tm7">
+                            <dt>Jemand liest die Daten rund um den Tresor</dt>
+                            <dd>Lesbar sind Aktenzeichen, Zeitpunkt der letzten Änderung und Sicherung, Anzahl und Größe der Dateien und die ungefähre Textmenge. Inhalte, Dateinamen und Vorschaubilder nicht.</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="tm-group is-no" id="tmNo">
+                    <h3 class="tm-h" id="tmNoH"><span class="tm-mark" aria-hidden="true"></span><span>Nicht geschützt</span></h3>
+                    <dl class="tm-list">
+                        <div class="tm-row" id="tm8">
+                            <dt>Schadsoftware, Keylogger oder eine Browser-Erweiterung mit Zugriff auf alle Seiten</dt>
+                            <dd>Sie lesen mit, was du tippst und was auf dem Bildschirm steht. Das kann keine Webseite verhindern. Auf einem Rechner, den dein Betrieb verwaltet, gehört der Tresor deshalb nicht geöffnet.</dd>
+                        </div>
+                        <div class="tm-row" id="tm9">
+                            <dt>Du vergisst das Passwort</dt>
+                            <dd>Dann sind die Daten verloren. Es gibt keinen Zweitschlüssel und keine Wiederherstellung, auch nicht durch uns.</dd>
+                        </div>
+                        <div class="tm-row" id="tm10">
+                            <dt>Ein exportiertes Protokoll</dt>
+                            <dd>PDF und Textdatei sind absichtlich unverschlüsselt, damit Ausbilder, JAV oder IHK sie lesen können. Gib sie nur weiter, wenn du es willst.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="sd-sec" id="datenfluesse" aria-labelledby="fluesseH">
+                <h2 class="sd-h2" id="fluesseH">Wohin deine Daten gehen</h2>
+                <p class="sd-p" id="fluesseIntro">Jede Funktion, die Daten vom Gerät wegbringt, steht hier. Was nicht in dieser Tabelle steht, bleibt auf dem Gerät.</p>
+
+                <div class="df-table-wrap">
+                    <table class="df-table" id="dfTable">
+                        <thead>
+                            <tr>
+                                <th scope="col" id="dfColWeg">Weg</th>
+                                <th scope="col" id="dfColWann">Wann</th>
+                                <th scope="col" id="dfColWas">Was das Gerät verlässt</th>
+                                <th scope="col" id="dfColWer">Wer es lesen kann</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="dfGeraet">
+                                <th scope="row">Speicher dieses Browsers</th>
+                                <td><span class="df-state is-always">Immer</span></td>
+                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Nichts. Einträge, Dateien und Chronik liegen verschlüsselt in IndexedDB, eine Kopie der Einträge im lokalen Speicher.</span></td>
+                                <td><span class="df-lbl">Wer es lesen kann</span><span>Nur wer das Passwort kennt.</span></td>
+                            </tr>
+                            <tr id="dfCloud">
+                                <th scope="row">Cloud-Freigabe</th>
+                                <td><span class="df-state">Wenn eingeschaltet</span></td>
+                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Einträge und Kategorien als Geheimtext, dazu Salz, eingepackter Schlüssel, Aktenzeichen und Zeitstempel. Keine Dateien, keine Chronik.</span></td>
+                                <td><span class="df-lbl">Wer es lesen kann</span><span>Gespeichert bei Supabase in Irland, nur für dein Konto abrufbar. Lesen kann es nur, wer das Passwort kennt.</span></td>
+                            </tr>
+                            <tr id="dfDrive">
+                                <th scope="row">Sicherung in Google Drive</th>
+                                <td><span class="df-state">Auf Klick</span></td>
+                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Die komplette Sicherungsdatei, verschlüsselt wie der Download. Die App darf in Drive nur Dateien sehen, die sie selbst angelegt hat.</span></td>
+                                <td><span class="df-lbl">Wer es lesen kann</span><span>Google speichert eine verschlüsselte Datei. Googles Anmeldeskript lädt erst beim Klick.</span></td>
+                            </tr>
+                            <tr id="dfKi">
+                                <th scope="row">KI-Entwürfe</th>
+                                <td><span class="df-state">Wenn eingeschaltet</span></td>
+                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Nichts aus dem Tresor. Dein Assistent kann Entwürfe nur einwerfen, nie lesen. Der Entwurf läuft im Klartext über deinen KI-Anbieter und mcp.myworklog.de und wird dort sofort mit deinem öffentlichen Schlüssel verschlüsselt.</span></td>
+                                <td><span class="df-lbl">Wer es lesen kann</span><span>Dein KI-Anbieter sieht, was du ihm erzählst. Gespeichert wird der Entwurf nur verschlüsselt, höchstens 30 Tage.</span></td>
+                            </tr>
+                            <tr id="dfBackup">
+                                <th scope="row">Sicherungsdatei</th>
+                                <td><span class="df-state">Auf Klick</span></td>
+                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Eine Datei mit allem, auch Dateien und Chronik, verschlüsselt. Du entscheidest, wo sie liegt.</span></td>
+                                <td><span class="df-lbl">Wer es lesen kann</span><span>Nur wer das Passwort kennt, mit dem sie erstellt wurde.</span></td>
+                            </tr>
+                            <tr id="dfExport">
+                                <th scope="row">Protokoll als PDF oder Text</th>
+                                <td><span class="df-state">Auf Klick</span></td>
+                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Die Einträge, die du auswählst, im Klartext.</span></td>
+                                <td><span class="df-lbl">Wer es lesen kann</span><span>Jeder, der die Datei bekommt.</span></td>
+                            </tr>
+                            <tr id="dfStat">
+                                <th scope="row">Statistik</th>
+                                <td><span class="df-state">Ohne Tresor</span></td>
+                                <td><span class="df-lbl">Was das Gerät verlässt</span><span>Auf Geräten mit Tresor: gar nichts, die Seite lädt dann kein fremdes Skript. Ohne Tresor zählen PostHog und Cloudflare den Seitenaufruf, ohne Aufzeichnung und ohne Cookie.</span></td>
+                                <td><span class="df-lbl">Wer es lesen kann</span><span>Zählerstände, keine Inhalte.</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="sd-note" id="fluesseWarum">Warum die Statistik auf Geräten mit Tresor fehlt: Jedes Skript, das auf einer Seite läuft, kann lesen, was dort angezeigt wird. Bei einer Zählung ist das kein Grund, ein Risiko einzugehen.</p>
+            </section>
+
+            <section class="sd-sec" id="verfahren" aria-labelledby="verfahrenH">
+                <h2 class="sd-h2" id="verfahrenH">Verfahren und Zahlen</h2>
+                <p class="sd-p" id="verfahrenIntro">Alle Verfahren stammen aus der Web Crypto API des Browsers. Selbst geschrieben ist nur, wie sie zusammengesetzt sind.</p>
+
+                <div class="spec-groups">
+                    <div class="spec" id="specEnc">
+                        <h3 class="spec-h" id="specEncH">Verschlüsselung</h3>
+                        <dl>
+                            <div><dt>Verfahren</dt><dd>AES-256-GCM</dd></div>
+                            <div><dt>Zufallswert</dt><dd>96 Bit, neu bei jedem Speichern</dd></div>
+                            <div><dt>Prüfmarke</dt><dd>128 Bit, erkennt jede Veränderung am Geheimtext</dd></div>
+                            <div><dt>Hauptschlüssel</dt><dd>256 Bit aus dem Zufallsgenerator des Browsers</dd></div>
+                        </dl>
+                    </div>
+                    <div class="spec" id="specPw">
+                        <h3 class="spec-h" id="specPwH">Passwort</h3>
+                        <dl>
+                            <div><dt>Ableitung</dt><dd>PBKDF2 mit SHA-256</dd></div>
+                            <div><dt>Runden</dt><dd>600.000, die Empfehlung der OWASP für dieses Verfahren</dd></div>
+                            <div><dt>Salz</dt><dd>32 Byte Zufall je Tresor</dd></div>
+                            <div><dt>Gespeichert</dt><dd>Nichts, was vom Passwort abgeleitet ist</dd></div>
+                        </dl>
+                    </div>
+                    <div class="spec" id="specProof">
+                        <h3 class="spec-h" id="specProofH">Nachweis und KI</h3>
+                        <dl>
+                            <div><dt>Chronik</dt><dd>SHA-256-Kette über alle Ereignisse, selbst verschlüsselt</dd></div>
+                            <div><dt>Siegel am Eintrag</dt><dd>Die ersten acht Zeichen seines letzten Kettenglieds</dd></div>
+                            <div><dt>KI-Entwürfe</dt><dd>ECDH P-256, HKDF-SHA-256, AES-256-GCM</dd></div>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="bench" id="bench">
+                    <div class="bench-fig">
+                        <p class="bench-num" id="benchNum">14.760</p>
+                        <p class="bench-lbl" id="benchLbl">Passwortversuche pro Sekunde auf einer RTX 4090</p>
+                    </div>
+                    <div class="bench-text">
+                        <p class="sd-p" id="benchText">So schnell rät eine der stärksten Grafikkarten für Endkunden gegen diesen Tresor. Gemessen hat das hashcat 6.2.6 mit rund 8,87 Millionen Versuchen pro Sekunde bei 999 Runden, umgerechnet auf 600.000 Runden. Mit 100 gemieteten Karten wird es hundertmal schneller.</p>
+                        <table class="bench-table" id="benchTable">
+                            <caption id="benchCap">Durchschnittliche Zeit bis zum Treffer, eine Karte</caption>
+                            <tbody>
+                                <tr><th scope="row">Vorschlag des Generators</th><td>rund 460.000 Jahre</td></tr>
+                                <tr><th scope="row">Acht zufällige Zeichen aller Art</th><td>rund 6.500 Jahre</td></tr>
+                                <tr><th scope="row">Wort mit Jahreszahl</th><td>Minuten, weil es in jeder Angriffsliste steht</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="sd-src" id="benchSrc"><a href="https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd" rel="noopener" target="_blank" id="benchSrcLink">Quelle: hashcat-Benchmark RTX 4090 (Modus 10900)</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sd-sec" id="pruefen" aria-labelledby="pruefenH">
+                <h2 class="sd-h2" id="pruefenH">Prüf es selbst</h2>
+                <p class="sd-p" id="pruefenIntro">Du musst uns nichts glauben. In Chrome, Edge oder Firefox öffnest du die Entwicklerwerkzeuge mit F12.</p>
+                <ol class="steps">
+                    <li class="step" id="step1">
+                        <p class="step-h">Gespeicherte Daten ansehen</p>
+                        <p class="step-p">Reiter „Anwendung“ (Chrome, Edge) oder „Web-Speicher“ (Firefox), dann IndexedDB und die Datenbank mwl_schatten_vault. Du findest Felder wie iv und data mit Zeichensalat, aber keinen Satz, den du geschrieben hast.</p>
+                    </li>
+                    <li class="step" id="step2">
+                        <p class="step-h">Netzwerk beobachten</p>
+                        <p class="step-p">Reiter „Netzwerk“ offen lassen und einen Eintrag speichern. Solange die Cloud-Freigabe aus ist, geht dabei keine einzige Anfrage raus.</p>
+                    </li>
+                    <li class="step" id="step3">
+                        <p class="step-h">Sicherung öffnen</p>
+                        <p class="step-p">Lade eine Sicherung herunter und öffne sie mit einem Texteditor. Lesbar sind nur Aktenzeichen, Zeitstempel und Dateigrößen, der Rest ist Base64-Geheimtext.</p>
+                    </li>
+                    <li class="step" id="step4">
+                        <p class="step-h">Chronik prüfen</p>
+                        <p class="step-p">Im Menü des Tresors „Chronik prüfen“ wählen. Die App rechnet jedes Kettenglied nach und meldet die erste Stelle, die nicht passt.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="sd-sec" id="grenzen" aria-labelledby="grenzenH">
+                <h2 class="sd-h2" id="grenzenH">Was der Tresor nicht kann</h2>
+                <ul class="limits">
+                    <li id="lim1">
+                        <p class="lim-h">Die Chronik beweist die Reihenfolge, nicht die Wahrheit.</p>
+                        <p class="lim-p">Wer das Passwort hat, kann die ganze Kette neu berechnen, und die Uhr des Geräts lässt sich verstellen. Stärker wird sie, wenn du ihre Prüfsumme früh außer Haus festhältst, etwa per Mail an dich selbst oder an die JAV.</p>
+                    </li>
+                    <li id="lim2">
+                        <p class="lim-h">Ein neues Passwort schützt alte Sicherungen nicht.</p>
+                        <p class="lim-p">Sicherungen von vorher öffnen sich weiter mit dem alten Passwort. Hast du es gewechselt, weil jemand es kennen könnte, lösche die alten Dateien.</p>
+                    </li>
+                    <li id="lim3">
+                        <p class="lim-h">Dateien reisen nicht über die Cloud.</p>
+                        <p class="lim-p">Fotos und Dokumente bleiben auf dem Gerät. Auf ein zweites Gerät kommen sie nur über eine Sicherungsdatei.</p>
+                    </li>
+                    <li id="lim4">
+                        <p class="lim-h">Der Browser kann bei Platzmangel aufräumen.</p>
+                        <p class="lim-p">Der Tresor bittet um dauerhaften Speicher, aber nicht jeder Browser gewährt ihn. Eine Sicherung an einem zweiten Ort ist der einzige Schutz gegen Verlust.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="sd-sec" id="aenderungen" aria-labelledby="aenderungenH">
+                <h2 class="sd-h2" id="aenderungenH">Was sich mit Version 9.9.13 geändert hat</h2>
+                <p class="sd-p" id="aenderungenIntro">Bei einer Prüfung des Tresors am 11. und 12. Dezember 2026 sind sieben Mängel aufgefallen, fünf davon an der Sicherheit. Alle sind behoben.</p>
+                <ol class="fixes">
+                    <li class="fix" id="fix1">
+                        <p class="fix-h">Kein Prüfwert des Passworts mehr</p>
+                        <p class="fix-p">Bis Version 9.9.12 lag neben dem Tresor ein ungesalzener SHA-256-Wert des Passworts, auf dem Gerät und bei eingeschalteter Cloud-Freigabe auch in der Cloud. An ihm ließ sich ein Passwort rund 1,5 Millionen Mal schneller durchprobieren als am Schlüssel selbst: acht zufällige Zeichen in etwa anderthalb Tagen statt in rund 6.500 Jahren. Der Wert wird nicht mehr geschrieben und beim ersten Entsperren gelöscht, auf dem Gerät und in der Cloud. In älteren Sicherungsdateien steht er weiter.</p>
+                    </li>
+                    <li class="fix" id="fix2">
+                        <p class="fix-h">Dateinamen und Vorschaubilder verschlüsselt</p>
+                        <p class="fix-p">Name, Typ und Vorschaubild jeder angehängten Datei lagen bisher lesbar im Speicher des Browsers. Sie werden jetzt mit dem Hauptschlüssel versiegelt.</p>
+                    </li>
+                    <li class="fix" id="fix3">
+                        <p class="fix-h">Sperren leert die Seite</p>
+                        <p class="fix-p">Nach dem Sperren standen entschlüsselte Einträge noch im Speicher der Seite. Jetzt werden Liste, Dialoge und Zwischenspeicher beim Sperren geleert.</p>
+                    </li>
+                    <li class="fix" id="fix4">
+                        <p class="fix-h">Keine fremden Skripte bei vorhandenem Tresor</p>
+                        <p class="fix-p">Die Statistik-Skripte von PostHog und Cloudflare liefen auch im geöffneten Tresor. Sie haben keine Inhalte gelesen, hätten es technisch aber gekonnt. Auf Geräten mit Tresor lädt die Seite sie nicht mehr.</p>
+                    </li>
+                    <li class="fix" id="fix5">
+                        <p class="fix-h">Cloud-Freigabe wieder einschaltbar</p>
+                        <p class="fix-p">Bei Tresoren im neueren Schlüsselformat schlug die Passwortprüfung beim Einschalten der Cloud-Freigabe immer fehl. Sie prüft jetzt, ob sich der Schlüssel mit dem Passwort auspacken lässt.</p>
+                    </li>
+                    <li class="fix" id="fix6">
+                        <p class="fix-h">Protokoll ohne unbelegte Behauptung</p>
+                        <p class="fix-p">Der Schlusssatz des Protokolls behauptete, alle Einträge seien zeitnah entstanden, und die Prüfsumme belege einen unveränderten Text. Beides kann die App nicht wissen. Jetzt steht dort, was die zwei Zeitpunkte bedeuten und dass Prüfsumme und Chronik die Reihenfolge belegen, nicht die Richtigkeit.</p>
+                    </li>
+                    <li class="fix" id="fix7">
+                        <p class="fix-h">Englische Ansicht ändert keine Einträge</p>
+                        <p class="fix-p">In der englischen Fassung übersetzte die Seite auch Wörter in deinen eigenen Einträgen, aus „Samstag“ wurde „Saturday“. Gespeichert war der richtige Text, angezeigt und in der Vorschau des Protokolls aber der falsche. Eigener Text ist jetzt von der Übersetzung ausgenommen.</p>
+                    </li>
+                </ol>
+                <div class="todo" id="todo">
+                    <h3 class="todo-h" id="todoH">Was du jetzt tun solltest</h3>
+                    <ul>
+                        <li id="todo1">Den Tresor einmal entsperren. Dabei werden die alten Reste entfernt.</li>
+                        <li id="todo2">Eine neue Sicherung anlegen und ältere Sicherungsdateien löschen, auch in Downloads und Drive.</li>
+                        <li id="todo3">Das Passwort ändern, wenn es kurz war oder ein Wort mit Zahl.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="sd-sec" id="melden" aria-labelledby="meldenH">
+                <h2 class="sd-h2" id="meldenH">Eine Lücke gefunden?</h2>
+                <div class="report">
+                    <p class="sd-p" id="meldenText">Schreib an die Adresse unten, Betreff „Sicherheit“. Beschreib, was du gefunden hast und wie man es nachstellt. Teste bitte nur mit deinem eigenen Tresor und veröffentliche nichts, bevor es behoben ist.</p>
+                    <a class="report-mail" href="mailto:info@myworklog.de?subject=Sicherheit" id="meldenMail">info@myworklog.de</a>
+                    <p class="sd-src" id="meldenTxt"><a href="/.well-known/security.txt" id="meldenTxtLink">Maschinenlesbar: security.txt</a></p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+<div id="page-footer"></div>
+
+<script>
+  /* Geteilter Footer */
+  fetch('/pages/footer/footer.html')
+    .then(function(r){return r.text();})
+    .then(function(html){
+      var ph=document.getElementById('page-footer'); if(!ph)return;
+      var t=document.createElement('template'); t.innerHTML=html; ph.replaceWith(t.content);
+    });
+</script>
+<script>
+/* Theme-Sync: Akzent aus der App nachziehen (Standalone-Seite, siehe CLAUDE.md). */
+(function() {
+    function applyTheme(hex) {
+        if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+        var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+        document.documentElement.style.setProperty('--primary', hex);
+        document.documentElement.style.setProperty('--primary-rgb', r+','+g+','+b);
+    }
+    function syncTheme() {
+        try { var raw=localStorage.getItem('tg_pro_data'); if(!raw)return;
+              var d=JSON.parse(raw); if(d&&d.settings&&d.settings.theme) applyTheme(d.settings.theme); } catch(e){}
+    }
+    syncTheme();
+    window.addEventListener('storage', function(e){ if(e.key==='tg_pro_data') syncTheme(); });
+})();
+</script>
+<script>
+/* Inhaltsverzeichnis: markiert den Abschnitt, in dem man gerade liest.
+   Ohne IntersectionObserver bleibt es eine normale Linkliste. */
+(function () {
+    var links = document.querySelectorAll('.sd-toc a[href^="#"]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) { a.removeAttribute('aria-current'); });
+            var a = map[e.target.id];
+            if (a) a.setAttribute('aria-current', 'true');
+        });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+})();
+</script>
+<!-- Cloudflare Web Analytics (lazy + skip Localhost). Diese Seite zeigt keine
+     Tresor-Inhalte, deshalb ohne die Sperre der Tresorseite. -->
+<script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h===''||location.protocol==='file:')return;window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3aa3f484545341a0a8a390cd4dc9983a"}');document.body.appendChild(s);},2000);});})();</script>
+</body>
+</html>

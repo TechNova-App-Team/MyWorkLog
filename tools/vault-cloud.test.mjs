@@ -30,7 +30,6 @@ const SPIEGEL = {
     v: 2,
     caseId: 'SB-2026-0042',
     salt: 'c2FsdA==',
-    pwHash: 'hash123',
     wrappedKey: { iv: 'aXY=', data: 'ZGF0YQ==' },
     updatedAt: '2026-09-04T10:00:00.000Z',
     timeBasis: { mode: 'utc' },
@@ -116,7 +115,9 @@ console.log('\n2. Hochladen');
     const r = mitschrift.upserts[0]?.row || {};
     const erwartet = {
         user_id: 'user-1', v: 2, case_id: 'SB-2026-0042', salt: 'c2FsdA==',
-        pw_hash: 'hash123', updated_at: '2026-09-04T10:00:00.000Z'
+        // pw_hash wird aktiv geleert: so verschwindet der ungesalzene Pruefwert,
+        // den Fassungen bis 9.9.12 in die Spalte geschrieben haben.
+        pw_hash: null, updated_at: '2026-09-04T10:00:00.000Z'
     };
     for (const [feld, wert] of Object.entries(erwartet)) {
         ok('Spalte ' + feld, r[feld] === wert, JSON.stringify(r[feld]));
@@ -135,6 +136,18 @@ console.log('\n2. Hochladen');
        !JSON.stringify(r).includes('password') && !('master_key' in r));
 }
 
+// Ein alter Spiegel im localStorage kann pwHash noch tragen. Er darf nicht
+// wieder hochfahren, nur weil der Spiegel ihn mitbringt.
+console.log('\n2b. Altlast im Spiegel');
+{
+    const { w, mitschrift } = baue();
+    await w.vcPush({ ...SPIEGEL, pwHash: 'hash123' });
+    const r = mitschrift.upserts[0]?.row || {};
+    ok('Zeile wurde geschrieben', 'case_id' in r);
+    ok('pw_hash bleibt null', r.pw_hash === null, JSON.stringify(r.pw_hash));
+    ok('der alte Wert steht nirgends in der Zeile', !JSON.stringify(r).includes('hash123'));
+}
+
 // ── 3. Herunterladen: Rueckabbildung ─────────────────────────────────────────
 console.log('\n3. Herunterladen');
 {
@@ -150,21 +163,31 @@ console.log('\n3. Herunterladen');
     ok('gefiltert auf den eigenen Nutzer',
        mitschrift.filter?.[0] === 'user_id' && mitschrift.filter?.[1] === 'user-1',
        JSON.stringify(mitschrift.filter));
-    for (const feld of ['v', 'caseId', 'salt', 'pwHash', 'updatedAt']) {
+    for (const feld of ['v', 'caseId', 'salt', 'updatedAt']) {
         ok('Feld ' + feld, s[feld] === SPIEGEL[feld], JSON.stringify(s[feld]));
     }
     ok('Feld wrappedKey', JSON.stringify(s.wrappedKey) === JSON.stringify(SPIEGEL.wrappedKey));
     ok('Feld entries', JSON.stringify(s.entries) === JSON.stringify(SPIEGEL.entries));
     ok('Feld timeBasis', JSON.stringify(s.timeBasis) === JSON.stringify(SPIEGEL.timeBasis));
     ok('filesLocalOnly bleibt gesetzt', s.filesLocalOnly === true);
+    // Der Wert selbst kommt nie in den Browser zurueck, nur die Tatsache, dass
+    // die Spalte noch belegt ist (dann raeumt der naechste Upload sie leer).
+    ok('pwHash wird nicht gelesen', !('pwHash' in s), JSON.stringify(s.pwHash));
+    ok('Altlast wird gemeldet', s.altlastPwHash === true, JSON.stringify(s.altlastPwHash));
+    ok('der alte Wert steht nirgends im Spiegel', !JSON.stringify(s).includes('hash123'));
 
     // Hin und zurueck muss dasselbe ergeben — sonst verliert ein Feld pro Runde.
     const { w: w2, mitschrift: m2 } = baue();
     await w2.vcPush(s);
     const zurueck = m2.upserts[0].row;
-    for (const feld of ['v', 'case_id', 'salt', 'pw_hash', 'updated_at']) {
+    for (const feld of ['v', 'case_id', 'salt', 'updated_at']) {
         ok('Rundreise ' + feld, zurueck[feld] === zeile[feld], JSON.stringify(zurueck[feld]));
     }
+    ok('Rundreise leert pw_hash', zurueck.pw_hash === null, JSON.stringify(zurueck.pw_hash));
+
+    const { w: w3 } = baue({ zeile: { ...zeile, pw_hash: null } });
+    const sauber = await w3.vcPull();
+    ok('ohne Altlast keine Meldung', sauber && sauber.altlastPwHash === false, JSON.stringify(sauber && sauber.altlastPwHash));
 }
 
 // ── 4. Nichts kaputtmachen, wenn etwas schiefgeht ────────────────────────────

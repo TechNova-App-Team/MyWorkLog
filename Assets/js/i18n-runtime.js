@@ -837,10 +837,20 @@
     if (target) el.setAttribute('href', target + (cut < 0 ? '' : href.slice(cut)));
   }
 
+  // translate="no" markiert Nutzertext (Schatten-Berichtsheft: Eintraege,
+  // Zeugen, Dateinamen). Ohne diese Ausnahme stand auf /en/ in einem
+  // gespeicherten Satz „Zweiter Saturday im Monat“ — die Regel fuer Wochentage
+  // griff mitten im Beweistext. Der statische Build (phrasePass) achtet schon
+  // darauf; die Laufzeit muss es auch, weil die Eintraege erst per JS kommen.
+  function frozen(el) {
+    return !!(el && el.closest && el.closest('[translate="no"]'));
+  }
+
   function walk(root) {
     if (!root) return;
     if (root.nodeType === 3) { translateTextNode(root); return; }
     if (root.nodeType !== 1) return;
+    if (root.getAttribute('translate') === 'no') return;
     // TEXTAREA steht in SKIP, damit der vom Nutzer getippte INHALT unangetastet
     // bleibt. Das Attribut placeholder ist aber UI-Text und muss trotzdem
     // uebersetzt werden — sonst bleibt jedes Eingabefeld deutsch beschriftet.
@@ -861,10 +871,15 @@
     queued = false;
     var nodes = pending, attrs = pendingAttrs;
     pending = []; pendingAttrs = [];
-    for (var i = 0; i < nodes.length; i++) walk(nodes[i]);
+    // Ein nachgeladener Knoten kann TIEF in einem translate="no"-Bereich haengen
+    // (innerHTML einer Eintragskarte); walk() sieht nur sein eigenes Attribut.
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!frozen(n.nodeType === 1 ? n : n.parentElement)) walk(n);
+    }
     // Attribut-Aenderungen brauchen nur das Element selbst, kein Subtree-Walk —
     // sonst kostet ein title-Update auf einem Container den ganzen Baum.
-    for (var j = 0; j < attrs.length; j++) translateEl(attrs[j]);
+    for (var j = 0; j < attrs.length; j++) if (!frozen(attrs[j])) translateEl(attrs[j]);
   }
   // In einem versteckten Tab feuert requestAnimationFrame NICHT — die Queue
   // bliebe liegen und beim Zurueckwechseln stuende dort deutscher Text.

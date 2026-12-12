@@ -25,8 +25,12 @@
   "setupSection": {
     "keine_wiederherstellung": "keine Wiederherstellung",
     "neues_passwort_min_8_zeichen": "Neues Passwort (min. 8 Zeichen)",
+    "sicheres_passwort_vorschlagen": "Sicheres Passwort vorschlagen",
     "passwort_bestaetigen": "Passwort bestätigen",
     "passwort_anzeigen": "Passwort anzeigen"
+  },
+  "lockSecLink": {
+    "so_ist_der_tresor_gebaut": "So ist der Tresor gebaut"
   },
   "wasIstDas": {
     "was_ist_ein_schattenberichtsheft": "Was ist ein Schatten-Berichtsheft?",
@@ -43,7 +47,7 @@
     "zum_berichtsheft": "Zum Berichtsheft",
     "schattenberichtsheft": "Schatten-Berichtsheft",
     "freiwillig_und_rein_privat": "Freiwillig und rein privat",
-    "sieht_niemand_ausser_dir_kein": "Sieht niemand außer dir — kein Server, kein Konto",
+    "sieht_niemand_ausser_dir_ohne": "Sieht niemand außer dir, ohne Konto",
     "haelt_ueberstunden_vorfaelle_und_ausbild": "Hält Überstunden, Vorfälle und ausbildungsfremde Aufgaben fest",
     "bleibt_verschluesselt_auf_deinem_geraet": "Bleibt verschlüsselt auf deinem Gerät",
     "das_eine_ersetzt_das_andere": "Das eine ersetzt das andere nicht. Der Ausbildungsnachweis bleibt Pflicht — das Schatten-Berichtsheft läuft daneben.",
@@ -57,7 +61,7 @@
     "jav_oder_der_ihk": "JAV oder der IHK",
     "wie_die_verschluesselung_funktioniert": "Wie die Verschlüsselung funktioniert",
     "beim_ersten_oeffnen_legst_du": "Beim ersten Öffnen legst du ein Passwort fest. Daraus leitet der Browser per PBKDF2 mit 600.000 Iterationen einen Schlüssel ab und verschlüsselt damit jeden Eintrag mit AES-256-GCM. Passwort und Schlüssel verlassen dein Gerät nie.",
-    "kein_server_kein_konto_keine": "Kein Server, kein Konto, keine Cloud-Kopie",
+    "kein_konto_cloudkopie_und_drivesicherung": "Kein Konto; Cloud-Kopie und Drive-Sicherung nur, wenn du sie einschaltest, und nur verschlüsselt",
     "die_sitzung_sperrt_sich_nach": "Die Sitzung sperrt sich nach Inaktivität automatisch",
     "export_als_ihkbeschwerdeprotokoll_wenn_d": "Export als IHK-Beschwerde-Protokoll, wenn du die Einträge brauchst",
     "kehrseite_ein_vergessenes_passwort_bedeu": "Kehrseite: Ein vergessenes Passwort bedeutet, dass die Einträge dauerhaft unzugänglich sind. Es gibt niemanden, der sie zurückholen kann — auch uns nicht.",
@@ -67,7 +71,7 @@
     "wofuer_brauche_ich_die_eintraege": "Wofür brauche ich die Einträge später?",
     "als_gedaechtnisstuetze_mit_datum_wenn": "Als Gedächtnisstütze mit Datum, wenn du etwas klären willst — mit deinem Ausbilder, der Jugend- und Auszubildendenvertretung, der IHK oder einer Beratungsstelle.",
     "kann_mein_ausbildungsbetrieb_die_eintrae": "Kann mein Ausbildungsbetrieb die Einträge sehen?",
-    "nicht_ueber_myworklog_die_daten": "Nicht über MyWorkLog. Die Daten liegen verschlüsselt im Speicher deines eigenen Browsers und werden nirgendwohin übertragen. Ohne dein entsperrtes Gerät und dein Passwort sieht niemand etwas.",
+    "nicht_ueber_myworklog_die_daten": "Nicht über MyWorkLog. Die Daten liegen verschlüsselt im Speicher deines eigenen Browsers. Schaltest du die Cloud-Freigabe ein, liegt zusätzlich eine verschlüsselte Kopie auf dem Server, die ohne dein Passwort niemand lesen kann, auch MyWorkLog nicht. Ohne dein entsperrtes Gerät und dein Passwort sieht niemand etwas.",
     "was_passiert_wenn_ich_das": "Was passiert, wenn ich das Passwort vergesse?",
     "dann_sind_die_eintraege_weg": "Dann sind die Einträge weg. Es gibt bewusst keine Wiederherstellung — genau das macht die Verschlüsselung erst wirksam.",
     "was_kostet_das": "Was kostet das?",
@@ -80,27 +84,31 @@
     "formular_fuer_einen_neuen_eintrag": "Formular für einen neuen Eintrag: Zeitbezug, Schweregrad, Kategorie Ausbildungsfremde Tätigkeiten, Status und die Beschreibung, was passiert ist",
     "export_als_ihkbeschwerdeprotokoll_zeitbe": "Export als IHK-Beschwerde-Protokoll: Zeitbezug, Zeitraum und Schweregrad-Filter, darunter die Vorschau des Protokolls mit Aktenzeichen und Zusammenfassung"
   },
+  "sbSecDocLink": {
+    "sicherheitsdokumentation_wie_der_tresor_": "Sicherheitsdokumentation: wie der Tresor gebaut ist und wo seine Grenzen liegen"
+  },
   "mainApp": {
     "schattenberichtsheft": "Schatten-Berichtsheft",
     "export": "Export",
-    "eintraege": "Einträge",
-    "kritisch": "Kritisch",
-    "hoch": "Hoch",
-    "zeitraum": "Zeitraum",
     "zeitachse": "Zeitachse",
     "erfasst": "Erfasst",
     "passiert": "Passiert",
     "als_protokoll_exportieren": "Als Protokoll exportieren",
+    "sicherheit": "Sicherheit",
     "anlaufstellen_naechste_schritte": "Anlaufstellen & nächste Schritte",
     "sperren_strgl": "Sperren (Strg+L)",
     "zurueck": "Zurück",
     "als_protokoll_exportieren_2": "Als Protokoll exportieren",
+    "sicherheit_2": "Sicherheit",
+    "anlaufstellen_und_naechste_schritte": "Anlaufstellen und nächste Schritte",
+    "eintraege": "Einträge",
     "zeitachse_der_eintraege": "Zeitachse der Einträge"
   },
   "headerCaseId": {
     "lokal_verschluesselt_aes256gcm": "Lokal verschlüsselt · AES-256-GCM"
   },
   "vaultMenu": {
+    "sicherheit": "Sicherheit",
     "chronik_pruefen": "Chronik prüfen",
     "google_drive": "Google Drive",
     "cloudfreigabe": "Cloud-Freigabe",
@@ -119,21 +127,45 @@
   "cloudSyncHint": {
     "anhaenge_fahren_nicht_mit_fuer": "Anhänge fahren nicht mit — für ein zweites Gerät ein Backup exportieren und dort importieren."
   },
+  "lagebildTitle": {
+    "lagebild": "Lagebild"
+  },
+  "lagebild": {
+    "mehr": "Mehr",
+    "eintraege": "Einträge",
+    "ungeloest": "Ungelöst",
+    "kritisch": "Kritisch",
+    "hoch": "Hoch",
+    "zeitraum": "Zeitraum"
+  },
+  "quickCapture": {
+    "schnell_notieren": "Schnell notieren",
+    "speichern": "Speichern",
+    "enter": "Enter",
+    "wird_als_notiz_mit_datum": "Wird als Notiz mit Datum und Uhrzeit von jetzt verschlüsselt. Kategorie und Details kannst du später ergänzen."
+  },
   "filterSeverity": {
     "alle_stufen": "Alle Stufen",
     "kritisch": "Kritisch",
     "hoch": "Hoch",
     "mittel": "Mittel",
     "niedrig": "Niedrig",
-    "notiz": "Notiz"
+    "notiz": "Notiz",
+    "schweregrad_filtern": "Schweregrad filtern"
   },
   "filterCategory": {
-    "alle_kategorien": "Alle Kategorien"
+    "alle_kategorien": "Alle Kategorien",
+    "kategorie_filtern": "Kategorie filtern"
   },
   "sortOrder": {
     "neueste_zuerst": "Neueste zuerst",
     "aelteste_zuerst": "Älteste zuerst",
-    "nach_schwere": "Nach Schwere"
+    "nach_schwere": "Nach Schwere",
+    "sortierung": "Sortierung"
+  },
+  "selectionBar": {
+    "protokoll_erstellen": "Protokoll erstellen",
+    "auswahl_aufheben": "Auswahl aufheben"
   },
   "entryModalTitle": {
     "neuer_eintrag": "Neuer Eintrag"
@@ -194,18 +226,17 @@
     "kategorie_speichern": "Kategorie speichern"
   },
   "exportModal": {
-    "ihkbeschwerdeprotokoll_export": "IHK-Beschwerde-Protokoll Export",
-    "exportiert_alle_eintraege_als_strukturie": "Exportiert alle Einträge als strukturiertes Beschwerde-Protokoll für die IHK.\n                Du kannst Zeitraum und Schweregrad einschränken.",
+    "protokoll_exportieren": "Protokoll exportieren",
+    "ein_sachliches_protokoll_fuer_das": "Ein sachliches Protokoll für das Gespräch mit Ausbilder, JAV, IHK oder einer Beratungsstelle. Es enthält nur, was du hier auswählst.",
     "zeitbezug_der_datumsangaben": "Zeitbezug der Datumsangaben",
     "erfasst_am": "Erfasst am",
     "passiert_am": "Passiert am",
     "von": "Von",
     "bis": "Bis",
-    "schweregradfilter": "Schweregrad-Filter",
-    "vorschau": "Vorschau",
-    "vorschau_2": "Vorschau",
-    "als_txt": "Als TXT",
-    "als_pdf": "Als PDF",
+    "schweregrad": "Schweregrad",
+    "als_textdatei": "Als Textdatei",
+    "nicht_verschluesselt": "nicht verschlüsselt",
+    "schliessen": "Schließen",
     "zeitbezug_der_datumsangaben_2": "Zeitbezug der Datumsangaben"
   },
   "exportSeverity": {
@@ -213,9 +244,6 @@
     "nur_kritisch": "Nur Kritisch",
     "kritisch_hoch": "Kritisch + Hoch",
     "kritisch_hoch_mittel": "Kritisch + Hoch + Mittel"
-  },
-  "exportPreview": {
-    "klicke_vorschau_um_das_protokoll": "Klicke \"Vorschau\" um das Protokoll zu generieren."
   },
   "resetVaultModal": {
     "tresor_zuruecksetzen": "Tresor zurücksetzen",
@@ -255,6 +283,7 @@
     "passwort_aendern": "Passwort ändern",
     "aktuelles_passwort": "Aktuelles Passwort",
     "neues_passwort_min_8_zeichen": "Neues Passwort (min. 8 Zeichen)",
+    "sicheres_passwort_vorschlagen": "Sicheres Passwort vorschlagen",
     "neues_passwort_bestaetigen": "Neues Passwort bestätigen",
     "abbrechen": "Abbrechen",
     "passwort_aendern_2": "Passwort ändern"
@@ -307,6 +336,38 @@
     "anlaufstellen_naechste_schritte": "Anlaufstellen & nächste Schritte",
     "kategorie": "Kategorie"
   },
+  "securityModal": {
+    "sicherheit": "Sicherheit",
+    "1_min": "1 Min",
+    "5_min": "5 Min",
+    "10_min": "10 Min",
+    "30_min": "30 Min",
+    "sperren_sobald_du_den_tab": "Sperren, sobald du den Tab verlässt",
+    "tabwechsel_bildschirmsperre_oder_appwech": "Tab-Wechsel, Bildschirmsperre oder App-Wechsel am Handy sperren sofort. Dateiauswahl und Druckfenster sind ausgenommen.",
+    "unauffaelliger_tabtitel": "Unauffälliger Tab-Titel",
+    "im_browsertab_steht_notizen_statt": "Im Browser-Tab steht „Notizen“ statt „Schatten-Berichtsheft“, auch im gesperrten Zustand.",
+    "wohin_deine_daten_gehen": "Wohin deine Daten gehen",
+    "verfahren": "Verfahren",
+    "verschluesselung": "Verschlüsselung",
+    "aes256gcm_jede_datei_und_jeder": "AES-256-GCM, jede Datei und jeder Block mit eigenem Zufallswert",
+    "schluessel_aus_dem_passwort": "Schlüssel aus dem Passwort",
+    "pbkdf2sha256_600000_runden_32_byte": "PBKDF2-SHA-256, 600.000 Runden, 32 Byte Salz",
+    "hauptschluessel": "Hauptschlüssel",
+    "256_bit_zufall_im_browser": "256 Bit Zufall, im Browser nicht auslesbar",
+    "verschluesselt": "Verschlüsselt",
+    "eintraege_eigene_kategorien_chronik_date": "Einträge, eigene Kategorien, Chronik, Dateien samt Namen und Vorschaubildern",
+    "lesbar": "Lesbar",
+    "aktenzeichen_zeitpunkt_der_letzten_aende": "Aktenzeichen, Zeitpunkt der letzten Änderung und Sicherung, Anzahl und Größe der Dateien, ungefähre Textmenge",
+    "ausfuehrliche_dokumentation": "Ausführliche Dokumentation",
+    "passwort_aendern": "Passwort ändern",
+    "schliessen": "Schließen"
+  },
+  "secLockHead": {
+    "sperre": "Sperre"
+  },
+  "secLockLbl": {
+    "ohne_eingabe_sperren_nach": "Ohne Eingabe sperren nach"
+  },
   "sessionTimerText": {
     "sitzung_000": "Sitzung: 0:00"
   },
@@ -319,8 +380,12 @@
   "confirmPwInput": {
     "passwort_wiederholen": "Passwort wiederholen…"
   },
+  "quickCaptureInput": {
+    "was_ist_gerade_passiert_ein": "Was ist gerade passiert? Ein Satz reicht."
+  },
   "searchInput": {
-    "eintraege_durchsuchen": "Einträge durchsuchen…"
+    "eintraege_durchsuchen": "Einträge durchsuchen…",
+    "eintraege_durchsuchen_2": "Einträge durchsuchen"
   },
   "catPickerSearch": {
     "suchen_zb_pause_urlaub_schule": "Suchen — z.B. Pause, Urlaub, Schule …",

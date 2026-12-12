@@ -1,0 +1,400 @@
+{
+  "sdSkip": {
+    "zum_inhalt_springen": "Zum Inhalt springen"
+  },
+  "sdBack": {
+    "schattenberichtsheft": "Schatten-Berichtsheft"
+  },
+  "sdOpen": {
+    "tresor_oeffnen": "Tresor öffnen"
+  },
+  "sdKicker": {
+    "sicherheitsdokumentation": "Sicherheitsdokumentation"
+  },
+  "sdTitle": {
+    "so_ist_der_tresor_gebaut": "So ist der Tresor gebaut"
+  },
+  "sdLead": {
+    "was_verschluesselt_ist_wer_was": "Was verschlüsselt ist, wer was sehen kann und wo die Grenzen liegen. Ohne Werbesprache, mit Zahlen zum Nachprüfen."
+  },
+  "sdHeroOpen": {
+    "tresor_oeffnen": "Tresor öffnen"
+  },
+  "sdHeroReport": {
+    "luecke_melden": "Lücke melden"
+  },
+  "sdStand": {
+    "stand_12_dezember_2026_version": "Stand: 12. Dezember 2026, Version 9.9.13"
+  },
+  "kcPw": {
+    "dein_passwort": "Dein Passwort",
+    "nur_in_deinem_kopf_wird": "Nur in deinem Kopf. Wird nirgends gespeichert, auch nicht als Prüfwert."
+  },
+  "kcStep1": {
+    "pbkdf2sha256_600000_runden_32_byte": "PBKDF2-SHA-256, 600.000 Runden, 32 Byte Salz"
+  },
+  "kcKek": {
+    "schluessel_aus_dem_passwort": "Schlüssel aus dem Passwort",
+    "entsteht_beim_entsperren_im_arbeitsspeic": "Entsteht beim Entsperren im Arbeitsspeicher und verschwindet spätestens beim Sperren."
+  },
+  "kcStep2": {
+    "packt_ein_aes256gcm": "packt ein, AES-256-GCM"
+  },
+  "kcMaster": {
+    "hauptschluessel": "Hauptschlüssel",
+    "256_bit_zufall_liegt_nur": "256 Bit Zufall. Liegt nur eingepackt im Speicher und ist im Browser nicht auslesbar."
+  },
+  "kcStep3": {
+    "verschluesselt_jeden_block_einzeln": "verschlüsselt jeden Block einzeln"
+  },
+  "kcData": {
+    "eintraege_kategorien_chronik_dateien": "Einträge, Kategorien, Chronik, Dateien",
+    "aes256gcm_mit_neuem_zufallswert_bei": "AES-256-GCM mit neuem Zufallswert bei jedem Speichern."
+  },
+  "ketteCap": {
+    "zwei_schluessel_statt_einem_wer": "Zwei Schlüssel statt einem: Wer das Passwort ändert, packt nur den Hauptschlüssel neu ein. Die Einträge selbst müssen dafür nicht neu verschlüsselt werden."
+  },
+  "sdTocH": {
+    "auf_dieser_seite": "Auf dieser Seite"
+  },
+  "tocKurz": {
+    "das_wichtigste": "Das Wichtigste"
+  },
+  "tocSchutz": {
+    "wovor_er_schuetzt": "Wovor er schützt"
+  },
+  "tocFluesse": {
+    "wohin_daten_gehen": "Wohin Daten gehen"
+  },
+  "tocVerfahren": {
+    "verfahren_und_zahlen": "Verfahren und Zahlen"
+  },
+  "tocPruefen": {
+    "pruef_es_selbst": "Prüf es selbst"
+  },
+  "tocGrenzen": {
+    "grenzen": "Grenzen"
+  },
+  "tocAenderungen": {
+    "aenderungen_9913": "Änderungen 9.9.13"
+  },
+  "tocMelden": {
+    "luecke_melden": "Lücke melden"
+  },
+  "kurzH": {
+    "das_wichtigste_in_vier_saetzen": "Das Wichtigste in vier Sätzen"
+  },
+  "fact1": {
+    "im_browser_verschluesselt": "Im Browser verschlüsselt",
+    "jeder_eintrag_wird_auf_deinem": "Jeder Eintrag wird auf deinem Gerät verschlüsselt, bevor er gespeichert wird. Klartext liegt nur auf dem Bildschirm, solange der Tresor offen ist."
+  },
+  "fact2": {
+    "wir_koennen_ihn_nicht_oeffnen": "Wir können ihn nicht öffnen",
+    "myworklog_kennt_weder_dein_passwort": "MyWorkLog kennt weder dein Passwort noch deinen Schlüssel. Vergisst du das Passwort, kann den Tresor niemand mehr öffnen."
+  },
+  "fact3": {
+    "standard_nur_dieses_geraet": "Standard: nur dieses Gerät",
+    "cloudfreigabe_google_drive_und_kientwuer": "Cloud-Freigabe, Google Drive und KI-Entwürfe sind aus, bis du sie selbst einschaltest. Auch dann verlässt nur Geheimtext das Gerät."
+  },
+  "fact4": {
+    "kein_schutz_gegen_ein_verseuchtes": "Kein Schutz gegen ein verseuchtes Gerät",
+    "schadsoftware_keylogger_oder_eine_browse": "Schadsoftware, Keylogger oder eine Browser-Erweiterung mit Seitenzugriff sehen, was du siehst. Nutze den Tresor nicht auf einem Firmenrechner."
+  },
+  "schutzH": {
+    "wovor_der_tresor_schuetzt": "Wovor der Tresor schützt"
+  },
+  "schutzIntro": {
+    "sicherheit_heisst_immer_gegen_wen": "Sicherheit heißt immer: gegen wen. Hier steht, was in welcher Lage passiert."
+  },
+  "tmYesH": {
+    "geschuetzt": "Geschützt"
+  },
+  "tm1": {
+    "jemand_nimmt_dein_gesperrtes_geraet": "Jemand nimmt dein gesperrtes Gerät oder kopiert den Speicher des Browsers",
+    "er_bekommt_nur_geheimtext_um": "Er bekommt nur Geheimtext. Um ihn zu öffnen, muss er dein Passwort raten, und jeder Versuch kostet 600.000 Rechenrunden."
+  },
+  "tm2": {
+    "jemand_bricht_in_die_clouddatenbank": "Jemand bricht in die Cloud-Datenbank oder dein Google-Konto ein",
+    "dort_liegen_dieselben_verschluesselten_b": "Dort liegen dieselben verschlüsselten Blöcke. Passwort und Schlüssel liegen nirgends daneben."
+  },
+  "tm3": {
+    "myworklog_wird_aufgefordert_deine_daten": "MyWorkLog wird aufgefordert, deine Daten herauszugeben",
+    "wir_haben_nur_geheimtext_und": "Wir haben nur Geheimtext, und nur dann, wenn du die Cloud-Freigabe eingeschaltet hast."
+  },
+  "tm4": {
+    "jemand_aendert_am_offenen_geraet": "Jemand ändert am offenen Gerät heimlich einen Eintrag",
+    "die_chronik_verkettet_jede_aenderung": "Die Chronik verkettet jede Änderung mit der vorigen. Ein nachträglicher Eingriff bricht die Kette, und „Prüfen“ zeigt die Stelle."
+  },
+  "tmPartH": {
+    "teilweise_geschuetzt": "Teilweise geschützt"
+  },
+  "tm5": {
+    "jemand_sieht_dir_ueber_die": "Jemand sieht dir über die Schulter oder greift zum entsperrten Gerät",
+    "bis_zur_sperre_ist_alles": "Bis zur Sperre ist alles lesbar. Der Tresor sperrt nach 1 bis 30 Minuten ohne Eingabe, auf Wunsch sofort beim Tab-Wechsel, und kann im Tab „Notizen“ heißen."
+  },
+  "tm6": {
+    "dein_passwort_ist_kurz_oder": "Dein Passwort ist kurz oder ein Wort mit Jahreszahl",
+    "dann_haelt_auch_die_beste": "Dann hält auch die beste Verschlüsselung nur Minuten bis Stunden. Der Passwortmesser zeigt die geschätzte Knackzeit, der Vorschlag-Knopf erzeugt ein starkes Passwort."
+  },
+  "tm7": {
+    "jemand_liest_die_daten_rund": "Jemand liest die Daten rund um den Tresor",
+    "lesbar_sind_aktenzeichen_zeitpunkt_der": "Lesbar sind Aktenzeichen, Zeitpunkt der letzten Änderung und Sicherung, Anzahl und Größe der Dateien und die ungefähre Textmenge. Inhalte, Dateinamen und Vorschaubilder nicht."
+  },
+  "tmNoH": {
+    "nicht_geschuetzt": "Nicht geschützt"
+  },
+  "tm8": {
+    "schadsoftware_keylogger_oder_eine_browse": "Schadsoftware, Keylogger oder eine Browser-Erweiterung mit Zugriff auf alle Seiten",
+    "sie_lesen_mit_was_du": "Sie lesen mit, was du tippst und was auf dem Bildschirm steht. Das kann keine Webseite verhindern. Auf einem Rechner, den dein Betrieb verwaltet, gehört der Tresor deshalb nicht geöffnet."
+  },
+  "tm9": {
+    "du_vergisst_das_passwort": "Du vergisst das Passwort",
+    "dann_sind_die_daten_verloren": "Dann sind die Daten verloren. Es gibt keinen Zweitschlüssel und keine Wiederherstellung, auch nicht durch uns."
+  },
+  "tm10": {
+    "ein_exportiertes_protokoll": "Ein exportiertes Protokoll",
+    "pdf_und_textdatei_sind_absichtlich": "PDF und Textdatei sind absichtlich unverschlüsselt, damit Ausbilder, JAV oder IHK sie lesen können. Gib sie nur weiter, wenn du es willst."
+  },
+  "fluesseH": {
+    "wohin_deine_daten_gehen": "Wohin deine Daten gehen"
+  },
+  "fluesseIntro": {
+    "jede_funktion_die_daten_vom": "Jede Funktion, die Daten vom Gerät wegbringt, steht hier. Was nicht in dieser Tabelle steht, bleibt auf dem Gerät."
+  },
+  "dfColWeg": {
+    "weg": "Weg"
+  },
+  "dfColWann": {
+    "wann": "Wann"
+  },
+  "dfColWas": {
+    "was_das_geraet_verlaesst": "Was das Gerät verlässt"
+  },
+  "dfColWer": {
+    "wer_es_lesen_kann": "Wer es lesen kann"
+  },
+  "dfGeraet": {
+    "speicher_dieses_browsers": "Speicher dieses Browsers",
+    "immer": "Immer",
+    "was_das_geraet_verlaesst": "Was das Gerät verlässt",
+    "nichts_eintraege_dateien_und_chronik": "Nichts. Einträge, Dateien und Chronik liegen verschlüsselt in IndexedDB, eine Kopie der Einträge im lokalen Speicher.",
+    "wer_es_lesen_kann": "Wer es lesen kann",
+    "nur_wer_das_passwort_kennt": "Nur wer das Passwort kennt."
+  },
+  "dfCloud": {
+    "cloudfreigabe": "Cloud-Freigabe",
+    "wenn_eingeschaltet": "Wenn eingeschaltet",
+    "was_das_geraet_verlaesst": "Was das Gerät verlässt",
+    "eintraege_und_kategorien_als_geheimtext": "Einträge und Kategorien als Geheimtext, dazu Salz, eingepackter Schlüssel, Aktenzeichen und Zeitstempel. Keine Dateien, keine Chronik.",
+    "wer_es_lesen_kann": "Wer es lesen kann",
+    "gespeichert_bei_supabase_in_irland": "Gespeichert bei Supabase in Irland, nur für dein Konto abrufbar. Lesen kann es nur, wer das Passwort kennt."
+  },
+  "dfDrive": {
+    "sicherung_in_google_drive": "Sicherung in Google Drive",
+    "auf_klick": "Auf Klick",
+    "was_das_geraet_verlaesst": "Was das Gerät verlässt",
+    "die_komplette_sicherungsdatei_verschlues": "Die komplette Sicherungsdatei, verschlüsselt wie der Download. Die App darf in Drive nur Dateien sehen, die sie selbst angelegt hat.",
+    "wer_es_lesen_kann": "Wer es lesen kann",
+    "google_speichert_eine_verschluesselte_da": "Google speichert eine verschlüsselte Datei. Googles Anmeldeskript lädt erst beim Klick."
+  },
+  "dfKi": {
+    "kientwuerfe": "KI-Entwürfe",
+    "wenn_eingeschaltet": "Wenn eingeschaltet",
+    "was_das_geraet_verlaesst": "Was das Gerät verlässt",
+    "nichts_aus_dem_tresor_dein": "Nichts aus dem Tresor. Dein Assistent kann Entwürfe nur einwerfen, nie lesen. Der Entwurf läuft im Klartext über deinen KI-Anbieter und mcp.myworklog.de und wird dort sofort mit deinem öffentlichen Schlüssel verschlüsselt.",
+    "wer_es_lesen_kann": "Wer es lesen kann",
+    "dein_kianbieter_sieht_was_du": "Dein KI-Anbieter sieht, was du ihm erzählst. Gespeichert wird der Entwurf nur verschlüsselt, höchstens 30 Tage."
+  },
+  "dfBackup": {
+    "sicherungsdatei": "Sicherungsdatei",
+    "auf_klick": "Auf Klick",
+    "was_das_geraet_verlaesst": "Was das Gerät verlässt",
+    "eine_datei_mit_allem_auch": "Eine Datei mit allem, auch Dateien und Chronik, verschlüsselt. Du entscheidest, wo sie liegt.",
+    "wer_es_lesen_kann": "Wer es lesen kann",
+    "nur_wer_das_passwort_kennt": "Nur wer das Passwort kennt, mit dem sie erstellt wurde."
+  },
+  "dfExport": {
+    "protokoll_als_pdf_oder_text": "Protokoll als PDF oder Text",
+    "auf_klick": "Auf Klick",
+    "was_das_geraet_verlaesst": "Was das Gerät verlässt",
+    "die_eintraege_die_du_auswaehlst": "Die Einträge, die du auswählst, im Klartext.",
+    "wer_es_lesen_kann": "Wer es lesen kann",
+    "jeder_der_die_datei_bekommt": "Jeder, der die Datei bekommt."
+  },
+  "dfStat": {
+    "statistik": "Statistik",
+    "ohne_tresor": "Ohne Tresor",
+    "was_das_geraet_verlaesst": "Was das Gerät verlässt",
+    "auf_geraeten_mit_tresor_gar": "Auf Geräten mit Tresor: gar nichts, die Seite lädt dann kein fremdes Skript. Ohne Tresor zählen PostHog und Cloudflare den Seitenaufruf, ohne Aufzeichnung und ohne Cookie.",
+    "wer_es_lesen_kann": "Wer es lesen kann",
+    "zaehlerstaende_keine_inhalte": "Zählerstände, keine Inhalte."
+  },
+  "fluesseWarum": {
+    "warum_die_statistik_auf_geraeten": "Warum die Statistik auf Geräten mit Tresor fehlt: Jedes Skript, das auf einer Seite läuft, kann lesen, was dort angezeigt wird. Bei einer Zählung ist das kein Grund, ein Risiko einzugehen."
+  },
+  "verfahrenH": {
+    "verfahren_und_zahlen": "Verfahren und Zahlen"
+  },
+  "verfahrenIntro": {
+    "alle_verfahren_stammen_aus_der": "Alle Verfahren stammen aus der Web Crypto API des Browsers. Selbst geschrieben ist nur, wie sie zusammengesetzt sind."
+  },
+  "specEncH": {
+    "verschluesselung": "Verschlüsselung"
+  },
+  "specEnc": {
+    "verfahren": "Verfahren",
+    "aes256gcm": "AES-256-GCM",
+    "zufallswert": "Zufallswert",
+    "96_bit_neu_bei_jedem": "96 Bit, neu bei jedem Speichern",
+    "pruefmarke": "Prüfmarke",
+    "128_bit_erkennt_jede_veraenderung": "128 Bit, erkennt jede Veränderung am Geheimtext",
+    "hauptschluessel": "Hauptschlüssel",
+    "256_bit_aus_dem_zufallsgenerator": "256 Bit aus dem Zufallsgenerator des Browsers"
+  },
+  "specPwH": {
+    "passwort": "Passwort"
+  },
+  "specPw": {
+    "ableitung": "Ableitung",
+    "pbkdf2_mit_sha256": "PBKDF2 mit SHA-256",
+    "runden": "Runden",
+    "600000_die_empfehlung_der_owasp": "600.000, die Empfehlung der OWASP für dieses Verfahren",
+    "salz": "Salz",
+    "32_byte_zufall_je_tresor": "32 Byte Zufall je Tresor",
+    "gespeichert": "Gespeichert",
+    "nichts_was_vom_passwort_abgeleitet": "Nichts, was vom Passwort abgeleitet ist"
+  },
+  "specProofH": {
+    "nachweis_und_ki": "Nachweis und KI"
+  },
+  "specProof": {
+    "chronik": "Chronik",
+    "sha256kette_ueber_alle_ereignisse_selbst": "SHA-256-Kette über alle Ereignisse, selbst verschlüsselt",
+    "siegel_am_eintrag": "Siegel am Eintrag",
+    "die_ersten_acht_zeichen_seines": "Die ersten acht Zeichen seines letzten Kettenglieds",
+    "kientwuerfe": "KI-Entwürfe",
+    "ecdh_p256_hkdfsha256_aes256gcm": "ECDH P-256, HKDF-SHA-256, AES-256-GCM"
+  },
+  "benchLbl": {
+    "passwortversuche_pro_sekunde_auf_einer": "Passwortversuche pro Sekunde auf einer RTX 4090"
+  },
+  "benchText": {
+    "so_schnell_raet_eine_der": "So schnell rät eine der stärksten Grafikkarten für Endkunden gegen diesen Tresor. Gemessen hat das hashcat 6.2.6 mit rund 8,87 Millionen Versuchen pro Sekunde bei 999 Runden, umgerechnet auf 600.000 Runden. Mit 100 gemieteten Karten wird es hundertmal schneller."
+  },
+  "benchCap": {
+    "durchschnittliche_zeit_bis_zum_treffer": "Durchschnittliche Zeit bis zum Treffer, eine Karte"
+  },
+  "benchTable": {
+    "vorschlag_des_generators": "Vorschlag des Generators",
+    "rund_460000_jahre": "rund 460.000 Jahre",
+    "acht_zufaellige_zeichen_aller_art": "Acht zufällige Zeichen aller Art",
+    "rund_6500_jahre": "rund 6.500 Jahre",
+    "wort_mit_jahreszahl": "Wort mit Jahreszahl",
+    "minuten_weil_es_in_jeder": "Minuten, weil es in jeder Angriffsliste steht"
+  },
+  "benchSrcLink": {
+    "quelle_hashcatbenchmark_rtx_4090_modus": "Quelle: hashcat-Benchmark RTX 4090 (Modus 10900)"
+  },
+  "pruefenH": {
+    "pruef_es_selbst": "Prüf es selbst"
+  },
+  "pruefenIntro": {
+    "du_musst_uns_nichts_glauben": "Du musst uns nichts glauben. In Chrome, Edge oder Firefox öffnest du die Entwicklerwerkzeuge mit F12."
+  },
+  "step1": {
+    "gespeicherte_daten_ansehen": "Gespeicherte Daten ansehen",
+    "reiter_anwendung_chrome_edge_oder": "Reiter „Anwendung“ (Chrome, Edge) oder „Web-Speicher“ (Firefox), dann IndexedDB und die Datenbank mwl_schatten_vault. Du findest Felder wie iv und data mit Zeichensalat, aber keinen Satz, den du geschrieben hast."
+  },
+  "step2": {
+    "netzwerk_beobachten": "Netzwerk beobachten",
+    "reiter_netzwerk_offen_lassen_und": "Reiter „Netzwerk“ offen lassen und einen Eintrag speichern. Solange die Cloud-Freigabe aus ist, geht dabei keine einzige Anfrage raus."
+  },
+  "step3": {
+    "sicherung_oeffnen": "Sicherung öffnen",
+    "lade_eine_sicherung_herunter_und": "Lade eine Sicherung herunter und öffne sie mit einem Texteditor. Lesbar sind nur Aktenzeichen, Zeitstempel und Dateigrößen, der Rest ist Base64-Geheimtext."
+  },
+  "step4": {
+    "chronik_pruefen": "Chronik prüfen",
+    "im_menue_des_tresors_chronik": "Im Menü des Tresors „Chronik prüfen“ wählen. Die App rechnet jedes Kettenglied nach und meldet die erste Stelle, die nicht passt."
+  },
+  "grenzenH": {
+    "was_der_tresor_nicht_kann": "Was der Tresor nicht kann"
+  },
+  "lim1": {
+    "die_chronik_beweist_die_reihenfolge": "Die Chronik beweist die Reihenfolge, nicht die Wahrheit.",
+    "wer_das_passwort_hat_kann": "Wer das Passwort hat, kann die ganze Kette neu berechnen, und die Uhr des Geräts lässt sich verstellen. Stärker wird sie, wenn du ihre Prüfsumme früh außer Haus festhältst, etwa per Mail an dich selbst oder an die JAV."
+  },
+  "lim2": {
+    "ein_neues_passwort_schuetzt_alte": "Ein neues Passwort schützt alte Sicherungen nicht.",
+    "sicherungen_von_vorher_oeffnen_sich": "Sicherungen von vorher öffnen sich weiter mit dem alten Passwort. Hast du es gewechselt, weil jemand es kennen könnte, lösche die alten Dateien."
+  },
+  "lim3": {
+    "dateien_reisen_nicht_ueber_die": "Dateien reisen nicht über die Cloud.",
+    "fotos_und_dokumente_bleiben_auf": "Fotos und Dokumente bleiben auf dem Gerät. Auf ein zweites Gerät kommen sie nur über eine Sicherungsdatei."
+  },
+  "lim4": {
+    "der_browser_kann_bei_platzmangel": "Der Browser kann bei Platzmangel aufräumen.",
+    "der_tresor_bittet_um_dauerhaften": "Der Tresor bittet um dauerhaften Speicher, aber nicht jeder Browser gewährt ihn. Eine Sicherung an einem zweiten Ort ist der einzige Schutz gegen Verlust."
+  },
+  "aenderungenH": {
+    "was_sich_mit_version_9913": "Was sich mit Version 9.9.13 geändert hat"
+  },
+  "aenderungenIntro": {
+    "bei_einer_pruefung_des_tresors": "Bei einer Prüfung des Tresors am 11. und 12. Dezember 2026 sind sieben Mängel aufgefallen, fünf davon an der Sicherheit. Alle sind behoben."
+  },
+  "fix1": {
+    "kein_pruefwert_des_passworts_mehr": "Kein Prüfwert des Passworts mehr",
+    "bis_version_9912_lag_neben": "Bis Version 9.9.12 lag neben dem Tresor ein ungesalzener SHA-256-Wert des Passworts, auf dem Gerät und bei eingeschalteter Cloud-Freigabe auch in der Cloud. An ihm ließ sich ein Passwort rund 1,5 Millionen Mal schneller durchprobieren als am Schlüssel selbst: acht zufällige Zeichen in etwa anderthalb Tagen statt in rund 6.500 Jahren. Der Wert wird nicht mehr geschrieben und beim ersten Entsperren gelöscht, auf dem Gerät und in der Cloud. In älteren Sicherungsdateien steht er weiter."
+  },
+  "fix2": {
+    "dateinamen_und_vorschaubilder_verschlues": "Dateinamen und Vorschaubilder verschlüsselt",
+    "name_typ_und_vorschaubild_jeder": "Name, Typ und Vorschaubild jeder angehängten Datei lagen bisher lesbar im Speicher des Browsers. Sie werden jetzt mit dem Hauptschlüssel versiegelt."
+  },
+  "fix3": {
+    "sperren_leert_die_seite": "Sperren leert die Seite",
+    "nach_dem_sperren_standen_entschluesselte": "Nach dem Sperren standen entschlüsselte Einträge noch im Speicher der Seite. Jetzt werden Liste, Dialoge und Zwischenspeicher beim Sperren geleert."
+  },
+  "fix4": {
+    "keine_fremden_skripte_bei_vorhandenem": "Keine fremden Skripte bei vorhandenem Tresor",
+    "die_statistikskripte_von_posthog_und": "Die Statistik-Skripte von PostHog und Cloudflare liefen auch im geöffneten Tresor. Sie haben keine Inhalte gelesen, hätten es technisch aber gekonnt. Auf Geräten mit Tresor lädt die Seite sie nicht mehr."
+  },
+  "fix5": {
+    "cloudfreigabe_wieder_einschaltbar": "Cloud-Freigabe wieder einschaltbar",
+    "bei_tresoren_im_neueren_schluesselformat": "Bei Tresoren im neueren Schlüsselformat schlug die Passwortprüfung beim Einschalten der Cloud-Freigabe immer fehl. Sie prüft jetzt, ob sich der Schlüssel mit dem Passwort auspacken lässt."
+  },
+  "fix6": {
+    "protokoll_ohne_unbelegte_behauptung": "Protokoll ohne unbelegte Behauptung",
+    "der_schlusssatz_des_protokolls_behauptet": "Der Schlusssatz des Protokolls behauptete, alle Einträge seien zeitnah entstanden, und die Prüfsumme belege einen unveränderten Text. Beides kann die App nicht wissen. Jetzt steht dort, was die zwei Zeitpunkte bedeuten und dass Prüfsumme und Chronik die Reihenfolge belegen, nicht die Richtigkeit."
+  },
+  "fix7": {
+    "englische_ansicht_aendert_keine_eintraeg": "Englische Ansicht ändert keine Einträge",
+    "in_der_englischen_fassung_uebersetzte": "In der englischen Fassung übersetzte die Seite auch Wörter in deinen eigenen Einträgen, aus „Samstag“ wurde „Saturday“. Gespeichert war der richtige Text, angezeigt und in der Vorschau des Protokolls aber der falsche. Eigener Text ist jetzt von der Übersetzung ausgenommen."
+  },
+  "todoH": {
+    "was_du_jetzt_tun_solltest": "Was du jetzt tun solltest"
+  },
+  "todo1": {
+    "den_tresor_einmal_entsperren_dabei": "Den Tresor einmal entsperren. Dabei werden die alten Reste entfernt."
+  },
+  "todo2": {
+    "eine_neue_sicherung_anlegen_und": "Eine neue Sicherung anlegen und ältere Sicherungsdateien löschen, auch in Downloads und Drive."
+  },
+  "todo3": {
+    "das_passwort_aendern_wenn_es": "Das Passwort ändern, wenn es kurz war oder ein Wort mit Zahl."
+  },
+  "meldenH": {
+    "eine_luecke_gefunden": "Eine Lücke gefunden?"
+  },
+  "meldenText": {
+    "schreib_an_die_adresse_unten": "Schreib an die Adresse unten, Betreff „Sicherheit“. Beschreib, was du gefunden hast und wie man es nachstellt. Teste bitte nur mit deinem eigenen Tresor und veröffentliche nichts, bevor es behoben ist."
+  },
+  "meldenMail": {
+    "infomyworklogde": "info@myworklog.de"
+  },
+  "meldenTxtLink": {
+    "maschinenlesbar_securitytxt": "Maschinenlesbar: security.txt"
+  },
+  "sdToc": {
+    "inhalt_dieser_seite": "Inhalt dieser Seite"
+  }
+}

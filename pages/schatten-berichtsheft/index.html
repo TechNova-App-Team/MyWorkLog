@@ -22,7 +22,7 @@
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/schatten-berichtsheft/">
 
     <!-- SEO Meta -->
-    <meta name="description" content="Das Schatten-Berichtsheft ist dein privates, AES-256-verschlüsseltes Protokoll neben dem offiziellen Berichtsheft: Überstunden, ausbildungsfremde Aufgaben und Vorfälle mit Datum festhalten — nur auf deinem Gerät, ohne Server.">
+    <meta name="description" content="Das Schatten-Berichtsheft ist dein privates, AES-256-verschlüsseltes Protokoll neben dem offiziellen Berichtsheft: Überstunden, ausbildungsfremde Aufgaben und Vorfälle mit Datum festhalten. Verschlüsselt auf deinem Gerät, ohne Konto.">
     <meta name="keywords" content="Schatten-Berichtsheft, zweites Berichtsheft, Überstunden dokumentieren Azubi, ausbildungsfremde Tätigkeiten dokumentieren, Vorfälle Ausbildung festhalten, verschlüsseltes Tagebuch Ausbildung, Beweise Ausbildung sammeln, IHK Beschwerde Protokoll, JAV Ausbilder Konflikt, Azubi Dokumentation, Berichtsheft privat">
     <meta name="author" content="MyWorkLog">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -65,7 +65,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "inLanguage": "de",
-      "description": "Privates, AES-256-GCM-verschlüsseltes Dokumentations-Protokoll für Auszubildende: Überstunden, ausbildungsfremde Aufgaben und Vorfälle mit Datum festhalten. Läuft vollständig im Browser, ohne Server und ohne Konto.",
+      "description": "Privates, AES-256-GCM-verschlüsseltes Dokumentations-Protokoll für Auszubildende: Überstunden, ausbildungsfremde Aufgaben und Vorfälle mit Datum festhalten. Läuft im Browser, ohne Konto; Passwort und Schlüssel verlassen das Gerät nie.",
       "browserRequirements": "Benötigt einen Browser mit Web Crypto API",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -73,8 +73,10 @@
         "AES-256-GCM-Verschlüsselung mit PBKDF2 (600.000 Iterationen)",
         "Einträge mit Datum, Kategorie und Beschreibung",
         "Export als IHK-Beschwerde-Protokoll",
-        "Automatische Sperre nach Inaktivität",
-        "Keine Server-Speicherung, kein Konto"
+        "Automatische Sperre nach Inaktivität und beim Verlassen des Tabs",
+        "Manipulationssichere Chronik als Hash-Kette",
+        "Optionale verschlüsselte Cloud- und Google-Drive-Sicherung",
+        "Kein Konto nötig"
       ],
       "publisher": { "@type": "Organization", "name": "MyWorkLog", "url": "https://myworklog.de/" }
     }
@@ -116,7 +118,7 @@
           "name": "Wie sicher sind die Einträge?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jeder Eintrag wird mit AES-256-GCM verschlüsselt. Der Schlüssel wird per PBKDF2 mit 600.000 Iterationen aus deinem Passwort abgeleitet und verlässt dein Gerät nie. Es gibt keinen Server, kein Konto und keine Cloud-Kopie — und deshalb auch keine Wiederherstellung, wenn du das Passwort vergisst."
+            "text": "Jeder Eintrag wird mit AES-256-GCM verschlüsselt. Der Schlüssel wird per PBKDF2 mit 600.000 Iterationen aus deinem Passwort abgeleitet und verlässt dein Gerät nie, auch nicht als Prüfwert. Eine Cloud-Kopie oder Drive-Sicherung gibt es nur, wenn du sie einschaltest, und auch dann nur verschlüsselt. Deshalb gibt es keine Wiederherstellung, wenn du das Passwort vergisst."
           }
         },
         {
@@ -124,7 +126,7 @@
           "name": "Kann mein Ausbildungsbetrieb die Einträge sehen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nicht über MyWorkLog. Die Daten liegen verschlüsselt im Speicher deines eigenen Browsers und werden nirgendwohin übertragen. Wer keinen Zugriff auf dein entsperrtes Gerät und dein Passwort hat, sieht nichts."
+            "text": "Nicht über MyWorkLog. Die Daten liegen verschlüsselt im Speicher deines eigenen Browsers. Schaltest du die Cloud-Freigabe ein, liegt zusätzlich eine verschlüsselte Kopie auf dem Server, die ohne dein Passwort niemand lesen kann, auch MyWorkLog nicht. Wer keinen Zugriff auf dein entsperrtes Gerät und dein Passwort hat, sieht nichts."
           }
         },
         {
@@ -151,1876 +153,8 @@
       ]
     }
     </script>
-    <style>
-        /* ══════════════════════════════════════════════
-           DESIGN TOKENS
-           Eine Akzentfarbe (--primary, folgt dem User-Theme) fuer Chrome,
-           Fokus und die eine primaere Aktion. Rot ist KEINE Deko mehr,
-           sondern ausschliesslich Status: kritisch + zerstoerende Aktion.
-           ══════════════════════════════════════════════ */
-        :root {
-            /* Flaechen — gestaffelt, kein Reinschwarz (frisst Tiefe) */
-            --bg-0: #0a0b0e;
-            --bg-1: #0f1116;
-            --bg-2: #161922;
-            --bg-glass: rgba(15, 17, 22, 0.86);
-
-            /* Akzent — wird vom Theme-Sync ueberschrieben */
-            --primary: #5578a8;
-            --primary-rgb: 85, 120, 168;
-
-            /* Severity: zwei Status-Farben + Neutral. Die unteren zwei Stufen
-               tragen KEINE eigene Farbe, sondern eine andere Form (Ring statt
-               Fuellung) — fuenf Farbtoene lassen sich auf dunklem Grund nicht
-               sicher unterscheiden (mit scripts/validate_palette.js geprueft:
-               eine warme 5er-Rampe faellt bei ΔE 10.6 durch, diese Aufteilung
-               besteht mit ΔE 18.1 normal / 10.4 deutan). */
-            --sev-critical: #f2384f;
-            --sev-critical-rgb: 242, 56, 79;
-            --sev-high: #e8912f;
-            --sev-high-rgb: 232, 145, 47;
-            --sev-medium: #8e97a8;
-            --sev-medium-rgb: 142, 151, 168;
-
-            /* Rot = Status/Gefahr, nicht Marke */
-            --danger: #f2384f;
-            --danger-rgb: 242, 56, 79;
-
-            --text-0: #e9ebef;
-            --text-1: #a8aeb9;
-            --text-2: #6b7280;
-            --text-3: #434a56;
-
-            --border: rgba(255, 255, 255, 0.07);
-            --border-strong: rgba(255, 255, 255, 0.13);
-
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'JetBrains Mono', 'Roboto Mono', monospace;
-
-            /* EIN Radius-System: Badges → Controls → Flaechen */
-            --r-1: 5px;
-            --r-2: 7px;
-            --r-3: 10px;
-
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
-            --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.6);
-
-            --ease: cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--font-body);
-            background: var(--bg-0);
-            color: var(--text-0);
-            min-height: 100dvh;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            font-feature-settings: 'cv11', 'ss01';
-        }
-
-        /* Tastatur-Fokus muss ueberall sichtbar sein — die Seite hat viele
-           Icon-Buttons ohne Beschriftung. */
-        :focus-visible {
-            outline: 2px solid rgba(var(--primary-rgb), 0.75);
-            outline-offset: 2px;
-            border-radius: var(--r-1);
-        }
-
-        ::-webkit-scrollbar { width: 10px; height: 10px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.09); border-radius: 999px; border: 3px solid var(--bg-0); }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
-
-        /* Zahlen tabellarisch: Statistik-Werte und Datumsangaben duerfen beim
-           Aktualisieren nicht in der Breite springen. */
-        .num { font-variant-numeric: tabular-nums; }
-
-        /* ══ HINTERGRUND ══
-           Ein einzelner, sehr weicher Lichtabfall von oben statt Punktraster +
-           roter Kopflinie. Das Raster war Deko, die Linie war Alarm ohne Anlass. */
-        .bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-        .bg-grid {
-            position: absolute; inset: 0;
-            background:
-                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(var(--primary-rgb), 0.05), transparent 70%),
-                radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,255,255,0.022), transparent 60%);
-        }
-        .bg-topline { display: none; }
-
-        /* ══════════════════════════════════════════════
-           SPERRBILDSCHIRM
-           Gesperrt = normale, scrollbare Seite: rechts der Tresor, links die
-           Erklaerung. Erst beim Entsperren wird daraus ein fixes Overlay, das
-           ueber der App wegblendet — sonst schoebe der ausgeblendete
-           Lockscreen die App nach unten.
-           ══════════════════════════════════════════════ */
-        #lockScreen {
-            position: relative; z-index: 1000;
-            background: var(--bg-0);
-            transition: opacity 0.5s var(--ease), visibility 0.5s;
-        }
-        #lockScreen.hidden {
-            position: fixed; inset: 0;
-            opacity: 0; visibility: hidden; pointer-events: none;
-        }
-
-        .lock-hero {
-            min-height: 100dvh;
-            display: flex; align-items: center;
-            padding: 5rem 1.5rem 4rem;
-        }
-        .lock-wrap {
-            position: relative;
-            width: 100%; max-width: 1060px; margin: 0 auto;
-            display: grid; grid-template-columns: 1fr 400px;
-            gap: 4.5rem; align-items: center;
-        }
-
-        /* — Linke Spalte: worum es geht — */
-        .lock-pitch { max-width: 34rem; }
-        .lock-eyebrow {
-            display: inline-flex; align-items: center; gap: 7px;
-            font-family: var(--font-mono); font-size: 0.7rem;
-            letter-spacing: 0.1em; text-transform: uppercase;
-            color: var(--text-2); margin-bottom: 1.5rem;
-        }
-        .lock-eyebrow svg { opacity: 0.8; }
-        .lock-title {
-            font-size: clamp(2.1rem, 4.4vw, 3.1rem);
-            font-weight: 700; letter-spacing: -0.035em; line-height: 1.05;
-            color: var(--text-0); margin-bottom: 1.1rem;
-            text-wrap: balance;
-        }
-        .lock-lede {
-            font-size: 1.02rem; line-height: 1.65; color: var(--text-1);
-            max-width: 32rem;
-        }
-        .lock-facts {
-            list-style: none; margin-top: 2rem;
-            display: grid; gap: 0.9rem;
-        }
-        .lock-facts li {
-            display: grid; grid-template-columns: 18px 1fr; gap: 12px;
-            align-items: start;
-            font-size: 0.9rem; line-height: 1.55; color: var(--text-1);
-        }
-        .lock-facts svg { color: var(--text-2); margin-top: 2px; }
-        .lock-facts strong { color: var(--text-0); font-weight: 600; }
-
-        .lock-scroll-link {
-            display: inline-flex; align-items: center; gap: 7px;
-            margin-top: 2.25rem;
-            color: var(--text-2); text-decoration: none;
-            font-size: 0.88rem; font-weight: 500;
-            border-bottom: 1px solid var(--border-strong); padding-bottom: 3px;
-            transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
-        }
-        .lock-scroll-link:hover { color: var(--text-0); border-color: var(--text-2); }
-        .lock-scroll-link svg { opacity: 0.7; }
-
-        /* — Rechte Spalte: der Tresor — */
-        .lock-card {
-            background: var(--bg-1);
-            border: 1px solid var(--border);
-            border-radius: var(--r-3);
-            padding: 1.75rem;
-            box-shadow: var(--shadow-lg);
-            position: relative;
-        }
-
-        .lock-card-head {
-            display: flex; align-items: center; gap: 11px;
-            padding-bottom: 1.25rem; margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .lock-mark {
-            width: 38px; height: 38px; flex-shrink: 0;
-            border-radius: var(--r-2);
-            background: var(--bg-2);
-            border: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--text-1);
-        }
-        .lock-card-head-text { min-width: 0; }
-        .lock-card-title { font-size: 0.92rem; font-weight: 600; color: var(--text-0); letter-spacing: -0.01em; }
-        .lock-card-sub { font-size: 0.76rem; color: var(--text-2); margin-top: 1px; }
-
-        .case-id-badge {
-            display: flex; align-items: baseline; gap: 8px;
-            margin-left: auto; text-align: right;
-            pointer-events: none; user-select: none;
-        }
-        .case-id-badge .case-id-label {
-            font-size: 0.66rem; color: var(--text-3);
-            text-transform: uppercase; letter-spacing: 0.08em;
-        }
-        .case-id-badge .case-id-value {
-            font-family: var(--font-mono); font-size: 0.72rem;
-            color: var(--text-2); white-space: nowrap;
-        }
-
-        #unlockSection, #setupSection { display: none; }
-
-        .lock-label {
-            display: block; font-size: 0.8rem; font-weight: 500;
-            color: var(--text-1); margin-bottom: 0.45rem;
-        }
-        .lock-input-group { position: relative; margin-bottom: 0.85rem; }
-        .lock-input {
-            width: 100%; padding: 11px 44px 11px 13px;
-            background: var(--bg-2);
-            border: 1px solid var(--border);
-            border-radius: var(--r-2); color: var(--text-0);
-            font-family: var(--font-mono); font-size: 0.9rem;
-            letter-spacing: 2px; outline: none;
-            transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-        }
-        .lock-input:focus {
-            border-color: rgba(var(--primary-rgb), 0.45);
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.14);
-        }
-        .lock-input::placeholder { letter-spacing: 0; font-family: var(--font-body); color: var(--text-3); font-size: 0.85rem; }
-
-        .lock-toggle-pw {
-            position: absolute; right: 6px; bottom: 6px;
-            background: none; border: none; color: var(--text-2);
-            cursor: pointer; padding: 8px; border-radius: var(--r-1);
-            display: flex; line-height: 1;
-            transition: color 0.2s var(--ease), background 0.2s var(--ease);
-        }
-        .lock-toggle-pw:hover { color: var(--text-0); background: rgba(255,255,255,0.05); }
-
-        .lock-strength {
-            height: 3px; background: rgba(255,255,255,0.06);
-            border-radius: 999px; margin-bottom: 1.1rem; overflow: hidden;
-        }
-        .lock-strength-bar {
-            height: 100%; border-radius: 999px; width: 0;
-            transition: width 0.35s var(--ease), background 0.35s var(--ease);
-        }
-
-        .lock-btn {
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            width: 100%; padding: 12px;
-            border: 1px solid transparent; border-radius: var(--r-2);
-            font-family: var(--font-body); font-size: 0.88rem; font-weight: 600;
-            cursor: pointer; letter-spacing: -0.005em;
-            transition: background 0.2s var(--ease), border-color 0.2s var(--ease),
-                        color 0.2s var(--ease), transform 0.12s var(--ease);
-        }
-        /* Die eine Hauptaktion ist hell-neutral, nicht bunt. Auf dieser Seite
-           trägt Farbe ausschliesslich Schweregrad — ein saftig eingefaerbter
-           Knopf wuerde mit „kritisch" und „hoch" um dieselbe Aufmerksamkeit
-           konkurrieren. Der Akzent bleibt im Fokusring sichtbar. */
-        .lock-btn-primary { background: var(--text-0); color: var(--bg-0); }
-        .lock-btn-primary:hover { background: #fff; }
-        .lock-btn-primary:active { transform: scale(0.985); }
-        .lock-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-        .lock-btn-secondary {
-            background: transparent; border-color: var(--border);
-            color: var(--text-1); margin-top: 0.5rem; font-size: 0.84rem; font-weight: 500;
-        }
-        .lock-btn-secondary:hover { border-color: var(--border-strong); color: var(--text-0); background: rgba(255,255,255,0.03); }
-
-        .lock-error { color: var(--danger); font-size: 0.8rem; min-height: 1.2rem; margin-top: 0.5rem; font-weight: 500; }
-
-        /* Erscheint erst nach einem fehlgeschlagenen Entsperr-Versuch (siehe
-           handleUnlock) — vorher waere es eine Einladung, ohne Not den
-           eigenen Tresor zu loeschen. */
-        .lock-forgot-link {
-            display: block; background: none; border: none; cursor: pointer;
-            color: var(--text-2); font-size: 0.78rem; font-weight: 500;
-            text-decoration: underline; text-underline-offset: 2px;
-            margin-top: 0.6rem; padding: 0;
-        }
-        .lock-forgot-link:hover { color: var(--text-0); }
-
-        /* Der Hinweis stand frueher vier Mal auf dem Bildschirm (Untertitel,
-           Krypto-Badge, Warnbox, Fusszeile). Jetzt genau einmal — und zwar
-           dort, wo die Entscheidung faellt. */
-        .lock-hint {
-            margin-top: 1.25rem; padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            color: var(--text-2); font-size: 0.76rem;
-            line-height: 1.6;
-        }
-        .lock-hint code { font-family: var(--font-mono); font-size: 0.94em; color: var(--text-1); }
-
-        .first-time-section { }
-        .setup-alert-label {
-            display: flex; align-items: center; gap: 8px;
-            font-size: 0.8rem; color: var(--text-0); font-weight: 600;
-            margin-bottom: 0.85rem;
-        }
-        .setup-alert-label svg { color: var(--sev-high); }
-        .setup-warning-box {
-            background: rgba(var(--sev-high-rgb), 0.07);
-            border: 1px solid rgba(var(--sev-high-rgb), 0.18);
-            border-radius: var(--r-2); padding: 10px 13px;
-            font-size: 0.79rem; color: var(--text-1);
-            line-height: 1.55; margin-bottom: 1.15rem;
-        }
-        .setup-warning-box strong { color: var(--sev-high); font-weight: 600; }
-
-        /* ══════════════════════════════════════════════
-           APP
-           ══════════════════════════════════════════════ */
-        #mainApp { display: none; position: relative; z-index: 1; }
-        #mainApp.visible {
-            display: block;
-            animation: appEnter 0.5s var(--ease) both;
-        }
-        @keyframes appEnter {
-            from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: none; }
-        }
-
-        .app-header {
-            position: sticky; top: 0; z-index: 100;
-            background: rgba(10, 11, 14, 0.82);
-            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--border);
-        }
-        .header-inner {
-            max-width: 1000px; margin: 0 auto;
-            padding: 0 1.5rem;
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 1rem; height: 60px;
-        }
-        /* flex:1 1 auto + min-width:0 — ohne das drueckt die Aktionsleiste
-           (flex-shrink:0) die Marke auf schmalen Geraeten auf Breite 0 weg. */
-        .header-brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
-        .header-logo {
-            width: 32px; height: 32px; flex-shrink: 0;
-            border-radius: var(--r-2);
-            background: var(--bg-2); border: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--text-1);
-        }
-        /* Bewusst kein h1: die einzige H1 der Seite steht auf dem
-           Sperrbildschirm, eine zweite im (vorher versteckten) App-Header
-           waere doppelte Struktur fuer Crawler. */
-        .header-text { min-width: 0; }
-        .header-text .app-title {
-            font-size: 0.92rem; font-weight: 600;
-            letter-spacing: -0.015em; line-height: 1.2;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .header-text small {
-            display: block; font-size: 0.7rem; color: var(--text-2);
-            font-family: var(--font-mono); margin-top: 1px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-        .header-sep { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; margin: 0 2px; }
-
-        .app-body { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
-
-        /* ══ BUTTONS ══
-           Genau eine gefuellte Aktion pro Flaeche. Alles andere ghost —
-           frueher konkurrierten rot (Neuer Eintrag), amber (IHK-Export) und
-           violett (Bearbeiten) um dieselbe Aufmerksamkeit, und amber bedeutet
-           auf dieser Seite eigentlich „Schweregrad hoch". */
-        .btn {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 7px 13px; border-radius: var(--r-2);
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text-1);
-            font-family: var(--font-body); font-size: 0.82rem; font-weight: 500;
-            cursor: pointer; text-decoration: none; white-space: nowrap;
-            letter-spacing: -0.005em;
-            transition: background 0.18s var(--ease), border-color 0.18s var(--ease),
-                        color 0.18s var(--ease), transform 0.12s var(--ease);
-        }
-        .btn:hover { background: rgba(255,255,255,0.05); border-color: var(--border-strong); color: var(--text-0); }
-        .btn:active { transform: scale(0.97); }
-        .btn svg { flex-shrink: 0; }
-
-        .btn-cta {
-            background: var(--text-0); border-color: transparent; color: var(--bg-0); font-weight: 600;
-        }
-        .btn-cta:hover { background: #fff; border-color: transparent; color: var(--bg-0); }
-
-        .btn-danger { color: var(--danger); border-color: rgba(var(--danger-rgb), 0.22); }
-        .btn-danger:hover { background: rgba(var(--danger-rgb), 0.1); border-color: rgba(var(--danger-rgb), 0.4); color: var(--danger); }
-
-        /* Alt-Klassen bleiben erhalten (Markup + JS nutzen sie), sind aber
-           jetzt neutral — sie sollen keine zweite Akzentfarbe einfuehren. */
-        .btn-primary, .btn-success, .btn-warning { color: var(--text-1); }
-        .btn-primary:hover, .btn-success:hover, .btn-warning:hover { color: var(--text-0); }
-
-        .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
-        .btn-icon { padding: 7px; min-width: 32px; justify-content: center; }
-
-        /* Der VERTRAULICH-Banner ist entfallen: er wiederholte dauerhaft, was
-           der Sperrbildschirm bereits gesagt hat, und kostete jede Sitzung eine
-           volle Zeile. Die Aussage steht jetzt einmal in der Kopfzeile. */
-        .conf-banner { display: none; }
-
-        /* ══ STATISTIK-ZEILE ══
-           Vier gerahmte Karten mit je eigener Farbe waren eine Kachel-Reihe
-           ohne Hierarchie. Jetzt: eine Zeile, Haarlinien statt Kaesten, die
-           Zahl traegt sich selbst. */
-        .stats-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr);
-            border: 1px solid var(--border);
-            border-radius: var(--r-3);
-            background: var(--bg-1);
-            overflow: hidden;
-            margin-bottom: 1.25rem;
-        }
-        .stat-card {
-            padding: 1.15rem 1.25rem;
-            border-left: 1px solid var(--border);
-            position: relative; min-width: 0;
-        }
-        .stat-card:first-child { border-left: none; }
-        .stat-icon { display: none; }
-        .stat-label {
-            font-size: 0.74rem; font-weight: 500; color: var(--text-2);
-            margin-bottom: 0.4rem;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .stat-num {
-            font-size: 1.75rem; font-weight: 600; line-height: 1;
-            letter-spacing: -0.03em; color: var(--text-0);
-            font-variant-numeric: tabular-nums;
-        }
-        .stat-card-critical .stat-num { color: var(--sev-critical); }
-        .stat-card-high .stat-num { color: var(--sev-high); }
-        /* Null ist kein Alarm — siehe updateStats() */
-        .stat-num[data-zero] { color: var(--text-3); }
-        .stat-card-span .stat-num { font-size: 1.75rem; }
-        .stat-card::before { content: none; }
-
-        /* ══ SCHWEREGRAD-VERTEILUNG ══
-           Eine duenne Leiste direkt unter der Statistik statt eines eigenen
-           Bandes mit fuenffarbiger Legende. */
-        .severity-bar-wrap {
-            border: 1px solid var(--border); border-radius: var(--r-3);
-            background: var(--bg-1); padding: 1rem 1.25rem;
-            margin-bottom: 1.5rem;
-        }
-        .severity-bar {
-            display: flex; gap: 2px; height: 6px;
-            border-radius: 999px; overflow: hidden; margin-bottom: 0.85rem;
-        }
-        .severity-bar-seg { height: 100%; transition: opacity 0.2s var(--ease); }
-        .severity-bar-seg:hover { opacity: 0.75; }
-        .severity-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-        .severity-legend-item {
-            display: inline-flex; align-items: center; gap: 7px;
-            font-size: 0.8rem; color: var(--text-2); font-weight: 400;
-        }
-        .severity-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-        .severity-legend-count { color: var(--text-0); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-        /* ══ VERLORENE AUSBILDUNGSZEIT ══
-           Reine Zahlen-Zeile wie die Stats-Grid, kein Chart noetig — die
-           Aussage ist die Hochrechnung selbst, nicht ihre Form. */
-        .lost-time-wrap {
-            border: 1px solid var(--border); border-radius: var(--r-3);
-            background: var(--bg-1); padding: 1rem 1.25rem;
-            margin-bottom: 1.5rem;
-        }
-        .lost-time-head {
-            font-size: 0.8rem; font-weight: 500; color: var(--text-2);
-            margin-bottom: 0.85rem;
-        }
-        .lost-time-rows { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
-        .lost-time-row { display: flex; flex-direction: column; gap: 0.2rem; }
-        .lost-time-val {
-            font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em;
-            color: var(--primary); font-variant-numeric: tabular-nums;
-        }
-        .lost-time-lbl { font-size: 0.74rem; color: var(--text-3); }
-        .lost-time-hint {
-            font-size: 0.74rem; color: var(--text-3); margin-top: 0.85rem;
-            padding-top: 0.85rem; border-top: 1px solid var(--border);
-            line-height: 1.5;
-        }
-
-        /* ══ TOOLBAR ══ */
-        .toolbar {
-            display: flex; justify-content: space-between; align-items: center;
-            gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap;
-        }
-        .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-        .search-box {
-            display: flex; align-items: center; gap: 8px;
-            background: var(--bg-1);
-            border: 1px solid var(--border); border-radius: var(--r-2);
-            padding: 0 11px;
-            transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-        }
-        .search-box:focus-within {
-            border-color: rgba(var(--primary-rgb), 0.45);
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.13);
-        }
-        .search-box svg { flex-shrink: 0; color: var(--text-2); }
-        .search-box input {
-            background: none; border: none; color: var(--text-0);
-            font-family: var(--font-body); font-size: 0.85rem;
-            padding: 8px 2px; outline: none; width: 190px;
-        }
-        .search-box input::placeholder { color: var(--text-2); }
-
-        .filter-select {
-            background: var(--bg-1); border: 1px solid var(--border);
-            border-radius: var(--r-2); color: var(--text-1);
-            padding: 8px 10px; font-family: var(--font-body);
-            font-size: 0.82rem; outline: none; cursor: pointer;
-            transition: border-color 0.2s var(--ease);
-        }
-        .filter-select:hover { border-color: var(--border-strong); }
-        .filter-select:focus { border-color: rgba(var(--primary-rgb), 0.45); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.13); }
-        .filter-select option { background: var(--bg-2); color: var(--text-0); }
-
-        /* ══ ZEITACHSEN-SCHALTER ══
-           Zwei Zustaende, beide dauerhaft sichtbar — ein Dropdown haette die
-           nicht gewaehlte Bedeutung versteckt, und genau der Unterschied
-           zwischen den beiden ist hier die Information. Gleiche Hoehe wie
-           .filter-select, damit die Werkzeugleiste eine Linie behaelt. */
-        .basis-switch {
-            display: inline-flex; align-items: center; gap: 2px;
-            background: var(--bg-1); border: 1px solid var(--border);
-            border-radius: var(--r-2); padding: 3px;
-        }
-        .basis-switch-lbl {
-            font-size: 0.72rem; color: var(--text-2);
-            padding: 0 7px 0 6px; white-space: nowrap;
-        }
-        .basis-seg {
-            appearance: none; background: none; border: 0;
-            font-family: var(--font-body); font-size: 0.8rem; font-weight: 500;
-            color: var(--text-2); padding: 5px 11px;
-            border-radius: calc(var(--r-2) - 3px); cursor: pointer; white-space: nowrap;
-            transition: color 0.2s var(--ease), background 0.2s var(--ease);
-        }
-        .basis-seg:hover { color: var(--text-0); }
-        .basis-seg.is-on { background: var(--bg-2); color: var(--text-0); }
-
-        /* ══════════════════════════════════════════════
-           EINTRAEGE — DATIERTE ZEITLEISTE
-           Die Eintraege sind eine Chronologie, keine lose Kartenliste. Die
-           Linie haengt am Item (nicht an der Punkt-Spalte): `align-self:
-           stretch` dehnt nur auf die Content-Box, die Luecke zwischen zwei
-           Eintraegen bliebe offen.
-           ══════════════════════════════════════════════ */
-        .entries-list { display: flex; flex-direction: column; }
-
-        .entry-card {
-            position: relative;
-            padding: 0 0 1.75rem 2.25rem;
-            animation: cardIn 0.4s var(--ease) both;
-        }
-        @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-        .entry-card:nth-child(1) { animation-delay: 0ms; }
-        .entry-card:nth-child(2) { animation-delay: 45ms; }
-        .entry-card:nth-child(3) { animation-delay: 90ms; }
-        .entry-card:nth-child(4) { animation-delay: 135ms; }
-        .entry-card:nth-child(5) { animation-delay: 180ms; }
-
-        /* Durchgehende Linie: top/bottom 0 am Item, am ersten/letzten Eintrag
-           auf Punktmitte beschnitten, beim Einzeleintrag ganz weg. */
-        .entry-card::before {
-            content: ''; position: absolute;
-            left: 5px; top: 0; bottom: 0; width: 1px;
-            background: rgba(255,255,255,0.13);
-        }
-        .entry-card:first-child::before { top: 13px; }
-        .entry-card:last-child::before { bottom: calc(100% - 13px); }
-        .entry-card:first-child:last-child::before { display: none; }
-
-        /* Der Punkt maskiert die Linie ueber seinen Hintergrund — der muss
-           jedem Flaechenwechsel folgen. */
-        .entry-dot {
-            position: absolute; left: 0; top: 8px;
-            width: 11px; height: 11px; border-radius: 50%;
-            background: var(--bg-0);
-            box-shadow: 0 0 0 3px var(--bg-0);
-        }
-        .entry-dot::after {
-            content: ''; position: absolute; inset: 1px;
-            border-radius: 50%;
-        }
-        .entry-card[data-severity="critical"] .entry-dot::after { background: var(--sev-critical); }
-        .entry-card[data-severity="high"]     .entry-dot::after { background: var(--sev-high); }
-        .entry-card[data-severity="medium"]   .entry-dot::after { background: var(--sev-medium); }
-        /* Die unteren zwei Stufen tragen Form statt Farbe: Ring statt Fuellung. */
-        .entry-card[data-severity="low"]  .entry-dot::after { box-shadow: inset 0 0 0 2px var(--sev-medium); }
-        .entry-card[data-severity="note"] .entry-dot::after { box-shadow: inset 0 0 0 2px var(--text-3); }
-
-        .entry-body {
-            background: var(--bg-1);
-            border: 1px solid var(--border);
-            border-radius: var(--r-3);
-            padding: 1.1rem 1.25rem;
-            transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
-        }
-        .entry-card:hover .entry-body { border-color: var(--border-strong); }
-        .entry-card[data-severity="critical"] .entry-body { border-color: rgba(var(--sev-critical-rgb), 0.2); }
-        .entry-card[data-severity="critical"]:hover .entry-body { border-color: rgba(var(--sev-critical-rgb), 0.35); }
-
-        .entry-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 0.7rem; flex-wrap: wrap; }
-        .entry-header-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .entry-meta { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-        .entry-date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-0); font-weight: 500; font-variant-numeric: tabular-nums; }
-        .entry-time { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
-
-        /* Jede Datumsangabe traegt ihren Namen. Ein nacktes Datum auf der
-           Karte konnte den Vorfall ODER die Niederschrift meinen — dieselbe
-           Zahl, zwei Bedeutungen, nichts unterschied sie. */
-        .entry-stamp-lbl {
-            font-size: 0.64rem; font-weight: 600; letter-spacing: 0.07em;
-            text-transform: uppercase; color: var(--text-2);
-        }
-        .entry-stamp-alt {
-            font-size: 0.74rem; color: var(--text-2);
-            margin: -0.4rem 0 0.7rem; font-variant-numeric: tabular-nums;
-        }
-        /* Sagt voraus, was beim Umschalten des Standards passiert. Bewusst
-           ohne eigene Farbe: das ist eine Fussnote, kein Alarm. */
-        .entry-basis-flag {
-            font-size: 0.66rem; color: var(--text-2);
-            border: 1px solid var(--border-strong); border-radius: var(--r-1);
-            padding: 1px 6px; cursor: help;
-        }
-
-        .status-badge {
-            display: inline-flex; align-items: center; gap: 5px;
-            font-size: 0.72rem; font-weight: 500;
-            color: var(--text-1); padding: 2px 8px; border-radius: var(--r-1);
-            border: 1px solid var(--border);
-            white-space: nowrap;
-        }
-        .status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--status-color); flex-shrink: 0; }
-
-        .entry-severity {
-            display: inline-flex; align-items: center; gap: 5px;
-            font-size: 0.72rem; font-weight: 600;
-            padding: 2px 8px; border-radius: var(--r-1); white-space: nowrap;
-            border: 1px solid transparent;
-        }
-        /* Farbe steht nie allein — der Text daneben sagt dieselbe Stufe. */
-        .sev-critical { background: rgba(var(--sev-critical-rgb), 0.13); color: var(--sev-critical); border-color: rgba(var(--sev-critical-rgb), 0.28); }
-        .sev-high { background: rgba(var(--sev-high-rgb), 0.13); color: var(--sev-high); border-color: rgba(var(--sev-high-rgb), 0.28); }
-        .sev-medium { background: rgba(var(--sev-medium-rgb), 0.13); color: var(--sev-medium); border-color: rgba(var(--sev-medium-rgb), 0.26); }
-        .sev-low { color: var(--sev-medium); border-color: rgba(var(--sev-medium-rgb), 0.3); }
-        .sev-note { color: var(--text-2); border-color: var(--border-strong); }
-
-        .entry-category {
-            display: inline-flex; align-items: center; gap: 6px;
-            font-size: 0.78rem; font-weight: 500;
-            color: var(--text-2);
-            margin-bottom: 0.55rem;
-        }
-        .cat-icon { display: flex; flex-shrink: 0; width: 13px; height: 13px; opacity: 0.85; }
-        .cat-icon svg { width: 100%; height: 100%; display: block; }
-
-        .entry-text { font-size: 0.92rem; line-height: 1.7; color: var(--text-0); white-space: pre-wrap; overflow-wrap: break-word; }
-
-        /* Detailfelder als Inline-Paare statt gerahmtem Raster — ein Kasten
-           fuer ein einziges Schluessel/Wert-Paar war reine Umrandung. */
-        .entry-details {
-            display: flex; flex-wrap: wrap; gap: 6px 22px;
-            margin-top: 0.85rem; padding-top: 0.8rem;
-            border-top: 1px solid var(--border);
-        }
-        .entry-details-row { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
-        .entry-details-row dt { font-size: 0.78rem; color: var(--text-2); white-space: nowrap; }
-        .entry-details-row dd { font-size: 0.82rem; color: var(--text-0); margin: 0; font-weight: 500; overflow-wrap: break-word; }
-
-        .entry-witnesses {
-            display: flex; align-items: center; gap: 7px;
-            margin-top: 0.7rem; font-size: 0.8rem; color: var(--text-2);
-        }
-        .inline-icon { display: flex; flex-shrink: 0; opacity: 0.75; }
-        .btn .inline-icon, .btn svg { flex-shrink: 0; }
-
-        /* Immer sichtbar, nie nur bei :hover — Touch hat kein Hover. */
-        .entry-actions {
-            display: flex; align-items: center; gap: 6px;
-            margin-top: 0.95rem; padding-top: 0.85rem;
-            border-top: 1px solid var(--border);
-        }
-        .entry-actions .btn-danger { margin-left: auto; }
-
-        /* ══ LEERZUSTAND ══ */
-        .empty-state {
-            text-align: center; padding: 4.5rem 2rem; color: var(--text-2);
-            border: 1px dashed var(--border-strong); border-radius: var(--r-3);
-        }
-        .empty-state-icon { display: flex; justify-content: center; margin-bottom: 1.1rem; color: var(--text-3); }
-        .empty-state h3 {
-            font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em;
-            color: var(--text-0); margin-bottom: 0.4rem;
-        }
-        .empty-state p { font-size: 0.87rem; max-width: 30rem; margin: 0 auto; line-height: 1.65; }
-
-        /* ══ SITZUNGS-TIMER ══ */
-        .session-timer {
-            position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 100;
-            background: var(--bg-glass); border: 1px solid var(--border);
-            border-radius: 999px; padding: 6px 13px;
-            font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-2);
-            display: flex; align-items: center; gap: 8px;
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            font-variant-numeric: tabular-nums;
-        }
-        /* Der Punkt zeigt echten Zustand (Sitzung laeuft), deshalb darf er
-           blinken — Deko-Punkte tun das nicht. */
-        .session-dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: var(--sev-medium);
-            animation: timerBlink 2.4s ease-in-out infinite;
-        }
-        @keyframes timerBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-        /* ══ TOAST ══ */
-        .toast {
-            position: fixed; top: 1.25rem; right: 1.25rem; z-index: 9999;
-            background: var(--bg-2); border: 1px solid var(--border-strong);
-            border-radius: var(--r-3); padding: 12px 16px;
-            font-size: 0.85rem; max-width: 360px; color: var(--text-0);
-            display: flex; align-items: center; gap: 10px;
-            box-shadow: var(--shadow-md);
-            transform: translateX(calc(100% + 2rem));
-            transition: transform 0.35s var(--ease);
-        }
-        .toast.show { transform: translateX(0); }
-        .toast-icon { display: flex; flex-shrink: 0; }
-        .toast.tone-success .toast-icon { color: var(--sev-medium); }
-        .toast.tone-error .toast-icon { color: var(--danger); }
-        .toast.tone-warning .toast-icon { color: var(--sev-high); }
-        .toast.tone-info .toast-icon { color: var(--text-1); }
-
-        /* ══ MODALS ══ */
-        .modal-overlay {
-            /* Muss ueber #lockScreen (z-index 1000, deckende Flaeche) liegen.
-               Vorher 900: das Zuruecksetzen-Modal oeffnete sich brav und lag
-               unsichtbar HINTER dem Sperrbildschirm — von aussen sah es aus,
-               als wuerde der Knopf nichts tun. Toasts bleiben mit 9999 darueber. */
-            position: fixed; inset: 0; z-index: 2000;
-            background: rgba(4, 5, 7, 0.7);
-            display: none; align-items: center; justify-content: center;
-            padding: 1rem;
-            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-        }
-        .modal-overlay.active { display: flex; animation: overlayIn 0.2s ease both; }
-        @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
-
-        .modal {
-            background: var(--bg-1);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--r-3);
-            max-width: 560px; width: 100%;
-            max-height: 88dvh; overflow-y: auto;
-            box-shadow: var(--shadow-lg); position: relative;
-            animation: modalIn 0.28s var(--ease) both;
-        }
-        @keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: none; } }
-        .modal::before { content: none; }
-
-        .modal-head {
-            padding: 1.35rem 1.5rem 0;
-            display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-        }
-        .modal-head h2 {
-            font-size: 1rem; font-weight: 600; letter-spacing: -0.015em;
-        }
-        .modal-close {
-            background: none; border: none; color: var(--text-2); cursor: pointer;
-            width: 30px; height: 30px; border-radius: var(--r-2); flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.25rem; line-height: 1;
-            transition: background 0.18s var(--ease), color 0.18s var(--ease);
-        }
-        .modal-close:hover { background: rgba(255,255,255,0.06); color: var(--text-0); }
-
-        .modal-body { padding: 1.25rem 1.5rem 1.5rem; }
-
-        .form-group { margin-bottom: 1rem; }
-        /* Sentence-Case statt Versalien: 10 gesperrte Grossbuchstaben-Labels
-           uebereinander lesen sich als Formular-Rauschen. */
-        .form-label {
-            display: block; font-size: 0.8rem; font-weight: 500;
-            color: var(--text-1); margin-bottom: 6px;
-        }
-        /* line-height ausdruecklich setzen: die intrinsische Zeilenhoehe von
-           <select> und <button> unterscheidet sich, und der Kategorie-Knopf
-           steht direkt neben „Status". Ohne diese Zeile stimmten die Hoehen
-           nur zufaellig ueberein — mit ihr per Konstruktion. */
-        .form-input, .form-textarea, .form-select, .cat-picker-btn {
-            width: 100%; padding: 10px 12px;
-            background: var(--bg-2);
-            border: 1px solid var(--border); border-radius: var(--r-2);
-            color: var(--text-0); font-family: var(--font-body);
-            font-size: 0.88rem; line-height: 1.3; outline: none;
-            transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-        }
-        .form-input::placeholder, .form-textarea::placeholder { color: var(--text-3); }
-        .form-input:focus, .form-textarea:focus, .form-select:focus {
-            border-color: rgba(var(--primary-rgb), 0.45);
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.14);
-        }
-        .form-textarea { resize: vertical; min-height: 130px; line-height: 1.65; }
-        .form-select { cursor: pointer; }
-        .form-select option { background: var(--bg-2); }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .form-row--wide-first { grid-template-columns: 1.7fr 1fr; }
-        /* Native Selects kuerzen ihren Text hart ab — min-width:0 laesst die
-           Grid-Spalte ueberhaupt erst schrumpfen statt zu ueberlaufen. */
-        .form-row .form-group { min-width: 0; }
-
-        /* ══ ZEITBEZUG-WAEHLER ══
-           Zwei Zeilen, nicht zwei Karten. Vorher trug jede Karte Radio, Name,
-           Standard-Marke, Wert UND zwei Zeilen Erklaerung — zusammen der mit
-           Abstand schwerste Block im Formular, direkt ueber Feldern, die aus
-           Beschriftung und Eingabe bestehen. Jetzt ist es eine Auswahlliste im
-           Rhythmus des restlichen Formulars; die Erklaerung steht einmal
-           darunter und bezieht sich nur auf die gewaehlte Achse.
-
-           Die Zeilen sind `display: contents`, damit Name, Wert und Marke ueber
-           BEIDE Zeilen hinweg in denselben Spalten stehen. Ein eigenes Grid je
-           Zeile kann das nicht — die Spalten waeren pro Zeile anders breit.
-           Der Preis: eine Zeile hat keine eigene Flaeche, also traegt die
-           Auswahl Schriftfarbe und -gewicht statt eines Hintergrunds. Im
-           Clean-SaaS-Look ist das ohnehin das ruhigere Mittel.
-
-           Die Datumsfelder stehen bewusst NICHT im <label> des Radios: sonst
-           wechselte jeder Klick ins Datumsfeld die Auswahl, und der
-           Vorfallszeitpunkt muss auch dann eintragbar bleiben, wenn die
-           Erfassung fuehrt. */
-        .basis-pick {
-            display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content;
-            align-items: center; gap: 8px 12px;
-            border: 1px solid var(--border); border-radius: var(--r-3);
-            background: var(--bg-1); padding: 10px 12px;
-        }
-        .basis-row { display: contents; }
-        .basis-row-lead {
-            display: flex; align-items: center; gap: 8px;
-            cursor: pointer; min-height: 30px;
-        }
-        .basis-row-lead input {
-            accent-color: var(--primary); width: 15px; height: 15px;
-            flex-shrink: 0; cursor: pointer;
-        }
-        .basis-row-name {
-            font-size: 0.82rem; color: var(--text-2); white-space: nowrap;
-            transition: color 0.2s var(--ease);
-        }
-        .basis-row.is-on .basis-row-name { color: var(--text-0); font-weight: 500; }
-        .basis-row-std {
-            font-size: 0.61rem; font-weight: 600; letter-spacing: 0.06em;
-            text-transform: uppercase; color: var(--text-2);
-            border: 1px solid var(--border-strong); border-radius: var(--r-1);
-            padding: 1px 5px; white-space: nowrap; justify-self: end;
-        }
-        /* Ohne Marke bleibt die dritte Spalte leer — das ist gewollt, sonst
-           springen die Zeilen, sobald der Standard umgestellt wird. */
-        .basis-row-std[hidden] { display: none; }
-        .basis-row-val {
-            font-family: var(--font-mono); font-size: 0.8rem;
-            color: var(--text-1); font-variant-numeric: tabular-nums;
-        }
-        /* Solange kein Zeitstempel existiert, steht dort ein Satz und keine
-           Zahl — Mono liesse ihn wie einen Wert aussehen. */
-        .basis-row-val.is-pending {
-            font-family: var(--font-body); font-size: 0.74rem; color: var(--text-2);
-        }
-        .basis-row-fields { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
-        .basis-row-fields .form-input { padding: 0.42rem 0.6rem; font-size: 0.82rem; }
-        .basis-help { font-size: 0.72rem; color: var(--text-2); margin-top: 9px; line-height: 1.5; }
-        .field-note { font-size: 0.7rem; color: var(--text-2); margin-top: 5px; line-height: 1.45; }
-
-        /* ══ KATEGORIE-WAEHLER ══
-           Eigene Listbox statt <select>: eine native Auswahlliste kann weder
-           Fundhilfe noch Gruppen noch Suche zeigen, und bei ~40 Kategorien ist
-           genau das der Unterschied zwischen „passt ungefaehr" und „passt". */
-        .cat-picker { position: relative; }
-        /* Rahmen, Polsterung und Schrift erbt der Knopf aus der
-           .form-input/.form-select-Regel oben — hier nur, was ihn zum
-           Kombinationsfeld macht. */
-        .cat-picker-btn {
-            display: flex; align-items: center; gap: 9px;
-            text-align: left; cursor: pointer;
-        }
-        .cat-picker-btn:hover { border-color: var(--border-strong); }
-        .cat-picker-btn:focus-visible,
-        .cat-picker-btn[aria-expanded="true"] {
-            outline: none; border-color: rgba(var(--primary-rgb), 0.45);
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.14);
-        }
-        .cat-picker-ico { width: 16px; height: 16px; flex-shrink: 0; color: var(--text-2); }
-        .cat-picker-ico svg { width: 100%; height: 100%; display: block; }
-        .cat-picker-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .cat-picker-caret { width: 15px; height: 15px; flex-shrink: 0; color: var(--text-3); }
-
-        .cat-picker-panel {
-            /* Breiter als die Kategorie-Spalte: in deren ~230px bricht jeder
-               zweite Hinweis um, und genau der Hinweis ist der Grund, warum es
-               den Waehler gibt. max-width haelt ihn im Modal. */
-            position: absolute; top: calc(100% + 5px); left: 0; z-index: 60;
-            width: max(100%, 340px); max-width: calc(100vw - 2.5rem);
-            background: var(--bg-2); border: 1px solid var(--border-strong);
-            border-radius: var(--r-3); box-shadow: var(--shadow-lg);
-            display: flex; flex-direction: column; overflow: hidden;
-            /* Genug, um mehrere Gruppen zu sehen, wenig genug, dass der
-               Speichern-Knopf darunter nicht verdeckt wird. */
-            max-height: min(52vh, 380px);
-            animation: catPanelIn 0.16s var(--ease) both;
-        }
-        @keyframes catPanelIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-        .cat-picker-panel[hidden] { display: none; }
-
-        .cat-picker-search {
-            display: flex; align-items: center; gap: 8px; flex-shrink: 0;
-            padding: 9px 11px; border-bottom: 1px solid var(--border);
-        }
-        .cat-picker-search svg { width: 15px; height: 15px; color: var(--text-3); flex-shrink: 0; }
-        .cat-picker-search input {
-            flex: 1 1 auto; min-width: 0; background: none; border: none; outline: none;
-            color: var(--text-0); font-family: var(--font-body); font-size: 0.85rem;
-        }
-        .cat-picker-search input::placeholder { color: var(--text-3); }
-
-        .cat-picker-list { overflow-y: auto; padding: 5px 0; flex: 1 1 auto; }
-        .cat-picker-group {
-            font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em;
-            text-transform: uppercase; color: var(--text-3);
-            padding: 9px 12px 4px;
-        }
-        .cat-picker-opt {
-            display: flex; align-items: flex-start; gap: 9px;
-            padding: 7px 12px; cursor: pointer;
-            transition: background 0.15s var(--ease);
-        }
-        .cat-picker-opt:hover, .cat-picker-opt.is-cursor { background: var(--bg-3); }
-        .cat-picker-opt.is-on .cat-picker-opt-name { color: var(--primary); font-weight: 500; }
-        .cat-picker-opt-ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--text-3); margin-top: 2px; }
-        .cat-picker-opt-ico svg { width: 100%; height: 100%; display: block; }
-        .cat-picker-opt-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
-        .cat-picker-opt-name { font-size: 0.83rem; color: var(--text-0); line-height: 1.35; }
-        .cat-picker-opt-hint { font-size: 0.71rem; color: var(--text-2); line-height: 1.4; }
-        /* Nicht per :hover einblenden — auf Touch gaebe es die beiden
-           Aktionen dann gar nicht (CLAUDE.md, Touch-Regel). */
-        .cat-picker-opt-acts { display: flex; gap: 2px; flex-shrink: 0; }
-        .cat-picker-act {
-            width: 26px; height: 26px; display: grid; place-items: center;
-            background: none; border: none; border-radius: var(--r-1); cursor: pointer;
-            color: var(--text-3); opacity: 0.65; transition: all 0.2s var(--ease);
-        }
-        .cat-picker-act:hover, .cat-picker-act:focus-visible { opacity: 1; background: var(--bg-1); color: var(--text-0); outline: none; }
-        .cat-picker-act svg { width: 13px; height: 13px; display: block; }
-
-        .cat-picker-empty { padding: 18px 14px; }
-        .cat-picker-empty p { font-size: 0.83rem; color: var(--text-1); line-height: 1.5; }
-        .cat-picker-empty-sub { font-size: 0.74rem !important; color: var(--text-2) !important; margin-top: 5px; }
-
-        .cat-picker-create {
-            display: flex; align-items: center; gap: 8px; flex-shrink: 0;
-            width: 100%; padding: 10px 12px; cursor: pointer; text-align: left;
-            background: var(--bg-1); border: none; border-top: 1px solid var(--border);
-            color: var(--primary); font-family: var(--font-body); font-size: 0.81rem; font-weight: 500;
-            transition: background 0.15s var(--ease);
-        }
-        .cat-picker-create:hover, .cat-picker-create:focus-visible { background: var(--bg-3); outline: none; }
-        .cat-picker-create svg { width: 14px; height: 14px; flex-shrink: 0; }
-        .cat-picker-create-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-        /* Modal AUS einem Modal — muss ueber dessen 2000 liegen. */
-        .modal-overlay--stacked { z-index: 100000; }
-        .modal--narrow { max-width: 420px; }
-        .category-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-bottom: 0; }
-        .category-fields:empty { display: none; }
-        .category-fields .form-group { margin-bottom: 0.85rem; }
-
-        .modal-footer {
-            display: flex; justify-content: flex-end; gap: 8px; margin-top: 1.5rem;
-            padding-top: 1.15rem; border-top: 1px solid var(--border);
-        }
-
-        .severity-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-        .severity-pill {
-            padding: 7px 13px; border-radius: var(--r-2);
-            border: 1px solid var(--border); background: transparent;
-            color: var(--text-2); font-size: 0.8rem; font-weight: 500;
-            cursor: pointer; font-family: var(--font-body);
-            transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
-        }
-        .severity-pill:hover { border-color: var(--border-strong); color: var(--text-1); }
-        .severity-pill[data-sev="critical"].active { background: rgba(var(--sev-critical-rgb),0.13); border-color: rgba(var(--sev-critical-rgb),0.4); color: var(--sev-critical); }
-        .severity-pill[data-sev="high"].active { background: rgba(var(--sev-high-rgb),0.13); border-color: rgba(var(--sev-high-rgb),0.4); color: var(--sev-high); }
-        .severity-pill[data-sev="medium"].active { background: rgba(var(--sev-medium-rgb),0.13); border-color: rgba(var(--sev-medium-rgb),0.4); color: var(--sev-medium); }
-        .severity-pill[data-sev="low"].active { border-color: rgba(var(--sev-medium-rgb),0.45); color: var(--sev-medium); }
-        .severity-pill[data-sev="note"].active { background: rgba(255,255,255,0.06); border-color: var(--border-strong); color: var(--text-0); }
-
-        .export-preview {
-            background: var(--bg-0); border: 1px solid var(--border);
-            border-radius: var(--r-2); padding: 1.15rem;
-            max-height: 50vh; overflow-y: auto;
-            font-family: var(--font-mono); font-size: 0.74rem;
-            line-height: 1.75; white-space: pre-wrap; color: var(--text-1);
-        }
-
-        /* ══ TRESOR-MENUE ══ */
-        .vault-menu-wrap { position: relative; }
-        .vault-menu {
-            display: none; position: absolute; top: calc(100% + 8px); right: 0;
-            min-width: 220px; background: var(--bg-2);
-            border: 1px solid var(--border-strong); border-radius: var(--r-3);
-            box-shadow: var(--shadow-lg); padding: 5px; z-index: 200;
-            animation: modalIn 0.16s var(--ease) both;
-        }
-        .vault-menu.open { display: block; }
-        .vault-menu-item {
-            display: flex; align-items: center; gap: 9px; width: 100%;
-            padding: 8px 10px; border: none; background: none; color: var(--text-1);
-            font-family: var(--font-body); font-size: 0.83rem; font-weight: 500;
-            border-radius: var(--r-2); cursor: pointer; text-align: left;
-            transition: background 0.15s var(--ease), color 0.15s var(--ease);
-        }
-        .vault-menu-item:hover { background: rgba(255,255,255,0.06); color: var(--text-0); }
-        .vault-menu-item svg { flex-shrink: 0; opacity: 0.7; }
-        .vault-menu-item span:first-of-type { flex: 1; }
-        /* Zustand der Cloud-Freigabe direkt im Menue — sonst muesste man das
-           Modal oeffnen, nur um zu sehen, ob sie an ist. */
-        .vault-menu-state {
-            font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
-            letter-spacing: 0.04em; text-transform: uppercase;
-            padding: 2px 6px; border-radius: 5px; flex-shrink: 0;
-            color: var(--text-2); background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
-        }
-        /* Bewusst der Akzent und kein Gruen: die Severity-Palette dieser Seite ist
-           auf zwei Status-Farben + Neutral begrenzt (validiert), ein dritter
-           Status-Ton wuerde genau diese Trennschaerfe wieder aufweichen. */
-        .vault-menu-state.is-on {
-            color: var(--primary); background: rgba(var(--primary-rgb), 0.13);
-            border-color: rgba(var(--primary-rgb), 0.32);
-        }
-
-        /* ══ CLOUD-FREIGABE-MODAL ══ */
-        .vc-lead { color: var(--text-1); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.1rem; }
-        .vc-facts { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: 10px; }
-        .vc-facts li {
-            display: flex; gap: 10px; align-items: flex-start;
-            font-size: 0.84rem; line-height: 1.6; color: var(--text-2);
-        }
-        .vc-facts li svg { flex-shrink: 0; margin-top: 2px; opacity: 0.75; }
-        .vc-note {
-            font-size: 0.8rem; line-height: 1.6; color: var(--text-2);
-            background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-            border-left: 2px solid var(--text-2);
-            border-radius: 0 var(--r-2) var(--r-2) 0; padding: 10px 12px; margin-bottom: 1.1rem;
-        }
-        /* Der Hinweis zum Aufheben gilt nur, wenn die Freigabe gerade AN ist. */
-        .vc-note--off { display: none; }
-        #vaultCloudModal.is-on .vc-note--off { display: block; }
-
-        /* Die eine Einschraenkung der Freigabe — bewusst aus der neutralen
-           Faktenliste herausgehoben. Amber, nicht Rot: es ist kein Fehler,
-           sondern etwas, das man vorher wissen muss. */
-        .vc-alert {
-            display: flex; gap: 11px; align-items: flex-start;
-            padding: 13px 14px; margin-bottom: 1.1rem;
-            background: rgba(232, 145, 47, 0.06);
-            border: 1px solid rgba(232, 145, 47, 0.22);
-            border-left: 2px solid var(--sev-high);
-            border-radius: 0 var(--r-2) var(--r-2) 0;
-        }
-        .vc-alert-ico { flex-shrink: 0; display: flex; color: var(--sev-high); margin-top: 1px; }
-        .vc-alert-ico svg { width: 17px; height: 17px; }
-        .vc-alert-body { min-width: 0; }
-        .vc-alert-title {
-            font-size: 0.85rem; font-weight: 600; color: var(--text-0);
-            margin: 0 0 5px; letter-spacing: -0.01em;
-        }
-        .vc-alert-text { font-size: 0.8rem; line-height: 1.6; color: var(--text-1); margin: 0 0 6px; }
-        .vc-alert-text:last-of-type { margin-bottom: 10px; }
-        .vc-alert-btn { border-color: rgba(232, 145, 47, 0.32); }
-        .vc-alert-btn:hover { border-color: var(--sev-high); color: var(--text-0); }
-
-        /* Dauerhafte Erinnerung im Tresor-Menue, solange die Freigabe laeuft. */
-        .vault-menu-hint {
-            margin: 0; padding: 2px 12px 9px 34px;
-            font-size: 0.66rem; line-height: 1.45; color: var(--text-2);
-        }
-        .vault-menu-hint[hidden] { display: none; }
-
-        /* ══ KI-BRIEFKASTEN ══
-           Die Leiste ist eine Aufforderung, keine Warnung: Akzent nur als Randlinie,
-           derselbe Kasten wie die verlorene Ausbildungszeit darunter. */
-        .ki-inbox {
-            display: flex; align-items: center; gap: 12px;
-            border: 1px solid var(--border); border-left: 2px solid var(--primary);
-            border-radius: 0 var(--r-3) var(--r-3) 0;
-            background: var(--bg-1); padding: 0.75rem 1rem; margin-bottom: 1.5rem;
-        }
-        .ki-inbox[hidden] { display: none; }
-
-        /* Verbinden-Hinweis: derselbe Kasten wie die Inbox-Leiste, damit beide
-           als EIN Ort lesen (erst „verbinden", spaeter „Entwuerfe warten"). */
-        .ki-connect {
-            display: flex; align-items: center; gap: 14px;
-            border: 1px solid var(--border); border-left: 2px solid var(--primary);
-            border-radius: 0 var(--r-3) var(--r-3) 0;
-            background: var(--bg-1); padding: 0.85rem 0.75rem 0.85rem 1rem; margin-bottom: 1.5rem;
-        }
-        .ki-connect[hidden] { display: none; }
-        .ki-connect-text { flex: 1; min-width: 0; }
-        .ki-connect-title { font-size: 0.88rem; font-weight: 600; color: var(--text-0); margin: 0 0 2px; letter-spacing: -0.01em; }
-        .ki-connect-sub { font-size: 0.8rem; line-height: 1.5; color: var(--text-2); margin: 0; }
-        .ki-connect-sub--nachher { display: none; color: var(--text-1); }
-        .ki-connect.is-done .ki-connect-sub--vorher { display: none; }
-        .ki-connect.is-done .ki-connect-sub--nachher { display: block; }
-        .ki-connect-x {
-            flex-shrink: 0; display: flex; padding: 6px; border: 0; border-radius: var(--r-2);
-            background: none; color: var(--text-2); cursor: pointer;
-            transition: color 0.2s ease, background-color 0.2s ease;
-        }
-        .ki-connect-x svg { width: 15px; height: 15px; }
-        .ki-connect-x:hover { color: var(--text-0); background: rgba(var(--primary-rgb), 0.08); }
-
-        /* Kopier-Knopf: beide Beschriftungen liegen im SELBEN Rasterfeld, die
-           Breite richtet sich nach der laengeren — so springt nichts, wenn
-           „Kopiert" erscheint. Wechsel per Deckkraft + leichter Unschaerfe. */
-        .ki-copy { display: inline-grid; flex-shrink: 0; transition: transform 160ms ease-out; }
-        .ki-copy:active { transform: scale(0.97); }
-        .ki-copy-face {
-            grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-            transition: opacity 200ms ease, filter 200ms ease;
-        }
-        .ki-copy-face--ok { opacity: 0; filter: blur(2px); }
-        .ki-copy.is-copied .ki-copy-face--an { opacity: 0; filter: blur(2px); }
-        .ki-copy.is-copied .ki-copy-face--ok { opacity: 1; filter: none; }
-        @media (prefers-reduced-motion: reduce) {
-            .ki-copy-face { transition: opacity 120ms ease; filter: none !important; }
-            .ki-copy:active { transform: none; }
-        }
-        .ki-copy-row { margin: 0.2rem 0 0.5rem; }
-        .ki-copy-row .ki-copy { width: 100%; }
-        /* Zwei Klassen, weil .ki-small (margin: 0) weiter unten steht und
-           sonst bei gleicher Spezifitaet gewinnt. */
-        .ki-small.ki-copy-hint { margin-bottom: 0.9rem; }
-        .vc-note a { color: var(--text-0); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
-        .ki-self { margin-bottom: 1rem; font-size: 0.82rem; }
-        .ki-self summary { cursor: pointer; color: var(--text-2); margin-bottom: 0.7rem; }
-        .ki-self[open] summary { color: var(--text-1); }
-        .ki-inbox-ico { display: flex; color: var(--primary); flex-shrink: 0; }
-        .ki-inbox-text { flex: 1; min-width: 0; font-size: 0.86rem; color: var(--text-0); }
-        .entry-ai {
-            margin-left: 8px; padding: 1px 7px; border-radius: 999px;
-            font-size: 0.68rem; font-weight: 500; color: var(--text-2);
-            border: 1px solid var(--border);
-        }
-        .ki-sub { font-size: 0.8rem; font-weight: 600; color: var(--text-0); margin: 0 0 6px; }
-        .ki-small { font-size: 0.78rem; line-height: 1.55; color: var(--text-2); margin: 0; }
-        .ki-url {
-            display: flex; align-items: center; gap: 8px; margin-bottom: 0.9rem;
-            background: var(--bg-0); border: 1px solid var(--border); border-radius: var(--r-2);
-            padding: 6px 6px 6px 12px;
-        }
-        .ki-url code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 0.82rem; color: var(--text-0); }
-        .ki-steps { margin: 0 0 0.6rem; padding-left: 1.1rem; display: grid; gap: 8px; }
-        .ki-steps li { font-size: 0.82rem; line-height: 1.6; color: var(--text-1); }
-        .ki-steps b { color: var(--text-0); font-weight: 600; }
-        .ki-steps code { font-size: 0.76rem; overflow-wrap: anywhere; color: var(--text-0); }
-        .ki-conn { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 6px; }
-        .ki-conn li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.84rem; color: var(--text-0); }
-        .ki-conn small { color: var(--text-2); }
-        .ki-paste-row {
-            display: flex; gap: 14px; align-items: flex-start; justify-content: space-between;
-            margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--border);
-        }
-        .ki-paste-actions { display: flex; gap: 6px; flex-shrink: 0; }
-        .ki-paste { font-family: var(--font-mono, monospace); font-size: 0.8rem; min-height: 180px; }
-        .ki-list { list-style: none; margin: 0 0 0.9rem; padding: 0; display: grid; gap: 10px; }
-        .ki-item { border: 1px solid var(--border); border-radius: var(--r-3); padding: 12px 14px; background: var(--bg-1); }
-        .ki-item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .ki-item-head .entry-category { margin-bottom: 0; }
-        .ki-item-meta { font-size: 0.74rem; color: var(--text-3); margin: 6px 0; }
-        .ki-item-text { font-size: 0.85rem; line-height: 1.6; color: var(--text-1); margin: 0 0 10px; white-space: pre-line; }
-        .ki-item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-        .ki-item--kaputt .ki-item-text { color: var(--text-2); }
-        .ki-form {
-            margin-bottom: 1.1rem; padding: 10px 12px;
-            border: 1px solid var(--border); border-left: 2px solid var(--primary);
-            border-radius: 0 var(--r-2) var(--r-2) 0; background: rgba(var(--primary-rgb), 0.04);
-        }
-        .ki-form[hidden] { display: none; }
-        .ki-form-lead { font-size: 0.8rem; line-height: 1.6; color: var(--text-1); margin: 0; }
-        .ki-form-warn { font-size: 0.8rem; color: var(--sev-high); margin: 6px 0 0; }
-        .ki-form-orig { margin-top: 8px; font-size: 0.8rem; }
-        .ki-form-orig summary { cursor: pointer; color: var(--text-2); }
-        .ki-form-orig p { white-space: pre-line; color: var(--text-1); line-height: 1.6; margin: 6px 0 2px; }
-        .ki-form-orig small { color: var(--text-3); }
-        @media (max-width: 560px) {
-            .ki-paste-row { flex-direction: column; }
-            .ki-inbox { flex-wrap: wrap; }
-            /* Handy: Text oben ueber die ganze Breite, Knopf darunter, das
-               Kreuz bleibt oben rechts statt eine eigene Zeile zu fressen. */
-            .ki-connect { flex-wrap: wrap; position: relative; padding-right: 1rem; }
-            .ki-connect-text { flex-basis: calc(100% - 40px); padding-right: 28px; }
-            .ki-connect .ki-copy { width: 100%; }
-            .ki-connect-x { position: absolute; top: 8px; right: 6px; }
-        }
-
-        /* ══ BEWEISMITTEL ══ */
-        .form-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-        .form-label-row .form-label { margin-bottom: 0; }
-        /* ══ BEWEISMITTEL — Ablage-Zone ══
-           Die Zone ist die einzige Stelle zum Hinzufuegen und traegt deshalb
-           die Erklaerung mit, statt sie in ein Label auszulagern. */
-        .attach-drop {
-            display: flex; flex-direction: column; align-items: center; gap: 5px;
-            padding: 18px 16px; margin-top: 8px; cursor: pointer;
-            border: 1px dashed var(--border-strong); border-radius: var(--r-3);
-            background: rgba(255,255,255,0.012); text-align: center;
-            transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
-        }
-        .attach-drop:hover, .attach-drop:focus-visible { border-color: rgba(var(--primary-rgb), 0.5); background: rgba(var(--primary-rgb), 0.04); }
-        .attach-drop.is-over { border-color: var(--primary); background: rgba(var(--primary-rgb), 0.08); border-style: solid; }
-        .attach-drop-ico { width: 20px; height: 20px; color: var(--text-2); }
-        .attach-drop.is-over .attach-drop-ico { color: var(--primary); }
-        .attach-drop-main { font-size: 0.83rem; font-weight: 500; color: var(--text-1); }
-        .attach-drop-sub { font-size: 0.72rem; color: var(--text-2); line-height: 1.45; max-width: 34ch; }
-
-        /* Liste statt Kachelraster: Seit auch PDFs und Schreiben abgelegt
-           werden koennen, traegt der Dateiname die Information — bei einem
-           Raster aus Quadraten waere er abgeschnitten oder unsichtbar. */
-        .attach-thumbs { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
-        .attach-tile {
-            display: flex; align-items: center; gap: 10px; padding: 7px 8px;
-            border: 1px solid var(--border); border-radius: var(--r-2);
-            background: rgba(255,255,255,0.015);
-        }
-        .attach-tile.is-pending { opacity: 0.6; }
-        .attach-tile-face {
-            flex: 0 0 auto; width: 34px; height: 34px; border-radius: var(--r-1);
-            overflow: hidden; background: var(--bg-2);
-            display: flex; align-items: center; justify-content: center;
-        }
-        .attach-tile-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .attach-tile-ico { display: flex; color: var(--text-2); }
-        .attach-tile-ico svg { width: 17px; height: 17px; }
-        .attach-tile[data-kind="pdf"] .attach-tile-ico { color: var(--sev-critical); }
-        .attach-tile-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-        .attach-tile-name {
-            font-size: 0.78rem; color: var(--text-0);
-            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-        }
-        .attach-tile-size { font-size: 0.68rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
-        .attach-tile-remove {
-            flex: 0 0 auto; width: 30px; height: 30px; border-radius: var(--r-1);
-            border: none; background: transparent; color: var(--text-2); cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            transition: color 0.18s var(--ease), background 0.18s var(--ease);
-        }
-        .attach-tile-remove svg { width: 14px; height: 14px; }
-        .attach-tile-remove:hover { color: var(--danger); background: rgba(var(--danger-rgb), 0.1); }
-        /* Am Finger ist ein 30er-Ziel zu klein — und das Entfernen eines
-           Beweismittels ist nichts, was man aus Versehen daneben tippen soll. */
-        @media (hover: none) {
-            .attach-tile-remove { width: 44px; height: 44px; }
-            .attach-tile-remove svg { width: 16px; height: 16px; }
-        }
-        .attach-tile-spin {
-            width: 15px; height: 15px; border-radius: 50%;
-            border: 1.5px solid var(--border-strong); border-top-color: var(--primary);
-            animation: attachSpin 0.7s linear infinite;
-        }
-        @keyframes attachSpin { to { transform: rotate(360deg); } }
-        @media (prefers-reduced-motion: reduce) { .attach-tile-spin { animation-duration: 2.4s; } }
-
-        /* ══ BEWEISMITTEL — Streifen an der Eintragskarte ══ */
-        .entry-attach-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.8rem; }
-        .entry-attach-chip {
-            display: inline-flex; align-items: center; gap: 6px; max-width: 190px;
-            padding: 3px 9px 3px 3px; cursor: pointer;
-            border: 1px solid var(--border); border-radius: 999px;
-            background: rgba(255,255,255,0.02); color: var(--text-1);
-            font-family: var(--font-body); font-size: 0.7rem;
-            transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
-        }
-        .entry-attach-chip:hover { border-color: var(--border-strong); color: var(--text-0); }
-        .entry-attach-chip img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; display: block; }
-        .entry-attach-ico { display: flex; width: 20px; height: 20px; align-items: center; justify-content: center; color: var(--text-2); }
-        .entry-attach-ico svg { width: 13px; height: 13px; }
-        .entry-attach-chip[data-kind="pdf"] .entry-attach-ico { color: var(--sev-critical); }
-        .entry-attach-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-        /* ══ BEWEISMITTEL — Betrachter ══ */
-        .attachment-viewer-modal { max-width: 860px; }
-        .viewer-body { min-height: 120px; display: flex; align-items: center; justify-content: center; }
-        .viewer-image { max-width: 100%; max-height: 70vh; border-radius: var(--r-3); display: block; }
-        .viewer-pdf { width: 100%; height: 70vh; border: 1px solid var(--border); border-radius: var(--r-3); background: var(--bg-2); }
-        .viewer-media { width: 100%; max-height: 70vh; border-radius: var(--r-3); }
-        .viewer-status { font-size: 0.8rem; color: var(--text-2); text-align: center; line-height: 1.6; padding: 12px; }
-        /* Der Ausweg fuer Geraete ohne eingebetteten PDF-Betrachter. Steht
-           auch dann da, wo die Einbettung klappt — aeltere Browser melden
-           navigator.pdfViewerEnabled gar nicht, und ein leeres Rechteck ohne
-           sichtbaren Ausweg ist der schlechteste aller Zustaende. */
-        .viewer-pdf-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
-        .viewer-open-tab {
-            display: inline-flex; align-items: center; gap: 7px;
-            margin-top: 4px; padding: 8px 14px;
-            border: 1px solid var(--border); border-radius: var(--r-2);
-            background: transparent; color: var(--text-1);
-            font-family: var(--font-body); font-size: 0.82rem; font-weight: 500;
-            text-decoration: none; white-space: nowrap;
-            transition: all 0.2s var(--ease);
-        }
-        .viewer-open-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
-        .viewer-open-tab:hover { border-color: rgba(var(--primary-rgb), 0.5); color: var(--primary); }
-        .viewer-open-tab:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2); }
-        /* ── Chronik-Prüfung ─────────────────────────────────────────
-           Zwei Zustände plus ein Neutral, nicht mehr: „Kette intakt" und
-           „Kette hat einen Befund" sind das Einzige, was hier binär ist.
-           Die Schwere der Befunde trägt deshalb FORM (gefüllter Punkt =
-           schwer, Ring = erklärbar), nicht eine dritte und vierte Farbe —
-           eine fünfstufige Farbrampe bestünde die ΔE-Prüfung ohnehin nicht. */
-        .journal-modal { max-width: 560px; }
-        .journal-verdict { display: flex; gap: 12px; align-items: flex-start;
-            padding: 14px 16px; border-radius: var(--r-3); border: 1px solid var(--border);
-            background: var(--bg-2); margin-bottom: 1rem; }
-        .journal-verdict > svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
-        .journal-verdict.is-ok { border-color: rgba(16,185,129,0.3); }
-        .journal-verdict.is-ok > svg { color: #10b981; }
-        .journal-verdict.is-broken { border-color: rgba(var(--sev-critical-rgb), 0.35); }
-        .journal-verdict.is-broken > svg { color: var(--sev-critical); }
-        .journal-verdict.is-empty > svg { color: var(--text-2); }
-        .journal-verdict-lead { margin: 0 0 4px; font-size: 0.86rem; font-weight: 600; color: var(--text-0); line-height: 1.4; }
-        .journal-verdict-body { margin: 0; font-size: 0.78rem; color: var(--text-2); line-height: 1.6; }
-
-        .journal-head-box { margin: 0 0 1rem; padding: 11px 13px; background: var(--bg-2);
-            border: 1px solid var(--border); border-radius: var(--r-2); }
-        .journal-head-label { display: block; font-size: 0.7rem; text-transform: uppercase;
-            letter-spacing: 0.06em; color: var(--text-2); margin-bottom: 5px; }
-        .journal-head-value { font-family: var(--font-mono); font-size: 0.86rem; color: var(--text-0);
-            word-break: break-all; line-height: 1.5; }
-
-        .journal-findings { list-style: none; margin: 0 0 1rem; padding: 0;
-            border: 1px solid var(--border); border-radius: var(--r-3); overflow: hidden; }
-        .journal-finding { display: flex; gap: 11px; align-items: flex-start; padding: 11px 14px;
-            border-bottom: 1px solid var(--border); font-size: 0.78rem; line-height: 1.6; color: var(--text-1); }
-        .journal-finding:last-child { border-bottom: none; }
-        /* Gefüllt = die Kette selbst ist verletzt. Ring = auffällig, aber mit
-           einer harmlosen Erklärung (Import, Zusammenführung). */
-        .journal-mark { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
-        .journal-mark.is-hard { background: var(--sev-critical); }
-        .journal-mark.is-soft { border: 1.5px solid var(--text-2); }
-        .journal-finding-count { font-family: var(--font-mono); color: var(--text-2); }
-
-        .journal-honest { padding: 13px 15px; background: var(--bg-1);
-            border: 1px solid var(--border); border-radius: var(--r-3); }
-        .journal-honest-lead { margin: 0 0 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-1); }
-        .journal-honest-body { margin: 0 0 8px; font-size: 0.76rem; color: var(--text-2); line-height: 1.65; }
-        .journal-honest-body:last-child { margin-bottom: 0; }
-
-        /* ── Google-Drive-Sicherung ──────────────────────────────────
-           Das Versprechen steht oben und traegt die einzige Farbe im
-           Dialog. Alles darunter bleibt bewusst grau: der Nutzer soll die
-           Aussage lesen, nicht die Knoepfe zaehlen. */
-        .drive-modal { max-width: 600px; }
-        .drive-promise { display: flex; gap: 11px; padding: 13px 15px; margin-bottom: 1.1rem;
-            background: rgba(var(--primary-rgb), 0.05); border: 1px solid rgba(var(--primary-rgb), 0.18);
-            border-radius: var(--r-3); }
-        .drive-promise > svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; color: var(--primary); }
-        .drive-promise-lead { margin: 0 0 5px; font-size: 0.84rem; font-weight: 600; color: var(--text-0); line-height: 1.4; }
-        .drive-promise-body { margin: 0; font-size: 0.76rem; color: var(--text-2); line-height: 1.6; }
-        .drive-note { font-size: 0.76rem; color: var(--text-2); line-height: 1.6; margin: 0.85rem 0 0; }
-        .drive-mono { font-family: var(--font-mono); font-size: 0.95em; }
-        .drive-origin { margin: 0.5rem 0 0; padding: 8px 11px; background: var(--bg-2);
-            border: 1px solid var(--border); border-radius: var(--r-2);
-            font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-1);
-            overflow-wrap: anywhere; user-select: all; }
-        .drive-origin-copy { margin-top: 8px; }
-        .drive-origin-copy svg { width: 14px; height: 14px; }
-        .drive-cta { display: inline-flex; align-items: center; gap: 8px; }
-        .drive-action { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-        .drive-last { font-size: 0.76rem; color: var(--text-2); }
-        .drive-last.is-stale { color: var(--warn, var(--text-2)); }
-        .drive-progress { margin-top: 14px; }
-        .drive-progress-track { height: 4px; border-radius: 2px; background: var(--bg-2); overflow: hidden; }
-        .drive-progress-bar { height: 100%; width: 0; background: var(--primary); transition: width 0.25s var(--ease); }
-        .drive-progress-label { display: block; margin-top: 6px; font-size: 0.72rem; color: var(--text-2);
-            font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-        .drive-list-head { margin: 1.5rem 0 0.6rem; font-size: 0.74rem; font-weight: 600; color: var(--text-2); }
-        .drive-list { border: 1px solid var(--border); border-radius: var(--r-3); overflow: hidden; }
-        .drive-empty { margin: 0; padding: 16px; font-size: 0.76rem; color: var(--text-2); line-height: 1.6; }
-        .drive-item { display: flex; align-items: center; justify-content: space-between; gap: 12px;
-            padding: 9px 12px; border-bottom: 1px solid var(--border); }
-        .drive-item:last-child { border-bottom: none; }
-        .drive-item-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-        .drive-item-when { font-size: 0.78rem; color: var(--text-1); }
-        .drive-item-size { font-size: 0.71rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
-        .drive-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-        .drive-del:hover { color: var(--danger, #f2384f); }
-        .drive-footer { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
-        .drive-status { margin: 1rem 0 0; padding: 10px 13px; border-radius: var(--r-2);
-            font-size: 0.76rem; line-height: 1.6; background: var(--bg-2);
-            border: 1px solid var(--border); color: var(--text-2); }
-        .drive-status.tone-success { border-color: rgba(16,185,129,0.28); color: var(--text-1); }
-        .drive-status.tone-error { border-color: rgba(242,56,79,0.3); color: var(--text-1); }
-        @media (max-width: 560px) {
-            .drive-action { align-items: stretch; flex-direction: column; }
-            .drive-cta { justify-content: center; }
-            .drive-item { flex-direction: column; align-items: flex-start; gap: 8px; }
-            .drive-item-actions { width: 100%; }
-        }
-
-        .viewer-file { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 28px 12px; }
-        .viewer-file-ico { display: flex; color: var(--text-2); }
-        .viewer-file-ico svg { width: 40px; height: 40px; }
-
-        /* Abgeleitete Ansichten (Text, Tabelle, E-Mail). Die Herkunftszeile
-           steht bewusst ueber dem Inhalt: wer eine .docx als Text sieht, muss
-           das wissen, BEVOR er den Auszug fuer das Dokument haelt. */
-        .viewer-body.viewer-body-doc { display: block; }
-        .viewer-origin { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 12px; padding: 9px 12px;
-            background: var(--bg-2); border: 1px solid var(--border); border-left: 2px solid var(--text-2);
-            border-radius: var(--r-2); font-size: 0.74rem; line-height: 1.5; color: var(--text-2); }
-        .viewer-origin svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; }
-        .viewer-text { max-height: 62vh; overflow: auto; margin: 0; padding: 14px 16px;
-            background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r-3);
-            font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.65; color: var(--text-1);
-            white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
-        .viewer-sheet-wrap { max-height: 62vh; overflow: auto; border: 1px solid var(--border); border-radius: var(--r-3); }
-        .viewer-sheet { border-collapse: collapse; width: 100%; font-size: 0.76rem; }
-        .viewer-sheet th, .viewer-sheet td { padding: 6px 10px; text-align: left; vertical-align: top;
-            border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); white-space: pre-wrap; }
-        .viewer-sheet th { position: sticky; top: 0; background: var(--bg-2); font-weight: 600;
-            color: var(--text-1); white-space: nowrap; }
-        .viewer-sheet td { color: var(--text-1); font-variant-numeric: tabular-nums; }
-        .viewer-sheet tr:last-child td { border-bottom: none; }
-        .viewer-sheet th:last-child, .viewer-sheet td:last-child { border-right: none; }
-        .viewer-mail-head { margin-bottom: 12px; padding: 12px 14px; background: var(--bg-2);
-            border: 1px solid var(--border); border-radius: var(--r-3); display: grid; gap: 5px; }
-        .viewer-mail-row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; font-size: 0.78rem; line-height: 1.5; }
-        .viewer-mail-key { color: var(--text-2); }
-        .viewer-mail-val { color: var(--text-1); overflow-wrap: anywhere; }
-        @media (max-width: 560px) {
-            .viewer-text { font-size: 0.72rem; padding: 11px 12px; }
-            .viewer-mail-row { grid-template-columns: 1fr; gap: 1px; }
-            .viewer-mail-key { font-size: 0.7rem; }
-        }
-
-        /* ══ SPEICHERBELEGUNG im Tresor-Menue ══
-           Zeigt an, verbietet nichts: Wie der Platz auf Fotos, PDFs und
-           Aufnahmen verteilt wird, entscheidet der Fall. */
-        .vault-storage { padding: 9px 12px 10px; border-top: 1px solid var(--border); }
-        .vault-storage-head {
-            display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-            font-size: 0.68rem; color: var(--text-2); margin-bottom: 6px;
-        }
-        .vault-storage-head span:last-child { color: var(--text-1); font-variant-numeric: tabular-nums; }
-        .vault-storage-track { height: 3px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
-        .vault-storage-fill {
-            height: 100%; width: 0; border-radius: 999px; background: var(--primary);
-            transition: width 0.4s var(--ease), background 0.2s var(--ease);
-        }
-        .vault-storage-fill.is-tight { background: var(--sev-high); }
-        .vault-storage-note { margin-top: 6px; font-size: 0.65rem; color: var(--text-2); line-height: 1.45; }
-        .vault-storage-note.is-warn { color: var(--sev-high); }
-
-        /* ══ AENDERUNGSVERLAUF ══ */
-        .entry-revision-badge {
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 6px 10px; border-radius: var(--r-2);
-            border: 1px solid var(--border); background: transparent;
-            color: var(--text-2); font-size: 0.78rem; font-weight: 500; cursor: pointer;
-            font-family: var(--font-body);
-            transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
-        }
-        .entry-revision-badge:hover { border-color: var(--border-strong); color: var(--text-0); background: rgba(255,255,255,0.05); }
-        .history-entry { padding: 13px 0; border-top: 1px solid var(--border); }
-        .history-entry:first-child { border-top: none; padding-top: 0; }
-        .history-entry-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.75rem; color: var(--text-2); margin-bottom: 6px; font-family: var(--font-mono); }
-        .history-entry .entry-category { margin-bottom: 6px; }
-        .history-entry .entry-text { font-size: 0.85rem; color: var(--text-1); }
-        .history-entry--current { border-top: 1px dashed var(--border-strong); }
-        .history-entry--current .entry-text { color: var(--text-0); }
-
-        /* ══ ANLAUFSTELLEN ══ */
-        .esc-contacts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.1rem; }
-        .esc-contact-pill {
-            font-size: 0.78rem; font-weight: 500; color: var(--text-1);
-            background: var(--bg-2); border: 1px solid var(--border);
-            padding: 5px 11px; border-radius: var(--r-2);
-        }
-        .esc-steps { list-style: none; counter-reset: esc-step; }
-        .esc-steps li {
-            position: relative; counter-increment: esc-step;
-            padding: 11px 0 11px 2.2rem; border-top: 1px solid var(--border);
-            font-size: 0.88rem; line-height: 1.6; color: var(--text-1);
-        }
-        .esc-steps li:first-child { border-top: none; }
-        .esc-steps li::before {
-            content: counter(esc-step); position: absolute; left: 0; top: 11px;
-            width: 22px; height: 22px; border-radius: 50%;
-            background: var(--bg-2); border: 1px solid var(--border-strong);
-            color: var(--text-1); font-size: 0.72rem; font-weight: 600;
-            font-variant-numeric: tabular-nums;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .esc-disclaimer { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.79rem; line-height: 1.6; color: var(--text-2); }
-
-        /* ══════════════════════════════════════════════
-           ERKLAERENDER INHALT UNTER DEM TRESOR
-           ══════════════════════════════════════════════ */
-        .sb-info {
-            position: relative; z-index: 1;
-            padding: 5.5rem 1.5rem 0;
-            border-top: 1px solid var(--border);
-        }
-        .sb-info-inner { max-width: 720px; margin: 0 auto; }
-
-        .sb-block { margin-bottom: 4.5rem; }
-        .sb-h2 {
-            font-size: clamp(1.35rem, 3vw, 1.7rem);
-            font-weight: 600; letter-spacing: -0.03em; line-height: 1.2;
-            color: var(--text-0);
-            margin-bottom: 1.1rem; text-wrap: balance;
-        }
-        .sb-h3 {
-            font-size: 0.97rem; font-weight: 600; color: var(--text-0);
-            letter-spacing: -0.01em; margin: 2rem 0 0.5rem;
-        }
-        .sb-p {
-            font-size: 0.97rem; line-height: 1.75; color: var(--text-1);
-            margin-bottom: 1rem; max-width: 65ch;
-        }
-        .sb-note {
-            font-size: 0.88rem; line-height: 1.7; color: var(--text-2);
-            border-left: 2px solid var(--border-strong);
-            padding-left: 1rem; margin-top: 1.5rem; max-width: 62ch;
-        }
-        .sb-note--warn { border-left-color: rgba(var(--sev-critical-rgb), 0.45); }
-
-        .sb-inline-link {
-            color: var(--text-0); text-decoration: underline;
-            text-decoration-color: var(--text-3);
-            text-underline-offset: 3px;
-            transition: text-decoration-color 0.2s var(--ease);
-        }
-        .sb-inline-link:hover { text-decoration-color: var(--text-1); }
-
-        .sb-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .sb-compare-card {
-            background: var(--bg-1);
-            border: 1px solid var(--border);
-            border-radius: var(--r-3);
-            padding: 1.4rem;
-        }
-        .sb-compare-card--accent { border-color: var(--border-strong); background: var(--bg-2); }
-        .sb-compare-label {
-            font-size: 0.8rem; font-weight: 600;
-            color: var(--text-2); margin-bottom: 0.9rem;
-        }
-        .sb-compare-card--accent .sb-compare-label { color: var(--text-0); }
-
-        .sb-list { list-style: none; }
-        .sb-list li {
-            position: relative; padding-left: 1.1rem; margin-bottom: 0.65rem;
-            font-size: 0.89rem; line-height: 1.6; color: var(--text-1);
-        }
-        .sb-list li::before {
-            content: ''; position: absolute; left: 0; top: 0.62em;
-            width: 4px; height: 4px; border-radius: 50%;
-            background: var(--text-3);
-        }
-        .sb-compare-card--accent .sb-list li::before { background: var(--text-2); }
-        .sb-list--tight li { margin-bottom: 0.45rem; }
-
-        .sb-grid-list {
-            list-style: none;
-            display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.75rem;
-        }
-        .sb-grid-list li {
-            font-size: 0.88rem; line-height: 1.6; color: var(--text-2);
-            padding-top: 0.9rem; border-top: 1px solid var(--border);
-        }
-        .sb-grid-list strong { display: block; color: var(--text-0); font-weight: 600; margin-bottom: 0.2rem; }
-
-        .sb-cta { padding-bottom: 1rem; }
-        .sb-cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
-        .sb-btn {
-            display: inline-flex; align-items: center;
-            padding: 0.65rem 1.15rem;
-            border: 1px solid var(--border); border-radius: var(--r-2);
-            background: transparent; color: var(--text-1);
-            font-size: 0.86rem; font-weight: 500; text-decoration: none;
-            transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
-        }
-        .sb-btn:hover { border-color: var(--border-strong); color: var(--text-0); background: rgba(255,255,255,0.04); }
-        .sb-btn-primary { background: var(--text-0); border-color: transparent; color: var(--bg-0); font-weight: 600; }
-        .sb-btn-primary:hover { background: #fff; border-color: transparent; color: var(--bg-0); }
-
-        /* ══ RESPONSIVE ══ */
-        @media (max-width: 940px) {
-            .lock-wrap { grid-template-columns: 1fr; gap: 2.75rem; max-width: 32rem; }
-            .lock-hero { padding: 4rem 1.5rem 3rem; align-items: flex-start; }
-            .lock-pitch { max-width: none; }
-            .lock-facts { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 700px) {
-            .app-body { padding: 1.25rem 1rem 5rem; }
-            /* Zwei Reihen statt einer: sechs Aktionen neben der Marke passen
-               auf 420px nicht in eine Zeile — vorher wurde die Marke dabei auf
-               Breite 0 gequetscht. Keine Aktion wird versteckt: was am Desktop
-               erreichbar ist, muss es am Handy auch sein. */
-            .header-inner { padding: 0.6rem 1rem; gap: 0.6rem; height: auto; flex-wrap: wrap; }
-            .header-brand { flex: 1 1 100%; }
-            .header-actions { width: 100%; justify-content: space-between; }
-            .header-text small { display: none; }
-            .hide-sm { display: none; }
-            .header-sep { display: none; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .stat-card:nth-child(3), .stat-card:nth-child(4) { border-top: 1px solid var(--border); }
-            .stat-card:nth-child(odd) { border-left: none; }
-            .toolbar { flex-direction: column; align-items: stretch; }
-            .toolbar-left, .toolbar-right { width: 100%; }
-            /* Das Suchfeld bekommt eine eigene Zeile: neben zwei Selects blieb
-               von seinem Platzhalter nur „Einträge du" uebrig. */
-            .search-box { flex: 1 0 100%; }
-            .search-box input { width: 100%; flex: 1; min-width: 0; }
-            .filter-select { flex: 1 1 0; min-width: 0; }
-            /* Der Zeitachsen-Schalter darf NICHT auf 0 schrumpfen — beide
-               Segmente muessen antippbar bleiben (Touch-Regel). Am Desktop
-               reicht die Zeilenhoehe der Filter, per Finger sind 25px zu
-               wenig — deshalb hier mehr Polsterung statt nur mehr Breite. */
-            .basis-switch { flex: 1 1 100%; justify-content: center; }
-            .basis-seg { padding: 9px 16px; flex: 1 1 0; }
-            .form-row, .category-fields { grid-template-columns: 1fr; }
-            /* Am Handy passen Name, Datum+Uhrzeit und Standard-Marke nicht in
-               eine Zeile — die drei Spalten werden hier aufgeloest: Name und
-               Marke oben, Wert bzw. Eingabefelder darunter ueber die volle
-               Breite. Dafuer muss `display: contents` weichen, sonst gibt es
-               keine Zeile, in der sich etwas umbrechen koennte. */
-            .basis-pick { display: block; padding: 6px 12px; }
-            .basis-row {
-                display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px;
-                padding: 9px 0;
-            }
-            .basis-row + .basis-row { border-top: 1px solid var(--border); }
-            .basis-row-std { margin-left: auto; }
-            .basis-row-val, .basis-row-fields { flex: 1 1 100%; }
-            .entry-card { padding-left: 1.75rem; padding-bottom: 1.4rem; }
-            .modal-footer { flex-direction: column-reverse; }
-            .modal-footer .btn { justify-content: center; }
-            .session-timer { bottom: 0.75rem; right: 0.75rem; }
-            .lock-hero { padding: 3rem 1.25rem 2.5rem; }
-            .lock-card { padding: 1.4rem; }
-            .vault-menu { right: -0.5rem; min-width: 200px; }
-            .sb-info { padding: 3.5rem 1.25rem 0; }
-            .sb-block { margin-bottom: 3rem; }
-            .sb-compare, .sb-grid-list { grid-template-columns: 1fr; }
-            .sb-grid-list { gap: 0.9rem; }
-            .sb-btn { flex: 1 1 auto; justify-content: center; }
-        }
-
-        /* Bewegung ist hier nur Einblendung und Zustandswechsel — unter
-           reduce faellt beides ersatzlos weg, nichts geht verloren. */
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-            }
-        }
-
-        @media print {
-            body { background: #fff !important; color: #000 !important; }
-            .bg-canvas, .session-timer, .toast, .header-actions, .toolbar, .conf-banner, .entry-actions { display: none !important; }
-            .app-header { position: static !important; background: #fff !important; border-bottom: 1px solid #eee !important; }
-            .entry-body, .stats-grid, .severity-bar-wrap, .lost-time-wrap { border-color: #ddd !important; background: #fff !important; color: #000 !important; }
-            .entry-text, .entry-date, .stat-num, .lost-time-val { color: #000 !important; }
-            .entry-card::before, .entry-dot { display: none !important; }
-            .entry-card { padding-left: 0 !important; }
-            .entry-severity { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-        }
-
-        /* ══════════════════════════════════════════════
-           GESPERRTER ZUSTAND IN DER HANDSCHRIFT DER INFOSEITEN
-           Nur unter #lockScreen: Pitch, Tresor-Karte und Erklaerung. Die App
-           nach dem Entsperren (#mainApp) behaelt Inter und ihr eigenes Bild.
-           Die Aufnahmen zeigt tools/schatten-screenshots.mjs — ein frischer
-           Tresor mit erfundenen Eintraegen, befuellt ueber die Funktionen
-           dieser Seite.
-           ══════════════════════════════════════════════ */
-        #lockScreen {
-            --fd: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
-            --ease-spring: cubic-bezier(.32, .72, 0, 1);
-            --edge: rgba(255, 255, 255, 0.07);
-            font-family: 'Geist', var(--font-body);
-        }
-        #lockScreen .lock-hero { position: relative; }
-        #lockScreen .lock-hero::before {
-            content: ''; position: absolute; inset: 0; pointer-events: none;
-            background:
-                radial-gradient(45% 55% at 25% 20%, rgba(var(--primary-rgb), 0.18), transparent 70%),
-                radial-gradient(30% 40% at 80% 60%, rgba(var(--primary-rgb), 0.08), transparent 70%);
-        }
-        #lockScreen .lock-wrap { max-width: 1120px; grid-template-columns: 1fr 410px; gap: clamp(3rem, 6vw, 5.5rem); }
-        #lockScreen .lock-pitch { max-width: 38rem; }
-        #lockScreen .lock-eyebrow {
-            font-family: inherit; font-size: 0.8rem; font-weight: 500; letter-spacing: 0; text-transform: none;
-            color: var(--text-1); padding: 6px 13px 6px 10px; border-radius: 999px;
-            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-strong); margin-bottom: 1.75rem;
-        }
-        #lockScreen .lock-eyebrow svg { color: var(--primary); opacity: 1; }
-        #lockScreen .lock-title {
-            font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 600;
-            letter-spacing: -0.05em; line-height: 0.95; margin-bottom: 1.5rem;
-        }
-        #lockScreen .lock-lede { font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.6; max-width: 36rem; }
-        #lockScreen .lock-facts { margin-top: 2.25rem; gap: 1rem; }
-        #lockScreen .lock-facts li { font-size: 0.95rem; }
-        #lockScreen .lock-facts svg { color: var(--primary); }
-
-        /* Die Tresor-Karte als Geraet: Aussenschale, Innenkante, Licht. */
-        #lockScreen .lock-card {
-            border-radius: 26px; padding: 1.9rem;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)), var(--bg-1);
-            border-color: var(--border-strong);
-            box-shadow: inset 0 1px 0 var(--edge), 0 40px 100px -30px rgba(0, 0, 0, 0.9), 0 0 0 6px rgba(255, 255, 255, 0.02),
-                        0 0 90px -30px rgba(var(--primary-rgb), 0.45);
-        }
-        #lockScreen .lock-card-title { font-family: var(--fd); font-size: 1.05rem; letter-spacing: -0.03em; }
-
-        /* — Erklaerung — */
-        #lockScreen .sb-info { padding-top: clamp(4rem, 9vw, 7rem); }
-        #lockScreen .sb-info-inner { max-width: 1120px; }
-        #lockScreen .sb-block { margin-bottom: clamp(5rem, 10vw, 8rem); }
-        #lockScreen .sb-block > .sb-h2,
-        #lockScreen .sb-block > .sb-p,
-        #lockScreen .sb-block > .sb-note { max-width: 68ch; }
-        #lockScreen .sb-h2 {
-            font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(2rem, 3.8vw, 3.1rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02;
-            margin-bottom: 1.4rem; max-width: 20ch;
-        }
-        #lockScreen .sb-p { font-size: 1.02rem; }
-
-        /* Aufnahmen im Rahmen; die grosse kippt beim Scrollen flach (--hp). */
-        .sb-shot { perspective: 2000px; margin-top: 2.5rem; }
-        .sb-shot .tilt-in {
-            --hp: 0; transform-origin: 50% 0%;
-            transform: rotateX(calc((1 - var(--hp)) * 20deg)) scale(calc(0.92 + var(--hp) * 0.08));
-        }
-        .sb-frame {
-            position: relative; margin: 0; padding: 8px; border-radius: 26px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-            border: 1px solid var(--border-strong);
-            box-shadow: inset 0 1px 0 var(--edge), 0 40px 100px -40px rgba(0, 0, 0, 0.9), 0 0 100px -30px rgba(var(--primary-rgb), 0.4);
-        }
-        .sb-frame-in { position: relative; border-radius: 18px; overflow: hidden; background: var(--bg-1); }
-        .sb-frame-in img { display: block; width: 100%; height: auto; }
-        .sb-shot .sb-frame-in::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none;
-            background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 45%, transparent 60%);
-            background-size: 250% 100%; background-position: calc(100% - var(--hp) * 100%) 0;
-        }
-        .sb-cap { margin: 14px 4px 0; font-size: 0.88rem; color: var(--text-2); max-width: 70ch; }
-        .sb-cap b { color: var(--text-0); font-weight: 600; }
-
-        /* Text neben Bild; das Bild klebt, der Text laeuft. */
-        .sb-split {
-            display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-            gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
-        }
-        .sb-split.is-rev { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
-        .sb-split > .sb-frame { position: sticky; top: 2rem; }
-
-        #lockScreen .sb-compare { gap: 12px; max-width: 900px; }
-        #lockScreen .sb-compare-card {
-            border-radius: 22px; padding: 1.75rem;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
-            box-shadow: inset 0 1px 0 var(--edge);
-        }
-        #lockScreen .sb-compare-card--accent {
-            border-color: rgba(var(--primary-rgb), 0.4);
-            background: radial-gradient(120% 90% at 100% 0%, rgba(var(--primary-rgb), 0.16), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
-        }
-        #lockScreen .sb-compare-label { font-family: var(--fd); font-size: 1.35rem; letter-spacing: -0.035em; color: var(--text-0); margin-bottom: 1rem; }
-        #lockScreen .sb-list li { font-size: 0.95rem; }
-        #lockScreen .sb-compare-card--accent .sb-list li::before { background: var(--primary); }
-
-        #lockScreen .sb-grid-list { grid-template-columns: 1fr; gap: 0; }
-        #lockScreen .sb-grid-list li { font-size: 0.95rem; padding: 1.05rem 0; color: var(--text-1); }
-        #lockScreen .sb-grid-list strong { font-family: var(--fd); font-size: 1.2rem; letter-spacing: -0.03em; margin-bottom: 0.3rem; }
-
-        #lockScreen .sb-h3 {
-            font-family: var(--fd); font-size: 1.25rem; letter-spacing: -0.03em; margin: 0; padding-top: 1.6rem;
-            border-top: 1px solid var(--border); max-width: 60ch;
-        }
-        #lockScreen .sb-h3 + .sb-p { margin: 0.6rem 0 1.6rem; }
-
-        #lockScreen .sb-cta {
-            position: relative; overflow: hidden; isolation: isolate; text-align: center;
-            padding: clamp(3rem, 7vw, 5.5rem) 1.5rem; border-radius: 30px;
-            border: 1px solid var(--border);
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
-            box-shadow: inset 0 1px 0 var(--edge);
-        }
-        #lockScreen .sb-cta::before {
-            content: ''; position: absolute; left: 50%; bottom: -60%; width: 900px; height: 600px; z-index: -1;
-            transform: translateX(-50%); pointer-events: none;
-            background: radial-gradient(50% 50% at 50% 50%, rgba(var(--primary-rgb), 0.3), transparent 70%);
-        }
-        #lockScreen .sb-cta .sb-p {
-            font-family: var(--fd); font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.3; letter-spacing: -0.025em;
-            color: var(--text-0); margin: 0 auto; max-width: 34ch; text-wrap: balance;
-        }
-        #lockScreen .sb-cta-row { justify-content: center; margin-top: 2rem; }
-        #lockScreen .sb-btn { border-radius: 999px; padding: 0.8rem 1.35rem; font-size: 0.92rem; }
-        #lockScreen .sb-btn-primary { box-shadow: 0 12px 40px -10px rgba(var(--primary-rgb), 0.6); }
-
-        /* Einblenden beim Scrollen: EIN Schreiber (der Observer setzt .is-in). */
-        .js #lockScreen [data-reveal] {
-            opacity: 0; transform: translate3d(0, 32px, 0);
-            transition: opacity 0.9s var(--ease), transform 1s var(--ease-spring);
-            transition-delay: calc(var(--i, 0) * 0.08s);
-        }
-        .js #lockScreen [data-reveal].is-in { opacity: 1; transform: none; }
-
-        /* Dieselben Umbrueche wie oben (940 / 700): die Regeln dort haben keine
-           #lockScreen-Spezifitaet und verloeren sonst gegen die hier. */
-        @media (max-width: 940px) {
-            #lockScreen .lock-wrap { grid-template-columns: 1fr; gap: 2.75rem; max-width: 32rem; }
-            #lockScreen .lock-pitch { max-width: none; }
-        }
-        @media (max-width: 700px) {
-            #lockScreen .sb-info { padding-top: 3.5rem; }
-            #lockScreen .sb-block { margin-bottom: 4rem; }
-            #lockScreen .sb-compare { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 900px) {
-            .sb-split, .sb-split.is-rev { grid-template-columns: 1fr; }
-            .sb-split > .sb-frame { position: static; order: -1; }
-        }
-        @media (max-width: 560px) {
-            .sb-frame { padding: 5px; border-radius: 18px; }
-            .sb-frame-in { border-radius: 13px; }
-            #lockScreen .lock-card { border-radius: 22px; padding: 1.4rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .sb-shot .tilt-in { transform: none; }
-            .js #lockScreen [data-reveal] { transform: none; }
-        }
-    </style>
-    <script defer src="/Assets/js/ph-init.js?v=ba214d98cb"></script>
+    <link rel="stylesheet" href="/Assets/css/schatten/schatten.css?v=850a6c84d7">
+    <script defer src="/Assets/js/ph-init.js?v=e3995a1832"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=73dad496e9"></script>
 </head>
@@ -2057,7 +191,7 @@
             <ul class="lock-facts">
                 <li>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-                    <span><strong>Bleibt auf dem Gerät.</strong> Kein Server, kein Konto, keine Cloud-Kopie.</span>
+                    <span><strong>Bleibt auf dem Gerät.</strong> Kein Konto nötig. Cloud-Kopie und Drive-Sicherung nur, wenn du sie einschaltest, und auch dann verschlüsselt.</span>
                 </li>
                 <li>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
@@ -2101,7 +235,6 @@
                         placeholder="Passwort eingeben…" autocomplete="off">
                     <button class="lock-toggle-pw" type="button" onclick="togglePwVis('pwInput', this)" aria-label="Passwort anzeigen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
                 </div>
-                <div class="lock-strength"><div class="lock-strength-bar" id="pwStrength"></div></div>
                 <button class="lock-btn lock-btn-primary" id="unlockBtn" onclick="handleUnlock()">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="11" width="18" height="11" rx="2"></rect>
@@ -2132,6 +265,8 @@
                         <button class="lock-toggle-pw" type="button" onclick="togglePwVis('newPwInput', this)" aria-label="Passwort anzeigen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
                     </div>
                     <div class="lock-strength"><div class="lock-strength-bar" id="newPwStrength"></div></div>
+                    <p class="pw-verdict" id="newPwStrengthText" aria-live="polite"></p>
+                    <button type="button" class="pw-gen" onclick="fillGeneratedPassword('newPwInput', 'confirmPwInput', 'newPwStrength')">Sicheres Passwort vorschlagen</button>
                     <div class="lock-input-group">
                         <label class="lock-label" for="confirmPwInput">Passwort bestätigen</label>
                         <input type="password" class="lock-input" id="confirmPwInput"
@@ -2146,7 +281,8 @@
             </div>
 
             <div class="lock-hint">
-                Passwort und Schlüssel verlassen dein Gerät nicht. Abgeleitet mit <code>PBKDF2</code>, 600.000 Iterationen.
+                <span>Dein Passwort verlässt das Gerät nie, auch nicht als Prüfwert. Schlüssel per <code>PBKDF2</code> mit 600.000 Runden.</span>
+                <a href="/schatten-berichtsheft/sicherheit/" id="lockSecLink">So ist der Tresor gebaut</a>
             </div>
 
             <input type="file" id="backupFileInputLock" accept="application/json" style="display:none">
@@ -2179,7 +315,7 @@
                     <div class="tilt-in">
                         <figure class="sb-frame">
                             <div class="sb-frame-in">
-                                <img src="/Grafiken/schatten/tresor.webp?v=fcbe4d1501" width="2880" height="1800" loading="lazy" decoding="async" alt="Entsperrter Tresor mit sechs Einträgen: Zähler nach Schweregrad, darunter die Einträge mit Datum des Vorfalls, Kategorie, Beschreibung und Zeugen">
+                                <img src="/Grafiken/schatten/tresor.webp?v=e557a39eb9" width="2880" height="1800" loading="lazy" decoding="async" alt="Entsperrter Tresor mit sechs Einträgen: Zähler nach Schweregrad, darunter die Einträge mit Datum des Vorfalls, Kategorie, Beschreibung und Zeugen">
                             </div>
                         </figure>
                     </div>
@@ -2204,7 +340,7 @@
                         <div class="sb-compare-label">Schatten-Berichtsheft</div>
                         <ul class="sb-list">
                             <li>Freiwillig und rein privat</li>
-                            <li>Sieht niemand außer dir — kein Server, kein Konto</li>
+                            <li>Sieht niemand außer dir, ohne Konto</li>
                             <li>Hält Überstunden, Vorfälle und ausbildungsfremde Aufgaben fest</li>
                             <li>Bleibt verschlüsselt auf deinem Gerät</li>
                         </ul>
@@ -2229,7 +365,7 @@
                 </div>
                 <figure class="sb-frame" data-reveal style="--i:1">
                     <div class="sb-frame-in">
-                        <img src="/Grafiken/schatten/eintrag.webp?v=c38291003c" width="1920" height="1800" loading="lazy" decoding="async" alt="Formular für einen neuen Eintrag: Zeitbezug, Schweregrad, Kategorie Ausbildungsfremde Tätigkeiten, Status und die Beschreibung, was passiert ist">
+                        <img src="/Grafiken/schatten/eintrag.webp?v=f603a0831f" width="1920" height="1800" loading="lazy" decoding="async" alt="Formular für einen neuen Eintrag: Zeitbezug, Schweregrad, Kategorie Ausbildungsfremde Tätigkeiten, Status und die Beschreibung, was passiert ist">
                     </div>
                 </figure>
                 </div>
@@ -2239,17 +375,18 @@
                 <div class="sb-split is-rev">
                 <figure class="sb-frame" data-reveal>
                     <div class="sb-frame-in">
-                        <img src="/Grafiken/schatten/protokoll.webp?v=7aa10e9e1a" width="1920" height="1800" loading="lazy" decoding="async" alt="Export als IHK-Beschwerde-Protokoll: Zeitbezug, Zeitraum und Schweregrad-Filter, darunter die Vorschau des Protokolls mit Aktenzeichen und Zusammenfassung">
+                        <img src="/Grafiken/schatten/protokoll.webp?v=97e9bd1974" width="1920" height="1800" loading="lazy" decoding="async" alt="Export als IHK-Beschwerde-Protokoll: Zeitbezug, Zeitraum und Schweregrad-Filter, darunter die Vorschau des Protokolls mit Aktenzeichen und Zusammenfassung">
                     </div>
                 </figure>
                 <div data-reveal style="--i:1">
                 <h2 class="sb-h2">Wie die Verschlüsselung funktioniert</h2>
                 <p class="sb-p">Beim ersten Öffnen legst du ein Passwort fest. Daraus leitet der Browser per PBKDF2 mit 600.000 Iterationen einen Schlüssel ab und verschlüsselt damit jeden Eintrag mit AES-256-GCM. Passwort und Schlüssel verlassen dein Gerät nie.</p>
                 <ul class="sb-list sb-list--tight">
-                    <li>Kein Server, kein Konto, keine Cloud-Kopie</li>
+                    <li>Kein Konto; Cloud-Kopie und Drive-Sicherung nur, wenn du sie einschaltest, und nur verschlüsselt</li>
                     <li>Die Sitzung sperrt sich nach Inaktivität automatisch</li>
                     <li>Export als IHK-Beschwerde-Protokoll, wenn du die Einträge brauchst</li>
                 </ul>
+                <p class="sb-p"><a class="sb-inline-link" href="/schatten-berichtsheft/sicherheit/" id="sbSecDocLink">Sicherheitsdokumentation: wie der Tresor gebaut ist und wo seine Grenzen liegen</a></p>
                 <p class="sb-note sb-note--warn">Kehrseite: Ein vergessenes Passwort bedeutet, dass die Einträge dauerhaft unzugänglich sind. Es gibt niemanden, der sie zurückholen kann — auch uns nicht.</p>
                 </div>
                 </div>
@@ -2265,7 +402,7 @@
                 <p class="sb-p">Als Gedächtnisstütze mit Datum, wenn du etwas klären willst — mit deinem Ausbilder, der Jugend- und Auszubildendenvertretung, der IHK oder einer Beratungsstelle.</p>
 
                 <h3 class="sb-h3">Kann mein Ausbildungsbetrieb die Einträge sehen?</h3>
-                <p class="sb-p">Nicht über MyWorkLog. Die Daten liegen verschlüsselt im Speicher deines eigenen Browsers und werden nirgendwohin übertragen. Ohne dein entsperrtes Gerät und dein Passwort sieht niemand etwas.</p>
+                <p class="sb-p">Nicht über MyWorkLog. Die Daten liegen verschlüsselt im Speicher deines eigenen Browsers. Schaltest du die Cloud-Freigabe ein, liegt zusätzlich eine verschlüsselte Kopie auf dem Server, die ohne dein Passwort niemand lesen kann, auch MyWorkLog nicht. Ohne dein entsperrtes Gerät und dein Passwort sieht niemand etwas.</p>
 
                 <h3 class="sb-h3">Was passiert, wenn ich das Passwort vergesse?</h3>
                 <p class="sb-p">Dann sind die Einträge weg. Es gibt bewusst keine Wiederherstellung — genau das macht die Verschlüsselung erst wirksam.</p>
@@ -2319,7 +456,10 @@
                     <span class="hide-sm">Export</span>
                 </button>
                 <span class="header-sep" aria-hidden="true"></span>
-                <button class="btn btn-sm btn-icon" onclick="openEscalationModal()" title="Anlaufstellen &amp; nächste Schritte">
+                <button class="btn btn-sm btn-icon" onclick="openSecurityCenter()" title="Sicherheit" aria-label="Sicherheit">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </button>
+                <button class="btn btn-sm btn-icon" onclick="openEscalationModal()" title="Anlaufstellen &amp; nächste Schritte" aria-label="Anlaufstellen und nächste Schritte">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><circle cx="12" cy="8" r="0.6" fill="currentColor" stroke="none"></circle></svg>
                 </button>
                 <div class="vault-menu-wrap">
@@ -2327,6 +467,10 @@
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
                     </button>
                     <div class="vault-menu" id="vaultMenu">
+                        <button class="vault-menu-item" onclick="openSecurityCenter()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <span>Sicherheit</span>
+                        </button>
                         <button class="vault-menu-item" onclick="openChangePasswordModal()">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                             Passwort ändern
@@ -2386,84 +530,127 @@
     <input type="file" id="backupFileInput" accept="application/json" style="display:none">
 
     <div class="app-body">
+      <div class="app-grid">
 
-        <!-- Statistik: eine Zeile mit Haarlinien statt vier gerahmter,
-             je eigenfarbiger Kacheln. Farbe tragen nur noch die beiden
-             Werte, bei denen sie etwas bedeutet (kritisch, hoch). -->
-        <div class="stats-grid">
-            <div class="stat-card stat-card-total">
-                <div class="stat-label">Einträge</div>
-                <div class="stat-num" id="statTotal">0</div>
+        <!-- Lagebild: Zaehler und Verteilung immer, der Rest (lagebildBody,
+             schatten-lagebild.js) am Handy hinter „Mehr". Steht im DOM VOR
+             der Zeitleiste, damit es am Handy oben liegt; am Desktop setzt
+             das Raster es nach rechts. -->
+        <aside class="lagebild" id="lagebild" aria-labelledby="lagebildTitle">
+            <div class="lb-head">
+                <h2 class="lb-title" id="lagebildTitle">Lagebild</h2>
+                <button type="button" class="lb-toggle" aria-expanded="false" aria-controls="lagebildBody" onclick="toggleLagebild(this)">
+                    <span>Mehr</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
             </div>
-            <div class="stat-card stat-card-critical">
-                <div class="stat-label">Kritisch</div>
-                <div class="stat-num" id="statCritical">0</div>
-            </div>
-            <div class="stat-card stat-card-high">
-                <div class="stat-label">Hoch</div>
-                <div class="stat-num" id="statHigh">0</div>
-            </div>
-            <div class="stat-card stat-card-span">
-                <div class="stat-label">Zeitraum</div>
-                <div class="stat-num" id="statSpan">—</div>
-            </div>
-        </div>
-        <!-- SEVERITY-VERTEILUNG -->
-        <div class="severity-bar-wrap" id="severityBarWrap" style="display:none;">
-            <div class="severity-bar" id="severityBar"></div>
-            <div class="severity-legend" id="severityLegend"></div>
-        </div>
-
-        <!-- VERLORENE AUSBILDUNGSZEIT -->
-        <div class="lost-time-wrap" id="lostTimeWrap" style="display:none;"></div>
-
-        <!-- KI-BRIEFKASTEN (ki-briefkasten.js): Verbinden-Hinweis, solange nichts
-             verbunden ist; danach die Leiste fuer wartende Entwuerfe -->
-        <div class="ki-connect" id="kiConnect" hidden></div>
-        <div class="ki-inbox" id="kiInbox" role="status" hidden></div>
-
-        <!-- TOOLBAR -->
-        <div class="toolbar">
-            <div class="toolbar-left">
-                <div class="search-box">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                    <input type="text" id="searchInput" placeholder="Einträge durchsuchen…" oninput="renderEntries()">
+            <!-- Statistik als Zahlenraster ohne Kaesten. Farbe tragen nur die
+                 beiden Werte, bei denen sie etwas bedeutet (kritisch, hoch). -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card-total">
+                    <div class="stat-num" id="statTotal">0</div>
+                    <div class="stat-label">Einträge</div>
                 </div>
-                <select class="filter-select" id="filterSeverity" onchange="renderEntries()">
-                    <option value="all">Alle Stufen</option>
-                    <option value="critical">Kritisch</option>
-                    <option value="high">Hoch</option>
-                    <option value="medium">Mittel</option>
-                    <option value="low">Niedrig</option>
-                    <option value="note">Notiz</option>
-                </select>
-                <select class="filter-select" id="filterCategory" onchange="renderEntries()">
-                    <option value="all">Alle Kategorien</option>
-                </select>
-            </div>
-            <div class="toolbar-right">
-                <div class="basis-switch" data-basis-group role="radiogroup" aria-label="Zeitachse der Einträge">
-                    <span class="basis-switch-lbl">Zeitachse</span>
-                    <button type="button" class="basis-seg" data-basis="created" role="radio" aria-checked="true"
-                            onclick="setTimeBasis('created')">Erfasst</button>
-                    <button type="button" class="basis-seg" data-basis="occurred" role="radio" aria-checked="false"
-                            onclick="setTimeBasis('occurred')">Passiert</button>
+                <div class="stat-card stat-card-open">
+                    <div class="stat-num" id="statOpen">0</div>
+                    <div class="stat-label">Ungelöst</div>
                 </div>
-                <select class="filter-select" id="sortOrder" onchange="renderEntries()">
-                    <option value="newest">Neueste zuerst</option>
-                    <option value="oldest">Älteste zuerst</option>
-                    <option value="severity">Nach Schwere</option>
-                </select>
+                <div class="stat-card stat-card-critical">
+                    <div class="stat-num" id="statCritical">0</div>
+                    <div class="stat-label">Kritisch</div>
+                </div>
+                <div class="stat-card stat-card-high">
+                    <div class="stat-num" id="statHigh">0</div>
+                    <div class="stat-label">Hoch</div>
+                </div>
             </div>
-        </div>
+            <div class="lb-span"><span class="lb-span-lbl">Zeitraum</span><span class="lb-span-val" id="statSpan">—</span></div>
+            <div class="severity-bar-wrap" id="severityBarWrap" style="display:none;">
+                <div class="severity-bar" id="severityBar"></div>
+                <div class="severity-legend" id="severityLegend"></div>
+            </div>
+            <div class="lb-extra">
+                <div class="lost-time-wrap" id="lostTimeWrap" style="display:none;"></div>
+                <div class="lb-body" id="lagebildBody"></div>
+            </div>
+        </aside>
 
-        <!-- ENTRIES -->
-        <div class="entries-list" id="entriesList"></div>
+        <section class="app-main" aria-label="Einträge">
 
+            <div class="sec-notice" id="securityNotice" role="status" hidden></div>
+
+            <!-- Schnellerfassung (schatten-lagebild.js): ein Satz, Enter.
+                 Wird als Notiz mit Zeitstempel JETZT gespeichert. -->
+            <form class="quick-capture" id="quickCapture" onsubmit="quickCapture(event)" autocomplete="off">
+                <label class="qc-label" for="quickCaptureInput">Schnell notieren</label>
+                <div class="qc-field">
+                    <svg class="qc-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                    <input type="text" id="quickCaptureInput" class="qc-input" maxlength="2000"
+                           placeholder="Was ist gerade passiert? Ein Satz reicht.">
+                    <button type="submit" class="qc-submit">
+                        <span>Speichern</span>
+                        <kbd>Enter</kbd>
+                    </button>
+                </div>
+                <p class="qc-hint">Wird als Notiz mit Datum und Uhrzeit von jetzt verschlüsselt. Kategorie und Details kannst du später ergänzen.</p>
+            </form>
+
+            <!-- KI-BRIEFKASTEN (ki-briefkasten.js): Verbinden-Hinweis, solange nichts
+                 verbunden ist; danach die Leiste fuer wartende Entwuerfe -->
+            <div class="ki-connect" id="kiConnect" hidden></div>
+            <div class="ki-inbox" id="kiInbox" role="status" hidden></div>
+
+            <!-- TOOLBAR -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Einträge durchsuchen…" aria-label="Einträge durchsuchen" oninput="renderEntries()">
+                    </div>
+                    <select class="filter-select" id="filterSeverity" aria-label="Schweregrad filtern" onchange="renderEntries()">
+                        <option value="all">Alle Stufen</option>
+                        <option value="critical">Kritisch</option>
+                        <option value="high">Hoch</option>
+                        <option value="medium">Mittel</option>
+                        <option value="low">Niedrig</option>
+                        <option value="note">Notiz</option>
+                    </select>
+                    <select class="filter-select" id="filterCategory" aria-label="Kategorie filtern" onchange="renderEntries()">
+                        <option value="all">Alle Kategorien</option>
+                    </select>
+                </div>
+                <div class="toolbar-right">
+                    <div class="basis-switch" data-basis-group role="radiogroup" aria-label="Zeitachse der Einträge">
+                        <span class="basis-switch-lbl">Zeitachse</span>
+                        <button type="button" class="basis-seg" data-basis="created" role="radio" aria-checked="true"
+                                onclick="setTimeBasis('created')">Erfasst</button>
+                        <button type="button" class="basis-seg" data-basis="occurred" role="radio" aria-checked="false"
+                                onclick="setTimeBasis('occurred')">Passiert</button>
+                    </div>
+                    <select class="filter-select" id="sortOrder" aria-label="Sortierung" onchange="renderEntries()">
+                        <option value="newest">Neueste zuerst</option>
+                        <option value="oldest">Älteste zuerst</option>
+                        <option value="severity">Nach Schwere</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- ENTRIES -->
+            <div class="entries-list" id="entriesList"></div>
+        </section>
+
+      </div>
     </div><!-- /.app-body -->
+
+    <!-- Auswahl fuer den Export (schatten-lagebild.js) -->
+    <div class="selection-bar" id="selectionBar" hidden>
+        <span class="selection-count" id="selectionCount"></span>
+        <button type="button" class="btn btn-sm btn-cta" onclick="openExportModal()">Protokoll erstellen</button>
+        <button type="button" class="btn btn-sm" onclick="clearExportPicks()">Auswahl aufheben</button>
+    </div>
 </div><!-- /#mainApp -->
 
 <!-- ══════════════════════════════════════════
@@ -2644,57 +831,67 @@
      EXPORT MODAL
      ══════════════════════════════════════════ -->
 <div class="modal-overlay" id="exportModal">
-    <div class="modal" style="max-width:680px;">
+    <div class="modal export-modal">
         <div class="modal-head">
-            <h2>IHK-Beschwerde-Protokoll Export</h2>
-            <button class="modal-close" onclick="closeModal('exportModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+            <h2>Protokoll exportieren</h2>
+            <button class="modal-close" onclick="closeModal('exportModal')" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
         </div>
-        <div class="modal-body">
-            <p style="color:var(--text-2);font-size:0.84rem;margin-bottom:1.25rem;line-height:1.6;">
-                Exportiert alle Einträge als strukturiertes Beschwerde-Protokoll für die IHK.
-                Du kannst Zeitraum und Schweregrad einschränken.
-            </p>
-            <!-- Der Zeitbezug gehoert hierher, weil hier die Frage aufkommt,
-                 die ihn ueberhaupt noetig macht: Was bedeutet das Datum, das
-                 die IHK zu lesen bekommt? Derselbe Wert wie in der
-                 Werkzeugleiste — Von/Bis filtert auf dieser Achse. -->
-            <div class="form-group">
-                <label class="form-label">Zeitbezug der Datumsangaben</label>
-                <div class="basis-switch" data-basis-group role="radiogroup" aria-label="Zeitbezug der Datumsangaben">
-                    <button type="button" class="basis-seg" data-basis="created" role="radio" aria-checked="true"
-                            onclick="setTimeBasis('created')">Erfasst am</button>
-                    <button type="button" class="basis-seg" data-basis="occurred" role="radio" aria-checked="false"
-                            onclick="setTimeBasis('occurred')">Passiert am</button>
-                </div>
-                <p class="basis-help" id="exportBasisNote"></p>
-            </div>
-            <div class="form-row" style="margin-bottom:1rem;">
+        <div class="modal-body export-body">
+            <!-- Links die Auswahl, rechts das Blatt. Die Vorschau aktualisiert
+                 sich bei jeder Aenderung selbst — ein eigener Knopf dafuer war
+                 ein Schritt, den niemand braucht. -->
+            <div class="export-controls">
+                <p class="export-lead">Ein sachliches Protokoll für das Gespräch mit Ausbilder, JAV, IHK oder einer Beratungsstelle. Es enthält nur, was du hier auswählst.</p>
+                <label class="export-picked" id="exportPickedRow" hidden>
+                    <input type="checkbox" id="exportOnlyPicked" checked onchange="generatePreview()">
+                    <span>Nur ausgewählte Einträge (<span id="exportPickedCount">0</span>)</span>
+                </label>
+                <!-- Der Zeitbezug gehoert hierher, weil hier die Frage aufkommt,
+                     die ihn ueberhaupt noetig macht: Was bedeutet das Datum, das
+                     die IHK zu lesen bekommt? Derselbe Wert wie in der
+                     Werkzeugleiste — Von/Bis filtert auf dieser Achse. -->
                 <div class="form-group">
-                    <label class="form-label">Von</label>
-                    <input type="date" class="form-input" id="exportFrom">
+                    <label class="form-label">Zeitbezug der Datumsangaben</label>
+                    <div class="basis-switch" data-basis-group role="radiogroup" aria-label="Zeitbezug der Datumsangaben">
+                        <button type="button" class="basis-seg" data-basis="created" role="radio" aria-checked="true"
+                                onclick="setTimeBasis('created');generatePreview()">Erfasst am</button>
+                        <button type="button" class="basis-seg" data-basis="occurred" role="radio" aria-checked="false"
+                                onclick="setTimeBasis('occurred');generatePreview()">Passiert am</button>
+                    </div>
+                    <p class="basis-help" id="exportBasisNote"></p>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="exportFrom">Von</label>
+                        <input type="date" class="form-input" id="exportFrom" onchange="generatePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="exportTo">Bis</label>
+                        <input type="date" class="form-input" id="exportTo" onchange="generatePreview()">
+                    </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Bis</label>
-                    <input type="date" class="form-input" id="exportTo">
+                    <label class="form-label" for="exportSeverity">Schweregrad</label>
+                    <select class="form-select" id="exportSeverity" onchange="generatePreview()">
+                        <option value="all">Alle Stufen</option>
+                        <option value="critical">Nur Kritisch</option>
+                        <option value="critical,high">Kritisch + Hoch</option>
+                        <option value="critical,high,medium">Kritisch + Hoch + Mittel</option>
+                    </select>
                 </div>
+                <div class="export-actions">
+                    <button class="btn btn-cta" onclick="exportAsPDF()">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                        Als PDF drucken
+                    </button>
+                    <button class="btn" onclick="exportAsText()">Als Textdatei</button>
+                </div>
+                <p class="export-warn">Das Protokoll ist <strong>nicht verschlüsselt</strong>. Speicher es nicht auf einem Firmenrechner und gib es nur weiter, wem du es zeigen willst.</p>
             </div>
-            <div class="form-group">
-                <label class="form-label">Schweregrad-Filter</label>
-                <select class="form-select" id="exportSeverity">
-                    <option value="all">Alle Stufen</option>
-                    <option value="critical">Nur Kritisch</option>
-                    <option value="critical,high">Kritisch + Hoch</option>
-                    <option value="critical,high,medium">Kritisch + Hoch + Mittel</option>
-                </select>
-            </div>
-            <div style="margin-top:1rem;">
-                <label class="form-label">Vorschau</label>
-                <div class="export-preview" id="exportPreview">Klicke "Vorschau" um das Protokoll zu generieren.</div>
-            </div>
-            <div class="modal-footer" style="margin-top:1rem;">
-                <button class="btn" onclick="generatePreview()">Vorschau</button>
-                <button class="btn btn-success" onclick="exportAsText()">Als TXT</button>
-                <button class="btn btn-primary" onclick="exportAsPDF()">Als PDF</button>
+            <div class="export-sheet-wrap">
+                <div class="export-sheet">
+                    <div class="export-preview" id="exportPreview" translate="no"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -2833,6 +1030,8 @@
                 <label class="form-label">Neues Passwort (min. 8 Zeichen)</label>
                 <input type="password" class="form-input" id="newPwInput2" autocomplete="new-password">
                 <div class="lock-strength" style="margin-top:8px;"><div class="lock-strength-bar" id="newPwStrength2"></div></div>
+                <p class="pw-verdict" id="newPwStrength2Text" aria-live="polite"></p>
+                <button type="button" class="pw-gen" onclick="fillGeneratedPassword('newPwInput2', 'confirmPwInput2', 'newPwStrength2')">Sicheres Passwort vorschlagen</button>
             </div>
             <div class="form-group">
                 <label class="form-label">Neues Passwort bestätigen</label>
@@ -3019,6 +1218,70 @@
 </div>
 
 <!-- Session Timer -->
+<!-- ══════════════════════════════════════════
+     SICHERHEITSZENTRALE (schatten-lagebild.js) — Sperre einstellen,
+     sehen, wohin Daten gehen, Verfahren nachlesen.
+     ══════════════════════════════════════════ -->
+<div class="modal-overlay" id="securityModal">
+    <div class="modal sec-modal">
+        <div class="modal-head">
+            <h2>Sicherheit</h2>
+            <button class="modal-close" onclick="closeModal('securityModal')" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="modal-body">
+            <section class="sec-sec">
+                <h3 class="sec-h" id="secLockHead">Sperre</h3>
+                <div class="sec-line">
+                    <span class="sec-line-lbl" id="secLockLbl">Ohne Eingabe sperren nach</span>
+                    <div class="sec-seg" role="radiogroup" aria-labelledby="secLockLbl">
+                        <button type="button" class="basis-seg" data-lock-min="1" role="radio" aria-checked="false" onclick="setLockMinutes(this)">1 Min</button>
+                        <button type="button" class="basis-seg" data-lock-min="5" role="radio" aria-checked="false" onclick="setLockMinutes(this)">5 Min</button>
+                        <button type="button" class="basis-seg" data-lock-min="10" role="radio" aria-checked="true" onclick="setLockMinutes(this)">10 Min</button>
+                        <button type="button" class="basis-seg" data-lock-min="30" role="radio" aria-checked="false" onclick="setLockMinutes(this)">30 Min</button>
+                    </div>
+                </div>
+                <label class="sec-toggle">
+                    <input type="checkbox" id="prefLockOnHide" onchange="setLockPref('onHide', this.checked)">
+                    <span class="sec-toggle-ui" aria-hidden="true"></span>
+                    <span class="sec-toggle-txt">
+                        <span class="sec-toggle-name">Sperren, sobald du den Tab verlässt</span>
+                        <span class="sec-toggle-desc">Tab-Wechsel, Bildschirmsperre oder App-Wechsel am Handy sperren sofort. Dateiauswahl und Druckfenster sind ausgenommen.</span>
+                    </span>
+                </label>
+                <label class="sec-toggle">
+                    <input type="checkbox" id="prefNeutralTitle" onchange="setLockPref('neutralTitle', this.checked)">
+                    <span class="sec-toggle-ui" aria-hidden="true"></span>
+                    <span class="sec-toggle-txt">
+                        <span class="sec-toggle-name">Unauffälliger Tab-Titel</span>
+                        <span class="sec-toggle-desc">Im Browser-Tab steht „Notizen“ statt „Schatten-Berichtsheft“, auch im gesperrten Zustand.</span>
+                    </span>
+                </label>
+            </section>
+
+            <section class="sec-sec">
+                <h3 class="sec-h">Wohin deine Daten gehen</h3>
+                <ul class="sec-flows" id="secFlows"></ul>
+            </section>
+
+            <section class="sec-sec">
+                <h3 class="sec-h">Verfahren</h3>
+                <dl class="sec-spec">
+                    <div><dt>Verschlüsselung</dt><dd>AES-256-GCM, jede Datei und jeder Block mit eigenem Zufallswert</dd></div>
+                    <div><dt>Schlüssel aus dem Passwort</dt><dd>PBKDF2-SHA-256, 600.000 Runden, 32 Byte Salz</dd></div>
+                    <div><dt>Hauptschlüssel</dt><dd>256 Bit Zufall, im Browser nicht auslesbar</dd></div>
+                    <div><dt>Verschlüsselt</dt><dd>Einträge, eigene Kategorien, Chronik, Dateien samt Namen und Vorschaubildern</dd></div>
+                    <div><dt>Lesbar</dt><dd>Aktenzeichen, Zeitpunkt der letzten Änderung und Sicherung, Anzahl und Größe der Dateien, ungefähre Textmenge</dd></div>
+                </dl>
+            </section>
+
+            <div class="modal-footer sec-footer">
+                <a class="btn" href="/schatten-berichtsheft/sicherheit/" target="_blank" rel="noopener" data-hold-lock>Ausführliche Dokumentation</a>
+                <button type="button" class="btn" onclick="closeModal('securityModal');openChangePasswordModal()">Passwort ändern</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="session-timer" id="sessionTimer" style="display:none;">
     <div class="session-dot"></div>
     <span id="sessionTimerText">Sitzung: 0:00</span>
@@ -3044,14 +1307,15 @@
      das passiert erst, wenn wirklich eine Sitzung vorliegt. -->
 <script src="/config/supabase-config.js"></script>
 <script src="/Assets/js/mwl-dialog.js?v=701a9b3a42"></script>
-<script src="/Assets/js/berichtsheft/vault-store.js?v=7739e7ac19"></script>
-<script src="/Assets/js/berichtsheft/vault-cloud.js?v=0b559f57f2"></script>
+<script src="/Assets/js/berichtsheft/vault-store.js?v=cf96e473ac"></script>
+<script src="/Assets/js/berichtsheft/vault-cloud.js?v=1a899bb142"></script>
 <script src="/Assets/js/berichtsheft/vault-journal.js?v=fdd7bff66f"></script>
 <script src="/Assets/js/berichtsheft/file-preview.js?v=132116240b"></script>
 <script src="/Assets/js/berichtsheft/drive-backup.js?v=5282edac6b"></script>
-<script src="/Assets/js/berichtsheft/schatten-berichtsheft.js?v=7605a690f8"></script>
+<script src="/Assets/js/berichtsheft/schatten-berichtsheft.js?v=43efd93608"></script>
+<script src="/Assets/js/berichtsheft/schatten-lagebild.js?v=785010e7fd"></script>
 <script src="/Assets/js/ki-krypto.js?v=55f94171ac"></script>
-<script src="/Assets/js/berichtsheft/ki-briefkasten.js?v=30d89c9ada"></script>
+<script src="/Assets/js/berichtsheft/ki-briefkasten.js?v=14384b97db"></script>
 <script>
 /* Theme-Sync: Standalone-Seiten laufen ausserhalb der SPA und muessen den
    User-Akzent selbst nachziehen. Greift hier erst seit dem Redesign, weil das
@@ -3075,7 +1339,7 @@
 })();
 </script>
 <!-- Cloudflare Web Analytics (lazy + skip Localhost) -->
-<script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h===''||location.protocol==='file:')return;window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3aa3f484545341a0a8a390cd4dc9983a"}');document.body.appendChild(s);},2000);});})();</script><script>
+<script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h===''||location.protocol==='file:')return;try{if(localStorage.getItem('schatten_tresor_da')||localStorage.getItem('schatten_vault'))return;}catch(e){return;}window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3aa3f484545341a0a8a390cd4dc9983a"}');document.body.appendChild(s);},2000);});})();</script><script>
 /* Gesperrter Zustand: Einblenden beim Scrollen und das Kippen der grossen
    Aufnahme. Nach dem Entsperren ist #lockScreen ausgeblendet — der Observer
    meldet dann nichts, die Neigung misst nichts, beides kostet nichts. */

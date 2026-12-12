@@ -108,13 +108,19 @@
     // dieser Zuordnung waeren dieselbe Falle wie zwei Regler auf einen Zustand.
     function zeileZuSpiegel(r) {
         if (!r || !r.salt || !r.entries) return null;
+        // `pw_hash` wird bewusst NICHT gelesen: die Spalte trug bis v9.9.12 ein
+        // ungesalzenes SHA-256 des Tresor-Passworts (Luecke, siehe
+        // schatten-berichtsheft.js). Gelesen wird nur noch, was zum Auspacken taugt.
         return {
             v: r.v, caseId: r.case_id, salt: r.salt,
-            pwHash: r.pw_hash, wrappedKey: r.wrapped_key,
+            wrappedKey: r.wrapped_key,
             updatedAt: r.updated_at,
             timeBasis: r.time_basis || null,
             entries: r.entries, categories: r.categories || null,
-            filesLocalOnly: true
+            filesLocalOnly: true,
+            // Nur OB die Spalte noch belegt ist, nie ihr Wert: dann schreibt
+            // scrubLegacySecrets() die Zeile beim Entsperren neu (mit null).
+            altlastPwHash: !!r.pw_hash
         };
     }
 
@@ -124,7 +130,9 @@
             v: m.v || 2,
             case_id: m.caseId || null,
             salt: m.salt,
-            pw_hash: m.pwHash || null,
+            // 🔴 IMMER null schicken, nie weglassen: ein upsert ohne die Spalte
+            // liesse den alten Hash in der Zeile stehen.
+            pw_hash: null,
             wrapped_key: m.wrappedKey || null,
             entries: m.entries || null,
             categories: m.categories || null,

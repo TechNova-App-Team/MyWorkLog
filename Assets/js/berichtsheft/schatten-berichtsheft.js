@@ -561,10 +561,17 @@ async function decrypt(envelope, key) {
     return new TextDecoder().decode(pt);
 }
 
-function getPasswordHash(password) {
-    // Simple hash for password verification (NOT the encryption key)
-    return crypto.subtle.digest('SHA-256', strToU8(password)).then(buf => u8ToB64(new Uint8Array(buf)));
-}
+// 🔴 Es gibt bewusst KEINEN Passwort-Hash mehr. Bis v9.9.12 stand hier
+// `pwHash = SHA-256(Passwort)`, ungesalzen und ohne Iterationen — im Tresor-Kopf,
+// in jedem Backup, in der Cloud-Zeile (`schatten_vault.pw_hash`). Damit war
+// PBKDF2 wertlos: wer den Kopf hatte, probierte Passwoerter mit der Rate von
+// SHA-256 (eine RTX 4090 schafft rund 22 Mrd./s) statt mit der von PBKDF2 mit
+// 600.000 Runden (rund 15.000/s) — gut eine Million Mal schneller, und gegen
+// ungesalzene Hashes helfen sogar vorberechnete Tabellen.
+// Ob ein Passwort stimmt, entscheidet jetzt allein der GCM-Tag beim Auspacken
+// des Hauptschluessels (`passwordOpensVault`). Das kostet dieselben 600.000
+// Runden wie das Entsperren — genau so soll es sein. Alte Koepfe verlieren das
+// Feld beim ersten Entsperren (scrubLegacySecrets).
 
 function u8ToHex(arr) {
     return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -582,24 +589,124 @@ async function contentFingerprint(entry) {
     return u8ToHex(new Uint8Array(buf)).slice(0, 16);
 }
 
-function calcPwStrength(pw) {
-    let s = 0;
-    if (pw.length >= 8) s++;
-    if (pw.length >= 12) s++;
-    if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s++;
-    if (/\d/.test(pw)) s++;
-    if (/[^a-zA-Z0-9]/.test(pw)) s++;
-    return s; // 0-5
+// ─── Passwortstaerke ────────────────────────────────────
+// Bis v9.9.12 zaehlte die Anzeige Zeichenklassen: „Sommer2026!" bekam volle
+// Punktzahl, obwohl es zu den ersten Kandidaten jeder Woerterliste gehoert.
+// Jetzt: grobe Entropie-Schaetzung mit Abzuegen fuer die Muster, die
+// Knackprogramme zuerst probieren, und daraus eine Zeit — die einzige Zahl,
+// die man ohne Fachwissen einordnen kann.
+//
+// Gemessen, nicht geschaetzt: hashcat 6.2.6 auf einer RTX 4090 schafft im
+// Modus 10900 (PBKDF2-HMAC-SHA256) 8.865,7 kH/s bei 999 Runden (Chick3nman,
+// gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd). Bei 600.000
+// Runden sind das rund 14.760 Versuche pro Sekunde und Grafikkarte.
+const PW_GUESSES_PER_SECOND = 15000;
+
+// Kleingeschrieben, ohne Umlaute — verglichen wird gegen eine ebenso
+// vereinfachte Form der Eingabe.
+const PW_COMMON_PARTS = ['passwort', 'password', 'passw', 'kennwort', 'hallo', 'ausbildung', 'azubi', 'schatten',
+    'berichtsheft', 'myworklog', 'qwertz', 'qwerty', 'asdf', 'yxcv', '123456', '1234', '0000', 'abcd', 'sommer', 'winter',
+    'herbst', 'fruehling', 'geheim', 'sicher', 'liebe', 'schatz', 'fussball', 'schalke', 'bayern', 'dortmund', 'admin',
+    'test', 'login', 'willkommen', 'chef', 'arbeit', 'firma', 'ichliebedich', 'iloveyou', 'master', 'dragon', 'monkey'];
+
+function estimatePwBits(pw) {
+    if (!pw) return 0;
+    let pool = 0;
+    if (/[a-z]/.test(pw)) pool += 26;
+    if (/[A-Z]/.test(pw)) pool += 26;
+    if (/[0-9]/.test(pw)) pool += 10;
+    if (/[^a-zA-Z0-9]/.test(pw)) pool += 33;
+    const perChar = Math.log2(Math.max(pool, 2));
+    let bits = pw.length * perChar;
+
+    const flat = pw.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        .replace(/[@4]/g, 'a').replace(/3/g, 'e').replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[5$]/g, 's');
+    PW_COMMON_PARTS.forEach(w => {
+        if (flat.includes(w)) bits -= Math.max(0, (w.length * perChar) - 10);
+    });
+    // Ein Wort, Jahreszahl oder Ziffern, ein Zeichen: das haeufigste Muster
+    // ueberhaupt („Sommer2026!") — egal wie lang, es faellt frueh.
+    if (/^[A-Za-zÄÖÜäöüß]+[0-9]{1,4}[^A-Za-z0-9]?$/.test(pw)) bits = Math.min(bits, 30);
+    if (/(.)\1{2,}/.test(pw)) bits -= 8;
+    if (/(?:0123|1234|2345|3456|4567|5678|6789|abcd|bcde|cdef)/i.test(pw)) bits -= 8;
+    if (/(19|20)[0-9]{2}/.test(pw)) bits -= 4;
+    return Math.max(0, Math.round(bits));
 }
+
+// Stufen 0–5; handleSetup verlangt mindestens 2 (≈ 36 Bit, rund
+// 70 Jahre gegen EINE Grafikkarte im Mittel).
+function calcPwStrength(pw) {
+    const b = estimatePwBits(pw);
+    if (b < 28) return 0;
+    if (b < 36) return 1;
+    if (b < 45) return 2;
+    if (b < 56) return 3;
+    if (b < 70) return 4;
+    return 5;
+}
+
+// Mittlere Zeit (halber Suchraum) gegen eine einzelne starke Grafikkarte.
+function pwCrackTimeLabel(bits) {
+    const sec = Math.pow(2, Math.max(bits - 1, 0)) / PW_GUESSES_PER_SECOND;
+    const year = 365.25 * 86400;
+    if (sec < 60) return L('Sekunden', 'seconds');
+    if (sec < 3600) return L('Minuten', 'minutes');
+    if (sec < 86400) return L('Stunden', 'hours');
+    if (sec < 30 * 86400) return Math.round(sec / 86400) + L(' Tage', ' days');
+    if (sec < year) return Math.round(sec / (30 * 86400)) + L(' Monate', ' months');
+    if (sec < 1000 * year) return Math.round(sec / year).toLocaleString(mwlLocale()) + L(' Jahre', ' years');
+    return L('mehr als 1.000 Jahre', 'more than 1,000 years');
+}
+
+const PW_LEVEL_NAMES = [L('Sehr schwach', 'Very weak'), L('Schwach', 'Weak'), L('Ausreichend', 'Fair'),
+                        L('Gut', 'Good'), L('Stark', 'Strong'), L('Sehr stark', 'Very strong')];
 
 function updateStrengthBar(pw, barId) {
     const bar = document.getElementById(barId);
     if (!bar) return;
     const s = calcPwStrength(pw);
-    const pct = (s / 5) * 100;
-    const colors = ['#ef4444', '#f59e0b', '#f59e0b', '#10b981', '#10b981', '#06b6d4'];
-    bar.style.width = pct + '%';
-    bar.style.background = colors[s] || '#ef4444';
+    bar.style.width = pw ? Math.max(8, (s / 5) * 100) + '%' : '0%';
+    bar.dataset.level = String(s);
+    const verdict = document.getElementById(barId + 'Text');
+    if (!verdict) return;
+    if (!pw) { verdict.textContent = ''; return; }
+    verdict.textContent = PW_LEVEL_NAMES[s] + L(' — mit einer starken Grafikkarte im Schnitt ', ' — on average ') +
+        pwCrackTimeLabel(estimatePwBits(pw)) + L(' zum Knacken', ' to crack with one strong graphics card');
+}
+
+// Aussprechbarer Vorschlag ohne Woerterliste: 8 Silben aus Konsonant + Vokal
+// (18 × 5 = 90 Moeglichkeiten je Silbe) und zwei Ziffern ergeben rund 58 Bit —
+// im Schnitt Hunderttausende Jahre gegen eine Grafikkarte, und man kann es
+// sich vorsagen. Zufall nur aus crypto.getRandomValues, mit Verwerfen statt
+// Modulo, damit keine Silbe haeufiger kommt als eine andere.
+function pwRandomIndex(n) {
+    const lim = Math.floor(0x100000000 / n) * n;
+    const buf = new Uint32Array(1);
+    do { crypto.getRandomValues(buf); } while (buf[0] >= lim);
+    return buf[0] % n;
+}
+
+function generatePassphrase() {
+    const C = 'bdfghjklmnprstvwz', V = 'aeiou';
+    const cons = (C + 'x').split('');
+    const groups = [];
+    for (let g = 0; g < 4; g++) {
+        let s = '';
+        for (let k = 0; k < 2; k++) s += cons[pwRandomIndex(cons.length)] + V[pwRandomIndex(V.length)];
+        groups.push(s.charAt(0).toUpperCase() + s.slice(1));
+    }
+    return groups.join('-') + '-' + pwRandomIndex(10) + pwRandomIndex(10);
+}
+
+function fillGeneratedPassword(newId, confirmId, barId) {
+    const pw = generatePassphrase();
+    const a = document.getElementById(newId), b = document.getElementById(confirmId);
+    if (!a || !b) return;
+    a.value = pw; b.value = pw;
+    a.type = 'text';
+    updateStrengthBar(pw, barId);
+    showToast(L('Vorschlag eingesetzt — schreib ihn auf Papier und bewahr ihn getrennt vom Gerät auf',
+                'Suggestion filled in — write it down on paper and keep it away from the device'), 'info');
 }
 
 // ═════════════════════════════════════════
@@ -619,9 +726,13 @@ function updateStrengthBar(pw, barId) {
 //  Dateien bleiben unberuehrt. Das Passwort wird weiterhin nirgends
 //  gespeichert und verlaesst das Geraet nicht.
 
-let vaultMeta = null;         // Tresor-Kopf: {v, caseId, salt, pwHash, wrappedKey, updatedAt}
+let vaultMeta = null;         // Tresor-Kopf: {v, caseId, salt, wrappedKey, updatedAt, timeBasis}
 let legacyVault = null;       // v1-Tresor aus localStorage, wartet auf Migration beim Entsperren
 let pendingCloudVault = null; // Neuerer Stand aus der Cloud-Freigabe, wartet aufs Zusammenfuehren
+// Traegt der localStorage-Spiegel oder die Cloud-Zeile noch den alten
+// Passwort-Hash? Dann muss scrubLegacySecrets() beide neu schreiben, auch wenn
+// der Kopf in IndexedDB schon sauber ist (Zeile von einem anderen Geraet).
+let legacyHashAbroad = false;
 
 function getVault() { return vaultMeta; }
 function isFirstTime() { return !vaultMeta; }
@@ -672,7 +783,6 @@ function generateCaseId() {
 async function createVault(password) {
     const salt = crypto.getRandomValues(new Uint8Array(SALT_LENGTH));
     const kek = await deriveKey(password, salt);
-    const pwHash = await getPasswordHash(password);
 
     const masterRaw = crypto.getRandomValues(new Uint8Array(32));
     derivedKey = await importMasterKey(masterRaw);
@@ -681,7 +791,6 @@ async function createVault(password) {
         v: 2,
         caseId: generateCaseId(),
         salt: u8ToB64(salt),
-        pwHash: pwHash,
         wrappedKey: await wrapMasterKey(masterRaw, kek),
         updatedAt: new Date().toISOString()
     };
@@ -750,7 +859,56 @@ async function unlockVault(password) {
         await vsPutMeta(vaultMeta);
     }
     if (pendingCloudVault) await mergeCloudVault(password);
+    await scrubLegacySecrets();
     await vsRequestPersist();
+}
+
+// Prueft ein Passwort gegen einen Tresor-Kopf, OHNE Zustand anzufassen. Der
+// einzige Beweis ist ein gelungenes Auspacken (GCM-Tag) — kein Hash daneben.
+// v1-Koepfe (vor der Umschlag-Verschluesselung) haben keinen wrappedKey; dort
+// traegt der Eintrags-Block im Kopf denselben Tag.
+async function passwordOpensVault(password, meta) {
+    if (!meta || !password || !meta.salt) return false;
+    try {
+        const kek = await deriveKey(password, b64ToU8(meta.salt));
+        if (meta.wrappedKey) {
+            const raw = await unwrapMasterKey(meta.wrappedKey, kek);
+            raw.fill(0);
+        } else {
+            await decrypt(meta.entries, kek);
+        }
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+// Raeumt Altlasten aus Koepfen frueherer Versionen weg — laeuft nach JEDEM
+// Entsperren, ist aber nach dem ersten Mal ein Leerlauf:
+//   1. `pwHash` (ungesalzenes SHA-256, siehe oben) aus Kopf, localStorage-
+//      Spiegel und Cloud-Zeile. Die Cloud bekommt `pw_hash: null` explizit
+//      geschickt (vault-cloud.js) — ein upsert ohne die Spalte liesse den
+//      alten Wert stehen.
+//   2. Datei-Metadaten im Klartext (Name, Typ, VORSCHAUBILD) werden versiegelt.
+// Gab es etwas zu tun, setzt es `vaultMeta.notice`: dann soll der Nutzer
+// einmal hoeren, dass alte Backups das Feld noch tragen. Die Marke bleibt im
+// Kopf, bis er den Hinweis wegklickt (schatten-lagebild.js) — ein Toast
+// waere bei dieser Nachricht zu schnell wieder weg.
+async function scrubLegacySecrets() {
+    let hadHash = false;
+    if (vaultMeta && Object.prototype.hasOwnProperty.call(vaultMeta, 'pwHash')) {
+        delete vaultMeta.pwHash;
+        vaultMeta.notice = 'pwhash';
+        hadHash = true;
+        await vsPutMeta(vaultMeta);
+    }
+    await sealLegacyFileMetas();
+    if (legacyHashAbroad && !hadHash) {
+        vaultMeta.notice = 'pwhash';
+        await vsPutMeta(vaultMeta);
+    }
+    if (hadHash || legacyHashAbroad) syncCloudMirror();
+    legacyHashAbroad = false;
 }
 
 // ─── Abgleich mit der Cloud-Freigabe ────────────────────
@@ -769,7 +927,9 @@ async function mergeCloudVault(password) {
     // Anderer Passwort-Stamm: dann gehoert die Kopie zu einem anderen Tresor
     // (oder das Passwort wurde auf dem anderen Geraet geaendert). Hier NICHTS
     // anfassen — lieber nichts tun als den falschen Tresor ueberschreiben.
-    if (cloud.pwHash !== vaultMeta.pwHash) {
+    // Geprueft wird durch Auspacken, nicht mehr per Hash-Vergleich (siehe
+    // passwordOpensVault) — der Hash war die Luecke.
+    if (!(await passwordOpensVault(password, cloud))) {
         showToast(L('In der Cloud liegt ein Tresor mit anderem Passwort — dein lokaler Stand bleibt unverändert',
                     'The cloud holds a vault with a different password — your local state is unchanged'), 'warning');
         return;
@@ -905,7 +1065,6 @@ async function migrateLegacyVault(kek) {
         v: 2,
         caseId: vaultMeta.caseId || generateCaseId(),
         salt: vaultMeta.salt,
-        pwHash: vaultMeta.pwHash,
         wrappedKey: await wrapMasterKey(masterRaw, kek),
         timeBasis: vaultMeta.timeBasis || null,
         updatedAt: new Date().toISOString()
@@ -1066,7 +1225,7 @@ function syncCloudMirror() {
         if (!vaultMeta) return;
         const mirror = {
             v: vaultMeta.v, caseId: vaultMeta.caseId, salt: vaultMeta.salt,
-            pwHash: vaultMeta.pwHash, wrappedKey: vaultMeta.wrappedKey,
+            wrappedKey: vaultMeta.wrappedKey,
             updatedAt: vaultMeta.updatedAt || new Date().toISOString(),
             timeBasis: vaultMeta.timeBasis || null,
             entries: null, categories: null, filesLocalOnly: true
@@ -1114,20 +1273,22 @@ function formatBytes(bytes) {
 // Millisekunden und Minuten.
 async function changePassword(currentPw, newPw) {
     if (!vaultMeta) throw new Error(L('Kein Tresor gefunden', 'No vault found'));
-    const currentHash = await getPasswordHash(currentPw);
-    if (currentHash !== vaultMeta.pwHash) throw new Error(L('Aktuelles Passwort ist falsch', 'Current password is wrong'));
-
     const oldKek = await deriveKey(currentPw, b64ToU8(vaultMeta.salt));
-    const masterRaw = await unwrapMasterKey(vaultMeta.wrappedKey, oldKek);
+    let masterRaw;
+    try {
+        masterRaw = await unwrapMasterKey(vaultMeta.wrappedKey, oldKek);
+    } catch (e) {
+        throw new Error(L('Aktuelles Passwort ist falsch', 'Current password is wrong'));
+    }
 
     const salt = crypto.getRandomValues(new Uint8Array(SALT_LENGTH));
     const newKek = await deriveKey(newPw, salt);
 
     vaultMeta = Object.assign({}, vaultMeta, {
         salt: u8ToB64(salt),
-        pwHash: await getPasswordHash(newPw),
         wrappedKey: await wrapMasterKey(masterRaw, newKek)
     });
+    delete vaultMeta.pwHash;
     masterRaw.fill(0);
 
     await vsPutMeta(vaultMeta);
@@ -1168,7 +1329,6 @@ async function buildBackupBlob(onProgress) {
         exportedAt: new Date().toISOString(),
         caseId: vaultMeta.caseId,
         salt: vaultMeta.salt,
-        pwHash: vaultMeta.pwHash,
         wrappedKey: vaultMeta.wrappedKey || null,
         timeBasis: vaultMeta.timeBasis || null,
         entries: entriesRec ? { iv: entriesRec.iv, data: entriesRec.data } : null,
@@ -1210,6 +1370,11 @@ async function exportBackup() {
         a.download = backupFileName();
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 10000);
+        // Fuer die Erinnerung im Lagebild. Steht im Klartext-Kopf — ein
+        // Zeitstempel verraet nichts, was die Datei-Zeiten nicht auch zeigen.
+        vaultMeta.lastBackupAt = new Date().toISOString();
+        try { await vsPutMeta(vaultMeta); } catch (e) { /* Erinnerung ist Komfort, kein Muss */ }
+        if (typeof renderLagebild === 'function') renderLagebild();
         showToast(L('Backup heruntergeladen (' + formatBytes(blob.size) + ') — an einem zweiten Ort sicher aufbewahren',
                     'Backup downloaded (' + formatBytes(blob.size) + ') — keep it safe in a second location'), 'success');
     } catch (e) {
@@ -1220,8 +1385,11 @@ async function exportBackup() {
 // v2 = neues Format mit Dateien, v1 = der alte localStorage-Block.
 // Beide bleiben importierbar; wer eine alte Sicherung herumliegen hat, soll
 // sie nicht wegwerfen muessen.
+// Seit v9.9.13 tragen Sicherungen keinen `pwHash` mehr — erkannt wird ein
+// Tresor an Salt + Schluesselumschlag (v2) bzw. Salt + Eintrags-Block (v1).
 function isValidVaultShape(v) {
-    return !!(v && typeof v === 'object' && v.salt && v.pwHash && v.entries && v.entries.iv && v.entries.data);
+    return !!(v && typeof v === 'object' && v.salt && v.entries && v.entries.iv && v.entries.data &&
+              (v.wrappedKey || v.pwHash));
 }
 
 // Spielt ein bereits geparstes Backup ein. Getrennt von der Datei-Lesung,
@@ -1259,7 +1427,6 @@ async function applyBackupObject(parsed) {
             v: parsed.wrappedKey ? 2 : 1,
             caseId: parsed.caseId || generateCaseId(),
             salt: parsed.salt,
-            pwHash: parsed.pwHash,
             wrappedKey: parsed.wrappedKey || null,
             timeBasis: isTimeBasis(parsed.timeBasis) ? parsed.timeBasis : null,
             // v1-Backups tragen die Eintraege im Kopf; unlockVault() erkennt
@@ -1279,8 +1446,13 @@ async function applyBackupObject(parsed) {
             await vsPutJournal(parsed.journal);
         }
 
+        // Versiegelte Metadaten (ab v9.9.13) unveraendert uebernehmen; Klartext-
+        // Metadaten aelterer Sicherungen versiegelt scrubLegacySecrets() beim
+        // ersten Entsperren — hier gibt es noch keinen Schluessel.
         for (const f of (parsed.files || [])) {
-            const meta = { id: f.id, name: f.name, mime: f.mime, size: f.size, createdAt: f.createdAt, thumb: f.thumb || null };
+            const meta = f.sealed
+                ? { id: f.id, size: f.size, createdAt: f.createdAt, sealed: f.sealed }
+                : { id: f.id, name: f.name, mime: f.mime, size: f.size, createdAt: f.createdAt, thumb: f.thumb || null };
             await vsPutFile(meta, vsB64ToBuf(f.data), b64ToU8(f.iv));
         }
     } catch (e) {
@@ -1608,7 +1780,7 @@ async function handleUnlock() {
         enterApp();
     } catch (e) {
         errEl.textContent = e.message;
-        btn.disabled = false; btnText.textContent = L('ZUGANG GEWÄHREN', 'GRANT ACCESS');
+        btn.disabled = false; btnText.textContent = L('Entsperren', 'Unlock');
         // Erst nach einem tatsaechlich falschen Passwort zeigen — sonst waere
         // es eine Einladung, den eigenen Tresor grundlos zu loeschen.
         document.getElementById('forgotPasswordLink').style.display = 'block';
@@ -1663,7 +1835,7 @@ async function handleSetup() {
     const confirm = document.getElementById('confirmPwInput').value;
     const errEl = document.getElementById('setupError');
     if (pw.length < 8) { errEl.textContent = L('Mindestens 8 Zeichen', 'At least 8 characters'); return; }
-    if (calcPwStrength(pw) < 2) { errEl.textContent = L('Passwort zu schwach — verwende Groß/Kleinbuchstaben, Zahlen und Sonderzeichen', 'Password too weak — use upper/lowercase letters, numbers and special characters'); return; }
+    if (calcPwStrength(pw) < 2) { errEl.textContent = L('Passwort zu schwach — mach es länger oder lass dir einen Vorschlag erzeugen', 'Password too weak — make it longer or generate a suggestion'); return; }
     if (pw !== confirm) { errEl.textContent = L('Passwörter stimmen nicht überein', 'Passwords do not match'); return; }
     try {
         await createVault(pw);
@@ -1677,6 +1849,13 @@ async function handleSetup() {
 }
 
 async function enterApp() {
+    // Merker fuer ph-init.js und den Beacon im Seitenfuss: auf einem Geraet mit
+    // Tresor laedt die Seite ab dem naechsten Aufruf kein fremdes Skript mehr.
+    // Steht HIER und nicht in unlockVault(), weil Anlegen und Backup-Import
+    // nicht durch unlockVault() laufen — bis zum Browser-Test am 12.12.2026
+    // fehlte die Marke nach dem Anlegen. Wird bewusst nie entfernt, auch nicht
+    // beim Loeschen des Tresors.
+    try { localStorage.setItem('schatten_tresor_da', '1'); } catch (e) { /* privat-Modus */ }
     // Datei-Metadaten VOR dem ersten Rendern laden, sonst zeigt die Liste
     // beim Entsperren kurz Typ-Symbole statt der Vorschaubilder.
     await refreshFileMetaCache();
@@ -1699,8 +1878,14 @@ async function enterApp() {
     startSessionTimer();
     resetAutoLock();
     syncTimeBasisControls();
+    // Der eine inszenierte Moment der App: die Zeitleiste zeichnet sich beim
+    // Entsperren einmal von oben auf (CSS .is-entering, reduced-motion aus).
+    const listEl = document.getElementById('entriesList');
+    listEl.classList.add('is-entering');
+    setTimeout(() => listEl.classList.remove('is-entering'), 1400);
     renderEntries();
     updateStats();
+    if (typeof renderSecurityNotice === 'function') renderSecurityNotice();
     // Erst nach dem Entsperren: vorher sind die eigenen Kategorien noch
     // verschluesselt und wuerden in beiden Listen fehlen.
     installCategoryValueMirror();
@@ -1710,12 +1895,44 @@ async function enterApp() {
     if (typeof kiLaden === 'function') kiLaden();
 }
 
-function lockApp() {
+// 🔴 Sperren heisst: nichts Entschluesseltes bleibt zurueck — weder im
+// Speicher noch im DOM. Bis v9.9.12 leerte lockApp() nur Schluessel und
+// Eintrags-Array; die gerenderte Zeitleiste (voller Klartext), die
+// Vorschaubilder im Cache, die Export-Vorschau, ein halb ausgefuelltes
+// Formular und der Aenderungsverlauf blieben im DOM stehen, nur per CSS
+// ausgeblendet. Jeder, der danach die Entwicklerwerkzeuge oeffnete, las alles.
+function wipeUnlockedState() {
     derivedKey = null;
     entries = [];
     // Die eigenen Kategorien sind Tresor-Inhalt und duerfen nach dem
     // Sperren nicht im Speicher stehen bleiben.
     customCategories = [];
+    fileMetaCache = new Map();
+    vaultJournal = [];
+    currentAttachments = [];
+    if (typeof exportSelection !== 'undefined') exportSelection.clear();
+    releaseViewerUrl();
+
+    document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+    document.body.style.overflow = '';
+    const menu = document.getElementById('vaultMenu');
+    if (menu) menu.classList.remove('open');
+
+    const clearHtml = ['entriesList', 'exportPreview', 'historyModalBody', 'journalResult', 'attachmentViewerBody',
+                       'attachmentThumbs', 'categoryFieldsContainer', 'severityBar', 'severityLegend', 'lostTimeWrap',
+                       'driveList', 'lagebildBody', 'deadlineList'];
+    clearHtml.forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+    const clearVal = ['entryText', 'entryWitnesses', 'entryDate', 'entryTime', 'entryEditId', 'searchInput',
+                      'quickCaptureInput', 'catPickerSearch', 'currentPwInput', 'newPwInput2', 'confirmPwInput2',
+                      'vaultCloudPwInput', 'customCatName'];
+    clearVal.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    ['statTotal', 'statCritical', 'statHigh', 'statOpen'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '0'; });
+    const span = document.getElementById('statSpan');
+    if (span) span.textContent = '—';
+}
+
+function lockApp() {
+    wipeUnlockedState();
     if (typeof kiVergessen === 'function') kiVergessen();
     document.getElementById('mainApp').classList.remove('visible');
     document.getElementById('mainApp').style.display = 'none';
@@ -2009,19 +2226,13 @@ function isVaultCloudSyncOn() {
     try { return localStorage.getItem(CLOUD_FLAG_KEY) === '1'; } catch (e) { return false; }
 }
 
-// Prueft ein Passwort, ohne den Zustand anzufassen: Schluessel neu ableiten und
-// einen Entschluesselungsversuch machen. Der pwHash im Tresor waere billiger,
-// aber ein echter Entschluesselungsversuch ist der Beweis, nicht nur ein Indiz.
-async function verifyVaultPassword(password) {
-    const vault = getVault();
-    if (!vault || !password) return false;
-    try {
-        const key = await deriveKey(password, b64ToU8(vault.salt));
-        await decrypt(vault.entries, key);
-        return true;
-    } catch (e) {
-        return false;
-    }
+// 🔴 Bis v9.9.12 entschluesselte diese Funktion `vault.entries` mit dem
+// Passwort-Schluessel. Im Format v2 gibt es `entries` im Kopf gar nicht (und
+// der Block haengt am Hauptschluessel, nicht am Passwort) — sie lieferte also
+// auch beim RICHTIGEN Passwort false, und die Cloud-Freigabe liess sich weder
+// ein- noch ausschalten. Gemessen 11.12.2026 im Browser.
+function verifyVaultPassword(password) {
+    return passwordOpensVault(password, getVault());
 }
 
 function updateCloudSyncUI() {
@@ -2095,6 +2306,7 @@ function triggerBackupExport() {
 
 function triggerBackupImportPicker() {
     document.getElementById('vaultMenu').classList.remove('open');
+    holdHideLock();
     document.getElementById('backupFileInput').click();
 }
 
@@ -2102,16 +2314,68 @@ function triggerBackupImportPickerFromLock() {
     document.getElementById('backupFileInputLock').click();
 }
 
-// Auto-lock after inactivity
+// ─── Sperr-Einstellungen ────────────────────────────────
+// Liegen im localStorage, nicht im Tresor: sie muessen VOR dem Entsperren
+// gelten (neutraler Tab-Titel) und verraten nichts ueber den Inhalt.
+const LOCK_PREFS_KEY = 'schatten_lock_prefs';
+const LOCK_MINUTE_CHOICES = [1, 5, 10, 30];
+
+function lockPrefs() {
+    let p = {};
+    try { p = JSON.parse(localStorage.getItem(LOCK_PREFS_KEY) || '{}') || {}; } catch (e) { p = {}; }
+    return {
+        minutes: LOCK_MINUTE_CHOICES.includes(p.minutes) ? p.minutes : AUTO_LOCK_MS / 60000,
+        onHide: p.onHide === true,
+        neutralTitle: p.neutralTitle === true,
+    };
+}
+
+function saveLockPrefs(patch) {
+    const next = Object.assign(lockPrefs(), patch);
+    try { localStorage.setItem(LOCK_PREFS_KEY, JSON.stringify(next)); } catch (e) { /* privater Modus: gilt nur fuer diese Sitzung */ }
+    applyNeutralTitle();
+    if (derivedKey) resetAutoLock();
+    return next;
+}
+
+const ORIGINAL_TITLE = document.title;
+function applyNeutralTitle() {
+    document.title = lockPrefs().neutralTitle ? L('Notizen', 'Notes') : ORIGINAL_TITLE;
+}
+
 function resetAutoLock() {
     if (autoLockTimer) clearTimeout(autoLockTimer);
     autoLockTimer = setTimeout(() => {
         if (derivedKey) lockApp();
-    }, AUTO_LOCK_MS);
+    }, lockPrefs().minutes * 60000);
 }
 
 ['mousemove', 'keydown', 'scroll', 'touchstart', 'click'].forEach(ev => {
     document.addEventListener(ev, () => { if (derivedKey) resetAutoLock(); }, { passive: true });
+});
+
+// „Beim Verlassen sperren": jeder Wechsel weg vom Tab sperrt sofort.
+// 🔴 Ausnahme sind Wege, die den Tab SELBST verlassen — Dateiauswahl (auf
+// Android ein eigener Bildschirm), Druckfenster des PDF-Exports, Google-
+// Anmeldung fuer Drive. Ohne die Ausnahme sperrt der Tresor mitten im
+// Hochladen eines Beweisfotos, und die Auswahl ist verloren. Die Frist gilt
+// zwei Minuten oder bis der Tab wieder sichtbar ist.
+let hideLockHoldUntil = 0;
+function holdHideLock() { hideLockHoldUntil = Date.now() + 120000; }
+
+// Drive-Anmeldung (Google-Fenster) und „In neuem Tab oeffnen" im Betrachter
+// verlassen den Tab ebenfalls — die Knoepfe entstehen teils per innerHTML,
+// deshalb hier ein Zuhoerer statt einzelner Aufrufe.
+document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t && t.closest && t.closest('#driveModal button, .viewer-open-tab, [data-hold-lock]')) holdHideLock();
+}, true);
+
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { hideLockHoldUntil = 0; return; }
+    if (!derivedKey || !lockPrefs().onHide) return;
+    if (Date.now() < hideLockHoldUntil) return;
+    lockApp();
 });
 
 // Session timer
@@ -2148,9 +2412,47 @@ let currentAttachments = [];
 // Suche. Der Cache haelt nur Metadaten (inkl. kleinem Thumbnail), nie Bytes.
 let fileMetaCache = new Map();
 
+// ─── Versiegelte Datei-Metadaten ────────────────────────
+// Bis v9.9.12 lagen Dateiname, Typ und das 320-px-VORSCHAUBILD jedes
+// Beweismittels im Klartext in IndexedDB und in jedem Backup (also auch in
+// Google Drive). Wer nur an das Browserprofil kam — Firmen-IT am
+// Arbeitsplatzrechner —, sah die Fotos verkleinert und las Namen wie
+// „Chef_Lager_Samstag.jpg", ohne je das Passwort zu brauchen.
+// Klartext bleiben nur id (Schluessel), size (verraet nichts, was die Laenge
+// des Geheimtexts nicht ohnehin verraet) und createdAt (Speicheranzeige).
+async function sealFileMeta(meta) {
+    const inner = JSON.stringify({ name: meta.name, mime: meta.mime, thumb: meta.thumb || null });
+    return { id: meta.id, size: meta.size, createdAt: meta.createdAt, sealed: await encrypt(inner, derivedKey) };
+}
+
+async function openFileMeta(rec) {
+    if (!rec) return null;
+    if (!rec.sealed) return rec;                      // Altbestand, wird beim Entsperren versiegelt
+    try {
+        const inner = JSON.parse(await decrypt(rec.sealed, derivedKey));
+        return { id: rec.id, size: rec.size, createdAt: rec.createdAt, name: inner.name, mime: inner.mime, thumb: inner.thumb || null };
+    } catch (e) {
+        // Fremder Schluessel (z. B. nach einem Reset liegengeblieben): als
+        // unbenannte Datei fuehren statt den ganzen Cache scheitern zu lassen.
+        return { id: rec.id, size: rec.size, createdAt: rec.createdAt, name: L('Datei', 'File'), mime: 'application/octet-stream', thumb: null };
+    }
+}
+
+async function sealLegacyFileMetas() {
+    if (!derivedKey) return 0;
+    let n = 0;
+    for (const rec of await vsAllFileMeta()) {
+        if (rec.sealed) continue;
+        await vsPutFileMeta(await sealFileMeta(rec));
+        n++;
+    }
+    return n;
+}
+
 async function refreshFileMetaCache() {
     const all = await vsAllFileMeta();
-    fileMetaCache = new Map(all.map(f => [f.id, f]));
+    const opened = await Promise.all(all.map(openFileMeta));
+    fileMetaCache = new Map(opened.filter(Boolean).map(f => [f.id, f]));
 }
 
 // Bytes wegraeumen, auf die kein Eintrag mehr zeigt: abgebrochene
@@ -2250,7 +2552,8 @@ async function handleAttachmentSelect(fileList) {
                 createdAt: new Date().toISOString(),
                 thumb: thumb
             };
-            await vsPutFile(meta, enc.data, enc.iv);
+            await vsPutFile(await sealFileMeta(meta), enc.data, enc.iv);
+            fileMetaCache.set(meta.id, meta);
             const idx = currentAttachments.findIndex(a => a.id === pendingId);
             if (idx !== -1) currentAttachments[idx] = { id: meta.id, name: meta.name, mime: meta.mime, size: meta.size, thumb: thumb };
         } catch (e) {
@@ -2288,7 +2591,7 @@ function renderAttachmentThumbs() {
         return '<div class="attach-tile' + (a.pending ? ' is-pending' : '') + '" data-kind="' + kind + '">' +
             '<div class="attach-tile-face">' + face + '</div>' +
             '<div class="attach-tile-meta">' +
-                '<span class="attach-tile-name" title="' + escapeHtml(a.name) + '">' + escapeHtml(a.name) + '</span>' +
+                '<span class="attach-tile-name" translate="no" title="' + escapeHtml(a.name) + '">' + escapeHtml(a.name) + '</span>' +
                 '<span class="attach-tile-size">' + (a.pending ? L('wird verschlüsselt …', 'encrypting …') : formatBytes(a.size)) + '</span>' +
             '</div>' +
             (a.pending ? '' :
@@ -2317,7 +2620,7 @@ function releaseViewerUrl() {
 }
 
 async function loadAttachmentBlob(id) {
-    const meta = await vsGetFileMeta(id);
+    const meta = await openFileMeta(await vsGetFileMeta(id));
     const rec = await vsGetFileBytes(id);
     if (!meta || !rec) return null;
     const plain = await decryptBytes(rec.iv, rec.data, derivedKey);
@@ -2363,7 +2666,7 @@ async function openAttachmentViewer(id) {
         : fileKind(meta.mime, meta.name);
 
     if (kind === 'image') {
-        body.innerHTML = '<img src="' + viewerObjectUrl + '" alt="' + escapeHtml(meta.name) + '" class="viewer-image">';
+        body.innerHTML = '<img translate="no" src="' + viewerObjectUrl + '" alt="' + escapeHtml(meta.name) + '" class="viewer-image">';
         return;
     }
     if (kind === 'pdf') {
@@ -2424,7 +2727,7 @@ function pdfBlock(meta) {
     if (navigator.pdfViewerEnabled === false) {
         return '<div class="viewer-file">' +
             '<span class="viewer-file-ico">' + ATT_ICONS.pdf + '</span>' +
-            '<p class="viewer-status">' + escapeHtml(meta.name) + ' · ' + formatBytes(meta.size) + '</p>' +
+            '<p class="viewer-status" translate="no">' + escapeHtml(meta.name) + ' · ' + formatBytes(meta.size) + '</p>' +
             '<p class="viewer-status">' + L(
                 'Dieser Browser kann PDFs nicht direkt anzeigen. Öffne die Datei in einem neuen Tab — dort übernimmt der PDF-Betrachter des Geräts.',
                 'This browser cannot display PDFs inline. Open the file in a new tab, where the device’s PDF viewer takes over.') + '</p>' +
@@ -2442,13 +2745,13 @@ function pdfBlock(meta) {
 function noPreviewBlock(meta, reason) {
     return '<div class="viewer-file">' +
         '<span class="viewer-file-ico">' + ATT_ICONS.generic + '</span>' +
-        '<p class="viewer-status">' + escapeHtml(meta.name) + ' · ' + formatBytes(meta.size) + '</p>' +
+        '<p class="viewer-status" translate="no">' + escapeHtml(meta.name) + ' · ' + formatBytes(meta.size) + '</p>' +
         '<p class="viewer-status">' + reason + '</p>' +
     '</div>';
 }
 
 function textBlock(text, truncated, totalBytes) {
-    let html = '<pre class="viewer-text">' + escapeHtml(text) + '</pre>';
+    let html = '<pre class="viewer-text" translate="no">' + escapeHtml(text) + '</pre>';
     if (truncated) {
         html += '<p class="viewer-status">' + L(
             'Gekürzt angezeigt — die vollständige Datei (' + formatBytes(totalBytes) + ') bekommst du über „Herunterladen".',
@@ -2902,6 +3205,7 @@ function confirmDelete(id) {
         // etwas da war, laesst sich nicht mehr wegwischen.
         await journalRecord('delete', { id: id });
         entries = entries.filter(e => e.id !== id);
+        if (typeof exportSelection !== 'undefined') exportSelection.delete(id);
         await saveVault();
         await cleanupUnusedFiles();   // Anhaenge des Eintrags mit entfernen
         closeModal('deleteModal');
@@ -2973,80 +3277,152 @@ function renderEntries() {
     else if (sort === 'severity') filtered.sort((a, b) => (SEVERITY_ORDER[a.severity] || 9) - (SEVERITY_ORDER[b.severity] || 9));
 
     if (filtered.length === 0) {
+        const fresh = entries.length === 0;
         list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">' + UI_ICONS.folderEmpty + '</div><h3>' +
-            (entries.length === 0 ? L('Noch keine Einträge', 'No entries yet') : L('Keine Treffer', 'No matches')) +
+            (fresh ? L('Noch keine Einträge', 'No entries yet') : L('Keine Treffer', 'No matches')) +
             '</h3><p>' +
-            (entries.length === 0 ? L('Erstelle deinen ersten vertraulichen Eintrag mit dem Button oben.', 'Create your first confidential entry with the button above.') : L('Ändere die Filter oder den Suchbegriff.', 'Change the filters or the search term.')) +
+            (fresh ? L('Schreib oben in einer Zeile auf, was passiert ist, oder leg mit „Neuer Eintrag“ einen vollständigen Eintrag an.',
+                       'Jot down what happened in one line above, or create a full entry with “New entry”.')
+                   : L('Ändere die Filter oder den Suchbegriff.', 'Change the filters or the search term.')) +
             '</p></div>';
+        if (typeof renderSelectionBar === 'function') renderSelectionBar();
         return;
     }
 
-    list.innerHTML = filtered.map(e => {
-        const cat = getCategory(e.category);
-        const sevClass = 'sev-' + e.severity;
-        const witnessHtml = (e.witnesses && e.witnesses.length) ?
-            '<div class="entry-witnesses"><span class="inline-icon">' + UI_ICONS.users + '</span>' + L('Zeugen: ', 'Witnesses: ') + escapeHtml(e.witnesses.join(', ')) + '</div>' : '';
+    // Siegel einer Karte = Hash des letzten Chronik-Ereignisses zu diesem
+    // Eintrag. Das ist das Kettenglied selbst, nicht bloss eine Pruefsumme
+    // des Textes: es haengt am Vorgaenger und damit an allem davor. Eintraege
+    // aus der Zeit vor der Chronik zeigen ersatzweise ihre Inhalts-Pruefsumme.
+    const seals = new Map();
+    vaultJournal.forEach(ev => {
+        if (ev && ev.entryId && ev.hash && ev.action !== 'delete') seals.set(ev.entryId, ev.hash);
+    });
 
-        const attachments = e.attachments || [];
-        const attachHtml = attachments.length ?
-            '<div class="entry-attach-strip">' + attachments.map(a => {
-                // Vorschaubild kommt aus dem Metadaten-Cache, nicht aus dem
-                // Eintrag — der traegt nur noch die Referenz.
-                const cached = fileMetaCache.get(a.id);
-                const kind = fileKind(a.mime, a.name);
-                const face = (cached && cached.thumb)
-                    ? '<img src="' + cached.thumb + '" alt="">'
-                    : '<span class="entry-attach-ico" aria-hidden="true">' + ATT_ICONS[kind] + '</span>';
-                return '<button type="button" class="entry-attach-chip" data-kind="' + kind + '" ' +
-                    'onclick="openAttachmentViewer(\'' + a.id + '\')" title="' + escapeHtml(a.name) + '">' +
-                    face + '<span class="entry-attach-label">' + escapeHtml(a.name) + '</span>' +
-                '</button>';
-            }).join('') + '</div>' : '';
+    // Monatskoepfe nur, wenn die Liste nach Zeit sortiert ist — bei
+    // „Nach Schwere" springen die Monate, und Koepfe wuerden luegen.
+    const byMonth = sort !== 'severity';
+    const monthCount = new Map();
+    if (byMonth) filtered.forEach(e => {
+        const k = (entryLeadDate(e) || '').slice(0, 7);
+        if (k) monthCount.set(k, (monthCount.get(k) || 0) + 1);
+    });
+    let lastMonth = '';
+    const out = [];
+    filtered.forEach(e => {
+        const k = (entryLeadDate(e) || '').slice(0, 7);
+        if (byMonth && k && k !== lastMonth) {
+            lastMonth = k;
+            const n = monthCount.get(k) || 0;
+            out.push('<div class="entry-month"><span class="entry-month-name">' + monthLabel(k) + '</span>' +
+                '<span class="entry-month-n">' + n + ' ' + (n === 1 ? L('Eintrag', 'entry') : L('Einträge', 'entries')) + '</span></div>');
+        }
+        out.push(entryCardHtml(e, seals.get(e.id) || e.contentHash || ''));
+    });
+    list.innerHTML = out.join('');
+    if (typeof renderSelectionBar === 'function') renderSelectionBar();
+}
 
-        const history = e.history || [];
-        const revisionHtml = history.length ?
-            '<button class="entry-revision-badge" onclick="openHistoryModal(\'' + e.id + '\')" title="' + L('Änderungsverlauf ansehen', 'View change history') + '">' +
-                '<span class="inline-icon">' + UI_ICONS.history + '</span>' + history.length + '× ' + L('bearbeitet', 'edited') +
-            '</button>' : '';
+function monthLabel(ym) {
+    const d = new Date(ym + '-01T00:00:00');
+    if (isNaN(d.getTime())) return ym;
+    return d.toLocaleDateString(mwlLocale(), { month: 'long', year: 'numeric' });
+}
 
-        const status = e.status || 'open';
-        const statusMeta = STATUS_META[status] || STATUS_META.open;
-        const statusHtml = '<span class="status-badge" style="--status-color:' + statusMeta.color + '">' +
-            '<span class="status-dot"></span>' + statusMeta.label + '</span>';
+// Handler lesen die Id aus data-id statt sie in den onclick-String zu
+// kleben: eine Id aus einer fremden Sicherung koennte sonst aus dem
+// JS-String ausbrechen, und escapeHtml schuetzt dort nicht (der Browser
+// dekodiert &#39; vor dem Ausfuehren zurueck).
+const ENTRY_ID = 'this.closest(\x27[data-id]\x27).dataset.id';
 
-        const detailRows = resolveCategoryDetails(e.category, e.details);
-        const detailsHtml = detailRows.length ?
-            '<dl class="entry-details">' + detailRows.map(d =>
-                '<div class="entry-details-row"><dt>' + escapeHtml(d.label) + '</dt><dd>' + escapeHtml(d.value) + '</dd></div>'
-            ).join('') + '</dl>' : '';
+function entryCardHtml(e, seal) {
+    const cat = getCategory(e.category);
+    const sevClass = 'sev-' + e.severity;
+    const lead = entryLeadDate(e);
 
-        // Zeitleiste statt loser Kartenliste: der Punkt traegt den Schweregrad,
-        // die Linie dahinter die Chronologie. Der Punkt liegt als Geschwister
-        // NEBEN .entry-body, nicht darin — sonst schnitte das Karten-Padding
-        // ihn von der Linie ab.
-        return '<div class="entry-card" data-severity="' + e.severity + '">' +
-            '<span class="entry-dot" aria-hidden="true"></span>' +
-            '<div class="entry-body">' +
-                '<div class="entry-header">' +
-                    '<div class="entry-meta">' + entryStampHtml(e) + '</div>' +
-                    '<div class="entry-header-badges"><span class="entry-severity ' + sevClass + '">' + (SEVERITY_LABELS[e.severity] || e.severity) + '</span>' + statusHtml + '</div>' +
-                '</div>' +
-                entryAltStampHtml(e) +
-                '<div class="entry-category"><span class="cat-icon">' + categoryIcon(cat) + '</span>' + escapeHtml(cat.label) +
-                    (e.source === 'ai_assisted' ? '<span class="entry-ai" title="' + L('Aus einem KI-Entwurf, von dir geprüft und gespeichert', 'From an AI draft, reviewed and saved by you') + '">' + L('mit KI formuliert', 'worded with AI') + '</span>' : '') + '</div>' +
-                '<div class="entry-text">' + escapeHtml(e.text) + '</div>' +
-                detailsHtml +
-                attachHtml +
-                witnessHtml +
-                '<div class="entry-actions">' +
-                    '<button class="btn btn-sm" onclick="openEditEntry(\'' + e.id + '\')">' + UI_ICONS.edit + ' ' + L('Bearbeiten', 'Edit') + '</button>' +
-                    '<button class="btn btn-sm btn-icon" onclick="openEscalationModal(\'' + e.category + '\')" title="' + L('Was tun? Anlaufstellen', 'What to do? Contacts') + '" aria-label="' + L('Was tun? Anlaufstellen', 'What to do? Contacts') + '">' + UI_ICONS.info + '</button>' +
-                    revisionHtml +
-                    '<button class="btn btn-sm btn-icon btn-danger" onclick="confirmDelete(\'' + e.id + '\')" title="' + L('Löschen', 'Delete') + '" aria-label="' + L('Eintrag löschen', 'Delete entry') + '">' + UI_ICONS.trash + '</button>' +
-                '</div>' +
-            '</div>' +
+    let gutter = '<div class="entry-gutter" aria-hidden="true"></div>';
+    if (lead) {
+        const d = new Date(lead + 'T00:00:00');
+        gutter = '<div class="entry-gutter" aria-hidden="true">' +
+            '<span class="entry-day">' + String(d.getDate()).padStart(2, '0') + '</span>' +
+            '<span class="entry-wd">' + d.toLocaleDateString(mwlLocale(), { weekday: 'short' }).replace('.', '') + '</span>' +
         '</div>';
-    }).join('');
+    }
+
+    const witnessHtml = (e.witnesses && e.witnesses.length) ?
+        '<div class="entry-witnesses"><span class="inline-icon">' + UI_ICONS.users + '</span>' + L('Zeugen:', 'Witnesses:') + '<span translate="no">' + escapeHtml(e.witnesses.join(', ')) + '</span></div>' : '';
+
+    const attachments = e.attachments || [];
+    const attachHtml = attachments.length ?
+        '<div class="entry-attach-strip" translate="no">' + attachments.map(a => {
+            // Vorschaubild kommt aus dem (entschluesselten) Metadaten-Cache,
+            // nicht aus dem Eintrag — der traegt nur die Referenz.
+            const cached = fileMetaCache.get(a.id);
+            const kind = fileKind(a.mime, a.name);
+            const face = (cached && cached.thumb)
+                ? '<img src="' + cached.thumb + '" alt="">'
+                : '<span class="entry-attach-ico" aria-hidden="true">' + ATT_ICONS[kind] + '</span>';
+            return '<button type="button" class="entry-attach-chip" data-kind="' + kind + '" data-file="' + escapeHtml(a.id) + '" ' +
+                'onclick="openAttachmentViewer(this.dataset.file)" title="' + escapeHtml(a.name) + '">' +
+                face + '<span class="entry-attach-label">' + escapeHtml(a.name) + '</span>' +
+            '</button>';
+        }).join('') + '</div>' : '';
+
+    const history = e.history || [];
+    const revisionHtml = history.length ?
+        '<button class="entry-revision-badge" onclick="openHistoryModal(' + ENTRY_ID + ')" title="' + L('Änderungsverlauf ansehen', 'View change history') + '">' +
+            '<span class="inline-icon">' + UI_ICONS.history + '</span>' + history.length + '× ' + L('bearbeitet', 'edited') +
+        '</button>' : '';
+
+    const status = e.status || 'open';
+    const statusMeta = STATUS_META[status] || STATUS_META.open;
+    const statusHtml = '<span class="status-badge" data-status="' + status + '" style="--status-color:' + statusMeta.color + '">' +
+        '<span class="status-dot"></span>' + statusMeta.label + '</span>';
+
+    const detailRows = resolveCategoryDetails(e.category, e.details);
+    const detailsHtml = detailRows.length ?
+        '<dl class="entry-details">' + detailRows.map(d =>
+            '<div class="entry-details-row"><dt>' + escapeHtml(d.label) + '</dt><dd translate="no">' + escapeHtml(d.value) + '</dd></div>'
+        ).join('') + '</dl>' : '';
+
+    const picked = typeof exportSelection !== 'undefined' && exportSelection.has(e.id);
+    const pickHtml = '<label class="entry-pick" title="' + L('Für den Export auswählen', 'Select for export') + '">' +
+        '<input type="checkbox"' + (picked ? ' checked' : '') + ' onchange="toggleExportPick(this)">' +
+        '<span>' + L('Ins Protokoll', 'Add to record') + '</span></label>';
+
+    const sealHtml = seal ?
+        '<span class="entry-seal" title="' + L('Siegel: Prüfwert dieses Eintrags in der Chronik. Wird der Eintrag geändert, entsteht ein neues Siegel, und die Chronik hält beide fest.',
+                                                'Seal: this entry’s check value in the chain. Editing the entry creates a new seal, and the chain keeps both.') + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"></path></svg>' +
+            '<span class="entry-seal-hash">' + escapeHtml(seal.slice(0, 4) + ' ' + seal.slice(4, 8)) + '</span>' +
+        '</span>' : '';
+
+    // Der Punkt liegt als Geschwister NEBEN .entry-body, nicht darin — sonst
+    // schnitte das Karten-Padding ihn von der Linie ab.
+    return '<article class="entry-card' + (picked ? ' is-picked' : '') + '" data-severity="' + e.severity + '" data-id="' + escapeHtml(e.id) + '" data-cat="' + escapeHtml(e.category) + '">' +
+        gutter +
+        '<span class="entry-dot" aria-hidden="true"></span>' +
+        '<div class="entry-body">' +
+            '<div class="entry-header">' +
+                '<div class="entry-meta">' + entryStampHtml(e) + '</div>' +
+                '<div class="entry-header-badges"><span class="entry-severity ' + sevClass + '">' + (SEVERITY_LABELS[e.severity] || e.severity) + '</span>' + statusHtml + '</div>' +
+            '</div>' +
+            entryAltStampHtml(e) +
+            '<div class="entry-category"><span class="cat-icon">' + categoryIcon(cat) + '</span><span translate="no">' + escapeHtml(cat.label) + '</span>' +
+                (e.source === 'ai_assisted' ? '<span class="entry-ai" title="' + L('Aus einem KI-Entwurf, von dir geprüft und gespeichert', 'From an AI draft, reviewed and saved by you') + '">' + L('mit KI formuliert', 'worded with AI') + '</span>' : '') + '</div>' +
+            '<div class="entry-text" translate="no">' + escapeHtml(e.text) + '</div>' +
+            detailsHtml +
+            attachHtml +
+            witnessHtml +
+            '<div class="entry-actions">' +
+                '<button class="btn btn-sm" onclick="openEditEntry(' + ENTRY_ID + ')">' + UI_ICONS.edit + ' ' + L('Bearbeiten', 'Edit') + '</button>' +
+                '<button class="btn btn-sm btn-icon" onclick="openEscalationModal(this.closest(\x27[data-cat]\x27).dataset.cat)" title="' + L('Was tun? Anlaufstellen', 'What to do? Contacts') + '" aria-label="' + L('Was tun? Anlaufstellen', 'What to do? Contacts') + '">' + UI_ICONS.info + '</button>' +
+                revisionHtml +
+                pickHtml +
+                '<span class="entry-actions-end">' + sealHtml +
+                '<button class="btn btn-sm btn-icon btn-danger" onclick="confirmDelete(' + ENTRY_ID + ')" title="' + L('Löschen', 'Delete') + '" aria-label="' + L('Eintrag löschen', 'Delete entry') + '">' + UI_ICONS.trash + '</button></span>' +
+            '</div>' +
+        '</div>' +
+    '</article>';
 }
 
 function updateStats() {
@@ -3076,6 +3452,7 @@ function updateStats() {
 
     renderSeverityBar();
     renderLostTimePanel();
+    if (typeof renderLagebild === 'function') renderLagebild();
 }
 
 // ═════════════════════════════════════════
@@ -3561,12 +3938,12 @@ function openHistoryModal(id) {
                     '<span>' + L('Fassung ', 'Version ') + (i + 1) + ' · ' + new Date(h.ts).toLocaleString(mwlLocale()) + '</span>' +
                     '<span class="entry-severity sev-' + h.severity + '">' + (SEVERITY_LABELS[h.severity] || h.severity) + '</span>' +
                 '</div>' +
-                '<div class="entry-category"><span class="cat-icon">' + categoryIcon(cat) + '</span>' + escapeHtml(cat.label) + '</div>' +
-                '<div class="entry-text">' + escapeHtml(h.text) + '</div>' +
+                '<div class="entry-category"><span class="cat-icon">' + categoryIcon(cat) + '</span><span translate="no">' + escapeHtml(cat.label) + '</span>' + '</div>' +
+                '<div class="entry-text" translate="no">' + escapeHtml(h.text) + '</div>' +
             '</div>';
         }).join('') + '<div class="history-entry history-entry--current">' +
             '<div class="history-entry-head"><span>' + L('Aktuelle Fassung · ', 'Current version · ') + new Date(entry.updatedAt).toLocaleString(mwlLocale()) + '</span></div>' +
-            '<div class="entry-text">' + escapeHtml(entry.text) + '</div>' +
+            '<div class="entry-text" translate="no">' + escapeHtml(entry.text) + '</div>' +
         '</div>';
     }
     openModal('historyModal');
@@ -3770,6 +4147,10 @@ function getExportEntries() {
     const to = document.getElementById('exportTo').value;
     const sevFilter = document.getElementById('exportSeverity').value;
     const sevList = sevFilter === 'all' ? null : sevFilter.split(',');
+    // Ausgewaehlte Eintraege (Haken „Ins Protokoll" an der Karte) gehen
+    // zusaetzlich durch dieselben Filter — der Zeitraum gilt also weiter.
+    const onlyPicked = typeof exportSelection !== 'undefined' && exportSelection.size > 0 &&
+        document.getElementById('exportOnlyPicked') && document.getElementById('exportOnlyPicked').checked;
 
     // Gefiltert und sortiert wird auf derselben Achse, die das Dokument
     // spaeter abdruckt — sonst schliesst „Von 01.08." Vorfaelle aus, deren
@@ -3779,6 +4160,7 @@ function getExportEntries() {
         if (from && d < from) return false;
         if (to && d > to) return false;
         if (sevList && !sevList.includes(e.severity)) return false;
+        if (onlyPicked && !exportSelection.has(e.id)) return false;
         return true;
     }).sort((a, b) => entrySortKey(a).localeCompare(entrySortKey(b)));
 }
@@ -3890,10 +4272,16 @@ function buildProtocol(exportEntries) {
     });
 
     lines.push('');
-    lines.push(L('HINWEIS: Dieses Protokoll wurde automatisch aus einem', 'NOTE: This record was generated automatically from an'));
-    lines.push(L('AES-256 verschlüsselten lokalen Speicher generiert.', 'AES-256 encrypted local storage.'));
-    lines.push(L('Die Einträge wurden zeitnah zu den dokumentierten', 'The entries were created close in time to the documented'));
-    lines.push(L('Vorfällen erstellt (Erstelldatum in Metadaten vorhanden).', 'incidents (creation date available in the metadata).'));
+    // Bis v9.9.12 stand hier „Die Eintraege wurden zeitnah zu den
+    // dokumentierten Vorfaellen erstellt" — das weiss die App nicht: ein Eintrag
+    // kann Monate spaeter angelegt werden, und genau das zeigen die zwei
+    // Zeitpunkte darueber. In einem Beweisprotokoll keine Behauptung, die der
+    // Datensatz nicht traegt.
+    lines.push(L('HINWEIS: Erzeugt aus einem lokal mit AES-256-GCM', 'NOTE: Produced from storage encrypted locally with'));
+    lines.push(L('verschlüsselten Speicher. „Erfasst am" setzt das', 'AES-256-GCM. "Recorded on" is set by the device'));
+    lines.push(L('Gerät beim Anlegen, „Passiert am" gibt die', 'when the entry is created, "Happened on" is'));
+    lines.push(L('verfassende Person an. Fingerprint und Chronik', 'stated by the author. Fingerprint and chain'));
+    lines.push(L('belegen die Reihenfolge, nicht die Richtigkeit.', 'prove the order, not that the content is true.'));
     lines.push('');
     lines.push('═══════════════════════════════════════════════');
     lines.push(L('  Generiert von MyWorkLog · Schatten-Berichtsheft', '  Generated by MyWorkLog · Shadow Report Book'));
@@ -4271,7 +4659,7 @@ async function exportAsPDF() {
     html += '<h1 class="cover-title">' + L('Beschwerde- und Dokumentationsprotokoll', 'Complaint and documentation record') + '</h1>';
     html += '<p class="cover-sub">' + L('Private Aufzeichnung einer Auszubildenden / eines Auszubildenden, geführt neben dem amtlichen Ausbildungsnachweis nach § 13 BBiG.', 'A private record kept by an apprentice alongside the official training record under § 13 BBiG (German Vocational Training Act).') + '</p>';
     html += '<dl class="facts">';
-    if (caseId) html += '<div><dt>' + L('Aktenzeichen', 'Case reference') + '</dt><dd class="mono">' + escapeHtml(caseId) + '</dd></div>';
+    if (caseId) html += '<div><dt>' + L('Aktenzeichen', 'Case reference') + '</dt><dd class="mono" translate="no">' + escapeHtml(caseId) + '</dd></div>';
     html += '<div><dt>' + L('Dokumentierter Zeitraum', 'Documented period') + '</dt><dd>' + zeitraum + '</dd></div>';
     html += '<div><dt>' + L('Vorfälle', 'Incidents') + '</dt><dd class="num">' + exportEntries.length + '</dd></div>';
     html += '<div><dt>' + L('Ausgefertigt am', 'Issued on') + '</dt><dd>' + now.toLocaleDateString(mwlLocale(), { day: '2-digit', month: 'long', year: 'numeric' }) + '</dd></div>';
@@ -4403,16 +4791,16 @@ async function exportAsPDF() {
                 '<span class="status">' + escapeHtml(statusMeta.label) + '</span></span>';
         html += '</div>';
         html += '<p class="inc-cat"><span class="icon-label">' + catIconHtml(cat) + escapeHtml(catExportLabel(cat)) + '</span></p>';
-        html += '<div class="inc-text">' + escapeHtml(e.text) + '</div>';
+        html += '<div class="inc-text" translate="no">' + escapeHtml(e.text) + '</div>';
         if (e.source === 'ai_assisted') html += '<p class="wit">' + L('Mit KI-Unterstützung formuliert, vom Nutzer geprüft und gespeichert.', 'Worded with AI assistance, reviewed and saved by the user.') + '</p>';
 
         const detailRows = resolveCategoryDetails(e.category, e.details);
         if (detailRows.length) {
             html += '<dl class="det">' + detailRows.map(d =>
-                '<div><dt>' + escapeHtml(d.label) + '</dt><dd>' + escapeHtml(d.value) + '</dd></div>').join('') + '</dl>';
+                '<div><dt>' + escapeHtml(d.label) + '</dt><dd translate="no">' + escapeHtml(d.value) + '</dd></div>').join('') + '</dl>';
         }
         if (e.witnesses && e.witnesses.length) {
-            html += '<p class="wit"><span class="cat-ico">' + UI_ICONS.users + '</span><b>' + L('Zeugen', 'Witnesses') + '</b> ' + escapeHtml(e.witnesses.join(', ')) + '</p>';
+            html += '<p class="wit"><span class="cat-ico">' + UI_ICONS.users + '</span><b>' + L('Zeugen', 'Witnesses') + '</b> <span translate="no">' + escapeHtml(e.witnesses.join(', ')) + '</span></p>';
         }
         if (e.attachments && e.attachments.length) {
             const pics = e.attachments.filter(a => (attachmentUrls.get(a.id) || {}).type === 'image');
@@ -4422,7 +4810,7 @@ async function exportAsPDF() {
             if (pics.length) {
                 html += '<div class="pics">' + pics.map(a =>
                     '<figure class="pic"><img src="' + attachmentUrls.get(a.id).url + '" alt="' + escapeHtml(a.name) + '">' +
-                    '<figcaption>' + L('Anlage ', 'Exhibit ') + attIndex.get(a.id) + ' — ' + escapeHtml(a.name) + '</figcaption></figure>'
+                    '<figcaption>' + L('Anlage ', 'Exhibit ') + attIndex.get(a.id) + ' — <span translate="no">' + escapeHtml(a.name) + '</span>' + '</figcaption></figure>'
                 ).join('') + '</div>';
             }
 
@@ -4431,9 +4819,9 @@ async function exportAsPDF() {
             txts.forEach(a => {
                 const c = attachmentUrls.get(a.id);
                 html += '<figure class="att-txt">';
-                html += '<figcaption>' + L('Anlage ', 'Exhibit ') + attIndex.get(a.id) + ' — ' + escapeHtml(a.name) +
+                html += '<figcaption>' + L('Anlage ', 'Exhibit ') + attIndex.get(a.id) + ' — <span translate="no">' + escapeHtml(a.name) + '</span>' +
                         ' <span class="att-meta">(' + escapeHtml(formatBytes(a.size)) + ')</span></figcaption>';
-                html += '<pre>' + escapeHtml(c.text) + '</pre>';
+                html += '<pre translate="no">' + escapeHtml(c.text) + '</pre>';
                 if (c.truncated) {
                     html += '<p class="att-cut">' + L(
                         'Gekürzt nach ' + ATT_TEXT_LIMIT.toLocaleString(mwlLocale()) + ' von ' + c.fullLength.toLocaleString(mwlLocale()) + ' Zeichen. Die vollständige Datei liegt im Tresor.',
@@ -4503,7 +4891,7 @@ async function exportAsPDF() {
             html += '<tr' + (it.mode === 'external' ? ' class="att-ext"' : '') + '>';
             html += '<td class="mono">' + it.nr + '</td>';
             html += '<td>' + escapeHtml(formatDate(entryLeadDate(it.entry))) + '</td>';
-            html += '<td>' + escapeHtml(it.att.name) + '</td>';
+            html += '<td translate="no">' + escapeHtml(it.att.name) + '</td>';
             html += '<td class="mono">' + escapeHtml(formatBytes(it.att.size)) + '</td>';
             html += '<td>' + inDoc + '</td>';
             html += '</tr>';
@@ -4525,8 +4913,8 @@ async function exportAsPDF() {
 
     html += '<div class="foot">';
     html += '<p>' + L(
-        'Dieses Protokoll wurde aus einem lokal mit AES-256-GCM verschlüsselten Speicher erzeugt. Die Einträge sind jeweils zeitnah zu den beschriebenen Vorfällen entstanden; das Erfassungsdatum steht unter jedem Vorfall. Die Prüfsumme belegt, dass der Text seit der Erfassung unverändert ist, ersetzt aber keinen kryptographischen Manipulationsschutz.',
-        'This record was produced from storage encrypted locally with AES-256-GCM. Each entry was written close in time to the incident it describes; the date of entry appears beneath every incident. The checksum shows the text is unchanged since it was recorded, but is not a substitute for cryptographic tamper protection.'
+        'Dieses Protokoll wurde aus einem lokal mit AES-256-GCM verschlüsselten Speicher erzeugt. Unter jedem Vorfall stehen zwei Zeitpunkte: wann er passiert ist, wie die verfassende Person angibt, und wann der Eintrag angelegt wurde, gesetzt vom Gerät. Die Prüfsumme gehört zum Text in genau dieser Fassung; die Chronik im Tresor zeigt, in welcher Reihenfolge Einträge angelegt und geändert wurden. Beides belegt die Reihenfolge, nicht die Richtigkeit des Inhalts.',
+        'This record was produced from storage encrypted locally with AES-256-GCM. Each incident shows two times: when it happened, as stated by the author, and when the entry was created, set by the device. The checksum belongs to the text in exactly this version; the chain in the vault shows the order in which entries were created and changed. Both prove the order, not that the content is true.'
     ) + '</p>';
     // Bewusst keine erfundenen Seitenzahlen: CSS kann sie im Browser nicht
     // liefern, der Druckdialog schon.
@@ -4550,6 +4938,7 @@ async function exportAsPDF() {
     html += '});<\/script>';
     html += '</body></html>';
 
+    holdHideLock();
     const printWin = window.open('', '_blank');
     if (!printWin) {
         showToast(L('Popup blockiert — bitte Popups für diese Seite erlauben', 'Popup blocked — please allow popups for this page'), 'error');
@@ -4571,7 +4960,16 @@ function openExportModal() {
         document.getElementById('exportTo').value = dates[dates.length - 1];
     }
     syncTimeBasisControls();
-    document.getElementById('exportPreview').textContent = L('Klicke "Vorschau" um das Protokoll zu generieren.', 'Click "Preview" to generate the record.');
+    const pickedRow = document.getElementById('exportPickedRow');
+    if (pickedRow) {
+        const n = typeof exportSelection !== 'undefined' ? exportSelection.size : 0;
+        pickedRow.hidden = n === 0;
+        document.getElementById('exportPickedCount').textContent = String(n);
+        document.getElementById('exportOnlyPicked').checked = n > 0;
+    }
+    // Vorschau gleich zeigen: ein leeres Feld mit „klicke Vorschau" war ein
+    // Schritt, den niemand braucht.
+    generatePreview();
     openModal('exportModal');
 }
 
@@ -4668,7 +5066,6 @@ document.addEventListener('keydown', (e) => {
 //  PASSWORD STRENGTH LIVE UPDATE
 // ═════════════════════════════════════════
 
-document.getElementById('pwInput').addEventListener('input', function() { updateStrengthBar(this.value, 'pwStrength'); });
 document.getElementById('newPwInput').addEventListener('input', function() { updateStrengthBar(this.value, 'newPwStrength'); });
 document.getElementById('newPwInput2').addEventListener('input', function() { updateStrengthBar(this.value, 'newPwStrength2'); });
 
@@ -4689,9 +5086,9 @@ document.getElementById('attachmentInput').addEventListener('change', function()
     const input = document.getElementById('attachmentInput');
     if (!zone || !input) return;
 
-    zone.addEventListener('click', () => input.click());
+    zone.addEventListener('click', () => { holdHideLock(); input.click(); });
     zone.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); holdHideLock(); input.click(); }
     });
 
     // dragenter/dragover MUESSEN abgefangen werden, sonst oeffnet der Browser
@@ -4744,7 +5141,8 @@ async function bootVault() {
     let mirror = null;
     try {
         const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-        if (raw && raw.salt && raw.pwHash && raw.entries) mirror = raw;
+        if (raw && raw.salt && raw.entries && (raw.wrappedKey || raw.pwHash)) mirror = raw;
+        if (raw && raw.pwHash) legacyHashAbroad = true;
     } catch (e) { /* kaputter Key: wie kein Tresor behandeln */ }
 
     // Der Stand aus der eigenen Tabelle. Er wird HIER geholt, nicht erst beim
@@ -4760,6 +5158,7 @@ async function bootVault() {
         try {
             const fern = await window.vcPull();
             if (fern) {
+                if (fern.altlastPwHash) legacyHashAbroad = true;
                 const a = Date.parse(mirror && mirror.updatedAt || '') || 0;
                 const b = Date.parse(fern.updatedAt || '') || 0;
                 if (!mirror || b > a) mirror = fern;

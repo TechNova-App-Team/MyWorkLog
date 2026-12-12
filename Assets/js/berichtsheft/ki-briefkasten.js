@@ -691,11 +691,11 @@ function kiRenderInbox() {
         const cat = getCategory(d.kategorie);
         const vorschau = d.beschreibung.length > 220 ? d.beschreibung.slice(0, 220) + ' …' : d.beschreibung;
         return '<li class="ki-item">' +
-            '<div class="ki-item-head"><span class="entry-category"><span class="cat-icon">' + categoryIcon(cat) + '</span>' + escapeHtml(cat.label) + '</span>' +
+            '<div class="ki-item-head"><span class="entry-category"><span class="cat-icon">' + categoryIcon(cat) + '</span><span translate="no">' + escapeHtml(cat.label) + '</span></span>' +
             '<span class="entry-severity sev-' + d.schwere + '">' + (SEVERITY_LABELS[d.schwere] || d.schwere) + '</span></div>' +
             '<p class="ki-item-meta">' + (d.datum ? L('Passiert ', 'Happened ') + formatDate(d.datum) + ' · ' : '') + L('eingeworfen ', 'dropped in ') + wann +
                 (d.client ? ' · ' + L('laut Client: ', 'client says: ') + escapeHtml(d.client) : '') + '</p>' +
-            '<p class="ki-item-text">' + escapeHtml(vorschau) + '</p>' +
+            '<p class="ki-item-text" translate="no">' + escapeHtml(vorschau) + '</p>' +
             '<div class="ki-item-actions">' +
                 '<button class="btn btn-sm btn-cta" onclick="kiEntwurfOeffnen(\'' + e.id + '\')">' + L('Prüfen und übernehmen', 'Review and keep') + '</button>' +
                 '<button class="btn btn-sm" onclick="kiEntwurfVerwerfen(\'' + e.id + '\')">' + L('Verwerfen', 'Discard') + '</button>' +

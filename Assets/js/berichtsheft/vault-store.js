@@ -15,9 +15,11 @@
 //  Deshalb liegen die Datei-Bytes jetzt hier.
 //
 //  STORE-AUFTEILUNG (wichtig, nicht zusammenlegen)
-//    meta    (key 'k')  — Tresor-Kopf: Version, Aktenzeichen, Salt, pwHash
+//    meta    (key 'k')  — Tresor-Kopf: Version, Aktenzeichen, Salt, Schluesselumschlag
 //    entries (key 'k')  — verschluesselter Eintrags-Block (nur Text)
-//    files   (key 'id') — Datei-METADATEN + Vorschaubild (klein)
+//    files   (key 'id') — Datei-METADATEN: id, size, createdAt im Klartext,
+//                         Name/Typ/Vorschaubild versiegelt in `sealed` (seit v9.9.13;
+//                         vorher lagen Dateiname und Vorschaubild LESBAR hier)
 //    blobs   (key 'id') — die verschluesselten Datei-BYTES (gross)
 //
 //  files und blobs sind bewusst getrennt: die Dateiliste und die
@@ -217,6 +219,13 @@ async function vsPutFile(meta, cipherBuf, iv) {
     }
     await vsTx(VS_BLOBS, 'readwrite', s => s.put({ id: meta.id, iv: iv, data: cipherBuf }));
     await vsTx(VS_FILES, 'readwrite', s => s.put(meta));
+}
+
+// Nur den Metadaten-Datensatz ersetzen, Bytes unangetastet — fuer das
+// nachtraegliche Versiegeln von Klartext-Metadaten (scrubLegacySecrets).
+async function vsPutFileMeta(meta) {
+    if (vsUsingFallback) return vsFbPut(VS_FILES, meta.id, meta);
+    return vsTx(VS_FILES, 'readwrite', s => s.put(meta));
 }
 
 async function vsGetFileMeta(id) {
