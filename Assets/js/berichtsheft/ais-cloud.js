@@ -290,7 +290,7 @@ const CLOUD_FORM = {
             'Ein Unterpunkt gehört immer zum Oberpunkt direkt darüber. Höchstens eine Ebene. Einzelne Tätigkeiten ohne gemeinsames Thema bleiben normale Einträge OHNE "- ". Kein Oberpunkt mit nur einem Unterpunkt.',
         ],
         beispiel: '["Wartung der **Prüfstände** durchgeführt","- Wartungsprotokolle der Vorwoche gesichtet","- Defekte Baugruppe ausgetauscht","Ergebnisse im Prüfbericht dokumentiert"]',
-        schulBeispiel: '["Rechtsformen von Unternehmen im Unterricht behandelt","Übungsaufgaben zur Kaufvertragsstörung bearbeitet","Zusammenfassung für die Klassenarbeit erstellt"]',
+        schulBeispiel: '["Rechtsformen von Unternehmen im Unterricht behandelt","Übungsaufgaben zur Kaufvertragsstörung bearbeitet","Fachbegriffe zum Thema wiederholt"]',
         proTag: '3-5 Stichpunkte',
     },
     saetze: {
@@ -305,7 +305,7 @@ const CLOUD_FORM = {
             'GLIEDERUNG: Gehören mindestens ZWEI Tätigkeiten zu EINEM Oberthema (System, Projekt, Vorgang), steht zuerst der Oberpunkt als eigener Satz, danach jede Teilaufgabe als eigener Satz mit "- " davor. Nutze das an jedem Tag, an dem zwei Tätigkeiten zusammengehören. Höchstens eine Ebene, kein Oberpunkt mit nur einem Unterpunkt. Einzelne Tätigkeiten ohne gemeinsames Thema bleiben normale Einträge.',
         ],
         beispiel: '["Die **Prüfstände** wurden gewartet.","- Die Wartungsprotokolle der Vorwoche wurden gesichtet.","- Die defekte Baugruppe wurde ausgetauscht.","Die Ergebnisse wurden im Prüfbericht dokumentiert."]',
-        schulBeispiel: '["Im Unterricht wurden die Rechtsformen von Unternehmen behandelt.","Übungsaufgaben zur Kaufvertragsstörung wurden bearbeitet.","Für die Klassenarbeit wurde eine Zusammenfassung erstellt."]',
+        schulBeispiel: '["Im Unterricht wurden die Rechtsformen von Unternehmen behandelt.","Übungsaufgaben zur Kaufvertragsstörung wurden bearbeitet.","Die Fachbegriffe zum Thema wurden wiederholt."]',
         proTag: '3-5 Sätze',
     },
     ichform: {
@@ -320,7 +320,7 @@ const CLOUD_FORM = {
             'GLIEDERUNG: Gehören mindestens ZWEI Tätigkeiten zu EINEM Oberthema (System, Projekt, Vorgang), steht zuerst der Oberpunkt als eigener Satz, danach jede Teilaufgabe als eigener Satz mit "- " davor. Nutze das an jedem Tag, an dem zwei Tätigkeiten zusammengehören. Höchstens eine Ebene, kein Oberpunkt mit nur einem Unterpunkt. Einzelne Tätigkeiten ohne gemeinsames Thema bleiben normale Einträge.',
         ],
         beispiel: '["Ich habe die **Prüfstände** gewartet.","- Ich habe die Wartungsprotokolle der Vorwoche gesichtet.","- Ich habe die defekte Baugruppe ausgetauscht.","Ich habe die Ergebnisse im Prüfbericht dokumentiert."]',
-        schulBeispiel: '["Ich habe im Unterricht die Rechtsformen von Unternehmen behandelt.","Ich habe Übungsaufgaben zur Kaufvertragsstörung bearbeitet.","Ich habe für die Klassenarbeit eine Zusammenfassung erstellt."]',
+        schulBeispiel: '["Ich habe im Unterricht die Rechtsformen von Unternehmen behandelt.","Ich habe Übungsaufgaben zur Kaufvertragsstörung bearbeitet.","Ich habe die Fachbegriffe zum Thema wiederholt."]',
         proTag: '3-5 Sätze',
     },
     fliesstext: {
@@ -332,7 +332,7 @@ const CLOUD_FORM = {
             '✗ Verboten: Aufzählungen, Zeilenumbrüche, Spiegelstriche, mehr als ein Array-Element.',
         ],
         beispiel: '["Am Montag habe ich zunächst die Wartungsprotokolle der Vorwoche gesichtet und ausgewertet. Anschließend habe ich die defekte Baugruppe ausgetauscht und einen Funktionstest durchgeführt. Zum Abschluss habe ich die Ergebnisse im Prüfbericht dokumentiert."]',
-        schulBeispiel: '["Am Donnerstag habe ich in der Berufsschule zunächst die Rechtsformen von Unternehmen behandelt. Anschließend habe ich Übungsaufgaben zur Kaufvertragsstörung bearbeitet. Zum Abschluss habe ich für die Klassenarbeit eine Zusammenfassung erstellt."]',
+        schulBeispiel: '["Am Donnerstag habe ich in der Berufsschule zunächst die Rechtsformen von Unternehmen behandelt. Anschließend habe ich Übungsaufgaben zur Kaufvertragsstörung bearbeitet. Zum Abschluss habe ich die Fachbegriffe zum Thema wiederholt."]',
         proTag: 'GENAU 1 Absatz (ein Array-Element)',
     },
 };
@@ -550,7 +550,7 @@ ${F.stil.map(r => '- ' + r).join('\n')}
 ${_plaene.length ? `- STUNDENPLAN DER KLASSE (verbindlich, von der Lehrkraft): ${_plaene.map(x => DAY_NAMES[x[0]] + ': ' + _planZeile(x[1])).join(' | ')}
 - An diesen Tagen: isSchoolDay=true, schoolTopic = genau die Fächer des Tages aus dem Stundenplan, kommagetrennt, in dieser Reihenfolge. entries behandeln NUR Stoff aus genau diesen Fächern, in der Reihenfolge der Stunden. ✗ Kein Fach nennen oder erfinden, das an diesem Tag nicht im Stundenplan steht.
 ` : ''}${_ohnePlan.length ? `- ${_plaene.length ? 'Übrige Schultage (' + _ohnePlan.map(i => DAY_NAMES[i]).join(', ') + ')' : 'An diesen Schultagen'}: isSchoolDay=true (boolean), schoolTopic="<EIN konkretes Fach aus dieser Liste: ${schoolTopicsHint}>", pro Schultag ein ANDERES Fach.` : ''}
-- entries eines Schultages beschreiben ausschließlich UNTERRICHT: behandelter Lernstoff, Lernfelder, Übungsaufgaben, Fachrechnen, Gruppenarbeit, Referat, Klassenarbeitsvorbereitung, Nachbereitung im Berufsschulheft. Dieselbe Schreibform ${F.name} wie oben.
+- entries eines Schultages beschreiben ausschließlich UNTERRICHT: behandelter Lernstoff, Lernfelder, Übungsaufgaben, Fachrechnen, Gruppenarbeit, Nachbereitung im Berufsschulheft. Klassenarbeiten, Tests, Schulaufgaben und Referate NUR, wenn der Azubi sie nennt — erfunden stehen sie in einem Ausbildungsnachweis, den der Ausbilder abzeichnet. Dieselbe Schreibform ${F.name} wie oben.
 - "LF" mit Zahl (LF5, LF 10) heißt immer Lernfeld: schreibe "Lernfeld 5" bzw. "im Lernfeld 5", NIE "Lektion". Das Thema des Lernfelds nur nennen, wenn der Azubi es genannt hat.
 - ✗ An einem Schultag verboten: Betrieb, Abteilung, Kunden, Aufträge, Werkstatt, Werkzeuge, Maschinen, Tickets, Kollegen, betriebliche Dokumentation. Wer im Betrieb war, war nicht in der Schule.
 - Alle anderen Tage: isSchoolDay=false (IMMER boolean, NIEMALS null), schoolTopic=null, entries=[normale Betriebs-Tätigkeiten]`
