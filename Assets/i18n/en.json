@@ -1842,20 +1842,20 @@
     "ausblenden": "Hide",
     "schliessen": "Close"
   },
-  "nfcModal": {
-    "nfc_chip_scanner": "NFC Chip Scanner"
-  },
-  "nfcViewIOS": {
-    "ios_safari": "iOS Safari",
-    "nfcschreiben_nicht_verfuegbar": "NFC writing not available",
-    "ios_safari_unterstuetzt_web_nfc": "iOS Safari doesn't support Web NFC. NFC chips can only be programmed via apps or Android+Chrome.",
-    "tipp_fuer_iphonenutzer": "Tip for iPhone users"
+  "nfcTitle": {
+    "nfcchip": "NFC tag"
   },
   "nfcViewNoSupport": {
-    "desktop_browser": "Desktop / Browser",
-    "browser_unterstuetzt_kein_nfc": "Browser doesn't support NFC",
-    "chrome_auf_android": "Chrome on Android",
-    "was_tun": "What to do?"
+    "chip_mit_android_einrichten": "Set up your tag on Android",
+    "dieser_browser_kann_keine_nfcchips": "This browser can’t write to NFC tags. You’ll need an Android phone with NFC for setup.",
+    "schalte_nfc_ein_und_oeffne": "Turn on NFC and open myworklog.de in Chrome.",
+    "waehle_im_menue_nfcchip_tippe": "Select “NFC tag” in the menu, tap “Program chip” and hold the tag against your phone."
+  },
+  "nfcIOSHint": {
+    "auf_dem_iphone_kannst_du": "On iPhone, you can read NFC tags with the Shortcuts app."
+  },
+  "nfcModal": {
+    "schliessen": "Close"
   },
   "nfcViewSetup": {
     "android_chrome": "Android Chrome",

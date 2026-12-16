@@ -64,11 +64,8 @@ function nfcDetectPlatform() {
     const ios = /iphone|ipad|ipod/.test(ua);
     const hasNDEF = 'NDEFReader' in window;
 
-    if (ios) {
-        nfcShowView('nfcViewIOS');
-        return;
-    }
-    if (!hasNDEF) {
+    if (ios || !hasNDEF) {
+        document.getElementById('nfcIOSHint').hidden = !ios;
         nfcShowView('nfcViewNoSupport');
         return;
     }

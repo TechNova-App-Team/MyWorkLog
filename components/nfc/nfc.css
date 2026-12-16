@@ -29,20 +29,18 @@
 }
 
 .nfc-modal {
-    background: linear-gradient(145deg, rgba(12, 8, 28, 0.98) 0%, rgba(18, 12, 38, 0.96) 100%);
-    border: 1px solid rgba(var(--primary-rgb), 0.18);
-    border-radius: 22px;
+    --nfc-accent: color-mix(in srgb, var(--primary) 70%, var(--text-main));
+    background: linear-gradient(var(--bg-sidebar), var(--bg-sidebar)), var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: 16px;
     width: 100%;
     max-width: 420px;
     max-height: 88vh;
     overflow-y: auto;
     overflow-x: hidden;
-    box-shadow:
-        0 0 0 1px rgba(var(--primary-rgb), 0.06),
-        0 25px 60px rgba(0, 0, 0, 0.7),
-        0 0 80px rgba(var(--primary-rgb), 0.06);
-    transform: translateY(16px) scale(0.97);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    transform: translateY(6px) scale(0.98);
+    transition: transform 0.2s ease-out;
     scrollbar-width: thin;
     scrollbar-color: rgba(var(--primary-rgb), 0.2) transparent;
 }
@@ -60,8 +58,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.125rem 1.375rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0.75rem 1rem 0.75rem 1.375rem;
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     background: inherit;
@@ -74,7 +72,7 @@
     gap: 0.625rem;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #fff;
+    color: var(--text-main);
     letter-spacing: 0.01em;
 }
 
@@ -87,30 +85,26 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--primary);
+    color: var(--nfc-accent);
     flex-shrink: 0;
 }
 
 .nfc-close {
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.35);
-    font-size: 1.35rem;
+    color: var(--text-muted);
     cursor: pointer;
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 7px;
-    transition: all 0.15s ease;
-    line-height: 1;
-    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.nfc-close:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+.nfc-close:hover, .nfc-close:focus-visible {
+    background: var(--hover-fill);
+    color: var(--text-main);
 }
 
 /* ── Views ── */
@@ -141,78 +135,81 @@
     margin-bottom: 1.125rem;
 }
 
-.nfc-platform-pill.ios {
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    color: #7dd3fc;
-}
-
 .nfc-platform-pill.android {
     background: rgba(34, 197, 94, 0.1);
     border: 1px solid rgba(34, 197, 94, 0.22);
     color: #86efac;
 }
 
-.nfc-platform-pill.desktop {
-    background: rgba(251, 191, 36, 0.1);
-    border: 1px solid rgba(251, 191, 36, 0.22);
-    color: #fde68a;
-}
-
-/* ── iOS / No Support Views ── */
-.nfc-ios-box {
+#nfcViewNoSupport {
+    color: var(--text-main);
+    font-size: 0.875rem;
+    line-height: 1.55;
     text-align: center;
-    padding: 0.5rem 0 0.25rem;
+    overflow-wrap: anywhere;
 }
 
-.nfc-ios-graphic {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 1.125rem;
-    background: rgba(59, 130, 246, 0.07);
-    border: 1px solid rgba(59, 130, 246, 0.18);
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #60a5fa;
-}
-
-.nfc-ios-title {
-    font-size: 0.975rem;
-    font-weight: 600;
-    color: #fff;
-    margin: 0 0 0.5rem;
-}
-
-.nfc-ios-body {
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.45);
-    line-height: 1.65;
-    margin: 0 0 1.125rem;
-}
-
-.nfc-info-box {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 12px;
-    padding: 0.875rem 1rem;
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.45);
-    line-height: 1.6;
-    text-align: left;
-}
-
-.nfc-info-box strong {
-    color: rgba(255, 255, 255, 0.7);
+.nfc-guide-art {
     display: block;
-    margin-bottom: 0.25rem;
+    width: 124px;
+    margin: 0 auto 1rem;
+    color: var(--text-muted);
+}
+
+#nfcViewNoSupport h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+#nfcViewNoSupport p {
+    margin: 0.625rem 0 0;
+    color: var(--text-muted);
+    text-wrap: pretty;
+}
+
+#nfcViewNoSupport ol {
+    margin: 1.25rem 0 0;
+    padding: 1rem;
+    background: var(--primary-dim);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: left;
+    list-style: none;
+    counter-reset: nfc-step;
+}
+
+#nfcViewNoSupport li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.75rem;
+    counter-increment: nfc-step;
+}
+
+#nfcViewNoSupport li + li { margin-top: 0.875rem; }
+
+#nfcViewNoSupport li::before {
+    content: counter(nfc-step);
+    display: grid;
+    place-items: center;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--primary-dim);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nfc-overlay, .nfc-overlay.active, .nfc-modal, .nfc-close { transition: none; }
+    .nfc-view { animation: none; }
 }
 
 /* ── Setup View ── */
 .nfc-setup-intro {
     font-size: 0.84rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-muted);
     line-height: 1.65;
     margin: 0 0 1.125rem;
 }
@@ -229,8 +226,8 @@
     align-items: flex-start;
     gap: 0.75rem;
     padding: 0.7rem 0.875rem;
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.055);
+    background: var(--primary-dim);
+    border: 1px solid var(--border);
     border-radius: 11px;
 }
 
@@ -252,12 +249,12 @@
 
 .nfc-step-txt {
     font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.48);
+    color: var(--text-muted);
     line-height: 1.5;
 }
 
 .nfc-step-txt strong {
-    color: rgba(255, 255, 255, 0.82);
+    color: var(--text-main);
     display: block;
     font-size: 0.82rem;
     margin-bottom: 0.1rem;
@@ -410,7 +407,7 @@
 .nfc-write-status-text {
     text-align: center;
     font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--text-muted);
     margin-bottom: 1.125rem;
     min-height: 1.4em;
     transition: color 0.3s ease;
@@ -429,8 +426,8 @@
 }
 
 .nfc-stat-card {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--primary-dim);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 0.8rem 0.875rem;
 }
@@ -440,14 +437,14 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.07em;
-    color: rgba(255, 255, 255, 0.3);
+    color: var(--text-muted);
     margin-bottom: 0.35rem;
 }
 
 .nfc-stat-value {
     font-size: 0.84rem;
     font-weight: 600;
-    color: #fff;
+    color: var(--text-main);
     line-height: 1.35;
     word-break: break-word;
 }
@@ -487,7 +484,7 @@
     max-height: 110px;
     overflow-y: auto;
     background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 0.4rem 0.6rem;
     margin-bottom: 0.75rem;
@@ -499,11 +496,11 @@
     display: flex;
     gap: 0.5rem;
     padding: 0.2rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid var(--border);
     font-size: 0.72rem;
     font-family: var(--font-mono);
     line-height: 1.45;
-    color: rgba(255, 255, 255, 0.42);
+    color: var(--text-muted);
     align-items: baseline;
 }
 
@@ -524,9 +521,9 @@
     flex-wrap: wrap;
     gap: 0.5rem;
     font-size: 0.73rem;
-    color: rgba(255, 255, 255, 0.28);
+    color: var(--text-muted);
     padding-top: 0.625rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid var(--border);
 }
 
 .nfc-chip-meta span { flex: 1; }
@@ -763,12 +760,12 @@
     align-items: flex-start;
     gap: 0.6rem;
     padding: 0.75rem 0.875rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--primary-dim);
+    border: 1px solid var(--border);
     border-radius: 11px;
     margin-bottom: 1rem;
     font-size: 0.79rem;
-    color: rgba(255, 255, 255, 0.45);
+    color: var(--text-muted);
     line-height: 1.55;
 }
 
@@ -801,7 +798,7 @@
 .nfc-reprogram-link svg { opacity: 0.85; }
 
 .nfc-pwa-hint-text strong {
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--text-main);
     display: block;
     margin-bottom: 0.15rem;
 }
@@ -809,7 +806,6 @@
 /* ── Mobile Adjustments ── */
 @media (max-width: 480px) {
     .nfc-modal {
-        border-radius: 18px;
         max-height: 92vh;
     }
 
