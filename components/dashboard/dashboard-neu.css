@@ -123,8 +123,14 @@
 
 /* ── Begruessung ── */
 .dn-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; padding: 6px 2px 2px; }
-.dn-hello__greet { margin: 0; font-size: clamp(22px, 2.6cqi, 30px); font-weight: 300; letter-spacing: -.01em; color: var(--text-main); line-height: 1.15; }
-.dn-hello__name { margin: 2px 0 10px; font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 6cqi, 68px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+/* Gruss und Name messen an der EIGENEN Spalte (cqi von .dn-hello), nicht am Dashboard:
+   neben Leiste + zwei Kennzahlen bleiben bei 1182 px Dashboard nur 223 px Spalte
+   (gemessen 16.12.2026), 6cqi des Dashboards ergab dort 68 px — "Schönen Adventstag,"
+   und "Herr Kunz." brachen je auf zwei Zeilen (Nutzer: "zu lang, zu groß").
+   11.5cqi gibt am Handy (Spalte ~350 px) die bisherigen 40 px. */
+.dn-hello { container-type: inline-size; min-width: 0; }
+.dn-hello__greet { margin: 0; font-size: clamp(17px, 6.3cqi, 26px); font-weight: 300; letter-spacing: -.01em; color: var(--text-main); line-height: 1.15; }
+.dn-hello__name { margin: 2px 0 10px; font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 11.5cqi, 56px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 .dn-dotmark { color: var(--primary); }
 .dn-hello__quote { margin: 0; color: var(--text-muted); font-size: 16px; max-width: 52ch; }
 /* KI-Assistent verbinden (kiaChip): Symbol der Leiste. Nach dem Klick eine kleine
