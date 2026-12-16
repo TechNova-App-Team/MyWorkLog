@@ -82,11 +82,12 @@
 }
 
 /* ── Kopfleiste ── */
-/* Sitzt im Kopf LINKS neben den zwei Anzeigen als eigene Spalte. Unterkante
-   auf der gemeinsamen Linie mit dem Zitat links und den Saetzen unter Woche und
-   Gleitzeit (oben buendig und mittig hat der Nutzer beides abgelehnt). Rechts
-   dieselbe Trennlinie wie zwischen Woche und Gleitzeit. */
-.dn-top { display: flex; align-items: flex-end; align-self: stretch; padding: 0 22px 0 0; border-right: 1px solid var(--dn-line-2); }
+/* Sitzt im Kopf LINKS neben den zwei Anzeigen. Unterkante auf der gemeinsamen
+   Linie mit dem Zitat links und den Saetzen unter Woche und Gleitzeit (oben
+   buendig und mittig hat der Nutzer beides abgelehnt). Die Trennlinie rechts
+   davon traegt .dn-kw (border-left), weil die Leiste nur in der unteren Zeile
+   steht und ihr eigener Rand nicht mehr ueber die ganze Hoehe reichen wuerde. */
+.dn-top { grid-area: tools; display: flex; align-items: flex-end; align-self: end; padding: 0 22px 0 0; }
 /* Werkzeuge als EINE ruhige Leiste statt sechs einzelner Kaesten (Wunsch des
    Nutzers, 10.10.2026: "gefaellt mir oben gar nicht"). */
 .dn-top__tools { display: flex; align-items: center; gap: 2px; margin-bottom: -6px; }
@@ -122,17 +123,40 @@
 .dn-top .dn-date::before { content: ""; position: absolute; left: -4px; top: 9px; bottom: 9px; width: 1px; background: var(--dn-line-2); }
 
 /* ── Begruessung ── */
-.dn-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; padding: 6px 2px 2px; }
-/* Gruss und Name messen an der EIGENEN Spalte (cqi von .dn-hello), nicht am Dashboard:
-   neben Leiste + zwei Kennzahlen bleiben bei 1182 px Dashboard nur 223 px Spalte
-   (gemessen 16.12.2026), 6cqi des Dashboards ergab dort 68 px — "Schönen Adventstag,"
-   und "Herr Kunz." brachen je auf zwei Zeilen (Nutzer: "zu lang, zu groß").
-   11.5cqi gibt am Handy (Spalte ~350 px) die bisherigen 40 px. */
-.dn-hello { container-type: inline-size; min-width: 0; }
-.dn-hello__greet { margin: 0; font-size: clamp(17px, 6.3cqi, 26px); font-weight: 300; letter-spacing: -.01em; color: var(--text-main); line-height: 1.15; }
-.dn-hello__name { margin: 2px 0 10px; font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 11.5cqi, 56px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+/* EIN Raster fuer den ganzen Kopf; .dn-hero__cards ist display:contents, Leiste,
+   Woche und Gleitzeit stehen also direkt darin:
+       Gruss + Name (ueber Zitat UND Leiste) | Woche | Gleitzeit
+       Zitat                     Leiste      | Woche | Gleitzeit
+   Bis 16.12.2026 war die Leiste eine eigene Spalte in voller Hoehe: bei 1148 px
+   Dashboard blieben der Begruessung 145 px, alles brach Wort fuer Wort um, der
+   Kopf wurde 290 statt 164 px hoch. Nutzer: hoeher als die breite Fassung darf
+   er nie werden. Deshalb bricht hier nichts um — Gruss und Name einzeilig, Zitat
+   hoechstens zwei Zeilen und nur, wenn neben der Leiste Platz ist. Zeilenabstand 0:
+   Gruss + Name (89 px) + zwei Zeilen Zitat (42 px) = 131 px, so hoch wie Woche und
+   Gleitzeit (132 px) — mit 6 px Abstand war der Kopf 171 statt 164 px. */
+.dn-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "hello hello kw flex" "quote tools kw flex";
+    row-gap: 0; align-items: end; padding: 6px 2px 2px; }
+/* Gruss und Name messen an der EIGENEN Spalte (cqi von .dn-hello), nicht am Dashboard.
+   11.5cqi gibt am Handy (Spalte ~350 px) die bisherigen 40 px. Der Name schrumpft
+   zusaetzlich nach seiner Laenge (--dn-zeichen setzt dnHelloMass): 165cqi/Zeichen
+   haelt auch "Frau Schneider-Leutheusser." in einer Zeile. Die Auslassung ist nur
+   der letzte Notnagel unter 28 px. padding/margin-block: overflow:hidden schnitte
+   sonst Unterlaengen und Umlautpunkte ab (Zeilenhoehe 1.02). */
+.dn-hello { grid-area: hello; container-type: inline-size; min-width: 0; }
+.dn-hello__greet { margin: 0; font-size: clamp(17px, 6.3cqi, 26px); font-weight: 300; letter-spacing: -.01em; color: var(--text-main); line-height: 1.15;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dn-hello__name { margin: calc(2px - .1em) 0 -.1em; padding-block: .1em; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(28px, min(11.5cqi, 165cqi / var(--dn-zeichen, 10)), 56px); line-height: 1.02; letter-spacing: -.035em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dn-dotmark { color: var(--primary); }
-.dn-hello__quote { margin: 0; color: var(--text-muted); font-size: 16px; max-width: 52ch; }
+/* Das Zitat zeigt sich nur, wenn neben der Leiste 300 px frei sind — darunter
+   haette es drei und mehr Zeilen und machte den Kopf hoeher (gemessen 16.12.2026).
+   Die Weihnachtszitate haben 82 Zeichen, daher die Kappung auf zwei Zeilen. */
+.dn-hero__quote { grid-area: quote; container: dnq / inline-size; min-width: 0; padding-right: 24px; }
+.dn-hello__quote { margin: 0; color: var(--text-muted); font-size: 16px; max-width: 52ch;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+@container dnq (max-width: 299px) { .dn-hello__quote { display: none; } }
+.dn-hello__quote.is-zuviel { display: none; }
 /* KI-Assistent verbinden (kiaChip): Symbol der Leiste. Nach dem Klick eine kleine
    Sprechblase darunter statt Toast — die Rueckmeldung gehoert an den Knopf. */
 .dn-ki__tip { position: absolute; top: calc(100% + 8px); right: 0; z-index: 5; white-space: nowrap;
@@ -143,7 +167,7 @@
 @media (prefers-reduced-motion: reduce) { .dn-ki__tip { transform: none; } }
 /* Woche und Gleitzeit als zwei Kennzahlen ohne Kasten, getrennt durch eine
    Linie. Zwei Kaesten fuer zwei Zahlen waren neben der Begruessung zu schwer. */
-.dn-hero__cards { display: flex; align-items: stretch; }
+.dn-hero__cards { display: contents; }
 .dn-card { display: flex; align-items: center; gap: 16px; padding: 4px 28px; border: 0; background: none; color: var(--text-main); text-align: left; }
 .dn-card + .dn-card { border-left: 1px solid var(--dn-line-2); }
 .dn-card:last-child { padding-right: 4px; }
@@ -154,7 +178,7 @@ button.dn-card:focus-visible { outline: 2px solid var(--dn-acc-line); outline-of
 /* Wochen-Anzeige, gleich gebaut wie die Gleitzeit: Titel, Zahl, Grafik, Satz.
    Balken: Ist je Tag ab gemeinsamer Grundlinie, Strich = Soll des Tages.
    Voll gefaerbt erst, wenn das Soll erreicht ist; kommende Tage gestrichelt. */
-.dn-kw { flex-direction: column; align-items: stretch; gap: 2px; min-width: 210px; }
+.dn-kw { grid-area: kw; align-self: stretch; justify-content: flex-end; flex-direction: column; align-items: stretch; gap: 2px; min-width: 210px; border-left: 1px solid var(--dn-line-2); }
 .dn-kw__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--text-muted); font-size: 14px; }
 .dn-kw__top > span { transition: color .2s ease; }
 .dn-kw__top small { font-size: 12.5px; white-space: nowrap; }
@@ -171,7 +195,7 @@ button.dn-card:focus-visible { outline: 2px solid var(--dn-acc-line); outline-of
 .dn-kwb small { font-size: 10.5px; line-height: 1; color: var(--text-muted); }
 .dn-kwb.is-today small { color: var(--primary); font-weight: 600; }
 .dn-kw__meta { color: var(--text-muted); font-size: 12.5px; }
-.dn-flex { flex-direction: column; align-items: stretch; gap: 2px; min-width: 210px; }
+.dn-flex { grid-area: flex; align-self: stretch; justify-content: flex-end; flex-direction: column; align-items: stretch; gap: 2px; min-width: 210px; }
 .dn-flex__top { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 14px; }
 .dn-mini { width: 30px; height: 30px; margin: -6px -8px -6px 0; display: grid; place-items: center; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--text-muted); cursor: pointer;
     transition: border-color .2s ease, color .2s ease, background-color .2s ease, transform .14s var(--dn-out); }
@@ -625,27 +649,40 @@ body.dn-locked .mobile-bottom-nav, body.dn-locked .mob-nav-handle { transform: t
     .dn-lang .cmd-label { display: none; }
     .dn-top .dn-lang { padding: 0; width: 36px; justify-content: center; }
 }
+/* Ortsname und Datum als Text weichen, bevor das Zitat verschwinden muss (das Datum
+   steht ohnehin in der Heute-Karte darunter). Gemessen 16.12.2026 mit Serie + Wetter
+   + Ort, dem breitesten Fall: mit beiden war bei 1188 und 1348 px Dashboard neben der
+   Leiste kein Platz fuer das Zitat (210 / 239 px), ohne sie 326 / 439 px. */
+@container dn (max-width: 1480px) {
+    .dn-weather small { display: none; }
+    .dn-date span { display: none; }
+    .dn-top .dn-date { padding: 0; width: 36px; justify-content: center; }
+}
+/* Ab hier passen Leiste + Woche + Gleitzeit nur mit engeren Raendern in eine Zeile. */
+@container dn (max-width: 960px) {
+    .dn-card { padding-inline: 16px; }
+    .dn-card:last-child { padding-right: 4px; }
+    .dn-kw, .dn-flex { min-width: 180px; }
+    .dn-top { padding-right: 12px; }
+}
 @container dn (max-width: 1060px) {
-    .dn-hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
-    .dn-hero__cards > .dn-card { flex: 1; min-width: 0; }
     .dn-mod[data-size="s"], .dn-mod[data-size="m"] { grid-column: span 6; }
     .dn-mod[data-size="l"] { grid-column: span 12; }
+}
+@container dn (max-width: 820px) {
+    /* Leiste nach oben (am Handy neben den Menueknopf), die zwei Anzeigen
+       nebeneinander unter Begruessung und Zitat. */
+    .dn-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tools tools" "hello hello" "quote quote" "kw flex"; row-gap: 18px; column-gap: 0; }
+    .dn-hero__quote { margin-top: -8px; padding-right: 0; }
+    .dn-kw { border-left: 0; padding-left: 0; }
+    .dn-top { justify-self: end; margin: 0; padding: 0; }
+    .dn-top__tools { margin: 0 !important; padding: 4px; border-radius: 14px; border: 1px solid var(--dn-line); background: var(--dn-panel); }
+    .dn-top .dn-badge { box-shadow: 0 0 0 2px var(--dn-panel); }
 }
 @container dn (max-width: 700px) {
     .dn-date span, .dn-weather small, .dn-lang .cmd-label { display: none; }
     .dn-top .dn-date, .dn-top .dn-lang { padding: 0; width: 36px; justify-content: center; }
     .dn-menu__size { display: none; }
-    /* Handy: die Leiste nach oben neben den Menueknopf, die zwei Anzeigen
-       nebeneinander unter die Begruessung (Kinder des Wrappers ins Raster). */
-    .dn-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tools tools" "hello hello" "kw flex"; row-gap: 18px; column-gap: 0; }
-    .dn-hero__cards { display: contents; }
-    .dn-hello { grid-area: hello; }
-    .dn-kw { grid-area: kw; }
-    .dn-flex { grid-area: flex; }
-    .dn-kw, .dn-flex { align-self: stretch; }
-    .dn-top { grid-area: tools; justify-self: end; margin: 0; padding: 0; border-right: 0; }
-    .dn-top__tools { margin: 0 !important; padding: 4px; border-radius: 14px; border: 1px solid var(--dn-line); background: var(--dn-panel); }
-    .dn-top .dn-badge { box-shadow: 0 0 0 2px var(--dn-panel); }
     .dn-card { padding: 4px 16px; min-width: 0; }
     .dn-kw { padding-left: 0; }
     .dn-kw__top small { display: none; }

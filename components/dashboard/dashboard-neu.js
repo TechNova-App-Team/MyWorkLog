@@ -214,6 +214,24 @@ function dnBoot() {
     const anker = document.querySelector('body > .modal'), dr = dn$('dnDrawer');
     if (dr) { document.body.insertBefore(dr, anker || null); dnFillIcons(dr); }
     document.addEventListener('click', dnClick);
+    // Laenge des Namens fuer seine Schriftgroesse (dashboard-neu.css, .dn-hello__name).
+    // Beobachtet statt in dnRenderHero gesetzt: halloween/weihnachten/silvester.js
+    // schreiben den Namen auch ausserhalb davon (init -> gruss()).
+    const nm = dn$('dnName');
+    if (nm && typeof MutationObserver === 'function') {
+        const mass = function () { nm.style.setProperty('--dn-zeichen', Math.max(10, nm.textContent.trim().length)); };
+        new MutationObserver(mass).observe(nm, { childList: true, characterData: true, subtree: true });
+        mass();
+    }
+    // Zitat ganz oder gar nicht: ueber zwei Zeilen haette die Kappung es mit … abgeschnitten
+    // ("Dein Berichtsheft schreibt er trotzdem…", gemessen 16.12.2026 bei 1440 px).
+    const qw = document.querySelector('.dn-hero__quote'), q = dn$('dnQuote');
+    if (qw && q && typeof ResizeObserver === 'function') {
+        const passt = function () { q.classList.remove('is-zuviel'); q.classList.toggle('is-zuviel', q.scrollHeight > q.clientHeight + 1); };
+        let breite = -1;
+        new ResizeObserver(function (e) { const b = Math.round(e[0].contentRect.width); if (b !== breite) { breite = b; passt(); } }).observe(qw);
+        new MutationObserver(passt).observe(q, { childList: true, characterData: true, subtree: true });
+    }
     document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape' || document.querySelector('.modal.active')) return;
         if (DN.menu) dnCloseMenu(true);

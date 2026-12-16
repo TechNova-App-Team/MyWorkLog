@@ -40,7 +40,7 @@
           de: ['Willkommen bei MyWorkLog', 'Die Tour zeigt dir Bereich für Bereich, wo was steht. Der Rahmen markiert immer genau die Stelle, um die es gerade geht.'],
           en: ['Welcome to MyWorkLog', 'This tour shows you, area by area, where everything is. The frame always marks exactly the spot being explained.'] },
 
-        { icon: 'barChart', tab: 'dashboard', target: '.dn-hero__cards',
+        { icon: 'barChart', tab: 'dashboard', target: ['.dn-kw', '.dn-flex'],
           de: ['Woche und Gleitzeit', 'Ganz oben: wie viele Stunden diese Woche schon drin sind und wie dein Gleitzeitkonto steht. Ein Klick auf die Woche öffnet die Wochenansicht.'],
           en: ['Week and flexitime', 'At the very top: how many hours this week already has and where your flexitime account stands. Clicking the week opens the week view.'],
           marks: [['#dnKwVal', 'Ist / Soll der Woche', 'Week actual / target'],
