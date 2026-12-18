@@ -271,6 +271,10 @@
 .hf-kf b { font-size: 1.5rem; white-space: nowrap; }
 .hf-kf-zeile .icon { width: 16px; height: 16px; color: var(--text-muted); flex-shrink: 0; }
 .hf-kf--knopf.is-offen .hf-kf-haken { display: none; }
+/* Filter „Offene Unterschriften“ an: Rahmen in Textfarbe statt Akzent — die Kacheln sind bewusst
+   schwarz-weiß gehalten (Fortschrittsbalken var(--text-main)). */
+.hf-kaestchen > .hf-kf--knopf.is-an { border-color: var(--text-main); }
+.hf-kaestchen > .hf-kf--knopf.is-an small { color: var(--text-main); }
 .hf-kf .hf-kf-bar { height: 4px; margin: 0; background: var(--border-hover); }
 .hf-kf-bar > span { background: var(--text-main); }
 

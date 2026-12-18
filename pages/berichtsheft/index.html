@@ -89,7 +89,7 @@
     <link rel="stylesheet" href="/components/umfrage/umfrage.css?v=cc17946a25">
     <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
     <!-- Schreibtisch-Schicht (v8.2.5) zuletzt: sie liegt nur ueber dem Look. Entfernen = alter Look. -->
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/schreibtisch.css?v=9e76d942b3">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/schreibtisch.css?v=863d241874">
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=73dad496e9"></script>
     <script defer src="/Assets/js/kontakt.js?v=73b06d3a23"></script>
@@ -548,12 +548,12 @@
                         </div>
                         <button type="button" class="hf-kf hf-kf--knopf" id="hfLuecke" onclick="hfLueckeOeffnen()">
                             <span class="hf-kf-zeile"><b id="hfLueckeNum">0</b><svg class="icon hf-kf-haken" aria-hidden="true"><use href="#i-check"/></svg></span>
-                            <small id="hfLueckeTxt">Fehlende Wochen</small>
+                            <small id="hfLueckeTxt">Wochen nicht angelegt</small>
                         </button>
-                        <div class="hf-kf" id="hfSignKf">
+                        <button type="button" class="hf-kf hf-kf--knopf" id="hfSignKf" onclick="hfOffeneZeigen()" aria-pressed="false">
                             <span class="hf-kf-zeile"><b id="hfSignNum">0</b><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
                             <small id="hfSignTxt">Offene Unterschriften</small>
-                        </div>
+                        </button>
                     </div>
                     <div class="hf-ki" id="kiPilleBh" role="status" hidden></div>
                 </div>
@@ -686,6 +686,7 @@
                         <option value="complete">Vollständig</option>
                         <option value="incomplete">Unvollständig</option>
                         <option value="signed">Unterschrieben</option>
+                        <option value="offen">Wartet auf Unterschrift</option>
                     </select>
                     <select class="filter-select" id="sortOrder" onchange="filterReports()" aria-label="Sortierung">
                         <option value="newest">Neueste zuerst</option>
@@ -2321,7 +2322,7 @@ An der Teambesprechung teilgenommen" required></textarea>
     <script src="/Assets/js/berichtsheft/bh-basis.js?v=0faffc723d"></script>
     <!-- Formatierter Berichtstext (BHText): Vordrucke, PDF, Editor und Chat nutzen ihn erst zur Laufzeit -->
     <script src="/Assets/js/berichtsheft/bh-text.js?v=c09de7652e"></script>
-    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=95c59afc76"></script>
+    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=88c2dd2b6e"></script>
     <script src="/Assets/js/berichtsheft/bh-wochenschau.js?v=d59ed19c4c"></script>
     <script src="/Assets/js/berichtsheft/bh-freigabe.js?v=97fb044e7d"></script>
     <!-- B2B: Betriebs-Anbindung. supabase-config.js OHNE ?v= laden (eine der

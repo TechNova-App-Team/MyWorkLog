@@ -527,11 +527,51 @@ function hfBlattInnen(fokusMo, r) {
 // STAND: vier verschiedene Aussagen
 // ═══════════════════════════════════════
 
+// Dieselbe Bedingung zählt die Kachel und filtert die Liste („offen“ im Status-Filter) —
+// zwei Fassungen würden auseinanderlaufen, und die Zahl auf der Kachel stimmte nicht mehr
+// mit dem überein, was ein Klick darauf zeigt.
+function hfWartetAufUnterschrift(r) {
+    return r.status === 'complete' && !(r.approval && r.approval.state === 'approved');
+}
+
 function updateStats() {
-    const offen = reports.filter(r => r.status === 'complete' && !(r.approval && r.approval.state === 'approved')).length;
+    const offen = reports.filter(hfWartetAufUnterschrift).length;
     animateCounter(document.getElementById('hfSignNum'), offen);
     const txt = document.getElementById('hfSignTxt');
     if (txt) txt.textContent = offen === 1 ? L('Offene Unterschrift', 'Pending signature') : L('Offene Unterschriften', 'Pending signatures');
+    hfSignKnopf();
+}
+
+// Auch renderReports ruft das: wer den Status-Filter von Hand umstellt, ändert den Zustand
+// der Kachel mit.
+function hfSignKnopf() {
+    const knopf = document.getElementById('hfSignKf');
+    if (knopf) {
+        const offen = reports.filter(hfWartetAufUnterschrift).length;
+        const an = (document.getElementById('statusFilter') || {}).value === 'offen';
+        knopf.disabled = offen === 0 && !an;
+        knopf.classList.toggle('is-an', an);
+        knopf.setAttribute('aria-pressed', an ? 'true' : 'false');
+        knopf.title = an ? L('Filter aufheben', 'Clear filter') : (offen ? L('Nur diese Wochen zeigen', 'Show only these weeks') : '');
+    }
+}
+
+// Klick auf „Offene Unterschriften“: Liste auf genau diese Wochen filtern. Suche und Jahr
+// gehen dabei zurück, sonst zeigte die Liste weniger als die Zahl auf der Kachel. Zweiter
+// Klick hebt den Filter wieder auf.
+function hfOffeneZeigen() {
+    const status = document.getElementById('statusFilter');
+    if (!status) return;
+    const an = status.value !== 'offen';
+    status.value = an ? 'offen' : '';
+    if (an) {
+        const suche = document.getElementById('searchInput'), jahr = document.getElementById('yearFilter');
+        if (suche) suche.value = '';
+        if (jahr) jahr.value = '';
+    }
+    renderReports();
+    const ziel = document.getElementById('reportList');
+    if (an && ziel) ziel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ═══════════════════════════════════════
@@ -600,11 +640,15 @@ function updateLuecken() {
     const knopf = document.getElementById('hfLuecke');
     const txt = document.getElementById('hfLueckeTxt');
     animateCounter(document.getElementById('hfLueckeNum'), n);
-    if (txt) txt.textContent = n === 1 ? L('Fehlende Woche', 'Missing week') : L('Fehlende Wochen', 'Missing weeks');
+    // „nicht angelegt“ statt „fehlend“: gezählt werden nur Wochen OHNE Bericht. Ein Entwurf ist
+    // angelegt und zählt nicht — unter „Fehlende Wochen: 0“ neben einem Entwurf in der Liste
+    // las man das als Fehler (gemeldet 18.12.2026). Die Bedeutung bleibt: hfLuecken() füttert
+    // auch „Mehrere Wochen“, das genau die nicht angelegten Wochen schreibt.
+    if (txt) txt.textContent = n === 1 ? L('Woche nicht angelegt', 'Week not started') : L('Wochen nicht angelegt', 'Weeks not started');
     if (knopf) {
         knopf.disabled = n === 0;
         knopf.classList.toggle('is-offen', n > 0);
-        knopf.title = n ? L('Zur ältesten fehlenden Woche', 'Go to the oldest missing week') : '';
+        knopf.title = n ? L('Zur ältesten nicht angelegten Woche', 'Go to the oldest week not started') : L('Jede Woche bis heute ist angelegt. Entwürfe zählen als angelegt.', 'Every week up to today has been started. Drafts count as started.');
     }
 }
 
@@ -655,7 +699,7 @@ function renderCalendarHeatmap() {
         const existing = weekMap[r.week];
         if (!existing || statusPriority(st) > statusPriority(existing)) weekMap[r.week] = st;
     });
-    // Fehlende Wochen aus derselben Rechnung wie das Kaestchen "fehlen noch".
+    // Fehlende Wochen aus derselben Rechnung wie das Kaestchen „Wochen nicht angelegt“.
     const fehlt = new Set(hfLuecken().filter(d => isoWeekYear(d) === year).map(d => getWeekNumber(d)));
 
     const STATUS_TEXT = {
@@ -757,13 +801,22 @@ function openWeek(week, year) {
 // Tagesueberschriften aus combineDailyToWeeklyText() ("Montag:") und ohne das
 // Status-Etikett der Engine ("Krank — keine Tätigkeiten").
 const HF_TAGKOPF = /^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Monday|Tuesday|Wednesday|Thursday|Friday):?$/i;
+// Quelle nach r.mode wie die Wortzahl der Zeile, nicht danach, ob dailyActivities existiert:
+// der IHK-Import legt auch Wochen im Wochenmodus mit LEEREN Tagesfeldern an, und die Zeile
+// zeigte dann „fertig“ + „Noch kein Text“ neben einer Wortzahl > 0 (gemeldet 18.12.2026).
+// Danach das jeweils andere Feld und die Berufsschule — eine reine Schulwoche hat nur die.
+// Klartext über BHText: sonst stand „**Rocketmedia**“ mit Sternchen in der Vorschau.
 function hfVorschau(r) {
-    const quelle = r.dailyActivities
+    const tage = r.dailyActivities
         ? ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'].map(k => r.dailyActivities[k] || '').join('\n')
-        : (r.activities || '');
-    for (const roh of String(quelle).split('\n')) {
-        const z = roh.replace(/^\s*[•\-*–·]\s*/, '').trim();
-        if (z && !HF_TAGKOPF.test(z) && !/keine Tätigkeiten|no activities/i.test(z)) return z;
+        : '';
+    const quellen = r.mode === 'daily' ? [tage, r.activities, r.school] : [r.activities, tage, r.school];
+    const klar = (s) => window.BHText && typeof BHText.klartext === 'function' ? BHText.klartext(String(s)) : String(s);
+    for (const quelle of quellen) {
+        for (const roh of klar(quelle || '').split('\n')) {
+            const z = roh.replace(/^\s*[•\-*–·]\s*/, '').trim();
+            if (z && !HF_TAGKOPF.test(z) && !/keine Tätigkeiten|no activities/i.test(z)) return z;
+        }
     }
     return '';
 }
@@ -789,9 +842,10 @@ function renderReports() {
             (r.department && r.department.toLowerCase().includes(searchTerm)) ||
             `kw ${r.week}`.includes(searchTerm);
         const matchesYear = !yearFilter || r.year.toString() === yearFilter;
-        const matchesStatus = !statusFilter || r.status === statusFilter;
+        const matchesStatus = !statusFilter || (statusFilter === 'offen' ? hfWartetAufUnterschrift(r) : r.status === statusFilter);
         return matchesSearch && matchesYear && matchesStatus;
     });
+    hfSignKnopf();
 
     const getSortKey = (r) => {
         if (r.dateFrom) return r.dateFrom;
