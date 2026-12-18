@@ -527,24 +527,11 @@ function hfBlattInnen(fokusMo, r) {
 // STAND: vier verschiedene Aussagen
 // ═══════════════════════════════════════
 
-// "Wartet auf Unterschrift" statt einer vierten Variante derselben Wochenzahl.
-// Sind alle unterschrieben, steht dort die Zahl der unterschriebenen.
 function updateStats() {
     const offen = reports.filter(r => r.status === 'complete' && !(r.approval && r.approval.state === 'approved')).length;
-    const signiert = reports.filter(r => r.status === 'signed' || (r.approval && r.approval.state === 'approved')).length;
-    const num = document.getElementById('hfSignNum'), txt = document.getElementById('hfSignTxt');
-    if (!num || !txt) return;
-    // Voller Stempel nur, wenn die Zahl wirklich unterschriebene Wochen zaehlt;
-    // "wartet" bleibt ein gestrichelter Ring (Notiz: nichts fuer die Optik erfinden).
-    const kf = document.getElementById('hfSignKf');
-    if (kf) kf.classList.toggle('is-gestempelt', offen === 0 && signiert > 0);
-    if (offen > 0) {
-        animateCounter(num, offen);
-        txt.textContent = offen === 1 ? L('wartet auf Unterschrift', 'awaiting signature') : L('warten auf Unterschrift', 'awaiting signature');
-    } else {
-        animateCounter(num, signiert);
-        txt.textContent = L('unterschrieben', 'signed');
-    }
+    animateCounter(document.getElementById('hfSignNum'), offen);
+    const txt = document.getElementById('hfSignTxt');
+    if (txt) txt.textContent = offen === 1 ? L('Offene Unterschrift', 'Pending signature') : L('Offene Unterschriften', 'Pending signatures');
 }
 
 // ═══════════════════════════════════════
@@ -557,7 +544,6 @@ function updateStreak() {
     const setzen = (n) => {
         animateCounter(el, n);
         if (txt) txt.textContent = n === 1 ? L('Woche am Stück', 'week in a row') : L('Wochen am Stück', 'weeks in a row');
-        hfStrichliste(document.getElementById('streakViz'), n);
     };
     if (reports.length === 0) { setzen(0); return; }
 
@@ -586,43 +572,23 @@ function updateProgress() {
     // beides bleibt es bei der 3-jaehrigen Annahme (156 Wochen) — fuer eine
     // 2-jaehrige oder 3,5-jaehrige Ausbildung war die Zahl vorher einfach falsch.
     const { beginn, ende } = bhAusbildungsZeitraum();
-    const maxWeeks = (beginn && ende && ende > beginn)
+    const zeitraumBekannt = beginn && ende && ende > beginn;
+    const maxWeeks = zeitraumBekannt
         ? Math.max(1, Math.round((ende - beginn) / (7 * 86400000)))
         : 156;
     const documentedWeeks = new Set(reports.map(r => `${r.year}-${r.week}`)).size;
     const percent = Math.min(Math.round((documentedWeeks / maxWeeks) * 100), 100);
 
-    animateCounter(document.getElementById('progressNum'), documentedWeeks);
+    animateCounter(document.getElementById('progressNum'), percent, ' %');
     const fill = document.getElementById('progressBarFill');
     if (fill) fill.style.width = percent + '%';
     const sub = document.getElementById('progressSub');
-    if (sub) sub.textContent = L(`von ${maxWeeks} Wochen der Ausbildung`, `of ${maxWeeks} training weeks`);
-    const bar = fill && fill.parentElement;
-    if (bar) {
-        bar.title = percent + ' %';
-        // Das Lineal teilt sich in Lehrjahre (schreibtisch.css liest --jahre).
-        bar.style.setProperty('--jahre', Math.max(1, Math.round(maxWeeks / 52)));
+    if (sub) {
+        sub.textContent = zeitraumBekannt
+            ? L(`${documentedWeeks} von ${maxWeeks} Wochen`, `${documentedWeeks} of ${maxWeeks} weeks`)
+            : L(`${documentedWeeks} von ca. ${maxWeeks} Wochen`, `${documentedWeeks} of about ${maxWeeks} weeks`);
+        sub.parentElement.title = L('Dokumentierte Ausbildungswochen', 'Documented training weeks');
     }
-}
-
-// Strichliste wie auf einem Zettel: je Woche ein Strich, fuenf als Buendel.
-// Mehr als zwei Buendel passen nicht in die schmale Kachel — dann steht "+" dahinter,
-// die genaue Zahl steht ja daneben.
-function hfStrichliste(box, n) {
-    if (!box) return;
-    const BUENDEL = 2, gezeigt = Math.min(n, BUENDEL * 5);
-    let svg = '';
-    for (let b = 0; b * 5 < gezeigt; b++) {
-        const im = Math.min(5, gezeigt - b * 5), x0 = b * 19;
-        for (let i = 0; i < Math.min(im, 4); i++) {
-            const x = x0 + 2 + i * 3.6;
-            svg += `<path d="M${x.toFixed(1)} 3.5 L${(x + 0.6).toFixed(1)} 20.5"/>`;
-        }
-        if (im === 5) svg += `<path d="M${(x0 - 0.5).toFixed(1)} 16 L${(x0 + 15).toFixed(1)} 7"/>`;
-    }
-    box.innerHTML = gezeigt
-        ? `<svg viewBox="0 0 ${Math.ceil(gezeigt / 5) * 19} 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">${svg}</svg>${n > gezeigt ? '<i>+</i>' : ''}`
-        : '';
 }
 
 // ═══════════════════════════════════════
@@ -634,7 +600,7 @@ function updateLuecken() {
     const knopf = document.getElementById('hfLuecke');
     const txt = document.getElementById('hfLueckeTxt');
     animateCounter(document.getElementById('hfLueckeNum'), n);
-    if (txt) txt.textContent = n === 0 ? L('Lücken', 'gaps') : n === 1 ? L('Woche fehlt', 'week missing') : L('Wochen fehlen', 'weeks missing');
+    if (txt) txt.textContent = n === 1 ? L('Fehlende Woche', 'Missing week') : L('Fehlende Wochen', 'Missing weeks');
     if (knopf) {
         knopf.disabled = n === 0;
         knopf.classList.toggle('is-offen', n > 0);

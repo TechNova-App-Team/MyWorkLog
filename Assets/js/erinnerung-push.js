@@ -216,7 +216,7 @@
             unter = an_
                 ? L('Jeden ', 'Every ') + esc(zeitText(tag, stunde)) + L(', auch wenn MyWorkLog geschlossen ist.', ', even when MyWorkLog is closed.')
                 : L('Eine Benachrichtigung an deinem Wunschtag, auch wenn MyWorkLog geschlossen ist.', 'A notification on the day you choose, even when MyWorkLog is closed.');
-            if (opt.ausbilder) unter += ' ' + L('Erinnerungen deines Ausbilders kommen ebenfalls aufs Handy.', 'Reminders from your trainer reach your phone too.');
+            if (opt.ausbilder) unter += '<span class="erp-ausbilder"> ' + L('Erinnerungen deines Ausbilders kommen ebenfalls aufs Handy.', 'Reminders from your trainer reach your phone too.') + '</span>';
             zeit = '<div class="erp-zeit">' +
                 '<label><span class="erp-vh">' + L('Tag', 'Day') + '</span><select class="erp-tag">' + tagOpt + '</select></label>' +
                 '<label><span class="erp-vh">' + L('Uhrzeit', 'Time') + '</span><select class="erp-stunde">' + stOpt + '</select></label>' +

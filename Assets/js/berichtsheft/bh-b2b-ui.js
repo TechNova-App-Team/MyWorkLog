@@ -15,19 +15,44 @@
     function b2bL(de, en) { return document.documentElement.lang === 'en' ? en : de; }
 
     const STATUS_KEY = 'bh_b2b_status';   // letzter bekannter Stand, gegen Fehlalarm bei Funkloch
-    const ZU_KEY = 'bh_b2b_zu';           // Nutzer hat die Nicht-Mitglied-Karte ausgeblendet
+    let betrieb, inhalt, push;
 
-    function istZu() { try { return localStorage.getItem(ZU_KEY) === '1'; } catch (e) { return false; } }
-    function setZu(v) {
-        try { v ? localStorage.setItem(ZU_KEY, '1') : localStorage.removeItem(ZU_KEY); } catch (e) { /* Privatmodus */ }
+    function kopfMenue(karte, symbol, titel) {
+        const menue = document.createElement('details');
+        menue.className = 'bh-status';
+        menue.name = 'bh-status';
+        menue.innerHTML = '<summary class="btn-vault"><svg class="icon" aria-hidden="true"><use href="#i-' + symbol + '"/></svg><span></span></summary>';
+        const knopf = menue.firstElementChild;
+        knopf.lastElementChild.textContent = titel;
+        knopf.title = titel;
+        knopf.setAttribute('aria-label', titel);
+        karte.textContent = b2bL('Wird geladen …', 'Loading …');
+        karte.hidden = false;
+        menue.append(karte);
+        document.querySelector('.header-right').prepend(menue);
+        document.addEventListener('click', function (e) {
+            if (menue.open && !e.composedPath().includes(menue)) menue.open = false;
+        });
+        document.addEventListener('keydown', function (e) {
+            if (menue.open && e.key === 'Escape') {
+                menue.open = false;
+                knopf.focus();
+            }
+        });
+        return menue;
     }
 
-    // Nur in dieser Sitzung: hat der Nutzer den Teaser aufgeklappt?
-    let expandiert = false;
-    // Zuletzt bekannter Nicht-Mitglied-Typ (true = nicht angemeldet).
-    let nmAnon = true;
+    function betriebsStatus(text, zustand) {
+        const knopf = betrieb.firstElementChild;
+        knopf.title = b2bL('Betrieb', 'Company') + ' · ' + text;
+        knopf.setAttribute('aria-label', knopf.title);
+        knopf.dataset.status = zustand;
+        if (zustand === 'frei' && !betrieb.open) knopf.dataset.mess = 'betrieb_verbinden';
+        else delete knopf.dataset.mess;
+    }
 
     function statusMerken(s) {
+        if (push) push.classList.toggle('mit-ausbilder', !!s && s.rolle === 'azubi');
         try {
             if (s) localStorage.setItem(STATUS_KEY, JSON.stringify(Object.assign({ at: Date.now() }, s)));
             else localStorage.removeItem(STATUS_KEY);
@@ -64,14 +89,6 @@
 
     // ── Rendern ──────────────────────────────────────────────────────
 
-    // Der Schliess-Knopf sitzt in JEDER Nicht-Mitglied-Ansicht: eine
-    // Feature-Werbung auf einem Werkzeug, das ohne Konto laeuft, darf man
-    // wegklicken koennen. Mitglieder sehen keinen — dort ist es Status.
-    const X_BTN =
-        '<button type="button" class="b2b-x" onclick="b2bZu()" aria-label="' +
-        b2bL('Ausblenden', 'Hide') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-        'stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
-
     // Reifegrad der Betriebs-Anbindung: "Open Beta" (bis 29.09.2026
     // "Experimentell", Entscheidung des Nutzers) — offen fuer alle, kann sich
     // noch aendern. Steht in JEDER Ansicht der Karte, nicht nur im
@@ -79,45 +96,17 @@
     // ein Etikett. In beiden Sprachen gleich, deshalb ohne b2bL().
     const EXP = '<span class="b2b-exp">Open Beta</span>';
 
-    function schale(pillOn, pillText, inner, mitX) {
+    function schale(pillOn, pillText, inner) {
         return '' +
             '<div class="b2b-head">' +
             '<svg class="icon"><use href="#i-tie"/></svg>' +
             '<span class="b2b-title">' + b2bL('Betrieb &amp; IHK', 'Company &amp; chamber') + '</span>' +
             EXP +
             '<span class="b2b-pill ' + (pillOn ? 'is-on' : 'is-off') + '">' + esc(pillText) + '</span>' +
-            (mitX ? X_BTN : '') +
             '</div>' + inner;
     }
 
-    // Dismissed → nur noch eine Haarlinie, immer noch anklickbar.
-    function zeigeMini() {
-        el().className = 'is-mini';
-        el().innerHTML =
-            '<button type="button" class="b2b-mini-btn" onclick="b2bWieder()">' +
-            '<svg class="icon"><use href="#i-tie"/></svg>' +
-            '<span>' + b2bL('Berichtsheft mit einem Ausbildungsbetrieb verbinden',
-                'Connect this training record to a company') + '</span>' +
-            '</button>';
-        el().hidden = false;
-    }
-
-    // Standard fuer Nicht-Mitglieder: eine kompakte Zeile, kein Kasten.
-    function zeigeTeaser() {
-        el().className = 'is-teaser';
-        el().innerHTML =
-            '<button type="button" class="b2b-teaser" data-mess="betrieb_verbinden" onclick="b2bAufklappen()">' +
-            '<svg class="icon"><use href="#i-tie"/></svg>' +
-            '<span>' + b2bL('Mit dem Ausbildungsbetrieb verbinden', 'Connect to your training company') + '</span>' +
-            EXP +
-            '<svg class="b2b-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>' +
-            '</button>' + X_BTN;
-        el().hidden = false;
-    }
-
     function zeigeAnon() {
-        el().className = 'b2b-panel is-open';
         el().innerHTML = schale(false, b2bL('Nicht verbunden', 'Not connected'),
             '<div class="b2b-body">' +
             b2bL(
@@ -132,14 +121,13 @@
             '<a class="btn btn-secondary" href="/?cloud=login">' +
             '<svg class="icon"><use href="#i-refresh"/></svg><span>' +
             b2bL('In MyWorkLog anmelden', 'Sign in to MyWorkLog') + '</span></a>' +
-            '</div></div>', true);
+            '</div></div>');
         el().hidden = false;
     }
 
     let segRolle = 'azubi';
 
     function zeigeFrei() {
-        el().className = 'b2b-panel is-open';
         const azubiAktiv = segRolle === 'azubi';
         const form = azubiAktiv
             ? ('<div class="b2b-form" id="b2bForm">' +
@@ -185,7 +173,7 @@
             b2bL('Ich bin Azubi', 'I am an apprentice') + '</button>' +
             '<button class="' + (!azubiAktiv ? 'is-active' : '') + '" onclick="b2bSeg(\'ausbilder\')">' +
             b2bL('Ich bin Ausbilder', 'I am a trainer') + '</button>' +
-            '</div>' + form, true);
+            '</div>' + form);
         el().hidden = false;
     }
 
@@ -222,7 +210,7 @@
     }
 
     function zeigeBestaetigen(st) {
-        el().className = 'b2b-panel is-open';
+        betriebsStatus(b2bL('Bitte bestätigen', 'Please confirm'), 'offen');
         el().innerHTML = schale(false, b2bL('Bitte bestätigen', 'Please confirm'),
             '<div class="b2b-body">' +
             b2bL('Du bist beigetreten bei ', 'You joined ') +
@@ -243,21 +231,10 @@
         el().hidden = false;
     }
 
-    // Verbunden ist ein Zustand, den man einmal einrichtet: als Statuszeile, die
-    // Erklaerung und "Verbindung loesen" dahinter (v8.1.12). Vorher belegte der volle
-    // Kasten samt Erklaertext dauerhaft die Mitte der Startseite.
     function zeigeAzubi(st, offline) {
-        el().className = 'b2b-panel is-zeile';
-        el().innerHTML =
-            '<details class="b2b-zeile">' +
-            '<summary class="b2b-zeile-kopf">' +
-            '<svg class="icon" aria-hidden="true"><use href="#i-tie"/></svg>' +
-            '<span class="b2b-zeile-text">' + b2bL('Verbunden mit ', 'Connected to ') +
-            '<strong>' + esc(st.name || b2bL('deinem Betrieb', 'your company')) + '</strong></span>' +
-            '<span class="b2b-pill is-on">' + esc(offline ? b2bL('Offline', 'Offline') : b2bL('Abgleich aktiv', 'Syncing')) + '</span>' +
-            '<svg class="b2b-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>' +
-            '</summary>' +
+        const status = offline ? 'Offline' : b2bL('Abgleich aktiv', 'Sync enabled');
+        betriebsStatus(status, offline ? 'offline' : 'aktiv');
+        el().innerHTML = schale(!offline, status,
             '<div class="b2b-body">' +
             b2bL('Deine Berichte werden mit ', 'Your reports are shared with ') +
             '<strong>' + esc(st.name || b2bL('deinem Betrieb', 'your company')) + '</strong>' +
@@ -274,7 +251,7 @@
             '<div class="b2b-actions" style="margin-top:12px;">' +
             '<button class="btn btn-ghost" onclick="b2bVerbindungLoesen()">' +
             b2bL('Verbindung lösen', 'Disconnect') + '</button>' +
-            '</div></div></details>';
+            '</div></div>');
         el().hidden = false;
         if (!offline && window.BHB2B && BHB2B.meineLizenz) lizenzZeigen();
     }
@@ -330,7 +307,6 @@
                 '</div>';
         }).join('');
 
-        el().className = 'b2b-panel';
         el().innerHTML = schale(true, b2bL('Verbunden', 'Connected'),
             '<div class="b2b-body">' +
             '<strong>' + esc(st.name) + '</strong> · ' + b2bL('Ausbilder', 'Trainer') +
@@ -375,19 +351,10 @@
         else toast(msg, 'error');
     }
 
-    // Nicht-Mitglied: welche der drei Ansichten (mini / teaser / offen)?
     function nichtMitglied(anon) {
-        nmAnon = anon;
-        if (istZu() && !expandiert) { zeigeMini(); return; }
-        if (!expandiert) { zeigeTeaser(); return; }
+        betriebsStatus(b2bL('Mit dem Ausbildungsbetrieb verbinden', 'Connect to your training company'), 'frei');
         anon ? zeigeAnon() : zeigeFrei();
     }
-
-    // ── Aktionen ─────────────────────────────────────────────────────
-
-    window.b2bAufklappen = function () { expandiert = true; nmAnon ? zeigeAnon() : zeigeFrei(); };
-    window.b2bZu = function () { setZu(true); expandiert = false; zeigeMini(); };
-    window.b2bWieder = function () { setZu(false); expandiert = true; nmAnon ? zeigeAnon() : zeigeFrei(); };
 
     window.b2bSeg = function (rolle) {
         segRolle = rolle;
@@ -716,13 +683,12 @@
     function erZeichnen() {
         let box = document.getElementById('b2bErinnerung');
         if (!erOffen.length) { if (box) box.remove(); return; }
-        const karte = el();
-        if (!karte || !karte.parentElement) return;
+        if (!inhalt) return;
         if (!box) {
             box = document.createElement('div');
             box.id = 'b2bErinnerung';
             box.setAttribute('role', 'status');
-            karte.parentElement.insertBefore(box, karte.parentElement.firstElementChild);
+            inhalt.prepend(box);
         }
         const neueste = erOffen[0];
         const alle = new Set();
@@ -833,6 +799,7 @@
             statusMerken(st);
 
             if (st.rolle === 'ausbilder') {
+                betriebsStatus(netzfehler ? 'Offline' : b2bL('Ausbilder', 'Trainer'), netzfehler ? 'offline' : 'ausbilder');
                 zeigeAusbilder(st, [], null);
                 if (!netzfehler) {
                     const [einl, azubis] = await Promise.all([
@@ -864,7 +831,7 @@
             // gaebe es die Freigabe gar nicht — hochgeladen wurde der Bericht
             // ja irgendwann, sonst haette der Ausbilder nichts zu entscheiden.
             const offen = bestaetigt() !== st.betriebId;
-            if (offen) zeigeBestaetigen(st); else zeigeAzubi(st, netzfehler);
+            if (offen) zeigeBestaetigen(st); else zeigeAzubi(st, netzfehler || !navigator.onLine);
             if (netzfehler) return;
             // Unabhaengig von der Gegenbestaetigung: die Erinnerung ist eine
             // Nachricht an den Azubi, kein Hochladen.
@@ -883,31 +850,39 @@
 
     window.b2bUiInit = function () {
         if (!el()) return;
-        // Tiefeinstieg aus der App (Schnellsuche „Ausbilder / Betrieb
-        // verbinden"): ?betrieb=1 klappt die Karte auf — auch wenn sie
-        // weggeklickt war, sonst landet man vor einer Haarlinie und sucht.
-        let tief = false;
-        try { tief = new URLSearchParams(location.search).get('betrieb') === '1'; } catch (e) { /* ohne URLSearchParams kein Tiefeinstieg */ }
-        if (tief) { setZu(false); expandiert = true; }
-        aktualisieren(false).then(function () {
-            if (tief && el() && !el().hidden) el().scrollIntoView({ block: 'start', behavior: 'smooth' });
-            // Erinnerung aufs Handy (erinnerung-push.js). Verbundene Azubis lesen dazu,
-            // dass auch die Erinnerungen des Ausbilders so ankommen; ein schon erteiltes
-            // Abo bekommt nach dem Anmelden das Konto angehaengt.
-            if (window.MWLErinnerung) {
-                const st = statusErinnerung();
-                window.MWLErinnerung.zeichne(document.getElementById('bhPushKarte'), { ausbilder: !!(st && st.rolle === 'azubi'), schliessbar: true });
-                window.MWLErinnerung.kontoNachziehen();
-            }
+        // Erinnerungen vom Ausbilder bleiben im Heft, auch wenn das Menü zu ist.
+        inhalt = el().parentElement;
+        betrieb = kopfMenue(el(), 'tie', b2bL('Betrieb', 'Company'));
+        betrieb.addEventListener('toggle', function () {
+            const knopf = betrieb.firstElementChild;
+            if (knopf.dataset.status !== 'frei') return;
+            if (betrieb.open) delete knopf.dataset.mess;
+            else knopf.dataset.mess = 'betrieb_verbinden';
         });
+        push = document.getElementById('bhPushKarte');
+        if (push && window.MWLErinnerung) {
+            kopfMenue(push, 'bell', b2bL('Erinnerung', 'Reminder'));
+            // Der Betriebsabgleich kann bei vielen Wochen dauern. Die Glocke ist lokal bedienbar.
+            window.MWLErinnerung.zeichne(push, { ausbilder: true });
+            window.MWLErinnerung.kontoNachziehen();
+        }
+        if (new URLSearchParams(location.search).get('betrieb') === '1') betrieb.open = true;
+        aktualisieren(false);
     };
+
+    window.addEventListener('offline', function () {
+        const st = statusErinnerung();
+        if (betrieb && st && betrieb.firstElementChild.dataset.status === 'aktiv') zeigeAzubi(st, true);
+    });
 
     // Bei Rueckkehr auf den Tab neu abgleichen (der Ausbilder hat evtl.
     // in der Zwischenzeit abgezeichnet).
-    document.addEventListener('visibilitychange', function () {
+    function erneutAbgleichen() {
         if (!document.hidden && el() && !el().hidden) {
             const st = statusErinnerung();
             if (st && st.rolle === 'azubi') aktualisieren(true);
         }
-    });
+    }
+    document.addEventListener('visibilitychange', erneutAbgleichen);
+    window.addEventListener('online', erneutAbgleichen);
 })();

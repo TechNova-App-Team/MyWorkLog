@@ -155,6 +155,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Load reports
     loadReports();
 
+    // renderNow() ersetzt die Knöpfe bei jedem Wochenwechsel, der Bereich bleibt.
+    const aktionen = document.getElementById('hfNow');
+    const assistent = document.getElementById('aiStudioFab');
+    if (aktionen && assistent && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([eintrag]) => {
+            assistent.classList.toggle('is-sichtbar', eintrag.boundingClientRect.bottom < 0);
+        }).observe(aktionen);
+    }
+
     // Freigabe-Antwort aus dem Link uebernehmen (#fb=...) — erst NACH
     // loadReports(), sonst gibt es die Woche noch nicht, der die
     // Entscheidung zugeordnet werden soll.

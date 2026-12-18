@@ -107,7 +107,10 @@
     // Datenschicht) und eine Sitzung da ist — sonst kein einziger Abruf.
     let letzter = 0;
     async function pruefen(sofort) {
-        if (!BHB2B.angemeldet() || !(MWLKiApp.gemerkt() || MWLKiApp.gewuenscht())) return;
+        if (!BHB2B.angemeldet() || !(MWLKiApp.gemerkt() || MWLKiApp.gewuenscht())) {
+            verbindungAnzeigen(MWLKiApp.gemerkt() ? 'konto' : 'aus');
+            return;
+        }
         if (!sofort && Date.now() - letzter < 20000) return;
         letzter = Date.now();
         await MWLKiApp.laden(false);
@@ -115,7 +118,14 @@
         await selbstAnlegen();
         await aendernUndLoeschen();
         render();
-        pille();
+        // Der lokale Merker belegt nur den Briefkasten. Die Freigabe kann widerrufen sein.
+        verbindungPruefen();
+    }
+
+    async function verbindungPruefen() {
+        if (MWLKiApp.status !== 'an') return verbindungAnzeigen(MWLKiApp.status);
+        const freigaben = await MWLKiApp.verbindungen().catch(() => null);
+        verbindungAnzeigen(!freigaben ? 'fehler' : freigaben.length ? 'an' : 'aus');
     }
 
     // ── Aendern / Loeschen vorhandener Wochen (seit 9.3.0) ───────────────
@@ -300,8 +310,54 @@
         }
         MWLKiApp.spiegelBerichteAktualisieren().catch(() => {});
     }
-    function pille() { MWLKiApp.pille(document.getElementById('kiPilleBh'), 'berichtsheft', () => BHB2B.angemeldet()); }
-    pille();
+    function verbindungAnzeigen(status) {
+        const box = document.getElementById('kiPilleBh');
+        if (!box) return;
+        box.replaceChildren();
+        box.hidden = status === 'an';
+        if (box.hidden) return;
+        if (status === 'konto') {
+            const link = document.createElement('a');
+            link.href = L('/?cloud=login', '/en/?cloud=login');
+            link.textContent = L('Für den KI-Assistenten anmelden', 'Sign in to use your AI assistant');
+            box.append(link);
+            return;
+        }
+        if (status === 'code' || status === 'fremd') {
+            box.textContent = L('KI-Assistent nicht verfügbar. Prüfe deinen Wiederherstellungscode unter Einstellungen → Cloud.',
+                'AI assistant unavailable. Check your recovery code in Settings → Cloud.');
+            return;
+        }
+        const knopf = document.createElement('button');
+        knopf.type = 'button';
+        if (status === 'fehler') {
+            box.append(L('KI-Verbindung konnte nicht geprüft werden. ', 'Could not check the AI connection. '));
+            knopf.textContent = L('Erneut versuchen', 'Try again');
+            knopf.onclick = async () => {
+                knopf.disabled = true;
+                try { await pruefen(true); } finally { knopf.disabled = false; }
+            };
+        } else {
+            knopf.textContent = L('KI-Assistent verbinden', 'Connect your AI assistant');
+            knopf.title = L('Einrichtungstext für deinen Chat kopieren', 'Copy setup instructions for your chat');
+            knopf.onclick = async () => {
+                if (!await MWLKiApp.verbindenKopieren('berichtsheft')) {
+                    box.textContent = L('In deinen Chat kopieren: ', 'Copy into your chat: ') + kiAgentZeile(document.documentElement.lang === 'en');
+                    return;
+                }
+                knopf.textContent = L('Kopiert – in deinen Chat einfügen', 'Copied – paste into your chat');
+                knopf.disabled = true;
+                const pause = new Promise(resolve => setTimeout(resolve, 2600));
+                if (BHB2B.angemeldet()) await MWLKiApp.laden(false);
+                await pause;
+                if (!knopf.isConnected) return;
+                if (BHB2B.angemeldet()) await verbindungPruefen();
+                else verbindungAnzeigen('aus');
+            };
+        }
+        box.append(knopf);
+    }
+    if (!MWLKiApp.gemerkt()) verbindungAnzeigen('aus');
     if (/^#pdf=/.test(location.hash)) setTimeout(pdfAusAnker, 800);
     else if (/^#freigabe=/.test(location.hash)) setTimeout(async () => { try { await pruefen(true); } catch (e) { /* weiter */ } freigabeAusAnker(); }, 800);
     else setTimeout(pruefen, 1500);

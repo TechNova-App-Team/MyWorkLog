@@ -65,8 +65,22 @@ function anfrage(tabelle) {
     };
     return b;
 }
+// Die frühere Attrappe bot getUserGrants() an, die ausgelieferte Bibliothek nicht.
+const sdk = new JSDOM('', { runScripts: 'outside-only', url: 'https://test.invalid/' }).window;
+const datei = lies('Assets/js/berichtsheft/bh-b2b.js').match(/\/Assets\/js\/vendor\/supabase-js-[\d.]+\.js/)[0];
+Object.assign(sdk, { Response, Headers, Request, TextEncoder, TextDecoder });
+const anfragen = [];
+sdk.fetch = async (url, opts) => {
+    anfragen.push([opts.method, new URL(url)]);
+    return Response.json([{ client: { id: 'c1', name: 'Claude' } }]);
+};
+sdk.eval(lies(datei.slice(1)));
+const auth = sdk.supabase.createClient('https://test.invalid', 'test', {
+    auth: { persistSession: false, autoRefreshToken: false }
+}).auth;
+auth._useSession = fn => fn({ data: { session: { access_token: 'test', user: { id: 'u1' } } }, error: null });
 const fakeClient = {
-    auth: { getSession: async () => ({ data: { session: { user: { id: 'u1' } } } }), oauth: { getUserGrants: async () => ({ data: [{ client_id: 'c1', client_name: 'Claude' }] }) } },
+    auth,
     from: anfrage,
 };
 
@@ -113,6 +127,9 @@ ok(K.entwuerfe('bericht').length === 1 && K.entwuerfe('bericht')[0].daten.kw ===
 ok(!K.alle.some(e => e.id === 's1'), 'Schatten-Entwurf taucht in der App nicht auf');
 ok(!K.alle.some(e => e.id === 'alt'), 'abgelaufener Entwurf wird uebersprungen');
 ok(K.verbunden.length === 1 && K.verbunden[0].client_name === 'Claude', 'verbundene Assistenten');
+ok(anfragen.some(([m, url]) => m === 'GET' && url.pathname === '/auth/v1/user/oauth/grants'), 'Freigaben über das eingebundene SDK geladen');
+await K.trennen('c1');
+ok(anfragen.some(([m, url]) => m === 'DELETE' && url.searchParams.get('client_id') === 'c1') && !K.verbunden.length, 'Trennen übergibt die Client-ID an das SDK');
 await K.loeschen('a1');
 ok(!db.schatten_ki_entwuerfe.some(z => z.id === 'a1') && K.entwuerfe('zeit').length === 0, 'Loeschen eines Entwurfs');
 // Anderer Wiederherstellungs-Code → Schluessel passt nicht mehr
@@ -403,6 +420,47 @@ const ueb5 = bhw.__b('MWLKiApp.berichteUeberblick()');
 ok(ueb5.find(b => b.kw === 42).freigabe === 'abgezeichnet (Betrieb)' && ueb5.find(b => b.kw === 43).tage.monday === 'Mo neu' && ueb5.find(b => b.kw === 1).berufsschule === 'LF2', 'Kopie: volle Texte und Freigabe-Wort, wie der Worker es erwartet');
 bhw.__b('saveToStorage()');
 ok(bhw.__b('window.saveToStorage._kiKopie') === true, 'Speichern im Berichtsheft frischt die Kopie auf (Haken an saveToStorage)');
+
+const ui = new JSDOM('<div id="kiPilleBh" hidden></div>', { runScripts: 'outside-only', url: 'https://myworklog.de/berichtsheft/' }).window;
+const hinweis = ui.document.getElementById('kiPilleBh');
+let start, freigaben = [], merker = false;
+ui.setTimeout = fn => { start = fn; };
+ui.L = de => de;
+ui.BHB2B = { angemeldet: () => true };
+ui.MWLKiApp = {
+    init() {}, gemerkt: () => merker, gewuenscht: () => false, alle: [], status: 'an',
+    laden: async () => {}, verbindungen: async () => {
+        if (!freigaben) throw new Error('offline');
+        return freigaben;
+    }
+};
+ui.eval(lies('Assets/js/berichtsheft/bh-ki.js'));
+// Die Freigaben werden unabhängig vom Import geladen.
+async function nachPruefung(fn) {
+    await fn(true);
+    await new Promise(resolve => setImmediate(resolve));
+}
+ok(!hinweis.hidden && hinweis.textContent === 'KI-Assistent verbinden', 'ohne Einrichtung gibt es einen Vorschlag');
+merker = true;
+freigaben = [{ client_id: 'test' }];
+await nachPruefung(start);
+ok(hinweis.hidden && !hinweis.textContent, 'bei aktiver Freigabe verschwindet der Hinweis komplett');
+freigaben = [];
+await nachPruefung(start);
+ok(!hinweis.hidden && hinweis.textContent === 'KI-Assistent verbinden', 'nach Widerruf trotz Merker wieder verbinden');
+freigaben = null;
+await nachPruefung(start);
+ok(hinweis.textContent.includes('Erneut versuchen'), 'Fehler beim Abruf der Freigaben ist keine leere Liste');
+freigaben = [{ client_id: 'test' }];
+await nachPruefung(hinweis.querySelector('button').onclick);
+ok(hinweis.hidden, 'erfolgreicher neuer Versuch entfernt die Meldung');
+ui.MWLKiApp.status = 'fehler';
+await nachPruefung(start);
+ok(!hinweis.hidden && hinweis.textContent.includes('Erneut versuchen'), 'Briefkasten nicht erreichbar: erneuter Versuch möglich');
+ui.MWLKiApp.status = 'fremd';
+await nachPruefung(start);
+ok(hinweis.textContent.includes('Wiederherstellungscode'), 'abweichender Schlüssel: auf die Cloud-Einstellungen verweisen');
+ui.close();
 
 console.log(`\n${pass} bestanden, ${fail} fehlgeschlagen`);
 if (pass < 25) { console.log('Gegenprobe: zu wenige Pruefungen gelaufen'); process.exit(1); }

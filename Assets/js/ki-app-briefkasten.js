@@ -81,7 +81,7 @@
             if (!zeile) {
                 zustand.status = aes ? 'aus' : 'code';
                 merken(false);
-                // Wer die Pille gedrueckt hat, will den Briefkasten — dann jetzt
+                // Wer die Einrichtung kopiert hat, will den Briefkasten — dann jetzt
                 // einschalten, statt ihn nochmal in den Einstellungen suchen zu lassen.
                 if (aes && gewuenscht()) {
                     await einschalten();
@@ -147,13 +147,13 @@
 
     async function verbindungen() {
         const { c } = await ctx();
-        if (!c.auth.oauth || typeof c.auth.oauth.getUserGrants !== 'function') return [];
-        return pruefen(await c.auth.oauth.getUserGrants()) || [];
+        const liste = pruefen(await c.auth.oauth.listGrants());
+        return liste.map(({ client }) => ({ client_id: client.id, client_name: client.name }));
     }
 
     async function trennen(clientId) {
         const { c } = await ctx();
-        pruefen(await c.auth.oauth.revokeGrant(clientId));
+        pruefen(await c.auth.oauth.revokeGrant({ clientId }));
         zustand.verbindungen = zustand.verbindungen.filter(v => v.client_id !== clientId);
     }
 
@@ -304,101 +304,9 @@
         return zustand.entwuerfe.filter(e => !e.fehler && e.daten && e.daten.art === art);
     }
 
-    // ── Die Pille „Verbinde deinen KI-Assistenten" (Vorbild: Cloudflares
-    // „Onboard your agent", Wunsch des Nutzers 24.10.2026) ─────────────────
-    // Immer sichtbar auf Dashboard und Berichtsheft; laeuft der Briefkasten,
-    // in leiser Form (s. u.). Ein Klick kopiert die eine Zeile
-    // (kiAgentZeile, ki-krypto.js) und merkt sich den Wunsch: ist man
-    // angemeldet, springt der Briefkasten gleich an, sonst nach dem Anmelden
-    // (laden()). Stil als eingebautes <style>, weil App und Berichtsheft
-    // verschiedene Tokens haben — die Pille richtet sich nur nach currentColor.
     const WUNSCH = 'mwl_ki_app_wunsch';
     function gewuenscht() { try { return localStorage.getItem(WUNSCH) === '1'; } catch (e) { return false; } }
 
-    function pillenStil() {
-        if (document.getElementById('kiPilleStil')) return;
-        const s = document.createElement('style');
-        s.id = 'kiPilleStil';
-        s.textContent =
-            '.ki-pille{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:7px 8px 7px 14px;' +
-            'border-radius:999px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);' +
-            'background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;font:inherit;font-size:13px;' +
-            'font-weight:500;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,transform .16s ease-out}' +
-            '.ki-pille:active{transform:scale(.97)}' +
-            '.ki-pille:focus-visible{outline:2px solid var(--primary,currentColor);outline-offset:2px}' +
-            '@media (hover:hover) and (pointer:fine){.ki-pille:hover{border-color:color-mix(in srgb,currentColor 30%,transparent);' +
-            'background:color-mix(in srgb,currentColor 7%,transparent)}}' +
-            '.ki-pille__text{display:inline-grid}' +
-            '.ki-pille__text>span{grid-area:1/1;white-space:nowrap;transition:opacity .2s ease,filter .2s ease}' +
-            '.ki-pille__ok{opacity:0;filter:blur(2px);display:inline-flex;align-items:center;gap:6px}' +
-            '.ki-pille__ok svg{width:14px;height:14px}' +
-            '.ki-pille.is-kopiert .ki-pille__an{opacity:0;filter:blur(2px)}' +
-            '.ki-pille.is-kopiert .ki-pille__ok{opacity:1;filter:none}' +
-            '.ki-pille__marken{display:inline-flex;gap:4px;transition:opacity .2s ease}' +
-            '.ki-pille__marken svg{width:22px;height:22px;padding:4px;border-radius:999px;' +
-            'background:color-mix(in srgb,currentColor 8%,transparent);opacity:.85}' +
-            '.ki-pille.is-kopiert .ki-pille__marken{opacity:.35}' +
-            '@media (max-width:420px){.ki-pille__marken svg:nth-child(n+3){display:none}}' +
-            // Leise Form nach dem Verbinden: kleiner, kaum Flaeche, das Kopier-Symbol
-            // erst bei Zeiger/Fokus deutlich — auf Touch immer halb sichtbar.
-            '.ki-pille--leise{gap:8px;padding:4px 10px;font-size:12px;font-weight:450;' +
-            'border-color:color-mix(in srgb,currentColor 10%,transparent);background:transparent;opacity:.82}' +
-            '.ki-pille__punkt{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:var(--primary,currentColor);' +
-            'box-shadow:0 0 0 3px color-mix(in srgb,var(--primary,currentColor) 22%,transparent)}' +
-            '.ki-pille__mehr{display:inline-flex;opacity:.45;transition:opacity .2s ease}' +
-            '.ki-pille__mehr svg{width:13px;height:13px}' +
-            '@media (hover:hover) and (pointer:fine){.ki-pille--leise:hover{opacity:1}.ki-pille--leise:hover .ki-pille__mehr{opacity:1}}' +
-            '.ki-pille--leise:focus-visible{opacity:1}' +
-            '@media (prefers-reduced-motion:reduce){.ki-pille__text>span{transition:opacity .12s ease;filter:none!important}.ki-pille:active{transform:none}}';
-        document.head.appendChild(s);
-    }
-
-    // Neutrale Symbole statt fremder Logos: Funke (Chat-KI), Terminal (Claude
-    // Code & Co.), Sprechblase (ChatGPT, Gemini …), Stecker (MCP).
-    const MARKEN = [
-        '<path d="M12 3l1.6 4.9L18.5 9.5l-4.9 1.6L12 16l-1.6-4.9L5.5 9.5l4.9-1.6z"/><path d="M19 15l.7 2.1 2.1.7-2.1.7L19 20.6l-.7-2.1-2.1-.7 2.1-.7z"/>',
-        '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
-        '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-        '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/>',
-    ];
-    const svg = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
-
-    function pille(el, ort, angemeldet) {
-        if (!el) return;
-        pillenStil();
-        const en = document.documentElement.lang === 'en';
-        const T = (de, e) => en ? e : de;
-        // Laeuft der Briefkasten schon, bleibt die Pille — aber leise: man will
-        // den Satz ggf. fuer einen weiteren Agenten noch einmal kopieren
-        // (Wunsch des Nutzers 24.10.: „nicht verschwinden, nicht stoeren,
-        // trotzdem auffallen"). Punkt im Akzent statt Symbolreihe.
-        const leise = gemerkt();
-        el.hidden = false;
-        el.innerHTML = '<button type="button" class="ki-pille' + (leise ? ' ki-pille--leise' : '') + '" title="' +
-                (leise ? T('Noch einen Assistenten verbinden — kopiert den Satz erneut', 'Connect another assistant — copies the line again')
-                       : T('Kopiert einen Satz für Claude, ChatGPT & Co.', 'Copies one line for Claude, ChatGPT & co.')) + '">' +
-            (leise ? '<span class="ki-pille__punkt" aria-hidden="true"></span>' : '') +
-            '<span class="ki-pille__text">' +
-                '<span class="ki-pille__an">' + (leise ? T('KI-Assistent verbunden', 'AI assistant connected') : T('Verbinde deinen KI-Assistenten', 'Connect your AI assistant')) + '</span>' +
-                // Leise: kurzes „Kopiert", sonst wuerde das gemeinsame Rasterfeld die
-                // kleine Pille auf die Breite des langen Satzes aufblasen.
-                '<span class="ki-pille__ok" aria-hidden="true">' + svg('<path d="M20 6 9 17l-5-5"/>') +
-                    (leise ? T('Kopiert', 'Copied') : T('Kopiert — im Chat einfügen', 'Copied — paste it in the chat')) + '</span>' +
-            '</span>' +
-            (leise
-                ? '<span class="ki-pille__mehr" aria-hidden="true">' + svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>') + '</span>'
-                : '<span class="ki-pille__marken">' + MARKEN.map(svg).join('') + '</span>') +
-        '</button>';
-        const btn = el.querySelector('button');
-        btn.addEventListener('click', async () => {
-            if (!(await verbindenKopieren(ort, angemeldet))) { btn.title = kiAgentZeile(en); return; }
-            btn.classList.add('is-kopiert');
-            setTimeout(() => btn.classList.remove('is-kopiert'), 2600);
-        });
-    }
-
-    // Gemeinsamer Klick fuer Pille (Berichtsheft) und Leisten-Symbol (Dashboard):
-    // Zeile kopieren, Wunsch merken, Briefkasten bereitstellen. → true/false.
     async function verbindenKopieren(ort, angemeldet) {
         // Kopieren ZUERST, im selben Klick (Nutzergeste, s. ki-briefkasten.js).
         const text = kiAgentZeile(document.documentElement.lang === 'en');
@@ -415,7 +323,7 @@
     }
 
     window.MWLKiApp = {
-        init, laden, einschalten, ausschalten, loeschen, verbindungen, trennen, entwuerfe, gemerkt, gewuenscht, pille, verbindenKopieren,
+        init, laden, einschalten, ausschalten, loeschen, verbindungen, trennen, entwuerfe, gemerkt, gewuenscht, verbindenKopieren,
         lesenAn, lesenSetzen, spiegelSchreiben, berichteUeberblick, spiegelBerichteAktualisieren, spiegelTeileAktualisieren,
         wochenjahr, protokoll, protokollieren,
         get status() { return zustand.status; },

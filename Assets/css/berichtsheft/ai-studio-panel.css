@@ -28,6 +28,8 @@
     box-shadow: var(--shadow-md);
 }
 
+.ai-studio-fab:not(.is-sichtbar) { display: none; }
+
 .ai-studio-fab:hover {
     border-color: var(--border-active);
     background: var(--primary-dim);

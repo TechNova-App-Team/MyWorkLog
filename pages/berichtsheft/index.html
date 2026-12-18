@@ -66,11 +66,11 @@
          Selektor gewinnt die spaetere Datei, und druck-responsive.css muss
          alle Regeln davor schlagen koennen. Nicht umsortieren. -->
     <link rel="stylesheet" href="/Assets/css/berichtsheft/basis.css?v=e9d64bbb36">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=dd4ec1a791">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=cc60f8024b">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/berichte.css?v=ee5adb0c5a">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/modal-formular.css?v=820f198e7c">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/bh-text.css?v=4cb0f2fe3b">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-panel.css?v=967e29e7f8">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-panel.css?v=8370eb1db5">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-vorschau.css?v=e762d3004c">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/foto-import.css?v=6d593ff0f0">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/pdf-studio.css?v=fe25dd0ada">
@@ -81,7 +81,7 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-kontingent.css?v=3118daa1b5">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-chat.css?v=0011564c70">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/bh-status.css?v=dc9e2cf89c">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/b2b.css?v=6c8a5110af">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/b2b.css?v=f58d0f6cb0">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ihk-import.css?v=c026ac1991">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/siegel.css?v=c328ee5166">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/druck-responsive.css?v=8d112f9b2c">
@@ -89,7 +89,7 @@
     <link rel="stylesheet" href="/components/umfrage/umfrage.css?v=cc17946a25">
     <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
     <!-- Schreibtisch-Schicht (v8.2.5) zuletzt: sie liegt nur ueber dem Look. Entfernen = alter Look. -->
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/schreibtisch.css?v=3b178c578e">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/schreibtisch.css?v=9e76d942b3">
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=73dad496e9"></script>
     <script defer src="/Assets/js/kontakt.js?v=73b06d3a23"></script>
@@ -537,30 +537,25 @@
                 <div class="hf-links">
                     <div class="hf-now" id="hfNow" aria-live="polite"></div>
                     <div class="hf-kaestchen" role="group" aria-label="Stand">
-                        <!-- Je Kennzahl eine kleine Grafik aus dem Heft (v8.2.5): Strichliste,
-                             Lineal je Lehrjahr, Haken bzw. Rotstift-Kringel, Stempelring.
-                             Gezeichnet wird nur, was die Zahl schon sagt — nichts dazu erfunden.
-                             Der Stempel ist voll nur bei echt unterschriebenen Wochen. -->
-                        <div class="hf-kf hf-kf--serie">
-                            <span class="hf-kf-zeile"><b id="streakNum">0</b><span class="hf-striche" id="streakViz" aria-hidden="true"></span></span>
+                        <div class="hf-kf">
+                            <span class="hf-kf-zeile"><b id="streakNum">0</b><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
                             <small id="streakTxt">Wochen am Stück</small>
                         </div>
-                        <div class="hf-kf hf-kf--lineal">
-                            <span class="hf-kf-zeile"><b id="progressNum">0</b></span>
+                        <div class="hf-kf">
+                            <span class="hf-kf-zeile"><b id="progressNum">0 %</b></span>
                             <span class="hf-kf-bar" aria-hidden="true"><span id="progressBarFill"></span></span>
-                            <small id="progressSub">von 0 Wochen</small>
+                            <small id="progressSub">Dokumentierte Wochen</small>
                         </div>
                         <button type="button" class="hf-kf hf-kf--knopf" id="hfLuecke" onclick="hfLueckeOeffnen()">
-                            <span class="hf-kf-zeile"><b id="hfLueckeNum">0</b><svg class="hf-kf-haken" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5c2 1.6 3.6 3.4 4.8 5.5C11.8 12.3 15 8.1 19.5 5"/></svg></span>
-                            <small id="hfLueckeTxt">Lücken</small>
+                            <span class="hf-kf-zeile"><b id="hfLueckeNum">0</b><svg class="icon hf-kf-haken" aria-hidden="true"><use href="#i-check"/></svg></span>
+                            <small id="hfLueckeTxt">Fehlende Wochen</small>
                         </button>
-                        <div class="hf-kf hf-kf--stempel" id="hfSignKf">
-                            <span class="hf-kf-zeile"><span class="hf-stempelring"><b id="hfSignNum">0</b></span></span>
-                            <small id="hfSignTxt">warten auf Unterschrift</small>
+                        <div class="hf-kf" id="hfSignKf">
+                            <span class="hf-kf-zeile"><b id="hfSignNum">0</b><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+                            <small id="hfSignTxt">Offene Unterschriften</small>
                         </div>
                     </div>
-                    <!-- „Verbinde deinen KI-Assistenten" (MWLKiApp.pille in bh-ki.js) -->
-                    <div class="hf-ki" id="kiPilleBh" hidden></div>
+                    <div class="hf-ki" id="kiPilleBh" role="status" hidden></div>
                 </div>
                 <div class="hf-stapel" id="hfStapel"></div>
             </section>
@@ -2326,7 +2321,7 @@ An der Teambesprechung teilgenommen" required></textarea>
     <script src="/Assets/js/berichtsheft/bh-basis.js?v=0faffc723d"></script>
     <!-- Formatierter Berichtstext (BHText): Vordrucke, PDF, Editor und Chat nutzen ihn erst zur Laufzeit -->
     <script src="/Assets/js/berichtsheft/bh-text.js?v=c09de7652e"></script>
-    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=fa6567d506"></script>
+    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=95c59afc76"></script>
     <script src="/Assets/js/berichtsheft/bh-wochenschau.js?v=d59ed19c4c"></script>
     <script src="/Assets/js/berichtsheft/bh-freigabe.js?v=97fb044e7d"></script>
     <!-- B2B: Betriebs-Anbindung. supabase-config.js OHNE ?v= laden (eine der
@@ -2334,8 +2329,8 @@ An der Teambesprechung teilgenommen" required></textarea>
          die Supabase-Bibliothek nur, wenn wirklich eine Sitzung vorliegt. -->
     <script src="/config/supabase-config.js"></script>
     <script src="/Assets/js/berichtsheft/bh-b2b.js?v=47988e8e91"></script>
-    <script src="/Assets/js/berichtsheft/bh-b2b-ui.js?v=eede3b19f4"></script>
-    <script src="/Assets/js/erinnerung-push.js?v=4803c10a3c"></script>
+    <script src="/Assets/js/berichtsheft/bh-b2b-ui.js?v=696386bf35"></script>
+    <script src="/Assets/js/erinnerung-push.js?v=d602e53821"></script>
     <script defer src="/Assets/js/speicher-aufraeumen.js?v=6065df49bf"></script>
     <script src="/Assets/js/berichtsheft/bh-bericht.js?v=116ed384de"></script>
     <script src="/Assets/js/berichtsheft/bh-pdf-modal.js?v=211bf4924e"></script>
@@ -2350,11 +2345,11 @@ An der Teambesprechung teilgenommen" required></textarea>
          Pass-Karte kommen nach der Freischaltung vom ai-proxy (mwl-pass.js, pass/ ist gitignored). -->
     <script src="/Assets/js/mwl-pass.js?v=6dc109d171" data-laden></script>
     <script src="/Assets/js/berichtsheft/bh-siegel.js?v=23d8ac4887"></script>
-    <script src="/Assets/js/berichtsheft/bh-start.js?v=40cf8c9188"></script>
+    <script src="/Assets/js/berichtsheft/bh-start.js?v=5c65abdc59"></script>
     <!-- KI-Briefkasten: Krypto + Datenschicht teilt die Seite mit der App -->
     <script src="/Assets/js/ki-krypto.js?v=77835acc8e"></script>
-    <script src="/Assets/js/ki-app-briefkasten.js?v=a2470ec6c7"></script>
-    <script src="/Assets/js/berichtsheft/bh-ki.js?v=b391cbf859"></script>
+    <script src="/Assets/js/ki-app-briefkasten.js?v=a5a994662d"></script>
+    <script src="/Assets/js/berichtsheft/bh-ki.js?v=3037618022"></script>
     <script defer src="/Assets/js/berichtsheft/bh-stapel.js?v=3e72ccfbed"></script>
     <script src="/Assets/js/berichtsheft/ais-berufe.js?v=7aab670139"></script>
     <script src="/Assets/js/berichtsheft/ais-sprache.js?v=9239193e4a"></script>
