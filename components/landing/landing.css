@@ -87,7 +87,10 @@
 
     /* Fuss unten rechts — wie der kleine Textblock bei noomo */
     .vi-hero-foot{
-      position:absolute;right:max(4vw,24px);bottom:calc(8vh + env(safe-area-inset-bottom,0px));z-index:3;
+      /* Unterkante auf der Linie des Scroll-Hinweises (1.5rem), nicht mehr 8vh: seit dem
+         Rundgang-Link als eigener Reihe (20.12.2026) ist der Fuss ~45 px hoeher, und bei
+         8vh lief "Für Azubis" auf 1440x900 in das T von "SELBST" (Falle 6 in intro-video.md). */
+      position:absolute;right:max(4vw,24px);bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));z-index:3;
       width:min(400px,40vw);display:flex;flex-direction:column;align-items:flex-start;
     }
     #pro-intro .vi-sub-row{display:flex;align-items:center;gap:2px;min-height:1.6em}
@@ -121,9 +124,12 @@
     }
     .vi-btn-disc svg{width:16px;height:16px}
     .vi-btn-ghost{padding:.74rem 1.2rem;color:var(--vi-ink);background:var(--vi-chip);border:1px solid var(--vi-line)}
+    /* Dritter Weg ohne Flaeche: der Rundgang soll nicht mit den zwei Einstiegen konkurrieren */
+    .vi-btn-text{padding:.74rem .5rem;color:var(--vi-ink2);background:none;border:0;text-decoration:underline;text-decoration-color:var(--vi-line);text-underline-offset:.3em}
     @media(hover:hover) and (pointer:fine){
       .vi-btn-main:hover .vi-btn-disc{transform:translateX(3px) rotate(-45deg)}
       .vi-btn-ghost:hover{border-color:var(--vi-akz)}
+      .vi-btn-text:hover{color:var(--vi-ink);text-decoration-color:var(--vi-akz)}
     }
 
     /* ═══ RIESENWORTE ═══ je Tag-Station ein Wort, massiv, hinter dem Objekt.
@@ -210,7 +216,7 @@
     .vi-cta{
       display:inline-flex;align-items:center;gap:.8rem;cursor:pointer;
       padding:.45rem .45rem .45rem 1.6rem;border:0;border-radius:999px;background:var(--vi-ink);color:#fff;
-      font-family:inherit;box-shadow:0 16px 40px -14px rgba(21,19,29,.55);
+      font-family:inherit;text-decoration:none;box-shadow:0 16px 40px -14px rgba(21,19,29,.55);
     }
     .vi-cta-label{font-size:1.05rem;font-weight:600}
     #pro-intro .vi-cta .vi-btn-disc{width:40px;height:40px}
@@ -220,9 +226,10 @@
     }
     .vi-end.on > .vi-cta:active{transform:scale(.97);transition:transform .16s ease-out}
     .vi-cta:focus-visible{outline:2px solid rgba(var(--primary-rgb),.8);outline-offset:5px}
+    #pro-intro .vi-end-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.9rem}
     #pro-intro .vi-alt{
-      display:inline-flex;margin-top:.9rem;padding:.7rem 1.2rem;border-radius:999px;
-      font-size:.92rem;font-weight:500;color:var(--vi-ink);text-decoration:none;
+      display:inline-flex;padding:.7rem 1.2rem;border-radius:999px;cursor:pointer;
+      font-family:inherit;font-size:.92rem;font-weight:500;color:var(--vi-ink);text-decoration:none;
       background:var(--vi-chip);border:1px solid var(--vi-line);
     }
     #pro-intro .vi-alt[hidden]{display:none}
@@ -316,9 +323,17 @@
       .vi-skip{right:1rem;top:.9rem}
     }
     @media(max-width:600px){
-      #pro-intro .vi-hero-cta{flex-direction:column;align-items:stretch;width:100%}
+      /* Zwei Reihen wie vorher (Haupt, dann Neben + Rundgang): eine dritte fraesse auf
+         375x667 den Platz ueber dem Fuss */
+      #pro-intro .vi-hero-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%}
       .vi-btn{justify-content:center}
-      .vi-btn-main{justify-content:space-between}
+      .vi-btn-main{grid-column:1/-1;justify-content:space-between}
+    }
+    /* Unter ~348 px reicht die zweite Reihe auf Deutsch nicht mehr (Codex hat die Geist-Breiten
+       nachgerechnet): erst den Innenabstand hergeben, keine dritte Reihe */
+    @media(max-width:350px){
+      .vi-btn-ghost{padding-left:.8rem;padding-right:.8rem}
+      .vi-btn-text{padding-left:.25rem;padding-right:.25rem}
       /* Die Knoepfe stehen am Handy bis knapp ueber den Rand — der Hinweis laege darauf */
       .vi-hint{display:none}
     }
@@ -341,6 +356,14 @@
     @media(max-height:720px) and (min-width:601px){
       .vi-logo{top:8vh}
       .vi-lines{top:30vh}
+    }
+    /* Niedrige Laptops (1280x720, 1366x768): der Fuss ragte schon vor dem Rundgang-Link
+       an das T von "SELBST"; dieselbe Verdichtung wie bei kleinen Handys holt ~30 px. */
+    @media(max-height:800px) and (min-width:901px){
+      #pro-intro .vi-lede{font-size:.82rem;line-height:1.5;margin-top:.6rem}
+      #pro-intro .vi-facts{margin-top:.6rem;gap:.35rem 1.2rem}
+      #pro-intro .vi-hero-cta{margin-top:.9rem}
+      .vi-btn-text{padding-top:.5rem;padding-bottom:.2rem}
     }
 
     /* ═══ WENIGER BEWEGUNG ═══ Deckkraft bleibt, Aufsteigen und Unschaerfe

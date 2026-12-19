@@ -247,6 +247,23 @@ button.dn-card:focus-visible { outline: 2px solid var(--dn-acc-line); outline-of
 .dn-ph p { margin: 3px 0 0; color: var(--text-muted); font-size: 14px; }
 .dn-ph__act { display: flex; align-items: center; gap: 8px; }
 
+.dn-panel.dn-heft { padding-block: 14px; align-self: start; }
+.dn-heft__in { margin: 0; gap: 12px; }
+.dn-heft__link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--primary); font-size: 14px; font-weight: 500; text-decoration: none; }
+.dn-heft__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--dn-r); }
+.dn-heft__link:hover span { text-decoration: underline; }
+.dn-heft__link svg.dn-i { width: 16px; height: 16px; }
+.dn-heft .dn-more { position: relative; }
+#setupHintBanner:not([hidden]) ~ #dn .dn-heft.is-neu #dnHeftStand { display: none; }
+@container dnm (max-width: 430px) {
+    .dn-heft__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; }
+    .dn-heft__in .dn-more { grid-column: 2; grid-row: 1; align-self: start; }
+    .dn-heft__link { justify-self: start; }
+    #setupHintBanner:not([hidden]) ~ #dn .dn-heft.is-neu .dn-heft__in { display: flex; flex-wrap: wrap; }
+    #setupHintBanner:not([hidden]) ~ #dn .dn-heft.is-neu .dn-ph__txt { min-width: max-content; }
+    .dn-heft__in h2 { font-size: 16px; }
+}
+
 .dn-btn { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--dn-line-2);
     background: transparent; color: var(--text-main); font-size: 14.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
     transition: border-color .2s ease, background-color .2s ease, transform .14s var(--dn-out); }

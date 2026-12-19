@@ -197,6 +197,11 @@
                     <h2 class="setup-card__title" id="setupTitle">Richte MyWorkLog in zwei Minuten ein</h2>
                     <p class="setup-card__lead" id="setupLead">Bis dahin rechnet die App mit Standardwerten, Saldo und Urlaub stimmen dann noch nicht.</p>
                     <p class="setup-card__std" id="setupStd"></p>
+                    <!-- Wer das Intro ueberspringt, landet HIER (90 Personen in 30 Tagen bis 20.12.2026),
+                         und am Handy steht die Berichtsheft-Karte zwei Bildschirme tiefer. Das Heft
+                         braucht keine dieser Einstellungen. Text und Link je in eigenem Element, sonst
+                         ueberspringt der i18n-Walk den gemischten Knoten. -->
+                    <p class="setup-card__heft"><span>Nur fürs Berichtsheft hier? Das braucht keine Einrichtung.</span> <a href="/berichtsheft/" onclick="if(typeof mwlEvent==='function')mwlEvent('heft_karte',{aktion:'klick_einrichtung'},{transport:'sendBeacon'})">Zum Berichtsheft</a></p>
                 </div>
                 <ol class="setup-steps">
                     <li class="setup-step" id="setupStepName">
@@ -363,6 +368,16 @@
                      bewusst IN der Woche statt als eigenes Modul darunter: zwei grosse
                      Karten mit Zahlen direkt untereinander waren dem Nutzer zu viel. -->
                 <div class="dn-grid" id="dnGrid">
+                    <section class="dn-panel dn-mod dn-heft" data-dn-mod="heft" aria-labelledby="dnHeftTitel">
+                        <div class="dn-ph dn-heft__in">
+                            <div class="dn-ph__txt">
+                                <h2 id="dnHeftTitel"></h2>
+                                <p id="dnHeftStand"></p>
+                            </div>
+                            <a id="dnHeftLink" class="dn-heft__link"><span></span><svg data-dn-i="arrow"></svg></a>
+                            <button type="button" class="dn-ibtn dn-ibtn--sm dn-more" data-dn="mod-menu" data-id="heft" aria-haspopup="menu" aria-expanded="false"><svg data-dn-i="dots"></svg></button>
+                        </div>
+                    </section>
                     <section class="dn-panel dn-mod dn-week" data-dn-mod="week" aria-labelledby="dnWeekTitle">
                         <div class="dn-week__in">
                         <div class="dn-ph dn-week__head">

@@ -14,12 +14,15 @@ const DN_RM = window.matchMedia('(prefers-reduced-motion: reduce)');
 // jetzt Analysen IN der Woche. Gespeicherte Layouts mit 'stats'/'dist' filtert
 // dnLayout() still heraus.
 const DN_MODS = {
+    heft:  { sizes: ['s', 'm', 'l', 'f'], de: 'Berichtsheft', en: 'Report book' },
     week:  { sizes: ['m', 'l', 'f'], de: 'Woche', en: 'Week' },
     today: { sizes: ['s', 'm'], de: 'Heute', en: 'Today' },
     vac:   { sizes: ['s', 'm'], de: 'Urlaub', en: 'Leave' },
     cal:   { sizes: ['m', 'l', 'f'], de: 'Kalender', en: 'Calendar' }
 };
-const DN_DEFAULT = { order: ['week', 'today', 'vac', 'cal'], hidden: [], size: { week: 'l', today: 's', vac: 's', cal: 'l' } };
+const DN_DEFAULT = { order: ['heft', 'week', 'today', 'vac', 'cal'], hidden: [], size: { heft: 'f', week: 'l', today: 's', vac: 's', cal: 'l' } };
+// Die Anlegezeit vor Einführung der Karte bewahrt auch ohne gespeichertes Layout die alte Reihenfolge. Nachgetragene Tage bleiben davon unberührt.
+const DN_HEFT_START = new Date(2026, 11, 20).getTime();
 
 // Optionen je Modul (Menue rechts oben am Modul). [Schluessel, DE, EN, Vorgabe].
 // Gespeichert in data.settings.dashLayout.opt[modul][schluessel], nur Booleans.
@@ -214,6 +217,7 @@ function dnBoot() {
     const anker = document.querySelector('body > .modal'), dr = dn$('dnDrawer');
     if (dr) { document.body.insertBefore(dr, anker || null); dnFillIcons(dr); }
     document.addEventListener('click', dnClick);
+    dnHeftStart();
     // Laenge des Namens fuer seine Schriftgroesse (dashboard-neu.css, .dn-hello__name).
     // Beobachtet statt in dnRenderHero gesetzt: halloween/weihnachten/silvester.js
     // schreiben den Namen auch ausserhalb davon (init -> gruss()).
@@ -276,6 +280,9 @@ function dnWrapHandleEntry() {
 function dnLayout() {
     const s = (data.settings && data.settings.dashLayout) || {};
     const order = (Array.isArray(s.order) ? s.order : []).filter(function (id) { return DN_MODS[id]; });
+    if (!order.length && (data.entries || []).some(e => Number.isFinite(e.id) && e.id < DN_HEFT_START)) {
+        order.push(...DN_DEFAULT.order.filter(id => id !== 'heft'));
+    }
     DN_DEFAULT.order.forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });   // neue Module haengen hinten an
     const hidden = (Array.isArray(s.hidden) ? s.hidden : []).filter(function (id) { return DN_MODS[id]; });
     const size = {};
@@ -403,6 +410,153 @@ function dnMoveBy(id, dir) {
 }
 
 // ════════════════ RENDER ════════════════
+function dnHeftStart() {
+    const link = dn$('dnHeftLink');
+    if (!link) return;
+    link.addEventListener('click', function () {
+        if (typeof mwlEvent === 'function') mwlEvent('heft_karte', { aktion: link.dataset.mess }, { transport: 'sendBeacon' });
+    });
+    window.addEventListener('pageshow', dnRenderHeft);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) dnRenderHeft(); });
+    window.addEventListener('storage', function (e) {
+        if (!e.key || ['berichtsheft_reports', 'pdf_personal_cfg', 'tg_pro_data'].includes(e.key)) dnRenderHeft();
+    });
+}
+
+function dnHeftEnde() {
+    function datum(wert) {
+        const s = String(wert || '').trim();
+        const [j, m, t] = (s.includes('.') ? s.split('.').reverse() : s.split('-')).map(Number);
+        const d = new Date(j, m - 1, t);
+        return j && m && t && Number.isFinite(d.getTime()) ? d : null;
+    }
+    let pdf;
+    try { pdf = JSON.parse(localStorage.getItem('pdf_personal_cfg')); } catch (e) { /* Wie im Heft gilt dann das IHK-Datum. */ }
+    return datum(pdf?.ende) || datum(data.settings?.ihk?.end);
+}
+
+// Wie hfLuecken(): Ein gespeicherter Entwurf belegt seine Woche bereits.
+// Der Vergleichstest lädt die Originalfunktion, die Hauptseite braucht das Heft dafür nicht.
+function dnHeftStand(berichte, ende) {
+    const mo = dnMonday(0), kw = dnKW(mo), montagDieseWoche = dnISO(mo);
+    const montage = new Set();
+    const rang = { incomplete: 1, complete: 2, signed: 3 };
+    let aktuell = null, rueckgabe = null, erste = null;
+    for (const r of berichte) {
+        let passt = r.week === kw;
+        if (r.dateFrom) {
+            const tag = new Date(r.dateFrom.slice(0, 10) + 'T12:00:00');
+            if (!Number.isFinite(tag.getTime())) throw new Error('Ungültiger Berichtstag');
+            const montag = dnAdd(tag, -((tag.getDay() + 6) % 7));
+            const key = dnISO(montag);
+            montage.add(key);
+            if (!erste || montag < erste) erste = montag;
+            passt = key === montagDieseWoche;
+        }
+        if (passt && (!aktuell || (rang[r.status] || 0) > (rang[aktuell.status] || 0))) aktuell = r;
+        if (r.approval?.state === 'rejected' && (!rueckgabe || String(r.dateFrom || '') > String(rueckgabe.dateFrom || ''))) rueckgabe = r;
+    }
+    const luecken = [];
+    for (let d = erste, i = 0; d && d < mo && i < 520; d = dnAdd(d, 7), i++) {
+        if (ende && dnISO(d) > dnISO(ende)) break;
+        if (!montage.has(dnISO(d))) luecken.push(d);
+    }
+    return { aktuell, rueckgabe, luecken, kw, neu: !berichte.length };
+}
+
+function dnHeftFehlt(n) {
+    return dnT(n === 1 ? '1 Woche nicht angelegt' : n + ' Wochen nicht angelegt',
+        n === 1 ? '1 week not started' : n + ' weeks not started');
+}
+// Zusatz hinter einem Wochenzustand. „weitere", weil die Lücken die laufende Woche nie
+// mitzählen: „KW 51 noch nicht angelegt. 2 Wochen nicht angelegt" las sich wie zwei
+// Wochen INKLUSIVE KW 51.
+function dnHeftDazu(n) {
+    return dnT(', dazu ' + (n === 1 ? '1 weitere Woche' : n + ' weitere Wochen') + ' nicht angelegt',
+        ', plus ' + (n === 1 ? '1 more week' : n + ' more weeks') + ' not started');
+}
+
+function dnHeftText(stand) {
+    const oeffnen = dnT('Heft öffnen', 'Open report book');
+    if (!stand) return ['unbekannt', dnT('Status nicht verfügbar', 'Status unavailable'), oeffnen];
+    const { aktuell: r, rueckgabe, luecken, kw, neu } = stand;
+    const n = luecken.length;
+    const fehlt = dnHeftFehlt(n);
+    function woche(d) {
+        const jahr = dnAdd(d, 4 - (d.getDay() || 7)).getFullYear();
+        return dnT('KW ', 'Week ') + dnKW(d) + (jahr === dnAdd(dnMonday(0), 3).getFullYear() ? '' : '/' + jahr);
+    }
+    let zustand, text, link = oeffnen;
+    if (rueckgabe) {
+        const w = rueckgabe.dateFrom ? woche(dnParse(rueckgabe.dateFrom.slice(0, 10))) : dnT('Bericht', 'Report');
+        zustand = 'rueckgabe';
+        text = w + dnT(' zur Überarbeitung zurückgegeben', ' returned for revision');
+    } else if (!r) {
+        zustand = neu ? 'neu' : 'leer';
+        text = neu ? dnT('Erster Wochenbericht', 'First weekly report') : dnT('KW ' + kw + ' noch nicht angelegt', 'Week ' + kw + ' not started');
+        link = dnT('Bericht schreiben', 'Write report');
+    } else if (r.status === 'incomplete') {
+        zustand = 'entwurf';
+        link = dnT('Weiterschreiben', 'Continue writing');
+        text = dnT('Bericht dieser Woche angefangen', 'This week’s report is in progress');
+        if (r.mode !== 'weekly' && r.dailyActivities) {
+            const tage = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'].filter(k => String(r.dailyActivities[k] || '').trim()).length;
+            text = dnT(tage + ' von 5 Tagen dieser Woche geschrieben', tage + ' of 5 days written this week');
+        }
+    } else if (r.status !== 'complete' && r.status !== 'signed') {
+        return ['unbekannt', dnT('Status nicht verfügbar', 'Status unavailable'), link];
+    } else if (n) {
+        const w = woche(luecken[0]);
+        return ['luecke', fehlt + dnT(', die älteste ist ', ', earliest is ') + w, link];
+    } else {
+        return ['fertig', dnT('Diese Woche fertig', 'This week’s report is complete'), link];
+    }
+    return [zustand, text + (n ? dnHeftDazu(n) : ''), link];
+}
+
+function dnRenderHeft() {
+    const link = dn$('dnHeftLink');
+    if (!link) return;
+    let stand;
+    try {
+        const roh = localStorage.getItem('berichtsheft_reports');
+        const berichte = roh === null ? [] : JSON.parse(roh);
+        if (Array.isArray(berichte) && berichte.every(r => r && typeof r === 'object' && !Array.isArray(r))) {
+            stand = dnHeftStand(berichte, dnHeftEnde());
+        }
+    } catch (e) { /* Bei gesperrtem Speicher keine leere Woche behaupten. */ }
+    const [zustand, text, aktion] = dnHeftText(stand);
+    const modul = link.closest('.dn-heft');
+    modul.classList.toggle('is-neu', zustand === 'neu');
+    modul.querySelector('.dn-more').setAttribute('aria-label', dnT('Berichtsheft anpassen', 'Report book options'));
+    dn$('dnHeftTitel').textContent = dnT(DN_MODS.heft.de, DN_MODS.heft.en);
+    dn$('dnHeftStand').textContent = text;
+    link.href = dnT('/berichtsheft/', '/en/berichtsheft/');
+    link.dataset.zustand = zustand;
+    // Messname als ganzer Wert (Muster data-mess im Heft); die Beschriftungen je Zustand
+    // stehen in insights.js unter 'heft_karte::klick_*'.
+    link.dataset.mess = 'klick_' + zustand;
+    link.querySelector('span').textContent = aktion;
+    const n = stand?.luecken.length;
+    document.querySelectorAll('a.nav-item[href="./berichtsheft/"], #mobNavInner [data-nav-heft]').forEach(function (ziel) {
+        let zahl = ziel.querySelector('.dn-heftzahl');
+        if (!n) {
+            if (zahl) { zahl.remove(); ziel.removeAttribute('aria-describedby'); }
+            return;
+        }
+        if (!zahl) {
+            zahl = document.createElement('span');
+            zahl.className = 'dn-heftzahl';
+            zahl.id = ziel.tagName === 'A' ? 'dnHeftSide' : 'dnHeftMobil';
+            ziel.append(zahl);
+            ziel.setAttribute('aria-describedby', zahl.id);
+        }
+        zahl.textContent = String(n);
+        zahl.title = dnHeftFehlt(n);
+        zahl.setAttribute('aria-label', zahl.title);
+    });
+}
+
 function dnRender() {
     if (!dn$('dn')) return;
     if (!DN.booted) dnBoot();
@@ -412,6 +566,7 @@ function dnRender() {
     if (DN.calY == null) { DN.calY = today.getFullYear(); DN.calM = today.getMonth(); }
     dnSetInk();
     dnApplyLayout();
+    dnRenderHeft();
     const by = dnByDate();
     dnRenderTop();
     dnRenderHero(by, today);
@@ -1331,16 +1486,17 @@ function dnOpenMenu(btn) {
     m.style.top = Math.round((r.bottom - mr.top) / z + 8) + 'px';
     m.style.right = Math.max(8, Math.round((mr.right - r.right) / z)) + 'px';
     dnAnim(m, [{ opacity: 0, transform: 'translateY(-4px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' });
-    const first = m.querySelector('button'); if (first) first.focus({ preventScroll: true });
+    const first = [...m.querySelectorAll('button')].find(b => getComputedStyle(b).display !== 'none');
+    if (first) first.focus({ preventScroll: true });
 }
 function dnFillMenu() {
     if (!DN.menu) return;
     const id = DN.menu.id, m = DN.menu.el, l = dnLayout(), name = dnT(DN_MODS[id].de, DN_MODS[id].en);
     const sizeName = { s: dnT('Schmal', 'Narrow'), m: dnT('Halb', 'Half'), l: dnT('Breit', 'Wide'), f: dnT('Voll', 'Full') };
     m.setAttribute('aria-label', name + dnT(' anpassen', ' options'));
-    let html = '<p class="dn-menu__t">' + dnT('Anzeigen', 'Show') + '</p>' + (DN_OPTS[id] || []).map(function (o) {
+    let html = DN_OPTS[id] ? '<p class="dn-menu__t">' + dnT('Anzeigen', 'Show') + '</p>' + DN_OPTS[id].map(function (o) {
         return '<button type="button" role="menuitemcheckbox" class="dn-menu__it" data-dn="opt" data-id="' + id + '" data-k="' + o[0] + '" aria-checked="' + !!dnOpt(id, o[0]) + '"><span>' + dnT(o[1], o[2]) + '</span><i class="dn-sw" aria-hidden="true"></i></button>';
-    }).join('') + '<hr>';
+    }).join('') + '<hr>' : '';
     // NFC gehoert zur Stempeluhr: in der Seitenleiste steht der Eintrag unterhalb des
     // sichtbaren Bereichs (gemessen 1327 px bei 900 px Fensterhoehe) und wurde nicht gefunden
     if (id === 'today' && typeof openNFCModal === 'function') html += '<button type="button" role="menuitem" class="dn-menu__it" data-dn="nfc"><span>' + dnT('NFC-Chip einrichten', 'Set up NFC chip') + '</span>' + dnSvg('nfc') + '</button>';

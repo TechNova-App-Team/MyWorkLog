@@ -240,6 +240,7 @@ var EVENT_LABELS = {
     'berichtsheft':     ['Berichtsheft', 'Report book'],
     'berichtsheft_ki':  ['Berichtsheft-KI', 'Report book AI'],
     'intro':            ['Intro (Startseite)', 'Intro (home page)'],
+    'heft_karte':       ['Dashboard → Berichtsheft', 'Dashboard → report book'],
     'fahrtkosten':      ['Fahrtkosten', 'Travel costs'],
     'vertrags_manager': ['Vertrags-Manager', 'Contract manager'],
     'rechte_checker':   ['Rechte-Checker', 'Rights checker'],
@@ -290,6 +291,15 @@ var EVENT_LABELS = {
 // Unterart (Property 'aktion'/'grund', vom Worker als '<event>::<unterart>' angehaengt).
 // Erst '<event>::<unterart>', dann die Unterart allein; sonst wird der Schluessel lesbar gemacht.
 var SUB_LABELS = {
+    // Karte „Berichtsheft“ im Dashboard (dashboard-neu.js, Zustand beim Klick) und die Zeile in der Einrichtung
+    'heft_karte::klick_neu': ['Klick: erster Wochenbericht', 'click: first weekly report'],
+    'heft_karte::klick_leer': ['Klick: Woche noch nicht angelegt', 'click: week not started'],
+    'heft_karte::klick_entwurf': ['Klick: Weiterschreiben', 'click: continue writing'],
+    'heft_karte::klick_rueckgabe': ['Klick: zur Überarbeitung zurückgegeben', 'click: returned for revision'],
+    'heft_karte::klick_luecke': ['Klick: Wochen nicht angelegt', 'click: weeks not started'],
+    'heft_karte::klick_fertig': ['Klick: Woche fertig', 'click: week complete'],
+    'heft_karte::klick_unbekannt': ['Klick: Status nicht verfügbar', 'click: status unavailable'],
+    'heft_karte::klick_einrichtung': ['Klick: aus der Einrichtung', 'click: from the setup card'],
     'arbeitszeitrechner::genutzt': ['gerechnet', 'calculated'],
     'arbeitszeitrechner::tag_dazu': ['Tag hinzugefügt', 'Day added'],
     'arbeitszeitrechner::zur_app': ['zur Zeiterfassung', 'to time tracking'],
@@ -379,7 +389,7 @@ var SUB_LABELS = {
     'klick_import_ihk': ['Klick: IHK-Import', 'click: IHK import'], 'klick_betrieb_verbinden': ['Klick: Betrieb verbinden', 'click: connect company'],
     // Intro der Startseite (landing.js)
     'gestartet': ['gestartet', 'started'], 'rundgang': ['Rundgang gestartet', 'tour started'], 'ende_erreicht': ['bis zum Ende gescrollt', 'scrolled to the end'],
-    'verlassen_hero': ['verlassen über „Direkt loslegen“', 'left via “Get started”'], 'verlassen_ende': ['verlassen über „Los geht’s“ (am Ende)', 'left via “Let’s go” (end)'], 'verlassen_skip': ['verlassen über „Überspringen“', 'left via “Skip”'], 'verlassen_escape': ['verlassen mit Esc', 'left with Esc'], 'ausbilder': ['„Ich bin Ausbilder“', '“I am a trainer”'],
+    'verlassen_hero': ['verlassen über „Direkt loslegen“', 'left via “Get started”'], 'verlassen_ende': ['verlassen über „Los geht’s“ bzw. seit 20.12.2026 „Zeiten erfassen“ (am Ende)', 'left via “Let’s go”, since 20 Dec 2026 “Track time” (end)'], 'verlassen_zeit': ['verlassen über „Zeiten erfassen“', 'left via “Track time”'], 'verlassen_heft_hero': ['ins Berichtsheft (Hero)', 'to the training log (hero)'], 'verlassen_heft_ende': ['ins Berichtsheft (am Ende)', 'to the training log (end)'], 'verlassen_skip': ['verlassen über „Überspringen“', 'left via “Skip”'], 'verlassen_escape': ['verlassen mit Esc', 'left with Esc'], 'ausbilder': ['„Ich bin Ausbilder“', '“I am a trainer”'],
     'cloud_generiert': ['mit Cloud-KI geschrieben', 'written with cloud AI'], 'lokal_generiert': ['lokal geschrieben', 'written locally'],
     'route_berechnet': ['Route berechnet', 'route calculated'], 'monat_gespeichert': ['Monat gespeichert', 'month saved'],
     'steuerklasse_gewechselt': ['Steuerklasse gewechselt', 'tax class changed'],

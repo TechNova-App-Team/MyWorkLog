@@ -645,15 +645,15 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <!-- Critical — block render until loaded -->
     <link rel="stylesheet" href="/components/core/core.css?v=45f41ed021">
     <link rel="stylesheet" href="/components/core/alerts.css?v=b8c139902a">
-    <link rel="stylesheet" href="/components/dashboard/dashboard.css?v=65a5e21086">
+    <link rel="stylesheet" href="/components/dashboard/dashboard.css?v=2b85a69512">
     <link rel="stylesheet" href="/components/dashboard/weather-live.css?v=9a0f54a818">
-    <link rel="stylesheet" href="/components/dashboard/dashboard-neu.css?v=167f9ca529">
+    <link rel="stylesheet" href="/components/dashboard/dashboard-neu.css?v=53f2fa7aba">
     <link rel="stylesheet" href="/components/modals/modals.css?v=937ccfe776">
     <link rel="stylesheet" href="/components/umfrage/umfrage.css?v=cc17946a25">
-    <link rel="stylesheet" href="/components/sidebar/sidebar.css?v=62ce27261d">
+    <link rel="stylesheet" href="/components/sidebar/sidebar.css?v=21c0b0b78f">
     <link rel="stylesheet" href="/Assets/css/mwl-pass-marke.css?v=fa333df9da">
     <link rel="stylesheet" href="/components/core/misc.css?v=ba70232063">
-    <link rel="stylesheet" href="/components/mobile-nav/mobile-nav.css?v=c535b6b8c4">
+    <link rel="stylesheet" href="/components/mobile-nav/mobile-nav.css?v=1209b1b2fe">
     <link rel="stylesheet" href="/components/core/layout-fix.css?v=390fcef03d">
     <link rel="stylesheet" href="/components/geburtstag/geburtstag.css?v=939b92ab2a">
     <link rel="stylesheet" href="/components/halloween/halloween.css?v=ee371f2fdf">
@@ -826,9 +826,14 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Berichtsheft + Zeiterfassung</span></li>
           </ul>
           <p class="vi-lede">Mit Ausbilder-Freigabe und IHK‑PDF, Überstunden und Gleitzeit. Deine Daten bleiben bei dir, Cloud-Sync auf Wunsch. Für jeden Ausbildungsberuf; Fachinformatiker bekommen dazu den IT-Hub.</p>
+          <!-- Haupteinstieg = Berichtsheft (20.12.2026): von 248 Startseiten-Besuchern in 30 Tagen
+               sahen 144 das Berichtsheft nie, nur 4 legten einen Zeiteintrag an. Echter Link, damit
+               i18n-build ihn auf /en/berichtsheft/ umschreibt und er ohne JS geht. Die Zeiterfassung
+               ist der zweite Weg, der Rundgang bleibt leise dabei (8 Personen in 30 Tagen). -->
           <div class="vi-hero-cta">
-            <button type="button" class="vi-btn vi-btn-main" onclick="finishIntro('hero')"><span>Direkt loslegen</span><span class="vi-btn-disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
-            <button type="button" class="vi-btn vi-btn-ghost" onclick="viTour()"><span>Rundgang starten</span></button>
+            <a class="vi-btn vi-btn-main" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('hero')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('hero')"><span>Berichtsheft schreiben</span><span class="vi-btn-disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+            <button type="button" class="vi-btn vi-btn-ghost" onclick="finishIntro('zeit')"><span>Zeiten erfassen</span></button>
+            <button type="button" class="vi-btn vi-btn-text" onclick="viTour()"><span>Rundgang starten</span></button>
           </div>
         </div>
 
@@ -877,14 +882,19 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
         <div class="vi-end" id="viEnd">
           <p class="vi-end-t">Bereit?</p>
           <p class="vi-end-p">Läuft offline. Deine Daten bleiben auf deinem Gerät, Cloud-Sync nur wenn du willst.</p>
-          <button type="button" class="vi-cta" onclick="finishIntro('ende')">
-            <span class="vi-cta-label">Los geht&rsquo;s</span>
+          <!-- Dieselbe Gewichtung wie im Hero: Berichtsheft zuerst, Zeiterfassung als Nebenweg. -->
+          <a class="vi-cta" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('ende')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('ende')">
+            <span class="vi-cta-label">Berichtsheft schreiben</span>
             <span class="vi-btn-disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </button>
-          <!-- Zweiter Weg fuer die zweite Zielgruppe (Ausbilder aus der Suche). -->
-          <a class="vi-alt" href="/ausbilder/" onclick="if(typeof mwlEvent==='function')mwlEvent('intro',{aktion:'ausbilder'})">Ich bin Ausbilder</a>
-          <!-- Sichtbarkeit: MWLPassMarke.einsetzen() -->
-          <a class="vi-alt" id="viPass" href="/preise/#pass" hidden onclick="if(typeof mwlEvent==='function')mwlEvent('pass_werbung',{ort:'intro'},{transport:'sendBeacon'})">Ausbildungs-Pass ab 9,99 €</a>
+          </a>
+          <!-- Nebenwege in EINER Reihe: untereinander waeren es drei Pillen ueber dem Rand. -->
+          <div class="vi-end-alt">
+            <button type="button" class="vi-alt" onclick="finishIntro('ende')">Zeiten erfassen</button>
+            <!-- Zweiter Weg fuer die zweite Zielgruppe (Ausbilder aus der Suche). -->
+            <a class="vi-alt" href="/ausbilder/" onclick="if(typeof mwlEvent==='function')mwlEvent('intro',{aktion:'ausbilder'})">Ich bin Ausbilder</a>
+            <!-- Sichtbarkeit: MWLPassMarke.einsetzen() -->
+            <a class="vi-alt" id="viPass" href="/preise/#pass" hidden onclick="if(typeof mwlEvent==='function')mwlEvent('pass_werbung',{ort:'intro'},{transport:'sendBeacon'})">Ausbildungs-Pass ab 9,99 €</a>
+          </div>
           <span class="vi-ver" data-app-version translate="no">v10.0.0</span>
         </div>
       </div>
@@ -907,9 +917,9 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     </div>
   </div>
 
-    <link rel="stylesheet" href="/components/landing/landing.css?v=ae9bcee764">
+    <link rel="stylesheet" href="/components/landing/landing.css?v=a9588806ee">
 
-    <script defer src="/components/landing/landing.js?v=b587ab5760"></script>
+    <script defer src="/components/landing/landing.js?v=bbc2b333f4"></script>
 </div>
 
 
@@ -1056,7 +1066,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/core/api-cloud-sync.js?v=c103a4f353"></script>
     <script defer src="/components/core/init-app.js?v=4a80607e6f"></script>
     <script defer src="/components/dashboard/dashboard.js?v=b51ea3c72d"></script>
-    <script defer src="/components/dashboard/dashboard-neu.js?v=1b994ccd65"></script>
+    <script defer src="/components/dashboard/dashboard-neu.js?v=4d2519e2c5"></script>
     <script defer src="/components/ihk/ihk.js?v=a30afe9d38"></script>
     <script defer src="/components/school/school.js?v=2832108f98"></script>
     <script defer src="/components/goals/goals.js?v=b2bf750ecf"></script>
@@ -1110,7 +1120,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
             <span class="mob-nav-label">Bilanz</span>
         </button>
 
-        <button class="mob-nav-btn" onclick="(function(){ try{ localStorage.setItem('sidebar_keep_closed','true'); }catch(e){} window.location.href='/berichtsheft/'; })()" aria-label="Berichtsheft">
+        <button class="mob-nav-btn" data-nav-heft onclick="(function(){ try{ localStorage.setItem('sidebar_keep_closed','true'); }catch(e){} window.location.href=(document.documentElement.lang==='en'?'/en':'')+'/berichtsheft/'; })()" aria-label="Berichtsheft">
             <span class="mob-nav-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h-1.5a2 2 0 00-4 0H8a2 2 0 00-2 2v14a2 2 0 002 2h8a2 2 0 002-2V6a2 2 0 00-2-2z"/><line x1="10" y1="9" x2="14" y2="9"/><line x1="10" y1="13" x2="14" y2="13"/></svg>
             </span>

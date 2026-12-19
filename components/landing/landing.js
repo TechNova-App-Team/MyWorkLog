@@ -45,11 +45,11 @@
     var $=function(id){return document.getElementById(id);};
     // Messpunkte (PostHog ueber mwlEvent): Ereignis 'intro', Aktion als Kategorie
     var weitestes=-1, endeGemeldet=false;
-    function mess(aktion, props){
+    function mess(aktion, props, opts){
       if(typeof mwlEvent!=='function') return;
       var p={aktion:aktion, schmal:window.innerWidth<=900};
       if(props) for(var k in props) p[k]=props[k];
-      mwlEvent('intro', p);
+      mwlEvent('intro', p, opts);
     }
     mess('gestartet');
     var heroLogo=$('viLogo'), lines=intro.querySelectorAll('.vi-line'), heroFuss=$('viHeroFoot');
@@ -798,9 +798,19 @@
     window.viTour=function(){ mess('rundgang'); springeZu(mix(chapters[0].s,chapters[0].e,0.4)); };
 
     /* — Ausgang — */
-    // weg: 'hero' (Direkt loslegen), 'ende' (Los geht's), 'skip' (Ueberspringen),
-    // 'escape'. Steht im Aktionsnamen, weil der Analytics-Proxy je Ereignis nur
+    // weg: 'zeit' (Zeiten erfassen, Hero), 'ende' (Zeiten erfassen, Ende), 'skip'
+    // (Ueberspringen), 'escape'; bis 20.12.2026 hiess der Hero-Ausgang 'hero' (Direkt
+    // loslegen). Steht im Aktionsnamen, weil der Analytics-Proxy je Ereignis nur
     // 'aktion' auswertet. Zusammen mit kapitel_N zeigt das, WO verlassen wird.
+    //
+    // Der Weg ins Berichtsheft ist ein echter Link (href, /en/ setzt i18n-build) und
+    // laeuft NICHT ueber finishIntro: die Blende waere verschenkt, die Seite geht ja.
+    // Hier nur Messung per sendBeacon (sonst verliert das Entladen das Ereignis) und
+    // das Intro als gesehen markieren, damit der Rueckweg aufs Dashboard fuehrt.
+    window.viZumHeft=function(wo){
+      mess('verlassen_heft_'+(wo==='ende'?'ende':'hero'), {kapitel: weitestes+1}, {transport:'sendBeacon'});
+      try{ localStorage.setItem('pro_intro_seen','true'); }catch(e){}
+    };
     window.finishIntro=function(weg){
       mess('verlassen_'+(weg||'sonst'), {kapitel: weitestes+1});
       localStorage.setItem('pro_intro_seen','true');

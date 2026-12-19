@@ -905,6 +905,7 @@
         }
 
         /* Badge — original for alerts */
+        .nav-item .dn-heftzahl { color: var(--primary); font-size: 12px; font-weight: 600; }
         .nav-badge {
             margin-left: auto;
             min-width: 20px; height: 20px;
@@ -1561,6 +1562,9 @@
                 display: none;
             }
             /* Hide badge text in collapsed mode (keep dot) */
+            /* Die Heft-Zahl hat sonst keine Flaeche: als 8-px-Punkt ohne Farbe waere sie weg */
+            .sidebar.collapsed .dn-heftzahl { background: var(--primary); border-radius: 50%; }
+            .sidebar.collapsed .dn-heftzahl,
             .sidebar.collapsed .nav-badge {
                 min-width: 8px;
                 height: 8px;
