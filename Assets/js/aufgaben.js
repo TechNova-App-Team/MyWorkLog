@@ -48,6 +48,15 @@
        erzeugt wird, braucht ein eigenes Woerterbuch.                    */
     var EN = (document.documentElement.lang || 'de').toLowerCase().indexOf('en') === 0;
     var LOCALE = EN ? 'en-GB' : 'de-DE';
+    var plan = EN ? {
+        search: 'Search results', none: 'No matches', retry: 'Try a different search or priority.',
+        free: 'Nothing scheduled yet', start: 'Add a task above to plan this day.',
+        move: 'Move to tomorrow', moved: 'Moved to tomorrow', copy: 'Copy', saved: 'Task added'
+    } : {
+        search: 'Suchergebnisse', none: 'Keine Treffer', retry: 'Ändere den Suchbegriff oder die Priorität.',
+        free: 'Noch nichts geplant', start: 'Trage oben eine Aufgabe für diesen Tag ein.',
+        move: 'Auf morgen verschieben', moved: 'Auf morgen verschoben', copy: 'Kopie', saved: 'Aufgabe hinzugefügt'
+    };
 
     var T = EN ? {
         dayShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -67,11 +76,11 @@
         prio: { high: 'High', medium: 'Medium', low: 'Low' },
         open: 'open', task: 'task', tasks: 'tasks', of: 'of', done: 'done', total: 'in total',
         due: 'Due', list: 'List', noList: 'No list called "{n}"',
-        emptyNothing: 'Nothing on the list.', emptyNothingS: 'Type what needs doing above. "tomorrow", "!!" and "#list" are picked up while you type.',
+        emptyNothing: 'No tasks yet', emptyNothingS: 'Choose “Create task” to get started. You can also press N.',
         emptyFree: 'Free for today.', emptyFreeS: 'Everything is done or nothing is scheduled. Upcoming shows what comes next.',
         emptyUpcoming: 'Nothing dated yet.', emptyUpcomingS: 'Give a task a date, for example "Report Fri" or "Docs 24.09.".',
         emptyDone: 'Nothing done yet.', emptyDoneS: 'Checked-off tasks land here with their date.',
-        emptyList: 'This list is empty.', emptyListS: 'Type a task above.',
+        emptyList: 'This list is empty.', emptyListS: 'Choose “Create task” to add your first item to this list.',
         created: 'Created {d}', doneOn: 'Done {d}', tasksInList: '{n} tasks in this list',
         deleted: 'Task deleted', listDeleted: 'List deleted', undo: 'Undo',
         askDelListT: 'Delete list?', askDelListM: '"{n}" and its {c} will be deleted.',
@@ -102,11 +111,11 @@
         prio: { high: 'Hoch', medium: 'Mittel', low: 'Niedrig' },
         open: 'offen', task: 'Aufgabe', tasks: 'Aufgaben', of: 'von', done: 'erledigt', total: 'insgesamt',
         due: 'Fällig', list: 'Liste', noList: 'Keine Liste „{n}“',
-        emptyNothing: 'Nichts steht an.', emptyNothingS: 'Schreib oben, was ansteht. „morgen“, „!!“ und „#Liste“ werden beim Tippen erkannt.',
+        emptyNothing: 'Noch keine Aufgaben', emptyNothingS: 'Wähle „Aufgabe erstellen“ oder drücke N auf der Tastatur.',
         emptyFree: 'Frei für heute.', emptyFreeS: 'Alles erledigt oder nichts geplant. Unter Geplant siehst du, was als Nächstes kommt.',
         emptyUpcoming: 'Nichts mit Datum geplant.', emptyUpcomingS: 'Gib einer Aufgabe ein Datum, zum Beispiel „Bericht Fr“ oder „Doku 24.09.“.',
         emptyDone: 'Noch nichts erledigt.', emptyDoneS: 'Abgehakte Aufgaben landen hier mit Datum.',
-        emptyList: 'Diese Liste ist leer.', emptyListS: 'Oben eine Aufgabe eintippen.',
+        emptyList: 'Diese Liste ist leer.', emptyListS: 'Mit „Aufgabe erstellen“ trägst du hier die erste Aufgabe ein.',
         created: 'Angelegt {d}', doneOn: 'Erledigt {d}', tasksInList: '{n} Aufgaben in dieser Liste',
         deleted: 'Aufgabe gelöscht', listDeleted: 'Liste gelöscht', undo: 'Rückgängig',
         askDelListT: 'Liste löschen?', askDelListM: '„{n}“ wird gelöscht, inklusive {c}.',
@@ -226,6 +235,7 @@
     var cats = [], notes = [], streak = {}, history = {}, stats = {}, ui = {};
     var st = {};                      /* id → true, die Erledigt-Flags */
     var view = 'today', viewList = null, sel = null, detailMode = null;
+    var plantag = '';
     var addKind = 'task';             /* Schnelleingabe: 'task' | 'note', faellt nach jedem Eintrag zurueck */
 
     function jget(k, fb) {
@@ -621,13 +631,78 @@
         $('tkStreakBox').classList.toggle('is-zero', !(streak.streak > 0));
     }
 
+    function wochenleiste() {
+        var bar = $('tkWeek');
+        bar.hidden = view !== 'today';
+        if (bar.hidden) return;
+        var offen = allTasks().filter(function (x) { return !isDone(x); });
+        var jetzt = todayView();
+        var html = '';
+        for (var i = 0; i < 7; i++) {
+            var d = addDays(today(), i), tag = iso(d);
+            var anzahl = i ? offen.filter(function (x) { return x.due === tag; }).length
+                : jetzt.total - jetzt.done.length;
+            var label = fmtLong(tag) + ' · ' + anzahl + ' ' + plural(anzahl);
+            html += '<button type="button" data-a="plantag" data-date="' + tag + '" aria-pressed="' +
+                (tag === (plantag || todayIso())) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+                '<span>' + T.dayShort[d.getDay()] + '</span><b>' + d.getDate() + '</b>' +
+                '<i>' + (anzahl || '') + '</i></button>';
+        }
+        bar.innerHTML = html;
+    }
+
+    function auswahl() {
+        var q = $('tkSearch').value.trim().toLocaleLowerCase(LOCALE);
+        var prio = $('tkFilter').value;
+        var m;
+        if (q) {
+            var passt = function (text) { return String(text || '').toLocaleLowerCase(LOCALE).includes(q); };
+            var treffer = allTasks().filter(function (x) {
+                return passt(x.name) || passt(x.note) || passt(listOf(x).name) ||
+                    (x.subtasks || []).some(function (s) { return passt(s.name); });
+            });
+            m = { title: plan.search, sub: T.vAll + ' · ' + T.vNotes, sections: [
+                { title: T.secOpen, tasks: treffer.filter(function (x) { return !isDone(x); }), showDate: true },
+                { title: T.secDone, tasks: treffer.filter(isDone), showDate: true },
+                { title: T.secNotes, notes: notes.filter(function (n) { return passt(n.text); }) }
+            ] };
+        } else if (plantag && view === 'today') {
+            // Nur datierte Aufgaben haben für den gewählten Tag einen eigenen Haken.
+            var tasks = allTasks().filter(function (x) { return !isDone(x) && x.due === plantag; });
+            m = { title: T.dayLong[fromIso(plantag).getDay()], sub: fromIso(plantag).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }),
+                sections: tasks.length ? [{ title: T.vUpcoming, tasks: stable(tasks, sortOpen) }] : [],
+                empty: tasks.length ? null : [plan.free, plan.start] };
+        } else m = compute();
+        if (q || prio) {
+            m.sections = m.sections.filter(function (s) {
+                if (s.notes) return !prio && s.notes.length;
+                if (prio) s.tasks = s.tasks.filter(function (x) { return x.priority === prio; });
+                s.routines = 0;
+                s.fold = false;
+                return s.tasks.length;
+            });
+            m.empty = m.sections.length ? null : [plan.none, plan.retry];
+            m.progress = null;
+            m.log = false;
+        }
+        return m;
+    }
+
     function renderMain() {
-        var m = compute();
+        var m = auswahl();
+        wochenleiste();
+        $('tkFilter').hidden = view === 'notes' && !$('tkSearch').value.trim();
+        $('tkTools').hidden = !allTasks().length && !notes.length && !$('tkSearch').value && !$('tkFilter').value;
+        var ziel = $('tkTarget'), alt = ziel.value;
+        ziel.innerHTML = (listById('cat_inbox') ? '' : '<option value="cat_inbox">' + esc(T.inbox) + '</option>') +
+            cats.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('');
+        ziel.value = listById(alt) || alt === 'cat_inbox' ? alt : viewList || 'cat_inbox';
         $('tkTitle').textContent = m.title;
         $('tkSub').textContent = m.sub;
-        $('tkListCfg').hidden = view !== 'list';
-        $('tkAddBox').hidden = view === 'done';
+        $('tkListCfg').hidden = view !== 'list' || !!$('tkSearch').value.trim();
+        $('tkFolders').hidden = !cats.length;
         renderAddKind();
+        renderHints();
 
         var prog = $('tkProg');
         if (m.progress && m.progress.total) {
@@ -677,7 +752,18 @@
         var b = $('tkAddKind');
         b.setAttribute('aria-pressed', String(isNote));
         b.disabled = locked;
+        $('tkOptions').hidden = isNote;
         $('tkAdd').placeholder = isNote ? T.phNote : T.phTask;
+        $('tkAdd').setAttribute('aria-label', $('tkAdd').placeholder);
+        b.title = isNote ? T.phTask : T.phNote;
+        var action = isNote ? 'newnote' : 'newtask';
+        $('tkCaption').textContent = isNote ? (EN ? 'What would you like to remember?' : 'Was möchtest du festhalten?')
+            : (EN ? 'What needs doing?' : 'Was steht an?');
+        $('tkAddBox').querySelector('.tk-submit').textContent = document.querySelector('[data-a="' + action + '"] span').textContent;
+        document.querySelectorAll('#tkActions button').forEach(function (button) {
+            var active = button.dataset.a === 'newlist' ? !$('tkNewList').hidden : !$('tkAddBox').hidden && button.dataset.a === action;
+            button.setAttribute('aria-expanded', String(active));
+        });
     }
 
     function cssEsc(s) { return String(s).replace(/["\\]/g, '\\$&'); }
@@ -693,7 +779,7 @@
             var cls = !done && t.due < tt ? 'is-over' : !done && t.due === tt ? 'is-today' : '';
             if (s.showDate || cls || view === 'upcoming' && s.key === 'later') m.push(meta(cls, 'calendar', fmtRel(t.due)));
         }
-        if (c && view !== 'list' && !(view === 'all' && s.key === c.id)) m.push(meta('', '', c.name));
+        if (c && (view !== 'list' || $('tkSearch').value.trim()) && !(view === 'all' && s.key === c.id)) m.push(meta('', '', c.name));
         if (t.recurring && t.recurring !== 'none') m.push(meta('', 'repeat', T.recur[t.recurring] || t.recurring));
         if (t.days && t.days.length && !t.due) m.push(meta('', 'clock', daysText(t.days)));
         if (t.reminder) m.push(meta('', 'bell', t.reminder));
@@ -709,6 +795,8 @@
                 + '<span class="tk-row__name">' + esc(t.name) + '</span>'
                 + '<span class="tk-row__meta">' + m.join('') + '</span>'
             + '</div>'
+            + (!done && (!t.due || t.due <= tt) ? '<button type="button" class="tk-ib tk-move" data-a="tomorrow" data-id="' + esc(t.id) +
+                '" aria-label="' + esc(plan.move + ' · ' + t.name) + '" title="' + esc(plan.move) + '">' + svg('calendar') + '<span>' + T.tomorrow + '</span></button>' : '')
         + '</div>';
     }
 
@@ -749,7 +837,7 @@
 
 
     /* ─── Detail ───────────────────────────────────────────────────── */
-    var detailEl, fTask, fNote, fCat, nameTimer, noteTimer, memoTimer;
+    var detailEl, fTask, fNote, fCat;
 
     function openDetail(mode) {
         detailMode = mode;
@@ -764,7 +852,7 @@
         detailMode = null;
         detailEl.classList.remove('is-open');
         detailEl.setAttribute('aria-hidden', 'true');
-        if (!$('tkSide').classList.contains('is-open')) $('tkScrim').hidden = true;
+        $('tkScrim').hidden = true;
         if (wasRow) {
             var row = document.querySelector('.tk-row[data-id="' + cssEsc(sel) + '"]');
             if (row) row.focus();
@@ -799,6 +887,12 @@
     }
 
     function fillTask(t) {
+        if (fTask.dataset.task !== t.id) {
+            fTask.dataset.task = t.id;
+            $('tkFSubAdd').value = '';
+            fTask.querySelector('.tk-rhythmus').open = false;
+            detailEl.scrollTop = 0;
+        }
         var done = isDone(t);
         fTask.classList.toggle('is-done', done);
         fTask.dataset.prio = t.priority || '';
@@ -812,21 +906,53 @@
         $('tkFDue').value = t.due || '';
         document.querySelectorAll('#tkFPrio .tk-seg__btn').forEach(function (b) { b.setAttribute('aria-pressed', String((t.priority || '') === b.dataset.p)); });
         $('tkFRepeat').value = t.recurring || 'none';
+        zeigeRhythmus(t);
         document.querySelectorAll('#tkFDays .tk-chip').forEach(function (b) { b.setAttribute('aria-pressed', String((t.days || []).indexOf(parseInt(b.dataset.day, 10)) !== -1)); });
         $('tkFRemind').value = t.reminder || '';
         var nt = $('tkFNote');
         if (document.activeElement !== nt) nt.value = t.note || '';
-        $('tkFSubs').innerHTML = (t.subtasks || []).map(function (s, i) {
-            return '<div class="tk-subrow' + (s.done ? ' is-done' : '') + '">'
-                + '<button type="button" class="tk-check" data-a="subcheck" data-i="' + i + '" aria-pressed="' + !!s.done + '" aria-label="' + esc(T.doneLbl + s.name) + '">' + svg('check') + '</button>'
-                + '<span class="tk-sub__l">' + esc(s.name) + '</span>'
-                + '<button type="button" class="tk-ib tk-ib--sm tk-ib--danger tk-sub__x" data-a="subdel" data-i="' + i + '" aria-label="' + esc(T.del) + '">' + svg('x') + '</button>'
-            + '</div>';
-        }).join('');
+        zeigeUnteraufgaben(t);
         var m = [];
         if (t.createdAt) m.push(fill(T.created, { d: fmtRel(String(t.createdAt).slice(0, 10)) }));
         if (done && t.doneAt) m.push(fill(T.doneOn, { d: fmtRel(doneDay(t)) + (/T\d\d:\d\d/.test(t.doneAt) ? ', ' + String(t.doneAt).slice(11, 16) : '') }));
         $('tkFMeta').textContent = m.join(' · ');
+    }
+
+    function zeigeRhythmus(t) {
+        var repeat = $('tkFRepeat');
+        var text = repeat.selectedOptions[0]?.textContent || '';
+        if (t.days && t.days.length) text += ' · ' + daysText(t.days);
+        $('tkRhythmus').textContent = text;
+    }
+
+    function zeigeUnteraufgaben(t) {
+        var box = $('tkFSubs'), subs = t.subtasks || [];
+        var fokus = box.contains(document.activeElement) ? document.activeElement.dataset : null;
+        $('tkSubCount').textContent = subs.length ? subs.filter(function (s) { return s.done; }).length + ' / ' + subs.length : '';
+        box.innerHTML = subs.map(function (s, i) {
+            return '<div class="tk-subrow">'
+                + '<button type="button" class="tk-subtoggle" data-a="subcheck" data-i="' + i + '" aria-pressed="' + !!s.done + '">'
+                + '<span class="tk-submark">' + svg('check') + '</span><span class="tk-sub__l">' + esc(s.name) + '</span></button>'
+                + '<button type="button" class="tk-ib tk-ib--danger tk-sub__x" data-a="subdel" data-i="' + i + '" aria-label="' + esc(T.del + ' · ' + s.name) + '">' + svg('x') + '</button>'
+                + '</div>';
+        }).join('');
+        // Auch das verzögerte Neuzeichnen nach dem letzten Haken ersetzt die fokussierte Zeile.
+        if (fokus) {
+            var row = box.children[Math.min(Number(fokus.i), subs.length - 1)];
+            (row ? row.querySelector('.tk-subtoggle') : $('tkFSubAdd')).focus({ preventScroll: true });
+        }
+    }
+
+    function unteraufgabeAnlegen() {
+        var input = $('tkFSubAdd'), name = input.value.trim(), t = taskById(sel);
+        if (t && name) {
+            (t.subtasks = t.subtasks || []).push({ name: name, done: false });
+            input.value = '';
+            save();
+            zeigeUnteraufgaben(t);
+            renderMain();
+        }
+        input.focus();
     }
 
     function fillList(c) {
@@ -847,8 +973,6 @@
         el.style.height = el.scrollHeight + 'px';
     }
 
-    /* Aenderungen im Formular sofort schreiben. Name und Notiz gebremst,
-       damit die Liste nicht bei jedem Zeichen neu gezeichnet wird. */
     function writeTask(patch, quiet) {
         var t = taskById(sel);
         if (!t) return;
@@ -974,16 +1098,32 @@
         if (r.listMiss) r.hints.push({ cls: 'is-muted', icon: '', text: fill(T.noList, { n: r.listMiss }) });
         return r;
     }
+    function resetQuick() {
+        $('tkDate').value = view === 'today' ? plantag || todayIso() : view === 'upcoming' ? iso(addDays(today(), 1)) : '';
+        $('tkPriority').value = '';
+        $('tkTarget').value = viewList || 'cat_inbox';
+    }
+
     function renderHints() {
         var v = $('tkAdd').value.trim();
         var box = $('tkAddHints');
+        var r = parseQuick(v);
+        var ziel = r.list || listById($('tkTarget').value);
+        var p = r.prio || $('tkPriority').value || (ziel && ziel.defaultPriority);
+        var tag = r.due || $('tkDate').value;
+        $('tkDateLabel').innerHTML = svg('calendar') + '<span>' + esc(tag ? fmtRel(tag) : T.secNoDate) + '</span>';
+        $('tkPriorityLabel').innerHTML = svg('flag') + '<span>' + esc(T.prio[p] || $('tkPriority').options[0].text) + '</span>';
+        $('tkTargetLabel').innerHTML = svg('folder') + '<span>' + esc(ziel ? ziel.name : T.inbox) + '</span>';
+        $('tkDate').disabled = !!r.due;
+        $('tkPriority').disabled = !!r.prio;
+        $('tkTarget').disabled = !!r.list;
+        $('tkAddBox').querySelector('.tk-submit').disabled = !v;
         if (!v) { box.innerHTML = ''; return; }
         /* Notiz: keine Steuerwoerter, der ganze Text ist die Notiz. Der Chip
            sagt, was Enter jetzt tut — in der Ansicht Notizen sagt es schon
            der Platzhalter. */
         if (view === 'notes') { box.innerHTML = ''; return; }
         if (addKind === 'note') { box.innerHTML = '<span class="tk-hint">' + svg('stickyNote') + '<span>' + esc(T.hintNote) + '</span></span>'; return; }
-        var r = parseQuick(v);
         box.innerHTML = r.hints.map(function (h) {
             return '<span class="tk-hint' + (h.cls ? ' ' + h.cls : '') + '">' + (h.icon ? svg(h.icon) : '') + '<span>' + esc(h.text) + '</span></span>';
         }).join('');
@@ -996,8 +1136,10 @@
     function quickAdd(asNote) {
         var inp = $('tkAdd'), raw = inp.value.trim();
         if (!raw) return;
+        $('tkSearch').value = $('tkFilter').value = '';
         if (asNote || addKind === 'note' || view === 'notes') {
             inp.value = '';
+            if (view !== 'notes' && (view !== 'today' || plantag)) setView('notes');
             addKind = 'task';
             renderHints();
             addNote(raw);
@@ -1005,22 +1147,22 @@
         }
         var r = parseQuick(raw);
         var name = r.name || raw;
-        var c = r.list || (view === 'list' ? listById(viewList) : null) || ensureInbox();
-        var due = r.due;
-        if (!due && view === 'today') due = todayIso();
-        if (!due && view === 'upcoming') due = iso(addDays(today(), 1));
+        var c = r.list || listById($('tkTarget').value) || ensureInbox();
+        var due = r.due || $('tkDate').value;
         var t = {
             id: 'tk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
             name: name,
-            priority: r.prio || c.defaultPriority || '',
+            priority: r.prio || $('tkPriority').value || c.defaultPriority || '',
             days: [], due: due || '', recurring: 'none', reminder: '', note: '', subtasks: [],
             createdAt: new Date().toISOString()
         };
         c.tasks.push(t);
         inp.value = '';
+        resetQuick();
         renderHints();
-        if (typeof mwlEvent === 'function') mwlEvent('feature_genutzt', { feature: 'aufgaben', aktion: 'neu', datum: !!due, prio: !!r.prio, liste: !!r.list });
+        if (typeof mwlEvent === 'function') mwlEvent('feature_genutzt', { feature: 'aufgaben', aktion: 'neu', datum: !!due, prio: !!t.priority, liste: c.id !== 'cat_inbox' });
         commit();
+        if (!$('tkList').querySelector('[data-id="' + t.id + '"]')) toast(plan.saved + ' · ' + (due ? fmtRel(due) : c.name));
     }
 
 
@@ -1103,7 +1245,7 @@
                 c.tasks.forEach(function (t) { delete st[t.id]; });
                 cats.splice(cats.indexOf(c), 1);
                 if (detailMode === 'list') closeDetail();
-                view = 'today'; viewList = null; saveUi();
+                setView('today');
                 commit();
                 toast(T.listDeleted);
             });
@@ -1131,34 +1273,51 @@
     }
 
     function setView(v, listId) {
+        $('tkFolders').open = false;
+        $('tkAddBox').hidden = $('tkNewList').hidden = true;
         view = v; viewList = listId || null;
+        plantag = '';
+        $('tkSearch').value = $('tkFilter').value = '';
+        resetQuick();
         addKind = 'task';
-        if (detailMode === 'list') closeDetail();
+        if (detailMode) closeDetail();
+        sel = null;
         saveUi();
         render();
-        renderHints();
-        if (window.matchMedia('(max-width: 767px)').matches) closeSide();
-    }
-    function openSide() { $('tkSide').classList.add('is-open'); $('tkScrim').hidden = false; }
-    function closeSide() {
-        $('tkSide').classList.remove('is-open');
-        if (!detailEl.classList.contains('is-open') || !window.matchMedia('(max-width: 1099px)').matches) $('tkScrim').hidden = true;
     }
 
-    function newList() {
-        var box = $('tkNewList'), inp = $('tkNewListName');
-        box.hidden = false;
-        inp.value = '';
-        inp.focus();
+    function eingabeStarten(action) {
+        if (detailMode) closeDetail();
+        if (action === 'newtask' && (view === 'done' || view === 'notes')) setView('today');
+        $('tkFolders').open = false;
+        var liste = action === 'newlist';
+        $('tkNewList').hidden = !liste;
+        $('tkAddBox').hidden = liste;
+        addKind = action === 'newnote' ? 'note' : 'task';
+        renderAddKind();
+        renderHints();
+        $(liste ? 'tkNewListName' : 'tkAdd').focus();
+    }
+
+    function eingabeSchliessen() {
+        var aktiv = document.querySelector('#tkActions [aria-expanded="true"]');
+        if (!$('tkNewList').hidden) $('tkNewListName').value = '';
+        else { $('tkAdd').value = ''; resetQuick(); }
+        $('tkAddBox').hidden = $('tkNewList').hidden = true;
+        addKind = 'task';
+        renderAddKind();
+        renderHints();
+        if (aktiv) aktiv.focus({ preventScroll: true });
     }
     function createList() {
         var inp = $('tkNewListName'), name = inp.value.trim();
-        $('tkNewList').hidden = true;
-        if (!name) return;
+        if (!name) { inp.focus(); return; }
+        inp.value = '';
         var c = { id: 'cat_' + Date.now(), name: name, icon: 'folder', tasks: [], defaultPriority: '', days: [], autoReset: '' };
         cats.push(c);
         save();
         setView('list', c.id);
+        eingabeStarten('newtask');
     }
 
 
@@ -1243,7 +1402,7 @@
             if (!ok) return;
             cats = []; notes = []; history = {}; stats = { done: 0 }; st = {};
             streak = { streak: 0, lastDate: null, best: 0 };
-            sel = null; view = 'today'; viewList = null; saveUi();
+            sel = null; setView('today');
             if (detailMode) closeDetail();
             save(); render();
             toast(T.wiped);
@@ -1354,6 +1513,47 @@
         if (a !== 'menu' && !el.closest('#tkMenu')) toggleMenu(false);
 
         if (a === 'view')         setView(el.dataset.view, el.dataset.list);
+        else if (a === 'submit') { quickAdd(false); eingabeSchliessen(); }
+        else if (a === 'cancel') eingabeSchliessen();
+        else if (a === 'newtask' || a === 'newnote' || a === 'newlist') eingabeStarten(a);
+        else if (a === 'plantag') {
+            plantag = el.dataset.date === todayIso() ? '' : el.dataset.date;
+            $('tkSearch').value = $('tkFilter').value = '';
+            $('tkDate').value = plantag || todayIso();
+            if (detailMode) closeDetail();
+            sel = null;
+            renderMain();
+            $('tkWeek').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+        }
+        else if (a === 'tomorrow') {
+            var verschoben = taskById(el.dataset.id);
+            if (!verschoben || isDone(verschoben)) return;
+            var vorher = verschoben.due, morgen = iso(addDays(today(), 1));
+            verschoben.due = morgen;
+            if (sel === verschoben.id) { closeDetail(); sel = null; }
+            recordToday(); save(); render();
+            toast(plan.moved, function () {
+                var aufgabe = taskById(verschoben.id);
+                if (!aufgabe || aufgabe.due !== morgen) return;
+                aufgabe.due = vorher;
+                recordToday(); save(); render();
+            });
+        }
+        else if (a === 'duplicate') {
+            var original = taskById(sel);
+            if (!original) return;
+            var kopie = Object.assign({}, original, {
+                id: 'tk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+                name: (original.name + ' (' + plan.copy + ')').slice(0, 200),
+                createdAt: new Date().toISOString(),
+                subtasks: (original.subtasks || []).map(function (s) { return { name: s.name, done: false }; })
+            });
+            delete kopie.doneAt;
+            listOf(original).tasks.push(kopie);
+            sel = kopie.id;
+            commit();
+            $('tkFName').select();
+        }
         else if (a === 'check')   { e.stopPropagation(); toggle(el.dataset.id); }
         else if (a === 'open')    select(el.dataset.id, true);
         else if (a === 'fold')    { ui['fold_' + el.dataset.k] = el.getAttribute('aria-expanded') === 'true'; saveUi(); renderMain(); }
@@ -1365,13 +1565,22 @@
         else if (a === 'due')     { var v = el.dataset.due; writeTask({ due: v === 'today' ? todayIso() : v === 'tomorrow' ? iso(addDays(today(), 1)) : v === 'nextweek' ? iso(addDays(today(), 7)) : '' }); renderDetail(); }
         else if (a === 'prio')    { writeTask({ priority: el.dataset.p }); renderDetail(); }
         else if (a === 'fday')    { var t = taskById(sel); if (t) { var d = parseInt(el.dataset.day, 10), ds = (t.days || []).slice(); var i = ds.indexOf(d); i === -1 ? ds.push(d) : ds.splice(i, 1); writeTask({ days: ds }); renderDetail(); } }
-        else if (a === 'subcheck'){ var tt = taskById(sel); if (tt) { var s = tt.subtasks[parseInt(el.dataset.i, 10)]; s.done = !s.done; if (tt.subtasks.every(function (x) { return x.done; }) && !st[tt.id]) toggle(tt.id); else save(); renderDetail(); renderMain(); } }
-        else if (a === 'subdel')  { var t2 = taskById(sel); if (t2) { t2.subtasks.splice(parseInt(el.dataset.i, 10), 1); save(); renderDetail(); renderMain(); } }
+        else if (a === 'subadd') unteraufgabeAnlegen();
+        else if (a === 'subcheck' || a === 'subdel') {
+            var auftrag = taskById(sel), index = Number(el.dataset.i);
+            if (!auftrag || !auftrag.subtasks[index]) return;
+            var teil = auftrag.subtasks[index];
+            if (a === 'subdel') auftrag.subtasks.splice(index, 1);
+            else teil.done = !teil.done;
+            if (a === 'subcheck' && !isDone(auftrag) && auftrag.subtasks.every(function (x) { return x.done; })) toggle(auftrag.id);
+            else save();
+            zeigeUnteraufgaben(auftrag);
+            renderMain();
+        }
         else if (a === 'listcfg') { if (view === 'list') openDetail('list'); }
         else if (a === 'pickicon'){ writeList({ icon: el.dataset.ico }); renderDetail(); }
         else if (a === 'cday')    { var c = listById(viewList); if (c) { var dd = parseInt(el.dataset.day, 10), cs = (c.days || []).slice(); var j = cs.indexOf(dd); j === -1 ? cs.push(dd) : cs.splice(j, 1); writeList({ days: cs }); renderDetail(); } }
-        else if (a === 'newlist') newList();
-        else if (a === 'side')    { $('tkSide').classList.contains('is-open') ? closeSide() : openSide(); }
+        else if (a === 'createlist') createList();
         else if (a === 'menu')    toggleMenu();
         else if (a === 'theme')   flipTheme();
         else if (a === 'export')  { toggleMenu(false); exportAll(); }
@@ -1380,24 +1589,35 @@
         else if (a === 'wipe')    { toggleMenu(false); wipe(); }
     });
 
-    $('tkScrim').addEventListener('click', function () { closeSide(); if (detailMode) closeDetail(); $('tkScrim').hidden = true; });
+    $('tkScrim').addEventListener('click', closeDetail);
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('#tkFolders')) $('tkFolders').open = false;
+    });
 
     document.addEventListener('input', function (e) {
         var id = e.target.id;
         if (id === 'tkAdd') renderHints();
-        else if (id === 'tkFName') { autosize(e.target); clearTimeout(nameTimer); nameTimer = setTimeout(function () { writeTask({ name: $('tkFName').value.trim() || taskById(sel).name }); }, 250); }
-        else if (id === 'tkFNote') { clearTimeout(noteTimer); noteTimer = setTimeout(function () { writeTask({ note: $('tkFNote').value.trim() }); }, 250); }
-        else if (id === 'tkFNoteText') { autosize(e.target); clearTimeout(memoTimer); memoTimer = setTimeout(function () { var n = noteById(sel); if (n) writeNote({ text: $('tkFNoteText').value.trim() || n.text }); }, 250); }
+        else if (id === 'tkSearch') {
+            if (view === 'notes' && !e.target.value.trim()) $('tkFilter').value = '';
+            if (!detailMode) sel = null;
+            renderMain();
+        }
+        // Beim sofortigen Duplizieren oder Zeilenwechsel muss der letzte Tastendruck schon zum Original gehören.
+        else if (id === 'tkFName') { autosize(e.target); if (e.target.value.trim()) writeTask({ name: e.target.value.trim() }); }
+        else if (id === 'tkFNote') writeTask({ note: e.target.value.trim() });
+        else if (id === 'tkFNoteText') { autosize(e.target); if (e.target.value.trim()) writeNote({ text: e.target.value.trim() }); }
         else if (id === 'tkFCatName') { var v = e.target.value.trim(); if (v) writeList({ name: v }); }
     });
     document.addEventListener('change', function (e) {
         var id = e.target.id;
-        if (id === 'tkFList') {
+        if (id === 'tkFilter') { if (!detailMode) sel = null; renderMain(); }
+        else if (id === 'tkTarget' || id === 'tkPriority' || id === 'tkDate') renderHints();
+        else if (id === 'tkFList') {
             var t = taskById(sel), from = listOf(t), to = listById(e.target.value);
             if (t && from && to && from !== to) { from.tasks.splice(from.tasks.indexOf(t), 1); to.tasks.push(t); save(); renderSide(); renderMain(); }
         }
         else if (id === 'tkFDue')    writeTask({ due: e.target.value });
-        else if (id === 'tkFRepeat') writeTask({ recurring: e.target.value });
+        else if (id === 'tkFRepeat') { writeTask({ recurring: e.target.value }); zeigeRhythmus(taskById(sel)); }
         else if (id === 'tkFRemind') { writeTask({ reminder: e.target.value }); if (e.target.value) { startReminders(); askNotify(); } }
         else if (id === 'tkFCatPrio')  writeList({ defaultPriority: e.target.value });
         else if (id === 'tkFCatReset') writeList({ autoReset: e.target.value });
@@ -1409,34 +1629,33 @@
 
         if (id === 'tkAdd') {
             if (e.key === 'Enter') { e.preventDefault(); quickAdd(e.shiftKey); }
-            else if (e.key === 'Escape') { tgt.value = ''; addKind = 'task'; renderAddKind(); renderHints(); tgt.blur(); }
+            else if (e.key === 'Escape') eingabeSchliessen();
             return;
         }
         if (id === 'tkNewListName') {
             if (e.key === 'Enter') { e.preventDefault(); createList(); }
-            else if (e.key === 'Escape') { $('tkNewList').hidden = true; }
+            else if (e.key === 'Escape') eingabeSchliessen();
             return;
         }
         if (id === 'tkFSubAdd') {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                var name = tgt.value.trim(), t = taskById(sel);
-                if (name && t) { (t.subtasks = t.subtasks || []).push({ name: name, done: false }); tgt.value = ''; save(); renderDetail(); renderMain(); tgt.focus(); }
-            }
+            if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); unteraufgabeAnlegen(); }
             return;
         }
         if (id === 'tkFName' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); tgt.blur(); return; }
         if (e.key === 'Escape') {
+            if ($('tkFolders').open) { $('tkFolders').open = false; $('tkFolders').querySelector('summary').focus(); return; }
             if (!$('tkMenu').hidden) { toggleMenu(false); return; }
             if (typing) { tgt.blur(); return; }
             if (detailMode) { closeDetail(); return; }
-            if ($('tkSide').classList.contains('is-open')) { closeSide(); return; }
+            if (!$('tkAddBox').hidden || !$('tkNewList').hidden) { eingabeSchliessen(); return; }
             if (sel) { sel = null; renderMain(); }
             return;
         }
         if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (tgt.closest && tgt.closest('button, summary') && (e.key === 'Enter' || e.key === ' ')) return;
+        if (e.key === '/' && !$('tkTools').hidden) { e.preventDefault(); $('tkSearch').focus(); return; }
 
-        if (e.key === 'n' || e.key === 'N') { e.preventDefault(); $('tkAdd').focus(); }
+        if (e.key === 'n' || e.key === 'N') { e.preventDefault(); eingabeStarten('newtask'); }
         else if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); }
         else if (e.key === 'ArrowUp') { e.preventDefault(); moveSel(-1); }
         else if ((e.key === ' ' || e.key === 'x') && sel) { e.preventDefault(); toggle(sel); }
@@ -1449,7 +1668,6 @@
         var row = e.target.classList && e.target.classList.contains('tk-row') ? e.target : null;
         if (row && row.dataset.id !== sel) select(row.dataset.id, false);
     });
-    $('tkNewListName').addEventListener('blur', function () { if (!this.value.trim()) $('tkNewList').hidden = true; });
 
 
     /* ─── Theme ────────────────────────────────────────────────────── */
@@ -1465,10 +1683,16 @@
 
     /* ─── Start ────────────────────────────────────────────────────── */
     detailEl = $('tkDetail'); fTask = $('tkFTask'); fNote = $('tkFNoteForm'); fCat = $('tkFCat');
+    // Diese Bereiche erzeugt das zweisprachige Skript. Die Laufzeitübersetzung würde
+    // sonst auch eigene Namen wie „Berufsschule“ in „Vocational school“ ändern.
+    ['tkLists', 'tkList', 'tkTitle', 'tkFList', 'tkFSubs', 'tkTarget', 'tkTargetLabel', 'tkAddHints'].forEach(function (id) {
+        $(id).setAttribute('translate', 'no');
+    });
     initTheme();
     load();
     if (ui.view && ui.view !== 'list') view = ui.view;
     if (ui.view === 'list' && listById(ui.list)) { view = 'list'; viewList = ui.list; }
+    resetQuick();
     autoReset();
     rollRecurring();
     bumpStreak();
@@ -1487,6 +1711,8 @@
     setInterval(function () {
         if (todayIso() === bootDay) return;
         bootDay = todayIso();
+        if (plantag <= bootDay) plantag = '';
+        if (!$('tkAdd').value) resetQuick();
         autoReset(); rollRecurring(); save(); render();
     }, 60000);
 })();

@@ -23,7 +23,7 @@
          'Inter' und sah damit als einzige fremd gegen den Rest aus. -->
     <link rel="stylesheet" href="/Assets/fonts/jetbrains-mono-plus-jakarta-sans-1098d261.css?v=00444d2f66">
 
-    <link rel="stylesheet" href="/Assets/css/aufgaben.css?v=24ef09a3ca">
+    <link rel="stylesheet" href="/Assets/css/aufgaben.css?v=69c6b21e0c">
     <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
 
@@ -32,12 +32,10 @@
            im Profil ein eigener Akzent, zieht ihn der Sync unten nach.
            🔴 Nie wieder ein festes #a855f7 wie in der alten Fassung — dann
            ignoriert die Seite die gewaehlte Akzentfarbe.
-           Die drei Flaechen (--bg-deep, --bg-side, --bg-panel) sind bewusst
-           deckend: Sidebar und Detailspalte liegen ueber scrollendem Inhalt,
+           Menüs und Detailspalte liegen über scrollendem Inhalt,
            ein Alpha-Token wuerde ihn durchscheinen lassen (CLAUDE.md). */
         :root {
             --bg-deep: #030305;
-            --bg-side: #0a0a0d;
             --bg-panel: #0d0d11;
             --bg-input: #101015;
             --primary: #5578a8;
@@ -63,7 +61,6 @@
 
         [data-theme="light"] {
             --bg-deep: #f4f6fa;
-            --bg-side: #ffffff;
             --bg-panel: #ffffff;
             --bg-input: #ffffff;
             --text-main: #071023;
@@ -108,20 +105,13 @@
 
 <div class="tk" id="tk">
 
-    <!-- ═══ Sidebar: Ansichten und Listen ═════════════════════════════
-         Am Handy eine Schublade (Knopf im Kopf), sonst feste Spalte. -->
-    <aside class="tk-side" id="tkSide" aria-label="Ansichten und Listen">
-        <div class="tk-side__top">
+    <div class="tk-scrim" id="tkScrim" hidden></div>
+    <main class="tk-main" id="tkMain">
+        <div class="tk-top" id="tkTop">
             <a href="/" class="tk-back">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
                 <span>Zur App</span>
             </a>
-            <button type="button" class="tk-ib" data-a="theme" aria-label="Hell oder dunkel umschalten">
-                <svg class="tk-i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-                <svg class="tk-i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-            </button>
-        </div>
-
         <nav class="tk-nav" aria-label="Ansichten">
             <button type="button" class="tk-nav__it is-on" data-a="view" data-view="today" aria-current="page">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -143,33 +133,22 @@
                 <span>Erledigt</span>
                 <b class="tk-nav__n" id="tkNDone"></b>
             </button>
-            <!-- Notizen sind kein fuenfter Aufgaben-Zustand, sondern eine
-                 zweite Sorte Eintrag: ohne Haken, ohne Datum, ohne Zaehlung.
-                 Der Abstand davor sagt genau das. -->
-            <button type="button" class="tk-nav__it tk-nav__it--apart" data-a="view" data-view="notes">
+            <button type="button" class="tk-nav__it" data-a="view" data-view="notes">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V9Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/></svg>
                 <span>Notizen</span>
                 <b class="tk-nav__n" id="tkNNotes"></b>
             </button>
         </nav>
-
-        <div class="tk-side__h">
-            <span>Listen</span>
-            <button type="button" class="tk-ib tk-ib--sm" data-a="newlist" aria-label="Neue Liste anlegen">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-            </button>
-        </div>
-        <nav class="tk-lists" id="tkLists" aria-label="Listen"></nav>
-        <div class="tk-newlist" id="tkNewList" hidden>
-            <input type="text" id="tkNewListName" autocomplete="off" maxlength="40" placeholder="Name der Liste" aria-label="Name der neuen Liste">
-        </div>
-
-        <div class="tk-side__foot">
+        <div class="tk-account">
             <div class="tk-streak" id="tkStreakBox" title="Tage in Folge, an denen alles Geplante erledigt war">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
                 <b id="tkStreak">0</b>
                 <small>Tage in Folge</small>
             </div>
+            <button type="button" class="tk-ib" data-a="theme" aria-label="Hell oder dunkel umschalten">
+                <svg class="tk-i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                <svg class="tk-i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
             <button type="button" class="tk-ib" data-a="menu" aria-label="Daten und Tastenkürzel" aria-haspopup="menu" aria-expanded="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
             </button>
@@ -202,15 +181,32 @@
                 <p class="tk-menu__note">Alles liegt in diesem Browser, nichts auf einem Server.</p>
             </div>
         </div>
-    </aside>
-    <div class="tk-scrim" id="tkScrim" hidden></div>
-
-    <!-- ═══ Liste ═════════════════════════════════════════════════════ -->
-    <main class="tk-main" id="tkMain">
+        </div>
         <header class="tk-head">
-            <button type="button" class="tk-ib tk-burger" data-a="side" aria-label="Listen anzeigen">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-            </button>
+            <svg class="tk-land" aria-hidden="true" viewBox="0 0 820 180" preserveAspectRatio="xMaxYMid slice">
+                <defs>
+                    <linearGradient id="himmel" x2="0" y2="1">
+                        <stop stop-color="var(--primary)"/>
+                        <stop offset="1" stop-color="var(--tk-licht)"/>
+                    </linearGradient>
+                    <path id="tanne" d="M0 0l-6 15 3-1-6 13 4-1-7 13h24L5 26l4 1-6-13 3 1Z"/>
+                    <g id="wald"><use href="#tanne" y="12"/><use href="#tanne" x="14"/><use href="#tanne" x="27" y="9"/><use href="#tanne" x="39" y="17"/></g>
+                </defs>
+                <path fill="url(#himmel)" d="M0 0h820v180H0z"/>
+                <circle cx="640" cy="73" r="52" fill="var(--tk-licht)" opacity=".18"/>
+                <circle cx="640" cy="73" r="37" fill="var(--tk-licht)"/>
+                <path fill="var(--tk-licht)" opacity=".5" d="M488 52h86l-41-3-15-6-9 5ZM665 63h95l-32-3-17-7-13 6Z"/>
+                <path fill="var(--primary)" opacity=".7" d="M0 125L377 98 451 63 480 74 544 41 603 88 630 79 705 102 784 45 820 57V180H0Z"/>
+                <path fill="var(--tk-licht)" opacity=".65" d="M507 60l37-19 31 25-26-12-9 6-4-7-22 11Z"/>
+                <path fill="var(--tk-berg)" d="M0 87L340 110 428 83 517 116 565 103 636 123 718 82 747 91 820 42V180H0Z"/>
+                <path fill="var(--tk-licht)" opacity=".7" d="M550 124h162l-19 9-74 4 54 7-68 23-45-24 47-7Z"/>
+                <g fill="var(--tk-nacht)">
+                    <path d="M0 180V97Q304 61 529 128L653 156 737 123 820 115V180Z"/>
+                    <use href="#wald" x="461" y="92"/><use href="#wald" x="496" y="107"/>
+                    <use href="#wald" x="728" y="85"/><use href="#wald" transform="translate(769 58) scale(1.7)"/>
+                    <use href="#wald" transform="translate(397 52) scale(1.6)"/>
+                </g>
+            </svg>
             <div class="tk-head__id">
                 <h1 class="tk-title" id="tkTitle">Heute</h1>
                 <p class="tk-sub" id="tkSub"></p>
@@ -221,6 +217,54 @@
                 </button>
             </div>
         </header>
+        <div class="tk-actions" id="tkActions">
+            <button type="button" class="tk-action tk-primary" data-a="newtask" aria-controls="tkAddBox" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>Aufgabe erstellen</span>
+            </button>
+            <button type="button" class="tk-action" data-a="newlist" aria-controls="tkNewList" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>Liste erstellen</span>
+            </button>
+            <button type="button" class="tk-action" data-a="newnote" aria-controls="tkAddBox" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>Notiz erstellen</span>
+            </button>
+            <details class="tk-folders" id="tkFolders">
+                <summary class="tk-action"><span>Meine Listen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <nav class="tk-lists" id="tkLists" aria-label="Listen"></nav>
+            </details>
+        </div>
+        <div class="tk-newlist" id="tkNewList" hidden>
+            <label for="tkNewListName">Neue Liste</label>
+            <input type="text" id="tkNewListName" autocomplete="off" maxlength="40" placeholder="Name der Liste" aria-label="Name der neuen Liste">
+            <button type="button" class="tk-action" data-a="cancel">Abbrechen</button>
+            <button type="button" class="tk-action tk-primary" data-a="createlist">Liste anlegen</button>
+        </div>
+        <div class="tk-add" id="tkAddBox" hidden>
+            <label class="tk-caption" id="tkCaption" for="tkAdd"></label>
+            <div class="tk-add__row">
+                <button type="button" class="tk-add__kind" id="tkAddKind" data-a="addkind" aria-pressed="false" aria-label="Als Notiz statt als Aufgabe speichern" title="Notiz statt Aufgabe">
+                    <svg class="tk-add__kind-task" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    <svg class="tk-add__kind-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V9Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/></svg>
+                </button>
+                <input type="text" id="tkAdd" autocomplete="off" enterkeyhint="done" placeholder="Aufgabe hinzufügen" aria-label="Neue Aufgabe">
+            </div>
+            <div class="tk-options" id="tkOptions">
+                <label class="tk-pick"><span id="tkDateLabel"></span><input id="tkDate" type="date" aria-label="Fälligkeitsdatum"></label>
+                <label class="tk-pick"><span id="tkPriorityLabel"></span><select id="tkPriority" aria-label="Priorität">
+                    <option value="">Priorität</option>
+                    <option value="high">Hoch</option>
+                    <option value="medium">Mittel</option>
+                    <option value="low">Niedrig</option>
+                </select></label>
+                <label class="tk-pick"><span id="tkTargetLabel"></span><select id="tkTarget" aria-label="Zielliste"></select></label>
+            </div>
+            <div class="tk-add__hints" id="tkAddHints" aria-live="polite"></div>
+            <div class="tk-save">
+                <button type="button" class="tk-action" data-a="cancel">Abbrechen</button>
+                <button type="button" class="tk-action tk-primary tk-submit" data-a="submit">Hinzufügen</button>
+            </div>
+        </div>
+
+        <nav class="tk-week" id="tkWeek" aria-label="Die nächsten sieben Tage"></nav>
 
         <!-- Fortschritt des Tages. Nur Heute und Listen tragen ihn; Geplant
              und Erledigt haben keinen Nenner, dort ist er ausgeblendet. -->
@@ -229,23 +273,17 @@
             <span class="tk-prog__txt"><b id="tkProgDone">0</b><small id="tkProgOf">von</small><b id="tkProgTotal">0</b><small>erledigt</small></span>
         </div>
 
-        <!-- Schnelleingabe. Das eine Element, das die Seite ausmacht:
-             tippen, Enter, fertig. „morgen", „!!", „#Liste" werden beim
-             Tippen erkannt und als Chips gezeigt, bevor man Enter drueckt.
-             Der Knopf links schaltet fuer EINEN Eintrag auf Notiz um (in der
-             Ansicht Notizen ist er festgestellt); Shift+Enter tut dasselbe.
-             Ein Knopf innerhalb des Labels reicht den Klick NICHT an das
-             Eingabefeld weiter — deshalb darf er hier drinstehen. -->
-        <div class="tk-add" id="tkAddBox">
-            <label class="tk-add__row" for="tkAdd">
-                <button type="button" class="tk-add__kind" id="tkAddKind" data-a="addkind" aria-pressed="false" aria-label="Als Notiz statt als Aufgabe speichern" title="Notiz statt Aufgabe">
-                    <svg class="tk-add__kind-task" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                    <svg class="tk-add__kind-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V9Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/></svg>
-                </button>
-                <input type="text" id="tkAdd" autocomplete="off" enterkeyhint="done" placeholder="Aufgabe hinzufügen" aria-label="Neue Aufgabe">
-                <kbd class="tk-add__key">N</kbd>
+        <div class="tk-tools" id="tkTools">
+            <label class="tk-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="tkSearch" placeholder="Alles durchsuchen" aria-label="Aufgaben und Notizen durchsuchen" autocomplete="off">
             </label>
-            <div class="tk-add__hints" id="tkAddHints" aria-live="polite"></div>
+            <select id="tkFilter" aria-label="Aufgaben filtern">
+                <option value="">Alle Prioritäten</option>
+                <option value="high">Hoch</option>
+                <option value="medium">Mittel</option>
+                <option value="low">Niedrig</option>
+            </select>
         </div>
 
         <!-- Leerzustand VOR der Liste: unter Heute kann „Frei fuer heute"
@@ -289,21 +327,23 @@
                 </button>
                 <textarea class="tk-fname" id="tkFName" rows="1" maxlength="200" aria-label="Name der Aufgabe"></textarea>
             </div>
+            <div class="tk-checklist">
+                <div class="tk-subtitle">
+                    <span id="tkFSubsL">Unteraufgaben</span>
+                    <span id="tkSubCount" aria-live="polite"></span>
+                </div>
+                <div class="tk-subs" id="tkFSubs" role="group" aria-labelledby="tkFSubsL"></div>
+                <div class="tk-subadd">
+                    <input type="text" id="tkFSubAdd" autocomplete="off" maxlength="120" placeholder="Unteraufgabe hinzufügen" aria-label="Neue Unteraufgabe">
+                    <button type="button" class="tk-ib" data-a="subadd" aria-label="Unteraufgabe hinzufügen">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+                    </button>
+                </div>
+            </div>
 
             <div class="tk-fld">
                 <label class="tk-fld__l" for="tkFList">Liste</label>
                 <select class="tk-in" id="tkFList"></select>
-            </div>
-
-            <div class="tk-fld">
-                <label class="tk-fld__l" for="tkFDue">Fällig</label>
-                <input class="tk-in" type="date" id="tkFDue">
-                <div class="tk-quick">
-                    <button type="button" class="tk-chip" data-a="due" data-due="today">Heute</button>
-                    <button type="button" class="tk-chip" data-a="due" data-due="tomorrow">Morgen</button>
-                    <button type="button" class="tk-chip" data-a="due" data-due="nextweek">Nächste Woche</button>
-                    <button type="button" class="tk-chip" data-a="due" data-due="">Kein Datum</button>
-                </div>
             </div>
 
             <div class="tk-fld">
@@ -316,50 +356,60 @@
                 </div>
             </div>
 
-            <div class="tk-fld">
-                <label class="tk-fld__l" for="tkFRepeat">Wiederholen</label>
-                <select class="tk-in" id="tkFRepeat">
-                    <option value="none">Nie</option>
-                    <option value="daily">Täglich</option>
-                    <option value="weekdays">Montag bis Freitag</option>
-                    <option value="weekly">Wöchentlich</option>
-                    <option value="monthly">Monatlich</option>
-                </select>
-                <p class="tk-fld__hint">Eine wiederholte Aufgabe steht am nächsten Tag, in der nächsten Woche oder im nächsten Monat wieder offen da.</p>
-            </div>
-
-            <div class="tk-fld">
-                <span class="tk-fld__l" id="tkFDaysL">Nur an diesen Tagen</span>
-                <div class="tk-days" id="tkFDays" role="group" aria-labelledby="tkFDaysL">
-                    <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="1" aria-pressed="false">Mo</button>
-                    <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="2" aria-pressed="false">Di</button>
-                    <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="3" aria-pressed="false">Mi</button>
-                    <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="4" aria-pressed="false">Do</button>
-                    <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="5" aria-pressed="false">Fr</button>
-                    <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="6" aria-pressed="false">Sa</button>
-                    <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="0" aria-pressed="false">So</button>
+            <div class="tk-termin">
+                <div class="tk-fld">
+                    <label class="tk-fld__l" for="tkFDue">Fällig</label>
+                    <input class="tk-in" type="date" id="tkFDue">
                 </div>
-                <p class="tk-fld__hint">Ohne Auswahl gilt jeden Tag. Eine Aufgabe ohne Datum erscheint unter Heute nur an ihren Tagen.</p>
+                <div class="tk-fld">
+                    <label class="tk-fld__l" for="tkFRemind">Erinnerung</label>
+                    <input class="tk-in" type="time" id="tkFRemind">
+                </div>
+                <div class="tk-quick">
+                    <button type="button" class="tk-chip" data-a="due" data-due="today">Heute</button>
+                    <button type="button" class="tk-chip" data-a="due" data-due="tomorrow">Morgen</button>
+                    <button type="button" class="tk-chip" data-a="due" data-due="nextweek">Nächste Woche</button>
+                    <button type="button" class="tk-chip" data-a="due" data-due="">Kein Datum</button>
+                </div>
             </div>
 
-            <div class="tk-fld">
-                <label class="tk-fld__l" for="tkFRemind">Erinnerung</label>
-                <input class="tk-in" type="time" id="tkFRemind">
-            </div>
+            <details class="tk-rhythmus">
+                <summary>
+                    <span>Wiederholung &amp; Wochentage</span>
+                    <span id="tkRhythmus"></span>
+                </summary>
+                <div class="tk-fld">
+                    <label class="tk-fld__l" for="tkFRepeat">Wiederholen</label>
+                    <select class="tk-in" id="tkFRepeat">
+                        <option value="none">Nie</option>
+                        <option value="daily">Täglich</option>
+                        <option value="weekdays">Montag bis Freitag</option>
+                        <option value="weekly">Wöchentlich</option>
+                        <option value="monthly">Monatlich</option>
+                    </select>
+                    <p class="tk-fld__hint">Eine wiederholte Aufgabe steht am nächsten Tag, in der nächsten Woche oder im nächsten Monat wieder offen da.</p>
+                </div>
+                <div class="tk-fld">
+                    <span class="tk-fld__l" id="tkFDaysL">Nur an diesen Tagen</span>
+                    <div class="tk-days" id="tkFDays" role="group" aria-labelledby="tkFDaysL">
+                        <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="1" aria-pressed="false">Mo</button>
+                        <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="2" aria-pressed="false">Di</button>
+                        <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="3" aria-pressed="false">Mi</button>
+                        <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="4" aria-pressed="false">Do</button>
+                        <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="5" aria-pressed="false">Fr</button>
+                        <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="6" aria-pressed="false">Sa</button>
+                        <button type="button" class="tk-chip tk-chip--day" data-a="fday" data-day="0" aria-pressed="false">So</button>
+                    </div>
+                    <p class="tk-fld__hint">Ohne Auswahl gilt jeden Tag. Eine Aufgabe ohne Datum erscheint unter Heute nur an ihren Tagen.</p>
+                </div>
+            </details>
 
             <div class="tk-fld">
                 <label class="tk-fld__l" for="tkFNote">Notiz</label>
                 <textarea class="tk-in tk-in--area" id="tkFNote" rows="3" placeholder="Optional"></textarea>
             </div>
 
-            <div class="tk-fld">
-                <span class="tk-fld__l" id="tkFSubsL">Unteraufgaben</span>
-                <div class="tk-subs" id="tkFSubs" role="group" aria-labelledby="tkFSubsL"></div>
-                <label class="tk-subadd" for="tkFSubAdd">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                    <input type="text" id="tkFSubAdd" autocomplete="off" maxlength="120" placeholder="Unteraufgabe hinzufügen" aria-label="Neue Unteraufgabe">
-                </label>
-            </div>
+            <button type="button" class="tk-chip" data-a="duplicate">Aufgabe duplizieren</button>
 
             <p class="tk-form__meta" id="tkFMeta"></p>
         </form>
@@ -471,7 +521,7 @@ fetch('/pages/footer/footer.html')
     .catch(function () {});
 </script>
 
-<script src="/Assets/js/aufgaben.js?v=90a12b5cf1"></script>
+<script src="/Assets/js/aufgaben.js?v=1cb2f24032"></script>
 <script defer src="/Assets/js/speicher-aufraeumen.js?v=6065df49bf"></script>
 
 <!-- Cloudflare Web Analytics (lazy + skip Localhost) -->

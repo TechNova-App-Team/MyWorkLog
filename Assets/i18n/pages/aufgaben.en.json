@@ -1,16 +1,13 @@
 {
-  "tkSide": {
+  "tkTop": {
     "zur_app": "Open the app",
     "heute": "Today",
     "geplant": "Upcoming",
     "alle": "All",
     "erledigt": "Done",
     "notizen": "Notes",
-    "listen": "Lists",
-    "ansichten_und_listen": "Views and lists",
-    "hell_oder_dunkel_umschalten": "Switch between light and dark",
     "ansichten": "Views",
-    "neue_liste_anlegen": "Create a new list",
+    "hell_oder_dunkel_umschalten": "Switch between light and dark",
     "daten_und_tastenkuerzel": "Data and keyboard shortcuts"
   },
   "tkStreakBox": {
@@ -38,11 +35,42 @@
   "tkTitle": {
     "heute": "Today"
   },
+  "tkActions": {
+    "aufgabe_erstellen": "Create task",
+    "liste_erstellen": "Create list",
+    "notiz_erstellen": "Create note"
+  },
+  "tkFolders": {
+    "meine_listen": "My lists"
+  },
+  "tkNewList": {
+    "neue_liste": "New list",
+    "abbrechen": "Cancel",
+    "liste_anlegen": "Create list"
+  },
+  "tkPriority": {
+    "prioritaet": "Priority",
+    "hoch": "High",
+    "mittel": "Medium",
+    "niedrig": "Low",
+    "prioritaet_2": "Priority"
+  },
+  "tkAddBox": {
+    "abbrechen": "Cancel",
+    "hinzufuegen": "Add"
+  },
   "tkProgOf": {
     "von": "of"
   },
   "tkProg": {
     "erledigt": "done"
+  },
+  "tkFilter": {
+    "alle_prioritaeten": "All priorities",
+    "hoch": "High",
+    "mittel": "Medium",
+    "niedrig": "Low",
+    "aufgaben_filtern": "Filter tasks"
   },
   "tkDetailKind": {
     "liste": "List"
@@ -52,18 +80,24 @@
     "notiz": "Note",
     "art_des_eintrags": "Kind of entry"
   },
+  "tkFSubsL": {
+    "unteraufgaben": "Subtasks"
+  },
   "tkFTask": {
     "liste": "List",
     "faellig": "Due",
+    "erinnerung": "Reminder",
     "heute": "Today",
     "morgen": "Tomorrow",
     "naechste_woche": "Next week",
     "kein_datum": "No date",
+    "wiederholung_wochentage": "Repeat & weekdays",
     "wiederholen": "Repeat",
     "eine_wiederholte_aufgabe_steht_am": "A repeated task is open again the next day, the next week or the next month.",
     "ohne_auswahl_gilt_jeden_tag": "No selection means every day. A task without a date shows up under Today only on its days.",
-    "erinnerung": "Reminder",
-    "notiz": "Note"
+    "notiz": "Note",
+    "aufgabe_duplizieren": "Duplicate task",
+    "unteraufgabe_hinzufuegen": "Add a subtask"
   },
   "tkFPrioL": {
     "prioritaet": "Priority"
@@ -92,9 +126,6 @@
     "fr": "Fri",
     "sa": "Sat",
     "so": "Sun"
-  },
-  "tkFSubsL": {
-    "unteraufgaben": "Subtasks"
   },
   "tkFNoteForm": {
     "steht_jeden_tag_unter_heute": "Shows under Today every day, with no checkbox, no date and no count."
@@ -141,12 +172,16 @@
     "aufgabe_hinzufuegen": "Add a task",
     "neue_aufgabe": "New task"
   },
-  "tkFNote": {
-    "optional": "Optional"
+  "tkSearch": {
+    "alles_durchsuchen": "Search everything",
+    "aufgaben_und_notizen_durchsuchen": "Search tasks and notes"
   },
   "tkFSubAdd": {
     "unteraufgabe_hinzufuegen": "Add a subtask",
     "neue_unteraufgabe": "New subtask"
+  },
+  "tkFNote": {
+    "optional": "Optional"
   },
   "tkFNoteText": {
     "was_du_im_blick_behalten": "What you want to keep in view",
@@ -156,14 +191,20 @@
     "notiz_statt_aufgabe": "Note instead of task",
     "als_notiz_statt_als_aufgabe": "Save as a note instead of a task"
   },
+  "tkListCfg": {
+    "liste_bearbeiten": "Edit list"
+  },
   "tkLists": {
     "listen": "Lists"
   },
-  "tkMain": {
-    "listen_anzeigen": "Show lists"
+  "tkDate": {
+    "faelligkeitsdatum": "Due date"
   },
-  "tkListCfg": {
-    "liste_bearbeiten": "Edit list"
+  "tkTarget": {
+    "zielliste": "Destination list"
+  },
+  "tkWeek": {
+    "die_naechsten_sieben_tage": "Next seven days"
   },
   "tkList": {
     "aufgaben_und_notizen": "Tasks and notes"

@@ -109,7 +109,7 @@ console.log('\n1 · Heute zaehlt ueberfaellig + heute + heute erledigt');
     ok('Liste des anderen Tages steht NICHT unter Heute', !r.includes('school'));
     ok('Abschnitte: Ueberfaellig, Heute, Heute erledigt', /Überfällig/.test(secs(w)[0]) && /Heute erledigt/.test(secs(w)[2]), secs(w).join(' | '));
     ok('Fortschritt 1 von 4', q(w, '#tkProgDone').textContent === '1' && q(w, '#tkProgTotal').textContent === '4');
-    ok('Sidebar: Heute 3, Geplant 1, Alle 5, Erledigt 1',
+    ok('Reiter zeigen Heute 3, Geplant 1, Alle 5, Erledigt 1',
         q(w, '#tkNToday').textContent === '3' && q(w, '#tkNUpcoming').textContent === '1' && q(w, '#tkNAll').textContent === '5' && q(w, '#tkNDone').textContent === '1',
         [q(w, '#tkNToday').textContent, q(w, '#tkNUpcoming').textContent, q(w, '#tkNAll').textContent, q(w, '#tkNDone').textContent].join('/'));
     ok('ueberfaellige Zeile traegt das rote Datum', !!q(w, '.tk-row[data-id="over"] .tk-meta.is-over'));
@@ -129,7 +129,8 @@ console.log('\n2 · Geplant kennt keinen Erledigt-Zustand fuer fremde Tage');
     const s = secs(w);
     ok('Routinen erscheinen als Zahl im Abschnittskopf', s.some(x => /Routine/.test(x)), s.join(' | '));
     ok('kein Fortschrittsbalken ohne Nenner', q(w, '#tkProg').hidden === true);
-    ok('Schnelleingabe bleibt (Standard: morgen)', q(w, '#tkAddBox').hidden === false);
+    click(w, '[data-a="newtask"]');
+    ok('Schnelleingabe in Geplant setzt morgen', !q(w, '#tkAddBox').hidden && q(w, '#tkDate').value === isoOf(shift(1)));
 }
 
 
@@ -217,7 +218,7 @@ console.log('\n5 · Schnelleingabe versteht Datum, Prioritaet und Liste');
     const inbox = JSON.parse(w.localStorage.getItem('mwl_tasks_cats')).find(c => c.id === 'cat_inbox');
     const doku = inbox.tasks.find(x => x.name === 'Doku');
     ok('24.09. liegt in diesem oder naechstem Jahr, nie in der Vergangenheit', doku && /-09-24$/.test(doku.due) && doku.due >= TODAY, doku && doku.due);
-    ok('Eingang steht in der Sidebar', qa(w, '#tkLists .tk-nav__it').some(b => b.dataset.list === 'cat_inbox'));
+    ok('Eingang steht unter Meine Listen', qa(w, '#tkLists .tk-nav__it').some(b => b.dataset.list === 'cat_inbox'));
 }
 
 
@@ -308,7 +309,7 @@ console.log('\n9 · Statische Proben');
     ok('keine Entrance-Animation ab opacity 0 (LCP-Falle)', !/@keyframes/.test(CSS_CODE));
     ok('font-family: inherit fuer Bedienelemente', /button, input, select, textarea \{ font-family: inherit; \}/.test(HTML));
     ok('Schrift ist die der App', /Assets\/fonts\/[a-z-]*plus-jakarta-sans/.test(HTML) && !/Assets\/fonts\/inter/.test(HTML));
-    ok('Sidebar/Detail sind deckend (kein Alpha-Token)', /--bg-side: #[0-9a-f]{6};/.test(HTML) && /--bg-panel: #[0-9a-f]{6};/.test(HTML));
+    ok('Menüs und Details haben deckende Flächen', /--bg-panel: #[0-9a-f]{6};/.test(HTML) && CSS_CODE.includes('background: var(--bg-panel)'));
 
     // i18n: kein gemischter Textknoten (Element + nackter Text im selben Elternteil).
     const w = boot(base());
@@ -367,7 +368,7 @@ console.log('\n10 · Notizen zaehlen nirgends mit und wandeln sich verlustfrei u
     ok('Notizen stehen ZULETZT (nach Heute erledigt)', /Notizen/.test(secs(w)[secs(w).length - 1]), secs(w).join(' | '));
     ok('Notiz-Zeile hat keinen Haken', !q(w, '.tk-row--note .tk-check') && !!q(w, '.tk-row--note .tk-row__glyph svg'));
     ok('Fortschritt bleibt 1 von 4 (Notizen zaehlen nicht)', q(w, '#tkProgDone').textContent === '1' && q(w, '#tkProgTotal').textContent === '4');
-    ok('Sidebar: Heute 3 unveraendert, Notizen 2', q(w, '#tkNToday').textContent === '3' && q(w, '#tkNNotes').textContent === '2');
+    ok('Reiter zeigen Heute 3 unverändert, Notizen 2', q(w, '#tkNToday').textContent === '3' && q(w, '#tkNNotes').textContent === '2');
     ok('erste Zeile ist die Ueberschrift, der Rest steht leiser darunter', q(w, '.tk-row[data-id="n2"] .tk-row__name').textContent === 'Erste Zeile' && q(w, '.tk-row[data-id="n2"] .tk-row__more').textContent === 'zweite Zeile');
     ok('einzeilige Notiz hat keinen leeren Untertext', !q(w, '.tk-row[data-id="n1"] .tk-row__more'));
 
@@ -489,6 +490,117 @@ console.log('\n11 · Erinnerungen zur selben Uhrzeit kommen als eine Benachricht
     ok('eine Minute frueher: keine Meldung (Gegenprobe)', miss.bodies.length === 0, JSON.stringify(miss.bodies));
     ok('Aufgaben stehen trotzdem unter Heute (der Start lief)', rows(miss.w).length === 5, rows(miss.w).join(','));
     ok('Import fragt nach Erinnerungen, wenn welche drin sind', /startReminders\(\); askNotify\(\);/.test(JS_CODE) && JS_CODE.indexOf('toast(T.imported)') < JS_CODE.indexOf('startReminders(); askNotify();'));
+}
+
+console.log('\n12 · Tagesplanung, globale Suche und Schnellaktionen');
+{
+    const w = boot();
+    ok('Drei beschriftete Aktionen stehen vor der Eingabe', qa(w, '#tkActions button').map(b => b.textContent.trim()).join('|') === 'Aufgabe erstellen|Liste erstellen|Notiz erstellen' && q(w, '#tkAddBox').hidden);
+    click(w, '[data-a="newlist"]');
+    ok('Listenname ist sofort fokussiert', !q(w, '#tkNewList').hidden && w.document.activeElement.id === 'tkNewListName');
+    q(w, '#tkNewListName').value = 'Werkstatt';
+    click(w, '[data-a="createlist"]');
+    ok('Erste Liste ist gleich das Eingabeziel', q(w, '#tkTitle').textContent === 'Werkstatt' && q(w, '#tkTargetLabel').textContent === 'Werkstatt');
+    ok('Nach dem Anlegen direkt erste Aufgabe eingeben', !q(w, '#tkAddBox').hidden && w.document.activeElement.id === 'tkAdd');
+    const tippen = text => {
+        q(w, '#tkAdd').value = text;
+        q(w, '#tkAdd').dispatchEvent(new w.Event('input', { bubbles: true }));
+    };
+    tippen('Werkzeug sortieren');
+    click(w, '.tk-submit');
+    ok('Aufgabe in neuer Liste gespeichert', q(w, '#tkAddBox').hidden && q(w, '.tk-row__name').textContent === 'Werkzeug sortieren');
+    click(w, '[data-a="newnote"]');
+    ok('Notiz ohne Termin und Priorität', !q(w, '#tkAddBox').hidden && q(w, '#tkOptions').hidden && q(w, '.tk-submit').textContent === 'Notiz erstellen');
+    tippen('Schlüssel im Schrank');
+    click(w, '.tk-submit');
+    ok('Notiz aus Liste wird direkt sichtbar', q(w, '.tk-row--note .tk-row__name').textContent === 'Schlüssel im Schrank');
+    click(w, '[data-a="newtask"]');
+    ok('Aufgabe auch von Notizen aus erreichbar', !q(w, '#tkOptions').hidden && q(w, '.tk-submit').textContent === 'Aufgabe erstellen');
+    tippen('Entwurf');
+    click(w, '#tkAddBox [data-a="cancel"]');
+    ok('Abbruch verwirft den Entwurf', q(w, '#tkAddBox').hidden && !q(w, '#tkAdd').value && rows(w).length === 2);
+    w.document.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'n', bubbles: true }));
+    ok('N öffnet Eingabe und setzt Fokus', !q(w, '#tkAddBox').hidden && w.document.activeElement.id === 'tkAdd');
+    q(w, '#tkFolders').open = true;
+    click(w, '#tkLists button');
+    ok('Listenwahl schließt Menü und Eingabe', !q(w, '#tkFolders').open && q(w, '#tkAddBox').hidden && q(w, '#tkTitle').textContent === 'Werkstatt');
+}
+{
+    const w = boot({ ...base(), mwl_tasks_notes: [{ id: 'zettel', text: 'Projektidee' }] });
+    const eingabe = (id, value, event = 'change') => {
+        const el = q(w, '#' + id);
+        el.value = value;
+        el.dispatchEvent(new w.Event(event, { bubbles: true }));
+    };
+    const daten = () => JSON.parse(w.localStorage.getItem('mwl_tasks_cats'));
+    const aufgabe = id => daten().flatMap(c => c.tasks).find(t => t.id === id);
+    const tag = n => '#tkWeek [data-date="' + isoOf(shift(n)) + '"]';
+    ok('Sieben Tage ab heute', qa(w, '#tkWeek button').length === 7 && q(w, tag(0)).getAttribute('aria-pressed') === 'true');
+    click(w, tag(2));
+    ok('Übermorgen nur datierte Aufgabe, keine Haken für Routinen', rows(w).join() === 'fut' && q(w, '#tkProg').hidden);
+    click(w, '[data-a="newtask"]');
+    eingabe('tkAdd', 'Projektplan', 'input');
+    eingabe('tkPriority', 'high');
+    eingabe('tkTarget', 'c2');
+    click(w, '[data-a="submit"]');
+    const neu = daten().find(c => c.id === 'c2').tasks.find(t => t.name === 'Projektplan');
+    ok('Tag, Liste und Priorität gespeichert', neu && neu.due === isoOf(shift(2)) && neu.priority === 'high' && rows(w).includes(neu.id));
+    click(w, '[data-a="newtask"]');
+    eingabe('tkDate', isoOf(shift(5)));
+    eingabe('tkAdd', 'Abgabe', 'input');
+    click(w, '[data-a="submit"]');
+    ok('Datum aus dem Kalender geht vor und die nächste Eingabe nutzt wieder den gewählten Tag', daten().find(c => c.id === 'cat_inbox').tasks[0].due === isoOf(shift(5)) && q(w, '#tkDate').value === isoOf(shift(2)));
+    click(w, tag(0));
+    eingabe('tkSearch', 'PROJEKT', 'input');
+    ok('Suche findet andere Tage und Notizen', rows(w).includes(neu.id) && rows(w).includes('zettel') && rows(w).length === 2);
+    eingabe('tkFilter', 'high');
+    ok('Priorität grenzt Treffer ein', rows(w).join() === neu.id);
+    eingabe('tkSearch', 'fehlt', 'input');
+    ok('Keine Treffer sichtbar', !rows(w).length && !q(w, '#tkEmpty').hidden);
+    click(w, '[data-view="today"]');
+    click(w, '[data-a="tomorrow"][data-id="over"]');
+    ok('Überfällige Aufgabe auf morgen verschoben', aufgabe('over').due === isoOf(shift(1)) && !rows(w).includes('over'));
+    click(w, '.tk-toast__undo');
+    ok('Rückgängig stellt ursprüngliches Datum wieder her', aufgabe('over').due === isoOf(shift(-3)) && rows(w).includes('over'));
+    click(w, '.tk-row[data-id="doneT"]');
+    eingabe('tkFName', 'Geänderter Titel', 'input');
+    click(w, '[data-a="duplicate"]');
+    const kopie = daten().find(c => c.id === 'c1').tasks.at(-1);
+    ok('Kopie ist offen und unabhängig vom Original', kopie.id !== 'doneT' && kopie.name === 'Geänderter Titel (Kopie)' && !kopie.doneAt && !!aufgabe('doneT').doneAt);
+    eingabe('tkFName', 'Neuer Name', 'input');
+    ok('Detail bearbeitet jetzt die Kopie', aufgabe(kopie.id).name === 'Neuer Name' && aufgabe('doneT').name === 'Geänderter Titel');
+}
+
+console.log('\n13 · Unteraufgaben über die ganze Zeile bedienen');
+{
+    const store = base();
+    store.mwl_tasks_cats[0].tasks.find(t => t.id === 'dueT').subtasks = [
+        { name: 'Nummer <prüfen>', done: false },
+        { name: 'Rückruf', done: false }
+    ];
+    const w = boot(store);
+    const teile = () => JSON.parse(w.localStorage.getItem('mwl_tasks_cats'))[0].tasks.find(t => t.id === 'dueT').subtasks;
+    click(w, '.tk-row[data-id="dueT"]');
+    const erster = q(w, '[data-a="subcheck"]');
+    ok('Text und Haken sind ein gemeinsamer Knopf', erster.contains(q(w, '.tk-sub__l')) && erster.contains(q(w, '.tk-submark')) && erster.textContent === 'Nummer <prüfen>');
+    ok('Entfernen steht getrennt daneben', !erster.contains(q(w, '[data-a="subdel"]')) && qa(w, '[data-a="subdel"]').length === 2);
+    erster.focus();
+    click(w, '.tk-sub__l');
+    ok('Textklick speichert genau einen Haken', teile()[0].done && !teile()[1].done && q(w, '#tkSubCount').textContent === '1 / 2');
+    ok('Tastaturfokus bleibt auf dem Eintrag', w.document.activeElement === q(w, '[data-a="subcheck"]'));
+    click(w, '.tk-submark');
+    ok('Haken lässt sich wieder öffnen', !teile()[0].done && q(w, '#tkSubCount').textContent === '0 / 2');
+    click(w, '[data-a="subdel"]');
+    ok('Löschen hakt nichts ab', teile().length === 1 && teile()[0].name === 'Rückruf' && !teile()[0].done);
+    const feld = q(w, '#tkFSubAdd');
+    feld.value = 'Bestätigen';
+    click(w, '[data-a="subadd"]');
+    ok('Plus legt an und setzt den Fokus zurück', teile().length === 2 && !feld.value && w.document.activeElement === feld);
+    feld.value = 'Dokumentieren';
+    feld.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    ok('Enter ergänzt die dritte Unteraufgabe', teile()[2].name === 'Dokumentieren' && q(w, '#tkSubCount').textContent === '0 / 3');
+    for (let i = 0; i < 3; i++) click(w, qa(w, '.tk-sub__l')[i]);
+    ok('Letzter Haken erledigt wie bisher die Hauptaufgabe', q(w, '#tkFCheck').getAttribute('aria-pressed') === 'true' && q(w, '#tkSubCount').textContent === '3 / 3');
 }
 
 console.log('\n' + (fail ? `✗ ${fail} von ${pass + fail} Pruefungen fehlgeschlagen` : `✓ ${pass}/${pass + fail}`));
