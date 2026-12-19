@@ -24,669 +24,202 @@
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/DSGVO/">
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
     <link rel="stylesheet" href="/Assets/css/dsgvo-icons.css?v=9038f85680">
+    <link rel="stylesheet" href="/Assets/fonts/geist-e2e2f2cf.css?v=0f81469db0">
     <style>
-        /* ─────────────────────────────────────────────────────────────────────
-           Datenschutzerklaerung — Clean Enterprise SaaS (dunkel).
-           Ein Rechtsdokument, keine Landingpage: ruhige Flaechen, klare
-           Hierarchie, keine Verlaufstexte, kein Leuchten, keine Deko-Animation.
-           Farbe ist Akzent, nicht Dekor — und folgt der Nutzerfarbe der App.
-           ───────────────────────────────────────────────────────────────────*/
         :root {
             --bg-deep: #030305;
             --bg-1: #0a0a12;
             --bg-2: #111118;
-            --bg-3: #18181f;
             --primary: #5578a8;
             --primary-rgb: 85, 120, 168;
             --text-main: #f1f3f6;
             --text-body: #b9c0cb;
             --text-muted: #8a93a1;
-            --success: #10b981;
             --border: rgba(255, 255, 255, 0.08);
             --border-strong: rgba(255, 255, 255, 0.14);
-            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'JetBrains Mono', 'Roboto Mono', monospace;
-            --radius: 14px;
-            --radius-sm: 10px;
-            --radius-chip: 6px;
-            --nav-h: 56px;
+            --akzent: color-mix(in srgb, var(--primary) 52%, var(--text-main));
+            --ton: rgba(var(--primary-rgb), .14);
+            --rand: max(5vw, (100% - 1080px) / 2);
+            color-scheme: dark;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        button, input, select, textarea, optgroup { font-family: inherit; }
         body {
-            font-family: var(--font-main);
-            background: var(--bg-deep);
+            font: 400 1rem/1.75 Geist, system-ui, sans-serif;
             color: var(--text-body);
-            min-height: 100dvh;
-            line-height: 1.7;
-            font-size: 15px;
-            padding-top: var(--nav-h);
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-        }
-
-        /* Ein Rechtstext MUSS markierbar sein — vorher stand hier user-select:none. */
-        ::selection {
-            background: rgba(var(--primary-rgb), 0.32);
-            color: #fff;
-        }
-
-        :focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.45);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--bg-deep);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #26262f;
-            border-radius: 5px;
-            border: 3px solid var(--bg-deep);
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #33333e;
-        }
-
-        * {
-            scrollbar-color: #26262f transparent;
-            scrollbar-width: thin;
-        }
-
-        /* --- KOPFLEISTE: durchgehende Leiste statt schwebender Pille --- */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            height: var(--nav-h);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 0 clamp(1rem, 4vw, 2.5rem);
-            background: rgba(10, 10, 18, 0.86);
-            backdrop-filter: blur(18px) saturate(160%);
-            -webkit-backdrop-filter: blur(18px) saturate(160%);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .navbar-title {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: -0.01em;
-            color: var(--text-main);
-            white-space: nowrap;
-        }
-
-        .navbar-title .dsgvo-icon {
-            width: 16px;
-            height: 16px;
-            color: var(--text-muted);
-        }
-
-        .navbar-back {
-            margin-left: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.45rem 0.85rem;
-            background: var(--bg-2);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            color: var(--text-body);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.82rem;
-            white-space: nowrap;
-            transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-        }
-
-        .navbar-back:hover {
-            color: var(--text-main);
-            border-color: var(--border-strong);
-            background: var(--bg-3);
-        }
-
-        /* --- INHALTSBREITE --- */
-        .container {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 0 clamp(1rem, 4vw, 2rem);
-        }
-
-        /* --- DOKUMENTKOPF --- */
-        .header {
-            padding: 3.5rem 0 2.25rem;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 2.5rem;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.3rem 0.7rem;
-            background: var(--bg-2);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-chip);
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 1.25rem;
-        }
-
-        /* Ruhender Punkt statt pulsierender Animation — ein Dokument blinkt nicht. */
-        .hero-badge::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--success);
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .header h1 {
-            font-size: clamp(1.9rem, 4.2vw, 2.5rem);
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: -0.025em;
-            line-height: 1.15;
-            margin-bottom: 0.85rem;
-        }
-
-        .header p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            max-width: 62ch;
-        }
-
-        /* Dokument-Metazeile: Fassung + Stand, wie man es von einem Rechtstext erwartet */
-        .doc-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem 1.5rem;
-            margin-top: 1.5rem;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .doc-meta div {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-        }
-
-        .doc-meta dt {
-            font-weight: 500;
-        }
-
-        .doc-meta dd {
-            font-family: var(--font-mono);
-            color: var(--text-body);
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* --- INHALTSVERZEICHNIS: Karte mit nummerierten Zeilen statt Pillen --- */
-        .toc {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 0.15rem;
-            padding: 1rem;
-            margin-bottom: 2.5rem;
             background: var(--bg-1);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
+        }
+        ::selection { background: rgba(var(--primary-rgb), .5); color: var(--text-main); }
+        :focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px var(--rand);
+            border-bottom: 1px solid var(--border);
+            font-size: .9rem;
+        }
+        .navbar-title { display: flex; align-items: center; font-weight: 600; color: var(--text-main); }
+        .navbar-title .dsgvo-icon { color: var(--akzent); margin-right: 9px; }
+        .navbar-back {
+            padding: 6px 13px;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-main);
         }
 
+        .header {
+            position: relative;
+            isolation: isolate;
+            overflow: clip;
+            padding: clamp(40px, 5vw, 76px) var(--rand);
+            border-bottom: 1px solid var(--border-strong);
+            background: radial-gradient(ellipse at 82% 55%, var(--ton), transparent 60%);
+        }
+        .gravur {
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            right: var(--rand);
+            transform: translateY(-50%);
+            width: min(25vw, 300px);
+            color: var(--akzent);
+        }
+        .header h1 {
+            font-size: clamp(2.4rem, 5.85vw, 4.45rem);
+            letter-spacing: -.062em;
+            line-height: 1.06;
+            color: var(--text-main);
+            overflow-wrap: anywhere;
+        }
+        .header p { margin-top: 16px; font-size: clamp(1rem, 1.45vw, 1.16rem); max-width: 65%; line-height: 1.55; }
+        .doc-meta { display: flex; flex-wrap: wrap; gap: 16px 0; margin-top: 34px; font-variant-numeric: tabular-nums; }
+        .doc-meta div { padding-right: clamp(12px, 2.4vw, 36px); }
+        .doc-meta div + div { border-left: 1px solid var(--border-strong); padding-left: clamp(12px, 2.4vw, 36px); }
+        .doc-meta div:last-child { padding-right: 0; }
+        .doc-meta dt { font-size: .8rem; color: var(--text-muted); }
+        .doc-meta dd { font-size: .94rem; font-weight: 500; color: var(--text-main); }
+
+        .dokument {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 740px);
+            gap: clamp(36px, 7vw, 104px);
+            padding: 52px var(--rand) 100px;
+        }
+        .toc {
+            align-self: start;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100dvh - 48px);
+            overflow: auto;
+            scrollbar-width: thin;
+            border-left: 1px solid var(--border-strong);
+        }
         .toc a {
             display: flex;
-            align-items: baseline;
-            gap: 0.7rem;
-            padding: 0.5rem 0.65rem;
-            font-size: 0.86rem;
-            font-weight: 500;
+            align-items: center;
+            gap: 14px;
+            padding: 9px 16px;
+            border-left: 2px solid transparent;
             color: var(--text-body);
-            border-radius: var(--radius-chip);
+            font-size: .9rem;
             text-decoration: none;
-            transition: color 0.18s ease, background 0.18s ease;
+            transition: background-color .16s, color .16s;
         }
-
-        .toc a:hover {
-            color: var(--text-main);
-            background: var(--bg-2);
-        }
-
-        .toc a.is-current {
-            color: var(--text-main);
-            background: var(--bg-3);
-        }
-
-        .toc a .toc-num {
-            font-family: var(--font-mono);
-            font-weight: 500;
-            font-size: 0.74rem;
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-            flex-shrink: 0;
-        }
-
-        .toc a.is-current .toc-num {
-            color: var(--primary);
-        }
-
-        /* --- ABSCHNITTE --- */
-        .section {
-            margin-bottom: 1.25rem;
-            padding: clamp(1.5rem, 3.5vw, 2.25rem);
-            background: var(--bg-1);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            scroll-margin-top: calc(var(--nav-h) + 16px);
-        }
-
-        /* Bewusst KEINE Einblende-Animation: zwoelf nacheinander erscheinende
-           Kaesten sind bei einem Rechtstext Deko ohne Zweck — und wenn der
-           IntersectionObserver klemmt (Hintergrund-Tab, alter Browser, JS-Fehler),
-           haette der Nutzer eine leere Datenschutzerklaerung vor sich. */
-
-        .section h2 {
-            font-size: 1.15rem;
-            font-weight: 650;
-            color: var(--text-main);
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            letter-spacing: -0.015em;
-        }
-
-        .section h2 .section-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: var(--radius-sm);
-            background: var(--bg-3);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            flex-shrink: 0;
-        }
-
-        .section h2 .section-icon .dsgvo-icon {
-            width: 17px;
-            height: 17px;
-        }
-
-        .section h3 {
-            font-size: 0.97rem;
-            font-weight: 650;
-            color: var(--text-main);
-            margin: 2rem 0 0.7rem;
-            padding-left: 0.85rem;
-            border-left: 2px solid rgba(var(--primary-rgb), 0.7);
-            line-height: 1.45;
-        }
-
-        .section h3:first-child {
-            margin-top: 0;
-        }
-
-        .section h4 {
-            font-size: 0.88rem;
-            font-weight: 650;
-            color: var(--text-body);
-            margin: 1.4rem 0 0.5rem;
-        }
-
-        .section p {
-            color: var(--text-body);
-            margin-bottom: 0.9rem;
-            font-size: 0.92rem;
-            line-height: 1.75;
-        }
-
-        .section p:last-child {
-            margin-bottom: 0;
-        }
-
-        .section ul,
-        .section ol {
-            margin: 0 0 1.2rem;
-            color: var(--text-body);
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .section li {
-            margin-bottom: 0.5rem;
-            font-size: 0.92rem;
-            padding-left: 1.35rem;
-            position: relative;
-            line-height: 1.7;
-        }
-
-        /* Ruhiger Punkt ohne Leuchten */
-        .section li::before {
-            content: '';
-            position: absolute;
-            left: 0.25rem;
-            top: 0.72em;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: var(--text-muted);
-        }
-
-        .section li strong,
-        .section p strong {
+        .toc a:focus-visible { outline-offset: -3px; }
+        .toc-num { color: var(--text-muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+        .toc a[aria-current] {
             color: var(--text-main);
             font-weight: 600;
+            border-color: var(--akzent);
+            background: linear-gradient(90deg, var(--ton), transparent);
         }
-
-        .section a {
-            color: var(--primary);
-            text-decoration: underline;
-            text-decoration-color: rgba(var(--primary-rgb), 0.35);
-            text-underline-offset: 3px;
-            font-weight: 500;
-            transition: text-decoration-color 0.18s ease;
+        .toc a[aria-current] .toc-num { color: var(--akzent); }
+        .section { overflow-wrap: anywhere; }
+        .section, .section [id] { scroll-margin-top: 32px; }
+        .section + .section { margin-top: 52px; border-top: 1px solid var(--border-strong); padding-top: 44px; }
+        .section h2, .section h3, .section strong { color: var(--text-main); font-weight: 600; }
+        .section h2 {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: clamp(1.45rem, 2.4vw, 2rem);
+            letter-spacing: -.04em;
+            line-height: 1.2;
+            text-wrap: balance;
+            margin-bottom: 20px;
         }
-
-        .section a:hover {
-            text-decoration-color: var(--primary);
+        .section-icon {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            background: var(--ton);
+            border-radius: 12px;
         }
-
-        .section code {
-            font-family: var(--font-mono);
-            font-size: 0.84em;
-            padding: 0.1rem 0.4rem;
-            background: var(--bg-3);
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            color: var(--text-body);
-            word-break: break-word;
-        }
-
-        .section em {
-            color: var(--text-muted);
-        }
-
-        /* --- HINWEISKASTEN --- */
+        .dokument .section h2 .section-icon .dsgvo-icon, .dokument .highlight-box .dsgvo-icon { color: var(--akzent); }
+        .section h3 { margin: 32px 0 10px; font-size: 1.19rem; letter-spacing: -.02em; line-height: 1.4; }
+        .section h4 { margin-top: 24px; color: var(--akzent); line-height: 1.45; font-weight: 600; }
+        .section p, .section ul { margin-top: 14px; text-wrap: pretty; }
+        .section ul { padding-left: 1.3em; }
+        .section li { padding-left: .35em; }
+        .section li + li { margin-top: 6px; }
+        .section li::marker { color: var(--akzent); }
+        .section a { color: var(--akzent); text-underline-offset: .2em; }
         .highlight-box {
-            background: var(--bg-2);
-            border: 1px solid var(--border);
-            border-left: 2px solid var(--primary);
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            padding: 1.15rem 1.35rem;
-            margin: 1.5rem 0;
-            font-size: 0.9rem;
-            color: var(--text-body);
-            line-height: 1.7;
+            margin-top: 24px;
+            padding: 20px 24px;
+            border-left: 3px solid var(--akzent);
+            border-radius: 0 12px 12px 0;
+            background: var(--ton);
         }
-
-        .highlight-box strong {
-            color: var(--text-main);
+        @media (hover: hover) {
+            .navbar-back:hover, .toc a:hover { background-color: var(--ton); color: var(--text-main); }
+            .section a:hover { color: var(--text-main); }
         }
-
-        .highlight-box .dsgvo-icon {
-            width: 16px;
-            height: 16px;
-            color: var(--primary);
-            vertical-align: -3px;
-            margin-right: 0.5rem;
-        }
-
-        .highlight-box a {
-            color: var(--primary);
-        }
-
-        /* --- GESETZESVERWEIS --- */
-        .law-ref {
-            display: inline-block;
-            padding: 0.1rem 0.45rem;
-            font-size: 0.74rem;
-            font-weight: 500;
-            font-family: var(--font-mono);
-            color: var(--text-body);
-            background: var(--bg-3);
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            vertical-align: middle;
-            margin: 0 0.1rem;
-            white-space: nowrap;
-        }
-
-        /* --- EXTERNER LINK --- */
-        .external-link {
-            color: var(--primary);
-            text-decoration: underline;
-            text-decoration-color: rgba(var(--primary-rgb), 0.35);
-            text-underline-offset: 3px;
-        }
-
-        .external-link::after {
-            content: "";
-            display: inline-block;
-            width: 0.8em;
-            height: 0.8em;
-            margin-left: 5px;
-            vertical-align: baseline;
-            background-repeat: no-repeat;
-            background-size: contain;
-            background-position: center;
-            opacity: 0.7;
-            pointer-events: none;
-            /* currentColor geht in data:-URLs nicht — neutral gehalten statt hart lila */
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a93a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17L17 7'/><path d='M7 7h10v10'/></svg>");
-        }
-
-        .external-link:hover {
-            text-decoration-color: var(--primary);
-        }
-
-        #page-footer,
-        .site-footer {
-            margin-top: 3rem;
-        }
-
-        /* --- SCHMALE ANSICHT --- */
-        @media (max-width: 768px) {
-            body {
-                font-size: 14.5px;
-            }
-
-            .navbar {
-                padding: 0 1rem;
-            }
-
-            .navbar-title {
-                font-size: 0.85rem;
-            }
-
-            .navbar-back {
-                padding: 0.4rem 0.7rem;
-                font-size: 0.78rem;
-            }
-
-            .header {
-                padding: 2.5rem 0 1.75rem;
-                margin-bottom: 2rem;
-            }
-
+        @media (max-width: 860px) {
+            .dokument { display: block; padding-block: 0 64px; }
             .toc {
-                grid-template-columns: 1fr;
-                padding: 0.65rem;
-                margin-bottom: 2rem;
+                display: flex;
+                top: 0;
+                z-index: 1;
+                margin: 0 -5vw 32px;
+                padding-inline: 5vw;
+                background: var(--bg-1);
+                border: 0;
+                border-bottom: 1px solid var(--border-strong);
+                scrollbar-width: none;
             }
-
-            .section {
-                border-radius: 12px;
-            }
-
-            .section h2 {
-                font-size: 1.05rem;
-                gap: 0.6rem;
-            }
-
-            .section h2 .section-icon {
-                width: 30px;
-                height: 30px;
-            }
-
-            .section p,
-            .section li {
-                font-size: 0.9rem;
-            }
+            .toc a { flex: none; padding: 13px 12px; gap: 8px; border: 0; border-bottom: 2px solid transparent; }
+            .toc a[aria-current] { background: var(--ton); }
+            .section, .section [id] { scroll-margin-top: 68px; }
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-            }
-
-            .section {
-                opacity: 1;
-                transform: none;
-            }
+        @media (max-width: 640px) {
+            .header h1 { font-size: min(10vw, 3.75rem); max-width: 70%; }
+            .header p { max-width: none; }
+            .gravur { width: 26vw; top: 34px; transform: none; right: 4vw; }
+            .doc-meta { margin-top: 24px; }
+            .doc-meta dt { font-size: .72rem; }
+            .doc-meta dd { font-size: .8rem; }
+            .doc-meta div { padding-right: 2.5vw; }
+            .doc-meta div + div { padding-left: 2.5vw; }
+            .section h2 { gap: 10px; }
+            .section-icon { width: 36px; height: 36px; }
+            .highlight-box { padding: 16px; }
         }
-
-        /* --- DRUCK: eine Datenschutzerklaerung wird auch ausgedruckt --- */
         @media print {
-            @page {
-                margin: 18mm 16mm;
-            }
-
-            body {
-                background: #fff;
-                color: #111;
-                padding-top: 0;
-                font-size: 10.5pt;
-                line-height: 1.55;
-            }
-
-            .navbar,
-            .toc,
-            #page-footer,
-            .site-footer {
-                display: none !important;
-            }
-
-            .container {
-                max-width: none;
-                padding: 0;
-            }
-
-            .header {
-                padding: 0 0 12pt;
-                border-bottom: 1pt solid #ccc;
-                margin-bottom: 16pt;
-            }
-
-            .header h1 {
-                color: #000;
-                font-size: 20pt;
-            }
-
-            .header p,
-            .doc-meta,
-            .section p,
-            .section li {
-                color: #222;
-            }
-
-            .doc-meta dd {
-                color: #000;
-            }
-
-            .section {
-                opacity: 1 !important;
-                transform: none !important;
-                background: none;
-                border: none;
-                border-radius: 0;
-                padding: 0;
-                margin-bottom: 14pt;
-                break-inside: avoid-page;
-            }
-
-            .section h2 {
-                color: #000;
-                font-size: 13pt;
-                border-bottom: 0.5pt solid #bbb;
-            }
-
-            .section h2 .section-icon {
-                display: none;
-            }
-
-            .section h3 {
-                color: #000;
-                border-left-color: #888;
-            }
-
-            .section a {
-                color: #000;
-                text-decoration: underline;
-            }
-
-            .highlight-box {
-                background: #f4f4f6;
-                border: 0.5pt solid #bbb;
-                border-left: 2pt solid #666;
-                color: #111;
-            }
-
-            .highlight-box .dsgvo-icon {
-                display: none;
-            }
-
-            .law-ref,
-            .section code {
-                background: #f0f0f2;
-                border-color: #ccc;
-                color: #111;
-            }
-
-            .external-link::after {
-                display: none;
-            }
-
-            * {
-                print-color-adjust: exact;
-                -webkit-print-color-adjust: exact;
-            }
+            :root { color-scheme: light; --text-main: CanvasText; --text-body: CanvasText; --text-muted: CanvasText; --akzent: CanvasText; }
+            body { background: Canvas; font-size: 11pt; }
+            .navbar, .toc, .gravur, .section-icon, .site-footer, .highlight-box .dsgvo-icon { display: none !important; }
+            .dokument, .header { display: block; padding: 0; background: none; }
+            .header { margin-bottom: 24pt; }
+            .header h1 { font-size: 24pt; max-width: none; }
+            .section h2, .section h3, .section h4 { break-after: avoid; }
+            .section + .section { margin-top: 20pt; padding: 0; }
         }
     </style>
     <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
@@ -715,7 +248,6 @@
         })();
     </script>
 
-    <!-- Apple-Style Navbar -->
     <nav class="navbar">
         <span class="navbar-title">
             <svg class="dsgvo-icon" aria-hidden="true">
@@ -726,9 +258,31 @@
         <a href="/" class="navbar-back">← MyWorkLog</a>
     </nav>
 
-    <div class="container">
-        <div class="header">
-            <div class="hero-badge">DSGVO-konform</div>
+    <main>
+        <header class="header">
+            <svg class="gravur" viewBox="-150 -150 300 300" aria-hidden="true" fill="none">
+                <defs>
+                    <g id="bogen" stroke="currentColor" stroke-width=".85">
+                        <ellipse id="bahn" rx="136" ry="57"/>
+                        <use href="#bahn" transform="rotate(4)"/>
+                        <use href="#bahn" transform="rotate(8)"/>
+                        <use href="#bahn" transform="rotate(12)"/>
+                        <use href="#bahn" transform="rotate(16)"/>
+                        <use href="#bahn" transform="rotate(20)"/>
+                        <use href="#bahn" transform="rotate(24)"/>
+                        <use href="#bahn" transform="rotate(28)"/>
+                        <use href="#bahn" transform="rotate(32)"/>
+                        <use href="#bahn" transform="rotate(36)"/>
+                        <use href="#bahn" transform="rotate(40)"/>
+                        <use href="#bahn" transform="rotate(44)"/>
+                    </g>
+                </defs>
+                <use href="#bogen"/>
+                <use href="#bogen" transform="rotate(45)" opacity=".8"/>
+                <use href="#bogen" transform="rotate(90)" opacity=".6"/>
+                <use href="#bogen" transform="rotate(135)" opacity=".8"/>
+                <use href="#icon-lock" x="-26" y="-26" width="52" height="52"/>
+            </svg>
             <h1>Datenschutz&shy;erklärung</h1>
             <p>Transparenz & Kontrolle — erfahre genau, wie MyWorkLog deine Daten schützt.</p>
             <dl class="doc-meta">
@@ -745,7 +299,9 @@
                     <dd translate="no">myworklog.de</dd>
                 </div>
             </dl>
-        </div>
+        </header>
+
+        <div class="dokument">
 
         <nav class="toc" aria-label="Inhaltsverzeichnis">
             <a href="#s1"><span class="toc-num">01</span> Verantwortlicher</a>
@@ -762,6 +318,7 @@
             <a href="#s12"><span class="toc-num">12</span> Rechtsgrundlagen</a>
         </nav>
 
+        <article>
         <div class="section" id="s1">
             <h2><span class="section-icon"><svg class="dsgvo-icon" aria-hidden="true">
                         <use xlink:href="#icon-clipboard" />
@@ -786,7 +343,7 @@
                 </svg><strong>Wichtig:</strong> Diese Anwendung speichert Daten <strong>standardmäßig lokal in Ihrem
                     Browser</strong> (Local Storage). Eine Übermittlung an Server erfolgt ausschließlich bei optionaler
                 Cloud-Synchronisation oder der Feedback-Funktion – jeweils mit Ihrer <strong>ausdrücklichen
-                    Einwilligung</strong> (siehe <a href="#s4" style="color: var(--primary);">Abschnitt 4</a>).
+                    Einwilligung</strong> (siehe <a href="#s4">Abschnitt 4</a>).
             </div>
         </div>
 
@@ -810,7 +367,7 @@
             <h3>Optionale Cloud-Synchronisation (Supabase)</h3>
             <p>Wenn Sie die <strong>Cloud-Synchronisation aktivieren</strong> und sich anmelden, werden Ihre lokal
                 gespeicherten Daten zusätzlich auf Servern von <strong>Supabase</strong> (Supabase Inc., USA)
-                gespeichert. Details hierzu finden Sie in <a href="#s4" style="color: var(--primary);">Abschnitt 4</a>.
+                gespeichert. Details hierzu finden Sie in <a href="#s4">Abschnitt 4</a>.
             </p>
 
             <h3>Webanalyse (Cloudflare Web Analytics)</h3>
@@ -939,7 +496,7 @@
             <p>Einzelne Zeiteinträge, Notizen, Projektnamen und sämtliche Inhalte des Schatten-Berichtshefts werden in
                 keinem der beiden Modi übertragen. Der Versand erfolgt erst nach Ihrer ausdrücklichen Einwilligung, und
                 Sie können sich vorher jedes einzelne Feld mit seinem tatsächlichen Wert anzeigen lassen. Die
-                vollständige Feldliste steht in <a href="#s4" style="color: var(--primary);">Abschnitt 4 —
+                vollständige Feldliste steht in <a href="#s4">Abschnitt 4 —
                     Datenweitergabe</a>.</p>
 
             <h3>Wünsche und Umfragen (optional)</h3>
@@ -972,7 +529,7 @@
             <ul>
                 <li><strong>Lokal (Standard):</strong> Alle Daten verbleiben ausschließlich auf Ihrem Gerät</li>
                 <li><strong>Cloud (optional):</strong> Bei aktivierter Synchronisation werden Daten zusätzlich
-                    Ende-zu-Ende verschlüsselt bei Supabase (siehe <a href="#s4" style="color: var(--primary);">Abschnitt 4</a>)
+                    Ende-zu-Ende verschlüsselt bei Supabase (siehe <a href="#s4">Abschnitt 4</a>)
                     gespeichert</li>
             </ul>
 
@@ -1045,8 +602,7 @@
                     „Gefahrenzone“ mit „Konto löschen“; Konto und Cloud-Daten sind danach sofort entfernt. Wer als Ausbilder Berichte
                     anderer freigegeben hat, beantragt die Löschung per E-Mail an info@myworklog.de (Erledigung innerhalb von 30 Tagen).</li>
             </ul>
-            <p>Weitere Informationen: <a href="https://supabase.com/privacy" target="_blank" rel="noopener"
-                    style="color: var(--primary);">Supabase Privacy Policy</a></p>
+            <p>Weitere Informationen: <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase Privacy Policy</a></p>
 
             <div class="highlight-box">
                 <svg class="dsgvo-icon" aria-hidden="true">
@@ -1128,7 +684,7 @@
                 </svg><strong>Hinweis:</strong> EmailJS überträgt Daten verschlüsselt (HTTPS/TLS). Die E-Mail wird
                 direkt an den Entwickler zugestellt. EmailJS speichert keine Nachrichteninhalte dauerhaft. Weitere
                 Informationen: <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener"
-                    style="color: var(--primary);">EmailJS Privacy Policy</a>.
+                    >EmailJS Privacy Policy</a>.
             </div>
 
             <h4 id="dsKiH">d) Cloud-KI im Berichtsheft (OpenRouter)</h4>
@@ -1153,8 +709,7 @@
                 <li id="dsKiL4">Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: das berechtigte Interesse, die angeforderte
                     Textgenerierung bereitzustellen und das gemeinsame Kontingent vor Missbrauch zu schützen.</li>
             </ul>
-            <p>Weitere Informationen: <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener"
-                    style="color: var(--primary);">OpenRouter Privacy Policy</a></p>
+            <p>Weitere Informationen: <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener">OpenRouter Privacy Policy</a></p>
 
             <!-- Klassen (/klasse/, seit v8.4) und Push (seit v8.5.9): fehlte bis 15.10.2026 ganz.
                  Jede <li> nur Text, kein <strong> darin — gemischte Knoten verliert die i18n-Pipeline. -->
@@ -1196,8 +751,7 @@
                 <li id="dsSprL3">Im Berichtsheft weist ein Hinweis vor dem ersten Einsprechen auf die Übertragung an den Dienst des Browsers hin.</li>
                 <li id="dsSprL4">Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung durch Antippen des Mikrofons und die Erlaubnis im Browser). Sie können die Mikrofon-Erlaubnis jederzeit in den Einstellungen Ihres Browsers entziehen.</li>
             </ul>
-            <p>Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
-                    style="color: var(--primary);">Google Privacy Policy</a></p>
+            <p>Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></p>
 
             <!-- Pass-Kauf: Kasse + Webhook im ai-proxy, Freischaltung + Kaufbuch in Supabase
                  (pass_freischaltungen, pass_kaeufe). Jede <li> nur Text (i18n). Muss zu den
@@ -1217,10 +771,8 @@
                 <li id="dsStripeL9">Löst ein Azubi mit einem solchen Pass die Verbindung zum Betrieb, schicken wir den Ausbildern des Betriebs eine E-Mail über Zoho Mail mit dem angezeigten Namen des Azubis und dem Ende der Laufzeit.</li>
                 <li id="dsStripeL10">Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag mit dem Betrieb) und für die Daten der Azubis Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse des Betriebs und von MyWorkLog, bezahlte Pässe zuzuordnen und über ihren Verbleib zu informieren).</li>
             </ul>
-            <p>Weitere Informationen: <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener"
-                    style="color: var(--primary);">Datenschutzerklärung von Stripe</a></p>
-            <p>Weitere Informationen: <a href="https://www.paypal.com/de/legalhub/paypal/privacy-full" target="_blank" rel="noopener"
-                    style="color: var(--primary);">Datenschutzerklärung von PayPal</a></p>
+            <p>Weitere Informationen: <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Stripe</a></p>
+            <p>Weitere Informationen: <a href="https://www.paypal.com/de/legalhub/paypal/privacy-full" target="_blank" rel="noopener">Datenschutzerklärung von PayPal</a></p>
 
             <!-- Online-Widerruf (§ 356a BGB): ai-proxy /widerruf → Supabase public.widerrufe (loescht nach
                  4 Jahren selbst), IP nur als Tages-Hash in widerruf_zaehler fuer 2 Tage. -->
@@ -1352,7 +904,7 @@
             <h3>Drittanbieter-Cookies durch Sie aktiv genutzte Funktionen</h3>
             <p>Wenn Sie optionale Funktionen wie Cloud-Sync (Supabase) oder die Feedback-Funktion (EmailJS) aktiv
                 nutzen, können diese Dienste eigene Cookies setzen. Die jeweilige Verarbeitung ist in <a
-                    href="#s4" style="color: var(--primary);">Abschnitt 4</a> beschrieben und erfolgt erst mit Ihrer
+                    href="#s4">Abschnitt 4</a> beschrieben und erfolgt erst mit Ihrer
                 ausdrücklichen Einwilligung.</p>
 
             <h3>Cookies in Ihrem Browser deaktivieren</h3>
@@ -1456,8 +1008,7 @@
             <p>Bei Fragen zum Datenschutz oder zur Ausübung Ihrer Betroffenenrechte (Art. 15–22 DSGVO) können Sie sich
                 an den Verantwortlichen wenden:</p>
             <ul>
-                <li><strong>E-Mail:</strong> <a href="mailto:info@myworklog.de"
-                        style="color: var(--primary);">info@myworklog.de</a></li>
+                <li><strong>E-Mail:</strong> <a href="mailto:info@myworklog.de">info@myworklog.de</a></li>
                 <li><strong>Postanschrift:</strong> Sven Kunz, Am Moosgraben 32, 91572 Bechhofen</li>
             </ul>
             <p>Wir bemühen uns, Ihre Anfrage innerhalb der gesetzlichen Frist von <strong>einem Monat</strong> (Art. 12
@@ -1515,7 +1066,9 @@
             </div>
         </div>
 
-    </div>
+        </article>
+        </div>
+    </main>
 
     <div id="page-footer"></div>
 
@@ -1567,25 +1120,30 @@
             }
         });
 
-        // Scroll-Reveal entfernt: siehe Begruendung im Stilblock.
+        const toc = document.querySelector('.toc');
+        const tocLinks = [...toc.querySelectorAll('a')];
+        const sections = tocLinks.map(link => document.getElementById(link.hash.slice(1)));
+        let aktuell;
 
-        // === ACTIVE TOC HIGHLIGHT ===
-        const tocLinks = document.querySelectorAll('.toc a');
-        const sections = document.querySelectorAll('.section[id]');
-        const tocObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                const id = entry.target.id;
-                const link = document.querySelector(`.toc a[href="#${id}"]`);
-                /* Klasse statt Inline-Style: ein Inline-Style schlaegt jede Klassenregel
-                   und laesst sich spaeter nicht mehr ueber CSS aendern. */
-                if (link && entry.isIntersecting) {
-                    tocLinks.forEach(l => l.classList.remove('is-current'));
-                    link.classList.add('is-current');
-                }
-            });
-        }, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
-
-        sections.forEach(s => tocObserver.observe(s));
+        // Lange Kapitel erreichen nie einen festen sichtbaren Anteil.
+        function markiereKapitel() {
+            const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= 100);
+            const link = tocLinks[Math.max(index, 0)];
+            if (link === aktuell) return;
+            aktuell?.removeAttribute('aria-current');
+            aktuell = link;
+            link.setAttribute('aria-current', 'location');
+            toc.scrollLeft = link.offsetLeft - (toc.clientWidth - link.offsetWidth) / 2;
+            toc.scrollTop = link.offsetTop - (toc.clientHeight - link.offsetHeight) / 2;
+        }
+        window.addEventListener('scroll', markiereKapitel, { passive: true });
+        window.addEventListener('resize', () => {
+            aktuell?.removeAttribute('aria-current');
+            aktuell = null;
+            markiereKapitel();
+        });
+        window.addEventListener('load', markiereKapitel);
+        markiereKapitel();
 
         // === SHARED FOOTER ===
         fetch('/pages/footer/footer.html')
@@ -1597,65 +1155,6 @@
                 tmpl.innerHTML = html;
                 ph.replaceWith(tmpl.content);
                 if (typeof loadAppVersion === 'function') loadAppVersion();
-
-                // Override nach Footer-Inject, sonst überschreibt footer's <style> unsere Regeln
-                const style = document.createElement('style');
-                style.textContent = `
-                    .site-footer {
-                        background: linear-gradient(180deg, #0a0a0d 0%, #060608 100%) !important;
-                        border-top: 1px solid rgba(255,255,255,0.06) !important;
-                        box-shadow: inset 0 1px 0 rgba(255,255,255,0.08) !important;
-                        --_p1:    #e2e8f0;
-                        --_p3:    #ffffff;
-                        --_muted: rgba(200,210,220,0.5);
-                        --_border: rgba(255,255,255,0.07);
-                        --_green: #4fffb0;
-                    }
-                    .site-footer .footer-logo-text {
-                        background: linear-gradient(135deg, #fff 0%, #a0aec0 100%) !important;
-                        -webkit-background-clip: text !important;
-                        background-clip: text !important;
-                        -webkit-text-fill-color: transparent !important;
-                        filter: drop-shadow(0 0 8px rgba(255,255,255,0.25));
-                    }
-                    .site-footer .footer-badge {
-                        background: rgba(255,255,255,0.06) !important;
-                        border-color: rgba(255,255,255,0.12) !important;
-                        color: rgba(255,255,255,0.7) !important;
-                    }
-                    .site-footer .footer-badge-green {
-                        background: rgba(79,255,176,0.08) !important;
-                        border-color: rgba(79,255,176,0.2) !important;
-                        color: #4fffb0 !important;
-                    }
-                    .site-footer .footer-col-title {
-                        color: rgba(255,255,255,0.78) !important;
-                        border-bottom-color: rgba(255,255,255,0.04) !important;
-                    }
-                    .site-footer .footer-nav a:hover {
-                        color: #fff !important;
-                        text-shadow: 0 0 10px rgba(255,255,255,0.4);
-                    }
-                    .site-footer .footer-contact-link:hover {
-                        color: #fff !important;
-                        -webkit-text-fill-color: #fff !important;
-                    }
-                    .site-footer .footer-bottom {
-                        border-top-color: rgba(255,255,255,0.04) !important;
-                    }
-                    .site-footer .footer-legal-links a:hover {
-                        color: rgba(255,255,255,0.6) !important;
-                    }
-                    .site-footer .footer-nav a,
-                    .site-footer .footer-contact-link,
-                    .site-footer .footer-tagline,
-                    .site-footer .footer-copy,
-                    .site-footer .footer-legal-links a {
-                        color: rgba(255,255,255,0.38) !important;
-                        -webkit-text-fill-color: rgba(255,255,255,0.38) !important;
-                    }
-                `;
-                document.head.appendChild(style);
             });
     </script>
 
