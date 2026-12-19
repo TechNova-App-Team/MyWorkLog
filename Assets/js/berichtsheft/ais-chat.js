@@ -2216,8 +2216,8 @@ async function senden(e, vorgabeText, opt) {
         if (typeof bhMess === 'function') bhMess('assistent_mehrwochen', { frei: offenFrei, anzahl: mw.anzahl || 0 });
         if (!offenFrei) {
             sagen({ rolle: 'assistent', knopf: 'mehrwochen', mw: { text, anzahl: mw.anzahl }, text: Lx(
-                'Mehrere Wochen auf einmal gehören zum Ausbildungs-Pass, einmal zahlen ab 9,99 €. Ich schreibe dir auch gern eine Woche nach der anderen: Sag mir, mit welcher wir anfangen.',
-                'Several weeks at once are part of the training pass, pay once from €9.99. I am also happy to write one week after another: tell me which one to start with.') });
+                'Mehrere Wochen auf einmal gehören zum Ausbildungs-Pass. Ich schreibe dir auch gern eine Woche nach der anderen. Sag mir, mit welcher wir anfangen.',
+                'Several weeks at once are part of the training pass. I can also write one week at a time. Tell me which one to start with.') });
             knopfZustand();
             return;
         }

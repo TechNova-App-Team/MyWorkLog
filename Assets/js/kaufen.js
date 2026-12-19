@@ -146,12 +146,13 @@
             if (!MWLPass.angemeldet()) { location.assign(ANMELDEN); return; }
             knopf.disabled = true;
             $('kfMeldung').textContent = L('Die Kasse öffnet sich …', 'Opening checkout …');
-            const k = await MWLPass.kasse(r ? r.value : 3);
+            const k = await MWLPass.kasse(r.value, Number(r.dataset.preis.replace(',', '')));
             if (k.ok) { location.assign(k.url); return; }   // Knopf bleibt aus, bis Stripe da ist
             knopf.disabled = false;
             if (k.fehler === 'anmelden') { location.assign(ANMELDEN); return; }
             $('kfMeldung').textContent =
-                k.fehler === 'zu' || k.fehler === 'test' ? L('Kaufen geht bald. Die Kasse ist noch nicht freigegeben.', 'Buying opens soon. Checkout is not enabled yet.')
+                k.fehler === 'preis' ? L('Der Preis hat sich geändert. Lade die Seite neu und prüfe den Betrag.', 'The price has changed. Reload the page and check the amount.')
+                : k.fehler === 'zu' || k.fehler === 'test' ? L('Kaufen geht bald. Die Kasse ist noch nicht freigegeben.', 'Buying opens soon. Checkout is not enabled yet.')
                 : k.fehler === 'netz' ? L('Keine Verbindung. Prüf dein Internet und versuch es noch einmal.', 'No connection. Check your internet and try again.')
                 : L('Die Kasse ist gerade nicht erreichbar. Versuch es in ein paar Minuten noch einmal.', 'Checkout is not reachable right now. Try again in a few minutes.');
         });

@@ -121,6 +121,7 @@ function zeigen(name, opt) {
     const ist = lage(name);
     const en = document.documentElement.lang === 'en';
     const probe = probeMoeglich(name);
+    const holen = window.mwlWeihnachtsPreis ? L('Pass holen, ab 7,99 €', 'Get the pass, from €7.99') : L('Pass holen, ab 9,99 €', 'Get the pass, from €9.99');
     const kaufHref = (en ? '/en/kaufen/' : '/kaufen/') + '?zurueck=' + encodeURIComponent(location.pathname);
     const el = document.createElement('div');
     el.className = 'bs-ebene';
@@ -131,7 +132,9 @@ function zeigen(name, opt) {
             '<h2 class="bs-satz" id="bsTitel">' + esc(ist && ist.satz ? ist.satz : L(t.satz[0], t.satz[1])) + '</h2>' +
             (ist && ist.zusatz ? '<p class="bs-lage">' + esc(ist.zusatz) + '</p>' : '') +
             '<ul class="bs-punkte">' + t.punkte.map(p => '<li>' + esc(L(p[0], p[1])) + '</li>').join('') + '</ul>' +
-            '<p class="bs-hinweis">' + esc(t.plus ? L('Gehört zu Plus. Das ist noch nicht erhältlich.', 'Part of Plus, which is not available yet.') : L('Gehört zum Ausbildungs-Pass: einmal zahlen ab 9,99 € für zwei Jahre, rechnerisch 42 Cent im Monat, kein Abo. Er finanziert die KI und die Weiterentwicklung, ohne Werbung und ohne Datenverkauf.', 'Part of the training pass: pay once from €9.99 for two years, about 42 cents a month, no subscription. It funds the AI and further development, with no ads and no selling of data.')) + '</p>' +
+            '<p class="bs-hinweis">' + esc(t.plus ? L('Gehört zu Plus. Das ist noch nicht erhältlich.', 'Part of Plus, which is not available yet.')
+                : window.mwlWeihnachtsPreis ? L('Ausbildungs-Pass bis 4. Januar 2027 ab 7,99 € für zwei Jahre. Einmal zahlen, kein Abo.', 'Apprenticeship Pass from €7.99 for two years until 4 January 2027. One payment, no subscription.')
+                : L('Gehört zum Ausbildungs-Pass: einmal zahlen ab 9,99 € für zwei Jahre, rechnerisch 42 Cent im Monat, kein Abo. Er finanziert die KI und die Weiterentwicklung, ohne Werbung und ohne Datenverkauf.', 'Part of the training pass: pay once from €9.99 for two years, about 42 cents a month, no subscription. It funds the AI and further development, with no ads and no selling of data.')) + '</p>' +
             '<div class="bs-aktion">' +
                 // Plus ist nicht kaeuflich, der Kauf-Knopf wuerde dort den falschen Tarif verkaufen
                 (t.plus
@@ -140,10 +143,10 @@ function zeigen(name, opt) {
                         ? (MWLPass.angemeldet()
                             ? '<button type="button" class="bs-knopf" data-bs-probe>' + esc(L('Kostenlos ausprobieren', 'Try it for free')) + '</button>'
                             : '<a class="bs-knopf" data-bs-probe-anmelden href="/?cloud=login&amp;back=berichtsheft">' + esc(L('Anmelden und kostenlos ausprobieren', 'Sign in and try it for free')) + '</a>') +
-                          '<a class="bs-knopf is-leise bs-zweit" data-bs-kauf href="' + kaufHref + '">' + esc(L('Pass holen, ab 9,99 €', 'Get the pass, from €9.99')) + '</a>' +
+                          '<a class="bs-knopf is-leise bs-zweit" data-bs-kauf href="' + kaufHref + '">' + esc(holen) + '</a>' +
                           '<p class="bs-probe-satz">' + esc(L('Einmal pro Konto: bis zu drei Wochen in einem Durchgang. Danach gehört „Mehrere Wochen“ zum Pass.', 'Once per account: up to three weeks in one run. After that, “Several weeks” is part of the pass.')) + '</p>' +
                           '<p class="bs-meldung" id="bsProbeMeldung" role="status"></p>'
-                        : '<a class="bs-knopf" data-bs-kauf href="' + kaufHref + '">' + esc(L('Pass holen, ab 9,99 €', 'Get the pass, from €9.99')) + '</a>') +
+                        : '<a class="bs-knopf" data-bs-kauf href="' + kaufHref + '">' + esc(holen) + '</a>') +
                       // Beim Probedurchgang stehen schon zwei Knoepfe; der dritte Weg wuerde nur verwirren
                       (probe ? '' : '<a class="bs-mehr" data-bs-kauf href="' + (en ? '/en/preise/' : '/preise/') + '#pass">' + esc(L('Alles im Pass ansehen', 'See everything in the pass')) + '</a>') +
                       // Der Pass hängt am Konto: wer gekauft hat und hier abgemeldet ist, muss nur sich anmelden

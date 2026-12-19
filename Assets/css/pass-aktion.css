@@ -1,0 +1,47 @@
+#pass.pass-reduziert .pr-tarif-kopf { flex-direction: column; align-items: stretch; }
+#pass.pass-reduziert .pr-tarif-marke {
+    order: -1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+    color: var(--text-main);
+    font-size: .9rem;
+    text-align: center;
+}
+.pass-aktion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    margin: 0 0 18px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+    font-size: .9rem;
+    line-height: 1.45;
+    font-weight: 500;
+}
+.pass-aktion > div { flex: 1 1 210px; }
+.pass-aktion strong { display: block; font-size: 1rem; letter-spacing: -.02em; }
+.pass-aktion a { display: inline-block; margin-inline-start: 12px; color: inherit; font-weight: 650; text-underline-offset: 4px; }
+.page-wrap .pass-aktion > div { flex-basis: 0; min-width: 0; }
+/* Auf der Kasse steht das Band direkt unter .kf-konto (ohne Unterabstand); ohne das klebten beide aneinander */
+.kf .pass-aktion { margin-top: 16px; }
+@media (max-width: 600px) {
+    .pass-aktion a { display: block; width: fit-content; margin: 0; padding-block: 6px; }
+    .page-wrap .pass-aktion { padding: 10px 12px 6px; gap: 4px; }
+}
+.pass-aktion button {
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.4rem;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    width: 40px;
+    height: 40px;
+}
+.pass-alt { font-size: .8rem; font-weight: 400; margin-inline-end: 8px; opacity: .75; }
+.kf-option .pass-alt { display: block; margin: 0; text-align: end; }
+@media print { .pass-aktion { display: none; } }

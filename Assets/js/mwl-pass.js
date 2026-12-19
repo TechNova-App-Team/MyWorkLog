@@ -131,16 +131,17 @@ window.MWLPass = (function () {
 
     // Kasse (Stripe Checkout). → { ok, url } | { ok:false, fehler: 'anmelden'|'test'|'zu'|'netz'|'server' }
     // 'zu' = Worker ohne Stripe-/Service-Schluessel, 'test' = Testbetrieb, nur von localhost.
-    async function kasse(dauer) {
+    async function kasse(dauer, cent) {
         let r;
         try {
             r = await mitKonto('/pass/kasse', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dauer: Number(dauer), sprache: document.documentElement.lang === 'en' ? 'en' : 'de' }),
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dauer: Number(dauer), cent, sprache: document.documentElement.lang === 'en' ? 'en' : 'de' }),
             });
         } catch (e) { return { ok: false, fehler: 'netz' }; }
         if (!r) return { ok: false, fehler: 'anmelden' };
         const d = await r.json().catch(() => null);
         if (r.status === 401) return { ok: false, fehler: 'anmelden' };
+        if (r.status === 409) return { ok: false, fehler: 'preis' };
         if (r.status === 503) return { ok: false, fehler: 'zu' };
         if (r.status === 403 && d && d.test) return { ok: false, fehler: 'test' };
         if (!r.ok || !d || !/^https:\/\/checkout\.stripe\.com\//.test(d.url || '')) return { ok: false, fehler: 'server' };

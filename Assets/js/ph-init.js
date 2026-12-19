@@ -55,6 +55,24 @@ window.mwlPassWerben = function () {
         var b = document.getElementById('footerPass');
         if (!b) return false;
         b.hidden = false;
+        var hinweis = b.querySelector('.footer-pass-text');
+        var normal = hinweis && hinweis.textContent;
+        var beginn = Date.parse('2026-12-19T00:00:00+01:00');
+        var ende = Date.parse('2027-01-05T00:00:00+01:00');
+        function aktionspreis() {
+            var jetzt = Date.now();
+            if (jetzt >= ende) return;
+            if (jetzt < beginn) {
+                if (beginn - jetzt < 2147483647) setTimeout(aktionspreis, beginn - jetzt);
+                return;
+            }
+            hinweis.textContent = document.documentElement.lang === 'en'
+                ? 'Save 20% until 4 January 2027. From €7.99, no subscription.'
+                : 'Bis 4. Januar 2027 sparst du 20 %. Einmal zahlen ab 7,99 €, kein Abo.';
+            // Zurueck zum normalen Satz, nicht ausblenden: ein ueber Mitternacht offener Tab verlor sonst das Band
+            setTimeout(function () { hinweis.textContent = normal; }, ende - jetzt);
+        }
+        if (hinweis) aktionspreis();
         var a = b.querySelector('a');
         if (a) a.addEventListener('click', function () { window.mwlEvent('pass_werbung', { ort: 'fusszeile' }, { transport: 'sendBeacon' }); });
         return true;
