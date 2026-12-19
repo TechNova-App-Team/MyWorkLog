@@ -208,8 +208,10 @@ gruppe('Verwandte Fälle');
   const bekannteSchlechte = [['mobbing', 'keine-zeiterfassung'], ['handyverbot', 'ueberstunden']];
   t(bekannteSchlechte.every(([v, n]) => !rj.wahl[v].includes(n)), 'bekannte Fehlgriffe (Mobbing→Zeiterfassung, Handyverbot→Überstunden) bleiben draußen');
 
-  // EN: pages/en ist gitignored und wird in CI nicht gebaut (tests.yml fährt rechte-seiten.mjs nicht)
-  if (process.env.CI && !fs.existsSync('pages/en/rechte-checker')) console.log('  skip  EN-Fallseiten (in CI nicht gebaut)');
+  // EN: pages/en ist gitignored und wird in CI nicht gebaut (tests.yml fährt rechte-seiten.mjs nicht).
+  // Nach den FALLSEITEN fragen, nicht nach dem Ordner: den legt i18n:build für die Übersicht an, und
+  // der Test starb in CI vom 12.12. bis 19.12.2026 bei jedem Push an der ersten fehlenden Fallseite.
+  if (process.env.CI && F.some((s) => !fs.existsSync(`pages/en/rechte-checker/${s.id}/index.html`))) console.log('  skip  EN-Fallseiten (in CI nicht gebaut)');
   else {
     const en = F.map((s) => ({ s, html: fs.readFileSync(`pages/en/rechte-checker/${s.id}/index.html`, 'utf8') }));
     const enV = en.map(({ s, html }) => ({ s, v: verwandtVon(html) }));
