@@ -75,6 +75,22 @@ pruefe(e && e.opts && e.opts.transport === 'sendBeacon', 'verlassen_heft_hero ge
 pruefe(S.w.localStorage.getItem('pro_intro_seen') === 'true', 'Heft-Link markiert das Intro als gesehen');
 pruefe(!aktionen(S.ereignisse).some((a) => /^verlassen_(zeit|hero|ende|skip)$/.test(a)), 'Heft-Link loest keinen Zeiterfassungs-Ausgang aus');
 
+// Zurueck aus dem Heft (Back-Forward-Cache): Intro geht still zu, ohne zweites Ereignis
+pruefe(S.doc.getElementById('pro-intro').style.display === 'block', 'Gegenprobe: nach dem Heft-Klick steht das Intro noch (die Seite entlaedt erst)');
+const vorher = S.ereignisse.length;
+const zeige = (W, persisted) => { const ev = new W.Event('pageshow'); ev.persisted = persisted; W.dispatchEvent(ev); };
+zeige(S.w, false);
+pruefe(S.doc.getElementById('pro-intro').style.display === 'block', 'normaler pageshow (ohne Cache) laesst das Intro stehen');
+zeige(S.w, true);
+pruefe(S.doc.getElementById('pro-intro').style.display === 'none', 'Rueckkehr aus dem Cache schliesst das Intro');
+pruefe(S.doc.body.style.overflow === '', 'Rueckkehr aus dem Cache gibt das Scrollen frei');
+pruefe(S.ereignisse.length === vorher, 'Rueckkehr aus dem Cache meldet kein weiteres Ereignis');
+// ... aber nur, wenn das Intro wirklich als gesehen markiert ist
+const B = seite();
+zeige(B.w, true);
+pruefe(B.doc.getElementById('pro-intro').style.display === 'block', 'Cache-Rueckkehr OHNE pro_intro_seen laesst das Intro stehen');
+B.w.close();
+
 // Mittelklick (neuer Tab) zaehlt mit, Rechtsklick nicht
 const M = seite();
 const mHeft = M.doc.querySelector('#viHeroFoot .vi-btn-main');

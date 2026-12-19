@@ -811,6 +811,19 @@
       mess('verlassen_heft_'+(wo==='ende'?'ende':'hero'), {kapitel: weitestes+1}, {transport:'sendBeacon'});
       try{ localStorage.setItem('pro_intro_seen','true'); }catch(e){}
     };
+    // Zurueck aus dem Heft: '/' hat kein no-store, der Browser stellt die Seite also aus
+    // dem Back-Forward-Cache wieder her — samt offenem Intro, denn der Einstiegs-Guard
+    // oben laeuft dabei nicht erneut. Dann still schliessen: kein zweites Ausgangs-
+    // Ereignis, keine Blende (Codex-Review 20.12.2026, in jsdom nachgestellt).
+    window.addEventListener('pageshow',function(e){
+      if(!e.persisted || intro.style.display==='none') return;
+      var gesehen=false; try{ gesehen=localStorage.getItem('pro_intro_seen')==='true'; }catch(_){}
+      if(!gesehen) return;
+      laeuft=false;
+      if(G) G.filme.forEach(function(v){ v.pause(); v.removeAttribute('src'); v.load(); });
+      intro.style.display='none';
+      document.body.style.overflow='';
+    });
     window.finishIntro=function(weg){
       mess('verlassen_'+(weg||'sonst'), {kapitel: weitestes+1});
       localStorage.setItem('pro_intro_seen','true');
