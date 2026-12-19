@@ -17,7 +17,7 @@ import { runInContext } from 'node:vm';
 import { ladeEngine, pruefrahmen } from './berichtsheft-laden.mjs';
 
 const t = pruefrahmen();
-const CHAT = readFileSync(new URL('../Assets/js/berichtsheft/ais-chat.js', import.meta.url), 'utf8');
+const CHAT = readFileSync(new URL('../Assets/js/berichtsheft/ais-chat.js', import.meta.url), 'utf8').split('\r\n').join('\n');
 
 // ladeEngine kopiert den Speicher in eine eigene Map — was ein Durchlauf
 // schreibt, muss fuer den naechsten ausdruecklich herausgeholt werden.
@@ -416,41 +416,35 @@ t.ok(wochenSchluessel(datumAusText(faelle[0][0], heute)) === '2026-W38', 'gemeld
 }
 
 // ── Wochenwechsel, Startseite, Kurzwege (v9.3.2) ──────────────────────────
-// Bis v9.3.1 warf oeffnen() nach dem Wochenwechsel einen nicht uebernommenen
-// Entwurf still weg. Jetzt bleibt er mit seiner KW, nur die Nachrichten gehen.
 t.gruppe('Entwurf ueberlebt den Wochenwechsel');
 {
-    const e = frisch({});
-    e.sandbox.getWeekNumber = () => 44;
-    const I = e.sandbox.AISChat._intern;
-    const vorwoche = I.wochenSchluessel(new Date(Date.now() - 7 * 864e5));
+    const vorwoche = e.sandbox.AISChat._intern.wochenSchluessel(new Date(Date.now() - 7 * 864e5));
     const roh = {
         nachrichten: [{ rolle: 'nutzer', text: 'bin Koch' }, { rolle: 'assistent', text: 'Montag steht drin.' }],
         woche: vorwoche, erledigt: false,
         entwurf: { kw: 0, tage: [{ index: 0, entries: ['Server im Rack verbaut'] }] },
     };
-    e.sandbox.localStorage.setItem('bh_chat_v1', JSON.stringify(roh));
-    const o = e.sandbox.AISChat.offenerEntwurf();
+    const alt = frisch({ bh_chat_v1: JSON.stringify(roh) });
+    alt.sandbox.getWeekNumber = () => 44;
+    const I = alt.sandbox.AISChat._intern;
+    const o = alt.sandbox.AISChat.offenerEntwurf();
     t.ok(!!o && o.kw === parseInt(vorwoche.split('-W')[1], 10), 'Startseite sieht den Entwurf mit der KW seines Gespraechs', o && o.kw);
     t.ok(!!o && o.voll.filter(Boolean).length === 1 && o.voll.length === 5, '1 von 5 Tagen voll', o && o.voll.join(','));
 
-    I.setzeEntwurf(I.entwurfLesen(roh.entwurf));
     const g = I.gespraech();
-    g.nachrichten = roh.nachrichten; g.woche = vorwoche;
     t.ok(I.istAbgelaufen(g, new Date()), 'Vorbedingung: das Gespraech gilt als abgelaufen');
     I.wochenwechsel();
     const n = I.gespraech();
     t.ok(n.entwurf.tage[0].entries[0] === 'Server im Rack verbaut', 'Entwurf ist noch da (vorher: weg)');
     t.ok(n.entwurf.kw === parseInt(vorwoche.split('-W')[1], 10), 'Entwurf behaelt seine KW', n.entwurf.kw);
-    t.ok(!JSON.stringify(n.nachrichten).includes('Koch'), 'der alte Kontext ("bin Koch") geht nicht in die neue Woche');
-    t.ok(n.nachrichten.length === 1 && n.nachrichten[0].rolle === 'assistent', 'eine Nachricht sagt, dass der Entwurf noch offen ist');
+    t.ok(n.nachrichten[0].text === 'bin Koch' && n.nachrichten.length === 2, 'vollständiges Gespräch bleibt erhalten');
     t.ok(!I.istAbgelaufen(n, new Date()), 'danach nicht mehr abgelaufen (kein zweites Retten beim naechsten Oeffnen)');
 
     // Gegenprobe: uebernommen bzw. leer → frisch wie bisher.
     const g2 = I.gespraech(); g2.erledigt = true;
     I.wochenwechsel();
     t.ok(!I.gespraech().nachrichten.length && !I.gespraech().entwurf.tage.some(x => x.entries.length), 'uebernommene Woche: frisch angefangen');
-    t.ok(e.sandbox.AISChat.offenerEntwurf() === null || I.gespraech().nachrichten.length === 0, 'ohne Entwurf meldet die Startseite nichts aus dem Gespraech');
+    t.ok(alt.sandbox.AISChat.chats()[0].imHeft && !alt.sandbox.AISChat.offenerEntwurf(), 'erledigte Unterhaltung bleibt im Archiv');
 }
 
 t.gruppe('Kurzwege unter dem Entwurf');
@@ -511,13 +505,17 @@ t.gruppe('Übernehmen → erst Speichern macht erledigt');
     const e = frisch();
     const A = e.sandbox.AISChat;
     const g = A._intern.gespraech();
-    g.erledigt = false; g.uebergeben = { kw: 46, zeit: 1 };
-    A.berichtGespeichert({ week: 45 });
+    g.nachrichten.push({ rolle: 'nutzer', text: 'KW 46' });
+    g.montag = '2026-11-09';
+    g.entwurf.kw = 46;
+    g.uebergeben = { chatId: g.id, montag: g.montag };
+    A._intern.speichern();
+    A.berichtGespeichert({ id: 1, dateFrom: '2026-11-02' });
     t.ok(g.erledigt === false && g.uebergeben, 'andere Woche gespeichert: Entwurf bleibt offen');
-    A.berichtGespeichert({ week: 46 });
+    A.berichtGespeichert({ id: 2, dateFrom: '2026-11-09' });
     t.ok(g.erledigt === true && !g.uebergeben, 'die übergebene Woche gespeichert: erledigt');
     const g2 = A._intern.gespraech(); g2.erledigt = false; delete g2.uebergeben;
-    A.berichtGespeichert({ week: 46 });
+    A.berichtGespeichert({ id: 3, dateFrom: '2026-11-09' });
     t.ok(g2.erledigt === false, 'ohne Übergabe ändert Speichern nichts am Gespräch');
     // Kommentarzeilen raus: der Kommentar zitiert die alte Zeile absichtlich (tests.md)
     const quelle = CHAT.split('function entwurfUebernehmen')[1].split('\nfunction ')[0]
@@ -529,7 +527,7 @@ t.gruppe('Übernehmen → erst Speichern macht erledigt');
     t.ok(quelle.includes('bhStillSpeichern()') && quelle.includes('bhStillZurueck(r.id)'), 'entwurfUebernehmen speichert direkt und bietet Rückgängig');
     t.ok(quelle.includes("typeof bhStillSpeichern !== 'function'"), 'ohne Direkt-Speichern fällt es auf das Formular zurück');
     g.erledigt = true; g.uebergeben = { kw: 46, zeit: 1 };
-    A.uebernahmeZurueck({ week: 46 });
+    A.uebernahmeZurueck({ id: 2 });
     t.ok(g.erledigt === false && !g.uebergeben, 'Rückgängig: der Entwurf ist wieder offen');
     const BER = readFileSync('Assets/js/berichtsheft/bh-bericht.js', 'utf8').split('\r\n').join('\n')
         .split('\n').filter(z => !/^\s*\/\//.test(z)).join('\n');

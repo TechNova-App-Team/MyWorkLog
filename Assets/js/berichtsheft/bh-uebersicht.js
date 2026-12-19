@@ -235,7 +235,7 @@ function hfOffenerEntwurf() {
     if (!e) return null;
     const mo = hfAusDatum(getWeekDates(e.kw, e.jahr).monday);
     const da = hfBerichtFuer(mo);
-    return da && da.status !== 'incomplete' ? null : Object.assign({ montag: mo }, e);
+    return da && da.status !== 'incomplete' ? null : Object.assign({}, e, { montag: mo });
 }
 
 // Einmal je Seitenaufruf: Kam jemand zurueck, waehrend ein Entwurf wartet?
@@ -281,7 +281,7 @@ function renderNow() {
     const ico = (n) => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
     // data-mess: Klick-Messpunkt (bh-start.js). Der Name kommt aus dem Ziel, nicht
     // aus dem Text — der wechselt je Lage und Sprache.
-    const messName = (onclick) => 'hero_' + (onclick === 'AISChat.oeffnen()' ? 'assistent'
+    const messName = (onclick) => 'hero_' + (onclick.startsWith('AISChat.oeffnen(') ? 'assistent'
         : onclick.startsWith('AISChat.entwurfUebernehmen') ? 'entwurf_uebernehmen'
         : onclick.startsWith('AISChat.nachtragen') ? 'nachtragen'
         : /^openWeek|^hfLuecke/.test(onclick) ? 'selbst' : /^editReport/.test(onclick) ? 'weiter'
@@ -337,8 +337,9 @@ function renderNow() {
             entwurf.voll.map(v => `<span class="hf-tag-strich${v ? ' is-voll' : ''}"></span>`).join('') +
             `<span class="hf-tage-text" aria-hidden="true">${escapeHtml(L(`${n} von ${entwurf.voll.length} Tagen`, `${n} of ${entwurf.voll.length} days`))}</span></div>`;
         if (!hfEntwurfGemeldet && typeof bhMess === 'function') { hfEntwurfGemeldet = true; bhMess('entwurf_wartet_gesehen'); }
-        aktionen = cta(L('Ins Heft speichern', 'Save to report book'), 'AISChat.entwurfUebernehmen()', 'check') +
-            chip(L('Im Assistenten weiter', 'Continue in the assistant'), assistent, 'sparkles');
+        const chatId = escapeHtml(JSON.stringify(entwurf.chatId));
+        aktionen = cta(L('Ins Heft speichern', 'Save to report book'), `AISChat.entwurfUebernehmen(${chatId})`, 'check') +
+            chip(L('Im Assistenten weiter', 'Continue in the assistant'), `AISChat.oeffnen(${chatId})`, 'sparkles');
     } else if (!reports.length) {
         titel = L(t('Dein erstes ', 'Berichtsheft'), t('Your first ', 'report book'));
         text = L('Erzähl dem Assistenten in ein paar Sätzen, was diese Woche los war. Er schreibt daraus den Bericht, du prüfst ihn nur noch.',
@@ -798,8 +799,8 @@ function openWeek(week, year) {
 // ═══════════════════════════════════════
 
 // Erste inhaltliche Zeile einer Woche — ohne Aufzaehlungszeichen, ohne die
-// Tagesueberschriften aus combineDailyToWeeklyText() ("Montag:") und ohne das
-// Status-Etikett der Engine ("Krank — keine Tätigkeiten").
+// Tagesueberschriften aus combineDailyToWeeklyText() ("Montag:"). Bei reinen
+// Fehlwochen ist der Statusvermerk der einzige Inhalt.
 const HF_TAGKOPF = /^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Monday|Tuesday|Wednesday|Thursday|Friday):?$/i;
 // Quelle nach r.mode wie die Wortzahl der Zeile, nicht danach, ob dailyActivities existiert:
 // der IHK-Import legt auch Wochen im Wochenmodus mit LEEREN Tagesfeldern an, und die Zeile
@@ -812,13 +813,16 @@ function hfVorschau(r) {
         : '';
     const quellen = r.mode === 'daily' ? [tage, r.activities, r.school] : [r.activities, tage, r.school];
     const klar = (s) => window.BHText && typeof BHText.klartext === 'function' ? BHText.klartext(String(s)) : String(s);
+    let vermerk = '';
     for (const quelle of quellen) {
         for (const roh of klar(quelle || '').split('\n')) {
             const z = roh.replace(/^\s*[•\-*–·]\s*/, '').trim();
-            if (z && !HF_TAGKOPF.test(z) && !/keine Tätigkeiten|no activities/i.test(z)) return z;
+            if (!z || HF_TAGKOPF.test(z)) continue;
+            if (!/keine Tätigkeiten|no activities/i.test(z)) return z;
+            if (!vermerk) vermerk = z;
         }
     }
-    return '';
+    return vermerk;
 }
 
 function renderReports() {

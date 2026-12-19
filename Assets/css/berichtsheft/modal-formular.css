@@ -733,7 +733,20 @@
 }
 .rm-zu { grid-column: 3; align-self: center; border-color: rgba(var(--rm-tinte-rgb), 0.18); color: var(--papier-tinte-2); }
 .rm-zu:hover { background: rgba(var(--rm-tinte-rgb), 0.06); color: var(--papier-tinte); border-color: rgba(var(--rm-tinte-rgb), 0.3); }
-.rm form { padding: 0 28px 0 var(--rm-einzug); }
+.rm form, .rm-inhalt { padding: 0 28px 0 var(--rm-einzug); }
+.rm-inhalt { overflow-wrap: anywhere; }
+.rm-daten, .rm-leseaktionen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    padding: 20px 0;
+}
+.rm-daten { border-bottom: 1px solid var(--papier-linie); }
+.rm-daten dt, .rm-stunden { color: var(--papier-tinte-2); font-size: 0.8rem; }
+.rm-daten dd { margin: 3px 0 0; color: var(--kuli); font-weight: 600; }
+.rm-stunden { margin-left: auto; font-family: var(--font-mono); }
+.rm-leseaktionen { gap: 10px; }
 
 .rm-abschnitt { border-bottom-color: var(--papier-linie); }
 .rm-h { color: var(--papier-tinte); }
@@ -767,7 +780,8 @@
 /* Schreibfeld: Kuli-Blau auf Linien. Zeilenhöhe fest, damit der Text AUF den Linien steht */
 .rm .bt,
 .rm .bt.ist-aktiv { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
-.rm .bt-feld {
+.rm .bt-feld,
+.rm .bt-ansicht {
     --rm-zeile: 26px;
     padding: 2px 2px 6px;
     color: var(--kuli);
@@ -777,7 +791,9 @@
     background-attachment: local;
     background-position: 0 2px;
 }
-.rm .bt-tag .bt-feld { font-size: 0.9rem; line-height: var(--rm-zeile); }
+.rm .bt-tag .bt-feld, .rm .daily-day-block .bt-ansicht { font-size: 0.9rem; line-height: var(--rm-zeile); }
+.rm .bt-ansicht { min-height: calc(3 * var(--rm-zeile) + 8px); }
+.rm .bt-ansicht .bt-z + .bt-z[data-art]:not([data-ebene]) { margin-top: 0; }
 .rm .bt-z { min-height: 26px; }
 .rm .bt-z strong { color: inherit; }
 .rm .bt-z[data-art]::before { color: var(--papier-tinte-2); }
@@ -809,6 +825,9 @@
 /* Schultag-Stempel: hinter dem Tagesnamen, nicht über dem Text */
 .rm .daily-day-block.is-school-day .day-name::after {
     content: 'Berufsschule';
+}
+.rm .daily-day-block.is-school-day .day-name::after,
+.rm-schultag {
     display: inline-block;
     margin-left: 10px;
     padding: 2px 7px;

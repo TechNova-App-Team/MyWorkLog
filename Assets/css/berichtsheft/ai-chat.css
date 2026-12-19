@@ -1,26 +1,50 @@
 /* ═══ BERICHTSHEFT-ASSISTENT (Chat, Vollbild) ═══
-   Logik: Assets/js/berichtsheft/ais-chat.js. Markup: #aicView in index.html.
+   Logik: Assets/js/berichtsheft/ais-chat.js, Licht: ais-licht.js, Verlauf:
+   ais-verlauf.js. Markup: #aicView in pages/berichtsheft/index.html.
 
-   Farbe ist hier knapp gehalten: Violett nur fuer die Marke des Assistenten
-   und den Fokus. Die Hauptaktionen ("Senden", "In den Bericht uebernehmen")
-   sind hell auf dunkel (--text-main auf --bg-deep) — Weiss auf --primary
-   (#8b5cf6) erreicht nur 4,2:1 und faellt unter AA fuer normalen Text.
+   Polarlicht-Fassung seit 19.12.2026 (Entwurf Lokales/entwurf-chat/polarlicht.html,
+   vom Nutzer gewaehlt: "Polarlicht, aber moderner, sanfter, eleganter"). Das EINE
+   Element mit Farbe ist das Licht hinter dem Schreibfeld; alles andere bleibt
+   ruhig: Glas, Haarlinien, Text in drei Stufen. Kein Stapel links (Wunsch: "nicht
+   die Chats einfach standard links anzeigen"), der Verlauf ist ein Blatt.
+
+   Die Hauptaktionen ("Senden", "Ins Heft speichern") sind hell auf dunkel
+   (--text-main auf --bg-deep): Weiss auf --primary erreicht nicht ueberall AA.
+   Kein --primary-light: das ist in allen Themes noch Violett.
 
    Ebenen: das alte Panel (z 950/960, jetzt "Einstellungen") liegt UEBER dem
    Chat (945), das Berichtsformular (1000) ebenfalls. */
 
 .aic {
+    --nacht: color-mix(in srgb, var(--bg-deep) 74%, black);
+    --glas: color-mix(in srgb, var(--bg-card) 44%, transparent);
+    --glas-dicht: color-mix(in srgb, var(--bg-card) 82%, transparent);
+    --kante: rgba(255, 255, 255, 0.07);
+    --kante-2: rgba(255, 255, 255, 0.12);
+    --schatten: rgba(0, 0, 0, 0.7);
+    --gleit: cubic-bezier(0.16, 1, 0.3, 1);
     position: fixed;
     inset: 0;
     z-index: 945;
     display: grid;
-    grid-template-columns: 272px minmax(0, 1fr);
-    background: var(--bg-deep);
+    grid-template-columns: minmax(0, 1fr);
+    isolation: isolate;
+    background: var(--nacht);
     color: var(--text-main);
     font-family: var(--font-main);
 }
+[data-theme="light"] .aic {
+    --nacht: var(--bg-deep);
+    --glas: color-mix(in srgb, white 58%, transparent);
+    --glas-dicht: color-mix(in srgb, white 88%, transparent);
+    --kante: rgba(21, 19, 29, 0.07);
+    --kante-2: rgba(21, 19, 29, 0.13);
+    --schatten: rgba(21, 19, 29, 0.22);
+}
 .aic[hidden] { display: none; }
 body.aic-offen { overflow: hidden; }
+/* Die Löschmeldung mit Rückgängig verdeckte fünf Sekunden lang die Kopfzeile. */
+body.aic-offen > .toast { top: 72px; max-width: calc(100vw - 40px); }
 /* Der Chat deckt alles (fixed, inset 0, deckender Grund). Darunter zeichnete
    Chrome trotzdem die ganze Seite samt 3D-Papierstapel weiter — gemessen ~86 MB
    Grafikspeicher fuer Unsichtbares (14.10.2026). Toasts und Dialoge haengen am
@@ -30,209 +54,126 @@ body.aic-offen { overflow: hidden; }
 body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeckt 0s linear 0.25s forwards; }
 @keyframes aicVerdeckt { to { visibility: hidden; } }
 
-/* ── Seitenleiste ─────────────────────────────────────────────── */
-.aic-rail {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-height: 0;
-    padding: 16px 12px 12px;
-    background: var(--bg-surface);
-    border-right: 1px solid var(--border);
-}
-.aic-rail-kopf {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 4px 8px 14px;
-}
-.aic-avatar,
-.aic-leer-marke {
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-    background: var(--primary-dim);
-    border: 1px solid rgba(var(--primary-rgb), 0.18);
-    color: var(--primary-light);
-}
-/* MyWorkLog-Symbol links neben "Berichtsheft" (Form 1:1 aus /favicon.svg, in currentColor:
-   favicon.svg schaltet nach dem SYSTEM-Farbschema, die Seite nach data-theme). Nutzer 06.12.2026:
-   "links neben Berichtsheft" — der Chat-Kopf mit dem Modellnamen war falsch. Ohne Kachel, wie im
-   Seitenkopf (.hf-marke). */
-.aic-rail-marke { flex: none; width: 22px; height: 22px; margin-left: 2px; color: var(--text-main); }
-.aic-rail-titel { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
-
-.aic-neu,
-.aic-rail-einst {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 9px 10px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-light);
-    background: transparent;
-    color: var(--text-main);
-    font: inherit;
-    font-size: 0.88rem;
-    font-weight: 500;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-.aic-neu:hover,
-.aic-rail-einst:hover { background: var(--bg-hover); border-color: var(--border-hover); }
-.aic-neu .icon,
-.aic-rail-einst .icon { width: 16px; height: 16px; color: var(--text-secondary); }
-.aic-rail-einst { border-color: transparent; color: var(--text-secondary); margin-top: 6px; }
-
-.aic-rail-t {
-    margin: 16px 10px 4px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--text-muted);
-}
-.aic-verlauf {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    margin: 0 -4px;
-    padding: 0 4px;
-}
-.aic-verlauf-leer { padding: 6px 10px; font-size: 0.8rem; line-height: 1.5; color: var(--text-dim); }
-.aic-verlauf-eintrag {
-    display: grid;
-    gap: 2px;
-    width: 100%;
-    padding: 8px 10px;
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-}
-.aic-verlauf-eintrag:hover { background: var(--bg-hover); }
-/* Eintrag + Loeschen als Geschwister (kein Knopf im Knopf). Der Papierkorb
-   liegt ueber dem rechten Rand des Eintrags und erscheint beim Zeigen;
-   ohne Hover (Touch) steht er immer da — sonst waere Loeschen am Handy
-   unerreichbar (CLAUDE.md: "Touch hat kein :hover"). */
-.aic-verlauf-zeile { position: relative; }
-.aic-verlauf-zeile .aic-verlauf-eintrag { padding-right: 38px; }
-.aic-verlauf-weg {
-    position: absolute;
-    top: 50%;
-    right: 4px;
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    margin-top: -15px;
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--text-muted);
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-.aic-verlauf-weg .icon { width: 15px; height: 15px; }
-.aic-verlauf-zeile:hover .aic-verlauf-weg,
-.aic-verlauf-weg:focus-visible { opacity: 1; }
-.aic-verlauf-weg:hover { background: rgba(var(--danger-rgb), 0.12); color: var(--danger); }
-.aic-verlauf-weg:active { transform: scale(0.94); }
-@media (hover: none) { .aic-verlauf-weg { opacity: 1; } }
-.aic-verlauf-leeren {
-    align-self: flex-start;
-    margin: 10px 6px 4px;
-    padding: 4px 6px;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--text-muted);
-    font: inherit;
-    font-size: 0.76rem;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-}
-.aic-verlauf-leeren:hover { color: var(--danger); }
-.aic-verlauf-kw {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 0.84rem;
-    font-weight: 500;
-    color: var(--text-main);
-}
-.aic-verlauf-kw span { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400; color: var(--text-muted); }
-.aic-verlauf-vor {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-}
-.aic-schleier { display: none; }
-
-/* ── Hauptspalte ──────────────────────────────────────────────── */
+/* ── Hauptbereich + Licht ─────────────────────────────────────── */
 .aic-haupt {
+    position: relative;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     min-width: 0;
     min-height: 0;
+    isolation: isolate;
 }
+.aic-licht-rahmen {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.aic-licht {
+    --licht-y: 30vh;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: clamp(340px, 64vh, 620px);
+    transform: translate3d(0, var(--licht-y), 0);
+    transition: transform 1.1s var(--gleit), opacity 0.9s ease;
+}
+.aic-licht canvas { display: block; width: 100%; height: 100%; }
+.aic-licht.ohne-gl canvas { display: none; }
+/* Rueckfall ohne WebGL: ein ruhiger Schein statt der Faeden. */
+.aic-licht.ohne-gl { background: radial-gradient(60% 18% at 50% 50%, rgba(var(--primary-rgb), 0.28), transparent 70%); }
+.aic:not(.is-leer) .aic-licht { opacity: 0.72; }
+.aic-kopf, .aic-scroll, .aic-eingabe { position: relative; z-index: 1; }
+
+/* ── Kopf ─────────────────────────────────────────────────────── */
 .aic-kopf {
+    z-index: 3;
     display: flex;
     align-items: center;
     gap: 4px;
     height: 56px;
-    padding: 0 12px 0 20px;
-    border-bottom: 1px solid var(--border);
-}
-.aic-titel {
-    margin-right: auto;
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    padding: 0 12px;
 }
 .aic-kopf-knopf {
-    display: grid;
-    place-items: center;
-    width: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 36px;
     height: 36px;
+    padding: 0;
     border: 0;
-    border-radius: var(--radius-sm);
+    border-radius: 10px;
     background: transparent;
-    color: var(--text-secondary);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.84rem;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 }
 .aic-kopf-knopf:hover { background: var(--bg-hover); color: var(--text-main); }
-.aic-kopf-knopf svg { width: 18px; height: 18px; }
-.aic-menue { display: none; }
+.aic-kopf-knopf:active { transform: scale(0.97); }
+.aic-kopf-knopf:disabled { opacity: 0.4; background: transparent; cursor: default; transform: none; }
+.aic-kopf-knopf .icon,
+.aic-kopf-knopf > svg { width: 17px; height: 17px; }
+.aic-kopf-mit-text { padding: 0 11px 0 10px; }
+.aic-kopf-knopf[aria-expanded="true"] { background: var(--bg-hover); color: var(--text-main); }
+#aicVlKnopf {
+    flex: none;
+    background: transparent;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.9rem;
+    position: relative;
+}
+#aicVlKnopf .icon {
+    width: 20px;
+    height: 20px;
+    filter: drop-shadow(0 0 6px rgba(var(--primary-rgb), 0.65));
+}
+#aicVlKnopf::after {
+    content: '';
+    position: absolute;
+    inset: auto 10px 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+#aicVlKnopf:is(:hover, [aria-expanded="true"])::after { opacity: 1; }
+.aic-kbd {
+    padding: 0;
+    font-weight: 400;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--text-muted);
+}
+.aic-kopf-trenn { width: 1px; height: 16px; margin: 0 4px; background: var(--kante-2); }
+.aic-kopf-platz { flex: 1 1 auto; }
 
 /* ── Modellwahl im Titel (seit v8.5.12, ais-chat.js menueZeichnen) ──
-   Der Titel IST der Schalter, wie bei einem Chatbot. Das Menue haengt am Kopf
-   (position: relative) und liegt ueber dem Verlauf, nicht in ihm. */
-.aic-kopf { position: relative; }
-/* Ausgleich fuer das Polster des Knopfs an der UEBERSCHRIFT, nicht am Knopf: ein negativer
-   Rand am Knopf in einem inhaltsbreiten h2 schnitt den Namen ab ("Kestrel 3.1 Tu..."). */
-.aic-kopf .aic-titel { min-width: 0; margin-left: -10px; }
+   Der Titel IST der Schalter, wie bei einem Chatbot. Das Menue haengt am
+   Modell-Block (position: relative) und klappt von dort auf. */
+.aic-kopf-modell { position: relative; min-width: 0; }
+.aic-titel {
+    min-width: 0;
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
 .aic-modell {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     max-width: 100%;
-    padding: 6px 10px;
+    height: 36px;
+    padding: 0 8px 0 10px;
     border: 0;
-    border-radius: var(--radius-sm);
+    border-radius: 10px;
     background: transparent;
     color: inherit;
     font: inherit;
@@ -242,21 +183,23 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 .aic-modell:hover, .aic-modell[aria-expanded="true"] { background: var(--bg-hover); }
 .aic-modell:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.8); outline-offset: 1px; }
 .aic-modell-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.aic-modell svg { flex: none; width: 16px; height: 16px; color: var(--text-secondary); transition: transform 0.2s var(--ease-out); }
+.aic-modell svg { flex: none; width: 15px; height: 15px; color: var(--text-muted); transition: transform 0.2s var(--ease-out); }
 .aic-modell[aria-expanded="true"] svg { transform: rotate(180deg); }
 .aic-modell-menue {
     position: absolute;
-    top: 50px;
-    left: 12px;
+    top: 44px;
+    left: 0;
     z-index: 20;
     display: grid;
     gap: 2px;
     width: min(360px, calc(100vw - 24px));
     padding: 6px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    background: var(--bg-card);
-    box-shadow: var(--shadow-lg);
+    border-radius: 18px;
+    /* Zwei Ebenen: --glas-dicht traegt Alpha, darunter laege sonst der Chat. */
+    background: linear-gradient(var(--glas-dicht), var(--glas-dicht)), var(--bg-deep);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    box-shadow: inset 0 0 0 1px var(--kante-2), 0 30px 80px -30px var(--schatten);
     transform-origin: top left;
     animation: aicMenueAuf 0.16s var(--ease-out);
 }
@@ -268,7 +211,7 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     gap: 3px;
     padding: 10px 40px 11px 12px;
     border: 0;
-    border-radius: var(--radius-sm);
+    border-radius: 12px;
     background: transparent;
     color: var(--text-main);
     font: inherit;
@@ -280,13 +223,13 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 .aic-modell-opt:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.8); outline-offset: -2px; }
 .aic-modell-opt[aria-checked="true"] { background: rgba(var(--primary-rgb), 0.1); }
 .aic-modell-opt-kopf { display: flex; align-items: center; gap: 8px; }
-.aic-modell-opt-name { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+.aic-modell-opt-name { font-family: var(--font-display); font-size: 0.95rem; font-weight: 500; letter-spacing: -0.01em; }
 .aic-modell-marke {
     padding: 1px 7px;
     border-radius: 999px;
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--kante-2);
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-secondary);
 }
 .aic-modell-marke.is-turbo { border-color: rgba(var(--primary-rgb), 0.45); background: rgba(var(--primary-rgb), 0.14); color: var(--text-main); }
@@ -301,8 +244,8 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 .aic-modell-mehr {
     margin-top: 4px;
     padding: 9px 12px 8px;
-    border-top: 1px solid var(--border-light);
-    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    border-top: 1px solid var(--kante);
+    border-radius: 0 0 12px 12px;
     font-size: 0.8rem;
     color: var(--text-secondary);
     text-decoration: none;
@@ -316,45 +259,144 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 
 /* Einmalige Ankuendigung (ersetzt den Gemini-Dialog cv2-hinweis) und die Zeile
    "X hat geschrieben", wenn nicht die gewaehlte Stufe geantwortet hat. */
-.aic-ankuendigung .aic-inhalt { padding: 12px 16px 14px; border: 1px solid rgba(var(--primary-rgb), 0.28); border-radius: var(--radius); background: rgba(var(--primary-rgb), 0.06); }
+.aic-ankuendigung .aic-inhalt { padding: 12px 16px 14px; border-radius: 18px; background: var(--glas-dicht); box-shadow: inset 0 0 0 1px var(--kante-2); }
 .aic-ankuendigung .aic-text + .aic-text { margin-top: 8px; }
-.aic-ankuendigung-t { margin: 0 0 6px; font-family: var(--font-display); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; }
+.aic-ankuendigung-t { margin: 0 0 6px; font-family: var(--font-display); font-weight: 500; font-size: 1rem; letter-spacing: -0.015em; }
 .aic-knopf.is-ruhig { border-color: transparent; color: var(--text-secondary); }
 .aic-knopf.is-ruhig:hover { color: var(--text-main); }
 .aic-wer { margin: 8px 0 0; font-size: 0.78rem; color: var(--text-muted); }
 
-.aic-scroll { overflow-y: auto; overscroll-behavior: contain; }
+.aic-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .aic-spalte {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 24px;
     width: 100%;
-    max-width: 760px;
+    max-width: 768px;
     min-height: 100%;
     margin: 0 auto;
-    padding: 32px 24px 28px;
+    padding: 28px 24px 28px;
 }
+
+/* ── Leerer Chat: die Frage, darunter das Schreibfeld, in der Mitte ──
+   Das DOM bleibt gleich (ais-chat.js schreibt den Leerzustand in #aicNachrichten,
+   das Schreibfeld steht darunter). Mit display:contents werden Frage, Feld und
+   Vorschlaege zu Geschwistern im Hauptbereich und per order umgestellt — so
+   verliert das Textfeld beim ersten Senden weder Fokus noch Inhalt, und
+   leerUmschalten() laesst es nach unten gleiten. Die zwei Abstandhalter (::before,
+   ::after) stellen den Block knapp ueber die Mitte. */
+.aic.is-leer .aic-haupt {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+.aic.is-leer .aic-kopf { position: sticky; top: 0; order: 0; flex: none; }
+.aic.is-leer :is(.aic-scroll, .aic-spalte, .aic-leer) { display: contents; }
+.aic.is-leer .aic-haupt::before,
+.aic.is-leer .aic-haupt::after { content: ''; flex: 1 1 0; min-height: 12px; }
+.aic.is-leer .aic-haupt::before { order: 2; }
+.aic.is-leer .aic-haupt::after { order: 20; flex-grow: 1.3; min-height: 32px; }
+.aic.is-leer :is(.aic-spalte, .aic-leer) > *,
+.aic.is-leer .aic-eingabe {
+    flex: none;
+    width: min(720px, calc(100% - 48px));
+    margin-inline: auto;
+}
+.aic.is-leer .aic-preis { order: 1; margin-top: 4px; }
+.aic.is-leer .aic-ankuendigung { order: 3; margin-bottom: 28px; }
+.aic.is-leer .aic-leer-marke { display: none; }
+.aic.is-leer .aic-leer-t { order: 4; text-align: center; }
+.aic.is-leer .aic-leer-s { order: 5; width: min(46ch, calc(100% - 48px)); margin-top: 10px; margin-bottom: 0; text-align: center; color: var(--text-muted); text-wrap: balance; }
+.aic.is-leer .aic-eingabe { order: 6; margin-top: 32px; padding: 0; }
+.aic.is-leer .aic-hinweis { display: none; }
+.aic.is-leer .aic-profil-stil { display: none; }
+.aic-starthilfe {
+    order: 7;
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.aic-starthilfe > button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    min-height: 36px;
+    border: 1px solid var(--kante-2);
+    border-radius: 20px;
+    background: var(--glas);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.81rem;
+    cursor: pointer;
+}
+.aic-starthilfe > button:is(:hover, [aria-expanded="true"]) { color: var(--text-main); background: var(--bg-hover); }
+.aic-starthilfe > button:focus-visible { outline: 2px solid var(--text-main); outline-offset: 2px; }
+.aic-beispiele .icon { width: 15px; height: 15px; }
+.aic-beispiele::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+.aic-beispiele[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.aic-beispiele[aria-expanded="false"] ~ .aic-vorschlaege { display: none; }
+.aic-starthilfe .aic-vorschlaege {
+    max-width: 580px;
+    margin-top: 6px;
+    padding: 5px;
+    border: 1px solid var(--kante-2);
+    border-radius: 18px;
+    background: var(--glas-dicht);
+}
+.aic-starthilfe .aic-vorschlag {
+    width: 100%;
+    text-align: left;
+    text-wrap: pretty;
+    color: var(--text-secondary);
+    border-radius: 12px;
+    padding: 11px 14px;
+}
+.aic.is-leer .aic-leer-vw { order: 9; }
 
 /* ── Nachrichten ──────────────────────────────────────────────── */
 .aic-n { display: flex; animation: aicRein 0.28s var(--ease-out) both; }
 @keyframes aicRein { from { opacity: 0; transform: translateY(6px); } }
 .aic-n.is-nutzer { justify-content: flex-end; }
 .aic-blase {
-    max-width: min(78%, 560px);
+    max-width: min(80%, 560px);
     margin: 0;
-    padding: 10px 15px;
-    border-radius: 18px 18px 6px 18px;
-    background: color-mix(in srgb, var(--primary) 13%, var(--bg-card));
-    border: 1px solid rgba(var(--primary-rgb), 0.16);
+    padding: 12px 16px;
+    border-radius: 20px 20px 6px 20px;
+    background: var(--glas-dicht);
+    box-shadow: inset 0 0 0 1px var(--kante);
     font-size: 0.95rem;
     line-height: 1.55;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
-.aic-n.is-assistent { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
-.aic-avatar { width: 30px; height: 30px; border-radius: 9px; }
-.aic-avatar .icon { width: 15px; height: 15px; }
-.aic-inhalt { min-width: 0; padding-top: 4px; }
+.aic-n.is-assistent { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; }
+.aic-avatar {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 25px;
+    margin-top: 2px;
+    color: var(--text-main);
+}
+.aic-avatar .icon {
+    width: 18px;
+    height: 18px;
+    filter: drop-shadow(0 0 5px rgba(var(--primary-rgb), 0.5));
+}
+.aic-inhalt { min-width: 0; padding-top: 2px; }
 .aic-text {
     margin: 0;
     font-size: 0.95rem;
@@ -364,10 +406,10 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 }
 .aic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .aic-chip {
-    padding: 3px 9px;
-    border-radius: 6px;
-    border: 1px solid var(--border-light);
-    background: var(--bg-card);
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--kante-2);
+    background: transparent;
     font-size: 0.78rem;
     color: var(--text-secondary);
 }
@@ -380,7 +422,7 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     min-height: 36px;
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px dashed var(--border-hover);
+    border: 1px dashed var(--kante-2);
     background: transparent;
     color: var(--text-secondary);
     font: inherit;
@@ -399,9 +441,9 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 .aic-warte {
     max-width: 440px;
     padding: 14px 16px 12px;
-    border: 1px solid var(--border-light);
-    border-radius: 14px;
-    background: var(--bg-card);
+    border-radius: 18px;
+    background: var(--glas-dicht);
+    box-shadow: inset 0 0 0 1px var(--kante);
 }
 .aic-warte-kopf { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .aic-warte-blatt { display: grid; gap: 12px; }
@@ -453,7 +495,7 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     gap: 12px;
     margin: 14px 0 0;
     padding-top: 10px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--kante);
     font-size: 0.82rem;
     line-height: 1.45;
     color: var(--text-secondary);
@@ -469,9 +511,10 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 13px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-light);
+    min-height: 36px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--kante-2);
     background: transparent;
     color: var(--text-main);
     font: inherit;
@@ -480,23 +523,18 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
-.aic-knopf:hover { background: var(--bg-hover); border-color: var(--border-hover); }
-.aic-knopf:active { transform: scale(0.98); }
+.aic-knopf:hover { background: var(--bg-hover); border-color: var(--kante-2); }
+.aic-knopf:active { transform: scale(0.97); }
 .aic-knopf:disabled { opacity: 0.4; cursor: default; transform: none; }
 .aic-knopf .icon { width: 15px; height: 15px; }
-.aic-knopf.is-haupt { background: var(--text-main); border-color: var(--text-main); color: var(--bg-deep); font-weight: 600; }
+.aic-knopf.is-haupt { background: var(--text-main); border-color: var(--text-main); color: var(--bg-deep); }
 .aic-knopf.is-haupt:hover { background: color-mix(in srgb, var(--text-main) 88%, var(--bg-deep)); }
 .aic-knopf.is-haupt:disabled:hover { background: var(--text-main); }
 .aic-knopf:focus-visible,
-.aic-neu:focus-visible,
-.aic-rail-einst:focus-visible,
 .aic-kopf-knopf:focus-visible,
-.aic-verlauf-eintrag:focus-visible,
 .aic-vorschlag:focus-visible,
 .aic-senden:focus-visible,
-.aic-profil-knopf:focus-visible,
-.aic-verlauf-weg:focus-visible,
-.aic-verlauf-leeren:focus-visible {
+.aic-profil-knopf:focus-visible {
     outline: 2px solid rgba(var(--primary-rgb), 0.6);
     outline-offset: 2px;
 }
@@ -507,9 +545,9 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
    wie den Vordruck. */
 .aic-woche {
     margin-top: 12px;
-    border: 1px solid var(--border-light);
-    border-radius: 14px;
-    background: var(--bg-card);
+    border-radius: 20px;
+    background: var(--glas-dicht);
+    box-shadow: inset 0 0 0 1px var(--kante), 0 20px 60px -36px var(--schatten);
     overflow: hidden;
 }
 .aic-woche-kopf {
@@ -517,25 +555,25 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 18px 12px;
-    border-bottom: 1px solid var(--border);
+    padding: 15px 20px 13px;
+    border-bottom: 1px solid var(--kante);
     font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
 }
 .aic-woche-meta { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400; color: var(--text-muted); }
-/* Die Karte des Entwurfs steht in der Textspalte der Antworten (Avatar 30 px
-   + Abstand 12 px), nicht unter dem Avatar. */
-.aic-n.is-karte { display: block; padding-left: 42px; }
+/* Die Karte beginnt in der Textspalte der Antworten (Symbol 18 px + Abstand 12 px). */
+.aic-n.is-karte { display: block; padding-left: 30px; }
 .aic-n.is-karte .aic-woche { margin-top: 0; }
 .aic-tag {
     position: relative;
     display: grid;
     grid-template-columns: 116px minmax(0, 1fr);
     gap: 4px 16px;
-    padding: 12px 18px;
+    padding: 12px 20px;
 }
-.aic-tag + .aic-tag { border-top: 1px solid var(--border); }
+.aic-tag + .aic-tag { border-top: 1px solid var(--kante); }
 .aic-tag-kopf { display: flex; flex-direction: column; gap: 3px; }
 .aic-tag-rumpf { display: grid; gap: 4px; min-width: 0; }
 /* Leer = sichtbar leer, nicht versteckt: ein Tag ohne Eintrag gehoert nicht
@@ -552,11 +590,11 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     inset: 8px auto 8px 0;
     width: 2px;
     border-radius: 2px;
-    background: var(--primary-light);
+    background: var(--primary);
     animation: aicNeu 2.4s var(--ease-out) both;
 }
 @keyframes aicNeu { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
-.aic-tag-name { font-size: 0.85rem; font-weight: 600; }
+.aic-tag-name { font-size: 0.85rem; font-weight: 500; }
 .aic-tag-h { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
 .aic-tag-marke {
     align-self: flex-start;
@@ -590,9 +628,8 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 12px 18px 14px;
-    border-top: 1px solid var(--border);
-    background: var(--bg-surface);
+    padding: 12px 20px 16px;
+    border-top: 1px solid var(--kante);
 }
 /* Der Hauptknopf bleibt beim Lesen der Tage sichtbar. clip statt hidden: hidden macht .aic-woche
    zum Scroll-Container, und sticky klebt dann nie. Nur am Entwurf. */
@@ -602,9 +639,10 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     bottom: 0;
     z-index: 2;
     display: flex;
-    padding: 12px 18px;
-    border-top: 1px solid var(--border);
-    background: var(--bg-surface);
+    padding: 12px 20px;
+    border-top: 1px solid var(--kante);
+    /* Klebt beim Lesen unten: darunter scrollen die Tage, also deckend. */
+    background: linear-gradient(var(--glas-dicht), var(--glas-dicht)), var(--nacht);
 }
 .aic-woche-fuss.is-unter-haupt { border-top: 0; padding-top: 0; }
 .aic-woche-hinweis {
@@ -690,15 +728,14 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     .aic-preis-zu { grid-column: 3; grid-row: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .aic-preis { transition: none; } }
-.aic-leer-marke { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 18px; }
-.aic-leer-marke .icon { width: 19px; height: 19px; }
+.aic-leer-marke { display: none; }
 .aic-leer-t {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.4rem, 3vw, 1.75rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
     text-wrap: balance;
 }
 .aic-leer-s {
@@ -709,87 +746,73 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     color: var(--text-secondary);
     text-wrap: pretty;
 }
-.aic-vorschlaege { display: grid; gap: 8px; width: 100%; }
+/* Beispielsaetze: leise Zeilen statt Karten, die Frage und das Feld bleiben vorn. */
+.aic-vorschlaege { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
 .aic-vorschlag {
-    padding: 12px 15px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border-light);
-    background: transparent;
-    color: var(--text-secondary);
-    font: inherit;
-    font-size: 0.9rem;
-    line-height: 1.45;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-.aic-vorschlag:hover { background: var(--bg-hover); border-color: var(--border-hover); color: var(--text-main); }
-
-/* ── Eingabe ──────────────────────────────────────────────────── */
-.aic-eingabe { padding: 0 24px calc(14px + env(safe-area-inset-bottom)); }
-.aic-box {
-    max-width: 712px;
-    margin: 0 auto;
-    padding: 10px 10px 10px 14px;
-    border: 1px solid var(--border-light);
-    border-radius: 18px;
-    background: var(--bg-card);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.aic-box:focus-within {
-    border-color: rgba(var(--primary-rgb), 0.45);
-    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
-}
-.aic-profil {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-    padding-bottom: 8px;
-    margin-bottom: 6px;
-    border-bottom: 1px solid var(--border);
-}
-.aic-profil-teil {
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--bg-hover);
-    font-size: 0.76rem;
-    color: var(--text-secondary);
-}
-.aic-profil-fehlt {
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: rgba(var(--warning-rgb), 0.12);
-    font-size: 0.76rem;
-    color: var(--warning);
-}
-.aic-profil-knopf {
-    margin-left: auto;
-    padding: 2px 6px;
+    max-width: 100%;
+    padding: 8px 16px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 18px;
     background: transparent;
     color: var(--text-muted);
     font: inherit;
-    font-size: 0.76rem;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
     cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
-.aic-profil-knopf:hover { color: var(--text-main); }
-.aic-zeile { display: flex; align-items: flex-end; gap: 10px; }
+.aic-vorschlag:hover { background: var(--bg-hover); color: var(--text-main); }
+.aic-vorschlag:active { transform: scale(0.99); }
+
+/* ── Eingabe: Glas ueber dem Licht ────────────────────────────────
+   Die Schreibzeile steht oben, die Leiste mit Beruf, Einstellungen, Vorwissen
+   darunter (order) — man liest zuerst, wo man schreibt, nicht die Einstellungen.
+   Der Rand ist ein Verlauf vom Akzent ins Neutrale (Maske, 1 px) und wird beim
+   Schreiben voll: die Antwort auf den Fokus, kein Dauerleuchten. */
+.aic-eingabe { padding: 0 24px calc(14px + env(safe-area-inset-bottom)); }
+.aic-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 8px 8px 18px;
+    border-radius: 26px;
+    background: var(--glas);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 70px -30px var(--schatten);
+}
+.aic-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(115deg, rgba(var(--primary-rgb), 0.6), var(--kante-2) 38%, var(--kante) 62%, rgba(var(--primary-rgb), 0.4));
+    -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.aic-box:focus-within::before { opacity: 1; }
+.aic-zeile { order: 1; display: flex; align-items: flex-end; gap: 8px; }
 .aic-zeile textarea {
     flex: 1 1 auto;
     min-width: 0;
     max-height: 200px;
-    padding: 7px 0;
+    padding: 12px 0 8px;
     border: 0;
     outline: none;
     resize: none;
     background: transparent;
     color: var(--text-main);
     font: inherit;
-    font-size: 0.97rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 .aic-zeile textarea::placeholder { color: var(--text-muted); }
@@ -799,22 +822,83 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     flex: 0 0 auto;
     width: 36px;
     height: 36px;
+    margin-bottom: 2px;
     border: 0;
-    border-radius: 10px;
+    border-radius: 50%;
     background: var(--text-main);
     color: var(--bg-deep);
     cursor: pointer;
-    transition: opacity 0.15s ease, transform 0.1s ease;
+    transition: opacity 0.15s ease, transform 0.12s ease;
 }
 .aic-senden svg { width: 18px; height: 18px; }
-.aic-senden:active { transform: scale(0.95); }
-.aic-senden:disabled { opacity: 0.3; cursor: default; transform: none; }
+.aic-senden:active { transform: scale(0.94); }
+.aic-senden:disabled { opacity: 0.25; cursor: default; transform: none; }
+
+/* Leiste: Kapseln ohne Fuellung, nur die Profil-Marken tragen eine Haarlinie.
+   margin-left -8 px: die erste Kapsel beginnt dort, wo der Text der Zeile steht. */
+.aic-profil {
+    order: 2;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 32px;
+    margin: 2px 0 0 -10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.aic-profil::-webkit-scrollbar { display: none; }
+.aic-profil > * { flex: none; }
+.aic-profil-teil,
+.aic-profil-fehlt,
+.aic-profil-einst,
+.aic-profil-knopf {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+/* Profil (Beruf, Lehrjahr, Form ...) in einer Kapsel mit Zahnrad, Vorgabe daneben;
+   die Knoepfe (Woche vorschlagen, Vorwissen, Stil) stehen rechts. Wird es eng,
+   kuerzen die zwei Kapseln (Ellipse), die Knoepfe bleiben ganz. */
+.aic-profil-einst, .aic-profil-teil { flex: 0 1 auto; min-width: 96px; max-width: 300px; box-shadow: inset 0 0 0 1px var(--kante); color: var(--text-secondary); }
+.aic-profil-teil { max-width: 220px; margin-left: 4px; }
+.aic-profil-kurz { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.aic-profil-fehlt { margin-right: 4px; background: rgba(var(--warning-rgb), 0.12); color: var(--warning); }
+.aic-profil-einst .icon { flex: none; width: 14px; height: 14px; }
+.aic-profil-knopf { margin-left: auto; }
+.aic-profil > button:active { transform: scale(0.97); }
+@media (hover: hover) {
+    .aic-profil > button:hover { background: var(--bg-hover); color: var(--text-main); }
+    .aic-profil-fehlt:hover { background: rgba(var(--warning-rgb), 0.2); color: var(--warning); }
+}
 .aic-hinweis {
-    max-width: 712px;
+    max-width: 720px;
     margin: 8px auto 0;
     text-align: center;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--text-dim);
+}
+@media (max-width: 640px) {
+    .aic-box { padding: 4px 6px 6px 16px; border-radius: 24px; }
+    /* Eine Zeile, seitlich wischbar; der Rand blendet aus, damit man sieht, dass es weitergeht. */
+    .aic-profil {
+        margin-right: -6px;
+        -webkit-mask-image: linear-gradient(90deg, black calc(100% - 28px), transparent);
+        mask-image: linear-gradient(90deg, black calc(100% - 28px), transparent);
+        padding-right: 24px;
+    }
+    .aic-profil-einst { max-width: 220px; }
+    .aic-profil-teil { max-width: 180px; }
 }
 
 /* ── Das alte Panel als "Einstellungen" ueber dem Chat ─────────────
@@ -823,6 +907,97 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
    Text waeren zwei Regler auf einen Zustand. */
 .ai-studio.ais-als-einstellungen .ais-section:has(#aisCustomPrompt),
 .ai-studio.ais-als-einstellungen #aisGenerateBtn { display: none; }
+
+.ai-studio.ais-als-einstellungen,
+#aicVw .aic-vw-karte {
+    --aic-grund: color-mix(in srgb, var(--bg-deep) 60%, var(--bg-surface));
+    background: radial-gradient(ellipse 85% 180px at 15% 0%, rgba(var(--primary-rgb), 0.13), transparent), var(--aic-grund);
+    border-color: color-mix(in srgb, var(--text-main) 13%, transparent);
+}
+.ai-studio.ais-als-einstellungen {
+    --ais-wahl: color-mix(in srgb, var(--text-main) 10%, var(--aic-grund));
+    --ais-wahl-rand: color-mix(in srgb, var(--text-main) 32%, transparent);
+    --ais-wahl-text: var(--text-main);
+    --ais-flaeche: color-mix(in srgb, var(--text-main) 4%, var(--aic-grund));
+}
+.ais-als-einstellungen .ais-header { padding-bottom: 0; }
+.ais-als-einstellungen .ais-panel { scrollbar-color: var(--ais-wahl-rand) transparent; }
+.ais-als-einstellungen .ais-logo {
+    background: transparent;
+    border: 0;
+    color: var(--text-main);
+    filter: drop-shadow(0 0 10px rgba(var(--primary-rgb), 0.55));
+}
+.ais-als-einstellungen .ais-logo .icon { width: 28px; height: 28px; }
+.ais-als-einstellungen .ais-header-text h2 { font-size: 1.15rem; }
+.ais-als-einstellungen .ais-tabs {
+    background: transparent;
+    padding: 0;
+    border: 0;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+.ais-als-einstellungen .ais-tab {
+    padding: 0 2px;
+    min-height: 42px;
+    border-radius: 0;
+}
+.ais-als-einstellungen .ais-tab.active {
+    background: transparent;
+    box-shadow: inset 0 -2px currentColor;
+}
+.ais-als-einstellungen .ais-generate { gap: 20px; }
+.ais-als-einstellungen .ais-gruppe {
+    padding-top: 20px;
+    border-top: 1px solid var(--ais-rand);
+    gap: 14px;
+}
+.ais-als-einstellungen .ais-gruppe-t { font-size: 1.04rem; letter-spacing: -0.02em; }
+.ais-als-einstellungen .ais-profil { gap: 4px; }
+.ais-als-einstellungen .ais-profil-karte { background: transparent; border: 0; border-radius: 0; }
+.ais-als-einstellungen .ais-beruf-display { padding: 12px 0; border-radius: 12px; }
+.ais-als-einstellungen .ais-profil-zeile { padding: 10px 0 0; border: 0; }
+.ais-als-einstellungen .ais-seg { background: var(--ais-flaeche); border: 0; }
+.ais-als-einstellungen :is(.ais-day-chip, .ais-school-chip) {
+    flex: 1;
+    min-width: 0;
+    padding: 0 4px;
+    border-radius: 10px;
+    min-height: 38px;
+}
+.ais-als-einstellungen :is(.ais-day-chip, .ais-school-chip).selected {
+    font-weight: 600;
+    background: linear-gradient(120deg, var(--ais-wahl), var(--ais-flaeche));
+}
+:root:not([data-theme="light"]) .ais-als-einstellungen :is(.ais-days-selector, .ais-school-selector) {
+    --ais-wahl: color-mix(in srgb, var(--text-main) 13%, var(--aic-grund));
+    --ais-flaeche: color-mix(in srgb, var(--text-main) 7%, var(--aic-grund));
+}
+.ais-als-einstellungen :is(.ais-day-chip, .ais-school-chip).selected::before {
+    content: '';
+    display: inline-block;
+    margin-right: 7px;
+    width: 5px;
+    height: 9px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+.ais-als-einstellungen .ais-form-card { column-gap: 9px; padding: 12px; background: transparent; }
+.ais-als-einstellungen .ais-form-card .ais-form-card-icon { padding: 0; width: 19px; height: 19px; background: transparent; }
+.ais-als-einstellungen .ais-form-card.sel {
+    background: linear-gradient(110deg, var(--ais-wahl), var(--ais-flaeche));
+    border-color: var(--ais-wahl-rand);
+    box-shadow: inset 3px 0 var(--text-main);
+}
+@media (max-width: 380px) {
+    .ais-als-einstellungen :is(.ais-day-chip, .ais-school-chip).selected::before { display: none; }
+    .ais-als-einstellungen :is(.ais-day-chip, .ais-school-chip).selected { box-shadow: inset 0 -2px currentColor; }
+    .ais-als-einstellungen .ais-tab { font-size: 0.72rem; padding: 0; }
+    .ais-als-einstellungen .ais-form-card { padding: 10px 8px; column-gap: 6px; }
+    .ais-als-einstellungen .ais-form-card-name { font-size: 0.79rem; }
+    .ais-als-einstellungen .ais-umfang-glyph { display: none; }
+}
 /* Der schwebende Knopf gehoert zur Seite, nicht zum offenen Chat. */
 body.aic-offen .ai-studio-fab { display: none; }
 
@@ -830,11 +1005,11 @@ body.aic-offen .ai-studio-fab { display: none; }
    Steht hinter .aic-knopf / .aic-profil-knopf / .aic-leer: die Modifikatoren
    muessen nach ihren Basisregeln kommen, sonst gewinnt die Basis. */
 .aic-profil-knopf + .aic-profil-knopf { margin-left: 0; }
-.aic-profil-knopf.is-an { color: var(--primary-light); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.aic-profil-knopf.is-an { color: var(--text-main); }
 .aic-profil-knopf.is-an::before {
     content: '';
     width: 6px; height: 6px; border-radius: 50%;
-    background: currentColor;
+    background: var(--primary);
 }
 /* display:inline-flex der Basis schlaegt sonst das hidden-Attribut. */
 .aic-knopf[hidden] { display: none; }
@@ -844,66 +1019,26 @@ body.aic-offen .ai-studio-fab { display: none; }
 /* ── Einstellungen findbar + "Dein Stil" (seit v8.5.13) ───────────────
    Steht HINTER .aic-profil-knopf und seinen Modifikatoren: die Marken sind jetzt
    Knoepfe (oeffnen die Einstellungen), der Einstellungen-Knopf traegt Text. */
-.aic-profil-teil, .aic-profil-fehlt { border: 0; font: inherit; font-size: 0.76rem; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
-.aic-profil-teil:hover { background: color-mix(in srgb, var(--text-main) 10%, var(--bg-hover)); color: var(--text-main); }
-.aic-profil-fehlt:hover { background: rgba(var(--warning-rgb), 0.2); }
-.aic-profil-einst {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 10px 3px 8px;
-    border: 1px solid var(--border-light);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--text-main);
-    font: inherit;
-    font-size: 0.76rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-.aic-profil-einst:hover { background: var(--bg-hover); border-color: var(--border-hover); }
-.aic-profil-einst .icon { width: 13px; height: 13px; }
-.aic-profil-einst + .aic-profil-knopf { margin-left: 0; }
-.aic-profil-teil:focus-visible, .aic-profil-fehlt:focus-visible, .aic-profil-einst:focus-visible, .aic-stil:focus-visible {
+.aic-profil-teil:focus-visible, .aic-profil-fehlt:focus-visible, .aic-profil-einst:focus-visible {
     outline: 2px solid rgba(var(--primary-rgb), 0.8); outline-offset: 2px;
 }
-.aic-profil-knopf.aic-profil-stil { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-.aic-kopf-knopf.aic-kopf-einst { width: auto; gap: 7px; padding: 0 12px 0 10px; display: inline-flex; align-items: center; font: inherit; font-size: 0.84rem; font-weight: 500; }
+.aic-profil-knopf.aic-profil-stil { gap: 7px; }
 
 /* Stufen-Balken: drei Striche fuer die drei Schritte nach "kennt dich nicht" */
 .aic-stil-balken { display: inline-flex; gap: 2px; }
-.aic-stil-balken i { width: 9px; height: 4px; border-radius: 2px; background: var(--border-light); }
+.aic-stil-balken i { width: 9px; height: 4px; border-radius: 2px; background: var(--kante-2); }
 .aic-stil-balken i.is-an { background: var(--primary); }
 .aic-stil {
     display: grid;
-    gap: 5px;
-    width: 100%;
-    margin-top: 18px;
-    padding: 14px 16px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    background: var(--bg-card);
-    color: var(--text-main);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 0.15s ease;
+    gap: 7px;
+    padding: 14px 0;
+    border-block: 1px solid var(--kante-2);
 }
-.aic-stil:hover { border-color: var(--border-hover); }
-.aic-stil-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.aic-stil-t { font-size: 0.76rem; color: var(--text-muted); }
+.aic-stil-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; font-size: 0.95rem; }
 .aic-stil .aic-stil-balken i { width: 22px; height: 5px; }
-.aic-stil-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
 .aic-stil-zahlen { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.82rem; color: var(--text-secondary); }
 .aic-stil-zahlen b { color: var(--text-main); font-weight: 600; font-variant-numeric: tabular-nums; }
 .aic-stil-weiter { font-size: 0.8rem; line-height: 1.5; color: var(--text-muted); }
-@media (max-width: 560px) {
-    /* Nur das Symbol, der Name bleibt fuer Screenreader (nicht display:none) */
-    .aic-kopf-knopf.aic-kopf-einst { width: 36px; padding: 0; justify-content: center; }
-    .aic-kopf-einst-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
 
 .aic-leer-vw {
     display: flex;
@@ -912,10 +1047,10 @@ body.aic-offen .ai-studio-fab { display: none; }
     width: 100%;
     margin-top: 18px;
     padding: 14px 16px;
-    border: 1px dashed var(--border-light);
-    border-radius: var(--radius);
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px var(--kante);
 }
-.aic-leer-vw p { margin: 0; flex: 1 1 auto; font-size: 0.86rem; line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }
+.aic-leer-vw p { margin: 0; flex: 1 1 auto; font-size: 0.84rem; line-height: 1.55; color: var(--text-muted); text-wrap: pretty; }
 .aic-leer-vw .aic-knopf { flex: 0 0 auto; }
 
 .aic-vw {
@@ -946,47 +1081,78 @@ body.aic-offen .ai-studio-fab { display: none; }
 .aic-vw-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .aic-vw-kopf h3 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; }
 .aic-vw-s { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); max-width: 60ch; text-wrap: pretty; }
-.aic-vw-quelle {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 14px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-hover);
+#aicVw .aic-vw-karte { gap: 16px; scrollbar-width: thin; }
+#aicVw .aic-vw-karte > * { flex: none; }
+#aicVw .aic-vw-kopf h3 { font-size: 1.4rem; letter-spacing: -0.035em; }
+#aicVw .aic-vw-s { max-width: none; margin-top: -10px; }
+.aic-vw-editor {
+    display: grid;
+    gap: 10px;
+    padding: 14px 16px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--kante-2);
+    background: var(--glas);
 }
-.aic-vw-quelle h4 { margin: 0; font-size: 0.86rem; font-weight: 600; }
-.aic-vw-quelle p { margin: 0; font-size: 0.84rem; color: var(--text-secondary); }
+.aic-vw-editor:focus-within { border-color: color-mix(in srgb, var(--text-main) 32%, transparent); }
+.aic-vw-editor .aic-vw-zaehler { margin: 0; justify-self: end; }
+.aic-vw-editor .aic-vw-zaehler:not(.is-voll) { color: var(--text-muted); }
+.aic-vw-quellen { display: flex; flex-wrap: wrap; align-items: start; gap: 4px 20px; }
+.aic-vw-import, .aic-vw-quelle summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: 500 0.84rem/1.4 var(--font-main);
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.aic-vw-import:hover, .aic-vw-quelle summary:hover, .aic-vw-quelle[open] summary { color: var(--text-main); }
+.aic-vw-quellen .icon { width: 16px; height: 16px; }
+.aic-vw-quelle[open] { width: 100%; }
+.aic-vw-quelle summary::-webkit-details-marker { display: none; }
+.aic-vw-quelle summary::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+.aic-vw-quelle[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.aic-vw-quelle p { margin: 4px 0; font-size: 0.84rem; color: var(--text-secondary); }
 .aic-vw-bitte {
-    margin: 0;
-    max-height: 132px;
-    overflow-y: auto;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xs);
-    background: var(--bg-deep);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
+    margin: 12px 0;
+    padding-left: 14px;
+    border-left: 2px solid var(--kante-2);
+    font-family: inherit;
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
     line-height: 1.6;
     color: var(--text-secondary);
     white-space: pre-wrap;
     user-select: all;
 }
-.aic-vw-aktionen { display: flex; flex-wrap: wrap; gap: 8px; }
-.aic-vw-label { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: -6px; }
+.aic-vw-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.84rem; font-weight: 600; }
 .aic-vw-text {
     width: 100%;
-    min-height: 200px;
+    min-width: 0;
+    min-height: clamp(180px, 30dvh, 360px);
     resize: vertical;
-    padding: 12px 14px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    background: var(--bg-input);
+    padding: 0 6px 0 0;
+    border: 0;
+    background: transparent;
+    scrollbar-width: thin;
     color: var(--text-main);
     font: inherit;
     font-size: 0.88rem;
     line-height: 1.6;
 }
-.aic-vw-text:focus { outline: none; border-color: rgba(var(--primary-rgb), 0.5); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12); }
+.aic-vw-text:focus { outline: none; }
+#aicVw .aic-vw-fuss { justify-content: flex-end; border-top: 1px solid var(--kante-2); padding-top: 16px; }
+#aicVw .aic-vw-privat { color: var(--text-muted); line-height: 1.5; }
 .aic-vw-fuss { display: flex; align-items: center; gap: 8px; }
 .aic-vw-zaehler { margin-right: auto; font-size: 0.76rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .aic-vw-zaehler.is-voll { color: var(--warning); }
@@ -1042,32 +1208,32 @@ body.aic-offen .ai-studio-fab { display: none; }
 
 /* ── Schmal: Seitenleiste als Schublade ───────────────────────── */
 @media (max-width: 860px) {
-    .aic { grid-template-columns: minmax(0, 1fr); }
-    .aic-rail {
-        position: fixed;
-        inset: 0 auto 0 0;
-        z-index: 2;
-        width: min(300px, 86vw);
-        transform: translateX(-100%);
-        transition: transform 0.25s var(--ease-out);
-    }
-    .aic.rail-auf .aic-rail { transform: none; box-shadow: var(--shadow-lg); }
-    .aic.rail-auf .aic-schleier { display: block; position: fixed; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.5); }
-    .aic-menue { display: grid; }
     .aic-kopf { padding: 0 8px; }
-    .aic-spalte { padding: 22px 16px 20px; gap: 18px; }
+    .aic-kopf .aic-kbd, .aic-kopf-trenn { display: none; }
+    .aic-kopf-mit-text:not(#aicVlKnopf) { padding: 0; }
+    .aic-kopf-mit-text:not(#aicVlKnopf) .aic-kopf-t {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .aic-spalte { padding: 20px 16px 20px; gap: 20px; }
     .aic-preis { margin-top: -10px; }
     .aic-eingabe { padding: 0 12px calc(10px + env(safe-area-inset-bottom)); }
     /* 16 px, sonst zoomt iOS beim Fokus in die Seite. */
     .aic-zeile textarea { font-size: 16px; }
-    .aic-tag { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }
+    .aic-tag { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
     .aic-tag-kopf { flex-direction: row; align-items: baseline; gap: 8px; }
     .aic-n.is-karte { padding-left: 0; }
-    .aic-woche-kopf, .aic-woche-fuss { padding-left: 14px; padding-right: 14px; }
+    .aic-woche-kopf, .aic-woche-fuss { padding-left: 16px; padding-right: 16px; }
     .aic-woche-fuss .aic-knopf.is-haupt { flex: 1 1 100%; justify-content: center; }
-    .aic-woche-haupt { padding-left: 14px; padding-right: 14px; }
+    .aic-woche-haupt { padding-left: 16px; padding-right: 16px; }
     .aic-woche-haupt .aic-knopf.is-haupt { flex: 1 1 100%; justify-content: center; }
     .aic-blase { max-width: 88%; }
+    .aic.is-leer :is(.aic-spalte, .aic-leer) > *,
+    .aic.is-leer .aic-eingabe { width: calc(100% - 32px); }
+    .aic.is-leer .aic-leer-s { width: min(46ch, calc(100% - 32px)); }
     .aic-leer-vw { flex-direction: column; align-items: flex-start; }
     /* Als Blatt von unten: am Handy braucht das Textfeld die volle Breite. */
     .aic-vw { padding: 0; place-items: end stretch; }
@@ -1081,7 +1247,15 @@ body.aic-offen .ai-studio-fab { display: none; }
 @media (prefers-reduced-motion: reduce) {
     .aic-n { animation: none; }
     .aic-tag.is-neu::before { animation: none; opacity: 0.8; }
-    .aic-rail { transition: none; }
+    .aic-licht { transition: none; }
+}
+/* Weniger Transparenz: Glas wird deckend, das Licht bleibt (es ist kein Text-Hintergrund). */
+@media (prefers-reduced-transparency: reduce) {
+    .aic-box, .aic-blase, .aic-woche, .aic-warte, .aic-modell-menue, .aic-vl-blatt, .aic-vl-toast {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--bg-card);
+    }
 }
 
 /* ── Stapel: mehrere Wochen in einer Nachricht (mehrereSchreiben, ais-chat.js) ──
@@ -1089,16 +1263,16 @@ body.aic-offen .ai-studio-fab { display: none; }
    Ueberfliegen, gelesen und geaendert wird auf dem Tisch oder im Heft. */
 .aic-stapel {
     margin-top: 12px;
-    border: 1px solid var(--border-light);
-    border-radius: 14px;
-    background: var(--bg-card);
+    border-radius: 20px;
+    background: var(--glas-dicht);
+    box-shadow: inset 0 0 0 1px var(--kante);
     overflow: hidden;
 }
 .aic-stapel-wochen { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .aic-stapel-woche {
     padding: 12px 16px 14px;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--kante);
+    border-bottom: 1px solid var(--kante);
 }
 .aic-stapel-woche b {
     display: block;
@@ -1231,9 +1405,9 @@ body.aic-offen .ai-studio-fab { display: none; }
 .aic-n.is-strom { animation: none; }
 .aic-strom-tage {
     margin-top: 12px;
-    border: 1px solid var(--border-light);
-    border-radius: 14px;
-    background: var(--bg-card);
+    border-radius: 20px;
+    background: var(--glas-dicht);
+    box-shadow: inset 0 0 0 1px var(--kante);
     overflow: hidden;
 }
 .aic-strom-feder {
@@ -1248,4 +1422,373 @@ body.aic-offen .ai-studio-fab { display: none; }
 @keyframes aicFeder { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
     .aic-strom-feder { animation: none; }
+}
+
+/* ── Verlauf (ais-verlauf.js) ──────────────────────────────────────
+   Kein Stapel links, sondern das Ausbildungsjahr: offene Entwuerfe oben (wischbar),
+   darunter je Monat eine Zeile Wochen-Felder. Ein Feld zeigt den Stand im Heft
+   (Haken, Stempel, gestrichelt = Entwurf im Heft, Warnton = fehlt) und ob es zu
+   der Woche einen Chat gibt (Punkt) oder einen offenen Entwurf (der Lichtstrich,
+   dasselbe Zeichen wie der Assistent). Antippen klappt die Woche darunter auf.
+
+   Breit: Tafel oben links am Verlauf-Knopf, blendet in 140 ms (oft per Strg K
+   geoeffnet, Tastatur-Aktionen bekommen kaum Bewegung). Schmal (< 641 px, wie
+   schmal() im Skript): Blatt von unten, am Griff nach unten wischen. Auf 340 ms,
+   zu 240 ms — das Skript blendet nach 260 ms aus, das Zugehen muss davor fertig sein. */
+.aic-vl { position: absolute; inset: 0; z-index: 30; }
+.aic-vl[hidden] { display: none; }
+.aic-vl-schleier {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    transition: opacity 0.14s ease;
+}
+[data-theme="light"] .aic-vl-schleier { background: rgba(21, 19, 29, 0.14); }
+.aic-vl.is-auf .aic-vl-schleier { opacity: 1; }
+.aic-vl-blatt {
+    position: absolute;
+    top: 56px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    width: min(460px, calc(100% - 24px));
+    max-height: calc(100% - 72px);
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(var(--glas-dicht), var(--glas-dicht)), var(--bg-deep);
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
+    box-shadow: inset 0 0 0 1px var(--kante-2), 0 40px 100px -40px var(--schatten);
+    outline: none;
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+    transform-origin: top left;
+    transition: opacity 0.14s ease, transform 0.14s var(--ease-out);
+}
+.aic-vl.is-auf .aic-vl-blatt { opacity: 1; transform: none; }
+.aic-vl-zug { flex: none; padding: 12px 16px 10px; }
+.aic-vl-griff { display: none; }
+.aic-vl-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 -6px 10px 2px; }
+.aic-vl-titel { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em; }
+.aic-vl-suche {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text-main) 5%, transparent);
+    box-shadow: inset 0 0 0 1px var(--kante);
+    color: var(--text-muted);
+    transition: box-shadow 0.15s ease;
+}
+.aic-vl-suche:focus-within { box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb), 0.6); }
+.aic-vl-suche .icon { flex: none; width: 16px; height: 16px; }
+.aic-vl-suche input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.9rem;
+}
+.aic-vl-suche input::placeholder { color: var(--text-muted); }
+.aic-vl-suche input::-webkit-search-cancel-button { filter: grayscale(1); opacity: 0.5; }
+.aic-vl-inhalt {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 0 16px 20px;
+}
+.aic-vl-teil + .aic-vl-teil { margin-top: 22px; }
+.aic-vl-teil:first-child { margin-top: 8px; }
+.aic-vl-t { margin: 0 0 10px; font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
+.aic-vl-nichts { margin: 12px 2px 18px; font-size: 0.86rem; line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }
+
+/* Offene Entwuerfe: eine Reihe Karten, seitlich wischbar */
+.aic-vl-offen {
+    display: flex;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 0 16px 2px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+}
+.aic-vl-offen::-webkit-scrollbar { display: none; }
+.aic-vl-ok {
+    flex: none;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    width: 216px;
+    padding: 13px 14px 12px;
+    border: 0;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--text-main) 4%, transparent);
+    box-shadow: inset 0 0 0 1px var(--kante);
+    color: var(--text-main);
+    font: inherit;
+    text-align: left;
+    scroll-snap-align: start;
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+.aic-vl-ok:active { transform: scale(0.98); }
+.aic-vl-ok.is-aktiv { box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb), 0.5); }
+.aic-vl-ok-kw { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.aic-vl-ok-kw span { color: var(--text-muted); }
+.aic-vl-ok-kw i,
+.aic-vl-feld.hat-entwurf::after {
+    width: 14px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(var(--primary-rgb), 0.9);
+    box-shadow: 0 0 8px 1px rgba(var(--primary-rgb), 0.6);
+}
+.aic-vl-ok-kw i { flex: none; }
+.aic-vl-ok b {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.aic-vl-ok small { font-size: 0.74rem; color: var(--text-muted); }
+
+/* Die Wochen-Karte */
+.aic-vl-karte-raster { display: grid; gap: 6px; }
+.aic-vl-jahr {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 4px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+.aic-vl-jahr::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--kante); }
+.aic-vl-monat { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 8px; }
+.aic-vl-mname { font-size: 0.78rem; color: var(--text-muted); }
+.aic-vl-felder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.aic-vl-feld {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text-main) 4%, transparent);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+.aic-vl-feld:active { transform: scale(0.96); }
+.aic-vl-feld:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.8); outline-offset: 2px; }
+.aic-vl-feld.is-haken,
+.aic-vl-feld.is-stempel { background: color-mix(in srgb, var(--text-main) 9%, transparent); color: var(--text-main); }
+.aic-vl-feld.is-stempel { box-shadow: inset 0 0 0 1px rgba(var(--success-rgb), 0.45); }
+.aic-vl-haken { position: absolute; top: 5px; right: 5px; width: 11px; height: 11px; color: var(--success); }
+.aic-vl-feld.is-heft-entwurf { background: transparent; box-shadow: inset 0 0 0 1px var(--kante-2); color: var(--text-secondary); }
+.aic-vl-feld.is-fehlt { background: rgba(var(--warning-rgb), 0.1); color: var(--warning); }
+.aic-vl-feld.is-jetzt { box-shadow: inset 0 0 0 1px var(--text-secondary); color: var(--text-main); font-weight: 500; }
+.aic-vl-feld.is-zukunft { background: transparent; box-shadow: inset 0 0 0 1px var(--kante); color: var(--text-dim); cursor: default; transform: none; }
+.aic-vl-feld.hat-chat::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+}
+.aic-vl-feld.hat-entwurf::after { width: 14px; margin-left: -7px; border-radius: 2px; height: 2px; opacity: 1; background: rgba(var(--primary-rgb), 0.9); }
+.aic-vl-feld.is-gewaehlt { box-shadow: inset 0 0 0 1.5px var(--text-main); }
+@media (hover: hover) {
+    .aic-vl-ok:hover { background: var(--bg-hover); }
+    .aic-vl-feld:not(.is-zukunft):hover { background: var(--bg-hover); color: var(--text-main); }
+}
+/* Legende: dieselben Felder in klein */
+.aic-vl-legende { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-size: 0.74rem; color: var(--text-muted); }
+.aic-vl-legende span { display: inline-flex; align-items: center; gap: 7px; }
+.aic-vl-feld.is-mini { display: inline-block; width: 16px; height: 16px; border-radius: 5px; cursor: default; }
+.aic-vl-feld.is-mini .aic-vl-haken { top: 2.5px; right: 2.5px; width: 11px; height: 11px; }
+.aic-vl-feld.is-mini.hat-entwurf::after { bottom: 3px; width: 10px; margin-left: -5px; }
+.aic-vl-leise {
+    margin-top: 16px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.76rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.aic-vl-leise:hover { color: var(--danger); }
+
+/* Aufgeklappte Woche: steht direkt unter ihrem Monat */
+.aic-vl-woche {
+    margin: 2px 0 8px;
+    padding: 14px 14px 14px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--text-main) 4%, transparent);
+    box-shadow: inset 0 0 0 1px var(--kante-2);
+    animation: aicVlWoche 0.22s var(--ease-out);
+}
+@keyframes aicVlWoche { from { opacity: 0; transform: translateY(-4px); } }
+.aic-vl-woche-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.aic-vl-woche-kopf b { font-family: var(--font-display); font-size: 1rem; font-weight: 500; letter-spacing: -0.015em; }
+.aic-vl-woche-kopf > span { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.aic-vl-stand {
+    margin-left: auto;
+    padding: 2px 9px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--kante-2);
+    font-size: 0.74rem;
+    font-style: normal;
+    color: var(--text-secondary);
+}
+.aic-vl-stand.is-heft { color: var(--success); box-shadow: inset 0 0 0 1px rgba(var(--success-rgb), 0.35); }
+.aic-vl-stand.is-fehlt { color: var(--warning); background: rgba(var(--warning-rgb), 0.1); box-shadow: none; }
+.aic-vl-woche-leer { margin: 10px 0 0; font-size: 0.84rem; line-height: 1.5; color: var(--text-secondary); text-wrap: pretty; }
+.aic-vl-chats { display: grid; gap: 2px; margin: 10px -6px 0; padding: 0; list-style: none; }
+.aic-vl-chats.is-suche { margin-top: 0; }
+.aic-vl-chat-z { display: flex; align-items: center; gap: 2px; border-radius: 12px; }
+.aic-vl-chat {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-main);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.aic-vl-chat:focus-visible, .aic-vl-weg:focus-visible, .aic-vl-ok:focus-visible, .aic-vl-leise:focus-visible {
+    outline: 2px solid rgba(var(--primary-rgb), 0.8); outline-offset: -2px;
+}
+.aic-vl-chat-z.is-aktiv .aic-vl-chat { background: rgba(var(--primary-rgb), 0.1); }
+.aic-vl-chat-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.88rem; }
+.aic-vl-chat-z.is-fassung .aic-vl-chat-t { color: var(--text-secondary); }
+.aic-vl-chat-s {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+.aic-vl-chat-s mark { padding: 0 1px; border-radius: 3px; background: rgba(var(--primary-rgb), 0.28); color: var(--text-main); }
+.aic-vl-chat small { font-size: 0.74rem; color: var(--text-muted); }
+.aic-vl-chat small .is-offen { color: var(--text-main); }
+.aic-vl-weg {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.aic-vl-weg .icon { width: 15px; height: 15px; }
+@media (hover: hover) {
+    .aic-vl-chat:hover { background: var(--bg-hover); }
+    .aic-vl-weg { opacity: 0; }
+    .aic-vl-chat-z:hover .aic-vl-weg, .aic-vl-weg:focus-visible { opacity: 1; }
+    .aic-vl-weg:hover { color: var(--danger); background: rgba(var(--danger-rgb), 0.08); }
+}
+.aic-vl-aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* Rueckgaengig nach dem Loeschen, im Blatt statt als Seiten-Toast: der lag hinter dem Schleier. */
+.aic-vl-toast {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 6px 6px 6px 16px;
+    border-radius: 14px;
+    background: var(--text-main);
+    color: var(--bg-deep);
+    font-size: 0.84rem;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+}
+.aic-vl-toast.is-auf { opacity: 1; transform: none; pointer-events: auto; }
+.aic-vl-toast button {
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.aic-vl-toast button:hover { background: color-mix(in srgb, var(--bg-deep) 10%, transparent); }
+
+@media (max-width: 640px) {
+    .aic-vl-schleier { background: rgba(0, 0, 0, 0.5); }
+    .aic-vl-blatt {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        height: min(88dvh, 760px);
+        max-height: none;
+        padding-bottom: env(safe-area-inset-bottom);
+        border-radius: 24px 24px 0 0;
+        opacity: 1;
+        transform: translateY(100%);
+        transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .aic-vl.is-auf .aic-vl-blatt { transition-duration: 0.34s; }
+    .aic-vl-schleier { transition: opacity 0.24s ease; }
+    .aic-vl-zug { padding-top: 0; touch-action: none; cursor: grab; }
+    .aic-vl-griff { display: block; width: 36px; height: 4px; margin: 8px auto 10px; border-radius: 2px; background: var(--kante-2); }
+    /* 16 px, sonst zoomt iOS beim Fokus in die Seite. */
+    .aic-vl-suche input { font-size: 16px; }
+    .aic-vl-monat { grid-template-columns: 34px minmax(0, 1fr); }
+    .aic-vl-feld { height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aic-vl-blatt, .aic-vl.is-auf .aic-vl-blatt { transform: none; transition: opacity 0.15s ease; }
+    .aic-vl-blatt { opacity: 0; }
+    .aic-vl.is-auf .aic-vl-blatt { opacity: 1; }
+    .aic-vl-woche { animation: none; }
 }

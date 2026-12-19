@@ -28,7 +28,7 @@
 window.AISChat = (function () {
 'use strict';
 
-const SPEICHER = 'bh_chat_v1';
+const SPEICHER = 'bh_chats_v2';
 // Kein eigener Zaehler mehr (bis v8.1.15: 60 Nachrichten im localStorage):
 // Chat und Generator ziehen aus EINEM Tageskontingent, das der Server fuehrt
 // (AIS_CLOUD.Kontingent, workers/ai-proxy KONTINGENT).
@@ -93,39 +93,27 @@ function leererTag(i) {
 function leererEntwurf() {
     return { kw: 0, tage: [0, 1, 2, 3, 4].map(leererTag) };
 }
+function neueId() {
+    return typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() :
+        Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+}
 function leeresGespraech() {
-    return { nachrichten: [], woche: '', erledigt: false, entwurf: leererEntwurf() };
+    const jetzt = Date.now();
+    return { id: neueId(), erstellt: jetzt, geaendert: jetzt, montag: null, nachrichten: [],
+        woche: '', erledigt: false, entwurf: leererEntwurf(), uebergeben: null, berichtId: null };
 }
-// Ein neues Gespraech beginnt in der LAUFENDEN Woche. Das Wochenfeld der
-// Einstellungen behielt sonst die KW der zuletzt uebernommenen Woche (gemessen:
-// nach der Uebernahme von KW 38 landete die naechste Woche wieder in KW 38).
-// Nennt der Azubi ein Datum, stellt senden() die KW danach ohnehin um.
-function frischAnfangen() {
-    gespraech = leeresGespraech();
-    zuletztGeaendert = [];
-    vorStand = null;
-    if (studioDa()) AIStudio.konfigSetzen({ kw: kwVon(new Date()) });
-}
-// 🔴 Bis v9.3.1 warf der Wochenwechsel einen NICHT uebernommenen Entwurf still
-// weg (frischAnfangen): wer Freitag erzaehlte und Montag wiederkam, fand nichts.
-// PostHog 27.09.–26.10.2026: 96 Besucher schrieben dem Assistenten, 15
-// uebernahmen eine Woche, rund 100 schlossen den Chat nie. Jetzt bleibt der
-// Entwurf mit SEINER KW stehen; nur das Hin und Her davor geht (alter Kontext
-// wie "bin Koch" soll nicht in die neue Woche laufen, Grund oben).
 function wochenwechsel() {
-    const alt = gespraech;
-    if (alt.erledigt || !entwurfHatInhalt(alt.entwurf)) { frischAnfangen(); return; }
-    const kw = alt.entwurf.kw || parseInt(String(alt.woche).split('-W')[1], 10) || kwVon(new Date());
-    gespraech = leeresGespraech();
-    gespraech.entwurf = alt.entwurf;
-    gespraech.entwurf.kw = kw;
+    if (beschaeftigt) return;
+    if (gespraech.erledigt || !entwurfHatInhalt(gespraech.entwurf)) {
+        wechseln(leeresGespraech());
+        return;
+    }
+    // Die Zielwoche bleibt fest, woche merkt sich nur den letzten Öffnungszeitraum.
+    gespraech.montag = zielMontag(gespraech);
+    gespraech.entwurf.kw = wochenDaten(gespraech.montag).kw;
     gespraech.woche = wochenSchluessel(new Date());
-    gespraech.nachrichten = [{ rolle: 'assistent', text: Lx(
-        'Dein Entwurf für KW ' + kw + ' ist noch nicht im Berichtsheft. Übernimm ihn oder ergänz ihn hier. Für eine andere Woche fängst du mit „Neue Woche“ frisch an.',
-        'Your draft for week ' + kw + ' is not in your report book yet. Add it, or complete it here. For another week, start fresh with “New week”.') }];
-    zuletztGeaendert = [];
-    vorStand = null;
-    if (studioDa()) AIStudio.konfigSetzen({ kw });
+    if (studioDa()) AIStudio.konfigSetzen({ kw: gespraech.entwurf.kw });
+    schreiben(archiv, gespraech);
     if (typeof bhMess === 'function') bhMess('assistent_entwurf_gerettet');
 }
 const tagHatInhalt = (t) => !!(t && (t.entries.length || t.dayStatus));
@@ -248,12 +236,6 @@ function entwurfAlsWoche(e, k) {
 }
 
 // ── Speicher ─────────────────────────────────────────────────────────
-// Ein Gespraech gehoert zu EINER Kalenderwoche. Bis v7.9.1 war es ein einziger
-// Stand ohne Ende: wer im September "bin Koch" schrieb, fand das im Oktober
-// noch vor, und die letzten Runden liefen als Kontext in jede neue Deutung
-// (der Assistent fragte einen Fachinformatiker "bist du Koch/in?").
-// Die uebernommenen Wochen gehen dabei nicht verloren — die stehen im Verlauf
-// (AIStudio.verlauf(), linke Leiste). Weg ist nur das Hin und Her davor.
 function wochenSchluessel(d) {
     const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
     t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));        // Donnerstag der ISO-Woche
@@ -285,30 +267,261 @@ function entwurfLesen(roh) {
     }
     return e;
 }
+let archiv = [], basis = null, geladen = false, ungesichert = false;
+let geloescht = null;
+const eingaben = new Map();
+
+function chatMess(aktion, props) {
+    if (typeof bhMess === 'function') bhMess(aktion, props);
+    else if (typeof mwlEvent === 'function') mwlEvent('berichtsheft', { aktion, ...props });
+}
+function listeGeaendert() {
+    if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function')
+        document.dispatchEvent(new CustomEvent('aischat:chats'));
+}
+function speicherFehler() {
+    chatMess('assistent_chat_speicherfehler');
+    melden(Lx('Chat nicht gespeichert. Bitte prüfe den Gerätespeicher und lass die Seite offen.',
+              'Chat not saved. Check device storage and keep this page open.'), 'error');
+    return false;
+}
+function montagFuer(kw, jahr) {
+    const d = new Date(Date.UTC(jahr, 0, 4));
+    d.setUTCDate(4 - (d.getUTCDay() + 6) % 7 + (kw - 1) * 7);
+    return d.toISOString().slice(0, 10);
+}
+function wochenDaten(montag) {
+    const [jahr, kw] = wochenSchluessel(new Date(montag + 'T12:00:00')).split('-W').map(Number);
+    return { jahr, kw };
+}
+function zielMontag(g) {
+    if (g.montag && (!g.entwurf.kw || wochenDaten(g.montag).kw === g.entwurf.kw)) return g.montag;
+    const [jahr, w] = (g.woche || wochenSchluessel(new Date())).split('-W').map(Number);
+    const kw = g.entwurf.kw || w;
+    return montagFuer(kw, jahr + (kw > w + 26 ? -1 : kw < w - 26 ? 1 : 0));
+}
+function hatInhalt(g) { return g.nachrichten.length || entwurfHatInhalt(g.entwurf); }
+function vorbereiten(g) {
+    if (!g.woche) g.woche = wochenSchluessel(new Date());
+    g.montag = zielMontag(g);
+    for (const n of g.nachrichten) if (!n.id) n.id = neueId();
+    // Ein offener Stapel kann die einzige Kopie mehrerer fertiger Wochen sein.
+    if (g.nachrichten.length > MAX_NACHRICHTEN)
+        g.nachrichten = g.nachrichten.filter((n, i, a) => i >= a.length - MAX_NACHRICHTEN || (n.stapel && !n.stapelImHeft));
+}
+function lesenV2(roh) {
+    const a = JSON.parse(roh);
+    const ids = new Set();
+    if (!a || a.version !== 2 || !Number.isSafeInteger(a.revision) || a.revision < 0 || !Array.isArray(a.chats))
+        throw new Error('Archiv');
+    for (const g of a.chats) {
+        if (!g || typeof g.id !== 'string' || !g.id || ids.has(g.id) ||
+            !Number.isFinite(g.erstellt) || !Number.isFinite(g.geaendert) ||
+            !Array.isArray(g.nachrichten) || !g.nachrichten.every(n => n && typeof n === 'object' && n.id) ||
+            !g.entwurf || !Array.isArray(g.entwurf.tage) || !g.entwurf.tage.every(t =>
+                t && Number.isInteger(t.index) && t.index >= 0 && t.index < 5 && Array.isArray(t.entries)) ||
+            typeof g.erledigt !== 'boolean' || typeof g.montag !== 'string' ||
+            new Date(g.montag + 'T00:00:00Z').getUTCDay() !== 1) throw new Error('Chat');
+        ids.add(g.id);
+        g.entwurf = entwurfLesen(g.entwurf);
+    }
+    if (a.aktiv != null && !ids.has(a.aktiv)) throw new Error('Auswahl');
+    return a;
+}
 function laden() {
+    if (geladen) return;
+    geladen = true;
     try {
         const roh = localStorage.getItem(SPEICHER);
-        if (!roh) return;
-        const g = JSON.parse(roh);
-        if (g && Array.isArray(g.nachrichten)) {
-            gespraech = {
-                // Karten-Nachrichten aus v7.9.x (Woche je Runde) gibt es nicht
-                // mehr; der Entwurf ersetzt sie.
-                nachrichten: g.nachrichten.filter(n => n && (n.rolle === 'nutzer' || n.text || n.woche)).slice(-MAX_NACHRICHTEN),
-                woche: typeof g.woche === 'string' ? g.woche : '', erledigt: !!g.erledigt,
-                entwurf: entwurfLesen(g.entwurf),
-            };
-            // Uebergeben, aber noch nicht gespeichert (entwurfUebernehmen) — ueberlebt ein Neuladen
-            if (g.uebergeben && typeof g.uebergeben === 'object') gespraech.uebergeben = { kw: Number(g.uebergeben.kw) || null, zeit: Number(g.uebergeben.zeit) || 0 };
+        if (roh !== null) {
+            const a = lesenV2(roh);
+            basis = roh;
+            archiv = a.chats;
+            gespraech = archiv.find(g => g.id === a.aktiv) || gespraech;
+            return;
         }
-    } catch (e) { /* kaputter Stand → leeres Gespraech */ }
+        const alt = localStorage.getItem('bh_chat_v1');
+        if (alt === null) return;
+        const g = JSON.parse(alt);
+        if (!g || !Array.isArray(g.nachrichten)) throw new Error('Altbestand');
+        Object.assign(gespraech, {
+            nachrichten: g.nachrichten.filter(n => n && (n.rolle === 'nutzer' || n.text || n.woche || n.stapel)),
+            woche: g.woche || '', erledigt: !!g.erledigt, entwurf: entwurfLesen(g.entwurf),
+            berichtId: g.berichtId || null
+        });
+        vorbereiten(gespraech);
+        if (entwurfHatInhalt(gespraech.entwurf)) gespraech.entwurf.kw = wochenDaten(gespraech.montag).kw;
+        if (g.uebergeben) gespraech.uebergeben = { ...g.uebergeben, chatId: gespraech.id, montag: gespraech.montag };
+        if (!speichern()) return;
+        if (localStorage.getItem(SPEICHER) !== basis) throw new Error('Rücklesen');
+        localStorage.removeItem('bh_chat_v1');
+        chatMess('assistent_chat_migriert', { anzahl: archiv.length });
+    } catch (e) { speicherFehler(); }
 }
-function speichern() {
+function abgleichen(roh, liste) {
+    if (roh === basis) return liste;
+    if (roh === null) throw new Error('Archiv entfernt');
+    const vorher = basis === null ? [] : lesenV2(basis).chats;
+    const fremd = lesenV2(roh).chats;
+    const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    for (const alt of vorher) {
+        const lokal = liste.find(g => g.id === alt.id);
+        const neu = fremd.find(g => g.id === alt.id);
+        if (gleich(alt, neu) || gleich(lokal, neu)) continue;
+        if (!gleich(alt, lokal)) {
+            // Bei zwei Antworten zur selben Frage beide Fassungen behalten. Eine
+            // fremde Löschung darf die gerade eingetroffene Antwort nicht verschlucken.
+            if (!lokal) throw new Error('Gleichzeitige Änderungen');
+            if (neu) {
+                neu.id = neueId();
+                if (neu.uebergeben) neu.uebergeben.chatId = neu.id;
+            }
+            continue;
+        }
+        liste = liste.filter(g => g.id !== alt.id);
+    }
+    return liste.concat(fremd.filter(g => !liste.some(l => l.id === g.id)));
+}
+function schreiben(liste, aktiv) {
     try {
-        gespraech.nachrichten = gespraech.nachrichten.slice(-MAX_NACHRICHTEN);
-        if (gespraech.nachrichten.length && !gespraech.woche) gespraech.woche = wochenSchluessel(new Date());
-        localStorage.setItem(SPEICHER, JSON.stringify(gespraech));
-    } catch (e) { /* Speicher voll/Privatmodus: Gespraech lebt nur bis zum Neuladen */ }
+        const roh = localStorage.getItem(SPEICHER);
+        liste = abgleichen(roh, liste);
+        const fertig = liste.filter(g => g.erledigt && !g.nachrichten.some(n => n.stapel && !n.stapelImHeft))
+            .sort(neueste);
+        const weg = new Set(fertig.slice(30).filter(g => g.id !== aktiv.id));
+        liste = liste.filter(g => !weg.has(g));
+        const auswahl = liste.find(g => g.id === aktiv.id);
+        if (roh !== null || liste.length || localStorage.getItem('bh_chat_v1') !== null) {
+            const revision = roh === null ? 1 : JSON.parse(roh).revision + 1;
+            const wert = JSON.stringify({ version: 2, revision, aktiv: auswahl ? auswahl.id : null, chats: liste });
+            localStorage.setItem(SPEICHER, wert);
+            basis = wert;
+        }
+        archiv = liste;
+        gespraech = auswahl || (hatInhalt(aktiv) ? leeresGespraech() : aktiv);
+        ungesichert = false;
+        listeGeaendert();
+        return true;
+    } catch (e) { return speicherFehler(); }
+}
+function speichern(g = gespraech) {
+    if (hatInhalt(g)) {
+        vorbereiten(g);
+        g.geaendert = Math.max(Date.now(), ...archiv.map(x => x.geaendert + 1));
+        if (!archiv.includes(g)) archiv.push(g);
+    }
+    ungesichert = true;
+    return schreiben(archiv, gespraech);
+}
+function neueste(a, b) { return b.geaendert - a.geaendert; }
+function chats() {
+    laden();
+    return archiv.slice().sort(neueste).map(g => {
+        const { kw, jahr } = wochenDaten(g.montag);
+        const erste = g.nachrichten.find(n => n.rolle === 'nutzer' && typeof n.text === 'string' && n.text.trim());
+        const titel = erste ? Array.from(erste.text.trim().replace(/\s+/g, ' ')).slice(0, 48).join('') : Lx('KW ', 'Week ') + kw;
+        return { id: g.id, titel, montag: g.montag, kw, jahr, geaendert: g.geaendert,
+            anzahl: g.nachrichten.length, offen: !g.erledigt && entwurfHatInhalt(g.entwurf),
+            imHeft: !!g.erledigt, aktiv: g === gespraech };
+    });
+}
+// Suche des Verlaufs (ais-verlauf.js): ein Treffer je Chat, mit dem Satz, in dem er
+// steht. Man erinnert sich an "Server", nicht an "KW 17" (Codex, 19.12.2026) —
+// eine reine Zahl oder "KW 17" findet trotzdem die Chats dieser Woche.
+function chatSuche(q) {
+    laden();
+    const s = String(q || '').trim().toLowerCase();
+    if (!s) return [];
+    const kwTreffer = s.match(/^(?:kw|week)?\s*(\d{1,2})$/);
+    const kw = kwTreffer ? Number(kwTreffer[1]) : 0;
+    const flach = (x) => String(x || '').replace(/\s+/g, ' ').trim();
+    const treffer = [];
+    for (const g of archiv.slice().sort(neueste)) {
+        let text = '';
+        const n = g.nachrichten.find(m => typeof m.text === 'string' && m.text.toLowerCase().includes(s));
+        if (n) text = n.text;
+        if (!text) {
+            for (const t of g.entwurf.tage) {
+                const e = (t.entries || []).find(x => String(x).toLowerCase().includes(s));
+                if (e) { text = String(e); break; }
+            }
+        }
+        if (!text && kw && wochenDaten(g.montag).kw === kw) text = (g.nachrichten.find(m => m.rolle === 'nutzer' && m.text) || {}).text || '';
+        if (text) treffer.push({ id: g.id, text: flach(text) });
+    }
+    return treffer;
+}
+function aktiverChat() { laden(); return gespraech.id; }
+function wechselZeichnen(vorher) {
+    const f = $('aicText');
+    if (f) {
+        if (f.value) eingaben.set(vorher, f.value);
+        else eingaben.delete(vorher);
+        f.value = eingaben.get(gespraech.id) || '';
+        feldGroesse();
+    }
+    zuletztGeaendert = [];
+    vorStand = null;
+    enthuellen = false;
+    if (studioDa()) AIStudio.konfigSetzen({ kw: gespraech.montag ? wochenDaten(gespraech.montag).kw : kwVon(new Date()) });
+    if (offen) { zeichnen(); verlaufZeichnen(); knopfZustand(); }
+}
+function wechseln(g) {
+    if (beschaeftigt || !g) return false;
+    const vorher = gespraech.id;
+    if (!schreiben(archiv, g)) return false;
+    wechselZeichnen(vorher);
+    return gespraech.id === g.id;
+}
+function chatOeffnen(id) {
+    laden();
+    const g = archiv.find(x => x.id === id);
+    if (!g || beschaeftigt) return false;
+    g.woche = wochenSchluessel(new Date());
+    if (!wechseln(g)) return false;
+    chatMess('assistent_chat_gewechselt');
+    return true;
+}
+function neuerChat() {
+    laden();
+    if (!wechseln(leeresGespraech())) return false;
+    chatMess('assistent_chat_neu');
+    return true;
+}
+function chatLoeschen(id) {
+    laden();
+    const g = archiv.find(x => x.id === id);
+    if (!g || beschaeftigt) return false;
+    const aktiv = g === gespraech;
+    if (!schreiben(archiv.filter(x => x !== g), aktiv ? leeresGespraech() : gespraech)) return false;
+    if (aktiv) wechselZeichnen(id);
+    if (geloescht) eingaben.delete(geloescht.id);
+    geloescht = g;
+    chatMess('assistent_chat_geloescht');
+    return true;
+}
+function chatWiederherstellen() {
+    if (!geloescht || beschaeftigt || archiv.some(g => g.id === geloescht.id)) return false;
+    const vorher = gespraech.id;
+    if (!schreiben(archiv.concat(geloescht), geloescht)) return false;
+    geloescht = null;
+    wechselZeichnen(vorher);
+    return true;
+}
+function andererTab(e) {
+    // Während einer Anfrage führt der nächste Schreibvorgang die Änderungen zusammen.
+    if (e.key !== SPEICHER || !geladen || beschaeftigt || ungesichert) return;
+    try {
+        const roh = localStorage.getItem(SPEICHER);
+        if (roh === basis) return;
+        const a = lesenV2(roh);
+        const vorher = gespraech;
+        archiv = a.chats;
+        basis = roh;
+        gespraech = archiv.find(g => g.id === vorher.id) || (hatInhalt(vorher) ? leeresGespraech() : vorher);
+        if (JSON.stringify(vorher) !== JSON.stringify(gespraech)) wechselZeichnen(vorher.id);
+        listeGeaendert();
+    } catch (err) { speicherFehler(); }
 }
 
 // ── Profilzeile ueber dem Eingabefeld ────────────────────────────────
@@ -373,16 +586,15 @@ function stilKarteHTML() {
     const st = stilStand();
     if (!st) return '';
     const zahl = (n, e, m) => '<span><b>' + n + '</b> ' + esc(n === 1 ? e : m) + '</span>';
-    return '<button type="button" class="aic-stil" onclick="AISChat.gelernt()">' +
-        '<span class="aic-stil-kopf"><span class="aic-stil-t">' + esc(Lx('Dein Schreibstil', 'Your writing style')) + '</span>' + stilBalken(st.stufe) + '</span>' +
-        '<span class="aic-stil-name">' + esc(stilName(st.stufe)) + '</span>' +
+    return '<section class="aic-stil">' +
+        '<h4 class="aic-stil-kopf">' + esc(stilName(st.stufe)) + stilBalken(st.stufe) + '</h4>' +
         (st.an ? '<span class="aic-stil-zahlen">' +
             zahl(st.wochen, Lx('Woche gelesen', 'week read'), Lx('Wochen gelesen', 'weeks read')) +
             zahl(st.korrekturen, Lx('Korrektur gemerkt', 'correction kept'), Lx('Korrekturen gemerkt', 'corrections kept')) +
             (st.ausbilder ? zahl(st.ausbilder, Lx('Anmerkung vom Ausbilder', 'note from your trainer'), Lx('Anmerkungen vom Ausbilder', 'notes from your trainer')) : '') +
             '</span>' : '') +
         '<span class="aic-stil-weiter">' + esc(st.an ? stilNaechster(st) : Lx('Eingeschaltet lerne ich aus deinen Berichten, wie du schreibst.', 'Switched on, I learn from your reports how you write.')) + '</span>' +
-        '</button>';
+        '</section>';
 }
 
 function profilZeichnen() {
@@ -395,11 +607,17 @@ function profilZeichnen() {
         ? Lx('Noch was? Oder etwas ändern …', 'Anything else, or a change …')
         : Lx('Erzähl, was diese Woche los war …', 'Tell me what happened this week …');
     // Die Marken SIND der Weg in die Einstellungen (Rueckmeldung 16.10.2026: "Anpassen"
-    // unten und das Zahnrad oben fand niemand). Jede Marke oeffnet das Sheet.
+    // unten und das Zahnrad oben fand niemand). Seit 19.12.2026 EINE Kapsel mit Zahnrad
+    // statt einer je Angabe: sechs Einzelmarken liefen aus dem Feld, und Vorwissen und
+    // "Dein Stil" waren nicht mehr zu sehen. Die Vorgabe bleibt eigene Marke — hier ist
+    // die einzige Stelle, an der man sieht, dass eine gilt (siehe profilTeile).
+    const titel = esc(Lx('In den Einstellungen ändern', 'Change in settings'));
+    const vorgabe = k.vorgabe ? teile.pop() : '';
     el.innerHTML = (k.bereit ? '' : '<button type="button" class="aic-profil-fehlt" onclick="AISChat.einstellungen()">' + Lx('Noch kein Beruf', 'No occupation yet') + '</button>') +
-        teile.map(t => '<button type="button" class="aic-profil-teil" onclick="AISChat.einstellungen()" title="' + esc(Lx('In den Einstellungen ändern', 'Change in settings')) + '">' + esc(t) + '</button>').join('') +
-        '<button type="button" class="aic-profil-einst" onclick="AISChat.einstellungen()"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>' +
-        Lx('Einstellungen', 'Settings') + '</button>' +
+        '<button type="button" class="aic-profil-einst" onclick="AISChat.einstellungen()" title="' + titel + '" aria-label="' +
+        esc(Lx('Einstellungen', 'Settings') + (teile.length ? ': ' + teile.join(', ') : '')) + '"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>' +
+        '<span class="aic-profil-kurz">' + esc(teile.length ? teile.join(', ') : Lx('Einstellungen', 'Settings')) + '</span></button>' +
+        (vorgabe ? '<button type="button" class="aic-profil-teil" onclick="AISChat.einstellungen()" title="' + titel + '"><span class="aic-profil-kurz">' + esc(vorgabe) + '</span></button>' : '') +
         // Woche aus Kalender + Zeiterfassung + Stundenplan (Pass; ohne Pass das Siegel-Blatt)
         '<button type="button" class="aic-profil-knopf" onclick="MWLPass.oeffnen(&quot;wochenvorschlag&quot;)">' +
         Lx('Woche vorschlagen', 'Suggest week') + '</button>' +
@@ -409,38 +627,20 @@ function profilZeichnen() {
         // behauptete die Marke eine Wirkung, die es nicht gibt.
         (lernDa() ? (() => {
             const st = stilStand();
+            const kurz = $('aicStilKurz');
+            if (kurz) kurz.innerHTML = stilBalken(st.stufe) + esc(st.stufe === 0 ? Lx('Dein Schreibstil', 'Your writing style') : stilName(st.stufe));
             return '<button type="button" class="aic-profil-knopf aic-profil-stil" onclick="AISChat.gelernt()" title="' + esc(stilName(st.stufe)) + '">' +
                 stilBalken(st.stufe) + Lx('Dein Stil', 'Your style') + '</button>';
         })() : '');
 }
 
-// ── Verlauf links ────────────────────────────────────────────────────
+// ── Verlauf ──────────────────────────────────────────────────────────
+// Seit 19.12.2026 kein Stapel links mehr: der Verlauf ist ein Blatt mit dem
+// Ausbildungsjahr (ais-verlauf.js). Die frueher erzeugten Wochen
+// (AIStudio.verlauf()) stehen dort an ihrer Kalenderwoche. Hier nur anstossen,
+// falls das Blatt gerade offen ist.
 function verlaufZeichnen() {
-    const box = $('aicVerlauf');
-    if (!box || !studioDa()) return;
-    const liste = (AIStudio.verlauf() || []).map((w, i) => ({ w, i })).reverse().slice(0, 30);
-    if (!liste.length) {
-        box.innerHTML = '<p class="aic-verlauf-leer">' + Lx('Deine Wochen erscheinen hier.', 'Your weeks show up here.') + '</p>';
-        return;
-    }
-    // Loeschen-Knopf als GESCHWISTER des Eintrags, nicht darin: ein <button>
-    // in einem <button> ist ungueltiges HTML, und der Klick wuerde die Woche
-    // gleichzeitig oeffnen.
-    box.innerHTML = liste.map(({ w, i }) => {
-        const kw = w.calendarWeek ? Lx('KW ', 'Week ') + w.calendarWeek : Lx('Woche', 'Week');
-        const wann = w.generatedAt || w.timestamp;
-        const datum = wann ? new Date(wann).toLocaleDateString(istEn() ? 'en-GB' : 'de-DE', { day: 'numeric', month: 'short' }) : '';
-        const erste = (w.days || []).find(d => d.entries && d.entries.length);
-        return '<div class="aic-verlauf-zeile">' +
-            '<button type="button" class="aic-verlauf-eintrag" onclick="AISChat.ausVerlauf(' + i + ')">' +
-            '<span class="aic-verlauf-kw">' + esc(kw) + (datum ? '<span>' + esc(datum) + '</span>' : '') + '</span>' +
-            '<span class="aic-verlauf-vor">' + esc(erste ? erste.entries[0] : '') + '</span></button>' +
-            '<button type="button" class="aic-verlauf-weg" onclick="AISChat.verlaufLoeschen(' + i + ')" aria-label="' +
-            esc(Lx(kw + ' löschen', 'Delete ' + kw)) + '"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>' +
-            '</div>';
-    }).join('') +
-        '<button type="button" class="aic-verlauf-leeren" onclick="AISChat.verlaufLoeschen(null)">' +
-        Lx('Verlauf leeren', 'Clear history') + '</button>';
+    if (window.AISVerlauf && typeof AISVerlauf.auffrischen === 'function') AISVerlauf.auffrischen();
 }
 
 // Loeschen fragt immer vorher: weg ist weg, es gibt keinen Papierkorb dafuer.
@@ -463,28 +663,25 @@ async function verlaufLoeschen(i) {
             text: Lx('Die Woche verschwindet aus der Liste. Ein schon gespeicherter Bericht bleibt erhalten.',
                      'The week disappears from the list. A report you already saved is kept.'),
             confirmText: Lx('Löschen', 'Delete') });
-    if (!ok) return;
+    if (!ok || beschaeftigt) return;
     AIStudio.verlaufLoeschen(alle ? null : i);
     // Karten im Gespraech, die aus dem Verlauf geholt wurden, zeigen sonst
     // weiter eine Woche, die es nicht mehr gibt.
     const soll = w ? JSON.stringify(w) : null;
-    gespraech.nachrichten = gespraech.nachrichten.filter(n => !n.woche || (!alle && JSON.stringify(n.woche) !== soll));
+    for (const g of archiv) g.nachrichten = g.nachrichten.filter(n => !n.woche || (!alle && JSON.stringify(n.woche) !== soll));
     speichern();
     zeichnen();
     verlaufZeichnen();
 }
-// Das laufende Gespraech samt Entwurf. Fragt nur, wenn es etwas zu verlieren gibt.
-async function gespraechLoeschen() {
-    const hat = gespraech.nachrichten.length || entwurfHatInhalt(gespraech.entwurf);
-    if (hat && !(await frag({
-        title: Lx('Gespräch löschen?', 'Delete conversation?'),
-        text: entwurfHatInhalt(gespraech.entwurf)
-            ? Lx('Alle Nachrichten und der Wochenentwurf werden gelöscht. Was du nicht übernommen hast, ist danach weg.',
-                 'All messages and the week draft are deleted. Anything you have not added to a report is gone afterwards.')
-            : Lx('Alle Nachrichten dieses Gesprächs werden gelöscht.', 'All messages in this conversation are deleted.'),
-        confirmText: Lx('Löschen', 'Delete'),
-    }))) return;
-    neueWoche(true);
+// Das laufende Gespraech samt Entwurf. Seit 19.12.2026 ohne Rueckfrage: der Chat
+// bleibt bis zum naechsten Loeschen in chatWiederherstellen(), der Hinweis bietet
+// "Rueckgaengig" an. Bis dahin hiess es "Was du nicht uebernommen hast, ist danach
+// weg", und ein Fehlgriff liess sich nicht mehr holen.
+function gespraechLoeschen() {
+    if (beschaeftigt || !hatInhalt(gespraech)) return false;
+    if (!chatLoeschen(gespraech.id)) return false;
+    melden(Lx('Chat gelöscht', 'Chat deleted'), 'info', { label: Lx('Rückgängig', 'Undo'), onClick: () => chatWiederherstellen() });
+    return true;
 }
 
 // ── Nachrichten ──────────────────────────────────────────────────────
@@ -729,7 +926,7 @@ async function inAblage(text) {
         return ok;
     } catch (e) { return false; }
 }
-function melden(text, art) { if (typeof showToast === 'function') showToast(text, art || 'success'); }
+function melden(text, art, aktion) { if (typeof showToast === 'function') showToast(text, art || 'success', aktion); }
 async function tagKopieren(i) {
     const t = gespraech.entwurf.tage[i];
     if (!t || !tagHatInhalt(t)) return;
@@ -752,7 +949,9 @@ function tagLeeren(i) {
     if (typeof bhMess === 'function') bhMess('assistent_tag_geleert');
     speichern();
     zeichnen();
-    if (typeof showToast === 'function') showToast(Lx(TAGE()[i] + ' geleert', TAGE()[i] + ' cleared'), 'info', { label: Lx('Rückgängig', 'Undo'), onClick: rueckgaengig });
+    const stand = vorStand;
+    if (typeof showToast === 'function') showToast(Lx(TAGE()[i] + ' geleert', TAGE()[i] + ' cleared'), 'info',
+        { label: Lx('Rückgängig', 'Undo'), onClick: () => { if (stand === vorStand) rueckgaengig(); } });
 }
 function rueckgaengig() {
     if (!vorStand || beschaeftigt) return;
@@ -894,9 +1093,13 @@ function leerHTML() {
         '<span class="aic-leer-marke">' + MARKE + '</span>' +
         '<h3 class="aic-leer-t">' + esc(titel) + '</h3>' +
         '<p class="aic-leer-s">' + esc(text) + '</p>' +
-        '<div class="aic-vorschlaege">' + vorschlaege.map(v =>
+        '<div class="aic-starthilfe">' +
+        '<button type="button" class="aic-beispiele" aria-expanded="false" aria-controls="aicBeispiele" onclick="this.setAttribute(\'aria-expanded\', this.getAttribute(\'aria-expanded\') !== \'true\')">' +
+        '<svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>' + esc(Lx('Beispiele', 'Examples')) + '</button>' +
+        (lernDa() ? '<button type="button" id="aicStilKurz" onclick="AISChat.gelernt()" aria-haspopup="dialog"></button>' : '') +
+        '<div class="aic-vorschlaege" id="aicBeispiele">' + vorschlaege.map(v =>
             '<button type="button" class="aic-vorschlag" data-text="' + esc(v) + '" onclick="AISChat.vorschlag(this)">' + esc(v) + '</button>').join('') +
-        '</div>' + stilKarteHTML() + vwHinweis + '</div>';
+        '</div></div>' + vwHinweis + '</div>';
 }
 
 // ── Modellwahl + Ankuendigung (seit v8.5.12) ─────────────────────────
@@ -1119,11 +1322,36 @@ function hinweisHTML() {
 
 // Der Entwurf steht hinter der LETZTEN Antwort des Assistenten — dort, wo er
 // zuletzt geaendert wurde. Eine neue Frage des Nutzers steht darunter.
+// Leerer Chat: das Schreibfeld steht unter der Frage in der Mitte (.aic.is-leer;
+// ai-chat.css ordnet per display:contents um, das DOM und damit der Fokus bleiben
+// gleich). Beim ersten Senden gleitet es an seinen Platz unten — Antwort auf das
+// Senden, kein Dauerlauf. FLIP: Lage vorher messen, Klasse setzen, Abstand als
+// Startwert einer transform-Animation.
+let ohneGleiten = false;   // beim Oeffnen: der Dialog war unsichtbar, es gibt kein Vorher
+function leerUmschalten(leer, vorher) {
+    const v = $('aicView'), form = $('aicEingabe');
+    if (!v || !v.classList) return;
+    v.classList.toggle('is-leer', leer);
+    // Der Hauptbereich scrollt nur leer. Behielte er die Lage, staende der Kopf
+    // im Gespraech ausserhalb des Bilds (overflow hidden scrollt trotzdem).
+    const haupt = v.querySelector && v.querySelector('.aic-haupt');
+    if (haupt && (!leer || vorher === null)) haupt.scrollTop = 0;
+    if (window.AISLicht) AISLicht.platzieren();
+    if (vorher === null || !form || !form.animate) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const dy = vorher - form.getBoundingClientRect().top;
+    if (Math.abs(dy) > 8) form.animate([{ transform: 'translateY(' + Math.round(dy) + 'px)' }, { transform: 'none' }],
+        { duration: 560, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+}
 function zeichnen() {
     const box = $('aicNachrichten');
     if (!box) return;
     const n = gespraech.nachrichten;
-    if (!n.length && !entwurfHatInhalt(gespraech.entwurf)) {
+    const leer = !n.length && !entwurfHatInhalt(gespraech.entwurf);
+    const v = $('aicView'), form = $('aicEingabe');
+    const wechsel = !!(v && v.classList && v.classList.contains('is-leer') !== leer);
+    const vorher = wechsel && !ohneGleiten && form && !v.hidden && form.getBoundingClientRect ? form.getBoundingClientRect().top : null;
+    if (leer) {
         // Preis-Hinweis VOR dem Leerzustand, nicht darin: .aic-leer zentriert sich
         // senkrecht, der Hinweis soll aber oben am Rand stehen (Wunsch 26.10.2026).
         box.innerHTML = hinweisHTML() + preisHinweisHTML() + leerHTML();
@@ -1145,6 +1373,7 @@ function zeichnen() {
         if (beschaeftigt) warteAnimieren();
     }
     enthuellen = false;
+    if (wechsel) leerUmschalten(leer, vorher);
     profilZeichnen();
     // Leerer Chat: oben bleiben. Bis 13.11.2026 nur mit Ankuendigung — ohne sie sprang der leere
     // Start nach unten, und am Handy war „Erzähl kurz, was du lernst." weggescrollt; zu sehen
@@ -1872,6 +2101,7 @@ function schreibBitte(text) {
 // Das Ergebnis steht als Stapel in der Nachricht (stapelHTML) und geht per Klick
 // ins Heft oder auf den Tisch zum Nachbearbeiten.
 async function mehrereSchreiben(text, anzahl) {
+    const chatId = gespraech.id;
     if (!AIStudio.konfig().cloud) { ohneAntwort('aus'); return; }
     const liste = BHMehrwochen.wochenFuer(anzahl || 3);
     if (!liste.length) {
@@ -1890,6 +2120,7 @@ async function mehrereSchreiben(text, anzahl) {
         beschaeftigt = false;
         wartenEnden();
     }
+    if (gespraech.id !== chatId) return;
     const fertig = liste.filter(w => w.status === 'fertig');
     const fehler = liste.find(w => w.status === 'fehler');
     const von = liste[0], bis = liste[liste.length - 1];
@@ -1927,8 +2158,11 @@ function stapelHTML(n, nr) {
 function stapelInsHeft(nr) {
     const n = gespraech.nachrichten[nr];
     if (!n || !n.stapel || n.stapelImHeft) return;
+    if (!window.BHMehrwochen) return melden(Lx('Mehrere Wochen ist gerade nicht verfügbar.', 'Several weeks is currently unavailable.'), 'error');
     const { n: anzahl, doppelt } = BHMehrwochen.insHeft(n.stapel);
-    n.stapelImHeft = true;
+    const aktiv = n.stapel.filter(w => w.an !== false);
+    n.stapelImHeft = aktiv.length > 0 && aktiv.every(w => w.status === 'fertig' && w.tage) &&
+        anzahl + doppelt === aktiv.length;
     if (typeof bhMess === 'function') bhMess('assistent_stapel_uebernommen', { anzahl, doppelt });
     sagen({ rolle: 'assistent', text: Lx(anzahl + (anzahl === 1 ? ' Woche liegt' : ' Wochen liegen') + ' jetzt im Heft.' + (doppelt ? ' ' + doppelt + ' gab es inzwischen schon, die blieben unverändert.' : ''),
         anzahl + (anzahl === 1 ? ' week is' : ' weeks are') + ' now in the book.' + (doppelt ? ' ' + doppelt + ' already existed and stayed unchanged.' : '')) });
@@ -1936,6 +2170,7 @@ function stapelInsHeft(nr) {
 function stapelAufTisch(nr) {
     const n = gespraech.nachrichten[nr];
     if (!n || !n.stapel) return;
+    if (!window.BHMehrwochen) return melden(Lx('Mehrere Wochen ist gerade nicht verfügbar.', 'Several weeks is currently unavailable.'), 'error');
     schliessen();
     BHMehrwochen.aufDenTisch(n.stapel, { allgemein: '' });
 }
@@ -1957,19 +2192,27 @@ async function senden(e, vorgabeText, opt) {
     const feld = $('aicText');
     const text = (vorgabeText || (feld && feld.value) || '').trim();
     if (!text || beschaeftigt) return;
+    laden();
+    if (gespraech.erledigt && !neuerChat()) return;
+    const chatId = gespraech.id;
     if (feld && !vorgabeText) { feld.value = ''; feldGroesse(); }
-    // Die Woche war schon uebernommen und die Seite stand offen: frisch anfangen.
-    if (gespraech.erledigt) frischAnfangen();
     zuletztGeaendert = [];
     hinweisGelesen();
     gespraech.nachrichten.push({ rolle: 'nutzer', text });
+    window.AISLicht?.senden?.();
     if (typeof bhMess === 'function') bhMess('assistent_nachricht', { nr: gespraech.nachrichten.filter(n => n.rolle === 'nutzer').length });
     // „Schreib mir die letzten 3 Wochen" → nicht EINE Woche raten, sondern den Tisch
     // fuer mehrere Wochen anbieten (Pass). Kein KI-Aufruf hier. Die Funktion selbst
     // (BHMehrwochen) kommt erst mit dem Pass-Paket vom Server (mwl-pass.js).
     const mw = mehrwochenWunsch(text);
     if (mw) {
-        const offenFrei = !!(window.MWLPass && MWLPass.frei() && await MWLPass.laden() && window.BHMehrwochen);
+        beschaeftigt = 'denken';
+        speichern();
+        let offenFrei = false;
+        try { offenFrei = !!(window.MWLPass && MWLPass.frei() && await MWLPass.laden() && window.BHMehrwochen); }
+        catch (err) { melden(Lx('Mehrere Wochen konnten nicht geladen werden.', 'Could not load several weeks.'), 'error'); return; }
+        finally { beschaeftigt = false; knopfZustand(); }
+        if (gespraech.id !== chatId) return;
         if (typeof bhMess === 'function') bhMess('assistent_mehrwochen', { frei: offenFrei, anzahl: mw.anzahl || 0 });
         if (!offenFrei) {
             sagen({ rolle: 'assistent', knopf: 'mehrwochen', mw: { text, anzahl: mw.anzahl }, text: Lx(
@@ -1993,7 +2236,8 @@ async function senden(e, vorgabeText, opt) {
     // Der Entwurf gehoert zu EINER Woche. Unten wuerde nur die Nummer umgeschrieben: was schon fuer
     // KW 45 dasteht, stuende danach unter KW 44. Dann lieber anhalten; die Nachricht bleibt sichtbar.
     const zielDatum = datum || woche;
-    if (zielDatum && entwurfHatInhalt(gespraech.entwurf) && gespraech.entwurf.kw && gespraech.entwurf.kw !== kwVon(zielDatum)) {
+    const ziel = zielDatum && montagFuer(kwVon(zielDatum), Number(wochenSchluessel(zielDatum).split('-W')[0]));
+    if (ziel && entwurfHatInhalt(gespraech.entwurf) && gespraech.montag !== ziel) {
         beschaeftigt = false;
         wartenEnden();
         sagen({ rolle: 'assistent', text: Lx(
@@ -2012,6 +2256,7 @@ async function senden(e, vorgabeText, opt) {
         // Tage nur neu rechnen, wenn ein Tag dazukam (sonst je Stueck Text: Abschrift-Liste + Zusammenfuehren).
         let verbote, tageN = -1, tage = [];
         const beiStrom = (st) => {
+            if (gespraech.id !== chatId) return;
             if (!st) { tageN = -1; tage = []; stromZeigen(null); return; }
             if (st.days.length !== tageN) {
                 tageN = st.days.length;
@@ -2030,6 +2275,7 @@ async function senden(e, vorgabeText, opt) {
     }
     beschaeftigt = false;
     wartenEnden();
+    if (gespraech.id !== chatId) return;
 
     if (!ergebnis) {
         if (typeof bhMess === 'function') bhMess('assistent_ohne_antwort_' + (grund === 'aus' || grund === 'limit' ? grund : 'fehler'));
@@ -2053,6 +2299,7 @@ async function senden(e, vorgabeText, opt) {
         nurTage || erlaubteTage(text, datum, geaendert), abschriftVerbote(k));
     zus.entwurf.kw = kwDatum ? kwVon(kwDatum) : (geaendert.includes('kw') ? k.kw : (gespraech.entwurf.kw || k.kw));
     if (zus.geaendert.length && entwurfHatInhalt(gespraech.entwurf)) vorStand = JSON.parse(JSON.stringify(gespraech.entwurf));
+    if (ziel) gespraech.montag = ziel;
     gespraech.entwurf = zus.entwurf;
     zuletztGeaendert = zus.geaendert;
     enthuellen = zus.geaendert.length > 0;
@@ -2126,6 +2373,7 @@ async function ohneKi() {
     if (beschaeftigt || !studioDa()) return;
     const text = gespraech.nachrichten.filter(n => n.rolle === 'nutzer').map(n => n.text).join('\n');
     if (!text) return;
+    const chatId = gespraech.id;
     beschaeftigt = 'lokal';
     wartenBeginnen();
     zeichnen();
@@ -2135,6 +2383,7 @@ async function ohneKi() {
     try { ok = await AIStudio.erzeugeAusText(text); } catch (e) { ok = false; }
     beschaeftigt = false;
     wartenEnden();
+    if (gespraech.id !== chatId) return;
     const w = AIStudio.woche();
     if (typeof bhMess === 'function') bhMess(ok && w && w !== vorher ? 'assistent_ohne_ki' : 'assistent_ohne_ki_gescheitert');
     if (ok && w && w !== vorher) {
@@ -2160,6 +2409,8 @@ async function ohneKi() {
 function knopfZustand() {
     const b = $('aicSenden');
     if (b) b.disabled = !!beschaeftigt || !($('aicText').value || '').trim();
+    const loeschen = $('aicLoeschen');
+    if (loeschen) loeschen.disabled = !!beschaeftigt || !hatInhalt(gespraech);
 }
 function feldGroesse() {
     const f = $('aicText');
@@ -2168,17 +2419,22 @@ function feldGroesse() {
     f.style.height = Math.min(f.scrollHeight, 200) + 'px';
 }
 
-function oeffnen() {
+function oeffnen(chatId) {
+    laden();
+    if (chatId && chatId !== gespraech.id && !chatOeffnen(chatId)) return;
     const v = $('aicView');
     if (!v || !studioDa()) return;
     offen = true;
     v.hidden = false;
     if (typeof bhMess === 'function') bhMess('assistent_offen', { laufend: gespraech.nachrichten.length > 0 && !gespraech.erledigt });
     // Die Seite kann tagelang offen stehen — deshalb hier pruefen, nicht nur beim Laden.
-    if (istAbgelaufen(gespraech, new Date())) { wochenwechsel(); speichern(); }
+    if (!chatId && istAbgelaufen(gespraech, new Date())) wochenwechsel();
+    if (!beschaeftigt && gespraech.montag) AIStudio.konfigSetzen({ kw: wochenDaten(gespraech.montag).kw });
     document.body.classList.add('aic-offen');
     if (window.MWLDiktat) MWLDiktat.einsetzen();   // Mikrofon am Eingabefeld (Pass) — erst hier, der Code kann inzwischen eingeloest sein
+    ohneGleiten = true;
     zeichnen();
+    ohneGleiten = false;
     verlaufZeichnen();
     knopfZustand();
     setTimeout(() => { const f = $('aicText'); if (f) f.focus(); }, 60);
@@ -2193,7 +2449,7 @@ function schliessen() {
         : gespraech.nachrichten.length ? 'assistent_zu_ohne_entwurf' : 'assistent_zu_ungenutzt');
     offen = false;
     v.hidden = true;
-    v.classList.remove('rail-auf');
+    if (window.AISVerlauf) AISVerlauf.zu(true);
     document.body.classList.remove('aic-offen');
     // Die Startseite nennt einen offenen Entwurf (renderNow, bh-uebersicht.js).
     if (typeof renderNow === 'function') renderNow();
@@ -2209,25 +2465,37 @@ function einstellungen(tab) {
     AIStudio.switchTab(tab || 'generate');
 }
 
-function entwurfUebernehmen() {
-    if (!entwurfHatInhalt(gespraech.entwurf)) return;
+function entwurfUebernehmen(chatId) {
+    laden();
+    if (beschaeftigt || (chatId && chatId !== gespraech.id && !chatOeffnen(chatId))) return;
+    if (gespraech.erledigt || !entwurfHatInhalt(gespraech.entwurf)) return;
     // Tage als Zahl: zeigt, ob halbe Wochen übernommen werden (Trichter, Messung ab 04.11.2026)
     if (typeof bhMess === 'function') bhMess('assistent_uebernommen', { tage: gespraech.entwurf.tage.filter(tagHatInhalt).length });
     // Von der Startseite aus kann der Chat seit dem Wochenwechsel ungeoeffnet sein:
     // ohne eigene KW fiele der Entwurf sonst in die Woche der Einstellungen.
-    if (!gespraech.entwurf.kw) { const o = offenerEntwurf(); if (o) gespraech.entwurf.kw = o.kw; }
+    const montag = zielMontag(gespraech);
+    const { kw, jahr } = wochenDaten(montag);
+    gespraech.entwurf.kw = kw;
     AIStudio.wocheSetzen(entwurfAlsWoche(gespraech.entwurf, AIStudio.konfig()));
     // Erledigt ist der Entwurf erst, wenn die Woche GESPEICHERT ist (berichtGespeichert unten).
     // Bis 13.11.2026 stand hier gespraech.erledigt = true: „Übernehmen" oeffnet aber nur das
     // vorbefuellte Formular — wer dort „Abbrechen" tippte oder wegwischte, hatte die Woche weder
     // im Heft noch im Assistenten (der begann frisch). Nachgestellt am Handy, 0 Wochen danach.
-    gespraech.uebergeben = { kw: gespraech.entwurf.kw || null, zeit: Date.now() };
-    speichern();
+    // Das Berichtsformular ist ein Singleton. Eine neue Übergabe ersetzt die vorherige.
+    for (const g of archiv) g.uebergeben = null;
+    gespraech.uebergeben = { chatId: gespraech.id, kw, montag, zeit: Date.now() };
+    if (!speichern()) return;
     schliessen();
     // Seit 13.11.2026 speichert der Knopf direkt („Ins Heft speichern“) — der Weg übers Formular
     // verlor 47 von ~100 Personen mit fertigem Entwurf. Ohne bhStillSpeichern (alte Seite) wie früher.
     if (typeof bhStillSpeichern !== 'function') { AIStudio.insertAll(); verlaufZeichnen(); return; }
     AIStudio.insertAll(async () => {
+        // reportYear ist das Lehrjahr. Das Formular setzt bei einer KW sonst das aktuelle Kalenderjahr ein.
+        if ($('reportDateFrom') && $('reportDateFrom').value !== montag) {
+            $('reportDateFrom').value = montag;
+            $('reportDateTo').value = getWeekDates(kw, jahr).friday;
+            if (typeof bhAusbildungsjahrVorbelegen === 'function') bhAusbildungsjahrVorbelegen(montag, true);
+        }
         const r = await bhStillSpeichern();
         verlaufZeichnen();
         if (!r) return;   // Doppelte Woche, Rückfrage abgebrochen: das Formular steht jetzt sichtbar offen
@@ -2239,63 +2507,53 @@ function entwurfUebernehmen() {
 }
 // Rückgängig nach dem Direkt-Speichern (bh-bericht.js): der Entwurf ist wieder offen.
 function uebernahmeZurueck(report) {
-    if (!report) return;
-    gespraech.erledigt = false;
-    delete gespraech.uebergeben;
-    speichern();
+    if (!report || report.id == null) return;
+    laden();
+    const g = archiv.find(x => x.berichtId === report.id);
+    if (!g) return;
+    g.erledigt = false;
+    g.berichtId = null;
+    g.uebergeben = null;
+    speichern(g);
     verlaufZeichnen();
 }
-// Aus saveReport() (bh-bericht.js): die uebergebene Woche liegt jetzt im Heft.
 function berichtGespeichert(report) {
-    const u = gespraech.uebergeben;
-    if (!u || !report) return;
-    if (u.kw && Number(report.week) !== Number(u.kw)) return;   // eine andere Woche gespeichert
-    gespraech.erledigt = true;
-    delete gespraech.uebergeben;
-    speichern();
+    if (!report || report.id == null) return;
+    laden();
+    const g = archiv.find(x => x.uebergeben && x.uebergeben.chatId === x.id && x.uebergeben.montag === report.dateFrom);
+    if (!g || g.montag !== report.dateFrom) return;
+    g.erledigt = true;
+    g.berichtId = report.id;
+    g.uebergeben = null;
+    speichern(g);
     verlaufZeichnen();
 }
-// Fuer die Startseite (renderNow): liegt ein nicht uebernommener Entwurf?
-// { kw, jahr, voll:[bool je sichtbarem Tag] } oder null. Liest notfalls selbst
-// aus dem Speicher — init() kann nach dem ersten renderNow() laufen.
 function offenerEntwurf() {
-    let g = gespraech;
-    if (!g.nachrichten.length) {
-        try {
-            const roh = JSON.parse(localStorage.getItem(SPEICHER) || 'null');
-            if (roh && Array.isArray(roh.nachrichten)) g = { nachrichten: roh.nachrichten, woche: String(roh.woche || ''), erledigt: !!roh.erledigt, entwurf: entwurfLesen(roh.entwurf) };
-        } catch (e) { /* kaputter Stand: kein Entwurf */ }
-    }
-    if (!g || g.erledigt || !entwurfHatInhalt(g.entwurf)) return null;
+    laden();
+    const offen = archiv.filter(g => {
+        if (g.erledigt || !entwurfHatInhalt(g.entwurf)) return false;
+        const da = typeof hfBerichtFuer === 'function' && hfBerichtFuer(new Date(g.montag + 'T12:00:00'));
+        return !da || da.status === 'incomplete';
+    }).sort(neueste);
+    const g = offen.includes(gespraech) ? gespraech : offen[0];
+    if (!g) return null;
     const k = studioDa() ? AIStudio.konfig() : { tage: [0, 1, 2, 3, 4] };
-    const [j, w] = String(g.woche).split('-W').map(Number);
-    const kw = g.entwurf.kw || w || kwVon(new Date());
-    // Die Woche des Gespraechs gibt das Jahr; eine KW weit DAHINTER liegt im Vorjahr
-    // (Gespraech in KW 2, Entwurf fuer KW 52).
-    const jahr = (j || new Date().getFullYear()) - (w && kw > w + 26 ? 1 : 0);
-    return { kw, jahr, voll: g.entwurf.tage.filter(t => tagHatInhalt(t) || k.tage.includes(t.index)).map(tagHatInhalt) };
+    const voll = g.entwurf.tage.filter(t => tagHatInhalt(t) || k.tage.includes(t.index)).map(tagHatInhalt);
+    return { chatId: g.id, ...wochenDaten(g.montag), montag: g.montag, voll, weitereOffene: offen.length - 1 };
 }
-
-// "KW 41 fehlt" → mit dem Assistenten nachtragen. Ein offener Entwurf wird wie
-// bei "Neue Woche" nur nach Rueckfrage verworfen.
-async function nachtragen(kw, jahr) {
-    kw = parseInt(kw, 10);
-    if (!(kw >= 1 && kw <= 53) || !studioDa()) return;
-    if (entwurfHatInhalt(gespraech.entwurf) && !gespraech.erledigt && (gespraech.entwurf.kw || 0) !== kw) {
-        const ok = await frag({
-            title: Lx('KW ' + kw + ' nachtragen?', 'Add week ' + kw + '?'),
-            text: Lx('Der Entwurf für KW ' + (gespraech.entwurf.kw || kwVon(new Date())) + ' ist noch nicht übernommen und wird verworfen.',
-                     'The draft for week ' + (gespraech.entwurf.kw || kwVon(new Date())) + ' has not been added yet and will be discarded.'),
-            confirmText: Lx('Verwerfen', 'Discard'),
-        });
-        if (!ok) return;
-    }
+function nachtragen(kw, jahr) {
+    laden();
+    kw = Number(kw);
+    if (!Number.isInteger(kw) || kw < 1 || kw > 53 || !studioDa() || beschaeftigt) return false;
+    const mo = montagFuer(kw, Number(jahr) || Number(wochenSchluessel(new Date()).split('-W')[0]));
+    if (wochenDaten(mo).kw !== kw) return false;
+    const vorhanden = archiv.slice().sort(neueste).find(g => !g.erledigt && g.montag === mo);
     if (typeof bhMess === 'function') bhMess('assistent_nachtragen');
-    if (!(gespraech.entwurf.kw === kw && entwurfHatInhalt(gespraech.entwurf) && !gespraech.erledigt)) {
-        frischAnfangen();
+    if (!vorhanden) {
+        if (!neuerChat()) return false;
+        gespraech.montag = mo;
         gespraech.entwurf.kw = kw;
         AIStudio.konfigSetzen({ kw });
-        const mo = (typeof getWeekDates === 'function') ? getWeekDates(kw, jahr).monday : '';
         const zeitraum = mo && typeof hfZeitraumText === 'function' ? ' (' + hfZeitraumText(new Date(mo + 'T12:00:00')) + ')' : '';
         gespraech.nachrichten.push({ rolle: 'assistent', text: Lx(
             'Wir tragen KW ' + kw + zeitraum + ' nach. Was war da los? Ein paar Stichworte reichen, auch wenn du nicht mehr jeden Tag weißt.',
@@ -2303,7 +2561,8 @@ async function nachtragen(kw, jahr) {
         gespraech.woche = wochenSchluessel(new Date());
         speichern();
     }
-    oeffnen();
+    oeffnen(vorhanden ? vorhanden.id : gespraech.id);
+    return true;
 }
 
 function entwurfBearbeiten() {
@@ -2342,22 +2601,24 @@ function vorwissen() {
         '<div class="aic-vw-karte">' +
         '<header class="aic-vw-kopf"><h3 id="aicVwTitel">' + esc(Lx('Dein Vorwissen', 'Your background')) + '</h3>' +
         '<button type="button" class="aic-kopf-knopf" onclick="AISChat.vorwissenZu()" aria-label="' + esc(Lx('Schließen', 'Close')) + '"><svg class="icon"><use href="#i-x" /></svg></button></header>' +
-        '<p class="aic-vw-s">' + esc(Lx('Damit ich schreibe wie du und deine typischen Aufgaben kenne. Eingetragen wird davon nur etwas, wenn du mich ums Auffüllen bittest.',
-                                        'So I write like you and know your typical tasks. I only put any of it into a week when you ask me to fill it.')) + '</p>' +
-        '<section class="aic-vw-quelle">' +
-        '<h4>' + esc(Lx('Von Gemini oder ChatGPT holen', 'Get it from Gemini or ChatGPT')) + '</h4>' +
-        '<p>' + esc(Lx('Schick deiner KI diese Bitte und füg ihre Antwort unten ein.', 'Send this request to your AI and paste its answer below.')) + '</p>' +
-        '<pre class="aic-vw-bitte" id="aicVwBitte">' + esc(vorwissenBitte()) + '</pre>' +
-        '<div class="aic-vw-aktionen">' +
-        '<button type="button" class="aic-knopf" id="aicVwKopieren" onclick="AISChat.vorwissenKopieren()"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>' + esc(Lx('Bitte kopieren', 'Copy request')) + '</span></button>' +
-        '<button type="button" class="aic-knopf" onclick="AISChat.vorwissenAusBerichten()"' + (n ? '' : ' disabled') + '>' +
-        esc(n ? Lx('Aus meinen letzten ' + n + ' Berichten', 'From my last ' + n + ' reports') : Lx('Noch keine eigenen Berichte', 'No reports of your own yet')) + '</button>' +
-        '</div></section>' +
-        '<label class="aic-vw-label" for="aicVwText">' + esc(Lx('Vorwissen', 'Background')) + '</label>' +
+        '<p class="aic-vw-s">' + esc(Lx('Ich passe mich deinem Schreibstil an. Aufgaben aus diesen Angaben übernehme ich nur, wenn du mich bittest, die Woche aufzufüllen.',
+                                        'I adapt to your writing style. I only use tasks from these notes when you ask me to fill in the week.')) + '</p>' +
+        '<div class="aic-vw-editor">' +
+        '<label class="aic-vw-label" for="aicVwText">' + esc(Lx('Deine Aufgaben und dein Schreibstil', 'Your tasks and writing style')) + '</label>' +
         '<textarea id="aicVwText" class="aic-vw-text" maxlength="' + VORWISSEN_MAX + '" spellcheck="false" placeholder="' +
-        esc(Lx('Hier die Antwort deiner KI oder deine alten Wochen einfügen …', 'Paste your AI’s answer or your old weeks here …')) + '"></textarea>' +
-        '<footer class="aic-vw-fuss">' +
+        esc(Lx('Was machst du regelmäßig? Wie formulierst du deine Berichte?', 'What do you do regularly? How do you write your reports?')) + '"></textarea>' +
         '<span class="aic-vw-zaehler" id="aicVwZaehler"></span>' +
+        '</div>' +
+        '<div class="aic-vw-quellen">' +
+        (n ? '<button type="button" class="aic-vw-import" onclick="AISChat.vorwissenAusBerichten()"><svg class="icon" aria-hidden="true"><use href="#i-clipboard" /></svg>' +
+            esc(n === 1 ? Lx('Aus dem letzten Bericht', 'From your last report') : Lx('Aus den letzten ' + n + ' Berichten', 'From your last ' + n + ' reports')) + '</button>' : '') +
+        '<details class="aic-vw-quelle"><summary><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg>' +
+        esc(Lx('Von Gemini oder ChatGPT', 'From Gemini or ChatGPT')) + '</summary>' +
+        '<p>' + esc(Lx('Schick deiner KI diese Bitte und füge ihre Antwort oben ein.', 'Send this request to your AI and paste its answer above.')) + '</p>' +
+        '<pre class="aic-vw-bitte" id="aicVwBitte">' + esc(vorwissenBitte()) + '</pre>' +
+        '<button type="button" class="aic-knopf" id="aicVwKopieren" onclick="AISChat.vorwissenKopieren()"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>' + esc(Lx('Bitte kopieren', 'Copy request')) + '</span></button>' +
+        '</details></div>' +
+        '<footer class="aic-vw-fuss">' +
         '<button type="button" class="aic-knopf is-leise" id="aicVwEntfernen" onclick="AISChat.vorwissenEntfernen()">' + esc(Lx('Entfernen', 'Remove')) + '</button>' +
         '<button type="button" class="aic-knopf is-haupt" onclick="AISChat.vorwissenSpeichern()">' + esc(Lx('Speichern', 'Save')) + '</button>' +
         '</footer>' +
@@ -2379,8 +2640,8 @@ function vorwissen() {
             const p = document.createElement('p');
             p.id = 'aicVwSprich';
             p.className = 'aic-vw-sprich';
-            p.textContent = Lx('Oder einfach einsprechen: dein Beruf und Lehrjahr, die Abteilungen, in denen du warst, was du dort typischerweise machst, welche Programme und Geräte du benutzt und welche Fächer du in der Berufsschule hast.',
-                'Or just speak it: your occupation and year, the departments you have been in, what you typically do there, which programs and tools you use and which subjects you have at school.');
+            p.textContent = Lx('Erzähl von deinem Lehrjahr, deinen Abteilungen, Werkzeugen und Schulfächern.',
+                'Talk about your training year, departments, tools and school subjects.');
             feld.parentNode.insertBefore(p, feld);
         }
     }
@@ -2566,6 +2827,7 @@ function gelerntZeichnen() {
         '<button type="button" class="aic-kopf-knopf" onclick="AISChat.gelerntZu()" aria-label="' + esc(Lx('Schließen', 'Close')) + '"><svg class="icon"><use href="#i-x" /></svg></button></header>' +
         '<p class="aic-vw-s">' + esc(Lx('Ich lerne aus deinen gespeicherten Berichten: was du an meinen Entwürfen änderst, was dein Ausbilder anmerkt und was jede Woche wiederkommt.',
                                         'I learn from your saved reports: what you change in my drafts, what your trainer notes and what comes up every week.')) + '</p>' +
+        stilKarteHTML() +
         '<label class="aic-lp-schalter"><input type="checkbox" ' + (istAn ? 'checked ' : '') + 'onchange="AISChat.lpSchalten(this.checked)">' +
         '<span>' + esc(istAn ? Lx('Lernen ist an', 'Learning is on') : Lx('Lernen ist aus – der Assistent schreibt ohne dein Profil', 'Learning is off – the assistant writes without your profile')) + '</span></label>' +
         teile +
@@ -2636,44 +2898,34 @@ function bearbeiten(nr) {
 function ausVerlauf(i) {
     const w = (AIStudio.verlauf() || [])[i];
     if (!w) return;
-    const v = $('aicView');
-    if (v) v.classList.remove('rail-auf');
+    if (window.AISVerlauf) AISVerlauf.zu(true);
     sagen({ rolle: 'assistent', text: Lx('Diese Woche hattest du schon:', 'You had this week before:'), woche: JSON.parse(JSON.stringify(w)) });
 }
-// "Neue Woche" verwarf bis v8.0.0 einen gefuellten Entwurf ohne Nachfrage.
-async function neueWoche(bestaetigt) {
-    if (bestaetigt !== true && entwurfHatInhalt(gespraech.entwurf) && !gespraech.erledigt) {
-        const ok = await frag({
-            title: Lx('Neue Woche anfangen?', 'Start a new week?'),
-            text: Lx('Der Entwurf dieser Woche ist noch nicht übernommen und wird verworfen.', 'This week’s draft has not been added to a report yet and will be discarded.'),
-            confirmText: Lx('Verwerfen', 'Discard'),
-        });
-        if (!ok) return;
-    }
-    frischAnfangen();
-    speichern();
-    const v = $('aicView');
-    if (v) v.classList.remove('rail-auf');
-    zeichnen();
-    const f = $('aicText'); if (f) f.focus();
+// Neuer Chat aus dem Kopf: gleich weiterschreiben. Am Handy nicht fokussieren,
+// sonst schiebt die Tastatur die Frage in der Mitte weg.
+function neueWoche() {
+    const ok = neuerChat();
+    const f = $('aicText');
+    if (ok && f && window.innerWidth > 640) f.focus();
+    return ok;
 }
 function vorschlag(btn) {
     const f = $('aicText');
     if (!f) return;
     f.value = btn.getAttribute('data-text') || '';
+    btn.closest('.aic-starthilfe')?.querySelector('.aic-beispiele').setAttribute('aria-expanded', 'false');
     feldGroesse();
     knopfZustand();
     f.focus();
 }
-function rail() {
-    const v = $('aicView');
-    if (v) v.classList.toggle('rail-auf');
-}
+// Frueher die Schublade links; der Name bleibt fuer aeltere Aufrufe.
+function rail() { if (window.AISVerlauf) AISVerlauf.umschalten(); }
 
 function init() {
     laden();
     modellZeichnen();
     if (typeof window.addEventListener === 'function') {
+        window.addEventListener('storage', andererTab);
         window.addEventListener('mwl-stufe', modellZeichnen);
         window.addEventListener('mwl-kontingent', () => { const m = $('aicModellMenue'); if (m && !m.hidden) menueZeichnen(); });
     }
@@ -2731,6 +2983,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 
 return {
+    chats, chatSuche, chatOeffnen, neuerChat, chatLoeschen, chatWiederherstellen, aktiverChat,
     oeffnen, schliessen, senden, einstellungen, uebernehmen, bearbeiten,
     entwurfUebernehmen, entwurfBearbeiten, fuellen, ohneKi,
     ausVerlauf, neueWoche, vorschlag, rail, profilZeichnen, verlaufLoeschen, gespraechLoeschen,
@@ -2747,7 +3000,7 @@ return {
         kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage,
         leererEntwurf, entwurfLesen, wochenwechsel, schnellHTML, feinHTML, entwurfHTML, tagAlsText, wocheAlsText,
         vorStand: () => vorStand, werHatGeschrieben, hinweisHTML, HINWEIS_KEY, preisHinweisHTML, PREIS_HINWEIS_KEY, stilStufe, stilNaechster,
-        gespraech: () => gespraech, setzeEntwurf: (e) => { gespraech.entwurf = e; },
+        speichern, montagFuer, gespraech: () => gespraech, setzeEntwurf: (e) => { gespraech.entwurf = e; },
     },
 };
 })();

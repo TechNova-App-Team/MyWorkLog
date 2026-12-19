@@ -451,7 +451,9 @@ a:hover {
     /* Papier-Blatt (modal-formular.css): Randstrich näher an den Rand, Fuß bündig */
     .modal-content.rm { --rm-einzug: 30px; }
     .rm-kopf { padding: 16px 14px 12px var(--rm-einzug); }
-    .rm form { padding: 0 14px 0 var(--rm-einzug); }
+    .rm form, .rm-inhalt { padding: 0 14px 0 var(--rm-einzug); }
+    #viewModal .rm-titel { font-size: 1rem; overflow-wrap: anywhere; }
+    #viewModal .rm-kopf { column-gap: 8px; }
     .rm-kw-gross { font-size: 1.5rem; }
     .rm .kbd-hint { display: none; }   /* Tastenkürzel am Handy sinnlos, und „Strg+S“ sprengte den Knopf */
     .rm-fuss { margin: 6px -14px 0 calc(-1 * var(--rm-einzug)); padding: 12px 14px 14px var(--rm-einzug); gap: 10px; }

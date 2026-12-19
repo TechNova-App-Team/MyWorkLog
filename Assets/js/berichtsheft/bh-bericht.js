@@ -473,77 +473,57 @@ function viewReport(id) {
     const wordCount = (textForStats + ' ' + (report.school || '')).split(/\s+/).filter(w => w.length > 0).length;
     const quality = calculateQuality(textForStats);
 
-    const content = `
-                <div style="text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
-                    <h2 style="margin-bottom: 0.5rem; font-size: 1.5rem; letter-spacing: -0.5px;">${L('Ausbildungsnachweis', 'Training record')}</h2>
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">${L(`KW ${report.week} • ${report.year}. Ausbildungsjahr`, `CW ${report.week} • Training year ${report.year}`)}</p>
-                    <div style="margin-top: 0.75rem;">${statusText}</div>
-                </div>
+    const kopf = document.querySelector('#viewModal .rm-kopf');
+    kopf.querySelector('.rm-titel').textContent = L('Ausbildungsnachweis', 'Training record');
+    kopf.querySelector('.rm-zf').textContent = `${formatDate(report.dateFrom)} – ${formatDate(report.dateTo)}`;
+    kopf.querySelector('.rm-kw-gross').textContent = L('KW ', 'CW ') + report.week;
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); border: 1px solid var(--border);">
-                    <div>
-                        <div style="color: var(--text-muted); font-size: 0.78rem; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.3px;">${L('Zeitraum', 'Period')}</div>
-                        <div style="font-weight: 600; font-size: 0.95rem;">${formatDate(report.dateFrom)} - ${formatDate(report.dateTo)}</div>
-                    </div>
-                    <div>
-                        <div style="color: var(--text-muted); font-size: 0.78rem; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.3px;">${L('Abteilung', 'Department')}</div>
-                        <div style="font-weight: 600; font-size: 0.95rem;">${escapeHtml(report.department || '-')}</div>
-                    </div>
-                    <div>
-                        <div style="color: var(--text-muted); font-size: 0.78rem; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.3px;">${L('Stunden', 'Hours')}</div>
-                        <div style="font-weight: 600; font-size: 0.95rem;">${bhStunden(report.hours)} ${L('Std.', 'hrs')}</div>
-                    </div>
-                    <div>
-                        <div style="color: var(--text-muted); font-size: 0.78rem; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.3px;">${L('Wörter', 'Words')}</div>
-                        <div style="font-weight: 600; font-size: 0.95rem;">${wordCount}</div>
-                    </div>
-                    <div>
-                        <div style="color: var(--text-muted); font-size: 0.78rem; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.3px;">${L('Umfang', 'Length')}</div>
-                        <div style="font-weight: 700; font-size: 0.95rem; color: ${quality >= 80 ? 'var(--success)' : quality >= 50 ? 'var(--warning)' : 'var(--danger)'};">${quality}%</div>
-                    </div>
-                </div>
-
-                <div style="margin-bottom: 2rem;">
-                    <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
-                        <svg class="icon" style="width:16px;height:16px"><use href="#i-clipboard"/></svg> ${L('Ausgeführte Tätigkeiten', 'Activities carried out')}
-                        ${report.mode === 'daily' ? `<span style="font-size:0.68rem;padding:2px 8px;background:rgba(var(--success-rgb),0.15);color:var(--success);border-radius:5px;font-weight:700;">${L('TÄGLICH / IHK', 'DAILY / IHK')}</span>` : `<span style="font-size:0.68rem;padding:2px 8px;background:rgba(var(--primary-rgb),0.15);color:var(--primary);border-radius:5px;font-weight:700;">${L('WÖCHENTLICH', 'WEEKLY')}</span>`}
-                    </h3>
-                    ${report.mode === 'daily' && report.dailyActivities ? `
-                        <div style="display:flex;flex-direction:column;gap:0.75rem;">
-                            ${DAYS.map(day => {
-        const isSchool = report.dailySchool && report.dailySchool[day.key];
+    const taeglich = report.mode === 'daily';
+    const beginn = bhParseDatum(report.dateFrom);
+    const tage = taeglich && report.dailyActivities && DAYS.map((day, i) => {
+        const schule = report.dailySchool?.[day.key];
         const text = report.dailyActivities[day.key];
-        const hrs = report.dailyHours ? report.dailyHours[day.key] : null;
-        if (!text && !isSchool) return '';
+        const stunden = report.dailyHours?.[day.key];
+        if (!text && !schule) return '';
 
-        let displayText = text || '';
-        if (isSchool && text) displayText = L('[Berufsschule] ', '[Vocational school] ') + text;
-        else if (isSchool) displayText = L('Berufsschule', 'Vocational school');
+        const datum = beginn && new Date(beginn);
+        if (datum) datum.setDate(datum.getDate() - (datum.getDay() + 6) % 7 + i);
+        const kurz = datum ? datum.toLocaleDateString(window.mwlLocale?.() || L('de-DE', 'en-GB'), { day: '2-digit', month: '2-digit' }) : '';
+        return `<div class="daily-day-block">
+                    <div class="daily-day-header">
+                        <span class="day-name">${day.name}</span>
+                        <span class="day-date">${kurz}</span>
+                        ${schule ? `<span class="rm-schultag">${L('Berufsschule', 'Vocational school')}</span>` : ''}
+                        ${stunden ? `<span class="rm-stunden">${bhStunden(stunden)} ${L('Std.', 'hrs')}</span>` : ''}
+                    </div>
+                    <div class="bt-ansicht">${bhTextHtml(text)}</div>
+                </div>`;
+    }).join('');
 
-        return `<div style="background:rgba(255,255,255,0.03);border:1px solid ${isSchool ? 'rgba(var(--primary-rgb), 0.4)' : 'var(--border)'};border-radius:var(--radius-sm);overflow:hidden;${isSchool ? 'border-left:3px solid var(--primary);' : ''}">
-                                    <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 1rem;background:${isSchool ? 'rgba(var(--primary-rgb), 0.05)' : 'rgba(255,255,255,0.02)'};border-bottom:1px solid var(--border);font-size:0.82rem;font-weight:700;">
-                                        <span>${day.name}</span>
-                                        ${hrs ? `<span style="font-size:0.75rem;color:var(--text-muted);font-family:var(--font-mono);">${bhStunden(hrs)} ${L('Std.', 'hrs')}</span>` : ''}
-                                    </div>
-                                    <div class="bt-ansicht" style="padding:0.75rem 1rem;font-size:0.88rem;">${bhTextHtml(displayText)}</div>
-                                </div>`;
-    }).join('')}
-                        </div>
-                    ` : `<div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.92rem;" class="bt-ansicht">${bhTextHtml(report.activities)}</div>`}
-                </div>
-
+    const content = `
+                <dl class="rm-daten">
+                    <div><dt>${L('Ausbildungsjahr', 'Training year')}</dt><dd>${escapeHtml(report.year)}</dd></div>
+                    <div><dt>${L('Abteilung', 'Department')}</dt><dd>${escapeHtml(report.department || '-')}</dd></div>
+                    <div><dt>${L('Stunden', 'Hours')}</dt><dd>${bhStunden(report.hours)} ${L('Std.', 'hrs')}</dd></div>
+                    <div><dt>${L('Wörter', 'Words')}</dt><dd>${wordCount}</dd></div>
+                    <div><dt>${L('Umfang', 'Length')}</dt><dd style="color: ${quality >= 80 ? 'var(--success)' : quality >= 50 ? 'var(--warning)' : 'var(--danger)'}">${quality}%</dd></div>
+                    <div><dt>${L('Status', 'Status')}</dt><dd>${statusText}</dd></div>
+                </dl>
+                <section class="rm-abschnitt">
+                    <div class="rm-h-zeile">
+                        <h3 class="rm-h">${L('Ausgeführte Tätigkeiten', 'Activities carried out')}</h3>
+                        <span class="rm-hinweis">${taeglich ? L('Täglich / IHK', 'Daily / IHK') : L('Wöchentlich', 'Weekly')}</span>
+                    </div>
+                    ${tage || `<div class="bt-ansicht">${bhTextHtml(report.activities)}</div>`}
+                </section>
                 ${report.school ? `
-                <div style="margin-bottom: 2rem;">
-                    <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--cyan); display: flex; align-items: center; gap: 8px;">
-                        <svg class="icon" style="width:16px;height:16px"><use href="#i-book"/></svg> ${L('Berufsschule', 'Vocational school')}
-                    </h3>
-                    <div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.92rem;" class="bt-ansicht">${bhTextHtml(report.school)}</div>
-                </div>
-                ` : ''}
-
+                <section class="rm-abschnitt">
+                    <h3 class="rm-h">${L('Berufsschule', 'Vocational school')}</h3>
+                    <div class="bt-ansicht">${bhTextHtml(report.school)}</div>
+                </section>` : ''}
                 <div id="viewFreigabeVerlauf"></div>
 
-                <div style="display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap;">
+                <div class="rm-leseaktionen">
                     <button class="btn btn-primary" onclick="editReport('${report.id}'); closeViewModal();">
                         <svg class="icon"><use href="#i-edit"/></svg> ${L('Bearbeiten', 'Edit')}
                     </button>

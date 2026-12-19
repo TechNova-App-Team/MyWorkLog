@@ -15,7 +15,7 @@ Lokal zuerst · offline nutzbar · ohne Konto · kostenlos · quelloffen
 <br>
 
 [![Live](https://img.shields.io/badge/myworklog.de-online-a855f7?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0a12)](https://myworklog.de/)
-[![Version](https://img.shields.io/badge/version-9.9.17-7c3aed?style=for-the-badge&logo=git&logoColor=white&labelColor=0a0a12)](#versionierung)
+[![Version](https://img.shields.io/badge/version-9.9.18-7c3aed?style=for-the-badge&logo=git&logoColor=white&labelColor=0a0a12)](#versionierung)
 [![PWA](https://img.shields.io/badge/PWA-installierbar-10b981?style=for-the-badge&logo=pwa&logoColor=white&labelColor=0a0a12)](https://myworklog.de/)
 [![License](https://img.shields.io/badge/Lizenz-MIT-eab308?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=0a0a12)](Rechtliches/LICENSE.md)
 
@@ -245,15 +245,15 @@ Eine Version je Änderung, Schema `X.Y.Z` mit Überlauf bei `Z = 19` und `Y = 9`
 <!-- Der Block bis changelog:end wird beim Version-Bump von tools/stamp-assets.js neu geschrieben — nicht von Hand pflegen. -->
 <!-- changelog:start -->
 
-Aktuelle Version: **v9.9.17** · 2026-12-18
+Aktuelle Version: **v9.9.18** · 2026-12-19
 
 | Version | Datum | Was ist anders |
 |---|---|---|
-| **9.9.17** | 2026-12-18 | Wochenliste zeigt jede Vorschau als Klartext, offene Unterschriften sind filterbar |
+| **9.9.18** | 2026-12-19 | Der Berichtsheft-Assistent ordnet Chats nach Kalenderwochen |
+| 9.9.17 | 2026-12-18 | Wochenliste zeigt jede Vorschau als Klartext, offene Unterschriften sind filterbar |
 | 9.9.16 | 2026-12-18 | Berichtsheft: Kennzahlen, Betriebsverbindung und Erinnerung neu gestaltet |
 | 9.9.15 | 2026-12-12 | Der Tresor zeigt, für welches Konto die Rechte des KI-Assistenten gelten |
 | 9.9.14 | 2026-12-12 | Der KI-Assistent darf im Schatten-Berichtsheft mehr, wenn du es ausdrücklich erlaubst |
-| 9.9.13 | 2026-12-12 | Das Schatten-Berichtsheft ist neu gebaut und hat eine eigene Sicherheitsseite |
 
 <!-- changelog:end -->
 

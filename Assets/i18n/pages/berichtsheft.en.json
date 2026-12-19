@@ -697,26 +697,26 @@
   "aisKontDs": {
     "so_wird_gezaehlt": "How counting works"
   },
-  "aicRailKopf": {
-    "berichtsheft": "Report book"
+  "aicVlKnopfT": {
+    "verlauf": "History"
   },
-  "aicNeu": {
-    "neue_woche": "New week"
-  },
-  "aicRailT": {
-    "bisher_erzeugt": "Generated so far"
-  },
-  "aicRailEinst": {
-    "einstellungen": "Settings"
+  "aicVlKbd": {
+    "strg_k": "Ctrl K"
   },
   "aicModellName": {
     "assistent": "Assistant"
+  },
+  "aicNeuT": {
+    "neuer_chat": "New chat"
   },
   "aicKopfEinstT": {
     "einstellungen": "Settings"
   },
   "aicHinweis": {
     "die_ki_kann_sich_irren": "The AI can make mistakes. Read your report before you hand it in."
+  },
+  "aicVlTitel": {
+    "verlauf": "History"
   },
   "searchInput": {
     "suchen_strgf": "Search (Ctrl+F)",
@@ -779,17 +779,19 @@
     "erzaehl_was_diese_woche_los": "Tell me what happened this week …",
     "nachricht_an_den_assistenten": "Message to the assistant"
   },
+  "aicVlSuche": {
+    "chats_durchsuchen": "Search chats",
+    "chats_durchsuchen_2": "Search chats"
+  },
   "themeToggle": {
     "theme_wechseln": "Switch theme"
   },
   "aisTrackCard": {
     "zeiterfassung_als_grundlage_nutzen": "Use time tracking as the basis"
   },
-  "aicKopf": {
-    "gespraech_loeschen": "Delete conversation",
-    "verlauf": "History",
-    "gespraech_loeschen_2": "Delete conversation",
-    "schliessen": "Close"
+  "aicLoeschen": {
+    "chat_loeschen": "Delete chat",
+    "chat_loeschen_2": "Delete chat"
   },
   "bhIhkFristZu": {
     "hinweis_schliessen": "Close note"
@@ -800,8 +802,14 @@
   "viewModal": {
     "ansicht_schliessen": "Close view"
   },
+  "aicKopf": {
+    "schliessen": "Close"
+  },
   "aicSenden": {
     "senden": "Send"
+  },
+  "aicVl": {
+    "verlauf_schliessen": "Close history"
   },
   "__title": "Berichtsheft AI generator, free – IHK report book as PDF",
   "__metaDescription": "Write your report book (Berichtsheft) with AI, free: the generator turns bullet points into your weekly or daily report, as a PDF on the IHK form. No sign-up.",
