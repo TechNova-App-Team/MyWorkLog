@@ -1208,6 +1208,13 @@ body.aic-offen .ai-studio-fab { display: none; }
 
 /* ── Schmal: Seitenleiste als Schublade ───────────────────────── */
 @media (max-width: 860px) {
+    /* Ohne feste Spalte ist die Spur von .aic-haupt "auto" und waechst auf die
+       min-content-Breite der Knopfzeile im Schreibfeld (.aic-profil, nowrap):
+       gemessen 670 px bei 384 px Bildschirm, sobald ein Gespraech da ist. Kopf,
+       Verlauf und Entwurf liefen dann rechts aus dem Bild. Der leere Chat war
+       nicht betroffen (feste Breiten in .is-leer). Bewusst nur schmal: am PC
+       passt der Inhalt ohnehin, dort soll sich nichts aendern (Wunsch 19.12.2026). */
+    .aic-haupt { grid-template-columns: minmax(0, 1fr); }
     .aic-kopf { padding: 0 8px; }
     .aic-kopf .aic-kbd, .aic-kopf-trenn { display: none; }
     .aic-kopf-mit-text:not(#aicVlKnopf) { padding: 0; }
@@ -1229,6 +1236,23 @@ body.aic-offen .ai-studio-fab { display: none; }
     .aic-woche-kopf, .aic-woche-fuss { padding-left: 16px; padding-right: 16px; }
     .aic-woche-fuss .aic-knopf.is-haupt { flex: 1 1 100%; justify-content: center; }
     .aic-woche-haupt { padding-left: 16px; padding-right: 16px; }
+    /* Die deckende Klebeleiste malt ueber die Kante der Karte (inset-Schatten an
+       .aic-woche): links und rechts fehlte die Linie, darunter setzte sie wieder ein. */
+    .aic-woche-haupt { box-shadow: inset 1px 0 0 var(--kante), inset -1px 0 0 var(--kante); }
+    /* Das Menue haengt am Modell-Block, der rechts neben "Verlauf" beginnt — mit
+       360 px Breite ragte es am Handy ~150 px aus dem Bild. Hier am ganzen Kopf
+       verankert (.aic-kopf ist position: relative). */
+    .aic-kopf-modell { position: static; }
+    .aic-modell-menue {
+        top: 52px;
+        left: 8px;
+        right: 8px;
+        width: auto;
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transform-origin: top center;
+    }
     .aic-woche-haupt .aic-knopf.is-haupt { flex: 1 1 100%; justify-content: center; }
     .aic-blase { max-width: 88%; }
     .aic.is-leer :is(.aic-spalte, .aic-leer) > *,

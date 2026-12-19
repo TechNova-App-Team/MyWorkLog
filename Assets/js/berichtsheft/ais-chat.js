@@ -2437,7 +2437,29 @@ function oeffnen(chatId) {
     ohneGleiten = false;
     verlaufZeichnen();
     knopfZustand();
-    setTimeout(() => { const f = $('aicText'); if (f) f.focus(); }, 60);
+    tastaturVerkleinert(true);
+    // Am Handy nicht von selbst fokussieren: die Tastatur deckte sonst beim Oeffnen
+    // die halbe Woche ab (gemessen im Emulator, 384 x 783: 505 px blieben).
+    if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches))
+        setTimeout(() => { const f = $('aicText'); if (f) f.focus(); }, 60);
+}
+// Android-Chrome legt die Tastatur standardmaessig UEBER die Seite (resizes-visual):
+// beim Tippen schob es den Kopf des Chats aus dem Bild, die letzten Zeilen lagen
+// unter der Tastatur. Mit resizes-content schrumpft #aicView (fixed, inset 0) auf den
+// Platz darueber — Kopf oben, Schreibfeld direkt ueber der Tastatur. Nur solange der
+// Chat offen ist, damit Formular und Startseite sich wie vorher verhalten. Chrome
+// liest den Wert auch nachtraeglich (im Emulator geprueft); Desktop und iOS ignorieren ihn.
+let viewportVorher = null;
+function tastaturVerkleinert(an) {
+    const m = document.querySelector && document.querySelector('meta[name="viewport"]');
+    if (!m) return;
+    if (an && viewportVorher === null) {
+        viewportVorher = m.getAttribute('content') || '';
+        if (!/interactive-widget/.test(viewportVorher)) m.setAttribute('content', viewportVorher + ', interactive-widget=resizes-content');
+    } else if (!an && viewportVorher !== null) {
+        m.setAttribute('content', viewportVorher);
+        viewportVorher = null;
+    }
 }
 function schliessen() {
     const v = $('aicView');
@@ -2449,6 +2471,7 @@ function schliessen() {
         : gespraech.nachrichten.length ? 'assistent_zu_ohne_entwurf' : 'assistent_zu_ungenutzt');
     offen = false;
     v.hidden = true;
+    tastaturVerkleinert(false);
     if (window.AISVerlauf) AISVerlauf.zu(true);
     document.body.classList.remove('aic-offen');
     // Die Startseite nennt einen offenen Entwurf (renderNow, bh-uebersicht.js).
