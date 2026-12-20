@@ -379,13 +379,24 @@ function dnDragStart(e, grip) {
     try { grip.setPointerCapture(e.pointerId); } catch (x) { /* kuenstlicher Zeiger */ }
     mod.classList.add('is-lift');
     let busy = false;
+    // Getauscht wird nur in Zugrichtung (nach unten/rechts = nach hinten). Bis 20.12.2026 reichte
+    // „Zeiger in einer anderen Karte“: Ist die Ziel-Karte groesser als die gezogene (Heft 124 px,
+    // Woche 485 px hoch), liegt der Zeiger nach dem Tausch noch in ihr — der naechste pointermove
+    // tauschte zurueck. Nachgestellt: Heft nach unten tauschte bei Schritt 17, zurueck bei 34, wieder
+    // beim Stillhalten; das Ergebnis hing vom Moment des Loslassens ab (Nutzer: senkrecht ~10 %).
+    // Richtung = letzte Bewegung ab 6 px, damit Zittern der Maus sie nicht umdreht.
+    let ax = e.clientX, ay = e.clientY, vx = 0, vy = 0;
     const move = function (ev) {
-        if (busy) return;
+        const mx = ev.clientX - ax, my = ev.clientY - ay;
+        if (mx * mx + my * my >= 36) { vx = mx; vy = my; ax = ev.clientX; ay = ev.clientY; }
+        if (busy || (!vx && !vy)) return;
         const others = [...document.querySelectorAll('#dnGrid .dn-mod:not([hidden])')].filter(function (m) { return m !== mod; });
         let target = null;
         for (const m of others) { const r = m.getBoundingClientRect(); if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) { target = m; break; } }
         if (!target) return;
         const list = [...dn$('dnGrid').children], from = list.indexOf(mod), to = list.indexOf(target);
+        const vor = Math.abs(vy) > Math.abs(vx) * 0.35 ? vy > 0 : vx > 0;
+        if ((to > from) !== vor) return;
         busy = true;
         dnFlip(function () { dn$('dnGrid').insertBefore(mod, from < to ? target.nextElementSibling : target); });
         setTimeout(function () { busy = false; }, 260);   // nicht waehrend der Ausweichbewegung neu einsortieren
