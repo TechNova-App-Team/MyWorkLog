@@ -163,6 +163,11 @@ function entwurfZusammenfuehren(alt, tage, form, erlaubt, verbote) {
         tag.entries = status ? [] : entries;
         tag.isSchoolDay = !status && !!d.schule;
         tag.schoolTopic = tag.isSchoolDay ? String(d.thema || '').trim().slice(0, 120) : '';
+        // Gemessen 19.12.2026 (Kestrel): auf „Mittwoch Schule LF 9 VLANs“ kam schule:true + thema, aber
+        // entries [] — trotz „Die entries beschreiben den Schultag“ im Prompt. Der Tag galt als leer
+        // (tagHatInhalt), die Karte zeigte „Noch nichts eingetragen“, ins Heft gehen nur die entries:
+        // das Thema war weg, der Tag mit 0 h, die Woche „In Bearbeitung“. Sein Thema IST dann der Eintrag.
+        if (tag.isSchoolDay && !tag.entries.length && tag.schoolTopic) tag.entries = [tag.schoolTopic];
         const anders = JSON.stringify(tag) !== vorher;
         if (erlaubt && !erlaubt.includes(i)) {
             // Die Antwort des Modells behauptet diese Tage womoeglich — senden() muss es richtigstellen.
@@ -211,6 +216,52 @@ function erlaubteTage(nachricht, datum, geaenderteEinstellungen) {
     while ((m = wort.exec(s)) !== null) tage.add(TAG_WORT[m[1]]);
     if (datum && datum.getDay() >= 1 && datum.getDay() <= 5) tage.add(datum.getDay() - 1);
     return tage.size ? [...tage].sort() : null;
+}
+
+// 🔴 erlaubteTage() sagt nur, WELCHE Tage sich ändern dürfen — welcher Text zu welchem Tag gehört,
+// entschied bis 19.12.2026 allein das Modell. Gemessen an Kestrel 3.1 Turbo, 4 von 4 Läufen gleich
+// falsch: „mo laptops vertrieb eingerichtet di helpdesk tickets mi netzwerkdose lager durchgemessen
+// do patchday fr switch getauscht“ → Netzwerkdose beim Donnerstag, Mittwoch leer, Patchday und Switch
+// zusammen beim Freitag. Ab zwei Tagesmarken teilt die App die Nachricht deshalb selbst auf und gibt
+// die Zuordnung als Hinweis mit. Nur wenn sie eindeutig ist, sonst null und das Modell entscheidet wie
+// vorher: Bereich/Aufzählung („mo bis mi …“, „mo und di …“, „mo, di …“), derselbe Tag zweimal,
+// ALLE_WORTE („sonst“, „den Rest“: die Worte gelten dann für mehr als ihren Abschnitt).
+function abschnittKuerzen(t) {
+    let alt;
+    // Schleife statt (…)+$: ein verschachtelter Quantor läuft an langen Leerzeichenfolgen exponentiell.
+    do { alt = t; t = t.replace(/[\s,;:.!–-]+$/, '').replace(/\s(?:und|am|an|dann|danach|ab)$/i, ''); } while (t !== alt);
+    return t;
+}
+const VORWEG_WORTE = new Set(['hey', 'hi', 'hallo', 'moin', 'servus', 'also', 'ok', 'okay', 'so', 'diese', 'die', 'meine',
+    'letzte', 'woche', 'kw', 'war', 'lief', 'ich', 'hab', 'habe', 'this', 'my', 'last', 'week', 'cw']);
+function tagAbschnitte(nachricht) {
+    const s = String(nachricht || '');
+    if (ALLE_WORTE.test(s.toLowerCase())) return null;
+    const kurz = istEn() ? '' : '|mo|di|mi|do|fr';
+    const wort = new RegExp('\\b(montag|dienstag|mittwoch|donnerstag|freitag|monday|tuesday|wednesday|thursday|friday|mon|tue|wed|thu|fri' + kurz + ')(?:s|en)?\\b\\.?', 'gi');
+    const marken = [];
+    let m;
+    while ((m = wort.exec(s)) !== null) marken.push({ index: TAG_WORT[m[1].toLowerCase()], von: m.index, bis: m.index + m[0].length });
+    if (marken.length < 2) return null;
+    // Der Tag muss VOR seinem Inhalt stehen. „Laptops am Montag, Helpdesk am Dienstag, Patchday am
+    // Donnerstag, gute Woche“ hätte sonst jeden Abschnitt um einen Tag verschoben. Erkennbar am Text
+    // vor der ersten Marke: dort darf nur Anrede oder Wochenangabe stehen („hey, kw 51:“).
+    const vorweg = s.slice(0, marken[0].von).toLowerCase().split(/[\s,;:.!?–-]+/).filter(Boolean);
+    if (vorweg.some(w => !VORWEG_WORTE.has(w) && !/^\d{1,2}$/.test(w))) return null;
+    const abschnitte = [];
+    for (let j = 0; j < marken.length; j++) {
+        const text = abschnittKuerzen(s.slice(marken[j].bis, j + 1 < marken.length ? marken[j + 1].von : s.length).replace(/^[\s,;:.!–-]+/, ''));
+        if (!text || /^(?:bis|und|oder|&|\/)(?:\s|$)/i.test(text)) return null;
+        if (abschnitte.some(a => a.index === marken[j].index)) return null;
+        abschnitte.push({ index: marken[j].index, text: text.slice(0, 300) });
+    }
+    return abschnitte;
+}
+function abschnittHinweis(abschnitte) {
+    // Der Nachsatz zu Teilschritten steht HIER und nicht nur bei der Schreibform: dieser Hinweis kommt nur bei
+    // einer Nachricht mit Tagesmarken, nie beim bloßen Auffüllen — dort sind erfundene Zeilen ja gewollt.
+    return '[Hinweis der App: so verteilt er seine Angaben auf die Tage – jeder Abschnitt betrifft NUR seinen Tag, nichts davon gehört an einen anderen, und kein Tag bekommt Teilschritte, die in seinem Abschnitt nicht stehen: ' +
+        abschnitte.map(a => TAG_DE[a.index] + ': „' + a.text + '“').join('; ') + ']';
 }
 
 // Aus dem Entwurf die Woche im Format von generate() — damit Formular,
@@ -703,7 +754,8 @@ function tagHTML(t, opt) {
     let rumpf;
     if (t.dayStatus) rumpf = '<p class="aic-tag-status">' + esc(statusText(t.dayStatus)) + '</p>';
     else if (!t.entries.length) rumpf = '<p class="aic-tag-leer">' + Lx('Noch nichts eingetragen', 'Nothing entered yet') + '</p>';
-    else rumpf = (t.isSchoolDay && t.schoolTopic ? '<p class="aic-tag-thema">' + esc(t.schoolTopic) + '</p>' : '') +
+    else rumpf = (t.isSchoolDay && t.schoolTopic && !(t.entries.length === 1 && t.entries[0] === t.schoolTopic)
+        ? '<p class="aic-tag-thema">' + esc(t.schoolTopic) + '</p>' : '') +
         '<ul class="aic-tag-liste">' + t.entries.map(x => bhIstUnterpunkt(x)
             ? '<li class="is-unterpunkt">' + eintragHtml(bhUnterpunktText(x)) + '</li>'
             : '<li>' + eintragHtml(x) + '</li>').join('') + '</ul>';
@@ -1778,6 +1830,12 @@ function systemPrompt() {
         'Die Beispiele zeigen NUR die Form. Ihren Inhalt (Systeme, Tätigkeiten, Namen daraus) übernimmst du NIE, wenn der Azubi ihn nicht selbst genannt hat.',
         'Beispiel für entries eines Arbeitstags: ' + F.beispiel,
         'Beispiel für entries eines Schultags: ' + F.schulBeispiel,
+        // Gemessen 19.12.2026 (Kestrel, Ich-Form, „mittel“): auf „mo laptops vertrieb eingerichtet di helpdesk
+        // tickets …“ baute das Modell das Beispiel (Oberpunkt + zwei Unterpunkte) in 7 von 8 Läufen an
+        // JEDEM Tag nach und erfand die Unterpunkte dazu; eine Obergrenze in der Umfang-Zeile änderte
+        // nichts (4 von 4). Mit diesem Satz 8 von 8 sauber, Gliederung aus echten Teilaufgaben bleibt.
+        // Ohne die Ausnahme fürs Auffüllen sank dort die Menge von 4 auf 3 Zeilen je Tag (2 Läufe).
+        'Auch die ZAHL der Zeilen und Unterpunkte im Beispiel ist kein Muster für das, was er erzählt: Unterpunkte nur, wenn er selbst mehrere Teilaufgaben zu einer Sache nennt; aus „Switch getauscht“ wird „Ich habe den Switch getauscht.“ und nichts weiter. Nur beim Auffüllen (AUSNAHME oben) gilt der Umfang.',
         seinWortlaut ? 'SEIN Wortlaut, so hat er deine Entwürfe korrigiert – das geht den Beispielen oben vor, schreib jeden Eintrag in genau diesem Stil (Satzbau, Wortwahl, Länge): ' + seinWortlaut : '',
         '[SPRACHE] entries auf ' + (istEn() ? 'Englisch' : 'Deutsch') + '.',
         '',
@@ -2269,7 +2327,9 @@ async function senden(e, vorgabeText, opt) {
             }
             stromZeigen({ antwort: st.antwort, tage });
         };
-        const hinweis = [datum ? datumHinweis(datum) : woche ? wocheHinweis(woche) : '', schreibBitte(text) ? SCHREIB_HINWEIS : ''].filter(Boolean).join('\n');
+        const abschnitte = tagAbschnitte(text);
+        const hinweis = [datum ? datumHinweis(datum) : woche ? wocheHinweis(woche) : '', schreibBitte(text) ? SCHREIB_HINWEIS : '',
+            abschnitte ? abschnittHinweis(abschnitte) : ''].filter(Boolean).join('\n');
         try { ergebnis = await denken(text, hinweis, beiStrom); }
         catch (err) { grund = err && err.message; }
     }
@@ -3020,7 +3080,7 @@ return {
         vorschlaegeFuer, mehrwochenWunsch, schreibBitte, SCHREIB_HINWEIS, kwAusText, vorwissenText, vorwissenSetzen, vorwissenBitte, eigeneBerichte, berichteAlsVorwissen, VORWISSEN_MAX,
         lernProfil,
         ersterJsonWert, teilAntwort, streamLesen, streamFaehig, stromHTML, denken, systemPrompt, chipsFuer, profilTeile, wochenSchluessel, istAbgelaufen,
-        kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage,
+        kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage, tagAbschnitte, abschnittHinweis,
         leererEntwurf, entwurfLesen, wochenwechsel, schnellHTML, feinHTML, entwurfHTML, tagAlsText, wocheAlsText,
         vorStand: () => vorStand, werHatGeschrieben, hinweisHTML, HINWEIS_KEY, preisHinweisHTML, PREIS_HINWEIS_KEY, stilStufe, stilNaechster,
         speichern, montagFuer, gespraech: () => gespraech, setzeEntwurf: (e) => { gespraech.entwurf = e; },

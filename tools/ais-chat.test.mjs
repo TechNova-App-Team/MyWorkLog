@@ -201,6 +201,77 @@ t.ok(erlaubt('mi war schule') === '[2]', 'Gegenprobe: nur "mi" bleibt auf Mittwo
     t.ok(I.entwurfZusammenfuehren(leer, [{ day: 'Montag', entries: [] }], 'saetze', [2]).verworfen.length === 0, 'leerer gesperrter Tag zaehlt nicht als verworfen');
 }
 
+t.gruppe('Schultag nur mit Thema');
+// Gemessen 19.12.2026 (Kestrel): „Mittwoch Schule LF 9 VLANs“ → schule:true + thema, entries [].
+// Der Tag galt als leer, ins Heft ging nichts davon (Mittwoch leer, 0 h, Woche „In Bearbeitung“).
+{
+    const zs = I.entwurfZusammenfuehren(leer, [{ day: 'Mittwoch', entries: [], schule: true, thema: 'LF 9: VLANs' }], 'ichform');
+    const mi = zs.entwurf.tage[2];
+    t.ok(mi.isSchoolDay && mi.entries.join() === 'LF 9: VLANs', 'das Thema wird der Eintrag des Schultags', JSON.stringify(mi.entries));
+    t.ok(zs.geaendert.join() === '2', 'Mittwoch als geaendert gemeldet', zs.geaendert.join());
+    t.ok(I.entwurfZusammenfuehren(leer, [{ day: 'Mittwoch', entries: [], schule: true, thema: '' }], 'ichform').entwurf.tage[2].entries.length === 0,
+        'Gegenprobe: Schultag ohne Thema bleibt leer (nichts erfunden)');
+    const nichtSchule = I.entwurfZusammenfuehren(leer, [{ day: 'Mittwoch', entries: [], schule: false, thema: 'LF 9' }], 'ichform').entwurf.tage[2];
+    t.ok(nichtSchule.entries.length === 0 && !nichtSchule.schoolTopic, 'Gegenprobe: Thema ohne schule:true wird nicht eingetragen');
+    const mitText = I.entwurfZusammenfuehren(leer, [{ day: 'Mittwoch', entries: ['Ich habe VLANs behandelt.'], schule: true, thema: 'LF 9' }], 'ichform').entwurf.tage[2];
+    t.ok(mitText.entries.join() === 'Ich habe VLANs behandelt.', 'Gegenprobe: vorhandene entries bleiben, das Thema kommt nicht dazu');
+    const wo = I.entwurfAlsWoche(zs.entwurf, { ...e.AIStudio.konfig(), tage: [0, 1, 2, 3, 4], kw: 51 });
+    const woMi = wo.days.find(d => d.index === 2);
+    t.ok(woMi && woMi.isSchoolDay && woMi.entries.join() === 'LF 9: VLANs' && woMi.hours > 0, 'in der Woche fuers Heft: Schultag mit Eintrag und Stunden', JSON.stringify(woMi));
+    // Karte: das Thema steht als Eintrag — nicht zusaetzlich noch einmal als Themenzeile darueber.
+    I.setzeEntwurf(zs.entwurf);
+    const h = I.entwurfHTML();
+    t.ok(h.split('LF 9: VLANs').length - 1 === 1, 'Karte zeigt das Thema genau einmal', String(h.split('LF 9: VLANs').length - 1));
+    const block = (html, tag) => (html.split('<span class="aic-tag-name">').find(s => s.startsWith(tag)) || '');
+    t.ok(block(h, 'Mittwoch').includes('LF 9: VLANs') && !block(h, 'Mittwoch').includes('Noch nichts eingetragen'), 'Mittwoch steht mit Thema da, nicht als leer');
+    {   // Gegenprobe: so sah der Entwurf vor dem Fix aus (Thema ohne Eintrag) — das Thema fehlte auf der Karte.
+        // Je nach Arbeitstagen der vorigen Gruppen steht Mittwoch dann als „Noch nichts eingetragen“ da oder gar nicht.
+        const alt = I.leererEntwurf();
+        alt.tage[0].entries = ['Ich habe Laptops eingerichtet.'];   // ohne einen Tag mit Inhalt zeichnet die Karte gar nichts
+        Object.assign(alt.tage[2], { isSchoolDay: true, schoolTopic: 'LF 9: VLANs' });
+        I.setzeEntwurf(alt);
+        const ah = I.entwurfHTML();
+        t.ok(ah.includes('Laptops eingerichtet') && !ah.includes('LF 9: VLANs'), 'Gegenprobe: Thema ohne Eintrag fehlte auf der Karte');
+    }
+    I.setzeEntwurf(I.entwurfZusammenfuehren(leer, [{ day: 'Mittwoch', entries: ['Ich habe VLANs behandelt.'], schule: true, thema: 'LF 9' }], 'ichform').entwurf);
+    t.ok(I.entwurfHTML().includes('aic-tag-thema'), 'Gegenprobe: mit eigenem Text steht die Themenzeile weiter darueber');
+    I.setzeEntwurf(I.leererEntwurf());
+}
+
+t.gruppe('Tagesabschnitte: welcher Text zu welchem Tag gehoert');
+// Gemessen 19.12.2026 (Kestrel, 4 von 4 Laeufen): ohne feste Zuordnung landete die Netzwerkdose beim
+// Donnerstag, Mittwoch blieb leer, Patchday und Switch standen zusammen beim Freitag.
+{
+    const ab = (s) => JSON.stringify(I.tagAbschnitte(s));
+    const faul = I.tagAbschnitte('mo laptops vertrieb eingerichtet di helpdesk tickets mi netzwerkdose lager durchgemessen do patchday fr switch getauscht');
+    t.ok(faul && faul.map(a => a.index).join() === '0,1,2,3,4', 'fuenf Kuerzel → fuenf Abschnitte in Tagesfolge', JSON.stringify(faul));
+    t.ok(faul && faul[2].text === 'netzwerkdose lager durchgemessen' && faul[3].text === 'patchday' && faul[4].text === 'switch getauscht',
+        'jeder Abschnitt traegt genau seinen Text', JSON.stringify(faul));
+    const hw = faul ? I.abschnittHinweis(faul) : '';
+    t.ok(hw.includes('Mittwoch: „netzwerkdose lager durchgemessen“') && hw.includes('Donnerstag: „patchday“'), 'Hinweis nennt Tag und Text', hw);
+    t.ok(hw.includes('kein Tag bekommt Teilschritte, die in seinem Abschnitt nicht stehen'), 'Hinweis verbietet erfundene Teilschritte');
+    const satz = I.tagAbschnitte('Montag neue Laptops im Vertrieb eingerichtet, am Dienstag Tickets am Helpdesk und Mittwoch Schule LF 9 VLANs.');
+    t.ok(satz && satz.map(a => a.text).join(' / ') === 'neue Laptops im Vertrieb eingerichtet / Tickets am Helpdesk / Schule LF 9 VLANs',
+        'Fuellwoerter am Abschnittsende („, am“, „und“, Punkt) fliegen raus', JSON.stringify(satz));
+    t.ok(ab('hey, kw 51: mo laptops, di helpdesk') !== 'null', 'Anrede/KW vor dem ersten Tag ist erlaubt');
+    t.ok(ab('Monday set up laptops, Tuesday helpdesk tickets') !== 'null', 'englische Tagesnamen');
+    // Unklare Lage → null, das Modell entscheidet wie vorher. Jede Zeile hier war eine echte Verwechslungsgefahr.
+    t.ok(ab('mo bis mi helpdesk, do patchday') === 'null', 'Bereich „mo bis mi“ → keine Zuordnung');
+    t.ok(ab('mo-fr helpdesk') === 'null', 'Bereich „mo-fr“ → keine Zuordnung');
+    t.ok(ab('Montag und Dienstag Helpdesk, Freitag Switch') === 'null', '„Montag und Dienstag …“ → keine Zuordnung');
+    t.ok(ab('Montag, Dienstag Helpdesk') === 'null', 'Aufzaehlung „Montag, Dienstag …“ → keine Zuordnung');
+    t.ok(ab('Laptops am Montag, Helpdesk am Dienstag, Patchday am Donnerstag, war ne gute Woche') === 'null', 'Tag HINTER seinem Inhalt → keine Zuordnung (sonst um einen Tag verschoben)');
+    t.ok(ab('schreib mir die woche: mo laptops di helpdesk') === 'null', 'Bitte vor dem ersten Tag → keine Zuordnung');
+    t.ok(ab('mo laptops, di helpdesk, sonst lager') === 'null', '„sonst“ gilt fuer mehr als einen Abschnitt → keine Zuordnung');
+    t.ok(ab('mo laptops mo nochmal') === 'null', 'derselbe Tag zweimal → keine Zuordnung');
+    t.ok(ab('das mit dem Server war Freitag') === 'null', 'ein einzelner Tag → keine Zuordnung (erlaubteTage reicht)');
+    t.ok(ab('mit dem Team die Doku gemacht') === 'null', '„mit“/„die“ sind keine Tage');
+    t.ok(CHAT.includes('abschnitte ? abschnittHinweis(abschnitte)'), 'senden() gibt den Hinweis an das Modell mit');
+    const sp2 = I.systemPrompt();
+    t.ok(sp2.includes('Auch die ZAHL der Zeilen und Unterpunkte im Beispiel ist kein Muster') && sp2.includes('Nur beim Auffüllen (AUSNAHME oben) gilt der Umfang'),
+        'Prompt: Beispiel-Gliederung ist kein Soll, ausser beim Auffuellen');
+}
+
 t.gruppe('Einstellungen aus der Antwort');
 // Gemessen: Fin spiegelte auf "sonst nur PCs ausgepustet" alle neun Felder.
 const echo = { einstellungen: { beruf: 'sysadmin', schultage: [], tage: [0, 1, 2, 3, 4], tagStatus: { 4: 'krank' } } };

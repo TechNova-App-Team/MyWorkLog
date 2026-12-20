@@ -405,71 +405,90 @@
         return recL('vor ' + d + ' Tag' + (d === 1 ? '' : 'en'), d + 'd ago');
     }
 
-    const REC_ICONS = {
-        restore: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
-        merge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>',
-        download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
-        empty: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'
-    };
-
-    function renderBackupsList() {
+    function renderBackupsList(selectedTs) {
         const list = document.getElementById('recoveryBackupsList');
-        const backups = JSON.parse(localStorage.getItem('tg_pro_data_backups') || '[]').slice().reverse();
-        const current = (data && data.entries) ? data.entries.length : 0;
-
-        const countEl = document.getElementById('recoveryBackupCount');
-        const lastEl = document.getElementById('recoveryLastBackup');
-        const entryEl = document.getElementById('recoveryEntryCount');
-        const badgeEl = document.getElementById('recoveryBadgeCount');
-        if (countEl) countEl.textContent = backups.length;
-        if (badgeEl) badgeEl.textContent = backups.length;
-        if (entryEl) entryEl.textContent = current;
-        if (lastEl) lastEl.textContent = backups.length ? recRelativeAge(backups[0].ts) : '—';
-
-        if (!list) return;
-
-        if (backups.length === 0) {
-            list.innerHTML = '<div class="recovery-empty">' + REC_ICONS.empty +
-                '<span class="recovery-empty-title">' + recL('Noch keine Backups', 'No backups yet') + '</span>' +
-                '<span class="recovery-empty-hint">' + recL('MyWorkLog legt bei jeder Änderung automatisch eines an.', 'MyWorkLog creates one automatically on every change.') + '</span>' +
-                '</div>';
+        const preview = document.getElementById('recoveryPreview');
+        if (!list || !preview) return;
+        const backups = JSON.parse(localStorage.getItem('tg_pro_data_backups') || '[]').reverse();
+        const current = data.entries || [];
+        document.getElementById('recoveryBackupCount').textContent = backups.length;
+        document.querySelectorAll('.recovery-tools button:not(:first-child)').forEach(btn => {
+            btn.disabled = !backups.length;
+        });
+        preview.hidden = !backups.length;
+        list.onchange = null;
+        list.scrollTop = 0;
+        if (!backups.length) {
+            preview.replaceChildren();
+            list.innerHTML = `<div class="recovery-empty">${mwlIcon('database', 30)}
+                <strong>${recL('Noch keine Backups', 'No backups yet')}</strong>
+                ${recL('Beim Speichern erstellt MyWorkLog automatisch ein Backup.', 'MyWorkLog creates a backup when you save.')}</div>`;
             return;
         }
 
-        list.innerHTML = backups.map(function (b, i) {
+        const date = new Intl.DateTimeFormat(mwlLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
+        const time = new Intl.DateTimeFormat(mwlLocale(), { timeStyle: 'medium' });
+        const selected = Math.max(0, backups.findIndex(b => b.ts === selectedTs));
+        list.innerHTML = backups.map((b, i) => {
             const ts = Number(b.ts);
-            const dt = new Date(ts);
-            const dateStr = dt.toLocaleDateString(mwlLocale(), { day: '2-digit', month: 'short', year: 'numeric' });
-            const timeStr = dt.toLocaleTimeString(mwlLocale(), { hour: '2-digit', minute: '2-digit' });
-            const has = (b.data && Array.isArray(b.data.entries)) ? b.data.entries.length : null;
-
-            // Delta gegen den aktuellen Stand — die eigentliche Entscheidungshilfe vor dem
-            // Wiederherstellen ("hat dieser Stand mehr oder weniger als ich jetzt?").
-            let delta = '';
-            if (has !== null) {
-                const d = has - current;
-                if (d > 0) delta = ' <span class="recovery-tl-delta up">+' + d + '</span>';
-                else if (d < 0) delta = ' <span class="recovery-tl-delta down">' + d + '</span>';
-                else delta = ' <span class="recovery-tl-delta">±0</span>';
-            }
-
-            return '<div class="recovery-tl-item' + (i === 0 ? ' is-latest' : '') + '" style="--i:' + i + '">' +
-                '<div class="recovery-tl-rail"><span class="recovery-tl-dot"></span></div>' +
-                '<div class="recovery-tl-main">' +
-                    '<div class="recovery-tl-age">' + recRelativeAge(ts) +
-                        (i === 0 ? '<span class="recovery-tl-latest">' + recL('Neuestes', 'Latest') + '</span>' : '') +
-                    '</div>' +
-                    '<div class="recovery-tl-meta">' + dateStr + ', ' + timeStr + ' · ' +
-                        (has === null ? '?' : has) + ' ' + recL('Einträge', 'entries') + delta +
-                    '</div>' +
-                '</div>' +
-                '<div class="recovery-tl-actions">' +
-                    '<button class="recovery-tl-btn primary" onclick="restoreBackup(' + ts + ')" title="' + recL('Diesen Stand vollständig übernehmen', 'Replace current data with this state') + '">' + REC_ICONS.restore + recL('Wiederherstellen', 'Restore') + '</button>' +
-                    '<button class="recovery-tl-btn" onclick="mergeBackup(' + ts + ')" title="' + recL('Nur fehlende Einträge ergänzen, nichts überschreiben', 'Only add missing entries, overwrite nothing') + '">' + REC_ICONS.merge + recL('Ergänzen', 'Merge') + '</button>' +
-                    '<button class="recovery-tl-btn" onclick="downloadBackup(' + ts + ')" title="' + recL('Als JSON-Datei sichern', 'Save as JSON file') + '">' + REC_ICONS.download + 'JSON</button>' +
-                '</div>' +
-            '</div>';
+            const count = b.data?.entries?.length;
+            const delta = Number.isInteger(count) ? count - current.length : 0;
+            return `<label class="recovery-row">
+                <input type="radio" name="recoverySnapshot" value="${i}" ${i === selected ? 'checked' : ''}>
+                <span><strong>${time.format(ts)}</strong>
+                    ${i === 0 ? '<small>' + recL('Neuestes', 'Latest') + '</small>' : ''}
+                    <span class="recovery-date">${date.format(ts)}</span>
+                </span>
+                <span class="recovery-age">${recRelativeAge(ts)}
+                    ${delta ? '<b>' + (delta > 0 ? '+' : '') + delta + ' ' + recL('Eintr.', 'entries') + '</b>' : ''}
+                </span>
+            </label>`;
         }).join('');
+
+        function showPreview(index) {
+            const backup = backups[index];
+            const ts = Number(backup.ts);
+            const entries = backup.data?.entries;
+            // Wie mergeBackup nach ID vergleichen. Gleiche Anzahl bedeutet nicht gleicher Inhalt.
+            const ids = new Set(current.map(entry => entry.id));
+            const before = ids.size;
+            if (Array.isArray(entries)) entries.forEach(entry => ids.add(entry.id));
+            const missing = ids.size - before;
+            const stamp = date.format(ts) + ', ' + time.format(ts);
+            const restore = recL('Wiederherstellen', 'Restore');
+            preview.innerHTML = `
+                <div class="recovery-compare" aria-live="polite">
+                    <div class="recovery-stamp">${mwlIcon('clock', 17)}${stamp}</div>
+                    <div class="recovery-counts">
+                        <span><strong>${Array.isArray(entries) ? entries.length : '—'}</strong>${recL('Einträge im Backup', 'Backup entries')}</span>
+                        <span><strong>${current.length}</strong>${recL('Einträge aktuell', 'Current entries')}</span>
+                    </div>
+                </div>
+                <button type="button" class="recovery-action recovery-restore">
+                    ${mwlIcon('history', 20)}<span><strong>${restore}</strong>
+                    ${recL('Ersetzt den aktuellen Datenstand.', 'Replaces your current data.')}</span>
+                </button>
+                <button type="button" class="recovery-action recovery-merge" ${missing ? '' : 'disabled'}>
+                    ${mwlIcon('plus', 20)}<span><strong>${recL('Ergänzen', 'Merge')}</strong>
+                    ${missing ? recL('Nur fehlende Einträge hinzufügen (' + missing + ')', 'Add missing entries only (' + missing + ')')
+                        : recL('Keine fehlenden Einträge', 'No missing entries')}</span>
+                </button>
+                <button type="button" class="recovery-download">${mwlIcon('download', 16)}
+                    ${recL('Als JSON herunterladen', 'Download as JSON')}</button>`;
+            preview.querySelector('.recovery-restore').onclick = () => showCustomConfirm(
+                recL('Backup wiederherstellen?', 'Restore backup?'),
+                recL('Deine aktuellen Daten werden durch den Stand vom ' + stamp + ' ersetzt.',
+                     'Your current data will be replaced with the backup from ' + stamp + '.'),
+                () => restoreBackup(ts), () => preview.querySelector('.recovery-restore').focus(),
+                { confirmText: restore, cancelText: recL('Abbrechen', 'Cancel') }
+            );
+            preview.querySelector('.recovery-merge').onclick = () => mergeBackup(ts);
+            preview.querySelector('.recovery-download').onclick = () => downloadBackup(ts);
+        }
+
+        list.onchange = event => showPreview(Number(event.target.value));
+        showPreview(selected);
+        if (selected) list.querySelector(':checked').scrollIntoView({ block: 'nearest' });
     }
 
     function restoreBackup(ts) {
@@ -499,6 +518,8 @@
             data.entries.sort((a,b) => new Date(b.date) - new Date(a.date));
             save();
             renderLists();
+            renderBackupsList(ts);
+            document.querySelector('#recoveryBackupsList :checked')?.focus();
             if (typeof mwlEvent === 'function') mwlEvent('backup', { aktion: 'lokal_zusammengefuehrt' });
             showCustomMessage('✅ Merge abgeschlossen', `${added} Einträge hinzugefügt.`, 'success');
         } else {
@@ -509,15 +530,33 @@
     function openRecoveryModal() {
         const modal = document.getElementById('recoveryModal');
         if(!modal) return;
+        modal._opener = document.activeElement;
         modal.classList.add('active');
         renderBackupsList();
         initRecoveryDragDrop();
+        modal.querySelector('.recovery-body').scrollTop = 0;
+        modal.querySelector('.recovery-close-btn').focus();
+        modal.onkeydown = event => {
+            if (event.key === 'Escape') {
+                event.stopPropagation();
+                closeRecoveryModal();
+            }
+            if (event.key !== 'Tab') return;
+            const controls = [...modal.querySelectorAll('button:enabled, input:checked')].filter(el => el.offsetWidth);
+            const first = controls[0], last = controls[controls.length - 1];
+            if (event.target === (event.shiftKey ? first : last)) {
+                event.preventDefault();
+                (event.shiftKey ? last : first).focus();
+            }
+        };
     }
 
     function closeRecoveryModal() {
         const modal = document.getElementById('recoveryModal');
         if(!modal) return;
         modal.classList.remove('active');
+        resetRecoveryImport();
+        modal._opener?.focus();
     }
 
     // Drag & Drop for Recovery import zone
@@ -535,42 +574,54 @@
         }));
         zone.addEventListener('drop', e => {
             const file = e.dataTransfer.files && e.dataTransfer.files[0];
-            if (file && file.name.endsWith('.json')) {
+            if (file && file.name.toLowerCase().endsWith('.json')) {
                 // Reuse existing import handler
                 const fakeEvent = { target: { files: [file] } };
                 handleRecoveryImport(fakeEvent);
             } else {
-                showCustomMessage('❌ Fehler', 'Bitte nur .json Dateien.', 'error');
+                resetRecoveryImport();
+                showCustomMessage(recL('Dateiformat', 'File type'), recL('Bitte eine JSON-Datei auswählen.', 'Choose a JSON file.'), 'error');
             }
         });
     }
 
-    // File import handlers for Recovery modal
+    let recoveryReader = null;
+    function resetRecoveryImport() {
+        recoveryReader?.abort();
+        recoveryReader = null;
+        window.pendingRecoveryImport = null;
+        document.getElementById('recoveryImportFile').value = '';
+        document.getElementById('recoveryImportActions').style.display = 'none';
+    }
+
     function handleRecoveryImport(event) {
-        const file = event.target.files && event.target.files[0];
-        if(!file) return showCustomMessage('❌ Fehler', 'Keine Datei ausgewählt.', 'error');
-        const reader = new FileReader();
-        reader.onload = (e) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const actions = document.getElementById('recoveryImportActions');
+        const info = document.getElementById('recoveryImportInfo');
+        // Bei schneller Neuauswahl darf der vorige Lesevorgang die Vorschau nicht ersetzen.
+        resetRecoveryImport();
+        const reader = recoveryReader = new FileReader();
+        reader.onerror = () => showCustomMessage(recL('Lesefehler', 'Read error'),
+            recL('Die Datei konnte nicht gelesen werden.', 'Could not read the file.'), 'error');
+        reader.onload = () => {
             try {
-                const parsed = JSON.parse(e.target.result);
+                const parsed = JSON.parse(reader.result);
+                const full = parsed?._backupVersion === 2 && parsed._localStorage;
+                if (full && (typeof full !== 'object' || Array.isArray(full) || !Object.keys(full).length)) throw new Error();
+                const state = full ? JSON.parse(full.tg_pro_data || '{}') : parsed;
+                if ((!full || full.tg_pro_data) && !Array.isArray(state?.entries)) throw new Error();
+                if (!full && !state.settings) throw new Error();
+                const count = state.entries?.length || 0;
+                const unit = count === 1 ? recL('Eintrag', 'entry') : recL('Einträge', 'entries');
+                info.textContent = file.name + ' · ' + (full ? 'V2' : 'Legacy') + ' · ' + count + ' ' + unit;
                 window.pendingRecoveryImport = parsed;
-                const actionsEl = document.getElementById('recoveryImportActions');
-                const infoEl = document.getElementById('recoveryImportInfo');
-                if (parsed._backupVersion === 2 && parsed._localStorage) {
-                    const count = parsed._localStorage['tg_pro_data'] ? (JSON.parse(parsed._localStorage['tg_pro_data']).entries || []).length : 0;
-                    if (actionsEl) actionsEl.style.display = 'flex';
-                    if (infoEl) infoEl.textContent = `V2-Backup · ${parsed._keyCount} Keys · ${count} Einträge`;
-                    showCustomMessage('📥 Full-Backup bereit', `V2-Backup vom ${parsed._created?.split('T')[0] || '?'} mit ${parsed._keyCount} Keys & ${count} Einträgen. Klicke 'Import & Apply'.`, 'success');
-                } else {
-                    const count = (parsed.entries || []).length;
-                    if (actionsEl) actionsEl.style.display = 'flex';
-                    if (infoEl) infoEl.textContent = `Legacy-Import · ${count} Einträge`;
-                    showCustomMessage('📥 Legacy-Import bereit', `${count} Einträge geladen. Klicke 'Import & Apply' um anzuwenden.`, 'success');
-                }
-            } catch (err) {
-                console.error('Import parse error', err);
-                showCustomMessage('❌ Fehler', 'Ungültiges JSON.', 'error');
-                window.pendingRecoveryImport = null;
+                actions.style.display = 'flex';
+                actions.scrollIntoView({ block: 'nearest' });
+            } catch {
+                showCustomMessage(recL('Ungültiges Backup', 'Invalid backup'),
+                    recL('Wähle ein einzelnes JSON-Backup im V2- oder Legacy-Format.',
+                         'Choose a single V2 or legacy JSON backup.'), 'error');
             }
         };
         reader.readAsText(file);
@@ -618,8 +669,10 @@
             function () {
                 localStorage.removeItem('tg_pro_data_backups');
                 renderBackupsList();
+                document.getElementById('recoveryDropZone').focus();
                 showCustomMessage('🧹 Gelöscht', 'Alle Backups wurden entfernt.', 'success');
-            }
+            },
+            () => document.querySelector('.recovery-tools .danger').focus()
         );
     }
 
@@ -631,7 +684,12 @@
         showCustomConfirm(
             'Gespeicherte Daten neu laden?',
             'Die aktuelle Sitzung wird durch den gespeicherten Stand ersetzt. Nicht gespeicherte Änderungen gehen dabei verloren.',
-            function () { applyLocalData(raw); }
+            function () {
+                applyLocalData(raw);
+                renderBackupsList();
+                document.querySelector('.recovery-tools button').focus();
+            },
+            () => document.querySelector('.recovery-tools button').focus()
         );
     }
 

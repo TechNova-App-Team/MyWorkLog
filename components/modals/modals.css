@@ -141,509 +141,243 @@
 
 
         /* ===== RECOVERY CENTER ===== */
-        .recovery-modal-box {
-            width: 720px;
-            max-width: 95vw;
-            max-height: 88vh;
+        #recoveryModal {
+            --rec-ink: color-mix(in srgb, var(--primary) 55%, var(--text-main));
+            --rec-line: color-mix(in srgb, var(--text-main) 12%, transparent);
+            --rec-surface: color-mix(in srgb, var(--text-main) 4%, transparent);
+            padding: 12px;
+            align-items: center;
+        }
+        /* mobile-nav erzwingt sonst Padding und einen zweiten Scrollbereich am Dialog. */
+        #recoveryModal .recovery-modal-box {
+            width: 800px !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 24px) !important;
+            padding: 0 !important;
+            overflow: hidden !important;
             display: flex;
             flex-direction: column;
-            padding: 0;
-            overflow: hidden;
-            background: #0a0a12;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+            color: var(--text-main);
+            background: linear-gradient(var(--bg-sidebar), var(--bg-sidebar)), var(--bg-deep);
+            border: 1px solid var(--rec-line);
+            border-radius: 18px;
+            font-size: .875rem;
+            line-height: 1.4;
+            font-variant-numeric: tabular-nums;
         }
-        [data-theme="light"] .recovery-modal-box {
-            background: #ffffff;
-            box-shadow: 0 24px 64px rgba(7, 16, 35, 0.14);
-        }
-
-        /* Header */
-        .recovery-header {
+        .recovery-header, .recovery-header-content, .recovery-heading, .recovery-stamp,
+        .recovery-import-actions, .recovery-import-ready, .recovery-tools {
             display: flex;
             align-items: center;
+            gap: 10px;
+        }
+        .recovery-header {
+            flex: none;
+            padding: 22px 24px;
             justify-content: space-between;
-            gap: 16px;
-            padding: 20px 24px;
             border-bottom: 1px solid var(--border);
         }
-        .recovery-header-content {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
+        .recovery-header-content { gap: 14px; }
+        .recovery-icon-wrap, .recovery-import-icon {
+            display: grid;
+            place-items: center;
+            flex: none;
+            color: var(--rec-ink);
         }
         .recovery-icon-wrap {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            background: rgba(var(--primary-rgb), 0.12);
-            color: var(--primary);
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--hover-fill-strong);
+            border: 1px solid var(--hover-border);
         }
-        .recovery-title {
-            margin: 0;
-            font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            color: var(--text-main);
-        }
-        .recovery-subtitle {
-            margin: 2px 0 0;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-        .recovery-close-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-        }
-        .recovery-close-btn:hover {
-            background: #18181f;
-            color: var(--text-main);
-        }
-        .recovery-close-btn:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25);
-        }
-
+        .recovery-icon-wrap svg { width: 25px; height: 25px; }
+        .recovery-title { font: 700 1.4rem/1.2 var(--font-display); letter-spacing: -.03em; margin: 0; }
+        .recovery-subtitle { margin: 4px 0 0; font-size: .84rem; color: var(--text-muted); }
         .recovery-body {
-            padding: 20px 24px 24px;
             overflow-y: auto;
-            flex: 1;
+            overscroll-behavior: contain;
+            padding: 22px 24px 12px;
+            scrollbar-width: thin;
         }
-
-        /* Status strip */
-        .recovery-status {
-            display: flex;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: #111118;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-        .recovery-status-item {
-            flex: 1;
-            min-width: 0;
-            padding: 12px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-        .recovery-status-item + .recovery-status-item {
-            border-left: 1px solid var(--border);
-        }
-        .recovery-status-value {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-main);
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .recovery-status-label {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        /* Sections */
-        .recovery-section {
-            margin-bottom: 20px;
-        }
-        .recovery-section-header {
+        .recovery-modal-box svg { flex: none; }
+        .recovery-modal-box button:not(.data-note-dismiss) {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .recovery-section-title {
-            margin: 0;
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-muted);
-        }
-        .recovery-badge {
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 6px;
-            background: rgba(var(--primary-rgb), 0.12);
-            color: var(--primary);
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Backup timeline */
-        .recovery-timeline {
-            max-height: 296px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-        .recovery-timeline::-webkit-scrollbar { width: 6px; }
-        .recovery-timeline::-webkit-scrollbar-track { background: transparent; }
-        .recovery-timeline::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-        .recovery-timeline::-webkit-scrollbar-thumb:hover { background: rgba(var(--primary-rgb), 0.4); }
-
-        @keyframes recoveryItemIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: none; }
-        }
-        .recovery-tl-item {
-            position: relative;
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 12px 12px 12px 0;
-            border-radius: 10px;
-            transition: background 0.18s ease;
-            animation: recoveryItemIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation-delay: calc(var(--i, 0) * 40ms);
-        }
-        .recovery-tl-item:hover {
-            background: #111118;
-        }
-        /* Der Punkt maskiert die Linie — sein Hintergrund muss der Flaeche folgen */
-        .recovery-tl-item:hover .recovery-tl-dot { background: #111118; }
-        .recovery-tl-item.is-latest:hover .recovery-tl-dot { background: var(--primary); }
-        .recovery-tl-rail {
-            position: relative;
-            width: 22px;
-            flex-shrink: 0;
-            display: flex;
             justify-content: center;
-        }
-        /* Die Linie haengt am ITEM, nicht am Rail: der Rail ist nur so hoch wie die
-           Content-Box und ueberbrueckt das Padding zwischen zwei Eintraegen nicht.
-           Items liegen ohne Margin aneinander -> durchgehender Verlauf.
-           Farbe bewusst nicht var(--border) (0.06) — bei 1px schlicht unsichtbar. */
-        .recovery-tl-item::before {
-            content: '';
-            position: absolute;
-            left: 11px;
-            top: 0;
-            bottom: 0;
-            width: 1px;
-            transform: translateX(-50%);
-            background: rgba(255, 255, 255, 0.13);
-        }
-        .recovery-tl-item:first-child::before { top: 21px; }
-        .recovery-tl-item:last-child::before { bottom: calc(100% - 22px); }
-        .recovery-tl-item:first-child:last-child::before { display: none; }
-        .recovery-tl-dot {
-            position: relative;
-            z-index: 1;
-            align-self: flex-start;
-            margin-top: 5px;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #0a0a12;
-            border: 2px solid rgba(255, 255, 255, 0.22);
-            flex-shrink: 0;
-        }
-        .recovery-tl-item.is-latest .recovery-tl-dot {
-            background: var(--primary);
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.18);
-        }
-        .recovery-tl-main {
-            flex: 1;
-            min-width: 0;
-        }
-        .recovery-tl-age {
-            display: flex;
-            align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
-            font-size: 0.88rem;
-            font-weight: 600;
+            min-height: 40px;
+            padding: 8px 12px;
+            font: 550 .84rem/1.4 var(--font-main);
             color: var(--text-main);
-        }
-        .recovery-tl-latest {
-            font-size: 0.62rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 2px 6px;
-            border-radius: 5px;
-            background: rgba(var(--primary-rgb), 0.14);
-            color: var(--primary);
-        }
-        .recovery-tl-meta {
-            margin-top: 3px;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-        }
-        .recovery-tl-delta {
-            font-weight: 600;
-        }
-        .recovery-tl-delta.up { color: var(--success); }
-        .recovery-tl-delta.down { color: var(--danger); }
-
-        .recovery-tl-actions {
-            display: flex;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-        .recovery-tl-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 6px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
             background: transparent;
-            color: var(--text-muted);
-            font-family: var(--font-main);
-            font-size: 0.74rem;
-            font-weight: 500;
+            border: 1px solid transparent;
+            border-radius: 9px;
             cursor: pointer;
-            white-space: nowrap;
-            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+            transition: background-color .15s, border-color .15s, transform .15s ease-out;
         }
-        .recovery-tl-btn svg {
-            width: 13px;
-            height: 13px;
-            flex-shrink: 0;
-        }
-        .recovery-tl-btn:hover {
-            background: #18181f;
-            color: var(--text-main);
-            border-color: rgba(255, 255, 255, 0.12);
-        }
-        .recovery-tl-btn.primary:hover {
-            background: rgba(var(--primary-rgb), 0.14);
-            color: var(--primary);
-            border-color: rgba(var(--primary-rgb), 0.3);
-        }
-        .recovery-tl-btn:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25);
-        }
-
-        /* Empty state */
-        .recovery-empty {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            padding: 32px 16px;
-            text-align: center;
-            border: 1px dashed var(--border);
-            border-radius: 12px;
-        }
-        .recovery-empty svg {
-            width: 26px;
-            height: 26px;
-            color: var(--text-muted);
-            opacity: 0.5;
-        }
-        .recovery-empty-title {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-main);
-        }
-        .recovery-empty-hint {
-            font-size: 0.74rem;
-            color: var(--text-muted);
-        }
-
-        /* Import */
-        .recovery-import-zone {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 24px 20px;
-            border-radius: 12px;
-            border: 1px dashed rgba(var(--primary-rgb), 0.28);
-            background: rgba(var(--primary-rgb), 0.03);
-            cursor: pointer;
-            transition: background 0.18s ease, border-color 0.18s ease;
-        }
-        .recovery-import-zone:hover,
-        .recovery-import-zone.drag-over {
-            border-color: var(--primary);
-            background: rgba(var(--primary-rgb), 0.08);
-        }
-        .recovery-import-icon {
-            color: var(--primary);
-            opacity: 0.7;
-        }
-        .recovery-import-text {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-main);
-        }
-        .recovery-import-hint {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-        }
-        .recovery-import-actions {
-            margin-top: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 14px;
-            border-radius: 12px;
-            background: rgba(16, 185, 129, 0.07);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-        }
-        .recovery-import-ready {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--success);
-        }
-        .recovery-import-ready svg { flex-shrink: 0; }
-        .recovery-apply-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            border-radius: 8px;
-            border: none;
-            background: var(--primary);
-            color: #fff;
-            font-family: var(--font-main);
-            font-size: 0.8rem;
+        .recovery-modal-box button.recovery-close-btn { width: 40px; flex: none; color: var(--text-muted); }
+        .recovery-close-btn svg { width: 20px; height: 20px; }
+        .recovery-workspace { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); gap: 24px; }
+        .recovery-workspace:has(#recoveryPreview[hidden]) { grid-template-columns: minmax(0, 1fr); }
+        .recovery-heading { margin: 0 0 12px; font-size: .98rem; letter-spacing: -.02em; }
+        #recoveryBackupCount, .recovery-row small {
+            color: var(--rec-ink);
+            background: var(--hover-fill-strong);
+            font-size: .72rem;
             font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: filter 0.18s ease, transform 0.18s ease;
+            padding: 2px 7px;
+            border-radius: 6px;
         }
-        .recovery-apply-btn:hover { filter: brightness(1.12); }
-        .recovery-apply-btn:active { transform: scale(0.98); }
-        .recovery-apply-btn:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.35);
+        #recoveryBackupsList {
+            max-height: 308px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: color-mix(in srgb, var(--text-muted) 50%, transparent) transparent;
+            padding-right: 6px;
         }
-
-        /* Tools — destructive action separated to the right */
-        .recovery-tools {
+        .recovery-row {
             display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .recovery-tool-btn {
-            display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 9px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: #111118;
+            gap: 12px;
+            padding: 9px 12px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .recovery-row + .recovery-row { margin-top: 3px; }
+        .recovery-row input {
+            flex: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--text-muted);
+            border-radius: 50%;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+        }
+        .recovery-row input:checked { border: 5px solid var(--rec-ink); }
+        .recovery-row:has(:checked) { background: var(--hover-fill-strong); border-color: var(--hover-border); }
+        .recovery-row small { margin-left: 5px; }
+        .recovery-date, .recovery-age {
+            display: block;
+            color: var(--text-muted);
+            font-size: .79rem;
+            margin-top: 2px;
+        }
+        .recovery-age { margin-left: auto; text-align: right; }
+        .recovery-age b { display: block; color: var(--text-main); font-weight: 550; }
+        #recoveryPreview {
+            align-self: start;
+            border-radius: 14px;
+            background: var(--rec-surface);
+            border: 1px solid var(--rec-line);
+            padding: 18px;
+        }
+        .recovery-stamp { font-size: .96rem; font-weight: 600; }
+        .recovery-stamp svg, .recovery-download svg { color: var(--rec-ink); }
+        .recovery-counts { display: flex; padding: 18px 0 22px; }
+        .recovery-counts span { flex: 1; font-size: .79rem; color: var(--text-muted); }
+        .recovery-counts span + span { border-left: 1px solid var(--rec-line); padding-left: 20px; }
+        .recovery-counts strong { display: block; font-size: 1.85rem; line-height: 1.2; letter-spacing: -.04em; color: var(--text-main); }
+        .recovery-counts span:first-child strong { color: var(--rec-ink); }
+        #recoveryPreview .recovery-action {
+            width: 100%;
+            justify-content: start;
+            text-align: left;
+            gap: 14px;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+            border-color: var(--rec-line);
+            color: var(--text-muted);
+            font-size: .8rem;
+            font-weight: 400;
+        }
+        .recovery-action strong, .recovery-import-copy strong {
+            display: block;
             color: var(--text-main);
-            font-family: var(--font-main);
-            font-size: 0.8rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.18s ease, border-color 0.18s ease;
+            font-size: .91rem;
+            font-weight: 600;
+            margin-bottom: 2px;
         }
-        .recovery-tool-btn svg {
-            width: 15px;
-            height: 15px;
-            flex-shrink: 0;
-            color: var(--text-muted);
+        #recoveryPreview .recovery-restore, .recovery-modal-box button.recovery-apply-btn {
+            background: color-mix(in srgb, var(--primary) 22%, transparent);
+            border-color: color-mix(in srgb, var(--primary) 65%, transparent);
+            color: var(--text-main);
         }
-        .recovery-tool-btn:hover {
-            background: #18181f;
-            border-color: rgba(255, 255, 255, 0.12);
+        .recovery-restore svg { color: var(--rec-ink); }
+        .recovery-download { width: 100%; }
+        .recovery-empty { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 24px 0; color: var(--text-muted); }
+        .recovery-empty strong { font-size: 1rem; color: var(--text-main); }
+        .recovery-import { margin: 20px 0 14px; }
+        .recovery-modal-box button.recovery-import-zone {
+            width: 100%;
+            padding: 16px 20px;
+            gap: 14px;
+            text-align: left;
+            border: 1px dashed color-mix(in srgb, var(--text-muted) 50%, transparent);
+            border-radius: 12px;
         }
-        .recovery-tool-btn:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25);
+        .recovery-import-zone > * { pointer-events: none; }
+        .recovery-import-copy { flex: 1; color: var(--text-muted); font-weight: 400; }
+        .recovery-file-btn { border-radius: 8px; border: 1px solid var(--rec-line); background: var(--rec-surface); padding: 8px 12px; }
+        .recovery-import-actions { margin-top: 10px; justify-content: space-between; flex-wrap: wrap; }
+        .recovery-import-ready svg { color: var(--success); }
+        #recoveryImportInfo { overflow-wrap: anywhere; min-width: 0; }
+        #recoveryModal .data-note-text, #recoveryModal .data-note-dismiss { color: var(--text-muted); }
+        #recoveryModal .data-note-dismiss:hover { color: var(--text-main); }
+        .recovery-tools { flex-wrap: wrap; gap: 4px; padding-top: 8px; border-top: 1px solid var(--border); }
+        .recovery-modal-box button.recovery-tool-btn { color: var(--text-muted); }
+        .recovery-tool-btn svg { width: 16px; height: 16px; }
+        .recovery-modal-box button.danger { margin-left: auto; color: color-mix(in srgb, var(--danger) 80%, var(--text-main)); }
+        .recovery-modal-box button:disabled { opacity: .65; cursor: default; }
+        .recovery-modal-box button:focus-visible, .recovery-row:has(:focus-visible) {
+            outline: 2px solid var(--rec-ink);
+            outline-offset: -2px;
         }
-        .recovery-tool-btn.danger {
-            margin-left: auto;
-            color: var(--danger);
-        }
-        .recovery-tool-btn.danger svg { color: var(--danger); }
-        .recovery-tool-btn.danger:hover {
-            background: rgba(239, 68, 68, 0.1);
-            border-color: rgba(239, 68, 68, 0.3);
-        }
-
-        /* Footer note */
-        .recovery-footer-info {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 20px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border);
-            font-size: 0.73rem;
-            color: var(--text-muted);
-        }
-        .recovery-footer-info svg {
-            flex-shrink: 0;
-            opacity: 0.7;
-        }
-
-        /* Light theme surfaces */
-        [data-theme="light"] .recovery-status,
-        [data-theme="light"] .recovery-tool-btn { background: #f8fafc; }
-        [data-theme="light"] .recovery-tl-item:hover,
-        [data-theme="light"] .recovery-close-btn:hover,
-        [data-theme="light"] .recovery-tl-btn:hover,
-        [data-theme="light"] .recovery-tool-btn:hover { background: #f1f5f9; }
-        [data-theme="light"] .recovery-tl-item::before { background: rgba(7, 16, 35, 0.16); }
-        [data-theme="light"] .recovery-tl-dot {
-            background: #ffffff;
-            border-color: rgba(7, 16, 35, 0.22);
-        }
-        [data-theme="light"] .recovery-tl-item:hover .recovery-tl-dot { background: #f1f5f9; }
-
-        @media (prefers-reduced-motion: reduce) {
-            .recovery-tl-item { animation: none; }
-            .recovery-modal-box *,
-            .recovery-modal-box *::before { transition-duration: 0.01ms !important; }
-        }
-
-        /* Mobile */
-        @media (max-width: 640px) {
-            .recovery-modal-box { width: 100%; max-width: 100%; max-height: 92vh; border-radius: 14px; }
-            .recovery-header { padding: 16px; }
-            .recovery-body { padding: 16px; }
-            .recovery-status { flex-direction: column; }
-            .recovery-status-item + .recovery-status-item {
-                border-left: none;
-                border-top: 1px solid var(--border);
+        #recoveryModal .drag-over { background: var(--hover-fill-strong); border-color: var(--rec-ink); }
+        @media (hover: hover) and (pointer: fine) {
+            #recoveryModal button:enabled:hover, .recovery-row:not(:has(:checked)):hover {
+                background-color: var(--hover-fill);
+                border-color: var(--hover-border);
             }
-            .recovery-timeline { max-height: none; }
-            .recovery-tl-item { flex-wrap: wrap; }
-            .recovery-tl-actions { width: 100%; padding-left: 36px; flex-wrap: wrap; }
-            .recovery-tl-btn { flex: 1 1 auto; min-width: 0; justify-content: center; }
-            .recovery-tools { flex-direction: column; }
-            .recovery-tool-btn { width: 100%; justify-content: center; }
-            .recovery-tool-btn.danger { margin-left: 0; }
+            #recoveryModal .recovery-restore:enabled:hover, #recoveryModal .recovery-apply-btn:enabled:hover {
+                background-color: color-mix(in srgb, var(--primary) 34%, transparent);
+                border-color: var(--rec-ink);
+            }
+            #recoveryModal .danger:enabled:hover { background-color: color-mix(in srgb, var(--danger) 10%, transparent); border-color: currentColor; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .recovery-modal-box button:enabled:active { transform: scale(.98); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #recoveryModal.active, #recoveryModal .recovery-modal-box { animation: none !important; }
+        }
+        @media (max-width: 720px) {
+            #recoveryModal { padding: 6px; }
+            .recovery-header { padding: 14px 16px; }
+            .recovery-body { padding: 16px 14px; }
+            .recovery-workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+            #recoveryBackupsList { max-height: 178px; padding-right: 2px; }
+            .recovery-row { padding: 8px; gap: 8px; }
+            #recoveryPreview { padding: 14px; }
+            .recovery-counts { padding: 12px 0 16px; }
+            .recovery-import { margin-top: 14px; }
+            .recovery-modal-box button.recovery-import-zone { padding: 14px; }
+            .recovery-tools { justify-content: center; }
+            .recovery-modal-box button.danger { margin-left: 0; }
+            .recovery-modal-box button.recovery-tool-btn { min-height: 44px; padding: 8px; font-size: .8rem; }
+        }
+        @media (max-width: 500px) {
+            .recovery-file-btn, .recovery-icon-wrap { display: none; }
+            .recovery-title { font-size: 1.2rem; }
+            .recovery-subtitle { font-size: .78rem; }
             .recovery-import-actions { flex-direction: column; align-items: stretch; }
-            .recovery-apply-btn { justify-content: center; }
+        }
+        @media (max-width: 360px) {
+            #recoveryBackupsList { max-height: 141px; }
+            .recovery-row small { display: block; width: fit-content; margin: 2px 0; }
         }
 
         /* ===== EINTRAG BEARBEITEN (#editEntryModal) ===== */

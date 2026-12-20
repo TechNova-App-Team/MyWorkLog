@@ -221,6 +221,12 @@
   "setupLead": {
     "bis_dahin_rechnet_die_app": "Bis dahin rechnet die App mit Standardwerten, Saldo und Urlaub stimmen dann noch nicht."
   },
+  "setupHintBanner": {
+    "nur_fuers_berichtsheft_hier_das": "Nur fürs Berichtsheft hier? Das braucht keine Einrichtung.",
+    "zum_berichtsheft": "Zum Berichtsheft",
+    "spaeter_einrichten": "Später einrichten",
+    "spaeter_einrichten_2": "Später einrichten"
+  },
   "setupStepName": {
     "wie_heisst_du": "Wie heißt du?",
     "speichern": "Speichern"
@@ -1443,28 +1449,31 @@
   "cloudLoginMicrosoft": {
     "microsoft": "Microsoft"
   },
+  "recoveryTitle": {
+    "recovery_center": "Recovery Center"
+  },
   "recoveryModal": {
-    "recovery_center": "Recovery Center",
     "fruehere_staende_deiner_daten_zurueckhol": "Frühere Stände deiner Daten zurückholen",
     "diese_backups_liegen_im_selben": "Diese Backups liegen im selben Browser-Speicher wie deine Einträge. Als echte Absicherung lade dir zusätzlich einen Export herunter oder nutze Cloud-Sync.",
     "nicht_mehr_anzeigen": "Nicht mehr anzeigen",
-    "gespeicherte_backups": "Gespeicherte Backups",
-    "backup_importieren": "Backup importieren",
-    "werkzeuge": "Werkzeuge",
-    "alle_daten_bleiben_lokal_nichts": "Alle Daten bleiben lokal — nichts verlässt dein Gerät.",
+    "daten_neu_laden": "Daten neu laden",
+    "alle_herunterladen": "Alle herunterladen",
+    "alle_backups_loeschen": "Alle Backups löschen",
     "schliessen": "Schließen"
   },
-  "recoveryStatusGrid": {
-    "backups": "Backups",
-    "neuestes": "Neuestes",
-    "eintraege_aktuell": "Einträge aktuell"
+  "recoveryHeading": {
+    "gespeicherte_backups": "Gespeicherte Backups"
   },
   "recoveryDropZone": {
-    "jsondatei_hierhin_ziehen_oder_klicken": "JSON-Datei hierhin ziehen oder klicken",
-    "unterstuetzt_v2fullbackups_legacyimporte": "Unterstützt V2-Full-Backups & Legacy-Importe"
+    "backup_importieren": "Backup importieren",
+    "jsondatei_hier_ablegen_oder_auswaehlen": "JSON-Datei hier ablegen oder auswählen",
+    "datei_auswaehlen": "Datei auswählen"
   },
   "recoveryImportInfo": {
     "datei_bereit": "Datei bereit"
+  },
+  "recoveryImportActions": {
+    "importieren_anwenden": "Importieren & anwenden"
   },
   "customMessageTitle": {
     "nachricht": "Nachricht"
@@ -1856,9 +1865,6 @@
   "nfcIOSHint": {
     "auf_dem_iphone_kannst_du": "Auf dem iPhone kannst du NFC-Tags mit der App „Kurzbefehle“ lesen."
   },
-  "nfcModal": {
-    "schliessen": "Schließen"
-  },
   "nfcViewSetup": {
     "android_chrome": "Android Chrome",
     "programmiere_deinen_nfcchip_einmalig_dan": "Programmiere deinen NFC-Chip einmalig. Danach reicht ein Antippen zum Ein- und Ausstempeln — ohne die App manuell öffnen zu müssen.",
@@ -2018,12 +2024,6 @@
   "gbClose": {
     "ausblenden": "Ausblenden",
     "ausblenden_2": "Ausblenden"
-  },
-  "setupHintBanner": {
-    "nur_fuers_berichtsheft_hier_das": "Nur fürs Berichtsheft hier? Das braucht keine Einrichtung.",
-    "zum_berichtsheft": "Zum Berichtsheft",
-    "spaeter_einrichten": "Später einrichten",
-    "spaeter_einrichten_2": "Später einrichten"
   },
   "cmdLangSwitch": {
     "english": "English"
@@ -2222,5 +2222,8 @@
   },
   "mobNavRestoreBtn": {
     "navigation_anzeigen": "Navigation anzeigen"
+  },
+  "nfcModal": {
+    "schliessen": "Schließen"
   }
 }

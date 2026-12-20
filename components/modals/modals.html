@@ -1873,7 +1873,7 @@
         </div>
     </div>
 
-    <div class="modal" id="recoveryModal">
+    <div class="modal" id="recoveryModal" role="dialog" aria-modal="true" aria-labelledby="recoveryTitle">
         <div class="modal-box recovery-modal-box">
 
             <div class="recovery-header">
@@ -1882,7 +1882,7 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
                     </div>
                     <div>
-                        <h2 class="recovery-title">Recovery Center</h2>
+                        <h2 id="recoveryTitle" class="recovery-title">Recovery Center</h2>
                         <p class="recovery-subtitle">Frühere Stände deiner Daten zurückholen</p>
                     </div>
                 </div>
@@ -1892,52 +1892,29 @@
             </div>
 
             <div class="recovery-body">
-
-                <div class="recovery-status" id="recoveryStatusGrid">
-                    <div class="recovery-status-item">
-                        <span class="recovery-status-value" id="recoveryBackupCount">0</span>
-                        <span class="recovery-status-label">Backups</span>
+                <div class="recovery-workspace">
+                    <div class="recovery-history">
+                        <h3 class="recovery-heading" id="recoveryHeading">
+                            <span>Gespeicherte Backups</span>
+                            <span id="recoveryBackupCount">—</span>
+                        </h3>
+                        <div id="recoveryBackupsList" role="radiogroup" aria-labelledby="recoveryHeading"></div>
                     </div>
-                    <div class="recovery-status-item">
-                        <span class="recovery-status-value" id="recoveryLastBackup">—</span>
-                        <span class="recovery-status-label">Neuestes</span>
-                    </div>
-                    <div class="recovery-status-item">
-                        <span class="recovery-status-value" id="recoveryEntryCount">0</span>
-                        <span class="recovery-status-label">Einträge aktuell</span>
-                    </div>
+                    <div id="recoveryPreview"></div>
                 </div>
 
-                <div class="data-note data-note-compact" style="margin: 0 0 1.25rem;">
-                    <div class="data-note-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
-                    </div>
-                    <p class="data-note-text">Diese Backups liegen im selben Browser-Speicher wie deine Einträge. Als echte Absicherung lade dir zusätzlich einen Export herunter oder nutze Cloud-Sync.</p>
-                    <button type="button" class="data-note-dismiss" onclick="dismissDataNotice()">Nicht mehr anzeigen</button>
-                </div>
-
-                <!-- Backup-Verlauf -->
-                <div class="recovery-section">
-                    <div class="recovery-section-header">
-                        <h3 class="recovery-section-title">Gespeicherte Backups</h3>
-                        <span class="recovery-badge" id="recoveryBadgeCount">0</span>
-                    </div>
-                    <div id="recoveryBackupsList" class="recovery-timeline"></div>
-                </div>
-
-                <!-- Import -->
-                <div class="recovery-section">
-                    <div class="recovery-section-header">
-                        <h3 class="recovery-section-title">Backup importieren</h3>
-                    </div>
-                    <div class="recovery-import-zone" id="recoveryDropZone" onclick="document.getElementById('recoveryImportFile').click()">
-                        <input type="file" id="recoveryImportFile" style="display:none;" accept=".json" onchange="handleRecoveryImport(event)">
-                        <div class="recovery-import-icon" aria-hidden="true">
+                <div class="recovery-import">
+                    <input type="file" id="recoveryImportFile" hidden accept=".json" onchange="handleRecoveryImport(event)">
+                    <button type="button" class="recovery-import-zone" id="recoveryDropZone" onclick="document.getElementById('recoveryImportFile').click()">
+                        <span class="recovery-import-icon" aria-hidden="true">
                             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m15 15-3-3-3 3"/></svg>
-                        </div>
-                        <span class="recovery-import-text">JSON-Datei hierhin ziehen oder klicken</span>
-                        <span class="recovery-import-hint">Unterstützt V2-Full-Backups & Legacy-Importe</span>
-                    </div>
+                        </span>
+                        <span class="recovery-import-copy">
+                            <strong>Backup importieren</strong>
+                            <span>JSON-Datei hier ablegen oder auswählen</span>
+                        </span>
+                        <span class="recovery-file-btn">Datei auswählen</span>
+                    </button>
                     <div class="recovery-import-actions" id="recoveryImportActions" style="display:none;">
                         <div class="recovery-import-ready">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -1945,35 +1922,32 @@
                         </div>
                         <button class="recovery-apply-btn" onclick="finalizeRecoveryImport()">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                            Importieren &amp; anwenden
+                            <span>Importieren &amp; anwenden</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Werkzeuge -->
-                <div class="recovery-section">
-                    <div class="recovery-section-header">
-                        <h3 class="recovery-section-title">Werkzeuge</h3>
+                <div class="data-note data-note-compact">
+                    <div class="data-note-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
                     </div>
-                    <div class="recovery-tools">
-                        <button class="recovery-tool-btn" onclick="loadLocalData()">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-                            Gespeicherte Daten neu laden
-                        </button>
-                        <button class="recovery-tool-btn" onclick="downloadAllBackups()">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Alle Backups herunterladen
-                        </button>
-                        <button class="recovery-tool-btn danger" onclick="clearOldBackups()">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                            Alle Backups löschen
-                        </button>
-                    </div>
+                    <p class="data-note-text">Diese Backups liegen im selben Browser-Speicher wie deine Einträge. Als echte Absicherung lade dir zusätzlich einen Export herunter oder nutze Cloud-Sync.</p>
+                    <button type="button" class="data-note-dismiss" onclick="dismissDataNotice()">Nicht mehr anzeigen</button>
                 </div>
 
-                <div class="recovery-footer-info">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>Alle Daten bleiben lokal — nichts verlässt dein Gerät.</span>
+                <div class="recovery-tools">
+                    <button class="recovery-tool-btn" onclick="loadLocalData()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                        <span>Daten neu laden</span>
+                    </button>
+                    <button class="recovery-tool-btn" onclick="downloadAllBackups()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Alle herunterladen</span>
+                    </button>
+                    <button class="recovery-tool-btn danger" onclick="clearOldBackups()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        <span>Alle Backups löschen</span>
+                    </button>
                 </div>
             </div>
         </div>
