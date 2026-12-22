@@ -41,7 +41,7 @@ if (fa === -1 || fe === -1) throw new Error('FILTER-Tabelle nicht gefunden');
 const FILTER_SRC = SRC.slice(fa, fe + '\n        ];'.length);
 
 const namen = ['esc', 'fmtDate', 'monogramm', 'stateLabel', 'schonUnterschrieben', 'istOffen', 'zahlenFuer',
-  'standVon', 'standLabel', 'sammelFaehig', 'filterFn', 'eintraege', 'passtAzubi', 'suchText', 'passtSuche',
+  'standVon', 'standLabel', 'sammelFaehig', 'filterFn', 'eintraege', 'passtAzubi', 'wochenText', 'suchText', 'passtSuche',
   'sichtbar', 'tageSeit', 'alterText', 'azubiKarte'];
 const mod = new Function(
   'function abL(de, en) { return de; }\nfunction abLocale() { return "de-DE"; }\n' +

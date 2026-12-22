@@ -144,6 +144,17 @@
                      nachweisArt: 'dns', nachgewiesen: true, anzeigeName: 'M. Weber', userId: 'demo-ich' };
         },
         azubiBerichte: async function () { return daten(); },
+        ausbildungsstand: async function (betriebId, id, plan, revision) {
+            const z = zustand();
+            const staende = z.ausbildungsstand || (z.ausbildungsstand = {});
+            const stand = staende[id] || { beruf: 'fiausbv', beruf_index: 0, variante: 'Systemintegration',
+                beginn: iso(montag(id === 'demo-a1' ? 119 : id === 'demo-a2' ? 67 : 15)), ziele: {}, revision: '0' };
+            if (!plan) return stand;
+            if (stand.revision !== revision) throw Object.assign(new Error('Stand geändert'), { code: 'KONFLIKT' });
+            staende[id] = { ...plan, revision: String(Number(revision) + 1) };
+            sessionStorage.setItem(SPEICHER, JSON.stringify(z));
+            return staende[id];
+        },
         meldungen: async function () { return []; },
         meldungenQuittieren: async function () { return true; },
         team: async function () {

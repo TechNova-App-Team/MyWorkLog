@@ -795,6 +795,19 @@
                 <li id="dsErL4">Ausschalten jederzeit an derselben Stelle; dabei wird die Push-Adresse gelöscht. Ungültig gewordene Adressen löscht der Server beim nächsten Versand selbst.</li>
                 <li id="dsErL5">Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Einschalten der Erinnerung und Erlauben der Benachrichtigungen).</li>
             </ul>
+
+            <!-- Betrieb verbinden (seit v6.6.0): betriebe, betrieb_mitglieder, berichte, freigaben, bericht_ereignisse,
+                 b2b_erinnerungen, b2b_ausbildungsstand. Löschwege: bh-b2b.js + konto_loeschen(). Jede <li> nur Text (i18n). -->
+            <h4 id="dsBtH">k) Verbindung mit dem Ausbildungsbetrieb (Supabase)</h4>
+            <p id="dsBtP">Azubis können ihr Berichtsheft mit einem Einladungscode mit ihrem Ausbildungsbetrieb verbinden. Das ist freiwillig und nur mit Konto möglich. Speicherort ist Supabase, AWS eu-west-1 (Irland).</p>
+            <ul>
+                <li id="dsBtL1">Solange die Verbindung besteht, überträgt die App die Wochen des Berichtshefts (Zeitraum, Text, Status, Vermerk über KI-Unterstützung) auf den Server. Diese Fassung ist nicht Ende-zu-Ende-verschlüsselt, weil die Ausbilder sie lesen und abzeichnen. Zugriff haben der Azubi selbst und die Ausbilder dieses Betriebs.</li>
+                <li id="dsBtL2">Gespeichert werden außerdem der Name des Betriebs, die angezeigten Namen und Rollen der Mitglieder, das Datum des Beitritts und, wenn der Betrieb sich bestätigt, seine Internetadresse oder Firmen-E-Mail-Adresse.</li>
+                <li id="dsBtL3">Zu jeder Entscheidung über eine Woche speichern wir Name und E-Mail-Adresse des Ausbilders, Zeitpunkt, Anmerkung, den Stand der Woche und eine Prüfsumme, damit spätere Änderungen erkennbar sind. Dazu kommen Meldungen über gelöschte oder wiederhergestellte Wochen und Erinnerungen an fehlende Wochen.</li>
+                <li id="dsBtL4">Nutzt das Ausbilderteam den Ausbildungsstand, speichern wir je Azubi den Ausbildungsberuf, die Fachrichtung, den Ausbildungsbeginn und zu einzelnen Lernzielen des Ausbildungsrahmenplans, ob sie vorrangig oder vermittelt sind und welche Wochen dazu gehören. Zugriff haben nur die Ausbilder dieses Betriebs. Auskunft darüber erhalten Azubis vom Betrieb oder unter info@myworklog.de.</li>
+                <li id="dsBtL5">Die Verbindung lässt sich jederzeit im Berichtsheft trennen. Danach wird nichts mehr übertragen, der Ausbildungsstand wird gelöscht. Bereits übertragene Wochen und Entscheidungen bleiben dem Betrieb als Nachweis. Löscht der Azubi eine Woche, über die schon entschieden wurde, bleibt die Entscheidung mit dem damaligen Stand bestehen. Mit dem Konto des Azubis werden auch diese Daten gelöscht.</li>
+                <li id="dsBtL6">Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der gewünschten Verbindung), für den Ausbildungsstand Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse des Betriebs, die Ausbildung nach dem Ausbildungsrahmenplan zu planen und zu belegen).</li>
+            </ul>
         </div>
 
         <div class="section" id="s5">

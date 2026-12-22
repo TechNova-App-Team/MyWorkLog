@@ -1,0 +1,71 @@
+.ab-plan {
+    font-size: .94rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    color: var(--text-main);
+}
+.ab-plan :is(header, .arp-filter, .arp-werkzeug, .arp-beleg, .arp-form > div) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.ab-plan header { justify-content: space-between; align-items: end; gap: 14px; }
+.ab-plan header > * { min-width: 0; max-width: 100%; }
+.ab-plan h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+.ab-plan h3 { font-weight: 500; font-size: .95rem; max-width: 80ch; }
+.ab-plan p, .ab-plan label, .ab-plan small {
+    color: var(--text-muted);
+    font-size: .85rem;
+    max-width: 85ch;
+}
+.ab-plan p { margin: 6px 0; }
+.ab-plan a { color: inherit; text-underline-offset: 3px; }
+.ab-plan label { display: grid; gap: 4px; min-width: 0; }
+.ab-plan :is(button, input, select) {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    font: inherit;
+    min-height: 42px;
+    max-width: 100%;
+    padding: 8px 12px;
+}
+.ab-plan :is(select, input) { display: block; width: 100%; min-width: 0; font-size: 1rem; text-overflow: ellipsis; }
+.ab-plan input[type="search"] { max-width: 32rem; margin-bottom: 16px; }
+.ab-plan button { cursor: pointer; font-size: .86rem; font-weight: 550; }
+.ab-plan button:disabled { opacity: .6; cursor: wait; }
+.ab-plan button[aria-pressed="true"], .ab-plan .arp-aktion {
+    background: var(--primary-dim);
+    border-color: var(--primary);
+    box-shadow: inset 0 -3px var(--primary);
+}
+.ab-plan button[aria-pressed="true"]::before { content: "✓ "; }
+.ab-plan :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ab-plan .arp-status { margin: 10px 0 24px; }
+.ab-plan .arp-form { max-width: 640px; display: grid; gap: 16px; }
+.ab-plan [hidden] { display: none; }
+.ab-plan .arp-filter { margin: 20px 0 12px; }
+.ab-plan .arp-filter b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+.ab-plan details { border-top: 1px solid var(--border-strong); }
+.ab-plan summary { position: relative; cursor: pointer; padding: 17px 120px 17px 4px; font-weight: 600; }
+.ab-plan summary span:last-child { position: absolute; top: 19px; right: 4px; color: var(--text-muted); font-weight: 500; font-size: .85rem; }
+.ab-plan summary small { display: inline-block; margin-left: 12px; font-weight: 450; white-space: nowrap; }
+.ab-plan .arp-prio { font-weight: 650; color: var(--text-main); }
+.ab-plan section { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 18px 22px; }
+.ab-plan .arp-werkzeug, .ab-plan .arp-beleg { margin-top: 12px; }
+.ab-plan .arp-wahl:not(:empty) { max-width: 640px; margin-top: 16px; }
+.ab-plan .arp-beleg button { border: none; padding: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.ab-plan .arp-beleg button:last-child { color: var(--text-muted); }
+@media (hover:hover) {
+    .ab-plan button:hover, .ab-plan summary:hover { background: var(--primary-dim); }
+}
+@media (max-width: 760px) {
+    .ab-plan header > label { width: 100%; }
+    .ab-plan summary { padding-right: 4px; }
+    .ab-plan summary span:last-child { position: static; display: block; margin: 6px 0 0 18px; }
+    .ab-plan summary small { display: block; margin: 4px 0 0 18px; }
+    .ab-plan section { padding: 14px 10px; }
+    .ab-plan button { min-height: 44px; }
+}

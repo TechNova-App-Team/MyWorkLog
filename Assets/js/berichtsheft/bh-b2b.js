@@ -1673,8 +1673,26 @@
         }
     }
 
+    async function ausbildungsstand(betriebId, azubiId, plan, revision, nurRevision = false) {
+        const st = await bhb2bStatus();
+        if (!st || st.rolle !== 'ausbilder' || st.betriebId !== betriebId) throw new Error('Betrieb nicht verfügbar');
+        const sb = await client();
+        const tabelle = sb.from('b2b_ausbildungsstand');
+        const spalten = nurRevision && !plan ? 'revision' : 'beruf,beruf_index,variante,beginn,ziele,revision';
+        const filtern = abfrage => abfrage.eq('betrieb_id', betriebId).eq('azubi_id', azubiId);
+        // Bedingtes Update statt Upsert, damit ein zweiter Ausbilder keine neueren Zuordnungen überschreibt.
+        const abfrage = !plan ? filtern(tabelle.select(spalten))
+            : revision ? filtern(tabelle.update(plan)).eq('revision', revision).select(spalten)
+            : tabelle.insert({ ...plan, betrieb_id: betriebId, azubi_id: azubiId }).select(spalten);
+        const { data, error } = await abfrage.maybeSingle();
+        if (error && error.code !== '23505') throw error;
+        if (plan && !data) throw Object.assign(new Error('Stand geändert'), { code: 'KONFLIKT' });
+        return data;
+    }
+
     // ── Export ───────────────────────────────────────────────────────
     window.BHB2B = {
+        ausbildungsstand,
         angemeldet: bhb2bAngemeldet,
         /* 🔴 Der EINE Supabase-Client dieser Seite. Wer daneben einen eigenen
            `createClient()` aufmacht, bekommt einen zweiten GoTrueClient auf

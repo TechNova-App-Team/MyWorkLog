@@ -1,0 +1,232 @@
+{
+  "id": "fachlagerist",
+  "stand": "2026-12-22",
+  "de": {
+    "beruf": "Fachlagerist / Fachlageristin",
+    "kurz": "Fachlagerist/-in",
+    "kammer": "IHK / HWK",
+    "dauer": "2 Jahre",
+    "verordnung": "Lagerbereich, Fachlagerist/Fachlageristin (LWLogAusbV, 2004)",
+    "intro": "Was schreibst du, wenn du die ganze Woche im Wareneingang warst? Zeig an einer Lieferung, was du geprüft hast. Wenn auf dem Lieferschein 24 Kartons stehen und nur 23 ankommen, ist dein Umgang mit der Abweichung besonders interessant. Die Beispiele folgen der zweijährigen Ausbildung und zeigen auch, wie du einen Auftrag bis zum Versand begleitest.",
+    "lernfelderQuelle": "KMK-Rahmenlehrplan Fachlagerist/Fachlageristin vom 25.03.2004, Themen gekürzt",
+    "lernfelder": [
+      {
+        "nr": "1",
+        "titel": "Wareneingang und Kontrolle"
+      },
+      {
+        "nr": "2",
+        "titel": "Lagerung"
+      },
+      {
+        "nr": "3",
+        "titel": "Güter bearbeiten"
+      },
+      {
+        "nr": "4",
+        "titel": "Innerbetrieblicher Transport"
+      },
+      {
+        "nr": "5",
+        "titel": "Kommissionierung"
+      },
+      {
+        "nr": "6",
+        "titel": "Verpackung"
+      },
+      {
+        "nr": "7",
+        "titel": "Verladung"
+      },
+      {
+        "nr": "8",
+        "titel": "Versand"
+      }
+    ],
+    "wochen": [
+      {
+        "jahr": 1,
+        "titel": "Ein Karton fehlt auf der Palette",
+        "bereich": "Wareneingang",
+        "betrieb": [
+          {
+            "text": "Packstücke gezählt und Artikelnummern mit Bestellung und Lieferschein verglichen",
+            "std": 12
+          },
+          {
+            "text": "Bei einer Lieferung 23 statt 24 Kartons gezählt und die Abweichung der Schichtleitung gemeldet",
+            "std": 10
+          },
+          {
+            "text": "Bestätigte Mengen gebucht und die Paletten für die Einlagerung gekennzeichnet",
+            "std": 9
+          }
+        ],
+        "unterweisung": [
+          "Umgang mit einer Teillieferung im Lagerprogramm geübt"
+        ],
+        "schule": [
+          "Anhand von Lieferbelegen Mengenfehler und Falschlieferungen unterschieden"
+        ]
+      },
+      {
+        "jahr": 1,
+        "titel": "Ein Fach ist doppelt belegt",
+        "bereich": "Regallager",
+        "betrieb": [
+          {
+            "text": "Lagerplätze gescannt und die angezeigten Bestände mit den Fächern verglichen",
+            "std": 8
+          },
+          {
+            "text": "Für bereits belegte Plätze Ersatzplätze mit der Lagerleitung abgestimmt und Umbuchungen erfasst",
+            "std": 12
+          },
+          {
+            "text": "Angebrochene Kartons nach Artikel und Charge sortiert und Restmengen vermerkt",
+            "std": 10
+          }
+        ],
+        "unterweisung": [
+          "Aufbau der Lagerplatznummer aus Gang, Regal und Ebene erklärt bekommen"
+        ],
+        "schule": [
+          "Feste und freie Lagerplatzvergabe am Beispiel eines Ersatzteillagers verglichen"
+        ]
+      },
+      {
+        "jahr": 2,
+        "titel": "Zwei Aufträge für denselben Empfänger",
+        "bereich": "Kommissionierung und Versand",
+        "betrieb": [
+          {
+            "text": "Positionen nach Pickliste entnommen und getrennt in zwei Auftragsbehälter gelegt",
+            "std": 14
+          },
+          {
+            "text": "Stückzahlen nachgezählt, empfindliche Teile gepolstert und Kartons gewogen",
+            "std": 9
+          },
+          {
+            "text": "Paketnummern den Aufträgen zugeordnet und die Übergabe an den Paketdienst erfasst",
+            "std": 8
+          }
+        ],
+        "unterweisung": [
+          "Kontrolle der Versandetiketten vor dem Aufkleben geübt"
+        ],
+        "schule": [
+          "Versandkosten für zwei Paketgrößen anhand einer Preistabelle berechnet"
+        ]
+      }
+    ],
+    "tipps": [
+      "Nenn die Einheit, in der du gezählt hast. Eine Palette kann mehrere Kartons enthalten.",
+      "Trenne die Fehlermeldung von der Bestandskorrektur. Wer hat die Buchung freigegeben?",
+      "Bei der Kommissionierung hilft ein Beispiel vom Entnahmeplatz bis zum Packtisch."
+    ],
+    "fehler": [
+      "„Ware gemacht“ lässt offen, ob du angenommen, eingelagert oder verpackt hast.",
+      "Bei einer Zählung den Sollbestand als eigene Zählmenge eintragen."
+    ]
+  },
+  "en": {
+    "beruf": "Warehouse operative (Fachlagerist / Fachlageristin)",
+    "kurz": "Warehouse operative",
+    "kammer": "IHK / HWK",
+    "dauer": "2 years",
+    "verordnung": "Warehouse operations training regulation (LWLogAusbV, 2004)",
+    "intro": "What goes in your log after a week in goods receipt? Pick one delivery and explain your checks. If the note lists 24 cartons and only 23 arrive, record how you handled the difference. These examples follow the two-year course through to dispatch.",
+    "lernfelderQuelle": "KMK framework for warehouse operatives, 25 March 2004, topics summarised",
+    "lernfelder": [
+      {
+        "nr": "1",
+        "titel": "Goods receipt and inspection"
+      },
+      {
+        "nr": "2",
+        "titel": "Storage"
+      },
+      {
+        "nr": "3",
+        "titel": "Processing goods"
+      },
+      {
+        "nr": "4",
+        "titel": "Internal transport"
+      },
+      {
+        "nr": "5",
+        "titel": "Order picking"
+      },
+      {
+        "nr": "6",
+        "titel": "Packing"
+      },
+      {
+        "nr": "7",
+        "titel": "Loading"
+      },
+      {
+        "nr": "8",
+        "titel": "Dispatch"
+      }
+    ],
+    "wochen": [
+      {
+        "titel": "One carton short",
+        "bereich": "Goods receipt",
+        "betrieb": [
+          "Counted packages and compared item codes with the order and delivery note",
+          "Counted 23 of the 24 cartons listed on one delivery and notified the shift supervisor",
+          "Recorded confirmed quantities and labelled pallets for putaway"
+        ],
+        "unterweisung": [
+          "Practised recording a partial delivery in the warehouse system"
+        ],
+        "schule": [
+          "Used delivery notes to distinguish short deliveries from incorrect items"
+        ]
+      },
+      {
+        "titel": "An occupied storage bin",
+        "bereich": "Racking area",
+        "betrieb": [
+          "Scanned storage bins and compared the displayed stock with the contents",
+          "Agreed alternative locations for occupied bins with the supervisor and recorded transfers",
+          "Sorted open cartons by item and batch and recorded remaining quantities"
+        ],
+        "unterweisung": [
+          "Learned how aisle, rack and level make up a location number"
+        ],
+        "schule": [
+          "Compared fixed and dynamic locations in a spare parts warehouse"
+        ]
+      },
+      {
+        "titel": "Two orders for one recipient",
+        "bereich": "Picking and dispatch",
+        "betrieb": [
+          "Picked items into two separate order totes using the pick lists",
+          "Recounted units, cushioned fragile parts and weighed cartons",
+          "Matched parcel numbers to orders and recorded the handover to the carrier"
+        ],
+        "unterweisung": [
+          "Practised checking shipping labels before attaching them"
+        ],
+        "schule": [
+          "Used a rate table to calculate shipping costs for two parcel sizes"
+        ]
+      }
+    ],
+    "tipps": [
+      "State the unit you counted. A pallet may contain several cartons.",
+      "Distinguish reporting a discrepancy from adjusting stock. Who authorised the change?",
+      "Trace a pick from the storage bin to the packing station."
+    ],
+    "fehler": [
+      "“Handled goods” leaves receipt, putaway and packing indistinguishable.",
+      "Recording expected stock as the quantity you counted."
+    ]
+  }
+}

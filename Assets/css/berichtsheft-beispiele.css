@@ -10,7 +10,7 @@
 .bb-pfad a:hover { color: var(--text-main); }
 
 .bb-kopf { padding-top: 22px; max-width: 760px; }
-.bb-titel { max-width: 20ch; font-size: clamp(1.9rem, 4vw, 2.9rem); }
+.bb-titel { max-width: 20ch; font-size: clamp(1.9rem, 4vw, 2.9rem); hyphens: auto; hyphenate-limit-chars: 14 5 5; overflow-wrap: break-word; }
 .bb-kopf .bv-lede { margin-bottom: 22px; }
 
 .bb-fakten { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; }

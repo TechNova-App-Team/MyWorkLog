@@ -42,7 +42,10 @@ const VD = vordruck('de');
 
 // ── Daten laden + pruefen ───────────────────────────────────────────────────
 const fehler = [];
-const KAMMERN = ['IHK', 'HWK', 'Ärztekammer', 'Zahnärztekammer', 'Steuerberaterkammer', 'Landwirtschaftskammer'];
+const KAMMERN = ['IHK', 'HWK', 'IHK / HWK', 'Öffentlicher Dienst', 'Ärztekammer', 'Zahnärztekammer', 'Steuerberaterkammer', 'Landwirtschaftskammer'];
+function bereich(d, lang) {
+  return lang === 'en' && d.kammer === 'Öffentlicher Dienst' ? 'Public service' : d.kammer;
+}
 const STEUER = /[\x00-\x08\x0b\x0c\x0e-\x1f]/;
 function txt(wo, s, max) {
   if (typeof s !== 'string' || !s.trim()) { fehler.push(wo + ': leer'); return; }
@@ -70,7 +73,7 @@ function validiere(b, datei) {
     liste(id + '.' + l + '.fehler', o.fehler, 2, 5, 220);
     if (o.lernfelder && o.lernfelder.length) {
       txt(id + '.' + l + '.lernfelderQuelle', o.lernfelderQuelle, 160);
-      o.lernfelder.forEach((f, i) => { txt(id + '.' + l + '.lernfelder[' + i + '].titel', f.titel, 140); if (!/^\d{1,2}[a-d]?$/.test(f.nr || '')) fehler.push(id + '.' + l + '.lernfelder[' + i + '].nr'); });
+      o.lernfelder.forEach((f, i) => { txt(id + '.' + l + '.lernfelder[' + i + '].titel', f.titel, 140); if (!/^(?:\d{1,2}[a-d]?|[1-3]\.\d(?: B\/K| F)?)$/.test(f.nr || '')) fehler.push(id + '.' + l + '.lernfelder[' + i + '].nr'); });
     }
   }
   if (!KAMMERN.includes(de.kammer)) fehler.push(id + ': kammer muss eine von ' + KAMMERN.join('/') + ' sein');
@@ -158,6 +161,14 @@ const T = {
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Berufsnamen sind am Handy breiter als die Spalte („Augenoptiker/Augenoptikerin“, 360 px): Umbruch nach dem
+// Schrägstrich erlauben und den deutschen Namen auf /en/ als deutsch auszeichnen, sonst trennt der Browser ihn englisch.
+// Weiche Trennstellen an den Wortfugen, weil hyphens:auto ohne geladenes Wörterbuch mitten im Wort umbricht.
+const FUGEN = /([a-zäöüß]{6,})(mechatroniker|mechaniker|angestellt|entwicklung|integration|management|dienstleistung|technik|gestalter|optiker|informatiker|kaufmann|kauffrau)/g;
+const berufTitel = (s, lang) => {
+  const h = esc(s).replace(FUGEN, '$1&shy;$2').split('/').map((teil, i) => (i && /^[A-ZÄÖÜ]/.test(teil) ? '<wbr>' : '') + teil).join('/');
+  return lang === 'de' ? h : h.replace(/\(([^)]+)\)/, '(<span lang="de">$1</span>)');
+};
 const ldJson = (o) => JSON.stringify(o, null, 2).replace(/<\//g, '<\\/');
 const datum = (iso, lang) => { const [y, m, d] = iso.split('-').map(Number); return lang === 'de'
   ? d + '. ' + ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'][m - 1] + ' ' + y
@@ -322,10 +333,10 @@ function seite(b, lang) {
     </nav>
 
     <header class="bb-kopf">
-        <h1 class="bv-titel bb-titel">${esc(lang === 'de' ? 'Berichtsheft-Beispiele: ' + d.beruf : 'Training log examples: ' + d.beruf)}</h1>
+        <h1 class="bv-titel bb-titel">${lang === 'de' ? 'Berichtsheft-Beispiele: ' : 'Training log examples: '}${berufTitel(d.beruf, lang)}</h1>
         <p class="bv-lede">${esc(d.intro)}</p>
         <dl class="bb-fakten">
-            <div><dt>${esc(t.kammer)}</dt><dd>${esc(d.kammer)}</dd></div>
+            <div><dt>${d.kammer === 'Öffentlicher Dienst' ? (lang === 'de' ? 'Ausbildungsbereich' : 'Sector') : esc(t.kammer)}</dt><dd>${esc(bereich(d, lang))}</dd></div>
             <div><dt>${esc(t.dauer)}</dt><dd>${esc(d.dauer)}</dd></div>
             <div><dt>${esc(t.grundlage)}</dt><dd>${esc(d.verordnung)}</dd></div>
         </dl>
@@ -400,7 +411,7 @@ function uebersicht(lang) {
     <ul class="bb-karten">${berufe.map((b) => `
         <li><a class="bb-karte" href="${pre}${pfad}${b.id}/">
             <span class="bb-karte-t">${esc(b[lang].kurz)}</span>
-            <span class="bb-karte-m">${esc(b[lang].kammer)} · ${esc(b[lang].dauer)} · ${esc(t.wochenZahl(b.de.wochen.length))}</span>
+            <span class="bb-karte-m">${esc(bereich(b[lang], lang))} · ${esc(b[lang].dauer)} · ${esc(t.wochenZahl(b.de.wochen.length))}</span>
         </a></li>`).join('')}
     </ul>
 
@@ -420,10 +431,11 @@ function uebersicht(lang) {
 
 // ── Schreiben / Pruefen (wie rechte-seiten.mjs) ─────────────────────────────
 const abweichungen = [];
-const ohneStempel = (s) => s.replace(/\?v=[0-9a-f]{6,}/g, '');
+// Vor dem Stempeln trägt die Schrift ?v=0, danach den Inhalts-Hash.
+const ohneStempel = (s) => s.replace(/\?v=(?:[0-9a-f]{6,}|0)(?=["'])/g, '');
 function setzeSeite(rel, inhalt) {
   const datei = path.join(ROOT, rel);
-  if (fs.existsSync(datei) && ohneStempel(fs.readFileSync(datei, 'utf8').split('\r\n').join('\n')) === inhalt) return;
+  if (fs.existsSync(datei) && ohneStempel(fs.readFileSync(datei, 'utf8').split('\r\n').join('\n')) === ohneStempel(inhalt)) return;
   if (CHECK) { abweichungen.push(rel); return; }
   fs.mkdirSync(path.dirname(datei), { recursive: true });
   fs.writeFileSync(datei, inhalt);

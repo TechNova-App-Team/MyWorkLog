@@ -96,6 +96,7 @@
     }
     </script>
 
+    <link rel="stylesheet" href="/Assets/css/ausbilder-rahmenplan.css?v=1ac6eea0d8">
     <style>
         :root {
             --bg-deep: #030305;
@@ -2246,12 +2247,13 @@
          Wochen seiner Azubis. supabase-config.js OHNE ?v= (SWR-Datei);
          bh-b2b.js laedt die Supabase-Bibliothek nur bei vorhandener Sitzung. -->
     <script defer src="/config/supabase-config.js"></script>
-    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=47988e8e91"></script>
+    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=ef16b463a9"></script>
     <script defer src="/Assets/js/ausbilder-pdf.js?v=39a1016227"></script>
+    <script defer src="/Assets/js/ausbilder-rahmenplan.js?v=73b64b3b47"></script>
     <!-- Nur die Adresse der Demo (/ausbilder/?demo), geladen wird sie erst in
          demoStarten(). Im <template> fuehrt der Browser das Skript nicht aus,
          stamp-assets setzt aber den Inhalts-Hash. -->
-    <template id="abDemoSkript"><script src="/Assets/js/ausbilder-demo.js?v=430583297e"></script></template>
+    <template id="abDemoSkript"><script src="/Assets/js/ausbilder-demo.js?v=b35f5b29a8"></script></template>
 
     <script>
     (function () {
@@ -3886,7 +3888,10 @@
         // hatte keine Antwort an EINER Stelle. Jetzt ist die Liste links die
         // Antwort, rechts steht die gewaehlte Woche, und die Azubi-Karten sind
         // eine zweite Sicht darauf, die hierher fuehrt statt selbst zu pruefen.
-        var ansicht = 'pruefen';                       // 'pruefen' | 'azubis' | 'team' | 'paesse'
+        var ansicht = 'pruefen';
+        // Der Reiter braucht die Tabelle b2b_ausbildungsstand (supabase/migrations-ausbilder/). Bis sie
+        // eingespielt ist, bleibt er weg statt „noch nicht freigeschaltet“ zu melden (22.12.2026).
+        var standFrei = false;
         var filter = { status: 'offen', azubi: '', q: '' };
         var aktivId = null;
         var auswahl = {};                              // bid → true (Sammel-Abzeichnen)
@@ -3922,15 +3927,17 @@
 
         // Nur die WERTE des Inhalts durchsuchen — die Schluessel (monday,
         // dailyActivities …) wuerden sonst jede Suche nach "mon" treffen.
-        function suchText(b) {
-            if (b.__such !== undefined) return b.__such;
+        function wochenText(b) {
             var teile = [];
             (function lauf(v) {
                 if (v == null) return;
                 if (typeof v === 'string') { teile.push(v); return; }
                 if (typeof v === 'object') Object.keys(v).forEach(function (k) { lauf(v[k]); });
             })(b.inhalt);
-            b.__such = teile.join(' ').toLowerCase();
+            return teile.join(' ');
+        }
+        function suchText(b) {
+            if (b.__such === undefined) b.__such = wochenText(b).toLowerCase();
             return b.__such;
         }
 
@@ -4172,6 +4179,7 @@
             return '<div class="abk-reiterleiste" role="tablist" aria-label="' + abL('Bereiche', 'Sections') + '">' +
                 r('pruefen', 'Prüfen', 'Review', g.offen) +
                 r('azubis', 'Azubis', 'Apprentices', n) +
+                (standFrei ? r('stand', 'Ausbildungsstand', 'Training progress') : '') +
                 r('team', 'Team', 'Team', kontoTeam.length) +
                 r('paesse', 'Pässe', 'Passes', lizenzenVerlassen().length) +
                 '</div>';
@@ -4195,6 +4203,13 @@
                     '</section>';
             } else if (ansicht === 'azubis') {
                 box.innerHTML = '<div class="abk-azubis">' + kontoDaten.azubis.map(azubiKarte).join('') + '</div>';
+            } else if (ansicht === 'stand') {
+                box.innerHTML = '<div class="ab-plan" translate="no"></div>';
+                if (window.AusbilderRahmenplan) {
+                    window.AusbilderRahmenplan(box.firstElementChild, kontoDaten, { abL, esc, fmtDate, suchText, wochenText, standVon, demo: demoErlaubt() });
+                } else {
+                    box.textContent = abL('Rahmenplan nicht geladen. Bitte neu laden.', 'Training plan unavailable. Please reload.');
+                }
             } else if (ansicht === 'team') {
                 box.innerHTML = teamPanelHTML(teamFehler);
                 teamFehler = '';
@@ -5478,8 +5493,14 @@
                 BHB2B.meldungen ? BHB2B.meldungen().catch(function () { return []; }) : [],
                 BHB2B.team ? BHB2B.team().catch(function () { return []; }) : [],
                 BHB2B.erinnerungenBetrieb ? BHB2B.erinnerungenBetrieb().catch(function () { return {}; }) : {},
-                BHB2B.lizenzen ? lizenzenLaden() : null
+                BHB2B.lizenzen ? lizenzenLaden() : null,
+                BHB2B.ausbildungsstand && kontoDaten.azubis.length
+                    ? BHB2B.ausbildungsstand(kontoDaten.betriebId, kontoDaten.azubis[0].userId, null, null, true).then(function () { return true; },
+                        function (e) { return !!e && ['42P01', 'PGRST205'].indexOf(e.code) < 0; })
+                    : false
             ]);
+            standFrei = !!zusatz[4];
+            if (!standFrei && ansicht === 'stand') ansicht = 'pruefen';
             kontoMeldungen = zusatz[0] || [];
             kontoTeam = zusatz[1] || [];
             kontoErinnerungen = zusatz[2] || {};
@@ -5818,6 +5839,7 @@
                 s.onload = async function () {
                     window.MWLAusbilderDemo(BHB2B);
                     if (new URLSearchParams(location.search).get('demo') === 'paesse') ansicht = 'paesse';
+                    if (new URLSearchParams(location.search).get('demo') === 'stand') ansicht = 'stand';
                     await bootKonto();
                     fertig();
                 };
