@@ -420,21 +420,16 @@
         document.head.appendChild(style);
     }
 
-    function _vpGetHolidaySet(year) {
-        try {
-            const list = [].concat(
-                (typeof getGermanHolidays === 'function') ? getGermanHolidays(year - 1) : [],
-                (typeof getGermanHolidays === 'function') ? getGermanHolidays(year) : [],
-                (typeof getGermanHolidays === 'function') ? getGermanHolidays(year + 1) : []
-            );
-            return new Set(list.map(h => h.date));
-        } catch (e) { return new Set(); }
+    function _vpFeiertage(jahr) {
+        return new Map(getGermanHolidays(jahr).map(h => [h.date, h.name]));
     }
 
     function _vpCollectDates() {
         const s = _vacPickerState;
-        if (!s) return [];
-        const holidays = s.skipHolidays ? _vpGetHolidaySet(s.viewYear) : new Set();
+        if (!s) return { dates: [], feiertage: new Map() };
+        const kalender = new Map();
+        const feiertage = new Map();
+        const belegt = new Set(data.entries.map(e => e.date));
         const out = new Set();
 
         const pushIfOk = (iso) => {
@@ -442,7 +437,15 @@
             const dow = d.getDay();
             const isWE = (dow === 0 || dow === 6);
             if (s.skipWeekends && isWE) return;
-            if (s.skipHolidays && holidays.has(iso)) return;
+            if (s.feiertageBuchen) {
+                const jahr = d.getFullYear();
+                if (!kalender.has(jahr)) kalender.set(jahr, _vpFeiertage(jahr));
+                const name = kalender.get(jahr).get(iso);
+                if (name) {
+                    if (!belegt.has(iso)) feiertage.set(iso, name);
+                    return;
+                }
+            }
             out.add(iso);
         };
 
@@ -461,7 +464,7 @@
         } else {
             s.days.forEach(iso => pushIfOk(iso));
         }
-        return [...out].sort();
+        return { dates: [...out].sort(), feiertage };
     }
 
     function _vpRenderRanges() {
@@ -508,7 +511,7 @@
         const daysInMonth = new Date(y, m + 1, 0).getDate();
         const prevMonthDays = new Date(y, m, 0).getDate();
         const todayISO = toLocalISODate(new Date());
-        const holidays = _vpGetHolidaySet(y);
+        const holidays = _vpFeiertage(y);
 
         const cells = [];
         ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(d => cells.push(`<div class="vp-cal-dow">${d}</div>`));
@@ -549,8 +552,15 @@
         });
     }
 
+    function _vpAnzahl(tage, feiertage) {
+        const en = document.documentElement.lang === 'en';
+        const urlaub = en ? (tage === 1 ? 'vacation day' : 'vacation days') : (tage === 1 ? 'Urlaubstag' : 'Urlaubstage');
+        const frei = en ? (feiertage === 1 ? 'public holiday' : 'public holidays') : (feiertage === 1 ? 'Feiertag' : 'Feiertage');
+        return [tage || !feiertage ? tage + ' ' + urlaub : '', feiertage ? feiertage + ' ' + frei : ''].filter(Boolean).join(' + ');
+    }
+
     function _vpUpdateCount() {
-        const dates = _vpCollectDates();
+        const { dates, feiertage } = _vpCollectDates();
         const countEl = document.getElementById('vpCount');
         const btn = document.getElementById('vpCommit');
         if (countEl) {
@@ -564,15 +574,13 @@
                 totalHours += h;
             });
             const mode = getVacationMode();
-            const rangeStr = dates.length ? dates[0] + ' – ' + dates[dates.length-1] : 'Noch nichts ausgewählt';
-            if (mode === 'hours') {
-                const h = Math.round(totalHours * 10) / 10;
-                countEl.innerHTML = `<strong>${h}h</strong> werden gebucht <div class="vp-count-sub">${dates.length} Tag${dates.length === 1 ? '' : 'e'} · ${rangeStr}</div>`;
-            } else {
-                countEl.innerHTML = `<strong>${dates.length}</strong> Tag${dates.length === 1 ? '' : 'e'} werden gebucht <div class="vp-count-sub">${rangeStr}</div>`;
-            }
+            const alle = dates.concat([...feiertage.keys()]).sort();
+            const en = document.documentElement.lang === 'en';
+            const rangeStr = alle.length ? alle[0] + ' – ' + alle[alle.length-1] : (en ? 'No days to book' : 'Keine Tage zu buchen');
+            const stunden = mode === 'hours' && dates.length ? (Math.round(totalHours * 10) / 10) + (en ? ' h vacation · ' : ' h Urlaub · ') : '';
+            countEl.innerHTML = `<strong>${_vpAnzahl(dates.length, feiertage.size)}</strong><div class="vp-count-sub">${stunden}${rangeStr}</div>`;
         }
-        if (btn) btn.disabled = dates.length === 0;
+        if (btn) btn.disabled = dates.length + feiertage.size === 0;
     }
 
     function _vpSwitchMode(mode) {
@@ -595,7 +603,7 @@
             ranges: [{ start: seedDate, end: '' }],
             days: new Set(),
             skipWeekends: true,
-            skipHolidays: true,
+            feiertageBuchen: true,
             type: typeArg || 'vacation',
             viewYear: today.getFullYear(),
             viewMonth: today.getMonth()
@@ -640,16 +648,16 @@
                             <span>Wochenenden überspringen <span class="vp-opt-sub">(Sa &amp; So nie als Urlaub buchen)</span></span>
                         </label>
                         <label class="vp-opt">
-                            <input type="checkbox" id="vpSkipHol" checked>
+                            <input type="checkbox" id="vpFeiertage" checked>
                             <span class="vp-opt-mark"></span>
-                            <span>Feiertage überspringen <span class="vp-opt-sub">(gesetzliche Feiertage werden nicht doppelt gezählt)</span></span>
+                            <span>${document.documentElement.lang === 'en' ? 'Record public holidays separately' : 'Feiertage separat eintragen'} <span class="vp-opt-sub">${document.documentElement.lang === 'en' ? '(no vacation deducted)' : '(ohne Urlaubsabzug)'}</span></span>
                         </label>
                     </div>
                 </div>
                 <div class="vp-foot">
                     <div class="vp-count" id="vpCount"><strong>0</strong> Tage werden gebucht<div class="vp-count-sub">Noch nichts ausgewählt</div></div>
                     <button class="vp-btn vp-btn-ghost" id="vpCancel">Abbrechen</button>
-                    <button class="vp-btn vp-btn-primary" id="vpCommit" disabled>Urlaub buchen</button>
+                    <button class="vp-btn vp-btn-primary" id="vpCommit" disabled>${document.documentElement.lang === 'en' ? 'Book days' : 'Tage buchen'}</button>
                 </div>
             </div>
         `;
@@ -691,8 +699,8 @@
             _vacPickerState.skipWeekends = e.target.checked;
             _vpUpdateCount();
         });
-        document.getElementById('vpSkipHol').addEventListener('change', (e) => {
-            _vacPickerState.skipHolidays = e.target.checked;
+        document.getElementById('vpFeiertage').addEventListener('change', (e) => {
+            _vacPickerState.feiertageBuchen = e.target.checked;
             _vpUpdateCount();
         });
 
@@ -706,8 +714,8 @@
     }
 
     function _vpCommit(closeFn) {
-        const dates = _vpCollectDates();
-        if (dates.length === 0) return;
+        const { dates, feiertage } = _vpCollectDates();
+        if (dates.length + feiertage.size === 0) return;
         const s = _vacPickerState;
         const dateSet = new Set(dates);
 
@@ -715,30 +723,29 @@
         const conflicts = data.entries.filter(e => dateSet.has(e.date) && e.type !== s.type);
 
         const doCommit = () => {
-            // Auto-Feiertage im Bereich entfernen (vermeidet doppelte Zählung)
-            data.entries = data.entries.filter(e => !(dateSet.has(e.date) && e.type === 'holiday' && !e.isPeriod));
-            // Konflikt-Einträge entfernen
-            data.entries = data.entries.filter(e => !(dateSet.has(e.date) && e.type !== s.type));
-            // Bestehende vacation-Einträge auf gleichen Tagen entfernen (de-duplizieren)
-            data.entries = data.entries.filter(e => !(dateSet.has(e.date) && e.type === s.type));
+            data.entries = data.entries.filter(e => !dateSet.has(e.date));
 
-            const wd = [1,2,3,4,5].map(i => data.settings.hours[i] || 0).filter(h => h > 0);
-            const avgWorkHours = wd.length ? (wd.reduce((a,b)=>a+b,0) / wd.length) : 8;
+            const avgWorkHours = getVacationRefHours();
 
             const infoForType = (t) => (t === 'vacation' ? 'Urlaubstag' : (t === 'sick' ? 'Krankmeldung' : (t === 'holiday' ? 'Feiertag' : t)));
-            dates.forEach(iso => {
+            // Während der Rückfrage können weitere Einträge hinzugekommen sein.
+            const belegt = new Set(data.entries.map(e => e.date));
+            for (const iso of feiertage.keys()) if (belegt.has(iso)) feiertage.delete(iso);
+            dates.concat([...feiertage.keys()]).forEach(iso => {
                 const d = new Date(iso + 'T00:00:00');
                 const dow = d.getDay();
-                let expected = data.settings.hours[dow] || 0;
-                if (expected <= 0) expected = avgWorkHours;
+                const name = feiertage.get(iso);
+                const type = name ? 'holiday' : s.type;
+                let expected = typeof getJobHours === 'function' ? getJobHours('primary', dow) : (data.settings.hours[dow] || 0);
+                if (!name && expected <= 0) expected = avgWorkHours;
                 data.entries.push({
                     id: Date.now() + Math.random(),
                     date: iso,
-                    type: s.type,
+                    type,
                     worked: expected,
                     expected: expected,
                     diff: 0,
-                    info: infoForType(s.type),
+                    info: name ? 'Feiertag | ' + name : infoForType(type),
                     isPeriod: false,
                     breakMins: 0,
                     shiftStart: '',
@@ -756,7 +763,7 @@
             try { updateUI(); } catch (e) {}
             try { renderLists && renderLists(); } catch (e) {}
             if (typeof closeFn === 'function') closeFn();
-            showCustomMessage('✅ Erfolg', `${dates.length} Tage als Urlaub gebucht.`, 'success');
+            showCustomMessage(document.documentElement.lang === 'en' ? 'Days booked' : 'Tage gebucht', _vpAnzahl(dates.length, feiertage.size), 'success');
         };
 
         if (conflicts.length > 0) {
@@ -842,4 +849,3 @@
 
         return holidays.filter((h, i, a) => a.findIndex(h2 => h2.date === h.date) === i);
     }
-    

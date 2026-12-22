@@ -682,7 +682,8 @@ function reportCalendarYear(r) {
 function renderCalendarHeatmap() {
     const grid = document.getElementById('calendarGrid');
     if (!grid) return;
-    const nowYear = new Date().getFullYear();
+    const now = new Date();
+    const nowYear = isoWeekYear(now);
 
     // Standard ist das laufende Jahr. Liegt darin nichts, aber in einem früheren,
     // wird das jüngste Jahr mit Berichten gezeigt — die Überschrift nennt es.
@@ -716,7 +717,7 @@ function renderCalendarHeatmap() {
     const MONTHS = L('Januar Februar März April Mai Juni Juli August September Oktober November Dezember',
         'January February March April May June July August September October November December').split(' ');
     const totalWeeks = isoWeeksInYear(year);
-    const currentWeek = year === nowYear ? getWeekNumber(new Date()) : (year < nowYear ? totalWeeks + 1 : 0);
+    const currentWeek = year === nowYear ? getWeekNumber(now) : (year < nowYear ? totalWeeks + 1 : 0);
 
     // Jede Woche gehört zu dem Monat, in dem ihr Donnerstag liegt (ISO-Regel).
     // isoWeekMonday() (bh-bericht.js) liefert UTC-Mitternacht, also wird hier auch

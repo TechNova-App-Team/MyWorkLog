@@ -51,7 +51,7 @@
         {"@type":"Question","name":"Erf\u00fcllt die \u00dcbersicht die Pr\u00fcfpflicht nach \u00a714 BBiG?","acceptedAnswer":{"@type":"Answer","text":"Sie unterst\u00fctzt sie. Ausbildungsnachweise sind mindestens einmal im Monat zu pr\u00fcfen; die \u00dcbersicht weist auf die \u00e4lteste unbearbeitete Woche hin, sobald sie \u00fcber einen Monat alt ist. Jede Entscheidung bleibt mit Name und Zeitpunkt im Pr\u00fcfverlauf stehen."}},
         {"@type":"Question","name":"K\u00f6nnen zwei Ausbilder denselben Betrieb betreuen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ein Ausbilder erzeugt daf\u00fcr einen befristeten Vertretungscode. Wer ihn einl\u00f6st, sieht dieselben Wochen und kann dieselben Entscheidungen treffen. Jede Entscheidung bleibt unter dem Namen der Person stehen, die sie getroffen hat \u2014 auch die einer Urlaubsvertretung."}},
         {"@type":"Question","name":"Was passiert, wenn ein Azubi eine bereits abgezeichnete Woche \u00e4ndert?","acceptedAnswer":{"@type":"Answer","text":"Die Woche wird wieder als offen gef\u00fchrt und als nach der Freigabe ge\u00e4ndert gekennzeichnet. Die alte Unterschrift wandert nicht in das PDF, und der Ausbilder entscheidet erneut."}},
-        {"@type":"Question","name":"Kostet die Ausbilder-\u00dcbersicht etwas?","acceptedAnswer":{"@type":"Answer","text":"Nein. MyWorkLog ist kostenlos und werbefrei, das gilt auch f\u00fcr den Zugang der Ausbildungsbetriebe. Es gibt keine Lizenz je Azubi und keinen Vertrag."}}
+        {"@type":"Question","name":"Kostet die Ausbilder-\u00dcbersicht etwas?","acceptedAnswer":{"@type":"Answer","text":"Nein. Das Berichtsheft und die Ausbilder-Übersicht bleiben kostenlos. Für zusätzliche Funktionen können Betriebe einmalig pro Azubi einen Ausbildungs-Pass kaufen."}}
       ]
     }
     </script>
@@ -2094,9 +2094,19 @@
                 <p class="ab-way-note">Was keiner der Wege leisten kann: bestätigen, dass eine bestimmte Person Ausbilder ist — dafür gibt es keine Stelle, die man fragen könnte. Deshalb trägt jede Freigabe die Adresse dessen, der abgezeichnet hat, und wie der Betrieb zu diesem Zeitpunkt bestätigt war.</p>
             </section>
 
+            <section class="ab-way" id="abPass">
+                <h2 class="ab-way-t">Ihre Azubis mit dem Ausbildungs-Pass ausstatten</h2>
+                <p class="ab-way-s">Das Berichtsheft und die Freigabe bleiben kostenlos. Mit dem Ausbildungs-Pass können Ihre Azubis mehrere Wochen auf einmal schreiben und vor der Abgabe prüfen, welche Inhalte des Rahmenplans noch fehlen.</p>
+                <p class="ab-way-s">Wählen Sie unter „Pässe“ einen oder mehrere verbundene Azubis und die Laufzeit aus. Sie zahlen einmal pro Azubi und erhalten die Rechnung auf Ihre Firma per E-Mail. Die Laufzeit beginnt mit dem Kauf. Sie können einen Pass jederzeit entziehen und die Restlaufzeit auf einen anderen Azubi übertragen.</p>
+                <div class="abi-start">
+                    <a class="abi-demo" href="/ausbilder/?demo=paesse">Passkauf in der Demo ausprobieren</a>
+                </div>
+                <p class="ab-way-note">Die Demo läuft ohne Anmeldung und ohne Zahlung.</p>
+            </section>
+
             <section class="ab-way abi-nutzen">
                 <h2 class="ab-way-t">Was der Betrieb davon hat</h2>
-                <p class="ab-way-s">Kein Papier, das eingesammelt und abgeheftet wird. Eine Übersicht statt einer Mail je Azubi und Woche, und die Monatsfrist nach §14 BBiG meldet sich von selbst. Keine Kosten, keine Tarife, kein Vertrag — und die Daten der Azubis liegen weiter bei den Azubis, nicht auf einem Server des Betriebs.</p>
+                <p class="ab-way-s">Kein Papier, das eingesammelt und abgeheftet wird. Eine Übersicht statt einer Mail je Azubi und Woche, und die Monatsfrist nach §14 BBiG meldet sich von selbst. Die Ausbilder-Übersicht ist kostenlos und die Daten der Azubis liegen weiter bei den Azubis, nicht auf einem Server des Betriebs.</p>
                 <p class="ab-way-s"><span>Das Digitale Berichtsheft der IHK endet zum 31. Dezember 2026. Wer dort Azubis betreut, findet auf der Seite</span> <a class="ab-inl" href="/ihk-berichtsheft/">IHK-Berichtsheft endet 2026</a> <span>Frist, Exportweg und wie der Export hier weitergeführt wird.</span></p>
                 <!-- Dieselben zwei Knoepfe wie oben. Weil sie NACH den gleichlautenden oben
                      stehen, bekommen nur sie die i18n-Dublettennummer (_2); die Schluessel oben
@@ -5807,6 +5817,7 @@
                 s.src = vorlage ? vorlage.content.querySelector('script').getAttribute('src') : '/Assets/js/ausbilder-demo.js';
                 s.onload = async function () {
                     window.MWLAusbilderDemo(BHB2B);
+                    if (new URLSearchParams(location.search).get('demo') === 'paesse') ansicht = 'paesse';
                     await bootKonto();
                     fertig();
                 };

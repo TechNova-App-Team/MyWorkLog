@@ -105,5 +105,28 @@ ok('bh-b2b exportiert kuerzelSetzen', /kuerzelSetzen: bhb2bKuerzelSetzen/.test(B
 ok('Seite speichert ueber BHB2B, nicht mehr in localStorage',
    SEITE.includes('BHB2B.kuerzelSetzen(') && !SEITE.includes('mwl_ab_kuerzel_'));
 
+for (const [link, ziel] of [['#abPass a', 'paesse'], ['#abIntro .abi-demo', 'pruefen']]) {
+    const { window: seite } = new JSDOM(SEITE, {
+        url: 'https://test.invalid/ausbilder/', runScripts: 'outside-only', pretendToBeVisual: true
+    });
+    const doc = seite.document;
+    seite.history.replaceState(null, '', doc.querySelector(link).href);
+    seite.BHB2B = {};
+    // Nur das lokale Demo-Skript laden, damit der echte Einstieg ohne Netz läuft.
+    const geladen = new Promise(resolve => {
+        doc.head.appendChild = skript => {
+            delete doc.head.appendChild;
+            ok('Demo lädt das lokale Skript', skript.src.includes('/Assets/js/ausbilder-demo.js'));
+            seite.eval(DEMO);
+            resolve(skript.onload());
+        };
+    });
+    seite.eval([...doc.scripts].find(s => s.textContent.includes('function demoStarten()')).textContent);
+    await geladen;
+    ok(link + ' öffnet ' + ziel, doc.querySelector('.abk-reiter.is-an')?.dataset.ansicht === ziel);
+    if (ziel === 'paesse') ok('Azubis sind auswählbar', !!doc.querySelector('#abpBox .abp-wahl input:enabled'));
+    seite.close();
+}
+
 console.log('\nausbilder-demo: ' + pass + ' ok, ' + fail + ' fehlgeschlagen');
 process.exit(fail ? 1 : 0);
