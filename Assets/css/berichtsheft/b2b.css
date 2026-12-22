@@ -112,7 +112,7 @@
     align-items: center;
     gap: 5px;
     padding: 3px 9px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -403,7 +403,7 @@
 #bhPushKarte .erp-ic { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; color: var(--text-muted); }
 #bhPushKarte .erp-text { min-width: 0; flex: 1 1 auto; }
 #bhPushKarte .erp-titel { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 0.92rem; font-weight: 600; color: var(--text-main); }
-#bhPushKarte .erp-marke { font-size: 0.72rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: var(--success); border: 1px solid rgba(var(--success-rgb), 0.35); }
+#bhPushKarte .erp-marke { font-size: 0.72rem; font-weight: 600; padding: 1px 8px; border-radius: var(--pille, 999px); color: var(--success); border: 1px solid rgba(var(--success-rgb), 0.35); }
 #bhPushKarte .erp-unter { margin: 3px 0 0; font-size: 0.84rem; line-height: 1.5; color: var(--text-secondary); }
 #bhPushKarte .erp-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-left: 32px; }
 #bhPushKarte .erp-zeit { display: flex; gap: 6px; }

@@ -45,7 +45,7 @@
 .ais-kont-balken {
     position: relative;
     height: 8px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     background: var(--border-light);
     overflow: hidden;
 }

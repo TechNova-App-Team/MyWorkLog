@@ -352,7 +352,7 @@
     min-width: 44px;
     min-height: 34px;
     padding: 0 12px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     border: 1px solid var(--ais-rand);
     background: transparent;
     color: var(--text-secondary);

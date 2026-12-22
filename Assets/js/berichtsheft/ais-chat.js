@@ -1120,7 +1120,9 @@ function vorschlaegeFuer(k, kw, lp, en) {
 
 function leerHTML() {
     const k = studioDa() ? AIStudio.konfig() : { bereit: false };
-    const titel = k.bereit
+    // Eigene Begruessung aus "Gestalten" (bh-gestaltung.js), sonst die Frage der Seite.
+    const eigen = window.BHGestaltung ? BHGestaltung.wert('gruss').trim() : '';
+    const titel = eigen ? eigen : k.bereit
         ? Lx('Was hast du diese Woche gemacht?', 'What did you do this week?')
         : Lx('Erzähl kurz, was du lernst.', 'Tell me briefly what you are training as.');
     const text = k.bereit
@@ -1149,6 +1151,8 @@ function leerHTML() {
         '<button type="button" class="aic-beispiele" aria-expanded="false" aria-controls="aicBeispiele" onclick="this.setAttribute(\'aria-expanded\', this.getAttribute(\'aria-expanded\') !== \'true\')">' +
         '<svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>' + esc(Lx('Beispiele', 'Examples')) + '</button>' +
         (lernDa() ? '<button type="button" id="aicStilKurz" onclick="AISChat.gelernt()" aria-haspopup="dialog"></button>' : '') +
+        '<button type="button" class="aic-gest-kurz" onclick="BHGestalten.auf(\'assistent\')" aria-haspopup="dialog">' +
+        '<svg class="icon" aria-hidden="true"><use href="#i-brush"/></svg>' + esc(Lx('Gestalten', 'Customize')) + '</button>' +
         '<div class="aic-vorschlaege" id="aicBeispiele">' + vorschlaege.map(v =>
             '<button type="button" class="aic-vorschlag" data-text="' + esc(v) + '" onclick="AISChat.vorschlag(this)">' + esc(v) + '</button>').join('') +
         '</div></div>' + vwHinweis + '</div>';
@@ -2479,14 +2483,16 @@ function feldGroesse() {
     f.style.height = Math.min(f.scrollHeight, 200) + 'px';
 }
 
-function oeffnen(chatId) {
+// leise: "Gestalten" zeigt den Chat nur als Vorschau. Das ist kein Schritt im Trichter und nimmt
+// dem Blatt mit den Reglern nicht den Fokus weg.
+function oeffnen(chatId, leise) {
     laden();
     if (chatId && chatId !== gespraech.id && !chatOeffnen(chatId)) return;
     const v = $('aicView');
     if (!v || !studioDa()) return;
     offen = true;
     v.hidden = false;
-    if (typeof bhMess === 'function') bhMess('assistent_offen', { laufend: gespraech.nachrichten.length > 0 && !gespraech.erledigt });
+    if (!leise && typeof bhMess === 'function') bhMess('assistent_offen', { laufend: gespraech.nachrichten.length > 0 && !gespraech.erledigt });
     // Die Seite kann tagelang offen stehen — deshalb hier pruefen, nicht nur beim Laden.
     if (!chatId && istAbgelaufen(gespraech, new Date())) wochenwechsel();
     if (!beschaeftigt && gespraech.montag) AIStudio.konfigSetzen({ kw: wochenDaten(gespraech.montag).kw });
@@ -2500,7 +2506,7 @@ function oeffnen(chatId) {
     tastaturVerkleinert(true);
     // Am Handy nicht von selbst fokussieren: die Tastatur deckte sonst beim Oeffnen
     // die halbe Woche ab (gemessen im Emulator, 384 x 783: 505 px blieben).
-    if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches))
+    if (!leise && !(window.matchMedia && matchMedia('(pointer: coarse)').matches))
         setTimeout(() => { const f = $('aicText'); if (f) f.focus(); }, 60);
 }
 // Android-Chrome legt die Tastatur standardmaessig UEBER die Seite (resizes-visual):
@@ -2521,12 +2527,12 @@ function tastaturVerkleinert(an) {
         viewportVorher = null;
     }
 }
-function schliessen() {
+function schliessen(leise) {
     const v = $('aicView');
     if (!v) return;
     // Zu ohne Uebernahme = Abbruch im Trichter; mit Entwurf = er war schon nah dran.
     // Zustand im Namen (der Analytics-Proxy wertet nur 'aktion' aus)
-    if (offen && typeof bhMess === 'function') bhMess(gespraech.erledigt ? 'assistent_zu_uebernommen'
+    if (offen && leise !== true && typeof bhMess === 'function') bhMess(gespraech.erledigt ? 'assistent_zu_uebernommen'
         : entwurfHatInhalt(gespraech.entwurf) ? 'assistent_zu_mit_entwurf'
         : gespraech.nachrichten.length ? 'assistent_zu_ohne_entwurf' : 'assistent_zu_ungenutzt');
     offen = false;
@@ -3019,6 +3025,9 @@ function init() {
         // [data-modell-auf]: Knoepfe, die das Menue OEFFNEN (Ankuendigung). Ohne die Ausnahme schloss
         // derselbe Klick das Menue sofort wieder — der Knopf tat scheinbar nichts (gemeldet 16.10.2026).
         if (m && !m.hidden && !e.target.closest('#aicModellMenue, #aicModell, [data-modell-auf]')) modellMenue(false);
+    });
+    document.addEventListener('bhgestaltung', (e) => {
+        if (offen && e.detail.includes('gruss') && $('aicView').classList.contains('is-leer')) zeichnen();
     });
     const f = $('aicText');
     if (f) {

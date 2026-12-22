@@ -72,7 +72,9 @@ gruppe('Ladereihenfolge');
 const reihe = [...HTML.matchAll(/<script src="\/Assets\/js\/berichtsheft\/([\w.-]+\.js)/g)].map((m) => m[1]);
 const pos = (d) => reihe.indexOf(d);
 ok(reihe.length >= 15, `alle Skripte sind eingebunden (${reihe.length})`, reihe.join(', '));
-ok(pos('bh-basis.js') === reihe.findIndex((d) => d.startsWith('bh-')),
+// bh-gestaltung.js laeuft absichtlich frueher (im <head>, damit die Seite nicht erst im
+// Standard-Aussehen aufblitzt) und braucht deshalb nichts aus bh-basis.js.
+ok(pos('bh-basis.js') === reihe.findIndex((d) => d.startsWith('bh-') && d !== 'bh-gestaltung.js'),
     'bh-basis.js steht vor allen anderen bh-Dateien (haelt den Zustand)');
 for (const m of ['ais-berufe.js', 'ais-sprache.js', 'ais-cloud.js']) {
     ok(pos(m) > -1 && pos(m) < pos('ais-studio.js'), `${m} laedt vor ais-studio.js`);
@@ -135,8 +137,9 @@ let alleCss = '';
 for (const d of css) alleCss += readFileSync(new URL('Assets/css/berichtsheft/' + d, WURZEL), 'utf8');
 const benutzt = new Set([...alleCss.matchAll(/var\(\s*(--[\w-]+)\s*(?:[,)])/g)].map((m) => m[1]));
 const definiert = new Set([...alleCss.matchAll(/^\s*(--[\w-]+)\s*:/gm)].map((m) => m[1]));
-// Diese drei setzt der Theme-Sync am Seitenende zur Laufzeit auf documentElement.
-const zurLaufzeit = new Set(['--primary', '--primary-rgb', '--primary-dim']);
+// Die ersten drei setzt der Theme-Sync am Seitenende zur Laufzeit auf documentElement,
+// die letzten zwei bh-gestaltung-ui.js (Zoom neben dem Blatt, Farbe je Farbknopf).
+const zurLaufzeit = new Set(['--primary', '--primary-rgb', '--primary-dim', '--g-zoom', '--f']);
 const undefiniert = [...benutzt].filter((t) => !definiert.has(t) && !zurLaufzeit.has(t));
 ok(undefiniert.length === 0,
     `alle ${benutzt.size} benutzten Tokens sind definiert`,

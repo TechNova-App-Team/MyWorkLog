@@ -15,7 +15,7 @@ Lokal zuerst · offline nutzbar · ohne Konto · kostenlos · quelloffen
 <br>
 
 [![Live](https://img.shields.io/badge/myworklog.de-online-a855f7?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0a12)](https://myworklog.de/)
-[![Version](https://img.shields.io/badge/version-10.2.0-7c3aed?style=for-the-badge&logo=git&logoColor=white&labelColor=0a0a12)](#versionierung)
+[![Version](https://img.shields.io/badge/version-10.2.1-7c3aed?style=for-the-badge&logo=git&logoColor=white&labelColor=0a0a12)](#versionierung)
 [![PWA](https://img.shields.io/badge/PWA-installierbar-10b981?style=for-the-badge&logo=pwa&logoColor=white&labelColor=0a0a12)](https://myworklog.de/)
 [![License](https://img.shields.io/badge/Lizenz-MIT-eab308?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=0a0a12)](Rechtliches/LICENSE.md)
 
@@ -245,15 +245,15 @@ Eine Version je Änderung, Schema `X.Y.Z` mit Überlauf bei `Z = 19` und `Y = 9`
 <!-- Der Block bis changelog:end wird beim Version-Bump von tools/stamp-assets.js neu geschrieben — nicht von Hand pflegen. -->
 <!-- changelog:start -->
 
-Aktuelle Version: **v10.2.0** · 2026-12-20
+Aktuelle Version: **v10.2.1** · 2026-12-22
 
 | Version | Datum | Was ist anders |
 |---|---|---|
-| **10.2.0** | 2026-12-20 | Die Startseite führt ins Berichtsheft, das Dashboard zeigt den Heftstand |
+| **10.2.1** | 2026-12-22 | Berichtsheft und Assistent lassen sich jetzt selbst gestalten |
+| 10.2.0 | 2026-12-20 | Die Startseite führt ins Berichtsheft, das Dashboard zeigt den Heftstand |
 | 10.1.0 | 2026-12-20 | Aufgaben für die nächsten sieben Tage planen und Unteraufgaben leichter abhaken |
 | 10.0.0 | 2026-12-20 | Die Datenschutzerklärung zeigt beim Lesen das aktuelle Kapitel an |
 | 9.9.19 | 2026-12-19 | Bis 4. Januar 2027 gibt es den Ausbildungs-Pass 20 % günstiger |
-| 9.9.18 | 2026-12-19 | Der Berichtsheft-Assistent ordnet Chats nach Kalenderwochen |
 
 <!-- changelog:end -->
 

@@ -247,7 +247,7 @@
     background: var(--bg-input);
     border: 1px solid var(--border-light);
     color: var(--text-secondary);
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     padding: 4px 11px;
     font-size: 0.7rem;
     font-weight: 500;
@@ -265,7 +265,7 @@
     background: rgba(239, 68, 68, 0.14);
     border: 1px solid rgba(239, 68, 68, 0.3);
     color: var(--danger);
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     padding: 4px 13px;
     font-size: 0.7rem;
     font-weight: 700;

@@ -29,7 +29,7 @@
 .bhs-beta {
     padding: 0 6px;
     border: 1px solid var(--border-light);
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     font-family: var(--font-main);
     font-size: 0.66rem;
     font-weight: 600;

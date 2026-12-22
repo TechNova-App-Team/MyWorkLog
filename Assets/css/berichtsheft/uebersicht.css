@@ -13,7 +13,7 @@
     align-items: center;
     gap: 7px;
     padding: 9px 18px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     font-size: 0.84rem;
     font-weight: 600;
     border: none;
@@ -60,7 +60,7 @@
     font-size: 0.82rem;
     font-weight: 500;
     cursor: pointer;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     transition: color 0.15s, background-color 0.15s;
     font-family: var(--font-main);
     display: inline-flex;
@@ -72,7 +72,7 @@
 .btn-icon {
     width: 34px;
     height: 34px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     background: transparent;
     border: 1px solid transparent;
     color: var(--text-muted);
@@ -225,7 +225,7 @@
 }
 .hf-now-kw {
     padding: 4px 11px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     border: 1px solid var(--border-light);
     background: var(--bg-input);
     color: var(--text-main);
@@ -264,7 +264,7 @@
     padding: 0 22px 0 18px;
     height: 50px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     background: var(--ink);
     color: var(--on-ink);
     font-family: var(--font-main);
@@ -286,7 +286,7 @@
     gap: 7px;
     padding: 8px 14px;
     border: 1px solid var(--border-light);
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     background: var(--bg-input);
     color: var(--text-main);
     font-family: var(--font-main);
@@ -415,7 +415,7 @@
     align-items: baseline;
     gap: 10px;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgba(21, 19, 29, 0.2);
+    border-bottom: 1px solid rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.2);
     font-family: var(--font-vordruck);
     font-stretch: 112.5%;
     font-weight: 300;
@@ -454,13 +454,13 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
-.hf-blatt-tag p.is-leer { color: rgba(21, 19, 29, 0.3); font-style: italic; }
+.hf-blatt-tag p.is-leer { color: rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.3); font-style: italic; }
 .hf-blatt-tag p.is-status { color: var(--papier-tinte-2); }
 .hf-unterschrift { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 34px; }
 .hf-us {
     position: relative;
     padding-top: 6px;
-    border-top: 1px solid rgba(21, 19, 29, 0.42);
+    border-top: 1px solid rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.42);
     font-family: var(--font-vordruck);
     font-stretch: 112.5%;
     font-weight: 300;
@@ -574,7 +574,7 @@
     aspect-ratio: 1;
     min-width: 0;
     padding: 0;
-    border: 1px solid rgba(21, 19, 29, 0.16);
+    border: 1px solid rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.16);
     border-radius: 4px;
     background: transparent;
     color: var(--papier-tinte-2);
@@ -585,7 +585,7 @@
     cursor: pointer;
     transition: transform 0.15s var(--ease), background-color 0.15s var(--ease);
 }
-.hf-kfeld:hover { transform: translateY(-2px); background: rgba(21, 19, 29, 0.04); }
+.hf-kfeld:hover { transform: translateY(-2px); background: rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.04); }
 .hf-kfeld:focus-visible { outline: 2px solid var(--papier-tinte); outline-offset: 2px; }
 .hf-kfeld-nr { position: relative; z-index: 1; }
 
@@ -601,7 +601,7 @@
     opacity: 0.85;
 }
 /* fertig: Kuli-Haken quer ueber das Feld */
-.hf-kfeld.is-haken { color: rgba(21, 19, 29, 0.5); }
+.hf-kfeld.is-haken { color: rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.5); }
 /* Nummer in die Ecke, sonst laeuft der Haken mitten durch sie. */
 .hf-kfeld.is-haken .hf-kfeld-nr { position: absolute; top: 3px; left: 5px; font-size: 0.55rem; }
 .hf-k-haken {
@@ -616,7 +616,7 @@
     stroke-linejoin: round;
 }
 /* Entwurf: gestrichelter Bleistiftrahmen */
-.hf-kfeld.is-entwurf { border: 1.5px dashed rgba(21, 19, 29, 0.5); color: var(--papier-tinte); }
+.hf-kfeld.is-entwurf { border: 1.5px dashed rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.5); color: var(--papier-tinte); }
 /* fehlt: Rotstift-Kringel um die Nummer */
 .hf-kfeld.is-fehlt { border-color: transparent; color: var(--rotstift); font-weight: 500; }
 .hf-kfeld.is-fehlt::before {
@@ -913,7 +913,7 @@ body.hf-schau-offen { overflow: hidden; }   /* 🔴 nur body selbst: eine Regel 
     width: 44px;
     height: 44px;
     border: 1px solid var(--border-light);
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     background: var(--bg-input);
     color: var(--text-main);
     cursor: pointer;

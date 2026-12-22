@@ -90,7 +90,7 @@
 .ais-beruf-change {
     flex: 0 0 auto;
     padding: 6px 12px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     border: 1px solid var(--ais-rand);
     font-size: 0.76rem;
     font-weight: 500;
@@ -268,7 +268,7 @@
 .ais-bw-var-knopf {
     min-height: 36px;
     padding: 7px 12px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     border: 1px solid var(--ais-rand);
     background: var(--ais-flaeche);
     color: var(--text-main);

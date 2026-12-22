@@ -405,7 +405,7 @@ function renderNow() {
     box.innerHTML =
         `<div class="hf-now-kopf"><span class="hf-now-kw">${escapeHtml(L(`KW ${fokusKw}`, `CW ${fokusKw}`))}</span>` +
         `<span>${escapeHtml(hfZeitraumText(fokusMo))}</span></div>` +
-        `<h2 class="hf-now-titel">${titel}</h2>` +
+        `<h2 class="hf-now-titel">${titel.replace(/(KW|[Ww]eek) (?=\d)/g, '$1&nbsp;')}</h2>` +
         `<p class="hf-now-text">${escapeHtml(text)}</p>` + extra +
         `<div class="hf-now-aktionen${yinYang ? ' hf-yy' : ''}">${aktionen}</div>` + nach;
     const riesen = document.getElementById('hfRiesen');
@@ -826,6 +826,14 @@ function hfVorschau(r) {
     return vermerk;
 }
 
+// Mit einem Betrieb verbunden zeichnet der Ausbilder dort ab, der Freigabe-Link faellt dann weg.
+function bhImBetrieb() {
+    try {
+        const st = JSON.parse(localStorage.getItem('bh_b2b_status') || 'null');
+        return !!st && (st.rolle === 'ausbilder' || (st.rolle === 'azubi' && localStorage.getItem('bh_b2b_ok') === st.betriebId));
+    } catch (e) { return false; }
+}
+
 function renderReports() {
     const list = document.getElementById('reportList');
     const emptyState = document.getElementById('emptyState');
@@ -896,18 +904,7 @@ function renderReports() {
     }
     emptyState.style.display = 'none';
 
-    let isB2BMitglied = false;
-    try {
-        const cached = localStorage.getItem('bh_b2b_status');
-        if (cached) {
-            const st = JSON.parse(cached);
-            if (st.rolle === 'ausbilder') {
-                isB2BMitglied = true;
-            } else if (st.rolle === 'azubi') {
-                isB2BMitglied = (localStorage.getItem('bh_b2b_ok') === st.betriebId);
-            }
-        }
-    } catch(e) {}
+    const isB2BMitglied = bhImBetrieb();
 
     list.innerHTML = filtered.map((report) => {
         // Zustand wie auf echtem Papier: Rotstift (zurueckgegeben) > Stempel

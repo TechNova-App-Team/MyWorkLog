@@ -1,19 +1,54 @@
 // ═══ AIS LICHT MODULE ═══
 // Das Polarlicht hinter dem Schreibfeld des Assistenten (#aicLicht in #aicView).
 // Entwurf: Lokales/entwurf-chat/polarlicht.html, vom Nutzer gewaehlt am 19.12.2026
-// ("Polarlicht, aber moderner, sanfter, eleganter").
+// ("Polarlicht, aber moderner, sanfter, eleganter"), am 22.12.2026 kraeftiger gestellt.
+//
+// 🔴 Kraeftiger heisst: heller, klarere Strahlen, volle Aufloesung. Ein Versuch mit harten weissen
+// Kanten ("Klingen") kam am selben Tag nicht an: "sieht das fuer dich nach Polarlichtern aus?".
+// Die Faeden bleiben deshalb weich auslaufend und duenn, der Schleier darueber ist das Polarlicht.
 //
 // Bewusst ein eigenes Modul neben ais-chat.js: es liest den Chat nur von aussen
 // (Textfeld, Nachrichtenliste, hidden am Dialog) und schreibt nichts hinein.
 // Faellt WebGL aus, bleibt ein ruhiger CSS-Schein (.ohne-gl) stehen.
 //
-// Kosten: das Bild wird klein gerechnet (0,45 bzw. 0,6 der Flaeche, gedeckelt)
-// und per CSS hochgezogen; in Ruhe nur alle 33 ms. Bei geschlossenem Dialog
-// laeuft gar nichts.
+// Kosten: bis 22.12.2026 wurde in 0,45 der Flaeche gerechnet und hochgezogen, das machte alles
+// matschig. Damit die volle Aufloesung bezahlbar ist, rechnet der VERTEX-Shader, was nur von x
+// abhaengt (Lage und Helligkeit der vier Faeden, 8 fbm), auf SPALTEN Stuetzstellen; je Bildpunkt
+// bleiben 8 noise statt vorher 48. In Ruhe nur alle 33 ms, bei geschlossenem Dialog gar nicht.
 (function () {
     'use strict';
 
-    const VERT = 'attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }';
+    const SPALTEN = 240;
+    const RAUSCHEN = [
+        'float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
+        'float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);',
+        '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y); }',
+        'float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; } return v; }'
+    ];
+    const VERT = [
+        'precision highp float;',
+        'attribute vec2 aPos;',
+        'varying vec2 vUv; varying vec4 vLage, vHell;',
+        'uniform float uZeit, uEnergie, uAsp;',
+        'uniform vec2 uWelle, uImpuls;'
+    ].concat(RAUSCHEN, [
+        'void main(){',
+        '  vUv = aPos * 0.5 + 0.5;',
+        '  float x = (vUv.x - 0.5) * max(uAsp, 2.4), t = uZeit;',
+        '  vec2 abstand = (abs(vUv.x - 0.5) - 0.58 * uWelle) / 0.13;',
+        '  float welle = dot(uImpuls, exp(-abstand * abstand));',
+        '  for (int i = 0; i < 4; i++) {',
+        '    float fi = float(i);',
+        '    vLage[i] = 0.5 - (fi - 1.5) * (0.028 + 0.011 * uEnergie + 0.024 * welle) + 0.033 * welle',
+        '      + 0.075 * sin(x * 0.85 + t * (1.0 + 0.25 * fi) + fi * 2.1)',
+        '      + 0.032 * sin(x * 2.3 - t * 0.8 + fi * 1.3)',
+        '      + 0.06 * (fbm(vec2(x * 0.5 + fi * 3.1, t * 0.35 + fi)) - 0.5);',
+        '    vHell[i] = 0.34 + 0.66 * smoothstep(0.3, 0.72, fbm(vec2(x * 0.7 - t * 0.5 + fi * 7.0, fi * 1.7)));',
+        '  }',
+        '  gl_Position = vec4(aPos, 0.0, 1.0);',
+        '}'
+    ]).join('\n');
+
     // uKante/uWeich: wie weit das Licht seitlich auslaeuft. Schmal muss es bis an
     // den Rand duerfen, sonst bleibt am Handy nur ein Strich ueber dem Feld
     // (gemessen 384 px, 19.12.2026).
@@ -23,57 +58,54 @@
         '#else',
         'precision mediump float;',
         '#endif',
-        'varying vec2 vUv;',
-        'uniform float uZeit, uEnergie, uDenken, uStaerke, uAsp, uAuf, uKante, uWeich;',
+        'varying vec2 vUv; varying vec4 vLage, vHell;',
+        'uniform float uZeit, uEnergie, uDenken, uStaerke, uKraft, uAsp, uAuf, uKante, uWeich, uTag;',
         'uniform vec2 uWelle, uImpuls;',
-        'uniform vec3 uFarbe, uHell;',
-        'float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
-        'float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);',
-        '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y); }',
-        'float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; } return v; }',
+        'uniform vec3 uFarbe, uHell;'
+    ].concat(RAUSCHEN.slice(0, 3), [
         'void main(){',
         '  vec2 p = vUv;',
-        '  float x = (p.x - 0.5) * max(uAsp, 2.4);',
-        '  float t = uZeit;',
+        '  float x = (p.x - 0.5) * max(uAsp, 2.4), t = uZeit;',
         '  vec2 abstand = (abs(p.x - 0.5) - 0.58 * uWelle) / 0.13;',
         '  float welle = dot(uImpuls, exp(-abstand * abstand));',
         '  vec3 col = vec3(0.0); float a = 0.0;',
         '  for (int i = 0; i < 4; i++) {',
-        '    float fi = float(i);',
-        '    float y0 = 0.5 - (fi - 1.5) * (0.028 + 0.011 * uEnergie + 0.024 * welle)',
-        '      + 0.033 * welle',
-        '      + 0.075 * sin(x * 0.85 + t * (1.0 + 0.25 * fi) + fi * 2.1)',
-        '      + 0.032 * sin(x * 2.3 - t * 0.8 + fi * 1.3)',
-        '      + 0.06 * (fbm(vec2(x * 0.5 + fi * 3.1, t * 0.35 + fi)) - 0.5);',
-        '    float dy = p.y - y0;',
-        '    float s1 = 0.009 + 0.004 * uEnergie + 0.003 * uDenken + 0.005 * welle;',
+        '    float fi = float(i), dy = p.y - vLage[i];',
+        '    float s1 = 0.0068 + 0.003 * uEnergie + 0.003 * uDenken + 0.005 * welle;',
         '    float faden = exp(-dy * dy / (s1 * s1));',
-        '    float schein = exp(-dy * dy / 0.0049) * 0.16;',
-        '    float vorhang = 0.0;',
-        '    if (dy > 0.0) vorhang = exp(-dy / (0.09 + 0.03 * sin(x * 1.7 + t + fi))) * (0.35 + 0.65 * fbm(vec2(x * 7.0 + fi * 5.0 + t * 0.6, dy * 1.5 - t * 0.2))) * 0.2;',
-        '    float hell = 0.22 + 0.78 * smoothstep(0.3, 0.72, fbm(vec2(x * 0.7 - t * 0.5 + fi * 7.0, fi * 1.7)));',
-        '    float s = (faden * 0.6 + schein + vorhang) * hell * (0.9 - fi * 0.16);',
+        '    float schein = exp(-dy * dy / 0.0049) * 0.2;',
+        // Der Schleier: Strahlen, die vom Faden nach oben ausgehen. Zwei Koernungen, die grobe
+        // macht die Falten im Vorhang, die feine die einzelnen Strahlen.
+        '    float falten = noise(vec2(x * 7.0 + fi * 5.0 + t * 0.6, dy * 1.5 - t * 0.2));',
+        '    float strahlen = noise(vec2(x * 26.0 + fi * 11.0 - t * 0.9, dy * 2.2 + fi));',
+        '    float hoehe = (0.085 + 0.03 * sin(x * 1.7 + t + fi)) * (0.6 + 0.9 * falten);',
+        '    float vorhang = smoothstep(-0.004, 0.012, dy) * exp(-max(dy, 0.0) / hoehe) * (0.16 + 0.55 * falten + 0.5 * strahlen * falten) * 0.5;',
+        '    float s = (faden * 1.02 + schein + vorhang) * vHell[i] * (0.96 - fi * 0.14);',
         '    col += mix(uFarbe, uHell, clamp(faden * 0.85 + 0.1 * fi, 0.0, 1.0)) * s;',
         '    a += s;',
         '  }',
         '  float halb = 0.12 + (uKante - 0.12) * uAuf;',
         '  float rx = 1.0 - smoothstep(halb - uWeich, halb, abs(p.x - 0.5));',
         '  float ry = smoothstep(0.0, 0.22, p.y) * (1.0 - smoothstep(0.72, 1.0, p.y));',
-        '  float m = rx * ry * uAuf * (1.0 + 0.22 * uEnergie + 0.8 * welle);',
+        '  float m = rx * ry * uAuf * (1.0 + 0.22 * uEnergie + 0.8 * welle) * uKraft;',
+        // Dunkel darf der hellste Faden ins Weisse ueberstrahlen. Auf hellem Grund (uTag) waere das
+        // ein weisser Strich im blauen Band, dort bleibt es bei der Farbe.
+        '  vec3 rein = col / max(a, 0.0001);',
         '  a = clamp(a * m, 0.0, 1.0) * uStaerke;',
-        '  col = min(col * m * uStaerke, vec3(a));',
+        '  col = mix(min(col * m * uStaerke, vec3(a)), rein * a, uTag);',
         // Rauschen gegen Stufen im Verlauf (8-Bit-Kanal, dunkler Grund)
         '  a = max(a + (hash(gl_FragCoord.xy + fract(uZeit)) - 0.5) / 180.0, 0.0);',
         '  gl_FragColor = vec4(col, a);',
         '}'
-    ].join('\n');
+    ]).join('\n');
 
-    const UNIFORMS = ['uZeit', 'uEnergie', 'uDenken', 'uStaerke', 'uAsp', 'uAuf', 'uKante', 'uWeich', 'uFarbe', 'uHell', 'uWelle', 'uImpuls'];
+    const UNIFORMS = ['uZeit', 'uEnergie', 'uDenken', 'uStaerke', 'uKraft', 'uAsp', 'uAuf', 'uKante', 'uWeich', 'uTag', 'uFarbe', 'uHell', 'uWelle', 'uImpuls'];
     const ruhig = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     let el = null, canvas = null, gl = null, U = null, view = null;
     let laeuft = false, rafId = 0, letzte = 0, gezeichnet = 0, phase = 0.3, offenSeit = 0;
-    const L = { energie: 0, fokus: 0, denken: 0, denkenZiel: 0, auf: 0, farbe: [0.47, 0.67, 0.93], hell: [0.81, 0.89, 1], staerke: 1 };
+    const L = { energie: 0, fokus: 0, denken: 0, denkenZiel: 0, auf: 0, farbe: [0.47, 0.67, 0.93], hell: [0.81, 0.89, 1], staerke: 1, tag: 0, an: true, kraft: 1, tempo: 1 };
+    let punkte = 0;
 
     function farbenLesen() {
         const rgb = getComputedStyle(document.documentElement).getPropertyValue('--primary-rgb').split(',').map(v => parseFloat(v) / 255);
@@ -84,19 +116,21 @@
         if (document.documentElement.getAttribute('data-theme') === 'light') {
             L.farbe = rgb.map(v => v * 0.9);
             L.hell = rgb.map(v => v + (1 - v) * 0.3);
-            L.staerke = 0.85;
+            L.staerke = 0.9;
+            L.tag = 1;
         } else {
             const m = Math.max.apply(null, rgb) || 1, v = rgb.map(c => c / m);
             L.farbe = v.map((c, i) => c * 0.8 + rgb[i] * 0.2);
             L.hell = v.map(c => c + (1 - c) * 0.62);
             L.staerke = 1;
+            L.tag = 0;
         }
         if (ruhig) bild(performance.now());
     }
 
     function glStarten() {
         try { gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, powerPreference: 'low-power' }); } catch (e) { gl = null; }
-        if (!gl) { el.classList.add('ohne-gl'); return false; }
+        if (!gl || gl.isContextLost()) { gl = null; el.classList.add('ohne-gl'); return false; }
         const sh = (typ, src) => { const s = gl.createShader(typ); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
         const v = sh(gl.VERTEX_SHADER, VERT), f = sh(gl.FRAGMENT_SHADER, FRAG);
         if (!v || !f) { gl = null; el.classList.add('ohne-gl'); return false; }
@@ -105,7 +139,13 @@
         if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; el.classList.add('ohne-gl'); return false; }
         gl.useProgram(pr);
         gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const netz = new Float32Array((SPALTEN + 1) * 4);
+        for (let i = 0; i <= SPALTEN; i++) {
+            const x = i / SPALTEN * 2 - 1;
+            netz.set([x, -1, x, 1], i * 4);
+        }
+        punkte = netz.length / 2;
+        gl.bufferData(gl.ARRAY_BUFFER, netz, gl.STATIC_DRAW);
         const loc = gl.getAttribLocation(pr, 'aPos');
         gl.enableVertexAttribArray(loc);
         gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
@@ -121,9 +161,9 @@
         if (!canvas) return;
         const r = el.getBoundingClientRect();
         if (!r.width || !r.height) return;
-        const f = schmal() ? 0.6 : 0.45;
-        const w = Math.max(200, Math.round(Math.min(960, r.width * f)));
-        const h = Math.max(120, Math.round(Math.min(400, r.height * f)));
+        // Volle Aufloesung, gedeckelt bei 1,5 Mio. Bildpunkten: ein 4K-Schirm rechnete sonst ein Vielfaches.
+        const f = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1.5e6 / (r.width * r.height)));
+        const w = Math.max(200, Math.round(r.width * f)), h = Math.max(120, Math.round(r.height * f));
         if (canvas.width !== w) canvas.width = w;
         if (canvas.height !== h) canvas.height = h;
     }
@@ -175,7 +215,7 @@
         L.denken += (L.denkenZiel - L.denken) * (1 - Math.exp(-dt * 2));
         // Nur den neuen Zeitschritt skalieren. Laufzeit × aktuelles Tempo
         // versetzt die Fäden bei jedem Fokuswechsel und jeder Antwort.
-        phase += dt * (0.05 + 0.035 * L.energie + 0.12 * L.denken);
+        phase += dt * L.tempo * (0.05 + 0.035 * L.energie + 0.12 * L.denken);
         if (!gl || !U) return;
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clearColor(0, 0, 0, 0);
@@ -186,13 +226,15 @@
         gl.uniform1f(U.uEnergie, L.energie);
         gl.uniform1f(U.uDenken, L.denken);
         gl.uniform1f(U.uStaerke, L.staerke);
+        gl.uniform1f(U.uKraft, L.kraft);
+        gl.uniform1f(U.uTag, L.tag);
         gl.uniform1f(U.uAsp, canvas.width / canvas.height);
         gl.uniform1f(U.uAuf, L.auf);
         gl.uniform1f(U.uKante, schmal() ? 0.62 : 0.5);
         gl.uniform1f(U.uWeich, schmal() ? 0.3 : 0.24);
         gl.uniform3fv(U.uFarbe, L.farbe);
         gl.uniform3fv(U.uHell, L.hell);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, punkte);
     }
 
     function schleife(jetzt) {
@@ -207,9 +249,29 @@
         bild(jetzt);
     }
 
+    // Was unter "Gestalten" gewaehlt ist (bh-gestaltung.js). Ohne das Modul gilt die Vorgabe.
+    function wahlLesen() {
+        const G = window.BHGestaltung;
+        L.an = !G || G.wert('licht');
+        L.kraft = G ? G.wert('lichtkraft') : 1;
+        L.tempo = G ? G.wert('tempo') : 1;
+        el.hidden = !L.an;
+    }
+    function neu() {
+        if (!el || !view || view.hidden) return;
+        const vorher = L.an;
+        wahlLesen();
+        if (!L.an) { stopp(); return; }
+        if (!vorher) { start(); return; }
+        platzieren();
+        if (gl) bild(performance.now());
+    }
+
     function start() {
         if (laeuft || !el) return;
-        if (!gl && (el.classList.contains('ohne-gl') || !glStarten())) { platzieren(); return; }
+        wahlLesen();
+        if (!L.an) return;
+        if (!gl && !glStarten()) { platzieren(); return; }
         laeuft = true;
         offenSeit = letzte = gezeichnet = performance.now();
         L.energie = 0; L.auf = 0; L.denken = 0;
@@ -235,6 +297,9 @@
         if (!view || !el || !canvas) return;
 
         canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stopp(); gl = null; U = null; el.classList.add('ohne-gl'); });
+        // Android nimmt der Seite den Grafikkontext beim App-Start und nach einem App-Wechsel oft kurz weg
+        // (Emulator, 22.12.2026). Ohne Neustart blieb dann bis zum Neuladen nur der Ersatzschimmer.
+        canvas.addEventListener('webglcontextrestored', () => { if (!view.hidden) start(); });
 
         new MutationObserver(() => { if (view.hidden) stopp(); else start(); })
             .observe(view, { attributes: true, attributeFilter: ['hidden'] });
@@ -267,6 +332,8 @@
         } else {
             window.addEventListener('resize', () => { groesse(); platzieren(); });
         }
+        // Erst nach dem Umbruch messen: "Gestalten" verschiebt auch das Schreibfeld, an dem das Licht haengt.
+        document.addEventListener('bhgestaltung', () => requestAnimationFrame(neu));
         if (!view.hidden) start();
     }
 

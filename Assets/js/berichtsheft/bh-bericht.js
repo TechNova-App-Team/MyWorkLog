@@ -536,6 +536,9 @@ function viewReport(id) {
                     <button class="btn btn-secondary" onclick="window.print()">
                         <svg class="icon"><use href="#i-file"/></svg> ${L('Drucken', 'Print')}
                     </button>
+                    ${bhImBetrieb() ? '' : `<button class="btn btn-secondary" onclick="closeViewModal(); openFreigabeModal('${report.id}')">
+                        <svg class="icon"><use href="#i-tie"/></svg> ${L('Freigabe', 'Sign-off')}
+                    </button>`}
                 </div>
             `;
 

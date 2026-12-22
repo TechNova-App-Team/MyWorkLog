@@ -117,7 +117,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.hf-zeile-vorschau.is-leer { color: rgba(21, 19, 29, 0.32); font-style: italic; }
+.hf-zeile-vorschau.is-leer { color: rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.32); font-style: italic; }
 .hf-zeile-meta { font-size: 0.74rem; color: var(--papier-tinte-2); font-variant-numeric: tabular-nums; }
 
 .hf-zeile-status { display: flex; justify-content: flex-end; min-width: 0; max-width: 260px; }
@@ -142,7 +142,7 @@
     color: var(--papier-tinte-2);
     white-space: nowrap;
 }
-.hf-vermerk.is-entwurf { padding: 2px 8px; border: 1.5px dashed rgba(21, 19, 29, 0.3); border-radius: 6px; }
+.hf-vermerk.is-entwurf { padding: 2px 8px; border: 1.5px dashed rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.3); border-radius: 6px; }
 .hf-rot {
     font-family: var(--font-hand);
     font-size: 1.2rem;
@@ -178,11 +178,11 @@
 @media (hover: none) { .report-actions { opacity: 1; } }
 /* Auf Papier: Knoepfe in Papiertinte, nicht in den hellen Buehnenfarben. */
 .report-item .btn-icon { color: var(--papier-tinte-2); }
-.report-item .btn-icon:hover { color: var(--papier-tinte); background: rgba(21, 19, 29, 0.06); border-color: transparent; }
+.report-item .btn-icon:hover { color: var(--papier-tinte); background: rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.06); border-color: transparent; }
 .report-item .btn-icon.danger:hover { color: var(--rotstift); }
 .report-item .ais-del-confirm-strip { background: linear-gradient(90deg, transparent 0%, var(--papier) 28%); }
 .report-item .ais-del-confirm-label { color: var(--papier-tinte-2); }
-.report-item .ais-del-btn-nein { color: var(--papier-tinte); background: rgba(21, 19, 29, 0.05); border-color: rgba(21, 19, 29, 0.15); }
+.report-item .ais-del-btn-nein { color: var(--papier-tinte); background: rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.05); border-color: rgba(var(--papier-tinte-rgb, 21, 19, 29), 0.15); }
 
 /* --- STATUS-MARKEN (auch in der Detailansicht) --- */
 .badge {
@@ -190,7 +190,7 @@
     align-items: center;
     gap: 4px;
     padding: 2px 9px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     font-size: 0.72rem;
     font-weight: 500;
     white-space: nowrap;

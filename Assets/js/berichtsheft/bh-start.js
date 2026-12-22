@@ -160,7 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const assistent = document.getElementById('aiStudioFab');
     if (aktionen && assistent && 'IntersectionObserver' in window) {
         new IntersectionObserver(([eintrag]) => {
-            assistent.classList.toggle('is-sichtbar', eintrag.boundingClientRect.bottom < 0);
+            // Nicht nur "nach oben weg": unter Gestalten laesst sich die Buehne nach unten schieben oder ausblenden.
+            assistent.classList.toggle('is-sichtbar', !eintrag.isIntersecting);
         }).observe(aktionen);
     }
 

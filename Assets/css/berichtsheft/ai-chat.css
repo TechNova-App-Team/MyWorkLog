@@ -226,7 +226,7 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 .aic-modell-opt-name { font-family: var(--font-display); font-size: 0.95rem; font-weight: 500; letter-spacing: -0.01em; }
 .aic-modell-marke {
     padding: 1px 7px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     border: 1px solid var(--kante-2);
     font-size: 0.7rem;
     font-weight: 500;
@@ -407,7 +407,7 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 .aic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .aic-chip {
     padding: 3px 10px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     border: 1px solid var(--kante-2);
     background: transparent;
     font-size: 0.78rem;
@@ -421,7 +421,7 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 .aic-schnell-k {
     min-height: 36px;
     padding: 6px 12px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     border: 1px dashed var(--kante-2);
     background: transparent;
     color: var(--text-secondary);
@@ -513,7 +513,7 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     gap: 7px;
     min-height: 36px;
     padding: 7px 15px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     border: 1px solid var(--kante-2);
     background: transparent;
     color: var(--text-main);
@@ -695,7 +695,7 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 .aic-preis-text span { font-size: 0.82rem; color: var(--text-secondary); text-wrap: pretty; }
 .aic-preis-link {
     padding: 7px 14px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     border: 1px solid rgba(var(--primary-rgb), 0.4);
     font-size: 0.82rem;
     font-weight: 600;
@@ -858,7 +858,7 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     height: 30px;
     padding: 0 11px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     background: transparent;
     color: var(--text-muted);
     font: inherit;
@@ -1684,7 +1684,7 @@ body.aic-offen .ai-studio-fab { display: none; }
 .aic-vl-stand {
     margin-left: auto;
     padding: 2px 9px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     box-shadow: inset 0 0 0 1px var(--kante-2);
     font-size: 0.74rem;
     font-style: normal;
@@ -1776,7 +1776,7 @@ body.aic-offen .ai-studio-fab { display: none; }
 .aic-vl-toast button {
     padding: 7px 12px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     background: transparent;
     color: inherit;
     font: inherit;

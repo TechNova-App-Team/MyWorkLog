@@ -1,0 +1,356 @@
+/* ═══ GESTALTUNG ═══
+   Was "Gestalten" (bh-gestaltung.js) an der Seite und am Assistenten umstellt. Jede Regel haengt an
+   einem data-g-*-Attribut am <html>; steht keins da, wirkt aus dieser Datei NICHTS, und die Seite ist
+   exakt die Vorgabe. Muss hinter schreibtisch.css stehen: gleiche Gewichtung, hier gewinnt die Wahl.
+   Das Blatt mit den Reglern: gestaltung-blatt.css.
+
+   Papierfarben stehen bewusst an den Papierflaechen und nicht an :root — Dialoge und Pass-Werkzeuge
+   nutzen dieselben Token-Namen mit eigenen festen Farben und wuerden auf dunklem Papier unlesbar. */
+
+.g-weg { display: none !important; }
+
+/* ══════════ AUFBAU ══════════ */
+.container > .hf-kaestchen { max-width: none; }
+@media (min-width: 900px) {
+    .container.g-raster {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 28px;
+        align-items: start;
+    }
+    .container.g-raster > * { grid-column: 1 / -1; min-width: 0; margin-top: 0; }
+    .container.g-raster > .g-halb { grid-column: span 1; }
+
+    .g-halb.hf-buehne { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 8px 0 24px; }
+    .g-halb .hf-now-titel { font-size: clamp(2.1rem, 1.2rem + 1.7vw, 3rem); }
+    .g-halb .hf-riesen { display: none; }
+    .g-halb .hf-stapel { max-width: 400px; }
+    .g-halb.hf-kaestchen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g-halb .hf-karte { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; padding: 20px 20px 22px; }
+    .g-halb .hf-kfeld { font-size: 0.6rem; }
+    .g-halb .report-item, .g-halb .report-item.hat-auswahl { grid-template-columns: 52px minmax(0, 1fr); gap: 6px 14px; }
+    .g-halb .report-item::after { left: 52px; }
+    .g-halb .hf-zeile-kw small { display: none; }
+    .g-halb .hf-zeile-status { grid-column: 2; justify-content: flex-start; max-width: none; }
+    .g-halb .sb-split, .g-halb .hf-fakten-liste { grid-template-columns: minmax(0, 1fr); }
+    .g-halb .sb-entry-foot { flex-wrap: wrap; }
+}
+
+:root[data-g-breite="schmal"] .page-wrap { max-width: 860px; }
+:root[data-g-breite="breit"] .page-wrap { max-width: 1600px; }
+:root[data-g-breite="breit"] .hf-stapel { max-width: 620px; }
+
+@media (min-width: 961px) {
+    :root[data-g-buehne="links"] .hf-links { order: 2; }
+    :root[data-g-buehne="links"] .hf-riesen { right: auto; left: -0.04em; }
+}
+:root[data-g-buehne="mitte"] .hf-buehne { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 48px; }
+:root[data-g-buehne="mitte"] .hf-links { align-items: center; width: 100%; }
+:root[data-g-buehne="mitte"] .hf-now { align-items: center; text-align: center; }
+:root[data-g-buehne="mitte"] .hf-now-kopf { justify-content: center; }
+:root[data-g-buehne="mitte"] .hf-kaestchen { width: 100%; }
+:root[data-g-buehne="mitte"] .hf-riesen { right: 0; left: 0; text-align: center; }
+/* Ohne Papierstapel: eine kurze Kopfzeile, die Wochen rutschen nach oben. */
+:root[data-g-buehne="ohne"] .hf-buehne { grid-template-columns: minmax(0, 1fr); padding: 12px 0 20px; }
+:root[data-g-buehne="ohne"] :is(.hf-stapel, .hf-riesen) { display: none; }
+:root[data-g-buehne="ohne"] .hf-now-titel { max-width: 22ch; font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem); }
+:root[data-g-buehne="ohne"] .hf-now-aktionen { margin-top: 22px; }
+@media (min-width: 961px) {
+    :root[data-g-buehne="ohne"] .hf-buehne:not(.g-halb) .hf-links:has(> .hf-kaestchen:not(.g-weg)) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 26rem);
+        align-items: end;
+        gap: 20px 48px;
+    }
+    :root[data-g-buehne="ohne"] .hf-links > .hf-kaestchen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :root[data-g-buehne="ohne"] .hf-links > .hf-ki { grid-column: 1 / -1; }
+}
+
+/* ── Wochenliste ── */
+:root[data-g-liste="karten"] .report-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px; }
+:root[data-g-liste="karten"] .report-list:empty { display: none; }
+:root[data-g-liste="karten"] .report-item,
+:root[data-g-liste="karten"] .report-item.hat-auswahl {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    gap: 12px;
+    min-height: 208px;
+    padding: 18px 16px 16px 44px;
+}
+:root[data-g-liste="karten"] .report-item::after { left: 32px; }
+:root[data-g-liste="karten"] .hf-zeile-kw { flex-direction: row; align-items: baseline; gap: 8px; padding: 0; }
+:root[data-g-liste="karten"] .hf-zeile-kw b { font-size: 1.9rem; }
+:root[data-g-liste="karten"] .hf-zeile-kw small { display: block; }
+:root[data-g-liste="karten"] .hf-zeile-mitte { gap: 6px; }
+:root[data-g-liste="karten"] .hf-zeile-kopf { flex-direction: column; gap: 2px; }
+:root[data-g-liste="karten"] .hf-zeile-abt { max-width: 100%; }
+:root[data-g-liste="karten"] .hf-zeile-vorschau {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    text-wrap: pretty;
+}
+:root[data-g-liste="karten"] .hf-zeile-status { grid-column: 1; justify-content: flex-start; max-width: 100%; }
+:root[data-g-liste="karten"] .hf-zeile-status > * { white-space: normal; }
+:root[data-g-liste="karten"] .report-actions { grid-column: 1; margin-left: -8px; justify-content: flex-start; }
+@media (hover: hover) {
+    :root[data-g-liste="karten"] .report-actions {
+        top: auto;
+        bottom: 8px;
+        right: 8px;
+        transform: none;
+        margin: 0;
+        padding: 0 0 0 18px;
+    }
+}
+@media (max-width: 560px) {
+    :root[data-g-liste="karten"] .report-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    :root[data-g-liste="karten"] .report-item, :root[data-g-liste="karten"] .report-item.hat-auswahl { min-height: 180px; padding: 14px 10px 12px 28px; }
+    :root[data-g-liste="karten"] .report-item::after { left: 19px; }
+    :root[data-g-liste="karten"] .hf-zeile-kw small { display: none; }
+    :root[data-g-liste="karten"] .report-actions { flex-wrap: wrap; }
+}
+
+:root[data-g-liste="kompakt"] .report-list { gap: 2px; }
+:root[data-g-liste="kompakt"] .report-item { padding-block: 7px; border-radius: 2px; }
+:root[data-g-liste="kompakt"] .hf-zeile-kw b { font-size: 1.05rem; }
+:root[data-g-liste="kompakt"] :is(.hf-zeile-kw small, .hf-zeile-meta, .hf-zeile-abt) { display: none; }
+:root[data-g-liste="kompakt"] .hf-zeile-mitte { flex-direction: row; align-items: baseline; gap: 16px; }
+:root[data-g-liste="kompakt"] .hf-zeile-kopf { flex: none; }
+:root[data-g-liste="kompakt"] .hf-zeile-vorschau { flex: 1 1 auto; min-width: 0; font-size: 0.9rem; }
+@media (max-width: 640px) {
+    :root[data-g-liste="kompakt"] .hf-zeile-kopf { display: none; }
+    :root[data-g-liste="kompakt"] .report-item { grid-template-columns: 52px minmax(0, 1fr) auto; }
+    :root[data-g-liste="kompakt"] .hf-zeile-status { grid-column: auto; }
+    :root[data-g-liste="kompakt"] .hf-zeile-kw { align-self: center; }
+    :root[data-g-liste="kompakt"] .hf-vermerk { max-width: 26vw; overflow: hidden; text-overflow: ellipsis; }
+}
+/* Touch zeigt die fuenf Knoepfe dauerhaft, in einer schmalen Zeile bliebe kein Text uebrig. Antippen
+   oeffnet die Woche mit denselben Aktionen, Loeschen geht ueber "Auswaehlen". */
+@media (hover: none) { :root[data-g-liste="kompakt"] .report-actions { display: none; } }
+
+/* ══════════ TISCH (Hintergrund) ══════════ */
+:root[data-g-tisch="schlicht"] { --buehne-1: #09090b; --buehne-2: #09090b; --buehne-3: #09090b; --bg-deep: #0c0c0f; --bg-surface: #131317; --bg-card: #141418; --bg-glass: rgba(20, 20, 24, 0.8); }
+:root[data-g-tisch="schlicht"][data-theme="light"] { --buehne-1: #f6f6f9; --buehne-2: #f6f6f9; --buehne-3: #f6f6f9; --bg-deep: #f3f3f7; --bg-surface: #ffffff; --bg-card: #ffffff; --bg-glass: rgba(255, 255, 255, 0.8); }
+:root[data-g-tisch="schlicht"] .bg-mesh { display: none; }
+
+:root[data-g-tisch="farbig"] {
+    --buehne-1: color-mix(in srgb, var(--primary) 34%, #0b0b10);
+    --buehne-2: color-mix(in srgb, var(--primary) 24%, #0b0b10);
+    --buehne-3: color-mix(in srgb, var(--primary) 15%, #0b0b10);
+    --bg-deep: color-mix(in srgb, var(--primary) 22%, #0b0b10);
+    --bg-surface: color-mix(in srgb, var(--primary) 26%, #111117);
+    --bg-card: color-mix(in srgb, var(--primary) 26%, #131319);
+    --bg-glass: color-mix(in srgb, var(--bg-card) 72%, transparent);
+    --bg-glass-heavy: color-mix(in srgb, var(--bg-deep) 95%, transparent);
+}
+:root[data-g-tisch="farbig"][data-theme="light"] {
+    --buehne-1: color-mix(in srgb, var(--primary) 38%, #ffffff);
+    --buehne-2: color-mix(in srgb, var(--primary) 26%, #ffffff);
+    --buehne-3: color-mix(in srgb, var(--primary) 16%, #ffffff);
+    --bg-deep: color-mix(in srgb, var(--primary) 20%, #ffffff);
+    --bg-surface: #ffffff;
+    --bg-card: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.6);
+}
+:root[data-g-tisch="farbig"] .hf-fleck { display: none; }
+
+/* Schneidematte: feines Raster, jede fuenfte Linie kraeftiger. */
+:root[data-g-tisch="matte"] {
+    --g-raster-fein: rgba(var(--primary-rgb), 0.13);
+    --g-raster-stark: rgba(var(--primary-rgb), 0.26);
+    --buehne-1: color-mix(in srgb, var(--primary) 13%, #0e0f13);
+    --buehne-2: var(--buehne-1);
+    --buehne-3: var(--buehne-1);
+    --bg-deep: color-mix(in srgb, var(--primary) 12%, #0e0f13);
+    --bg-card: color-mix(in srgb, var(--primary) 12%, #15161b);
+    --bg-glass: color-mix(in srgb, var(--bg-card) 86%, transparent);
+}
+:root[data-g-tisch="matte"][data-theme="light"] {
+    --buehne-1: color-mix(in srgb, var(--primary) 11%, #f6f7fa);
+    --bg-deep: color-mix(in srgb, var(--primary) 9%, #f6f7fa);
+    --bg-card: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.82);
+}
+:root[data-g-tisch="matte"] .hf-fleck { display: none; }
+:root[data-g-tisch="matte"] .bg-mesh::before,
+:root[data-g-tisch="matte"] .aic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(var(--g-raster-stark) 1px, transparent 1px) 0 0 / 120px 120px,
+        linear-gradient(90deg, var(--g-raster-stark) 1px, transparent 1px) 0 0 / 120px 120px,
+        linear-gradient(var(--g-raster-fein) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, var(--g-raster-fein) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+:root[data-g-tisch="matte"] .aic::before { z-index: -1; opacity: 0.6; pointer-events: none; }
+
+/* Die Winter- und Silvesterdeko legt ihre Szene ueber jeden Hintergrund (!important). Wer selbst
+   einen Tisch gewaehlt hat, bekommt ihn auch im Dezember. */
+:root[data-g-tisch] .wn-welt { display: none; }
+:root[data-g-tisch] body { background: linear-gradient(180deg, var(--buehne-1) 0%, var(--buehne-2) 55%, var(--buehne-3) 100%) fixed !important; }
+:root[data-g-tisch="matte"] .bg-mesh { display: block !important; }
+
+/* ══════════ SCHRIFT ══════════
+   Nur Schriften, die hier liegen oder das Geraet mitbringt. Ohne echten fetten Schnitt lieber
+   duenn als vom Browser aufgeblasen. */
+:root[data-g-schrift="buch"] {
+    --font-display: 'DM Serif Display', Georgia, 'Noto Serif', serif;
+    --font-main: 'Charter', 'Bitstream Charter', 'Iowan Old Style', Georgia, 'Noto Serif', serif;
+    font-synthesis: none;
+    font-variant-numeric: lining-nums;
+}
+/* Diese Stellen setzen selbst tabular-nums und verlieren damit die geerbten Versalziffern. */
+:root[data-g-schrift="buch"] :is(.hf-tage-text, .hf-h2 small, .hf-kaestchen b, .hf-kaestchen small, .hf-schau-hinweis) { font-variant-numeric: lining-nums tabular-nums; }
+:root[data-g-schrift="buch"] :is(.hf-now-titel, .hf-h2, .aic-leer-t) { letter-spacing: -0.015em; font-weight: 400; }
+:root[data-g-schrift="buch"] .hf-h2 { font-size: 1.45rem; }
+:root[data-g-schrift="maschine"] { --font-display: 'Geist Mono', ui-monospace, monospace; --font-main: 'Geist Mono', ui-monospace, monospace; }
+:root[data-g-schrift="maschine"] body { letter-spacing: -0.03em; }
+:root[data-g-schrift="maschine"] .hf-now-titel { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.3rem); letter-spacing: -0.07em; font-weight: 600; }
+:root[data-g-schrift="maschine"] .hf-riesen { letter-spacing: -0.1em; }
+:root[data-g-schrift="hand"] { --font-display: 'Caveat', 'Segoe Script', cursive; }
+:root[data-g-schrift="hand"] .hf-now-titel { font-size: clamp(3.2rem, 2rem + 4vw, 5.4rem); line-height: 0.86; letter-spacing: -0.015em; }
+:root[data-g-schrift="hand"] :is(.hf-h2, .aic-woche-kopf, .aic-vl-titel, .hf-bsp-titel, .sb-entry-title) { font-size: 1.8rem; line-height: 1; letter-spacing: 0; font-weight: 700; }
+:root[data-g-schrift="hand"] .aic-leer-t { font-size: clamp(2.3rem, 3.8vw, 3.1rem); line-height: 0.95; letter-spacing: -0.01em; font-weight: 700; }
+:root[data-g-schrift="hand"] :is(.hf-kf b, .hf-zeile-kw b, .hf-vk b) { font-size: 2rem; letter-spacing: 0; }
+:root[data-g-schrift="hand"] .hf-fakten-liste dt { font-size: 1.35rem; line-height: 1.1; }
+:root[data-g-schrift="schlicht"] { --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --font-main: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+
+:root[data-g-groesse="klein"] { font-size: 93%; }
+:root[data-g-groesse="klein"] body { font-size: 14px; }
+:root[data-g-groesse="gross"] { font-size: 113%; }
+:root[data-g-groesse="gross"] body { font-size: 17px; }
+
+/* ══════════ FORM ══════════ */
+:root[data-g-form="weich"] { --pille: 12px; --radius: 14px; }
+:root[data-g-form="kantig"] { --pille: 3px; --radius: 4px; --radius-sm: 3px; --radius-xs: 2px; }
+:root[data-g-form="weich"] :is(.aic-box, .aic-woche, .aic-preis, .aic-warte, .aic-stapel) { border-radius: 14px; }
+:root[data-g-form="weich"] .aic-starthilfe > button { border-radius: 12px; }
+:root[data-g-form="weich"] .aic-senden { border-radius: 10px; }
+:root[data-g-form="kantig"] :is(.aic-box, .aic-woche, .aic-preis, .aic-preis-icon, .aic-warte, .aic-stapel, .aic-blase, .aic-leer-vw, .aic-starthilfe > button, .aic-senden,
+    .aic-kopf-knopf, .aic-modell, .aic-modell-menue, .aic-modell-opt, .aic-starthilfe .aic-vorschlaege, .aic-vorschlag,
+    .hf-kaestchen > .hf-kf, .hf-menue-liste, .hf-menue-punkt, .ai-studio-fab, .bh-frist, .hf-blatt, .hf-karte, .hf-kfeld, .report-item, .hf-bsp-berufe a) { border-radius: 3px; }
+@media (max-width: 640px) {
+    :root:is([data-g-form="weich"], [data-g-form="kantig"]) .hf-now-aktionen { border-radius: calc(var(--pille) + 4px); }
+}
+
+/* ══════════ PAPIER ══════════ */
+:root[data-g-papier] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .gb-plan),
+:root[data-g-papier][data-g-entwurf="blatt"] .aic-woche { --papier-tinte-2: rgba(var(--papier-tinte-rgb), 0.6); }
+:root[data-g-papier="grau"] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) { --papier: #d3d4d6; --papier-2: #c3c4c7; --papier-linie: rgba(21, 19, 29, 0.17); }
+:root[data-g-papier="farbig"] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) {
+    --papier: color-mix(in srgb, var(--primary) 24%, #ffffff);
+    --papier-2: color-mix(in srgb, var(--primary) 36%, #ffffff);
+    --papier-linie: rgba(var(--primary-rgb), 0.42);
+    --kuli: color-mix(in srgb, var(--primary) 52%, #0c1130);
+}
+:root[data-g-papier="nacht"] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) {
+    --papier: #23242b;
+    --papier-2: #1c1d23;
+    --papier-tinte: #eceaf4;
+    --papier-tinte-rgb: 236, 234, 244;
+    --papier-linie: rgba(236, 234, 244, 0.13);
+    --papier-rand: rgba(224, 112, 104, 0.5);
+    --kuli: color-mix(in srgb, var(--primary) 50%, #ffffff);
+    --rotstift: #f0857a;
+}
+:root[data-g-papier="nacht"] .hf-stempel { mix-blend-mode: normal; }
+:root[data-g-papier="nacht"] .report-item { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+/* Der Glanz auf dem obersten Blatt ist fuer weisses Papier gemischt. */
+:root[data-g-papier="nacht"] .hf-stapel .hf-blatt.b1 {
+    background: linear-gradient(112deg, transparent calc(var(--gx) - 22%), rgba(255, 255, 255, 0.07) var(--gx), transparent calc(var(--gx) + 22%)), var(--papier);
+}
+
+/* ── Lineatur: liegt als Hintergrundbild auf dem Blatt, unter Text und Randstrich ── */
+:root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"]) :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .gb-plan),
+:root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"])[data-g-entwurf="blatt"] :is(.aic-woche, .aic-woche-haupt) {
+    background-color: var(--papier);
+    background-image: var(--g-muster);
+    background-size: var(--g-muster-mass);
+    background-position: 0 0;
+}
+:root[data-g-lineatur="kariert"] {
+    --g-muster: linear-gradient(var(--papier-linie) 1px, transparent 1px), linear-gradient(90deg, var(--papier-linie) 1px, transparent 1px);
+    --g-muster-mass: 16px 16px;
+}
+:root[data-g-lineatur="punkte"] {
+    --g-muster: radial-gradient(circle at 1.5px 1.5px, var(--papier-linie) 1.3px, transparent 1.6px);
+    --g-muster-mass: 14px 14px;
+}
+/* An :root aufgeloest nimmt das Muster die Linienfarbe von :root. Auf anderem Papier braucht es
+   deshalb dieselbe Zeile noch einmal an der Papierflaeche. */
+:root[data-g-lineatur="kariert"][data-g-papier] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) { --g-muster: linear-gradient(var(--papier-linie) 1px, transparent 1px), linear-gradient(90deg, var(--papier-linie) 1px, transparent 1px); }
+:root[data-g-lineatur="punkte"][data-g-papier] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) { --g-muster: radial-gradient(circle at 1.5px 1.5px, var(--papier-linie) 1.3px, transparent 1.6px); }
+:root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"]) .hf-blatt-tag { border-bottom-color: transparent; }
+:root[data-g-lineatur="blanko"] .hf-blatt-tag { border-bottom-color: transparent; }
+:root[data-g-lineatur="blanko"] :is(.hf-blatt.b1, .hf-blatt.b2, .hf-schau-blatt)::before,
+:root[data-g-lineatur="blanko"] .report-item::after { display: none; }
+
+/* ── Schrift auf dem Papier ── */
+:root[data-g-papierschrift="hand"] :is(.hf-blatt-tag p, .hf-zeile-vorschau) { font-family: var(--font-hand); font-size: 1.32rem; line-height: 1.05; letter-spacing: 0; font-weight: 500; }
+:root[data-g-papierschrift="maschine"] :is(.hf-blatt-tag p, .hf-zeile-vorschau) { font-family: var(--font-mono); font-size: 0.84rem; letter-spacing: -0.03em; }
+
+/* ══════════ ASSISTENT ══════════ */
+.aic {
+    --aic-breite: 768px;
+}
+:root[data-g-chatbreite="schmal"] .aic { --aic-breite: 600px; }
+:root[data-g-chatbreite="breit"] .aic { --aic-breite: 1080px; }
+:root[data-g-chatbreite] .aic-spalte { max-width: var(--aic-breite); }
+:root[data-g-chatbreite] .aic-box { max-width: calc(var(--aic-breite) - 48px); }
+@media (min-width: 861px) {
+    :root[data-g-chatbreite] .aic.is-leer :is(.aic-spalte, .aic-leer) > *,
+    :root[data-g-chatbreite] .aic.is-leer .aic-eingabe { width: min(calc(var(--aic-breite) - 48px), calc(100% - 48px)); }
+    :root[data-g-chatbreite] .aic.is-leer .aic-leer-s { width: min(46ch, calc(100% - 48px)); }
+}
+
+/* Platz des Schreibfelds im leeren Chat. Die zwei Abstandhalter aus ai-chat.css verteilen die Luft;
+   "unten" schiebt den hinteren zwischen Frage und Feld. */
+:root[data-g-feld="oben"] .aic.is-leer .aic-haupt::before { flex-grow: 0; min-height: 5vh; }
+:root[data-g-feld="unten"] .aic.is-leer .aic-haupt::after { order: 6; flex-grow: 1; min-height: 20px; }
+:root[data-g-feld="unten"] .aic.is-leer :is(.aic-starthilfe, .aic-leer-vw) { order: 5; }
+:root[data-g-feld="unten"] .aic.is-leer .aic-eingabe { order: 8; margin-top: 0; margin-bottom: calc(20px + env(safe-area-inset-bottom)); }
+
+:root[data-g-ohne~="untertitel"] .aic-leer-s,
+:root[data-g-ohne~="beispiele"] :is(.aic-beispiele, .aic-starthilfe .aic-vorschlaege),
+:root[data-g-ohne~="stil"] #aicStilKurz,
+:root[data-g-ohne~="vorwissen"] .aic-leer-vw { display: none !important; }
+
+/* Entwurf als Heftblatt: dieselbe Karte, nur die Farbnamen zeigen auf Papier und Tinte. */
+:root[data-g-entwurf="blatt"] .aic-woche {
+    --text-main: var(--papier-tinte);
+    --text-secondary: rgba(var(--papier-tinte-rgb), 0.74);
+    --text-muted: rgba(var(--papier-tinte-rgb), 0.6);
+    --text-dim: rgba(var(--papier-tinte-rgb), 0.45);
+    --kante: var(--papier-linie);
+    --kante-2: rgba(var(--papier-tinte-rgb), 0.2);
+    --glas-dicht: var(--papier);
+    --nacht: var(--papier);
+    --bg-deep: var(--papier);
+    --bg-hover: rgba(var(--papier-tinte-rgb), 0.06);
+    --info: var(--kuli);
+    position: relative;
+    border-radius: 6px;
+    background-color: var(--papier);
+    box-shadow: var(--papier-schatten);
+    color: var(--text-main);
+}
+:root[data-g-entwurf="blatt"] .aic-tag-liste,
+:root[data-g-entwurf="blatt"] .aic-tag-liste li.is-unterpunkt { color: var(--kuli); }
+:root[data-g-entwurf="blatt"][data-g-papierschrift="hand"] .aic-tag-liste { font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.2; letter-spacing: 0; }
+:root[data-g-entwurf="blatt"][data-g-papierschrift="maschine"] .aic-tag-liste { font-family: var(--font-mono); font-size: 0.84rem; letter-spacing: -0.03em; }
+@media (min-width: 861px) {
+    :root[data-g-entwurf="blatt"]:not([data-g-lineatur="blanko"]) .aic-woche::before {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        inset: 0 auto 0 135px;
+        width: 1.5px;
+        background: var(--papier-rand);
+        pointer-events: none;
+    }
+    :root[data-g-entwurf="blatt"] .aic-woche-haupt { z-index: 3; }
+}

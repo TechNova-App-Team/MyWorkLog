@@ -12,8 +12,9 @@
    - Kuli-Blau = was der Azubi schreibt, Rotstift = was der Ausbilder
      anmerkt, Stempel = freigegeben. Diese drei Rollen nicht vermischen.
    - Schriften wie Intro und App: Bricolage (Titel/Riesentypo), Geist (Text),
-     Martian Mono (Vordruck-Beschriftung), Caveat NUR fuer Unterschrift und
-     Rotstift — nie fuer Berichtstext.
+     Martian Mono (Vordruck-Beschriftung), Caveat fuer Unterschrift und
+     Rotstift — fuer Berichtstext nur, wenn jemand sie unter "Gestalten"
+     selbst waehlt (gestaltung.css).
    Formregel: Bedienelemente rund (999px), Behaelter 16px, Eingaben 10px,
    Papier 4-6px (Blaetter haben fast keine Rundung).
    ══════════════════════════════════════════════════════════════ */
@@ -73,6 +74,7 @@
     --papier: #ecebf4;
     --papier-2: #dedcea;
     --papier-tinte: #15131d;
+    --papier-tinte-rgb: 21, 19, 29;
     --papier-tinte-2: rgba(21, 19, 29, 0.55);
     --papier-linie: rgba(var(--primary-rgb), 0.24);
     --papier-rand: rgba(214, 86, 86, 0.5);
@@ -87,6 +89,8 @@
     --font-mono: 'Geist Mono', ui-monospace, 'Menlo', monospace;
     --font-vordruck: 'Martian Mono', 'Geist Mono', ui-monospace, monospace;
     --font-hand: 'Caveat', 'Segoe Script', cursive;
+    /* Rundung aller Bedienelemente; "Form" unter Gestalten stellt sie um (gestaltung.css). */
+    --pille: 999px;
     --radius: 16px;
     --radius-sm: 10px;
     --radius-xs: 6px;
@@ -336,7 +340,7 @@ body {
 .theme-toggle {
     width: 40px;
     height: 40px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     background: transparent;
     border: 1px solid var(--border);
     color: var(--text-muted);
@@ -362,7 +366,7 @@ body {
 .btn-vault {
     width: 40px;
     height: 40px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     background: transparent;
     border: 1px solid var(--border);
     color: var(--text-muted);
@@ -390,7 +394,7 @@ body {
     align-items: center;
     gap: 6px;
     padding: 9px 16px;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     font-size: 0.82rem;
     font-weight: 500;
     color: var(--text-muted);
@@ -416,7 +420,7 @@ body {
     display: inline-flex;
     background: var(--bg-input);
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     padding: 3px;
     gap: 2px;
 }
@@ -431,7 +435,7 @@ body {
     width: 0;
     height: calc(100% - 6px);
     background: var(--primary);
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     transition: transform 0.25s var(--ease-out), width 0.25s var(--ease-out);
     opacity: 0.22;
     pointer-events: none;
@@ -447,7 +451,7 @@ body {
     font-weight: 500;
     color: var(--text-muted);
     cursor: pointer;
-    border-radius: 999px;
+    border-radius: var(--pille, 999px);
     transition: color 0.15s var(--ease);
     display: flex;
     align-items: center;
