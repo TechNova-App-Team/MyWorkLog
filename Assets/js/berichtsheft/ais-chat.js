@@ -201,6 +201,8 @@ const ALLE_WORTE = /\b(rest|sonst|ansonsten|andere[nm]?|übrige[nm]?|uebrige[nm]
 function erlaubteTage(nachricht, datum, geaenderteEinstellungen) {
     const s = String(nachricht || '').toLowerCase();
     if (ALLE_WORTE.test(s)) return null;
+    // „Beamer aufgehängt, Notebooks aufgesetzt, Mittwoch Schule“: die Tätigkeiten gehören an die ANDEREN Tage.
+    if (!datum && freieAufzaehlung(s)) return null;
     if ((geaenderteEinstellungen || []).some(f => f === 'form' || f === 'umfang' || f === 'vorgabe')) return null;
     const tage = new Set();
     // "Montag bis Mittwoch", "mo-mi": der ganze Bereich.
@@ -262,6 +264,205 @@ function abschnittHinweis(abschnitte) {
     // einer Nachricht mit Tagesmarken, nie beim bloßen Auffüllen — dort sind erfundene Zeilen ja gewollt.
     return '[Hinweis der App: so verteilt er seine Angaben auf die Tage – jeder Abschnitt betrifft NUR seinen Tag, nichts davon gehört an einen anderen, und kein Tag bekommt Teilschritte, die in seinem Abschnitt nicht stehen: ' +
         abschnitte.map(a => TAG_DE[a.index] + ': „' + a.text + '“').join('; ') + ']';
+}
+
+// ── Aufzählung ohne Tage ──
+// Meldung des Nutzers 22.12.2026 (KW 51: „bissl RocketInfo gemacht, Elo Rechnungen und Lieferscheine, Drucker
+// repariert, das Archiv aussortiert …, Mittwoch war Schule ansonsten an den anderen Tagen Arbeit“). Gemessen an
+// Turbo: in 1 von 3 Läufen war Donnerstag Wort für Wort Montag und Freitag Dienstag — der Drucker laut Heft zweimal
+// repariert —, in 3 von 3 kamen erfundene Unterpunkte dazu („Defekte Komponente ausgetauscht“). Ohne das Wort
+// „ansonsten“ fielen die Tätigkeiten sogar ganz weg (2 von 2), während die Antwort sie als eingetragen meldete.
+// Darum zweierlei: ein Hinweis direkt an der Nachricht (aufzaehlungHinweis) und eine Kontrolle danach (wocheAufraeumen).
+const FUELL_WORTE = /(?:^|[^a-zäöüß])(?:auff(?:ü|ue)ll|f(?:ü|ue)ll|voll machen|standard|typisch|(?:ü|ue)blich|gewohnt|wie immer|denk dir|schreib einfach|fill|usual|typical|default|make up)/i;
+const DAUER_WORTE = /(?:^|[^a-zäöüß])(?:ganze[nr]? woche|jeden tag|alle tage|t(?:ä|ae)glich|durchgehend|immer|whole week|all week|every day|daily)(?![a-zäöüß])/i;
+const FEHL_WORTE = /schule|unterricht|krank|urlaub|feiertag|school|sick|vacation|holiday/i;
+const TAG_NENNUNG = /(?:^|[^a-zäöüß])(?:montag|dienstag|mittwoch|donnerstag|freitag|monday|tuesday|wednesday|thursday|friday|mo|di|mi|fr)(?:s|en)?(?![a-zäöüß])/i;
+const TAG_NENNUNG_DO = /(?:^|[^a-zäöüß])do(?![a-zäöüß])/i;      // auf /en/ ein Verb
+const SONST_WORTE = /(?:^|[^a-zäöüß])(?:sonst|ansonsten|ander(?:e|en|er) tag|(?:ü|ue)brig|restlich|other days|rest of)/i;
+// „kürzer, ohne Fettdruck und in Stichpunkten“ zählt auch auf, meint aber den Text. Im Zweifel gilt: keine Aufzählung,
+// dann läuft alles wie vor dem 22.12.2026.
+const UMBAU_WORTE = /(?:^|[^a-zäöüß])(?:k(?:ü|ue)rze|l(?:ä|ae)nger|ausf(?:ü|ue)hrlich|ich-form|fett|stichpunkt|flie(?:ß|ss)text|umformul|formulier|(?:ä|ae)nder|l(?:ö|oe)sch|ersetz|streich|verschieb|tausch|statt|shorter|longer|rewrite|rephrase|delete|remove|replace|instead)/i;
+function angaben(text) {
+    return String(text || '').split(/[,;\n]+|\.\s|\s(?:und|dann|sowie|and|then)\s/i).map(s => s.trim()).filter(s => /[a-zäöüß]{3}/i.test(s));
+}
+// „passt so, danke“ hat auch zwei Teile. Eine Tätigkeit erkennt man am Partizip oder an einem Substantiv.
+const GEREDE = /^(?:danke|passt|super|okay|ok|ja|jo|joa|nein|ne|genau|stimmt|perfekt|cool|gut|top|klar|bitte|mega|thanks|thank|yes|no|great|fine|perfect|nice)(?![a-zäöüß])/i;
+const PARTIZIP = /(?:^|[^a-zäöüß])(?:[a-zäöüß]*ge[a-zäöüß]{2,}(?:t|en)|[a-zäöüß]{3,}iert|(?:be|ver|er|ent|zer|über|unter)[a-zäöüß]{3,}t|[a-z]{3,}ed)(?![a-zäöüß])/i;
+const istTaetigkeit = (x) => PARTIZIP.test(x) || (!GEREDE.test(x) && /[A-ZÄÖÜ][a-zäöüß]{3}/.test(x));
+// Er zählt auf, was war, und nennt dazu höchstens Schul- oder Fehltage. Liefert die Angaben oder null.
+// Was NACH dem Schultag kommt, gehört zu ihm („Mittwoch Schule, Englisch und Mathe“), außer er sagt „sonst“.
+function freieAufzaehlung(text) {
+    const s = String(text || '').trim();
+    if (FUELL_WORTE.test(s) || DAUER_WORTE.test(s) || UMBAU_WORTE.test(s) || /\?$/.test(s) || tagAbschnitte(s)) return null;
+    const a = angaben(s.replace(/(?:^|\s)(?:kw|week|cw)\s*\d{1,2}\s*:?/gi, ' '));
+    if (a.length < 2 || (/(?:^|\s)(?:nur|only|just)\s/i.test(s) && a.length < 4)) return null;
+    const nenntTag = (x) => TAG_NENNUNG.test(x) || (!istEn() && TAG_NENNUNG_DO.test(x));
+    if (a.some(x => nenntTag(x) && !FEHL_WORTE.test(x) && !SONST_WORTE.test(x))) return null;
+    let frei = 0, amSchultag = false;
+    a.forEach(x => {
+        if (SONST_WORTE.test(x)) amSchultag = false;
+        else if (FEHL_WORTE.test(x)) { amSchultag = true; return; }
+        if (!amSchultag && istTaetigkeit(x)) frei++;
+    });
+    return frei > 1 || (frei && a.some(x => FEHL_WORTE.test(x))) ? a : null;
+}
+function aufzaehlungHinweis() {
+    return '[Hinweis der App: Er zählt auf, was in der Woche war, ohne Tage dazu zu sagen. Verteil es auf die leeren Arbeitstage: ' +
+        'JEDE genannte Tätigkeit steht in "days" – und zwar genau EINMAL in der ganzen Woche. Kein Tag ist eine Kopie eines anderen. ' +
+        'Einen Drucker repariert man nicht zweimal. Zwei zusammen genannte Dinge dürfen auf zwei Tage. ' +
+        '„An den anderen Tagen Arbeit“ ist keine Tätigkeit. Schreib nur, was er nennt: keine Unterpunkte, keine Teilschritte, keine Ursachen dazu. ' +
+        'Reicht es nicht für alle Tage, bleiben die übrigen leer, und "antwort" fragt danach. ' +
+        'Schulfächer und Abkürzungen wörtlich wie bei ihm, kein Fach, das er nicht nennt.]';
+}
+// Gemessen 22.12.2026 („Mittwoch war Schule …, ansonsten Kabel gepatcht, Notebook … aufgesetzt“): in 1 von 2 Läufen
+// blieben alle Arbeitstage leer, die Antwort meldete die Tätigkeiten trotzdem als eingetragen. Dann fragt senden()
+// EINMAL nach, statt die Woche halb leer stehen zu lassen.
+const NACHFASS_HINWEIS = '[Hinweis der App: Deine letzte Antwort auf diese Nachricht ließ alle Arbeitstage leer, obwohl er Tätigkeiten nennt. ' +
+    'Trag sie jetzt in "days" ein, jede einmal, verteilt auf die leeren Arbeitstage. Der Schultag bleibt dabei Schultag.]';
+function hatArbeitstag(days) {
+    return Array.isArray(days) && days.some(d => d && !d.schule && !d.status && Array.isArray(d.entries) && d.entries.some(x => typeof x === 'string' && x.trim()));
+}
+const zeilenKern = (z) => String(z || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ' ').trim();
+// Substantive, Produktnamen, Kürzel: dort steckt Erfundenes. Verben („geprüft“, „angepasst“) sagen nichts.
+function hauptwoerter(z) {
+    const text = String(z || '').split('**').join('').replace(/^\s*-\s*/, '');
+    const w = text.match(/[A-Za-zÄÖÜäöüß0-9]+/g) || [];
+    return w.filter((x, i) => /^[A-ZÄÖÜ0-9]/.test(x) && (x.length >= 4 || /^[A-ZÄÖÜ0-9]{2,}$/.test(x)) &&
+        !(i === 0 && w.length > 1 && /(?:e|en|er|es|te)$/.test(x) && /^[A-ZÄÖÜ]/.test(w[1]))).map(x => x.toLowerCase());
+}
+function wortBelegt(w, quelle) {
+    if (w.length <= 3) return quelle.includes(' ' + w + ' ') || quelle.includes(' ' + w + 's ');
+    return quelle.includes(w.slice(0, Math.max(4, w.length - 3)));
+}
+// Oberpunkt samt seinen Unterpunkten: nur zusammen verschieben, sonst hängt ein Unterpunkt am falschen.
+function zeilenGruppen(entries) {
+    return entries.reduce((g, e) => {
+        if (bhIstUnterpunkt(e) && g.length) g[g.length - 1].push(e); else g.push([e]);
+        return g;
+    }, []);
+}
+// Prüft die frisch gefüllten Tage. Angefasst wird nur, was vor der Nachricht leer war: eine Wiederholung,
+// die er selbst so stehen hat, ist seine Sache.
+// frei: Ergebnis von freieAufzaehlung — oder null, wenn er einen bestimmten Tag meint (Datum, Tag-Knopf).
+// Liefert { entwurf, verschoben, leer: [Index …], frei }.
+function wocheAufraeumen(alt, entwurf, geaendert, text, quellen, frei) {
+    const e = JSON.parse(JSON.stringify(entwurf));
+    const neu = geaendert.filter(i => !tagHatInhalt((alt || leererEntwurf()).tage[i])).map(i => e.tage[i]);
+    const arbeit = neu.filter(t => !t.isSchoolDay && !t.dayStatus && t.entries.length);
+    let verschoben = false;
+    if (frei) {
+        // Mehr Zeilen als Angaben → es ist etwas dazugekommen. Weg fällt nur ein Unterpunkt, den keine seiner
+        // Nachrichten hergibt; Oberpunkte bleiben immer. Englische Substantive sind nicht erkennbar.
+        const q = ' ' + zeilenKern(quellen) + ' ';
+        if (!istEn() && neu.reduce((n, t) => n + t.entries.length, 0) > frei.length) {
+            arbeit.forEach(t => {
+                t.entries = t.entries.filter(x => {
+                    if (!bhIstUnterpunkt(x)) return true;
+                    const h = hauptwoerter(x);
+                    return !h.length || h.filter(w => wortBelegt(w, q)).length / h.length >= 0.6;
+                });
+            });
+        }
+        // Ein Fach aus Vorwissen oder Lernprofil, das er diesmal nicht genannt hat („ERM Modell bei AuEP“ → WISO).
+        const fremd = zeilenKern(vorwissenText());
+        const fachFremd = (f) => {
+            const w = zeilenKern(f).split(' ').filter(x => x.length >= 4);
+            return w.length > 0 && fremd.includes(zeilenKern(f)) && !w.some(x => wortBelegt(x, q) || q.split(' ').some(y => y.length >= 5 && x.includes(y)));
+        };
+        neu.filter(t => t.isSchoolDay).forEach(t => {
+            t.schoolTopic = t.schoolTopic.split(/\s*,\s*/).filter(f => !fachFremd(f)).join(', ');
+            t.entries = t.entries.map(x => {
+                const m = /^((?:\*\*)?)([^:*]{3,50})\1:\s+(?=\S)/.exec(x);
+                return m && fachFremd(m[2]) ? x.slice(m[0].length).replace(/^./, c => c.toUpperCase()) : x;
+            });
+        });
+    }
+    if (!DAUER_WORTE.test(text)) {
+        const orte = new Map();
+        arbeit.forEach(t => { t.gruppen = zeilenGruppen(t.entries); });
+        arbeit.forEach(t => t.gruppen.forEach(g => {
+            // Beim Auffüllen ist „Helpdesk“ mit anderen Unterpunkten andere Arbeit; hat er es EINMAL genannt, nicht.
+            const k = frei ? zeilenKern(g[0]) : zeilenKern(g.join(' '));
+            const o = orte.get(k) || orte.set(k, { g: g.slice(), tage: [] }).get(k);
+            if (!o.tage.includes(t)) o.tage.push(t);
+            g.forEach(z => { if (!o.g.some(y => zeilenKern(y) === zeilenKern(z))) o.g.push(z); });
+        }));
+        const doppelt = [...orte.values()].filter(o => o.tage.length > 1);
+        // Ohne Aufzählung (er wollte gefüllte Tage) nur, wenn es für jeden Tag reicht.
+        if (doppelt.length && (frei || orte.size >= arbeit.length)) {
+            verschoben = true;
+            const voll = new Map(arbeit.map(t => [t, []]));
+            orte.forEach(o => { if (o.tage.length === 1) voll.get(o.tage[0]).push(o.g); });
+            // Was an den wenigsten Tagen stehen darf, zuerst: sonst bleibt für das Letzte nur ein voller Tag.
+            doppelt.sort((a, b) => a.tage.length - b.tage.length).forEach(o => {
+                const ziel = o.tage.reduce((a, b) => voll.get(b).length < voll.get(a).length ? b : a);
+                voll.get(ziel).push(o.g);
+            });
+            arbeit.forEach(t => {
+                const z = voll.get(t).flat();
+                // Er wollte volle Tage: lieber eine Wiederholung als ein leeres Blatt.
+                if (z.length || frei) t.entries = z;
+            });
+        }
+        arbeit.forEach(t => { delete t.gruppen; });
+    }
+    const { tage: arbeitstage, schultage } = AIStudio.konfig();
+    if (frei) {
+        // Gemessen: in 3 von 6 Läufen lag alles am Freitag, Montag, Dienstag und Donnerstag blieben leer.
+        const plaetze = arbeitstage.filter(i => !tagHatInhalt((alt || leererEntwurf()).tage[i]))
+            .filter(i => !(schultage || []).includes(i) || e.tage[i].entries.length).map(i => e.tage[i])
+            .filter(t => !t.isSchoolDay && !t.dayStatus);
+        const gruppen = plaetze.flatMap(t => zeilenGruppen(t.entries));
+        if (plaetze.some(t => !t.entries.length) && plaetze.some(t => zeilenGruppen(t.entries).length > 1)) {
+            verschoben = true;
+            const n = Math.min(plaetze.length, gruppen.length);
+            plaetze.forEach((t, i) => {
+                t.entries = i < n ? gruppen.slice(Math.floor(i * gruppen.length / n), Math.floor((i + 1) * gruppen.length / n)).flat() : [];
+            });
+        }
+    }
+    const leer = e.tage.filter(t => !tagHatInhalt(t) && !t.isSchoolDay && !t.dayStatus && arbeitstage.includes(tagIndex(t.name)));
+    return {
+        entwurf: e, verschoben, leer: leer.map(t => tagIndex(t.name)), frei: !!frei,
+        voll: e.tage.map((t, i) => tagHatInhalt(t) || t.isSchoolDay || t.dayStatus ? i : -1).filter(i => i >= 0),
+        verloren: !!frei && !arbeit.length && leer.length > 1,
+    };
+}
+// Der Antworttext entsteht VOR den Tagen und passt nicht immer dazu: im gemeldeten Fall „Bei den leeren Tagen habe
+// ich nichts hinzugefügt“ über fünf gefüllten Tagen.
+function antwortRichtigstellen(antwort, auf) {
+    const aufzaehlen = (l) => l.map(i => '**' + TAGE()[i] + '**').join(', ').replace(/, ([^,]*)$/, Lx(' und ', ' and ') + '$1');
+    const namen = aufzaehlen(auf.leer), mehr = auf.leer.length > 1;
+    const frage = !namen ? '' : Lx(namen + (mehr ? ' sind' : ' ist') + ' noch leer. Was war da, oder soll ich ' + (mehr ? 'sie' : 'ihn') + ' füllen?',
+        namen + (mehr ? ' are' : ' is') + ' still empty. What did you do, or should I fill ' + (mehr ? 'them' : 'it') + '?');
+    if (auf.verloren) {
+        return (auf.voll.length ? Lx('Bisher steht nur ' + aufzaehlen(auf.voll) + ' drin. ', 'So far only ' + aufzaehlen(auf.voll) + ' is in. ') : '') +
+            Lx('Den Rest konnte ich keinem Tag zuordnen. Schreib ihn mir am besten mit Tag dazu, etwa „Mo Drucker, Di Archiv“.',
+                'I could not match the rest to a day. Best send it again with the day, like “Monday printer, Tuesday archive”.');
+    }
+    if (auf.verschoben && !auf.frei) return Lx('Deine Woche steht drin, aufgefüllt mit dem, was bei dir typisch ist. Schau kurz drüber, ob es so stimmt.',
+        'Your week is in, filled with what is typical for you. Have a quick look to see if it is right.');
+    if (auf.verschoben) {
+        return Lx('Deine Woche steht drin, jede Tätigkeit genau einmal.', 'Your week is in, each task exactly once.') +
+            ' ' + (frage || Lx('Du kannst sie übernehmen.', 'You can add it to your report book.'));
+    }
+    // „Montag, Dienstag, Donnerstag und Freitag sind noch leer“, obwohl Donnerstag und Freitag gefüllt waren (gemessen).
+    const saetze = antwort.match(/[^.!?]+[.!?]*\s*/g) || [antwort];
+    const falsch = (s) => {
+        const wo = s.search(/\b(?:leer|empty)/i);
+        // „Die Woche ist komplett“ über einem leeren Freitag (gemessen, 2 von 6).
+        if (wo < 0 && auf.frei && auf.leer.length && (/\b(?:komplett|vollständig|complete|alle (?:arbeits)?tage|every day|all days)\b/i.test(s) || auf.leer.some(i => s.includes(TAGE()[i])))) return true;
+        if (wo < 0 || !/\b(?:nichts|noch|bleib\w*|gelassen|nothing|still|left)\b/i.test(s)) return false;
+        // „**Mittwoch** steht drin, Montag ist noch leer“: nur die Tage zählen, die zum „leer“ gehören.
+        const davor = s.slice(0, wo).split(/drin|eingetragen|gefüllt|filled|entered|is in\b/i).pop();
+        const genannt = [0, 1, 2, 3, 4].filter(i => davor.includes(TAGE()[i]));
+        return genannt.length ? genannt.some(i => auf.voll.includes(i)) : !auf.leer.length;
+    };
+    if (!saetze.some(falsch)) return antwort;
+    const bleibt = saetze.filter(s => !falsch(s)).join('').trim();
+    // „Freitag ist noch leer“ kann in einem anderen, richtigen Satz schon stehen.
+    const gefragt = /\b(?:noch|bleib\w*|still)\b[^.!?]*\b(?:leer|empty)/i.test(bleibt);
+    return [bleibt || Lx('Ist eingetragen.', 'Added.'), gefragt ? '' : frage].filter(Boolean).join(' ');
 }
 
 // Aus dem Entwurf die Woche im Format von generate() — damit Formular,
@@ -1798,7 +1999,7 @@ function systemPrompt() {
         '[DAYS] Der KOMPLETTE Wochenentwurf NACH dieser Nachricht, immer alle fünf Tage Montag bis Freitag in dieser Reihenfolge. "day" ist ein fester Schlüssel und bleibt deutsch.',
         '- Tage, die sich nicht ändern, übernimmst du wörtlich aus dem AKTUELLEN ENTWURF unten — auch wenn sie dir zu kurz erscheinen. Ein Tag wird nur neu geschrieben, wenn die Nachricht ihn betrifft.',
         '- Was der Azubi erzählt, trägst du beim passenden Tag ein. Nennt er einen Tag oder ein Datum, nur dort. Nennt er keinen Tag ("diese Woche habe ich X gemacht"), verteile es auf die Arbeitstage, die noch leer sind.',
-        '- "nur X", "sonst nur X", "den Rest der Woche X", "ansonsten X", "die anderen Tage X": X gilt für ALLE Arbeitstage, die im Entwurf noch leer sind. Sofort eintragen, NICHT zurückfragen. Beispiel: im Entwurf steht nur Mittwoch (Schule), der Azubi schreibt "nur PCs ausgepustet" → Montag, Dienstag, Donnerstag und Freitag bekommen das Reinigen der PCs.',
+        '- "nur X", "sonst nur X", "den Rest der Woche X", "ansonsten X", "die anderen Tage X": X gilt für ALLE Arbeitstage, die im Entwurf noch leer sind. Sofort eintragen, NICHT zurückfragen. Beispiel: im Entwurf steht nur Mittwoch (Schule), der Azubi schreibt "nur PCs ausgepustet" → Montag, Dienstag, Donnerstag und Freitag bekommen das Reinigen der PCs. Das gilt nur für EINE durchgehende Tätigkeit. Zählt er mehrere auf und sagt dazu nur, dass an den anderen Tagen Arbeit war, verteilst du die Aufzählung, jede Tätigkeit einmal.',
         '- Im Zweifel trägst du ein, statt zu fragen. Ändern kann er es danach mit einem Satz.',
         '- ERFINDE NICHTS. Keine Tätigkeit, die der Azubi nicht genannt hat. Teilschritte nur, wenn sie aus seinen Worten folgen; keine Ursachen, Prüfschritte, Tests oder Dokumentation dazu, und kein Ausgang umgedreht (aus "Support angeschrieben, Ersatzgerät bekommen" wird nie "repariert"). Ein Tag ohne Angabe bleibt leer: "entries": [].',
         // Gemessen 16.10.2026 live: "schreib mir einen py code für einen randomizer" landete
@@ -2308,6 +2509,7 @@ async function senden(e, vorgabeText, opt) {
         knopfZustand();
         return;
     }
+    const frei = datum || (opt && Array.isArray(opt.nurTage)) ? null : freieAufzaehlung(text);
     let ergebnis = null, grund = '';
     // "Cloud-KI aktiv" ist der einzige Ausstieg (Notiz). Bis v7.9.3 schickte
     // der Chat jede Nachricht trotzdem an /verstehen — wer die Cloud bewusst
@@ -2333,9 +2535,18 @@ async function senden(e, vorgabeText, opt) {
         };
         const abschnitte = tagAbschnitte(text);
         const hinweis = [datum ? datumHinweis(datum) : woche ? wocheHinweis(woche) : '', schreibBitte(text) ? SCHREIB_HINWEIS : '',
-            abschnitte ? abschnittHinweis(abschnitte) : ''].filter(Boolean).join('\n');
+            abschnitte ? abschnittHinweis(abschnitte) : '',
+            frei && gespraech.entwurf.tage.filter(t => !tagHatInhalt(t)).length > 1 ? aufzaehlungHinweis() : ''].filter(Boolean).join('\n');
         try { ergebnis = await denken(text, hinweis, beiStrom); }
         catch (err) { grund = err && err.message; }
+        if (ergebnis && frei && gespraech.id === chatId && !hatArbeitstag(ergebnis.days) && gespraech.entwurf.tage.filter(t => !tagHatInhalt(t)).length > 1) {
+            if (typeof bhMess === 'function') bhMess('assistent_nachgefasst');
+            stromZeigen(null);
+            try {
+                const zweite = await denken(text, hinweis + '\n' + NACHFASS_HINWEIS, beiStrom);
+                if (hatArbeitstag(zweite.days)) ergebnis = zweite;
+            } catch (err) { /* Die erste Antwort gilt; antwortRichtigstellen sagt, was fehlt. */ }
+        }
     }
     beschaeftigt = false;
     wartenEnden();
@@ -2361,6 +2572,9 @@ async function senden(e, vorgabeText, opt) {
     const nurTage = opt && Array.isArray(opt.nurTage) ? opt.nurTage : null;
     const zus = entwurfZusammenfuehren(gespraech.entwurf, ergebnis.days, k.form,
         nurTage || erlaubteTage(text, datum, geaendert), abschriftVerbote(k));
+    const auf = wocheAufraeumen(gespraech.entwurf, zus.entwurf, zus.geaendert, text,
+        gespraech.nachrichten.filter(n => n.rolle === 'nutzer').map(n => n.text).join('\n'), frei);
+    zus.entwurf = auf.entwurf;
     zus.entwurf.kw = kwDatum ? kwVon(kwDatum) : (geaendert.includes('kw') ? k.kw : (gespraech.entwurf.kw || k.kw));
     if (zus.geaendert.length && entwurfHatInhalt(gespraech.entwurf)) vorStand = JSON.parse(JSON.stringify(gespraech.entwurf));
     if (ziel) gespraech.montag = ziel;
@@ -2374,7 +2588,7 @@ async function senden(e, vorgabeText, opt) {
         bhMess('assistent_antwort_ohne_entwurf');
         if (!k.bereit) bhMess('assistent_antwort_ohne_entwurf_ohne_beruf');
     }
-    let antwortText = ergebnis.antwort.trim().slice(0, 600);
+    let antwortText = antwortRichtigstellen(ergebnis.antwort.trim().slice(0, 600), auf);
     if (zus.verworfen.length && nurTage) {
         // Knopf-Bitte: die gesperrten Tage hatten meist schon Text — „noch leer“ waere falsch.
         const namen = zus.verworfen.sort().map(i => TAGE()[i]).join(', ');
@@ -2504,6 +2718,7 @@ function oeffnen(chatId, leise) {
     verlaufZeichnen();
     knopfZustand();
     tastaturVerkleinert(true);
+    if (!leise) zurueckTaste();   // leise = Vorschau hinter "Gestalten", dort gehoert Zurueck dem Blatt
     // Am Handy nicht von selbst fokussieren: die Tastatur deckte sonst beim Oeffnen
     // die halbe Woche ab (gemessen im Emulator, 384 x 783: 505 px blieben).
     if (!leise && !(window.matchMedia && matchMedia('(pointer: coarse)').matches))
@@ -2527,6 +2742,24 @@ function tastaturVerkleinert(an) {
         viewportVorher = null;
     }
 }
+function eineStufeZurueck() {
+    const menue = $('aicModellMenue');
+    if (menue && !menue.hidden) { modellMenue(false); const b = $('aicModell'); if (b) b.focus(); return; }
+    if (vorwissenOffen()) { vorwissenZu(); return; }
+    if (gelerntOffen()) { gelerntZu(); return; }
+    // Liegt das Einstellungs-Sheet darueber, schliesst Escape zuerst das.
+    const p = $('aiStudioPanel');
+    if (p && p.classList.contains('open')) { AIStudio.close(); return; }
+    schliessen();
+}
+// Zurueck-Taste und -Geste auf Android: bis v10.2.1 verliess sie mitten im Chat die ganze Seite.
+// Nur mit Finger, am PC macht Escape dasselbe ueber keydown.
+let wache = null;
+function zurueckTaste() {
+    if (wache || !offen || !window.CloseWatcher || !window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
+    wache = new CloseWatcher();
+    wache.onclose = () => { wache = null; if (offen) eineStufeZurueck(); zurueckTaste(); };
+}
 function schliessen(leise) {
     const v = $('aicView');
     if (!v) return;
@@ -2536,6 +2769,7 @@ function schliessen(leise) {
         : entwurfHatInhalt(gespraech.entwurf) ? 'assistent_zu_mit_entwurf'
         : gespraech.nachrichten.length ? 'assistent_zu_ohne_entwurf' : 'assistent_zu_ungenutzt');
     offen = false;
+    if (wache) { wache.destroy(); wache = null; }
     v.hidden = true;
     tastaturVerkleinert(false);
     if (window.AISVerlauf) AISVerlauf.zu(true);
@@ -3037,17 +3271,8 @@ function init() {
             if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); senden(); }
         });
     }
-    document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape' || !offen) return;
-        const menue = $('aicModellMenue');
-        if (menue && !menue.hidden) { modellMenue(false); const b = $('aicModell'); if (b) b.focus(); return; }
-        if (vorwissenOffen()) { vorwissenZu(); return; }
-        if (gelerntOffen()) { gelerntZu(); return; }
-        // Liegt das Einstellungs-Sheet darueber, schliesst Escape zuerst das.
-        const p = $('aiStudioPanel');
-        if (p && p.classList.contains('open')) { AIStudio.close(); return; }
-        schliessen();
-    });
+    // preventDefault: sonst meldet sich nach dem keydown auch noch der CloseWatcher und schliesst eine zweite Ebene.
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && offen) { e.preventDefault(); eineStufeZurueck(); } });
     // Beim Schliessen des Sheets den Stand neu zeichnen: dort wurde ggf. etwas
     // von Hand umgestellt (Arbeitstage!), und Profilzeile und Karte muessen es zeigen.
     if (studioDa() && typeof AIStudio.close === 'function') {
@@ -3076,7 +3301,7 @@ else init();
 
 return {
     chats, chatSuche, chatOeffnen, neuerChat, chatLoeschen, chatWiederherstellen, aktiverChat,
-    oeffnen, schliessen, senden, einstellungen, uebernehmen, bearbeiten,
+    oeffnen, schliessen, zurueckTaste, senden, einstellungen, uebernehmen, bearbeiten,
     entwurfUebernehmen, entwurfBearbeiten, fuellen, ohneKi,
     ausVerlauf, neueWoche, vorschlag, rail, profilZeichnen, verlaufLoeschen, gespraechLoeschen,
     modellMenue, modellWaehlen, hinweisWeg, preisHinweisWeg,
@@ -3089,7 +3314,7 @@ return {
         vorschlaegeFuer, mehrwochenWunsch, schreibBitte, SCHREIB_HINWEIS, kwAusText, vorwissenText, vorwissenSetzen, vorwissenBitte, eigeneBerichte, berichteAlsVorwissen, VORWISSEN_MAX,
         lernProfil,
         ersterJsonWert, teilAntwort, streamLesen, streamFaehig, stromHTML, denken, systemPrompt, chipsFuer, profilTeile, wochenSchluessel, istAbgelaufen,
-        kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage, tagAbschnitte, abschnittHinweis,
+        kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage, tagAbschnitte, abschnittHinweis, freieAufzaehlung, wocheAufraeumen, antwortRichtigstellen, hatArbeitstag, NACHFASS_HINWEIS,
         leererEntwurf, entwurfLesen, wochenwechsel, schnellHTML, feinHTML, entwurfHTML, tagAlsText, wocheAlsText,
         vorStand: () => vorStand, werHatGeschrieben, hinweisHTML, HINWEIS_KEY, preisHinweisHTML, PREIS_HINWEIS_KEY, stilStufe, stilNaechster,
         speichern, montagFuer, gespraech: () => gespraech, setzeEntwurf: (e) => { gespraech.entwurf = e; },

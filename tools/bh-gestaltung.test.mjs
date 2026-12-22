@@ -50,8 +50,12 @@ const mitUi = (o) => {
         window.AISChat = {
             leise: [],
             oeffnen(id, leise) { this.leise.push(leise); document.getElementById('aicView').hidden = false; },
-            schliessen(leise) { this.leise.push(leise); document.getElementById('aicView').hidden = true; }
+            schliessen(leise) { this.leise.push(leise); document.getElementById('aicView').hidden = true; },
+            wachen: 0,
+            zurueckTaste() { this.wachen++; }
         };
+        window.waechter = [];
+        window.CloseWatcher = class { constructor() { this.an = true; waechter.push(this); } destroy() { this.an = false; } };
     `);
     w.HTMLElement.prototype.setPointerCapture = () => {};
     w.eval(UI);
@@ -210,6 +214,74 @@ console.log('Das Blatt');
     w.BHGestalten.auf('seite');
     ok(![...w.document.querySelectorAll('.gb-t')].some(t => t.textContent === 'Breite der Seite'), 'am Handy fehlt, was dort nichts bewirkt');
     ok([...w.document.querySelectorAll('.gb-halb')].every(b => b.hidden), '... auch das Nebeneinander');
+}
+
+// Umbau vom 22.12.2026, im Emulator mit dem Finger gefunden: 201 von 384 px Bedienflaeche, die Seite sprang beim
+// Verschieben an den ALTEN Platz, und die Zurueck-Taste verliess das Berichtsheft.
+console.log('Am Handy');
+{
+    const w = mitUi({ breit: false }), d = w.document, $ = (s) => d.querySelector(s);
+    d.getElementById('aicView').hidden = false;      // der Chat war offen
+    w.BHGestalten.auf('seite');
+    ok($('.gb-mitte .gb-looks') && $('.gb-mitte .gb-reiter') && $('.gb-mitte .gb-fuss') && !$('.gb-mitte .gb-kopf'), 'unter dem Kopf rollt alles gemeinsam');
+    ok(w.waechter.length === 1 && w.waechter[0].an, 'das Blatt faengt die Zurueck-Taste ab');
+    w.waechter[0].onclose();
+    ok(!d.documentElement.classList.contains('g-offen'), 'Zurueck schliesst das Blatt, nicht die Seite');
+    ok(w.AISChat.wachen === 1 && !$('#aicView').hidden, 'der Chat steht wieder da und faengt das naechste Zurueck');
+    w.BHGestalten.auf('seite');
+    const e = new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    $('.gb').dispatchEvent(e);
+    ok(e.defaultPrevented && !w.waechter[1].an, 'Escape: preventDefault, sonst schloesse der Waechter des Chats gleich mit');
+}
+{
+    const w = mitUi({ breit: true });
+    w.BHGestalten.auf('seite');
+    ok(w.waechter.length === 0, 'Gegenprobe: am PC kein Waechter');
+}
+{
+    const w = mitUi({ breit: false }), d = w.document, G = w.BHGestaltung, rollt = [];
+    // jsdom hat kein Layout: jeder Block ist hier 1000 px hoch und liegt dort, wo er in der Seite steht.
+    const lage = (el) => { const i = G.BLOECKE.map(b => d.querySelector('.container ' + b.wo)).sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1)).indexOf(el); return i < 0 ? 0 : i * 1000 + (gleitet ? 1000 : 0); };
+    // Waehrend der Bewegung misst der Browser noch den alten Platz.
+    let gleitet = false;
+    w.Element.prototype.animate = function () { gleitet = true; return { finished: Promise.resolve(), cancel() {} }; };
+    w.Element.prototype.getClientRects = () => [1];
+    w.Element.prototype.getBoundingClientRect = function () { const t = lage(this); return { top: t, bottom: t + 1000, left: 0, right: 0, width: 300, height: 1000 }; };
+    w.scrollTo = (o) => rollt.push(o.top);
+    w.BHGestalten.auf('seite');
+    rollt.length = 0; gleitet = false;
+    const letzter = G.wert('bloecke').at(-1).id, griff = () => d.querySelector('.gb-teil[data-id="' + letzter + '"] .gb-griff');
+    for (let i = 0; i < 6; i++, gleitet = false) griff().dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }));
+    ok(G.wert('bloecke')[0].id === letzter, 'der letzte Teil ist oben');
+    ok(rollt.join() === '4980,3980,2980,1980,980', 'die Seite geht mit an den NEUEN Platz, nicht an den alten: ' + rollt.join());
+    const unten = G.wert('bloecke').at(-1).id;
+    d.querySelector('.gb-teil[data-id="' + unten + '"] .gb-auge').click();
+    gleitet = false; rollt.length = 0;
+    d.querySelector('#gbUndo').click();
+    ok(rollt.join() === '5980', 'Rueckgaengig zeigt den Teil, um den es geht: ' + rollt.join());
+    d.querySelector('#gbUndo').click();
+    ok(gleitet, 'Gegenprobe: es wird ueberhaupt bewegt');
+}
+{
+    const lauf = CHAT.slice(CHAT.indexOf('function eineStufeZurueck'), CHAT.indexOf('function schliessen(leise)'));
+    const f = (stand, grob = true) => {
+        const spur = [], el = { aicModellMenue: { hidden: !stand.menue }, aicModell: { focus() {} }, aiStudioPanel: { classList: { contains: () => !!stand.studio } } };
+        const W = [];
+        const win = { CloseWatcher: class { constructor() { W.push(this); } destroy() {} }, matchMedia: () => ({ matches: grob }) };
+        const api = new Function('$', 'modellMenue', 'vorwissenOffen', 'vorwissenZu', 'gelerntOffen', 'gelerntZu', 'AIStudio', 'schliessen', 'window', 'CloseWatcher', 'matchMedia',
+            'let offen = true;' + lauf + ';return { eineStufeZurueck, zurueckTaste };')(
+            id => el[id], () => spur.push('menue'), () => !!stand.vw, () => spur.push('vw'), () => !!stand.lp, () => spur.push('lp'),
+            { close: () => spur.push('studio') }, () => spur.push('chat'), win, win.CloseWatcher, win.matchMedia);
+        return { spur, W, ...api };
+    };
+    const folge = [[{ menue: 1, vw: 1 }, 'menue'], [{ vw: 1, lp: 1 }, 'vw'], [{ lp: 1, studio: 1 }, 'lp'], [{ studio: 1 }, 'studio'], [{}, 'chat']];
+    ok(folge.every(([s, soll]) => { const x = f(s); x.eineStufeZurueck(); return x.spur.join() === soll; }), 'Zurueck im Chat schliesst immer nur die oberste Ebene');
+    const a = f({ vw: 1 }); a.zurueckTaste(); a.zurueckTaste();
+    ok(a.W.length === 1, 'nie zwei Waechter zugleich');
+    a.W[0].onclose();
+    ok(a.spur.join() === 'vw' && a.W.length === 2, 'nach dem Vorwissen faengt der Chat das naechste Zurueck');
+    const pc = f({}, false); pc.zurueckTaste();
+    ok(pc.W.length === 0, 'Gegenprobe: mit Maus kein Waechter');
 }
 
 console.log('Der Nachweis bleibt gleich');

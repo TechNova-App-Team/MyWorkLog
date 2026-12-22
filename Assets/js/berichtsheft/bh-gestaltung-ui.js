@@ -16,6 +16,8 @@
     const passt = (q) => !!(window.matchMedia && matchMedia(q).matches);
     const ruhig = () => passt('(prefers-reduced-motion: reduce)');
     const breit = () => passt('(min-width: 900px)');
+    // Was rollt: breit nur der Inhalt, schmal alles unter dem Kopf (gestaltung-blatt.css).
+    const roller = () => breit() ? rumpf : mitte;
     const BLATT_BREITE = 372;   // wie .gb in gestaltung-blatt.css
     const KURVE = 'cubic-bezier(0.32, 0.72, 0, 1)';
 
@@ -109,7 +111,7 @@
         ]
     };
 
-    let blatt = null, rumpf = null, offen = false, jetzt = 'seite', zurueckZu = null, chatWarOffen = false;
+    let blatt = null, rumpf = null, mitte = null, wache = null, offen = false, jetzt = 'seite', zurueckZu = null, chatWarOffen = false;
 
     // ── Messung: nur welcher Regler, nie der Inhalt. Je Regler einmal pro Seitenaufruf.
     const gemessen = new Set();
@@ -283,9 +285,7 @@
     }
     function bloeckeSetzen(neu, ort) {
         messen('aufbau');
-        mitGleiten(() => aendern({ bloecke: neu }));
-        const b = G.BLOECKE.find(x => x.id === ort);
-        if (b && G.wert('bloecke').find(x => x.id === ort).an) zeigeOrt([b.wo]);
+        mitGleiten(() => aendern({ bloecke: neu }), () => zeigeBlock(ort));
     }
     function versetzen(id, weg) {
         const l = G.wert('bloecke').slice(), i = l.findIndex(b => b.id === id), j = i + weg;
@@ -377,7 +377,7 @@
         if (!t || zieht || e.button) return;
         const griff = e.target.closest('.gb-griff');
         if (!griff && (e.pointerType === 'touch' || e.target.closest('button'))) return;
-        zieht = { t, id: e.pointerId, x: e.clientX, y: e.clientY, ox: t.offsetLeft, oy: t.offsetTop, sy: rumpf.scrollTop, los: false, px: e.clientX, py: e.clientY, raf: 0 };
+        zieht = { t, id: e.pointerId, x: e.clientX, y: e.clientY, ox: t.offsetLeft, oy: t.offsetTop, sy: roller().scrollTop, los: false, px: e.clientX, py: e.clientY, raf: 0 };
         plan.setPointerCapture(e.pointerId);
         plan.addEventListener('pointermove', ziehen);
         plan.addEventListener('pointerup', ziehEnde);
@@ -405,14 +405,15 @@
             const mitte = zeile ? ziel.offsetLeft + ziel.offsetWidth / 2 : ziel.offsetTop + ziel.offsetHeight / 2, p = zeile ? x : y;
             if (j < i ? p < mitte : p > mitte) rutschen(() => plan.insertBefore(z.t, j < i ? ziel : ziel.nextSibling), z.t);
         }
-        z.t.style.transform = 'translate(' + (z.px - z.x + z.ox - z.t.offsetLeft) + 'px,' + (z.py - z.y + rumpf.scrollTop - z.sy + z.oy - z.t.offsetTop) + 'px)';
+        z.t.style.transform = 'translate(' + (z.px - z.x + z.ox - z.t.offsetLeft) + 'px,' + (z.py - z.y + roller().scrollTop - z.sy + z.oy - z.t.offsetTop) + 'px)';
     }
     // Am oberen und unteren Rand rollt das Blatt mit, am Handy passt der Plan nicht ganz hinein.
     function randRollen() {
         const z = zieht;
         if (!z) return;
-        const r = rumpf.getBoundingClientRect(), v = z.py < r.top + 40 ? -7 : z.py > r.bottom - 40 ? 7 : 0;
-        if (v) { const vor = rumpf.scrollTop; rumpf.scrollTop += v; if (rumpf.scrollTop !== vor) ziehLage(); }
+        const f = roller(), oben = breit() ? f.getBoundingClientRect().top : blatt.querySelector('.gb-reiter').getBoundingClientRect().bottom;
+        const v = z.py < oben + 40 ? -7 : z.py > f.getBoundingClientRect().bottom - 40 ? 7 : 0;
+        if (v) { const vor = f.scrollTop; f.scrollTop += v; if (f.scrollTop !== vor) ziehLage(); }
         z.raf = requestAnimationFrame(randRollen);
     }
     function ziehEnde() {
@@ -444,19 +445,40 @@
 
     // ── Die echte Seite ──────────────────────────────────────────────
     // Bloecke gleiten an ihren neuen Platz, statt zu springen: so sieht man, WAS sich bewegt hat.
-    function mitGleiten(tun) {
+    // `danach` misst die Seite: das muss VOR den Bewegungen laufen, waehrenddessen liefert
+    // getBoundingClientRect() noch den alten Platz und die Seite rollte genau dorthin.
+    function mitGleiten(tun, danach) {
         const teile = G.BLOECKE.map(b => document.querySelector('.container ' + b.wo)).filter(Boolean);
         const vor = teile.map(t => t.getBoundingClientRect());
+        // Beim Umsortieren haelt sich Chrome sonst an einem wandernden Block fest und verstellt die Seite.
+        const h = document.documentElement;
+        h.style.overflowAnchor = 'none';
+        requestAnimationFrame(() => requestAnimationFrame(() => { h.style.overflowAnchor = ''; }));
         tun();
+        const jetztLage = teile.map(t => t.getBoundingClientRect());
+        if (danach) danach();
         if (ruhig() || chatOffen()) return;
         teile.forEach((t, i) => {
-            const n = t.getBoundingClientRect(), v = vor[i];
+            const n = jetztLage[i], v = vor[i];
             if (!v.height || !n.height || !t.animate) return;
             const z = t.currentCSSZoom || 1, dx = (v.left - n.left) / z, dy = (v.top - n.top) / z;
             if (Math.abs(dx) > 1 || Math.abs(dy) > 1) t.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 420, easing: KURVE });
         });
     }
     const chatOffen = () => { const v = document.getElementById('aicView'); return !!v && !v.hidden; };
+    function zeigeBlock(id) {
+        const b = G.BLOECKE.find(x => x.id === id);
+        if (b && G.wert('bloecke').find(x => x.id === id).an) zeigeOrt([b.wo]);
+    }
+    // Der Block, der zwischen zwei Aufbauten am weitesten gewandert ist (oder ein- und ausgeblendet wurde).
+    function bewegt(vor, nach) {
+        let id = null, weit = 0;
+        nach.forEach((b, i) => {
+            const j = vor.findIndex(x => x.id === b.id), w = Math.abs(i - j) || (vor[j].an !== b.an ? 1 : 0);
+            if (w > weit) { weit = w; id = b.id; }
+        });
+        return id;
+    }
     function zeigeOrt(orte) {
         if (!orte || chatOffen()) return;
         const ziel = orte.map(s => document.querySelector(s)).find(t => t && t.getClientRects().length);
@@ -487,12 +509,13 @@
             '<header class="gb-kopf"><h2 class="gb-titel" id="gbTitel"></h2>' +
             '<button type="button" class="gb-k" id="gbUndo">' + icon('undo') + '</button>' +
             '<button type="button" class="gb-k" id="gbZu">' + icon('x') + '</button></header>' +
-            '<div class="gb-looks" role="group"></div>' +
+            '<div class="gb-mitte"><div class="gb-looks" role="group"></div>' +
             '<div class="gb-reiter" role="tablist"></div>' +
             '<div class="gb-rumpf" role="tabpanel" id="gbRumpf" tabindex="-1"></div>' +
-            '<footer class="gb-fuss"><span></span><button type="button" id="gbAlles"></button></footer></aside>');
+            '<footer class="gb-fuss"><span></span><button type="button" id="gbAlles"></button></footer></div></aside>');
         const $ = (s) => blatt.querySelector(s);
         rumpf = $('.gb-rumpf');
+        mitte = $('.gb-mitte');
         $('#gbTitel').textContent = T('Gestalten', 'Customize');
         const beschriften = (s, t) => { $(s).title = t; $(s).setAttribute('aria-label', t); };
         beschriften('#gbUndo', T('Rückgängig', 'Undo'));
@@ -500,7 +523,7 @@
         $('.gb-fuss > span').textContent = T('Dein PDF bleibt, wie es ist.', 'Your PDF stays as it is.');
         $('#gbAlles').textContent = T('Zurücksetzen', 'Reset');
         $('#gbZu').onclick = zu;
-        $('#gbUndo').onclick = () => { const v = stapel.pop(); zug = ''; if (v) mitGleiten(() => { G.setzenAlle(v.vor); hellSetzen(v.hell); }); nachziehen(); };
+        $('#gbUndo').onclick = () => { const v = stapel.pop(); zug = ''; if (v) { const war = G.wert('bloecke'); mitGleiten(() => { G.setzenAlle(v.vor); hellSetzen(v.hell); }, () => zeigeBlock(bewegt(war, G.wert('bloecke')))); } nachziehen(); };
         $('#gbAlles').onclick = () => mitGleiten(() => aendern(Object.fromEntries(Object.keys(G.stand()).map(k => [k, G.standard(k)]))));
 
         const looks = $('.gb-looks');
@@ -555,6 +578,8 @@
         rumpf.setAttribute('aria-labelledby', 'gbR-' + id);
         rumpf.replaceChildren(...reiter[id]().filter(g => !g.nurBreit || breit()).map(gruppe));
         rumpf.scrollTop = 0;
+        // Schmal kleben die Reiter oben: beim Wechsel an den Anfang des Reiters, nicht zurueck zu den Looks.
+        mitte.scrollTop = Math.min(mitte.scrollTop, blatt.querySelector('.gb-looks').offsetHeight);
         nachziehen();
     }
 
@@ -563,6 +588,8 @@
         if (offen) { wechseln(ort || jetzt); return; }
         offen = true;
         messen('offen');
+        // Zurueck-Taste und -Geste auf Android schliessen das Blatt, statt die Seite zu verlassen.
+        if (!breit() && window.CloseWatcher) { wache = new CloseWatcher(); wache.onclose = () => { wache = null; zu(); }; }
         G.schriftHolen();
         zurueckZu = document.activeElement;
         chatWarOffen = chatOffen();
@@ -577,10 +604,11 @@
     function zu() {
         if (!offen) return;
         offen = false;
+        if (wache) { wache.destroy(); wache = null; }
         const v = document.getElementById('aicView');
         if (v) v.setAttribute('aria-modal', 'true');
         // Dahin zurueck, wo der Nutzer war: der Reiter "Assistent" hat den Chat nur zum Ansehen aufgemacht.
-        if (window.AISChat && chatOffen() !== chatWarOffen) { if (chatWarOffen) AISChat.oeffnen(undefined, true); else AISChat.schliessen(true); }
+        if (window.AISChat && chatOffen() !== chatWarOffen) { if (chatWarOffen) { AISChat.oeffnen(undefined, true); AISChat.zurueckTaste(); } else AISChat.schliessen(true); }
         platz(false);
         const fertig = () => { if (!offen) blatt.hidden = true; blatt.style.transform = ''; };
         if (ruhig() || !blatt.animate) fertig();
@@ -623,6 +651,7 @@
     window.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape' || !offen || document.querySelector('.modal.active')) return;
         e.stopImmediatePropagation();
+        e.preventDefault();   // sonst schliesst der CloseWatcher des Chats gleich mit
         zu();
     }, true);
     window.addEventListener('resize', () => {
