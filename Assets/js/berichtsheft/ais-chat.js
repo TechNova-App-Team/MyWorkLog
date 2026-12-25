@@ -2422,7 +2422,7 @@ function stapelHTML(n, nr) {
         ? '<p class="aic-stapel-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>' + esc(Lx('Im Heft', 'In the book')) + '</p>'
         : '<button type="button" class="aic-knopf is-haupt" onclick="AISChat.stapelInsHeft(' + nr + ')"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>' +
           esc(fertig.length === 1 ? Lx('Ins Heft übernehmen', 'Add to the book') : Lx('Alle ' + fertig.length + ' ins Heft übernehmen', 'Add all ' + fertig.length + ' to the book')) + '</button>' +
-          '<button type="button" class="aic-knopf" onclick="AISChat.stapelAufTisch(' + nr + ')">' + esc(Lx('Auf dem Tisch bearbeiten', 'Edit on the table')) + '</button>';
+          '<button type="button" class="aic-knopf" onclick="AISChat.stapelAufTisch(' + nr + ')">' + esc(Lx('Wochen einzeln bearbeiten', 'Edit week by week')) + '</button>';
     return '<article class="aic-stapel"><div class="aic-stapel-wochen">' + wochen + '</div><footer class="aic-woche-fuss">' + fuss + '</footer></article>';
 }
 function stapelInsHeft(nr) {
