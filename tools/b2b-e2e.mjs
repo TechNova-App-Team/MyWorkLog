@@ -501,8 +501,15 @@ try {
     if (!(e instanceof Ueberspringen)) throw e;
     uebersprungen = true;
 } finally {
-    const rm = await tr(`betriebe?id=eq.${betriebId}`, { method: 'DELETE', prefer: 'return=minimal' });
-    ok(rm.status === 204 || rm.status === 200, 'Aufraeumen: Testbetrieb geloescht (Cascade)');
+    // betriebe hat keine DELETE-Policy: mit dem Ausbilder-Token antwortet PostgREST 200/204 und
+    // loescht NICHTS. Deshalb Service-Key und danach nachsehen statt den Status zu glauben.
+    if (SERVICE_KEY) await fetch(`${BASE}/rest/v1/betriebe?id=eq.${betriebId}`, {
+        method: 'DELETE', headers: { apikey: SERVICE_KEY, Authorization: 'Bearer ' + SERVICE_KEY },
+    });
+    const uebrig = await tr(`betriebe?id=eq.${betriebId}&select=id`);
+    const weg = Array.isArray(uebrig.body) && uebrig.body.length === 0;
+    ok(weg, 'Aufraeumen: Testbetrieb geloescht (Cascade)');
+    if (!weg) console.log(`       von Hand: delete from public.betriebe where id = '${betriebId}';`);
 }
 
 if (uebersprungen) {
