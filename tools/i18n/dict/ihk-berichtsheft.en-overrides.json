@@ -66,7 +66,7 @@
   "app.ist_myworklog_der_nachfolger_des": "Is MyWorkLog the successor to the IHK report book?",
   "app.nein_myworklog_hat_keinen_auftrag": "No. MyWorkLog has no mandate and no agreement with any IHK. The chambers name no nationwide successor; some provide their own solution, others are not allowed to recommend one. Whether a report book may be kept electronically is set out in the training contract — that applies to every tool.",
   "app.was_passiert_wenn_ich_bis": "What happens if I have not exported by 31 December?",
-  "app.laut_den_kammern_ist_ab": "According to the chambers there is no access from 1 January 2027, and no export after that. Whether an IHK can still help in an individual case we do not know — asking costs nothing. The only safe route is the one beforehand: export, file, carry on.",
+  "app.laut_den_kammern_ist_ab": "According to the chambers there is no access from 1 January 2027, and no export after that. IHK Ostwürttemberg states that all data will be permanently deleted from 4 January 2027. Whether an IHK can still help in an individual case we do not know, so ask right away and do not wait. The only safe route is the one beforehand: export, file, carry on.",
   "app.mein_ausbilder_hat_im_portal": "My trainer signed off in the portal. Does that still count after the import?",
   "app.der_import_uebernimmt_den_stand": "The import takes the status from the PDF and marks the week as signed off at the IHK; a trainer with a MyWorkLog account sees exactly that. The official proof of sign-off, however, remains the PDF from the portal — keep it and be able to present it at the exam if anyone asks.",
   "app.ich_habe_im_portal_wochenweise": "I kept weekly entries in the portal, not daily ones.",
@@ -77,7 +77,7 @@
   "app.das_berichtsheft_der_import_und": "The report book, the import and trainer sign-off cost nothing, including for companies, and there is no advertising. Extra features such as several weeks at once are part of the training pass, from €9.99 once, with no subscription.",
   "app.erkennt_die_ihk_ein_berichtsheft": "Does the IHK accept a report book from MyWorkLog?",
   "app.zur_pruefung_verlangen_die_kammern": "For the exam the chambers usually require a PDF; MyWorkLog produces it on the respective IHK’s form. Whether you may keep it electronically is governed by the training contract. When in doubt, ask your own IHK.",
-  "app.alle_angaben_zur_abschaltung_stammen": "All statements about the shutdown come from the chambers themselves, read on 20 September, 5 November, 19 November and 6 December 2026.",
+  "app.alle_angaben_zur_abschaltung_stammen": "All statements about the shutdown come from the chambers themselves, read on 20 September, 5 and 19 November, 6 and 25 December 2026.",
   "app.die_angaben_zu_myworklog_stammen": "The statements about MyWorkLog come from the app itself and from the",
   "app.datenschutzerklaerung": "privacy policy",
   "app.impressum": "legal notice",
@@ -93,6 +93,7 @@
   "frist.31_dezember_2026": "31 December 2026",
   "frist.letzter_tag_an_dem_der": "— last day on which the export in the service portal is possible.",
   "frist.1_januar_2027": "1 January 2027",
+  "frist.ab_dem_4_januar_2027": "According to IHK Ostwürttemberg, all data will be permanently deleted from 4 January 2027.",
   "frist.kein_zugriff_mehr_auf_das": "— no more access to the old report book, not even to past entries.",
   "frist.wer_exportieren_kann": "Who can export",
   "frist.nur_der_azubi_selbst_ueber": "Only the apprentice, via their own login. The company cannot trigger it.",
@@ -111,7 +112,7 @@
   "q2.ihk_hannover": "IHK Hannover",
   "q2.meldung_vom_13_maerz_2026": "— notice of 13 March 2026; no access from 1 January 2027; paper and semi-digital remain permitted (BIBB recommendation 2020)",
   "q3.ihk_ostwuerttemberg": "IHK Ostwürttemberg",
-  "q3.keine_empfehlung_zu_anbietern_aus": "— no recommendation of providers “for legal reasons”",
+  "q3.keine_empfehlung_zu_anbietern_aus": "— no recommendation of providers “for legal reasons”; all data will be permanently deleted from 4 January 2027",
   "q4.ihk_magdeburg": "IHK Magdeburg",
   "q4.export_ausschliesslich_durch_die_auszubi": "— export “exclusively by the apprentices themselves”; companies should inform early; Azubiheft as this chamber’s offer",
   "q5.ihk_region_stuttgart": "IHK Region Stuttgart",
@@ -144,7 +145,7 @@
           "name": "What happens if I have not exported by 31 December?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "According to the chambers there is no access from 1 January 2027, and no export after that. Whether an IHK can still help in an individual case is open. The only safe route is the one beforehand: export, file, carry on."
+            "text": "According to the chambers there is no access from 1 January 2027, and no export after that. IHK Ostwürttemberg states that all data will be permanently deleted from 4 January 2027. Whether an IHK can still help in an individual case is open, so ask right away. The only safe route is the one beforehand: export, file, carry on."
           }
         },
         {
@@ -237,7 +238,7 @@
       "headline": "The IHK digital report book ends on 31 December 2026",
       "description": "What apprentices and trainers need to do before the shutdown, what Azubiheft is and how to carry on with the IHK export.",
       "datePublished": "2026-09-20",
-      "dateModified": "2026-11-19",
+      "dateModified": "2026-12-25",
       "inLanguage": "en",
       "mainEntityOfPage": "https://myworklog.de/en/ihk-berichtsheft/",
       "author": {
