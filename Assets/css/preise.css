@@ -301,6 +301,10 @@ a { color: inherit; }
 .pr-vormerken.is-gemerkt { border-color: var(--haken); color: var(--haken); cursor: default; }
 .pr-vormerken svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .pr-bald-unter { margin: -6px 0 0; font-size: 0.8rem; color: var(--text-3); text-align: center; }
+.pr-frei { margin-top: -14px; }
+.pr-frei a, .pr-frage p a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--linie); transition: text-decoration-color 0.2s ease; }
+.pr-frei a:hover, .pr-frage p a:hover { text-decoration-color: currentColor; }
+.pr-frei a:focus-visible, .pr-frage p a:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.9); outline-offset: 3px; border-radius: 2px; }
 .pr-fuss-hinweis { margin: 22px 0 0; font-size: 0.86rem; color: var(--text-3); }
 
 /* ── Alles nebeneinander ─────────────────────────────────────────

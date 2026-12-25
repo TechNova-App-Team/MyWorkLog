@@ -73,14 +73,14 @@
   };
   /* mwlPassWerben() — darf hier für den Ausbildungs-Pass geworben werden? Zwilling in
      Assets/js/ph-init.js; ändert sich eine Fassung, die andere nachziehen (Test: tools/pass-werbung.test.mjs).
-     Nein bei gültigem Pass. Nein in der Play-Store-App: digitale Inhalte in einer Play-App laufen
+     Nein bei gültigem Pass (geschenkte Tage aus „Freunde einladen“ zählen nicht). Nein in der Play-Store-App: digitale Inhalte in einer Play-App laufen
      nach Googles Zahlungsrichtlinie über Play Billing, der Pass aber über Stripe (Befund 05.11.2026).
      mwl_twa allein reicht nicht: die TWA teilt den Speicher mit Chrome, deshalb zählt es nur zusammen
      mit display-mode standalone. Eine aus dem Browser installierte PWA ohne die Marke sieht die Werbung. */
   window.mwlPassWerben = function () {
       try {
           var g = JSON.parse(localStorage.getItem('mwl_pass') || 'null');
-          if (g && g.token && g.bis > Date.now()) return false;
+          if (g && g.token && g.bis > Date.now() && !g.bonus) return false;
       } catch (e) {}
       var app = document.referrer.indexOf('android-app://') === 0 || /[?&]utm_source=android(&|$)/.test(location.search);
       try {
@@ -311,7 +311,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
 <meta name="rating" content="general">
 <meta name="referrer" content="origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
-<meta name="generator" content="MyWorkLog v10.2.4">
+<meta name="generator" content="MyWorkLog v10.2.5">
 
 <!-- ===== CANONICAL & ALTERNATE ===== -->
 <link rel="canonical" href="https://myworklog.de/">
@@ -401,7 +401,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
       "applicationSubCategory": "Zeiterfassung",
       "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
       "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-      "softwareVersion": "10.2.4",
+      "softwareVersion": "10.2.5",
       "datePublished": "2025-01-01",
       "dateModified": "2026-12-25",
       "inLanguage": "de",
@@ -895,7 +895,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
             <!-- Sichtbarkeit: MWLPassMarke.einsetzen() -->
             <a class="vi-alt" id="viPass" href="/preise/#pass" hidden onclick="if(typeof mwlEvent==='function')mwlEvent('pass_werbung',{ort:'intro'},{transport:'sendBeacon'})">Ausbildungs-Pass ab 9,99 €</a>
           </div>
-          <span class="vi-ver" data-app-version translate="no">v10.2.4</span>
+          <span class="vi-ver" data-app-version translate="no">v10.2.5</span>
         </div>
       </div>
 
@@ -919,7 +919,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 
     <link rel="stylesheet" href="/components/landing/landing.css?v=a9588806ee">
 
-    <script defer src="/components/landing/landing.js?v=c2ba5a136d"></script>
+    <script defer src="/components/landing/landing.js?v=cb81b40363"></script>
 </div>
 
 
@@ -1059,7 +1059,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/core/onboarding-tour.js?v=518b18992a"></script>
     <script defer src="/components/core/alerts-toasts.js?v=73593b2c32"></script>
     <script defer src="/components/core/app-startup.js?v=c713682115"></script>
-    <script defer src="/components/core/navbar-sidebar.js?v=aaea2387d0"></script>
+    <script defer src="/components/core/navbar-sidebar.js?v=16eddde613"></script>
     <script defer src="/components/core/dashboard-extras.js?v=ea9ed1472f"></script>
     <script defer src="/components/core/mini-calendar-week.js?v=1abbe4f4cb"></script>
     <script defer src="/components/core/mobile-nav-extras.js?v=e1259a81b1"></script>
@@ -1083,7 +1083,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/bbig-scanner/bbig-scanner.js?v=2d0e84dc0b"></script>
     <script defer src="/components/settings/settings.js?v=d68032a1b3"></script>
     <script defer src="/components/sidebar/sidebar.js?v=754d60fe6c"></script>
-    <script defer src="/Assets/js/mwl-pass.js?v=6bd921ee3b"></script>
+    <script defer src="/Assets/js/mwl-pass.js?v=e71d8d3501"></script>
     <script defer src="/Assets/js/pass-aktion.js?v=6d53ed66b9"></script>
     <script defer src="/Assets/js/mwl-pass-marke.js?v=1976312ed0"></script>
     <script defer src="/components/import/import.js?v=92717419d2"></script>

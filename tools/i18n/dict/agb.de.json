@@ -17,13 +17,14 @@
   "agInhalt": {
     "agb": "AGB",
     "fuer_ausbildungsbetriebe": "Für Ausbildungsbetriebe",
+    "freunde_einladen": "Freunde einladen",
     "widerrufsbelehrung": "Widerrufsbelehrung",
     "musterwiderrufsformular": "Muster-Widerrufsformular",
     "inhalt": "Inhalt"
   },
   "agVk": {
     "auf_einen_blick": "Auf einen Blick",
-    "fassung_vom_19112026": "Fassung vom 19.11.2026"
+    "fassung_vom_25122026": "Fassung vom 25.12.2026"
   },
   "agKurzTitel": {
     "ausbildungspass": "Ausbildungs-Pass"
@@ -42,15 +43,17 @@
     "widerruf": "Widerruf",
     "14_tage_erlischt_bei_sofortigem": "14 Tage, erlischt bei sofortigem Start auf Ihren Wunsch",
     "fuer_betriebe": "Für Betriebe",
-    "ein_pass_je_azubi_gleicher": "Ein Pass je Azubi, gleicher Preis, kein Widerrufsrecht (Ziffer 12)"
+    "ein_pass_je_azubi_gleicher": "Ein Pass je Azubi, gleicher Preis, kein Widerrufsrecht (Ziffer 12)",
+    "kostenlose_tage": "Kostenlose Tage",
+    "ueber_freunde_einladen_ohne_kauf": "Über „Freunde einladen“, ohne Kauf (Ziffer 13)"
   },
   "agAgbTitel": {
     "allgemeine_geschaeftsbedingungen": "Allgemeine Geschäftsbedingungen"
   },
   "agGeltung": {
     "1_geltungsbereich_und_anbieter": "1. Geltungsbereich und Anbieter",
-    "diese_bedingungen_gelten_fuer_den": "Diese Bedingungen gelten für den Kauf des Ausbildungs-Passes auf myworklog.de. Anbieter und Vertragspartner ist Sven Kunz, Am Moosgraben 32, 91572 Bechhofen, E-Mail support@myworklog.de (Einzelunternehmen, Kleinunternehmer nach § 19 UStG).",
-    "die_kostenlose_nutzung_von_myworklog": "Die kostenlose Nutzung von MyWorkLog ist nicht Gegenstand dieser Bedingungen. Abweichende Bedingungen des Käufers gelten nicht."
+    "diese_bedingungen_gelten_fuer_den": "Diese Bedingungen gelten für den Kauf des Ausbildungs-Passes auf myworklog.de und für Pass-Tage aus „Freunde einladen“ (Ziffer 13). Anbieter und Vertragspartner ist Sven Kunz, Am Moosgraben 32, 91572 Bechhofen, E-Mail support@myworklog.de (Einzelunternehmen, Kleinunternehmer nach § 19 UStG).",
+    "die_uebrige_kostenlose_nutzung_von": "Die übrige kostenlose Nutzung von MyWorkLog ist nicht Gegenstand dieser Bedingungen. Abweichende Bedingungen des Käufers gelten nicht."
   },
   "agLeistung": {
     "2_was_der_pass_enthaelt": "2. Was der Pass enthält",
@@ -120,6 +123,18 @@
     "der_auszubildende_sieht_in_myworklog": "Der Auszubildende sieht in MyWorkLog, dass sein Pass vom Betrieb bezahlt wurde und dass der Betrieb ihn zurücknehmen kann. Aus dem Kauf des Betriebs entstehen ihm gegen uns keine eigenen Zahlungs- oder Mängelansprüche; diese Rechte stehen dem Betrieb zu.",
     "die_rechnung_wird_auf_die": "Die Rechnung wird auf die beim Bezahlen angegebene Firma ausgestellt. Wird ein Kauf vollständig erstattet oder zurückgebucht, enden alle Pässe dieses Kaufs, auch bereits überlassene.",
     "ist_der_betrieb_kaufmann_ist": "Ist der Betrieb Kaufmann, ist Gerichtsstand für Streitigkeiten aus diesem Vertrag der Sitz des Anbieters."
+  },
+  "freunde": {
+    "13_freunde_einladen": "13. Freunde einladen",
+    "mit_einem_konto_dessen_emailadresse": "Mit einem Konto, dessen E-Mail-Adresse bestätigt ist, erhalten Sie einen persönlichen Einladungslink. Nimmt jemand mit einem neuen Konto Ihre Einladung an und öffnet MyWorkLog an zwei verschiedenen Tagen, bekommen Sie beide kostenlose Pass-Tage. Die Teilnahme ist freiwillig, ein Kauf ist nicht nötig.",
+    "neu_ist_ein_konto_das": "Neu ist ein Konto, das bei der Annahme höchstens drei Tage alt ist, eine bestätigte E-Mail-Adresse hat und zu dessen Adresse es kein weiteres Konto gibt; verschiedene Schreibweisen derselben Adresse zählen als eine. Jedes Konto und jede E-Mail-Adresse kann nur eine Einladung annehmen, auch wenn das Konto innerhalb von 12 Monaten gelöscht und neu angelegt wird. Die Einladung lässt sich danach nicht ändern. Sich selbst können Sie nicht einladen, und Ihr Konto muss älter sein als das neue.",
+    "der_tag_der_annahme_zaehlt": "Der Tag der Annahme zählt als erster Tag. Der zweite zählt frühestens 6 Stunden nach der Annahme und muss spätestens der 14. Tag nach ihr sein, bis 23:59 Uhr. Gezählt wird das Öffnen der App oder des Berichtshefts, wenn das neue Konto dort angemeldet ist; es gilt der Kalendertag in Deutschland.",
+    "fuer_jede_so_abgeschlossene_einladung": "Für jede so abgeschlossene Einladung bekommt das neue Konto 7 Tage und Sie ebenfalls 7 Tage. Ist es für Sie die vierte Gutschrift innerhalb von 30 Tagen, sind es 9 Tage, höchstens einmal in 30 Tagen. Mehr als vier Gutschriften innerhalb von 30 Tagen erhalten Sie nicht; weitere neue Konten bekommen ihre 7 Tage trotzdem. Werden an einem Tag sehr viele Einladungen abgeschlossen, kommt die Gutschrift erst, wenn das neue Konto MyWorkLog das nächste Mal öffnet; das ist bis 12 Monate nach der Annahme möglich.",
+    "passtage_liegen_als_guthaben_an": "Pass-Tage liegen als Guthaben an Ihrem Konto, bis Sie sie aktivieren, und verfallen nicht. Ab der Aktivierung sind die Pass-Funktionen nach Ziffer 2 frei. Die Tage laufen dann ohne Unterbrechung und enden von selbst, Kosten entstehen nicht. Aktivieren Sie weitere Tage, während schon welche laufen, werden sie angehängt.",
+    "solange_ein_gekaufter_pass_oder": "Solange ein gekaufter Pass oder ein Pass vom Betrieb läuft, lässt sich Guthaben nicht aktivieren; es bleibt aber bestehen. Kaufen Sie einen Pass, während kostenlose Tage laufen, werden die restlichen Tage an die gekaufte Laufzeit angehängt. Weist Ihnen ein Betrieb in dieser Zeit einen Pass zu, laufen bereits aktivierte Tage daneben weiter.",
+    "passtage_werden_nicht_ausgezahlt_und": "Pass-Tage werden nicht ausgezahlt und nicht auf Kaufpreise angerechnet. Sie lassen sich weder verkaufen noch auf ein anderes Konto übertragen. Löschen Sie Ihr Konto, verfallen sie.",
+    "nicht_erlaubt_sind_einladungen_an": "Nicht erlaubt sind Einladungen an eigene weitere Konten, automatisch angelegte Konten und das massenhafte oder unerwünschte Versenden des Links. Pass-Tage aus solchen Einladungen dürfen wir streichen und das Konto von „Freunde einladen“ ausschließen. Einwände dagegen richten Sie bitte an support@myworklog.de.",
+    "wir_koennen_freunde_einladen_fuer": "Wir können „Freunde einladen“ für die Zukunft ändern oder beenden. Für Einladungen, die bis dahin angenommen wurden, gelten die bisherigen Regeln weiter, und bereits gutgeschriebene Tage bleiben erhalten."
   },
   "wbTitel": {
     "widerrufsbelehrung": "Widerrufsbelehrung"

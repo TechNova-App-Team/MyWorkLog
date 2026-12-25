@@ -31,6 +31,8 @@ function lauf({ referrer = '', url = 'https://myworklog.de/rechte-checker/', pas
 pruefe(lauf().ja === true, 'normaler Browser ohne Pass: Werbung');
 pruefe(lauf({ pass: { token: 't', bis: Date.now() + 1e6 } }).ja === false, 'gültiger Pass: keine Werbung');
 pruefe(lauf({ pass: { token: 't', bis: Date.now() - 1e6 } }).ja === true, 'abgelaufener Pass: Werbung');
+pruefe(lauf({ pass: { token: 't', bis: Date.now() + 1e6, bonus: true } }).ja === true, 'nur geschenkte Tage: Werbung bleibt, sonst findet niemand mehr zur Kasse');
+pruefe(lauf({ pass: { token: 't', bis: Date.now() + 1e6, bonus: false } }).ja === false, 'Gegenprobe: gekaufter Pass, keine Werbung');
 const app = lauf({ referrer: 'android-app://de.myworklog.app' });
 pruefe(app.ja === false, 'Referrer der Play-App: keine Werbung');
 pruefe(app.w.localStorage.getItem('mwl_twa') === '1', 'die App merkt sich die Marke für Folgeseiten ohne Referrer');

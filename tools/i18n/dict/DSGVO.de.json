@@ -388,6 +388,36 @@
   "dsBtL6": {
     "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der gewünschten Verbindung), für den Ausbildungsstand Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse des Betriebs, die Ausbildung nach dem Ausbildungsrahmenplan zu planen und zu belegen)."
   },
+  "dsFreundeH": {
+    "l_freunde_einladen_supabase": "l) Freunde einladen (Supabase)"
+  },
+  "dsFreundeP": {
+    "mit_einem_konto_koennen_sie": "Mit einem Konto können Sie andere über einen persönlichen Link einladen. Das ist freiwillig. MyWorkLog verschickt dabei selbst keine Nachrichten, den Link teilen nur Sie. Speicherort ist Supabase, AWS eu-west-1 (Irland)."
+  },
+  "dsFreundeL1": {
+    "zu_ihrem_konto_speichern_wir": "Zu Ihrem Konto speichern wir einen zufälligen Einladungscode und den Zeitpunkt, zu dem er angelegt wurde. Er entsteht erst, wenn Sie die Seite „Freunde einladen“ angemeldet öffnen."
+  },
+  "dsFreundeL2": {
+    "nimmt_jemand_eine_einladung_an": "Nimmt jemand eine Einladung an, speichern wir, welches Konto welches eingeladen hat, den Zeitpunkt der Annahme, die zwei Kalendertage, an denen das eingeladene Konto MyWorkLog geöffnet hat, den Zeitpunkt des Abschlusses und ob es dafür Pass-Tage gab. Weitere Nutzungstage speichern wir dafür nicht."
+  },
+  "dsFreundeL3": {
+    "zu_jeder_gutschrift_speichern_wir": "Zu jeder Gutschrift speichern wir das Konto, die Zahl der Tage, den Anlass, die zugehörige Einladung, den Zeitpunkt und nach dem Aktivieren Beginn und Ende."
+  },
+  "dsFreundeL4": {
+    "bei_der_annahme_pruefen_wir": "Bei der Annahme prüfen wir, wie alt das Konto ist, ob die E-Mail-Adresse bestätigt ist und ob es zu dieser Adresse schon ein anderes Konto gibt. Außerdem speichern wir zur Einladung einen Prüfwert der Adresse, der mit einem geheimen Schlüssel berechnet wird. Die Adresse lässt sich daraus nicht ablesen. Wir erkennen daran nur, ob dieselbe Adresse schon einmal eingeladen wurde."
+  },
+  "dsFreundeL5": {
+    "wer_einlaedt_sieht_je_einladung": "Wer einlädt, sieht je Einladung nur, seit wann sie läuft, wie weit sie ist und ob es dafür Pass-Tage gab, aber keinen Namen und keine E-Mail-Adresse. Wer eingeladen wurde, erfährt von uns nicht, von wem die Einladung stammt."
+  },
+  "dsFreundeL6": {
+    "oeffnen_sie_einen_einladungslink_merkt": "Öffnen Sie einen Einladungslink, merkt sich Ihr Browser den Code und den Zeitpunkt im Local Storage (Eintrag mwl_freund_code), damit beides die Anmeldung übersteht. Nach dem Einlösen oder einer Ablehnung wird der Eintrag gelöscht, nach 14 Tagen gilt er nicht mehr. In den ersten 18 Tagen nach dem Anlegen eines Kontos und solange eine Einladung läuft, fragt die App beim Öffnen den Server, ob der Tag dafür zählt. Läuft keine Einladung, speichert der Server dabei nichts. Ihr Browser merkt sich dazu im Eintrag mwl_freund_tag die Kennung Ihres Kontos, den zuletzt gezählten Tag und den Stand der Einladung, damit er nicht öfter als nötig fragt. Im Eintrag mwl_freund_stempel steht nur eine Zahl, an der die Seite „Freunde einladen“ neu abgeschlossene Einladungen erkennt."
+  },
+  "dsFreundeL7": {
+    "code_und_gutschriften_bleiben_gespeicher": "Code und Gutschriften bleiben gespeichert, solange Ihr Konto besteht, weil Guthaben nicht verfällt. Die Einladung selbst löschen wir 12 Monate nach der Annahme. Löschen Sie Ihr Konto vorher, löschen wir sofort Ihren Code und Ihre Gutschriften und entfernen Ihre Kennung aus den Einladungen. Zeitpunkte und Prüfwert bleiben bis zum Ablauf der 12 Monate stehen, damit niemand dieselbe Adresse durch Löschen und neues Anlegen mehrfach einladen lässt. Die Pass-Tage des anderen Kontos bleiben erhalten."
+  },
+  "dsFreundeL8": {
+    "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung der Einladung und Gutschrift nach Ziffer 13 unserer AGB) und für die Prüfungen und den Prüfwert Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, dass niemand mit mehreren Konten Pass-Tage sammelt)."
+  },
   "s5": {
     "nach_der_datenschutzgrundverordnung_dsgv": "Nach der Datenschutzgrundverordnung (DSGVO) haben Sie folgende Rechte:",
     "auskunftsrecht_art_15_dsgvo": "Auskunftsrecht (Art. 15 DSGVO)",
@@ -442,6 +472,9 @@
   },
   "dsKiLs": {
     "fuer_die_cloudki_liegt_im": "Für die Cloud-KI liegt im Local Storage außerdem eine zufällige Gerätekennung, mit der\n                    der Server das Tageskontingent zuordnet (siehe Abschnitt 4 — Cloud-KI). Sie enthält keine\n                    personenbezogenen Angaben."
+  },
+  "dsFreundeLs": {
+    "fuer_freunde_einladen_liegen_im": "Für „Freunde einladen“ liegen im Local Storage nach dem Öffnen eines Einladungslinks der Einladungscode und danach der Stand Ihrer Einladung (siehe Abschnitt 4 — Freunde einladen)."
   },
   "s7": {
     "myworklog_kann_links_zu_externen": "MyWorkLog kann Links zu externen Websites enthalten. Wir sind nicht verantwortlich für deren\n                Datenschutzpraktiken:",

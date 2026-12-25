@@ -374,6 +374,17 @@
       "enJson": "Assets/i18n/pages/kaufen.en.json",
       "canonicalDe": "https://myworklog.de/kaufen/",
       "canonicalEn": "https://myworklog.de/en/kaufen/"
+    },
+    {
+      "id": "freunde",
+      "src": "pages/freunde/index.html",
+      "out": "pages/en/freunde/index.html",
+      "dict": "tools/i18n/dict/freunde.de.json",
+      "overrides": "tools/i18n/dict/freunde.en-overrides.json",
+      "phrases": "tools/i18n/dict/freunde.phrases.en.json",
+      "enJson": "Assets/i18n/pages/freunde.en.json",
+      "canonicalDe": "https://myworklog.de/freunde/",
+      "canonicalEn": "https://myworklog.de/en/freunde/"
     }
   ]
 }

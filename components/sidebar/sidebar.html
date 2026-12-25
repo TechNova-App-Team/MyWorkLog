@@ -72,6 +72,10 @@
                 <a href="/preise/#pass" class="nav-item nav-external" id="nav-pass" style="display:none;text-decoration:none;" aria-label="Ausbildungs-Pass" onclick="if(typeof mwlEvent==='function')mwlEvent('pass_werbung',{ort:'seitenleiste'},{transport:'sendBeacon'})">
                     <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg></span> <span class="nav-label">Ausbildungs-Pass</span>
                 </a>
+                <!-- Immer sichtbar, auch in der Play-App und mit Pass: hier gibt es Tage geschenkt, nichts zu kaufen -->
+                <a href="/freunde/" class="nav-item nav-external" id="nav-freunde" style="text-decoration:none;" aria-label="Freunde einladen">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span> <span class="nav-label">Freunde einladen</span>
+                </a>
                 <div class="nav-item" id="nav-school" data-nav-id="school" onclick="switchTab('school')">
                     <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M4 9v7a8 8 0 0016 0V9"/></svg></span> <span class="nav-label">Berufsschule</span>
                 </div>
@@ -147,7 +151,7 @@
         <div class="sidebar-footer" id="sidebarFooter" onclick="toggleProfilePopover(event)" style="cursor:pointer;" title="Profil & Einstellungen">
             <div class="sidebar-footer-avatar" id="sidebarAvatar">SK</div>
             <div class="sidebar-footer-info">
-                <div class="sidebar-footer-version"><span data-app-version translate="no">v10.2.4</span><span class="sw-version-badge" title="Service-Worker-Version"></span></div>
+                <div class="sidebar-footer-version"><span data-app-version translate="no">v10.2.5</span><span class="sw-version-badge" title="Service-Worker-Version"></span></div>
                 <div class="sidebar-footer-label" id="sidebarNetLabel">© MyWorkLog</div>
             </div>
             <!-- Profil-Menü. Kein Konto-Menü: die App kennt keine Konten, der

@@ -25,6 +25,8 @@
     if(/[#&]p2p=/.test(location.hash||'')){ return; }
     // Dasselbe fuer den Direktlink in den Import-Assistenten (/?import=tabelle von /wechseln/).
     if(/[?&]import=tabelle(?:&|$)/.test(location.search)){ return; }
+    // Und fuer den Anmeldedialog (/?cloud=login von /freunde/ und /kaufen/): er laege unsichtbar unter dem Intro.
+    if(/[?&]cloud=login(?:&|$)/.test(location.search)){ return; }
     var intro=document.getElementById('pro-intro');
     intro.style.display='block';
 

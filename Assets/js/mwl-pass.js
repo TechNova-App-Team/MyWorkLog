@@ -30,6 +30,9 @@
 // GETRENNT in mwl_pass_probe und laedt nur das Probepaket (Worker: pass:probe:*), nie das volle.
 // frei() bleibt fuer die Probe falsch — sonst hielten Etikett, Thinking-Menue und Pass-Karte
 // den Probenutzer fuer einen Pass-Inhaber.
+//
+// Freunde einladen (seit 25.12.2026): geschenkte Pass-Tage sind ein echter Pass (frei() = true),
+// aber kein Kauf. nurBonus() sagt das: /kaufen/ darf dann nicht „Dein Pass ist aktiv“ zeigen.
 
 window.MWLPass = (function () {
     'use strict';
@@ -111,21 +114,27 @@ window.MWLPass = (function () {
         return fetch(API + pfad, { ...init, headers: { ...(init.headers || {}), Authorization: 'Bearer ' + t } });
     }
 
+    // bonus = weder Kauf noch Firmenlizenz, nur geschenkte Tage (Worker, Feld nur_bonus der DB).
     // quelle 'konto' = gekauft und am Konto gespeichert; 'code' = Haupt-Code, schaltet nur DIESES
     // Geraet frei und steht in keiner Tabelle. /kaufen/ darf nur bei 'konto' „aktiv“ sagen.
     function merken(d, quelle) {
-        try { localStorage.setItem(SCHLUESSEL, JSON.stringify({ token: d.token, bis: d.bis, passBis: d.passBis || d.bis, quelle })); } catch (e) { return false; }
+        try { localStorage.setItem(SCHLUESSEL, JSON.stringify({ token: d.token, bis: d.bis, passBis: d.passBis || d.bis, quelle, bonus: d.bonus === true })); } catch (e) { return false; }
         try { localStorage.removeItem(KEIN_PASS); } catch (e) {}
         try { localStorage.removeItem('mwl_vorschau'); } catch (e) {}
         return true;
     }
-    async function nachFreischalten() {
+    // vorher = { lief, erneuert }: das stille Nachfragen (stuendlich) ist KEINE neue Freischaltung.
+    // Ohne diese Trennung ging bei jeder stillen Erneuerung die Pass-Karte mit „Willkommen“ auf
+    // (bh-pass.js hoert auf dasselbe Ereignis).
+    async function nachFreischalten(vorher) {
         if (autoLaden) {
             const geladen = await laden();
             if (!geladen) return { ok: false, fehler: 'paket' };
         }
+        const erneuert = !!(vorher && vorher.erneuert);
+        if (erneuert && vorher.lief) return { ok: true };
         // Abzeichen, Mikrofone, Pass-Karte (alle im Paket) hoeren hierauf
-        try { window.dispatchEvent(new CustomEvent('mwl-pass-frei')); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent('mwl-pass-frei', { detail: { erneuert } })); } catch (e) {}
         return { ok: true };
     }
 
@@ -186,8 +195,9 @@ window.MWLPass = (function () {
         }
         const d = await r.json().catch(() => null);
         if (!r.ok || !d || !d.token) return { ok: false, fehler: 'server' };
+        const alt = gespeichert(), lief = frei();
         if (!merken(d, 'konto')) return { ok: false, fehler: 'speicher' };
-        return nachFreischalten();
+        return nachFreischalten({ lief, erneuert: !!(alt && alt.quelle === 'konto' && alt.passBis === (d.passBis || d.bis)) });
     }
 
     // Still beim Laden: angemeldet, aber kein (oder bald ablaufendes) Token → beim Konto nachfragen.
@@ -199,7 +209,10 @@ window.MWLPass = (function () {
         let geprueft = 0;
         try { geprueft = Number(localStorage.getItem(GEPRUEFT)) || 0; } catch (e) {}
         const stuendlich = g && g.quelle === 'konto' && Date.now() - geprueft > 3600000;
-        if (g && g.token && g.bis - Date.now() > 2 * 86400000 && !stuendlich) return;
+        // Reicht das Token schon bis zum Ende des Pass, bringt vorzeitiges Erneuern nichts. Bei
+        // sieben geschenkten Tagen haette sonst an zwei davon jeder Seitenaufruf den Server gefragt.
+        const amEnde = g && g.quelle === 'konto' && g.passBis && g.bis >= g.passBis && g.bis > Date.now();
+        if (g && g.token && (amEnde || g.bis - Date.now() > 2 * 86400000) && !stuendlich) return;
         if (!(g && g.token) && Date.now() - keinPassSeit() < 12 * 3600000) return;
         kontoFreischalten().catch(() => {});
     }
@@ -347,13 +360,190 @@ window.MWLPass = (function () {
     // Bis wann der Pass laeuft (nicht das 7-Tage-Token) — fuer Anzeigen
     const vomKonto = () => { const g = gespeichert(); return !!(g && g.quelle === 'konto' && frei()); };
     const passBis = () => { const g = gespeichert(); return (g && (g.passBis || g.bis)) || 0; };
+    // Nur geschenkte Tage: kein Kauf, keine Firmenlizenz. Dann bleibt die Kasse offen.
+    const nurBonus = () => { const g = gespeichert(); return vomKonto() && !!(g && g.bonus); };
+
+    // ── Freunde einladen ──
+    // Geht direkt an Supabase (RPC, die DB prueft ueber auth.uid()), nicht ueber den ai-proxy: der
+    // hat hier nichts zu entscheiden. Braucht /config/supabase-config.js auf der Seite.
+    // Jede Antwort ist { ok: … }. Zusaetzlich zu den Gruenden der DB gibt es 'anmelden' (keine
+    // Sitzung), 'netz' (keine Verbindung) und 'server' (alles andere, auch: DB kennt die Funktion noch nicht).
+    // Ereignis 'mwl-freund' (detail = Antwort + was: 'annehmen'|'tag'|'aktivieren') nach jedem dieser
+    // drei Aufrufe, wenn die DB geantwortet hat. Bewusst NICHT nach stand(): eine Seite, die darauf neu
+    // zeichnet, drehte sich im Kreis. Und nicht bei anmelden/netz/server: der stille Start versucht es
+    // dann selbst noch einmal, eine Fehlermeldung waere falsch. Wer selbst ruft, hat die Antwort ja.
+    // Die Messpunkte angenommen/abgelehnt/aktiviert zaehlt NUR diese Datei, denn angenommen wird auch
+    // still beim Laden der App, ohne dass /freunde/ offen ist.
+    const FREUND_CODE = 'mwl_freund_code';     // { code, seit, pause }
+    const FREUND_TAG = 'mwl_freund_tag';       // { konto, tag, zustand, pause }
+    const CODE_TAGE = 14;
+    // Annehmen geht bis 3 Tage nach dem Anlegen, danach laufen 14 Tage: am 17. Tag zaehlt es noch.
+    const KONTO_TAGE = 18;
+    const ENDGUELTIG = ['code', 'selbst', 'alt', 'schon', 'doppelt'];
+    const lies = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    const schreib = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+    const heuteBerlin = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' });
+
+    // Nimmt den Code allein, mit Leerzeichen/Strichen oder den ganzen Link. → 'ABCD2345' | ''
+    function codeSauber(s) {
+        const roh = String(s || '').trim();
+        const imLink = /[?&]c=([^&#]+)/.exec(roh);
+        const c = (imLink ? imLink[1] : roh).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        return /^[A-HJKMNP-Z2-9]{8}$/.test(c) ? c : '';
+    }
+    function codeMerken(code) {
+        const c = codeSauber(code);
+        return c && schreib(FREUND_CODE, { code: c, seit: Date.now() }) ? c : '';
+    }
+    function codeVergessen() { try { localStorage.removeItem(FREUND_CODE); } catch (e) {} }
+    function gemerkterCode() {
+        const m = lies(FREUND_CODE);
+        if (!m) return '';
+        const c = codeSauber(m.code);
+        if (c && Date.now() - Number(m.seit) < CODE_TAGE * 86400000) return c;
+        codeVergessen();
+        return '';
+    }
+
+    async function freundRpc(name, werte) {
+        if (!angemeldet()) return { ok: false, grund: 'anmelden' };
+        if (typeof SUPABASE_CONFIG === 'undefined') return { ok: false, grund: 'server' };
+        let r;
+        try {
+            // Ohne Netz versucht der Client bis zu 30 s, das Token aufzufrischen. Die Sitzung steht dann noch im
+            // Speicher: das ist „keine Verbindung“, nicht „abgemeldet“.
+            const t = await Promise.race([kontoToken(), new Promise(w => setTimeout(w, 10000))]);
+            if (!t) return { ok: false, grund: angemeldet() ? 'netz' : 'anmelden' };
+            r = await fetch(SUPABASE_CONFIG.URL + '/rest/v1/rpc/' + name, {
+                method: 'POST', cache: 'no-store',
+                headers: { apikey: SUPABASE_CONFIG.ANON_KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+                body: JSON.stringify(werte || {}),
+            });
+        } catch (e) { return { ok: false, grund: 'netz' }; }
+        if (r.status === 401) return { ok: false, grund: 'anmelden' };
+        const d = await r.json().catch(() => null);
+        return r.ok && d && typeof d.ok === 'boolean' ? d : { ok: false, grund: 'server' };
+    }
+    // Seite und stiller Start fragen oft im selben Moment: gleicher Aufruf = dieselbe Anfrage.
+    // Sonst antwortete die DB dem zweiten mit 'schon', und die Seite zeigte eine Absage.
+    const laufend = {};
+    function einmal(k, f) {
+        if (!laufend[k]) laufend[k] = f().finally(() => { delete laufend[k]; });
+        return laufend[k];
+    }
+    // Gebucht wird meist still in der App oder im Berichtsheft. Ohne diesen Hinweis erfuehre der Freund
+    // nie, dass seine Tage da sind, denn sie laufen erst nach „Aktivieren“. App und Berichtsheft haben
+    // je ein eigenes showToast (Titel + Text gegen einen Satz + Knopf); /freunde/ hat keins und zeigt es selbst.
+    async function freundHinweis(r) {
+        if (!r.ok || r.zustand !== 'fertig' || frei() || typeof window.showToast !== 'function') return;
+        // Auf einem zweiten Geraet koennen die Tage laengst verbraucht sein
+        const s = await einmal('stand', () => freundRpc('freund_stand'));
+        if (!(s.guthaben_tage > 0) || frei()) return;
+        const en = document.documentElement.lang === 'en';
+        const titel = en ? '7 days of Pass are yours' : '7 Tage Pass gehören dir';
+        if (window.MWLPassMarke) window.showToast(titel, en ? 'Start them under “Invite friends”.' : 'Starten kannst du sie unter „Freunde einladen“.', 'success', null, 9000);
+        else window.showToast(titel, 'success', { label: en ? 'View' : 'Ansehen', onClick: () => { location.href = en ? '/en/freunde/' : '/freunde/'; } });
+    }
+    function freundMelden(was, r, aktion) {
+        freundHinweis(r).catch(() => {});
+        if (aktion && typeof mwlEvent === 'function') { try { mwlEvent('freund', { aktion }); } catch (e) {} }
+        if (!['anmelden', 'netz', 'server'].includes(r.grund)) try { window.dispatchEvent(new CustomEvent('mwl-freund', { detail: Object.assign({}, r, { was }) })); } catch (e) {}
+        return r;
+    }
+
+    // Uebersicht fuer /freunde/. Laeuft am Konto schon ein Pass, den dieses Geraet nicht kennt (auf
+    // dem Handy aktiviert, hier noch 12 h „kein Pass“ gemerkt), wird er dabei still geholt.
+    async function freundStand() {
+        const r = await einmal('stand', () => freundRpc('freund_stand'));
+        if (r.ok && !frei() && Math.max(Date.parse(r.bonus_bis || '') || 0, Date.parse(r.pass_bis || '') || 0) > Date.now()) {
+            kontoFreischalten().catch(() => {});
+        }
+        return r;
+    }
+    const freundMerke = () => { const m = lies(FREUND_TAG); return m && m.konto === kontoId() ? m : null; };
+    // Erledigt ist der Tag nur, wenn der Server ihn gezaehlt hat: der zweite gilt erst 6 Stunden
+    // nach der Annahme. Wer um 23 Uhr annimmt und um 1 Uhr weitermacht, kommt spaeter noch dran.
+    function tagMerken(r) {
+        const m = { konto: kontoId(), zustand: r.zustand };
+        if (r.zustand === 'wartet' && r.gezaehlt !== true) m.pause = Date.now() + 3600000;
+        else m.tag = heuteBerlin();
+        schreib(FREUND_TAG, m);
+    }
+    // Vergisst den gemerkten Code selbst, sobald die Antwort endgueltig ist. Derselbe Code ein zweites
+    // Mal (Link noch einmal geoeffnet) ist kein Fehler: die DB antwortet wie bei tag(), auch mit gezaehlt:false.
+    function freundAnnehmen(code) {
+        const c = codeSauber(code);
+        if (!c) return Promise.resolve(freundMelden('annehmen', { ok: false, grund: 'code' }));
+        return einmal('annehmen:' + c, async () => {
+            const r = await freundRpc('freund_annehmen', { p_code: c });
+            const endgueltig = r.ok || ENDGUELTIG.includes(r.grund);
+            if (endgueltig && gemerkterCode() === c) codeVergessen();
+            const bekannt = freundMerke();
+            const neu = r.ok && r.zustand === 'wartet' && r.tage === 1 && !(bekannt && bekannt.zustand === 'wartet');
+            if (r.ok) tagMerken(r);
+            return freundMelden('annehmen', r, neu ? 'angenommen' : !r.ok && endgueltig ? 'abgelehnt' : '');
+        });
+    }
+    function freundTag() {
+        return einmal('tag', async () => {
+            const r = await freundRpc('freund_tag');
+            if (r.ok) tagMerken(r);
+            else if (r.grund === 'server') schreib(FREUND_TAG, Object.assign({ konto: kontoId() }, freundMerke(), { pause: Date.now() + 3600000 }));
+            return freundMelden('tag', r);
+        });
+    }
+    // → Antwort der DB, dazu frei: true, wenn der Pass auf diesem Geraet schon offen ist
+    function freundAktivieren(id) {
+        return einmal('aktivieren:' + id, async () => {
+            let r = await freundRpc('freund_aktivieren', { p_bonus: String(id || '') });
+            if (r.ok) {
+                try { localStorage.removeItem(KEIN_PASS); } catch (e) {}
+                const f = await kontoFreischalten();
+                r = Object.assign({}, r, { frei: !!f.ok });
+            }
+            return freundMelden('aktivieren', r, r.ok ? 'aktiviert' : '');
+        });
+    }
+
+    function tagFaellig() {
+        const s = lies(SB_SCHLUESSEL), nutzer = (s && s.user) || {}, mein = freundMerke();
+        if (!nutzer.id) return false;
+        if (mein) {
+            if (mein.tag === heuteBerlin() || mein.pause > Date.now()) return false;
+            if (mein.zustand === 'fertig' || mein.zustand === 'abgelaufen') return false;
+            // Laufende Einladung: weiter anklopfen, egal wie alt das Konto ist (die Tagesbremse der DB kann
+            // eine fertige aufhalten). Das Alter entscheidet nur, ob ueberhaupt jemand fragt.
+            if (mein.zustand === 'wartet') return true;
+        }
+        return Date.now() - Date.parse(nutzer.created_at || '') < KONTO_TAGE * 86400000;   // ohne Datum: NaN → nein
+    }
+    let freundTimer = 0;   // nur EINE Kette: sonst startet jeder Wechsel zurueck in die App eine weitere
+    async function freundStill(n = 0) {
+        clearTimeout(freundTimer);
+        if (!angemeldet()) return;
+        let r = null;
+        const code = gemerkterCode(), m = lies(FREUND_CODE);
+        if (code) {
+            if (m.pause > Date.now()) return;
+            r = await freundAnnehmen(code);
+            if (gemerkterCode() && (r.grund === 'server' || r.grund === 'mail')) schreib(FREUND_CODE, Object.assign({}, m, { pause: Date.now() + 600000 }));
+        }
+        if ((!r || (!r.ok && ENDGUELTIG.includes(r.grund))) && tagFaellig()) r = await freundTag();
+        // Am zweiten Tag ist das Zugangstoken immer abgelaufen; auffrischen kann es nur der Client der
+        // Seite, und der laedt bei langsamem Netz nach uns. Ohne zweiten Versuch fehlte genau dieser Tag.
+        if (r && ['anmelden', 'netz'].includes(r.grund) && angemeldet() && n < 3) { clearTimeout(freundTimer); freundTimer = setTimeout(() => freundStill(n + 1), [4000, 15000, 45000][n]); }
+    }
+    const freundStart = () => { freundStill().catch(() => {}); };
+    // Die App bleibt am Handy ueber Nacht offen: ohne das hier zaehlte der zweite Tag nie
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') freundStart(); });
 
     // Nach dem Laden der Seite, damit BHB2B / cloudSync schon stehen
-    window.addEventListener('load', () => setTimeout(stillErneuern, 1200));
+    window.addEventListener('load', () => { setTimeout(stillErneuern, 1200); setTimeout(freundStart, 2000); });
 
     return {
-        frei, vomKonto, einloesen, sperren, laden, oeffnen, lokal, kasse, kaufAbholen, kontoFreischalten, angemeldet, passBis,
+        frei, vomKonto, einloesen, sperren, laden, oeffnen, lokal, kasse, kaufAbholen, kontoFreischalten, angemeldet, passBis, nurBonus,
         probeAktiv, probeGenutzt, probeStarten, probeBeenden,
+        freund: { stand: freundStand, annehmen: freundAnnehmen, aktivieren: freundAktivieren, tag: freundTag, codeSauber, codeMerken, gemerkterCode, codeVergessen },
         set tokenQuelle(f) { tokenQuelle = typeof f === 'function' ? f : null; },
     };
 })();

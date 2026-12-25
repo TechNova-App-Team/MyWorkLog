@@ -149,6 +149,9 @@ function zeigen(name, opt) {
                         : '<a class="bs-knopf" data-bs-kauf href="' + kaufHref + '">' + esc(holen) + '</a>') +
                       // Beim Probedurchgang stehen schon zwei Knoepfe; der dritte Weg wuerde nur verwirren
                       (probe ? '' : '<a class="bs-mehr" data-bs-kauf href="' + (en ? '/en/preise/' : '/preise/') + '#pass">' + esc(L('Alles im Pass ansehen', 'See everything in the pass')) + '</a>') +
+                      // Bonustage öffnen den Pass, nicht Plus — darum nur in diesem Zweig. Kein Kauf-Link, also auch in der Play-App erlaubt.
+                      // Beim Probedurchgang steht schon ein kostenloser Weg da, danach kommt dieser.
+                      (probe ? '' : '<p class="bs-hinweis bs-frei">' + esc(L('Oder 7 Tage kostenlos: ', 'Or 7 days for free: ')) + '<a href="' + (en ? '/en/freunde/' : '/freunde/') + '">' + esc(L('Freunde einladen', 'Invite friends')) + '</a></p>') +
                       // Der Pass hängt am Konto: wer gekauft hat und hier abgemeldet ist, muss nur sich anmelden
                       ((window.MWLPass && MWLPass.angemeldet()) ? '' : '<p class="bs-hinweis">' + esc(L('Schon gekauft? ', 'Already bought? ')) + '<a href="/?cloud=login&amp;back=berichtsheft">' + esc(L('Mit deinem Konto anmelden', 'Sign in with your account')) + '</a></p>')) +
             '</div>' +

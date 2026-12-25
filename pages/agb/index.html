@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-6f1d4439.css?v=1cbe970af1">
 
   <link rel="stylesheet" href="/Assets/css/impressum.css?v=28089ea9ff">
-  <script defer src="/Assets/js/ph-init.js?v=d83810f7d3"></script>
+  <script defer src="/Assets/js/ph-init.js?v=35964f18c5"></script>
   <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
   <script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
   <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
@@ -54,6 +54,7 @@
       <ul class="im-inhalt" id="agInhalt" aria-label="Inhalt">
         <li><a href="#agb">AGB</a></li>
         <li><a href="#betrieb">Für Ausbildungsbetriebe</a></li>
+        <li><a href="#freunde">Freunde einladen</a></li>
         <li><a href="#widerruf">Widerrufsbelehrung</a></li>
         <li><a href="#formular">Muster-Widerrufsformular</a></li>
       </ul>
@@ -62,7 +63,7 @@
     <!-- Kurzfassung auf dem Briefbogen. Verbindlich ist der Text darunter; die Zahlen hier
          muessen zu /preise/ und PASS_PREISE im ai-proxy passen. -->
     <article class="im-bogen" aria-labelledby="agKurzTitel">
-      <div class="im-vk" id="agVk"><span>Auf einen Blick</span><span>Fassung vom 19.11.2026</span></div>
+      <div class="im-vk" id="agVk"><span>Auf einen Blick</span><span>Fassung vom 25.12.2026</span></div>
       <h2 class="im-name" id="agKurzTitel">Ausbildungs-Pass</h2>
       <dl class="im-angaben" id="agKurz">
         <div><dt>Anbieter</dt><dd>Sven Kunz, Am Moosgraben 32, 91572 Bechhofen</dd></div>
@@ -72,6 +73,7 @@
         <div><dt>Gilt für</dt><dd>Ihr MyWorkLog-Konto, auf allen Geräten</dd></div>
         <div><dt>Widerruf</dt><dd>14 Tage, erlischt bei sofortigem Start auf Ihren Wunsch</dd></div>
         <div><dt>Für Betriebe</dt><dd>Ein Pass je Azubi, gleicher Preis, kein Widerrufsrecht (Ziffer 12)</dd></div>
+        <div><dt>Kostenlose Tage</dt><dd>Über „Freunde einladen“, ohne Kauf (Ziffer 13)</dd></div>
       </dl>
     </article>
   </section>
@@ -82,8 +84,8 @@
     <div class="im-abschnitt" id="agGeltung">
       <h3>1. Geltungsbereich und Anbieter</h3>
       <div class="im-text">
-        <p>Diese Bedingungen gelten für den Kauf des Ausbildungs-Passes auf myworklog.de. Anbieter und Vertragspartner ist Sven Kunz, Am Moosgraben 32, 91572 Bechhofen, E-Mail support@myworklog.de (Einzelunternehmen, Kleinunternehmer nach § 19 UStG).</p>
-        <p>Die kostenlose Nutzung von MyWorkLog ist nicht Gegenstand dieser Bedingungen. Abweichende Bedingungen des Käufers gelten nicht.</p>
+        <p>Diese Bedingungen gelten für den Kauf des Ausbildungs-Passes auf myworklog.de und für Pass-Tage aus „Freunde einladen“ (Ziffer 13). Anbieter und Vertragspartner ist Sven Kunz, Am Moosgraben 32, 91572 Bechhofen, E-Mail support@myworklog.de (Einzelunternehmen, Kleinunternehmer nach § 19 UStG).</p>
+        <p>Die übrige kostenlose Nutzung von MyWorkLog ist nicht Gegenstand dieser Bedingungen. Abweichende Bedingungen des Käufers gelten nicht.</p>
       </div>
     </div>
 
@@ -192,6 +194,23 @@
         <p>Der Auszubildende sieht in MyWorkLog, dass sein Pass vom Betrieb bezahlt wurde und dass der Betrieb ihn zurücknehmen kann. Aus dem Kauf des Betriebs entstehen ihm gegen uns keine eigenen Zahlungs- oder Mängelansprüche; diese Rechte stehen dem Betrieb zu.</p>
         <p>Die Rechnung wird auf die beim Bezahlen angegebene Firma ausgestellt. Wird ein Kauf vollständig erstattet oder zurückgebucht, enden alle Pässe dieses Kaufs, auch bereits überlassene.</p>
         <p>Ist der Betrieb Kaufmann, ist Gerichtsstand für Streitigkeiten aus diesem Vertrag der Sitz des Anbieters.</p>
+      </div>
+    </div>
+
+    <!-- Freunde einladen (seit 25.12.2026). Jede Zahl hier muss zu freund_annehmen/freund_tag/freund_aktivieren
+         in der Datenbank passen (Bauplan: .claude/notes/freunde-einladen.md, Test: tools/freunde-recht.test.mjs). -->
+    <div class="im-abschnitt im-anker" id="freunde">
+      <h3>13. Freunde einladen</h3>
+      <div class="im-text">
+        <p>Mit einem Konto, dessen E-Mail-Adresse bestätigt ist, erhalten Sie einen persönlichen Einladungslink. Nimmt jemand mit einem neuen Konto Ihre Einladung an und öffnet MyWorkLog an zwei verschiedenen Tagen, bekommen Sie beide kostenlose Pass-Tage. Die Teilnahme ist freiwillig, ein Kauf ist nicht nötig.</p>
+        <p>Neu ist ein Konto, das bei der Annahme höchstens drei Tage alt ist, eine bestätigte E-Mail-Adresse hat und zu dessen Adresse es kein weiteres Konto gibt; verschiedene Schreibweisen derselben Adresse zählen als eine. Jedes Konto und jede E-Mail-Adresse kann nur eine Einladung annehmen, auch wenn das Konto innerhalb von 12 Monaten gelöscht und neu angelegt wird. Die Einladung lässt sich danach nicht ändern. Sich selbst können Sie nicht einladen, und Ihr Konto muss älter sein als das neue.</p>
+        <p>Der Tag der Annahme zählt als erster Tag. Der zweite zählt frühestens 6 Stunden nach der Annahme und muss spätestens der 14. Tag nach ihr sein, bis 23:59 Uhr. Gezählt wird das Öffnen der App oder des Berichtshefts, wenn das neue Konto dort angemeldet ist; es gilt der Kalendertag in Deutschland.</p>
+        <p>Für jede so abgeschlossene Einladung bekommt das neue Konto 7 Tage und Sie ebenfalls 7 Tage. Ist es für Sie die vierte Gutschrift innerhalb von 30 Tagen, sind es 9 Tage, höchstens einmal in 30 Tagen. Mehr als vier Gutschriften innerhalb von 30 Tagen erhalten Sie nicht; weitere neue Konten bekommen ihre 7 Tage trotzdem. Werden an einem Tag sehr viele Einladungen abgeschlossen, kommt die Gutschrift erst, wenn das neue Konto MyWorkLog das nächste Mal öffnet; das ist bis 12 Monate nach der Annahme möglich.</p>
+        <p>Pass-Tage liegen als Guthaben an Ihrem Konto, bis Sie sie aktivieren, und verfallen nicht. Ab der Aktivierung sind die Pass-Funktionen nach Ziffer 2 frei. Die Tage laufen dann ohne Unterbrechung und enden von selbst, Kosten entstehen nicht. Aktivieren Sie weitere Tage, während schon welche laufen, werden sie angehängt.</p>
+        <p>Solange ein gekaufter Pass oder ein Pass vom Betrieb läuft, lässt sich Guthaben nicht aktivieren; es bleibt aber bestehen. Kaufen Sie einen Pass, während kostenlose Tage laufen, werden die restlichen Tage an die gekaufte Laufzeit angehängt. Weist Ihnen ein Betrieb in dieser Zeit einen Pass zu, laufen bereits aktivierte Tage daneben weiter.</p>
+        <p>Pass-Tage werden nicht ausgezahlt und nicht auf Kaufpreise angerechnet. Sie lassen sich weder verkaufen noch auf ein anderes Konto übertragen. Löschen Sie Ihr Konto, verfallen sie.</p>
+        <p>Nicht erlaubt sind Einladungen an eigene weitere Konten, automatisch angelegte Konten und das massenhafte oder unerwünschte Versenden des Links. Pass-Tage aus solchen Einladungen dürfen wir streichen und das Konto von „Freunde einladen“ ausschließen. Einwände dagegen richten Sie bitte an support@myworklog.de.</p>
+        <p>Wir können „Freunde einladen“ für die Zukunft ändern oder beenden. Für Einladungen, die bis dahin angenommen wurden, gelten die bisherigen Regeln weiter, und bereits gutgeschriebene Tage bleiben erhalten.</p>
       </div>
     </div>
   </section>

@@ -184,8 +184,14 @@
             konto.hidden = false;
             // Nur ein Pass AM KONTO zählt — eine Freischaltung per Haupt-Code gilt nur für dieses
             // Gerät und darf das Kaufen nicht verdecken (so passiert 02.11.2026: „aktiv“ ohne Kauf).
-            const r = MWLPass.vomKonto() ? { ok: true } : await MWLPass.kontoFreischalten();
-            if (r.ok) fertig(MWLPass.passBis());
+            // Geschenkte Tage („Freunde einladen“) sind kein Kauf: frisch nachsehen, denn vielleicht wurde
+            // inzwischen auf einem anderen Gerät gekauft, und sonst die Auswahl stehen lassen.
+            const r = MWLPass.vomKonto() && !MWLPass.nurBonus() ? { ok: true } : await MWLPass.kontoFreischalten();
+            if (MWLPass.nurBonus()) {
+                const bis = datum(MWLPass.passBis());
+                konto.textContent += L(' Deine geschenkten Pass-Tage laufen bis ' + bis + '. Kaufst du jetzt, kommen die restlichen Tage hinten dran.',
+                    ' Your free pass days run until ' + bis + '. If you buy now, the remaining days are added at the end.');
+            } else if (r.ok) fertig(MWLPass.passBis());
         } else if (!MWLPass.angemeldet()) {
             konto.textContent = L('Der Pass hängt an deinem MyWorkLog-Konto. Du meldest dich vor dem Bezahlen an oder legst eins an, kostenlos.', 'The pass is tied to your MyWorkLog account. You sign in before paying, or create an account for free.');
             konto.hidden = false;

@@ -223,7 +223,7 @@
         }
     </style>
     <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
-    <script defer src="/Assets/js/ph-init.js?v=d83810f7d3"></script>
+    <script defer src="/Assets/js/ph-init.js?v=35964f18c5"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=73dad496e9"></script>
 </head>
@@ -809,6 +809,21 @@
                 <li id="dsBtL5">Die Verbindung lässt sich jederzeit im Berichtsheft trennen. Danach wird nichts mehr übertragen, der Ausbildungsstand wird gelöscht. Bereits übertragene Wochen und Entscheidungen bleiben dem Betrieb als Nachweis. Löscht der Azubi eine Woche, über die schon entschieden wurde, bleibt die Entscheidung mit dem damaligen Stand bestehen. Mit dem Konto des Azubis werden auch diese Daten gelöscht.</li>
                 <li id="dsBtL6">Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der gewünschten Verbindung), für den Ausbildungsstand Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse des Betriebs, die Ausbildung nach dem Ausbildungsrahmenplan zu planen und zu belegen).</li>
             </ul>
+
+            <!-- Freunde einladen (seit 25.12.2026): private.freund_codes, freund_einladungen, pass_bonus. Kontolöschung:
+                 Code und Gutschriften gehen mit, in freund_einladungen wird die Kennung leer. Jede <li> nur Text (i18n). -->
+            <h4 id="dsFreundeH">l) Freunde einladen (Supabase)</h4>
+            <p id="dsFreundeP">Mit einem Konto können Sie andere über einen persönlichen Link einladen. Das ist freiwillig. MyWorkLog verschickt dabei selbst keine Nachrichten, den Link teilen nur Sie. Speicherort ist Supabase, AWS eu-west-1 (Irland).</p>
+            <ul>
+                <li id="dsFreundeL1">Zu Ihrem Konto speichern wir einen zufälligen Einladungscode und den Zeitpunkt, zu dem er angelegt wurde. Er entsteht erst, wenn Sie die Seite „Freunde einladen“ angemeldet öffnen.</li>
+                <li id="dsFreundeL2">Nimmt jemand eine Einladung an, speichern wir, welches Konto welches eingeladen hat, den Zeitpunkt der Annahme, die zwei Kalendertage, an denen das eingeladene Konto MyWorkLog geöffnet hat, den Zeitpunkt des Abschlusses und ob es dafür Pass-Tage gab. Weitere Nutzungstage speichern wir dafür nicht.</li>
+                <li id="dsFreundeL3">Zu jeder Gutschrift speichern wir das Konto, die Zahl der Tage, den Anlass, die zugehörige Einladung, den Zeitpunkt und nach dem Aktivieren Beginn und Ende.</li>
+                <li id="dsFreundeL4">Bei der Annahme prüfen wir, wie alt das Konto ist, ob die E-Mail-Adresse bestätigt ist und ob es zu dieser Adresse schon ein anderes Konto gibt. Außerdem speichern wir zur Einladung einen Prüfwert der Adresse, der mit einem geheimen Schlüssel berechnet wird. Die Adresse lässt sich daraus nicht ablesen. Wir erkennen daran nur, ob dieselbe Adresse schon einmal eingeladen wurde.</li>
+                <li id="dsFreundeL5">Wer einlädt, sieht je Einladung nur, seit wann sie läuft, wie weit sie ist und ob es dafür Pass-Tage gab, aber keinen Namen und keine E-Mail-Adresse. Wer eingeladen wurde, erfährt von uns nicht, von wem die Einladung stammt.</li>
+                <li id="dsFreundeL6">Öffnen Sie einen Einladungslink, merkt sich Ihr Browser den Code und den Zeitpunkt im Local Storage (Eintrag mwl_freund_code), damit beides die Anmeldung übersteht. Nach dem Einlösen oder einer Ablehnung wird der Eintrag gelöscht, nach 14 Tagen gilt er nicht mehr. In den ersten 18 Tagen nach dem Anlegen eines Kontos und solange eine Einladung läuft, fragt die App beim Öffnen den Server, ob der Tag dafür zählt. Läuft keine Einladung, speichert der Server dabei nichts. Ihr Browser merkt sich dazu im Eintrag mwl_freund_tag die Kennung Ihres Kontos, den zuletzt gezählten Tag und den Stand der Einladung, damit er nicht öfter als nötig fragt. Im Eintrag mwl_freund_stempel steht nur eine Zahl, an der die Seite „Freunde einladen“ neu abgeschlossene Einladungen erkennt.</li>
+                <li id="dsFreundeL7">Code und Gutschriften bleiben gespeichert, solange Ihr Konto besteht, weil Guthaben nicht verfällt. Die Einladung selbst löschen wir 12 Monate nach der Annahme. Löschen Sie Ihr Konto vorher, löschen wir sofort Ihren Code und Ihre Gutschriften und entfernen Ihre Kennung aus den Einladungen. Zeitpunkte und Prüfwert bleiben bis zum Ablauf der 12 Monate stehen, damit niemand dieselbe Adresse durch Löschen und neues Anlegen mehrfach einladen lässt. Die Pass-Tage des anderen Kontos bleiben erhalten.</li>
+                <li id="dsFreundeL8">Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung der Einladung und Gutschrift nach Ziffer 13 unserer AGB) und für die Prüfungen und den Prüfwert Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, dass niemand mit mehreren Konten Pass-Tage sammelt).</li>
+            </ul>
         </div>
 
         <div class="section" id="s5">
@@ -872,6 +887,7 @@
                 <li id="dsKiLs">Für die Cloud-KI liegt im Local Storage außerdem eine zufällige Gerätekennung, mit der
                     der Server das Tageskontingent zuordnet (siehe Abschnitt 4 — Cloud-KI). Sie enthält keine
                     personenbezogenen Angaben.</li>
+                <li id="dsFreundeLs">Für „Freunde einladen“ liegen im Local Storage nach dem Öffnen eines Einladungslinks der Einladungscode und danach der Stand Ihrer Einladung (siehe Abschnitt 4 — Freunde einladen).</li>
                 <li><strong>Session Storage:</strong> Temporäre Speicherung für die laufende Sitzung (wird beim
                     Schließen des Tabs gelöscht).</li>
                 <li><strong>Service Worker / Cache Storage:</strong> Offline-Fähigkeit und schnelleres Laden (PWA).</li>

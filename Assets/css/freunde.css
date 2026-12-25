@@ -1,0 +1,274 @@
+/* ═══ FREUNDE (/freunde/) ═══
+   Eine Idee traegt die Seite: die Stempelkarte. Sie ist das einzige Papier, alles andere ruhige
+   Flaeche wie /preise/ (dunkel) und /kaufen/ (hell). Kein core.css (dessen body sperrt das Scrollen),
+   eigener kleiner :root. Papier- und Stempelwerte wie in Assets/css/preise.css: dort aendern heisst
+   hier mitziehen. Einzige Bewegung: ein frisch dazugekommener Stempel schlaegt auf (.is-neu). */
+
+:root {
+    --bg-grund: #08090d;
+    --bg-elevated: #14161c;
+    --primary: #5578a8;
+    --primary-rgb: 85, 120, 168;
+    --text-main: #f8fafc;
+    --text-2: #a3afc0;
+    --text-3: #8b98ad;
+    --linie: rgba(255, 255, 255, 0.08);
+    --linie-2: rgba(255, 255, 255, 0.18);
+    --heftlinie: rgba(255, 255, 255, 0.045);
+    --schein: 0.2;
+    --haupt: #ecebf4;
+    --haupt-text: #15131d;
+    --haupt-hover: #ffffff;
+    --papier: #ecebf4;
+    --papier-tinte: #15131d;
+    --papier-tinte-2: rgba(21, 19, 29, 0.62);
+    --papier-linie: rgba(21, 19, 29, 0.16);
+    --papier-ring: rgba(21, 19, 29, 0.34);
+    --papier-rand: rgba(214, 86, 86, 0.5);
+    --papier-schatten: 0 1px 0 rgba(5, 4, 10, 0.1), 0 28px 60px -26px rgba(5, 4, 10, 0.75);
+    --kuli: color-mix(in srgb, var(--primary) 74%, #16235e);
+    --rotstift: #b93a30;
+    --qr-dunkel: #15131d;
+    --qr-hell: #ffffff;
+    --font-main: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Geist', sans-serif;
+    --font-vordruck: 'Martian Mono', ui-monospace, monospace;
+    --font-hand: 'Caveat', 'Segoe Script', cursive;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-theme="light"] {
+    --bg-grund: #eef0f4;
+    --bg-elevated: #ffffff;
+    --text-main: #0f1115;
+    --text-2: #4b515c;
+    --text-3: #5f6672;
+    --linie: rgba(15, 17, 21, 0.1);
+    --linie-2: rgba(15, 17, 21, 0.2);
+    --heftlinie: rgba(15, 17, 21, 0.035);
+    --schein: 0.1;
+    --haupt: #0f1115;
+    --haupt-text: #ffffff;
+    --haupt-hover: #2a2e36;
+    --papier: #fffefb;
+    --papier-schatten: 0 0 0 1px rgba(15, 17, 21, 0.06), 0 22px 44px -28px rgba(15, 17, 21, 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+button, input { font-family: inherit; }
+[hidden] { display: none !important; }
+
+body.fr {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(64rem 36rem at 82% -12rem, rgba(var(--primary-rgb), var(--schein)), transparent 72%), var(--bg-grund);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+/* Das Kauf-Band der gemeinsamen Fusszeile widerspricht dieser Seite: hier gibt es den Pass geschenkt */
+body.fr .footer-pass { display: none; }
+a { color: inherit; }
+
+/* ── Kopf der Seite ───────────────────────────────────────────── */
+.fr-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1120px; margin: 0 auto; padding: 24px 28px; }
+.fr-marke { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
+.fr-marke svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.fr-top-link { color: var(--text-2); font-size: 0.92rem; text-decoration: none; transition: color 0.15s ease; }
+.fr-top-link:hover { color: var(--text-main); }
+.fr-marke:focus-visible, .fr-top-link:focus-visible, .fr-links a:focus-visible, .fr-code summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 4px; }
+
+.fr-seite { max-width: 1120px; margin: 0 auto; padding: 0 28px 96px; }
+
+/* ── Buehne: links reden und handeln, rechts die Karte ───────────
+   Eigene Bereiche statt zweier Spalten-Kaesten: am Handy muss die Karte zwischen Text und
+   Knoepfen liegen, am Rechner neben beidem. */
+.fr-buehne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    grid-template-areas: "kopf karte" "gut karte" "teilen karte" ". karte";
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 72px;
+    padding: 56px 0 72px;
+}
+.fr-kopf { grid-area: kopf; min-width: 0; }
+.fr-gut { grid-area: gut; min-width: 0; }
+.fr-teilen { grid-area: teilen; min-width: 0; }
+.fr-karte { grid-area: karte; align-self: start; }
+@media (min-width: 961px) { #frKarte { position: sticky; top: 32px; } }
+.fr-buehne.is-gast { grid-template-areas: "kopf karte"; grid-template-rows: auto; align-items: center; }
+.fr-buehne.ohne-karte { grid-template-columns: minmax(0, 620px); grid-template-areas: "kopf"; }
+
+.fr-titel { margin: 0; max-width: 13ch; font-family: var(--font-display); font-variation-settings: 'opsz' 96; font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; word-spacing: 0.05em; text-wrap: balance; outline: none; }
+.fr-buehne.ohne-karte .fr-titel { max-width: 18ch; }
+.fr-lede { margin: 20px 0 0; max-width: 48ch; color: var(--text-2); font-size: 1.06rem; text-wrap: pretty; }
+.fr-klein { margin: 16px 0 0; max-width: 52ch; color: var(--text-3); font-size: 0.88rem; text-wrap: pretty; }
+.fr-hinweis { margin: 20px 0 0; max-width: 52ch; padding: 12px 16px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--bg-elevated); font-size: 0.94rem; text-wrap: pretty; }
+
+/* Steht oben eine Einladung, ist der eigene Teil darunter der zweite Abschnitt, nicht der zweite Titel */
+.hat-gast #frWerber { padding-top: 56px; border-top: 1px solid var(--linie); }
+.hat-gast #frTitel { max-width: none; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+.hat-gast #frLede { margin-top: 12px; font-size: 1rem; }
+
+/* ── Knoepfe ──────────────────────────────────────────────────── */
+.fr-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.is-gast .fr-knoepfe { margin-top: 28px; }
+.fr-knopf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--linie-2);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s var(--ease-out), opacity 0.15s ease;
+}
+.fr-knopf svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fr-knopf.is-haupt { border-color: var(--haupt); background: var(--haupt); color: var(--haupt-text); }
+.fr-knopf:active { transform: scale(0.97); }
+.fr-knopf:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.fr-knopf:disabled, .fr-knopf[aria-disabled="true"] { opacity: 0.5; cursor: default; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+    .fr-knopf:hover:not(:disabled) { border-color: var(--text-3); }
+    .fr-knopf.is-haupt:hover:not(:disabled) { border-color: var(--haupt-hover); background: var(--haupt-hover); }
+}
+/* „Kopiert“ ist kuerzer als „Link kopieren“: ohne feste Breite ruecken die Nachbarn */
+#frKopierenT { min-width: 6.4em; text-align: left; }
+
+/* ── Teilen ───────────────────────────────────────────────────── */
+.fr-teilen { margin-top: 32px; }
+.fr-karte-stand { margin: 0 0 20px; max-width: 52ch; color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
+.fr-link-l { margin: 0 0 4px; color: var(--text-3); font-size: 0.86rem; }
+.fr-link { margin: 0; font-size: 1.12rem; font-weight: 500; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.fr-link + .fr-knoepfe { margin-top: 16px; }
+.fr-meldung { margin: 12px 0 0; max-width: 52ch; color: var(--text-2); font-size: 0.88rem; }
+.fr-meldung:empty { display: none; }
+.fr-qr { display: flex; align-items: center; gap: 20px; margin-top: 20px; }
+.fr-qr-bild { flex: none; width: 188px; height: 188px; padding: 14px; border-radius: 10px; background: var(--qr-hell); }
+[data-theme="light"] .fr-qr-bild { box-shadow: 0 0 0 1px var(--linie); }
+/* qrcode.min.js legt Canvas UND Bild an und blendet eins davon inline aus */
+.fr-qr-bild canvas, .fr-qr-bild img { width: 160px; height: 160px; image-rendering: pixelated; }
+.fr-qr p { margin: 0; max-width: 26ch; color: var(--text-2); font-size: 0.92rem; }
+
+/* ── Gutschriften ─────────────────────────────────────────────── */
+.fr-gut { margin-top: 28px; padding: 20px; border: 1px solid var(--linie-2); border-radius: 14px; background: var(--bg-elevated); }
+.fr-gut-titel { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; outline: none; text-wrap: balance; }
+.fr-gut-text { margin: 6px 0 0; color: var(--text-2); font-size: 0.92rem; text-wrap: pretty; }
+.fr-gut-liste { margin: 16px 0 0; padding: 0; list-style: none; }
+.fr-gut-liste:empty { display: none; }
+.fr-gut-liste li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--linie); }
+.fr-gut-liste li:last-child { padding-bottom: 0; }
+.fr-gut-liste li.is-rest { color: var(--text-3); font-size: 0.88rem; }
+.fr-gut-liste .fr-knopf { flex: none; white-space: nowrap; }
+.fr-gut-t b { display: block; font-weight: 500; font-variant-numeric: tabular-nums; }
+.fr-gut-t small { color: var(--text-3); font-size: 0.84rem; }
+
+/* ── Die Karte ────────────────────────────────────────────────── */
+.fr-karte {
+    position: relative;
+    padding: 24px 28px 24px 56px;
+    border-radius: 5px;
+    background: var(--papier);
+    color: var(--papier-tinte);
+    box-shadow: var(--papier-schatten);
+}
+.fr-karte::before { content: ''; position: absolute; left: 36px; top: 0; bottom: 0; width: 1.5px; background: var(--papier-rand); }
+.fr-karte-kopf { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--papier-linie); color: var(--papier-tinte-2); font-family: var(--font-vordruck); font-size: 0.68rem; font-weight: 400; }
+.fr-felder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 40px 0 32px; list-style: none; }
+.fr-karte.is-zwei .fr-felder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fr-feld { position: relative; display: grid; justify-items: center; gap: 12px; min-width: 0; }
+.fr-ring { position: relative; display: grid; align-content: center; justify-items: center; width: 80px; height: 80px; border: 1.5px dashed var(--papier-ring); border-radius: 50%; color: var(--papier-tinte-2); }
+.is-zwei .fr-ring { width: 104px; height: 104px; }
+.fr-ring b { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.is-zwei .fr-ring b { font-size: 2.25rem; }
+.fr-ring i { margin-top: 2px; font-family: var(--font-vordruck); font-size: 0.6rem; font-style: normal; }
+.fr-ring svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fr-feld-t { font-size: 0.8rem; color: var(--papier-tinte-2); text-align: center; line-height: 1.25; }
+
+/* Angefangen: mit Kuli vorgezeichnet, noch nicht gestempelt */
+.fr-feld.is-wartet .fr-ring { border: 1.5px solid var(--kuli); color: var(--kuli); }
+.fr-feld.is-wartet .fr-feld-t { color: var(--kuli); }
+
+/* Gestempelt: doppelter Ring, Rotstift, jeder etwas anders aufgedrueckt */
+.fr-feld.is-da .fr-ring { border: 4px double var(--rotstift); color: var(--rotstift); transform: rotate(var(--schief, -9deg)); }
+.fr-feld.is-da .fr-feld-t { color: var(--papier-tinte); }
+.fr-feld:nth-child(2) { --schief: 6deg; }
+.fr-feld:nth-child(3) { --schief: -4deg; }
+.fr-feld:nth-child(4) { --schief: 11deg; }
+.fr-feld.is-neu .fr-ring { animation: frStempel 0.42s var(--ease-out) calc(0.25s + var(--nr, 0) * 0.16s) both; }
+@keyframes frStempel {
+    from { opacity: 0; transform: rotate(calc(var(--schief, -9deg) - 14deg)) scale(1.6); }
+    to { opacity: 1; transform: rotate(var(--schief, -9deg)) scale(1); }
+}
+.fr-extra { position: absolute; top: -30px; left: 50%; font-family: var(--font-hand); font-size: 1.35rem; font-style: normal; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--kuli); transform: translateX(-50%) rotate(-5deg); }
+
+.fr-summe { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0; padding-top: 12px; border-top: 1px solid var(--papier-linie); color: var(--papier-tinte-2); font-size: 0.88rem; }
+.fr-summe b { font-family: var(--font-hand); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--kuli); white-space: nowrap; }
+
+/* ── Regeln ───────────────────────────────────────────────────── */
+.fr-regeln { padding-top: 56px; border-top: 1px solid var(--linie); }
+.fr-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.8rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.fr-schritte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 28px 0 0; padding: 0; list-style: none; }
+.fr-schritte h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 600; }
+.fr-schritte p { margin: 0; color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
+.fr-absatz { margin: 28px 0 0; max-width: 68ch; color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
+.fr-absatz.is-nah { margin-top: 12px; }
+.fr-regeln-teil { margin-bottom: 48px; }
+.fr-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 20px 0 0; font-size: 0.92rem; }
+.fr-links a { text-decoration-color: var(--linie-2); text-underline-offset: 4px; transition: text-decoration-color 0.15s ease; }
+.fr-links a:hover { text-decoration-color: currentColor; }
+
+.fr-code { margin-top: 32px; max-width: 420px; }
+.fr-code summary { display: flex; gap: 8px; width: fit-content; min-height: 32px; color: var(--text-2); font-size: 0.94rem; cursor: pointer; list-style: none; }
+.fr-code summary::-webkit-details-marker { display: none; }
+.fr-code summary::before { content: '+'; color: var(--text-3); transition: transform 0.18s var(--ease-out); }
+.fr-code[open] summary::before { transform: rotate(45deg); }
+.fr-code summary:hover { color: var(--text-main); }
+.fr-code form { margin-top: 16px; }
+.fr-code label { display: block; margin-bottom: 8px; color: var(--text-2); font-size: 0.88rem; }
+.fr-code-zeile { display: flex; gap: 8px; }
+.fr-code input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--bg-elevated); color: var(--text-main); font-size: 1rem; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; text-transform: uppercase; }
+.fr-code input:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* ── Schmal ───────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+    .fr-buehne, .fr-buehne.is-gast, .fr-buehne.ohne-karte { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 24px 0 56px; }
+    .fr-buehne { grid-template-areas: "kopf" "gut" "karte" "teilen"; }
+    .fr-buehne.is-gast { grid-template-areas: "kopf" "karte"; }
+    .fr-titel { max-width: 16ch; }
+    .fr-karte { width: 100%; max-width: 500px; margin-top: 32px; }
+    .fr-schritte { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 56ch; }
+}
+@media (max-width: 560px) {
+    .fr-top { padding: 16px; }
+    .fr-seite { padding: 0 16px 64px; }
+    .fr-lede { margin-top: 16px; font-size: 1rem; }
+    .fr-karte { margin-top: 28px; padding: 18px 16px 18px 32px; }
+    .fr-karte::before { left: 18px; }
+    .fr-felder { gap: 6px; padding: 36px 0 24px; }
+    .fr-ring { width: 64px; height: 64px; }
+    .fr-ring b { font-size: 1.4rem; }
+    .fr-feld-t { font-size: 0.75rem; }
+    .fr-teilen { margin-top: 28px; }
+    .fr-knoepfe .fr-knopf, #frAnmeldenA { flex: 1 1 100%; }
+    #frAnmeldenA { display: flex; }
+    #frQr, #frTeilenK { flex: 1 1 40%; padding: 0 10px; }
+    #frKopierenT { min-width: 0; text-align: center; }
+    .fr-qr { flex-direction: column; align-items: flex-start; }
+    .fr-qr p { max-width: none; }
+    .fr-regeln { padding-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fr-feld.is-neu .fr-ring { animation: none; }
+    .fr-knopf { transition: none; }
+}

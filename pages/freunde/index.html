@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/Grafiken/apple-touch-icon.png">
+<script>
+/* Maintenance-Gate: prueft /config/maintenance.json, leitet bei active:true auf /maintenance/ um. */
+(function(){if(/^\/maintenance/.test(location.pathname))return;document.documentElement.style.visibility='hidden';var r=false;function re(){if(!r){r=true;document.documentElement.style.visibility='';}}fetch('/config/maintenance.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():null;}).then(function(c){if(c && c.active===true){location.replace('/maintenance/');}else{re();}}).catch(re);setTimeout(re,1200);})();
+</script>
+<script>
+/* Hell/Dunkel vor dem ersten Bild, sonst blitzt die Seite im falschen Modus auf (wie /support/). */
+(function(){try{var d=JSON.parse(localStorage.getItem('tg_pro_data')||'null');var m=d&&d.settings&&d.settings.themeMode;var light=m==='light'||(m==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);if(light)document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
+    <!-- Regeln und Zustaende: .claude/notes/freunde-einladen.md. Bewusst noindex und ohne Sitemap: die Seite
+         lebt vom weitergegebenen Link. Die og-Angaben sind trotzdem noetig, sie sind die Vorschau in WhatsApp.
+         Alles, was vom Konto abhaengt, schreibt freunde.js; im Markup steht der Zustand „Werber, noch leer“,
+         damit beim Laden nichts springt. -->
+    <meta name="robots" content="noindex">
+    <title>Freunde einladen: 7 Tage Pass für euch beide · MyWorkLog</title>
+    <meta name="description" content="Schick deinen Link weiter. Öffnet die eingeladene Person MyWorkLog an zwei verschiedenen Tagen, bekommt ihr beide 7 Tage den Ausbildungs-Pass.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://myworklog.de/freunde/">
+    <meta property="og:title" content="7 Tage Ausbildungs-Pass für euch beide">
+    <meta property="og:description" content="Leg dir über diesen Link ein kostenloses Konto an und öffne MyWorkLog an zwei verschiedenen Tagen.">
+    <meta property="og:image" content="https://myworklog.de/Grafiken/og-image.png">
+    <meta name="theme-color" content="#08090d">
+    <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-caveat-08a29b60.css?v=3ecc5de099">
+    <link rel="stylesheet" href="/Assets/css/freunde.css?v=39c239b2c9">
+    <!-- laedt die Supabase-Bibliothek nur, wenn eine Sitzung im Speicher liegt -->
+    <script src="/config/supabase-config.js"></script>
+    <script defer src="/Assets/js/ph-init.js?v=35964f18c5"></script>
+    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <script defer src="/Assets/js/qrcode.min.js?v=c541ef0632"></script>
+    <script defer src="/Assets/js/mwl-pass.js?v=e71d8d3501"></script>
+    <script defer src="/Assets/js/freunde.js?v=41b3b27537"></script>
+</head>
+<body class="fr">
+
+<header class="fr-top">
+    <a class="fr-marke" href="/" translate="no">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>MyWorkLog</span>
+    </a>
+    <a class="fr-top-link" href="/berichtsheft/">Zum Berichtsheft</a>
+</header>
+
+<main class="fr-seite" id="frSeite">
+
+    <!-- Eingeladen, Adresse unbestaetigt, kein Netz: freunde.js fuellt diesen Kopf und zeigt ihn VOR dem Werber-Teil -->
+    <section class="fr-buehne is-gast" id="frGast" hidden>
+        <div class="fr-kopf">
+            <h1 class="fr-titel" id="frGastTitel" tabindex="-1"></h1>
+            <p class="fr-lede" id="frGastText"></p>
+            <div class="fr-knoepfe" id="frGastKnoepfe"></div>
+            <p class="fr-klein" id="frGastKlein"></p>
+        </div>
+        <div class="fr-karte is-zwei" id="frGastKarte">
+            <p class="fr-karte-kopf"><span>Deine Einladung</span><span id="frGastCode" translate="no"></span></p>
+            <ol class="fr-felder" id="frGastFelder"></ol>
+            <p class="fr-summe"><span>Danach für euch beide</span><b>7 Tage Pass</b></p>
+        </div>
+    </section>
+
+    <section class="fr-buehne" id="frWerber">
+        <div class="fr-kopf">
+            <h1 class="fr-titel" id="frTitel">7 Tage Pass für euch beide</h1>
+            <p class="fr-lede" id="frLede">Schick deinen Link an jemanden aus der Klasse oder dem Betrieb. Öffnet die Person MyWorkLog an zwei verschiedenen Tagen, bekommt ihr beide 7 Tage den Ausbildungs-Pass.</p>
+            <p class="fr-hinweis" id="frHinweis" role="status" hidden></p>
+        </div>
+
+        <!-- Gutschriften und laufender Bonus. Leer = weg, kein „0 Tage“. -->
+        <section class="fr-gut" id="frGut" aria-labelledby="frGutTitel" hidden>
+            <h2 class="fr-gut-titel" id="frGutTitel"></h2>
+            <p class="fr-gut-text" id="frGutText"></p>
+            <ul class="fr-gut-liste" id="frGutListe"></ul>
+            <p class="fr-meldung" id="frGutMeldung" role="status"></p>
+        </section>
+
+        <div class="fr-karte" id="frKarte">
+            <p class="fr-karte-kopf"><span>Stempelkarte</span><span id="frKarteZeit">Letzte 30 Tage</span></p>
+            <ol class="fr-felder" id="frFelder"></ol>
+            <p class="fr-summe"><span id="frSummeL">Zusammen</span><b id="frSumme"></b></p>
+        </div>
+
+        <div class="fr-teilen" id="frTeilen">
+            <p class="fr-karte-stand" id="frStand" hidden></p>
+            <div id="frAnmelden" hidden>
+                <a class="fr-knopf is-haupt" id="frAnmeldenA" href="/?cloud=login&amp;back=freunde">Anmelden und Link holen</a>
+                <p class="fr-klein">Der Link hängt an deinem kostenlosen Konto. So wissen wir, auf welche Karte der Stempel gehört.</p>
+            </div>
+            <div id="frLinkBlock">
+                <p class="fr-link-l" id="frLinkL">Dein Link</p>
+                <p class="fr-link" id="frLink" translate="no">myworklog.de/freunde/</p>
+                <div class="fr-knoepfe">
+                    <button type="button" class="fr-knopf is-haupt" id="frKopieren" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span id="frKopierenT">Link kopieren</span>
+                    </button>
+                    <a class="fr-knopf" id="frWhatsapp" target="_blank" rel="noopener" aria-disabled="true">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                        <span>Per WhatsApp schicken</span>
+                    </a>
+                    <button type="button" class="fr-knopf" id="frQr" aria-expanded="false" aria-controls="frQrFeld" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></svg>
+                        <span id="frQrT">QR-Code zeigen</span>
+                    </button>
+                    <button type="button" class="fr-knopf" id="frTeilenK" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+                        <span>Anders teilen</span>
+                    </button>
+                </div>
+                <p class="fr-meldung" id="frMeldung" role="status"></p>
+                <div class="fr-qr" id="frQrFeld" hidden>
+                    <div class="fr-qr-bild" id="frQrBild" role="img" aria-label="QR-Code mit deinem Einladungslink"></div>
+                    <p>Halt das Handy hin und lass den Code mit der Kamera scannen, zum Beispiel in der Pause.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fr-regeln">
+        <!-- Aus Sicht der einladenden Person; wer nur eingeladen ist, sieht diesen Teil nicht -->
+        <div class="fr-regeln-teil" id="frRegelnWerber">
+        <h2 class="fr-h2" id="frRegelnT">So kommt ein Stempel auf die Karte</h2>
+        <ol class="fr-schritte">
+            <li><h3>Neues Konto</h3><p>Die Person legt über deinen Link ein Konto an und bestätigt ihre E-Mail-Adresse.</p></li>
+            <li><h3>Zwei Tage</h3><p>Sie öffnet MyWorkLog angemeldet an zwei verschiedenen Tagen, innerhalb von 14 Tagen.</p></li>
+            <li><h3>Beide starten</h3><p>Ihr bekommt je 7 Tage gutgeschrieben und startet sie, wann ihr wollt, sobald kein anderer Pass läuft. Sie verfallen nicht.</p></li>
+        </ol>
+        <p class="fr-absatz">In 30 Tagen zählen vier Stempel für dich. Der vierte bringt zwei Tage extra, höchstens einmal in 30 Tagen. Ist die Karte voll, bekommt nur noch die eingeladene Person ihre 7 Tage. Namen stehen nirgends: Du siehst nur, wie viele es geschafft haben.</p>
+        </div>
+        <h2 class="fr-h2">Das steckt im Pass</h2>
+        <p class="fr-absatz is-nah">Mehrere Wochen auf einmal schreiben, diktieren statt tippen, Prüfungs-Check vor der Abgabe und doppelt so viel KI am Tag. Nach den 7 Tagen endet er von selbst, dein Berichtsheft bleibt kostenlos.</p>
+        <p class="fr-links"><a href="/preise/" id="frPreise" hidden>Alles im Pass ansehen</a><a href="/agb/#freunde">Teilnahmebedingungen</a></p>
+
+        <!-- Der eingebaute Browser von WhatsApp vergisst den gemerkten Code beim Wechsel in Chrome oder Safari. -->
+        <details class="fr-code" id="frCode">
+            <summary>Du hast einen Code bekommen?</summary>
+            <form id="frCodeForm" autocomplete="off" novalidate>
+                <label for="frCodeFeld">Einladungscode, 8 Zeichen</label>
+                <div class="fr-code-zeile">
+                    <input id="frCodeFeld" name="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="200" translate="no">
+                    <button type="submit" class="fr-knopf">Einlösen</button>
+                </div>
+                <p class="fr-meldung" id="frCodeMeldung" role="status"></p>
+            </form>
+        </details>
+    </section>
+</main>
+
+<div id="page-footer"></div>
+
+<!-- Akzent und Hell/Dunkel der App nachziehen (Pflicht fuer Standalone-Seiten) -->
+<script>
+(function () {
+    function sync() {
+        try {
+            var d = JSON.parse(localStorage.getItem('tg_pro_data') || 'null');
+            if (!d || !d.settings) return;
+            var hex = d.settings.theme, s = document.documentElement.style;
+            if (/^#[0-9a-fA-F]{6}$/.test(hex || '')) {
+                s.setProperty('--primary', hex);
+                s.setProperty('--primary-rgb', parseInt(hex.slice(1, 3), 16) + ',' + parseInt(hex.slice(3, 5), 16) + ',' + parseInt(hex.slice(5, 7), 16));
+            }
+            var m = d.settings.themeMode;
+            var light = m === 'light' || (m === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+            document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+        } catch (e) {}
+    }
+    sync();
+    window.addEventListener('storage', function (e) { if (e.key === 'tg_pro_data') sync(); });
+})();
+</script>
+
+<script>
+/* Gemeinsamer Fussbereich */
+fetch('/pages/footer/footer.html')
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+        var ph = document.getElementById('page-footer');
+        if (!ph) return;
+        var t = document.createElement('template');
+        t.innerHTML = html;
+        ph.replaceWith(t.content);
+        if (typeof loadAppVersion === 'function') loadAppVersion();
+    })
+    .catch(function () {});
+</script>
+
+<!-- Cloudflare Web Analytics (lazy + skip Localhost) -->
+<script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h===''||location.protocol==='file:')return;window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3aa3f484545341a0a8a390cd4dc9983a"}');document.body.appendChild(s);},2000);});})();</script>
+</body>
+</html>

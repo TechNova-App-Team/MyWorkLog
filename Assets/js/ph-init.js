@@ -27,14 +27,14 @@ window.mwlEvent = function (name, props, opts) {
 
 /* mwlPassWerben() — darf hier für den Ausbildungs-Pass geworben werden? Zwilling in
    index.template.html; ändert sich eine Fassung, die andere nachziehen (Test: tools/pass-werbung.test.mjs).
-   Nein bei gültigem Pass. Nein in der Play-Store-App: digitale Inhalte in einer Play-App laufen
+   Nein bei gültigem Pass (geschenkte Tage aus „Freunde einladen“ zählen nicht). Nein in der Play-Store-App: digitale Inhalte in einer Play-App laufen
    nach Googles Zahlungsrichtlinie über Play Billing, der Pass aber über Stripe (Befund 05.11.2026).
    mwl_twa allein reicht nicht: die TWA teilt den Speicher mit Chrome, deshalb zählt es nur zusammen
    mit display-mode standalone. Eine aus dem Browser installierte PWA ohne die Marke sieht die Werbung. */
 window.mwlPassWerben = function () {
     try {
         var g = JSON.parse(localStorage.getItem('mwl_pass') || 'null');
-        if (g && g.token && g.bis > Date.now()) return false;
+        if (g && g.token && g.bis > Date.now() && !g.bonus) return false;
     } catch (e) {}
     var app = document.referrer.indexOf('android-app://') === 0 || /[?&]utm_source=android(&|$)/.test(location.search);
     try {

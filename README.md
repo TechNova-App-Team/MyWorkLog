@@ -15,7 +15,7 @@ Lokal zuerst · offline nutzbar · ohne Konto · kostenlos · quelloffen
 <br>
 
 [![Live](https://img.shields.io/badge/myworklog.de-online-a855f7?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0a12)](https://myworklog.de/)
-[![Version](https://img.shields.io/badge/version-10.2.4-7c3aed?style=for-the-badge&logo=git&logoColor=white&labelColor=0a0a12)](#versionierung)
+[![Version](https://img.shields.io/badge/version-10.2.5-7c3aed?style=for-the-badge&logo=git&logoColor=white&labelColor=0a0a12)](#versionierung)
 [![PWA](https://img.shields.io/badge/PWA-installierbar-10b981?style=for-the-badge&logo=pwa&logoColor=white&labelColor=0a0a12)](https://myworklog.de/)
 [![License](https://img.shields.io/badge/Lizenz-MIT-eab308?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=0a0a12)](Rechtliches/LICENSE.md)
 
@@ -245,15 +245,15 @@ Eine Version je Änderung, Schema `X.Y.Z` mit Überlauf bei `Z = 19` und `Y = 9`
 <!-- Der Block bis changelog:end wird beim Version-Bump von tools/stamp-assets.js neu geschrieben — nicht von Hand pflegen. -->
 <!-- changelog:start -->
 
-Aktuelle Version: **v10.2.4** · 2026-12-25
+Aktuelle Version: **v10.2.5** · 2026-12-25
 
 | Version | Datum | Was ist anders |
 |---|---|---|
-| **10.2.4** | 2026-12-25 | Ausbilder schalten ihren Betrieb jetzt auch ohne Firmenadresse selbst frei |
+| **10.2.5** | 2026-12-25 | Freunde einladen und beide bekommen 7 Tage Ausbildungs-Pass |
+| 10.2.4 | 2026-12-25 | Ausbilder schalten ihren Betrieb jetzt auch ohne Firmenadresse selbst frei |
 | 10.2.3 | 2026-12-25 | Als PDF speichern: die Vorschau zeigt jetzt genau das Blatt, das du bekommst |
 | 10.2.2 | 2026-12-22 | Der Assistent verteilt Aufzählungen ohne Wochentage auf die ganze Woche |
 | 10.2.1 | 2026-12-22 | Berichtsheft und Assistent lassen sich jetzt selbst gestalten |
-| 10.2.0 | 2026-12-20 | Die Startseite führt ins Berichtsheft, das Dashboard zeigt den Heftstand |
 
 <!-- changelog:end -->
 
