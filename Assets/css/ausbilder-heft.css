@@ -69,7 +69,7 @@ body { background: var(--bg-deep); }
 .ab-head svg { color: var(--text-main); }
 
 /* Titel in der Intro-Schrift, Etiketten ohne Grossbuchstaben (Markenregel 04.10.2026) */
-.ab-title, .abq-d-t, .ab-way-t, .ab-result-title, .abk-kopf h1, .abk-kopf h2 {
+.ab-title, .abq-d-t, .ab-result-title {
     font-family: var(--font-display);
     letter-spacing: -0.03em;
 }
@@ -236,43 +236,6 @@ body { background: var(--bg-deep); }
 .ab-weiter-t { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; letter-spacing: -0.015em; }
 .ab-weiter-s { margin-top: 6px; font-size: 0.86rem; line-height: 1.55; color: var(--text-muted); }
 .ab-weiter .ab-cta { margin-top: 14px; padding: 10px 18px; font-size: 0.88rem; }
-
-/* ── Einstieg (#abIntro) ────────────────────────────────────── */
-/* Titelgroesse und Bildrahmen stehen allein in pages/ausbilder/index.html — hier
-   standen bis v9.9.5 eine groessere Titelgroesse und ein tiefer Schatten am
-   Rahmen, die die ruhigere Fassung dort wieder ueberschrieben. */
-
-/* Merkmale: Haken in Kuli statt gruener Kaestchen. Maske, damit die Farbe aus
-   dem Token kommt (Theme-Sync setzt --primary) statt fest im SVG zu stehen. */
-#abIntro .ab-feats:not(.ab-roles) li::before {
-    top: 16px; width: 16px; height: 16px; border-radius: 0;
-    background: color-mix(in srgb, var(--primary) 62%, var(--text-main));
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 14px no-repeat;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 14px no-repeat;
-}
-
-/* Schritte: Kaestchen wie im Vordruck — beide nummerierten Folgen der Seite
-   (drei Schritte oben, Link-Weg unten) gleich, damit „Nummer" eine Form hat. */
-#abIntro .ab-step-n,
-#abIntro .abi-drei-n {
-    border-radius: 4px; background: transparent; border: 1px solid var(--border-strong);
-    color: var(--text-main); font-family: var(--font-vordruck); font-size: 0.75rem;
-}
-#abIntro .ab-note { border-color: var(--border-strong); background: color-mix(in srgb, var(--bg-card) 60%, transparent); }
-
-/* Rollen und Nachweiswege: Karteikarten aus Papier mit rotem Kopfstrich. Ohne
-   Linienraster: das lag je nach Schriftmass mitten im Text statt darunter. */
-#abIntro .ab-roles li {
-    border: 0; border-radius: 4px;
-    background:
-        linear-gradient(to bottom, transparent 52px, var(--papier-rand) 52px, var(--papier-rand) 53px, transparent 53px),
-        var(--papier);
-    box-shadow: var(--papier-schatten);
-    color: rgba(22, 23, 26, 0.74);
-    padding: 16px 24px 24px;
-}
-#abIntro .ab-roles li .ab-role { color: var(--papier-tinte); font-size: 1.25rem; margin-bottom: 24px; }
-#abIntro .ab-roles li > span:not(.ab-role) { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
     .ab-stempel.is-neu, .ab-seal-ok, .abq-dbody.is-gestempelt-jetzt { animation: none; }

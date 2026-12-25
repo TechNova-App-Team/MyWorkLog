@@ -99,7 +99,8 @@ ist(s.every(e => mod.istOffen(e.b)), 'Zu prüfen enthaelt nur offene Wochen');
 mod.setze(daten, { status: 'alle', azubi: '', q: '' });
 s = mod.sichtbar();
 ist(s.length === 7, 'Alle: sieben Wochen');
-ist(s[0].b.kw === 38 && s[s.length - 1].b.kw === 20, 'Alle: neueste zuerst');
+// Seit v10.3.0 je Azubi zusammen: Lena traegt die neueste Woche, also ihre fuenf zuerst.
+ist(s.map(e => e.b.kw).join(',') === '38,34,31,30,20,36,29', 'Alle: je Azubi zusammen, darin neueste zuerst — ist ' + s.map(e => e.b.kw).join(','));
 
 mod.setze(daten, { status: 'offen', azubi: '1', q: '' });
 s = mod.sichtbar();
@@ -202,7 +203,7 @@ console.log('\n▶ Erinnern-Zeile auf der Azubi-Karte');
     'function abL(de, en) { return de; }\nfunction abLocale() { return "de-DE"; }\n' +
     'var GLOCKE = "", ERINNERUNG_SPERRE_MS = 12 * 3600 * 1000, kontoErinnerungen = {};\n' +
     'var BHB2B = { fehlendeWochen: function (d) { return d.length ? { wochen: ["2026-10-12", "2026-10-26"], gesamt: 2 } : { wochen: [], gesamt: 0 }; } };\n' +
-    ['esc', 'fmtDate', 'fehlendFuer', 'erinnerungsZeile'].map(hole).join('\n') +
+    ['esc', 'fmtDate', 'montagVon', 'isoDatum', 'montageVon', 'fehlendFuer', 'erinnerungsZeile'].map(hole).join('\n') +
     '\nreturn { erinnerungsZeile: erinnerungsZeile, setze: function (e) { kontoErinnerungen = e; } };')();
   const az = { userId: 'u1', name: 'Lea', berichte: [{ datum_von: '2026-10-05' }] };
 
@@ -227,7 +228,7 @@ console.log('\n▶ Erinnern-Zeile auf der Azubi-Karte');
     'function abL(de, en) { return de; }\nfunction abLocale() { return "de-DE"; }\n' +
     'var GLOCKE = "", ERINNERUNG_SPERRE_MS = 1, kontoErinnerungen = {};\n' +
     'var BHB2B = { fehlendeWochen: function () { return { wochen: [], gesamt: 0 }; } };\n' +
-    ['esc', 'fmtDate', 'fehlendFuer', 'erinnerungsZeile'].map(hole).join('\n') + '\nreturn erinnerungsZeile;')();
+    ['esc', 'fmtDate', 'montagVon', 'isoDatum', 'montageVon', 'fehlendFuer', 'erinnerungsZeile'].map(hole).join('\n') + '\nreturn erinnerungsZeile;')();
   ist(ohne(az, 0, false) === '' && z !== '', 'keine Lücke, nie erinnert: keine Zeile (Gegenprobe: mit Lücke gab es eine)');
 
   const er2 = SRC.slice(SRC.indexOf('async function erinnern('), SRC.indexOf('// ── Meldungen: Wochen, die der Azubi geloescht hat'));

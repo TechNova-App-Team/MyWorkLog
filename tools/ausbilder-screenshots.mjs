@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // ═══ DIE AUFNAHMEN AUF /ausbilder/ NEU MACHEN ═══
 //
-// Drei Bilder unter /Grafiken/ausbilder/ (1440 x 900, 2x, WebP), gezeichnet
-// vom ECHTEN Code der Seite. Braucht den lokalen Server (Portman, 5001).
+// Sechs Bilder unter /Grafiken/ausbilder/ (WebP), gezeichnet vom ECHTEN Code der
+// Seite. Braucht den lokalen Server (Portman, 5001).
 //
 //   node tools/ausbilder-screenshots.mjs   → Grafiken/ausbilder/*.webp, danach bumpen (?v=)
 //
 //   cockpit.webp  Uebersicht eines angemeldeten Ausbilders
 //   azubi.webp    dieselbe Uebersicht, Reiter "Azubis": Stand je Azubi
 //   woche.webp    die Link-Ansicht einer Woche (ohne Konto)
+//   *-handy.webp  dieselben drei am Handy (390 breit): die Startseite zeigt sie bis
+//                 700 px statt eines Ausschnitts, dessen Schrift dort 4 px hoch waere
 //
 // cockpit.webp steht AUCH im Landing-Intro (index.template.html, Station
 // "monitor"). Seit dem Three.js-Intro (v8.1.6) liegt es dort als ganze Textur
@@ -30,7 +32,7 @@
 // baut (bhBuildWeekPayload), und die Seite dekodiert ihn selbst.
 
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
@@ -100,7 +102,10 @@ const DATEN = {
         { userId: 'u2', name: 'S. Brandt', ich: false, seit: plusTage(berichte[0].dateFrom, 30) },
     ],
 };
+// EventSource stumm: Portman blendet sonst „Grafiken/…webp geaendert" mitten ins Bild, sobald
+// eine der parallelen Aufnahmen ihre Datei schreibt.
 writeFileSync(PRE, `(function(){
+window.EventSource=function(){this.close=function(){};this.addEventListener=function(){};};
 var D=${JSON.stringify(DATEN)};
 var echt;
 Object.defineProperty(window,'BHB2B',{configurable:true,get:function(){return echt;},set:function(v){
@@ -122,19 +127,26 @@ const nutzlast = { v: 1, az: seed.pdf_personal_cfg.name, bt: seed.pdf_personal_c
 const code = await fenster.MWLCodec.encode(nutzlast);
 if (!code || code.length < 50) { console.error('Link-Kodierung fehlgeschlagen'); process.exit(1); }
 
+const BREIT = ['--w', '1440', '--h', '900', '--dpr', '2'];
+const HANDY = h => ['--w', '390', '--h', String(h), '--dpr', '2.5'];
 const shots = [
-    ['cockpit.webp', URL_AB, `new Promise(function(r){setTimeout(function(){r(document.querySelectorAll('#abKonto .abk-lage-feld').length+' Lagefelder, Wochen im Stapel: '+document.querySelectorAll('#abKonto .abq-row').length)},1500)})`],
-    // Seit v7.8.0 steht die Azubi-Sicht in einem eigenen Reiter — erst
-    // umschalten, dann zur Reiterleiste scrollen.
-    ['azubi.webp', URL_AB, `new Promise(function(r){setTimeout(function(){var t=document.querySelector('[data-ansicht="azubis"]');if(t)t.click();var k=document.querySelector('.abk-reiterleiste');var y=k?k.getBoundingClientRect().top+scrollY-90:600;window.scrollTo(0,y);setTimeout(function(){r('Reiter: '+(t?'azubis':'FEHLT')+', Karten: '+document.querySelectorAll('.abk-azubi').length)},700)},1500)})`],
+    ['cockpit.webp', URL_AB, `new Promise(function(r){setTimeout(function(){r(document.querySelectorAll('#abKonto .abb-bahn').length+' Faeden, Wochen im Stapel: '+document.querySelectorAll('#abKonto .abq-row').length)},1500)})`],
+    // Die Azubi-Sicht steht in einem eigenen Reiter (seit v10.3.0 in der Kopfleiste).
+    ['azubi.webp', URL_AB, `new Promise(function(r){setTimeout(function(){var t=document.querySelector('[data-ansicht="azubis"]');if(t)t.click();window.scrollTo(0,0);setTimeout(function(){r('Reiter: '+(t?'azubis':'FEHLT')+', Karten: '+document.querySelectorAll('.abk-azubi').length)},700)},1500)})`],
     ['woche.webp', URL_AB + '#w=' + code, `new Promise(function(r){setTimeout(function(){r('Wochen: '+document.querySelectorAll('.ab-wk').length+', Titel: '+(document.getElementById('abWeekTitle')||{}).textContent)},1500)})`],
 ];
+const schlange = shots.flatMap(([datei, url, js], i) => [
+    [datei, url, js, BREIT],
+    [datei.replace('.webp', '-handy.webp'), url, js, HANDY([760, 700, 700][i])],
+]);
 mkdirSync(OUT, { recursive: true });
 let fehler = 0;
-for (const [datei, url, js] of shots) {
-    const r = spawnSync(process.execPath, [join(HERE, 'screenshot.mjs'), url, join(OUT, datei), '--w', '1440', '--h', '900', '--dpr', '2', '--quality', '88', '--pre', PRE, '--wait', '3000', '--js', js], { cwd: ROOT, encoding: 'utf8' });
-    process.stdout.write(r.stdout); process.stderr.write(r.stderr);
-    if (r.status !== 0) fehler++;
-}
-console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : 'Drei Aufnahmen unter Grafiken/ausbilder/ — danach bumpen, damit die ?v= wechseln.');
+const aufnehmen = ([datei, url, js, groesse]) => new Promise(fertig => {
+    const p = spawn(process.execPath, [join(HERE, 'screenshot.mjs'), url, join(OUT, datei), ...groesse, '--quality', '88', '--pre', PRE, '--wait', '3000', '--js', js], { cwd: ROOT });
+    let aus = '';
+    p.stdout.on('data', x => { aus += x; }); p.stderr.on('data', x => { aus += x; });
+    p.on('close', code => { if (code !== 0) fehler++; process.stdout.write(aus); fertig(); });
+});
+await Promise.all([1, 2, 3].map(async () => { while (schlange.length) await aufnehmen(schlange.shift()); }));
+console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : 'Sechs Aufnahmen unter Grafiken/ausbilder/ — danach bumpen, damit die ?v= wechseln.');
 process.exit(fehler ? 1 : 0);

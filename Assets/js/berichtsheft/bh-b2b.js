@@ -1555,8 +1555,8 @@
     /**
      * Montage (YYYY-MM-DD) der Wochen ohne jeden Bericht, aelteste zuerst.
      * `daten` = Liste von Startdaten (datum_von / dateFrom), `heute` optional.
-     * → { wochen: [...], gesamt: n } — `wochen` ist auf die juengsten
-     *   ERINNERUNG_MAX_WOCHEN gekappt, `gesamt` zaehlt alle.
+     * → { wochen: [...], gesamt: n, aelteste } — `wochen` ist auf die juengsten
+     *   ERINNERUNG_MAX_WOCHEN gekappt, `gesamt` und `aelteste` kennen alle.
      */
     function fehlendeWochen(daten, heute) {
         const belegt = new Set();
@@ -1570,14 +1570,14 @@
         // Kein instanceof: ein Date aus einem anderen Realm (Test-vm, iframe) fiel sonst still
         // auf das echte Heute zurueck — der Test lief nur bis 15.11.2026 gruen.
         const letzte = montagVon(heute && typeof heute.getTime === 'function' ? heute : new Date());
-        if (!erste || !letzte) return { wochen: [], gesamt: 0 };
+        if (!erste || !letzte) return { wochen: [], gesamt: 0, aelteste: null };
         letzte.setDate(letzte.getDate() - 7);
         const alle = [];
         for (const d = new Date(erste.getTime()); d <= letzte; d.setDate(d.getDate() + 7)) {
             const k = lokalIso(d);
             if (!belegt.has(k)) alle.push(k);
         }
-        return { wochen: alle.slice(-ERINNERUNG_MAX_WOCHEN), gesamt: alle.length };
+        return { wochen: alle.slice(-ERINNERUNG_MAX_WOCHEN), gesamt: alle.length, aelteste: alle[0] || null };
     }
 
     /**

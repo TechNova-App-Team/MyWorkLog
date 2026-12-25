@@ -232,8 +232,8 @@
                     'Available topics are shown in the original German. Check specialisations and electives against your company plan.') + '</p>' +
                 (ungenutzt ? '<p role="alert">' + L('Einige gespeicherte Ziele fehlen in dieser Fassung. Bitte prüfen Sie die Verordnung.',
                     'Some saved goals are missing from this version. Please check the regulation.') + '</p>' : '') +
-                '<div class="arp-filter"></div><input type="search" aria-label="' + L('Lernziele suchen', 'Search goals') +
-                '" placeholder="' + L('Lernziele suchen', 'Search goals') + '" value="' + esc(suche) + '">' +
+                '<div class="arp-leiste"><div class="arp-filter"></div><input type="search" aria-label="' + L('Lernziele suchen', 'Search goals') +
+                '" placeholder="' + L('Lernziele suchen', 'Search goals') + '" value="' + esc(suche) + '"></div>' +
                 '<div class="arp-liste"></div>';
             $('input[type=search]').oninput = e => { suche = e.target.value; liste(); };
             liste();
@@ -257,12 +257,13 @@
                 if (!treffer.length) return '';
                 const zeit = g.fenster.map(f => f.von + '–' + f.bis).join(', ');
                 const prio = g.ziele.filter(z => zielStand(z).prioritaet).length;
+                const fertig = g.ziele.filter(z => zielStand(z).vermittelt).length;
                 return '<details data-gruppe="' + i + '"><summary><span>' + esc(g.titel) +
                     (zeit ? '<small>' + L('Monate ', 'Months ') + esc(zeit) + '</small>' : '') +
                     (!g.pflicht ? '<small>' + L('Wahlbereich', 'Elective') + '</small>' : '') +
                     (prio ? '<small class="arp-prio">' + L('Priorität für ', 'Priority for ') + prio + '</small>' : '') +
-                    '</span><span>' + g.ziele.filter(z => zielStand(z).vermittelt).length + ' / ' + g.ziele.length +
-                    ' ' + L('vermittelt', 'taught') + '</span></summary><div></div></details>';
+                    '</span><span><i class="arp-balken" aria-hidden="true"><i style="width:' + Math.round(fertig / g.ziele.length * 100) + '%"></i></i>' +
+                    '<span>' + fertig + ' / ' + g.ziele.length + ' ' + L('vermittelt', 'taught') + '</span></span></summary><div></div></details>';
             }).join('') || '<p>' + L('Keine passenden Lernziele.', 'No matching goals.') + '</p>';
             liste.querySelectorAll('details').forEach(el => {
                 const i = Number(el.dataset.gruppe), g = gruppen[i];

@@ -96,7 +96,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="/Assets/css/ausbilder-rahmenplan.css?v=1ac6eea0d8">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-rahmenplan.css?v=b61934e618">
     <style>
         :root {
             --bg-deep: #030305;
@@ -288,11 +288,6 @@
             padding: 14px 0;
         }
 
-        /* Kopf: Monogramm, Name, Aktion — bewusst nicht zentriert. */
-        .abk-kopf {
-            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-            padding-bottom: 22px; border-bottom: 1px solid var(--border);
-        }
         .abk-firma-mono {
             display: grid; place-items: center; flex: 0 0 auto;
             width: 48px; height: 48px; border-radius: 14px;
@@ -301,18 +296,10 @@
             color: var(--primary);
             font-size: 1rem; font-weight: 700; letter-spacing: 0.02em;
         }
-        .abk-kopf-text { min-width: 0; }
         .abk-firma {
             font-size: clamp(1.45rem, 4vw, 1.9rem); font-weight: 700;
             letter-spacing: -0.028em; line-height: 1.1; margin-top: 3px;
             overflow-wrap: anywhere;
-        }
-        /* .ab-btn ist im Fragment-Weg ein Leisten-Knopf (`flex: 1 1 0`) und
-           steht WEITER UNTEN im Stylesheet — bei gleicher Spezifitaet gewinnt
-           die spaetere Regel. Deshalb hier zwei Klassen, nicht eine. */
-        .abk-kopf .abk-einladen {
-            margin-left: auto; flex: 0 0 auto;
-            padding: 9px 15px; font-size: 0.85rem;
         }
         /* Kuerzel ist ein Knopf (selbst waehlbar, abkKuerzelAendern). Der Stift
            erscheint beim Ueberfahren; am Handy (kein :hover) steht er immer da. */
@@ -374,19 +361,18 @@
         .abk-imp-btn:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.5); outline-offset: 2px; }
         .abk-imp-info { margin-top: 6px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.55; max-width: 62ch; }
 
-        /* Betrieb bestaetigen — der einzige Block dieser Seite mit Akzentrand:
-           er sperrt die Hauptfunktion, alles andere ist Information. */
+        /* Betrieb bestaetigen — der einzige Block mit farbigem Rand: er sperrt die
+           Hauptfunktion, alles andere ist Information. */
         .abk-best {
             margin-top: 18px; padding: 20px 22px;
             background: var(--bg-card);
             border: 1px solid rgba(var(--warning-rgb), 0.38);
-            border-left: 3px solid var(--warning);
             border-radius: var(--radius);
             transition: box-shadow 0.2s ease;
         }
         .abk-best.is-hervor { box-shadow: 0 0 0 4px rgba(var(--warning-rgb), 0.18); }
         /* Zugeklappt (noch keine Azubis): eine ruhige Zeile statt Warnrand */
-        .abk-best.abk-best-zu { padding: 0; border-color: var(--border); border-left-width: 1px; }
+        .abk-best.abk-best-zu { padding: 0; border-color: var(--border); }
         .abk-best-zu > .abk-best-sum {
             padding: 14px 18px; cursor: pointer; font-size: 0.88rem; color: var(--text-muted);
             list-style-position: inside; border-radius: var(--radius);
@@ -400,10 +386,10 @@
         .abk-best-weg { margin-top: 16px; }
         .abk-best .abk-best-cta {
             flex: 0 0 auto; padding: 13px 22px; font-size: 0.95rem;
-            background: var(--primary); border-color: var(--primary); color: var(--bg-deep);
+            background: var(--ink); border-color: var(--ink); color: var(--on-ink);
             text-decoration: none;
         }
-        .abk-best .abk-best-cta:hover { background: color-mix(in srgb, var(--primary) 88%, var(--text-main)); }
+        .abk-best .abk-best-cta:hover { background: color-mix(in srgb, var(--ink) 88%, var(--bg-deep)); }
         .abk-best .abk-best-cta:active { transform: scale(0.98); }
         .abk-best .abk-best-cta:disabled { opacity: 0.6; cursor: default; transform: none; }
         .abk-best-hint { margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; max-width: 62ch; }
@@ -512,22 +498,7 @@
             font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-main);
             overflow-wrap: anywhere;
         }
-        .abk-kopf .abk-einladen svg { width: 16px; height: 16px; }
-        .abk-kopf .abk-einladen:active { transform: scale(0.97); }
 
-        .abk-hinweis {
-            display: flex; gap: 10px; align-items: flex-start;
-            margin-top: 14px; padding: 11px 14px; border-radius: var(--radius-sm);
-            font-size: 0.83rem; line-height: 1.55; color: var(--text-muted);
-            background: var(--bg-raise); border: 1px solid var(--border);
-        }
-        .abk-hinweis svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; }
-        .abk-hinweis.is-warn {
-            color: var(--text-main);
-            background: rgba(var(--warning-rgb), 0.09);
-            border-color: rgba(var(--warning-rgb), 0.32);
-        }
-        .abk-hinweis.is-warn svg { color: var(--warning); }
 
         /* Meldungen: Wochen, die der Azubi geloescht hat.
            Die einzige getoente Flaeche dieser Seite — und das mit Absicht:
@@ -678,7 +649,7 @@
         /* Betrieb anlegen (bootAnlegen): eine Spalte, ein Feld, ein Knopf */
         .abk-anlegen { max-width: 520px; margin: clamp(24px, 6vw, 64px) auto 0; }
         .abk-anl-schritt { font-size: 0.8rem; color: var(--text-faint); margin-bottom: 10px; }
-        .abk-anl-t { font-family: var(--fd); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+        .abk-anl-t { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
         .abk-anl-s { margin-top: 12px; font-size: 0.98rem; line-height: 1.65; color: var(--text-muted); }
         .abk-anl-form { margin-top: 22px; }
         .abk-anl-fehler { margin-top: 12px; font-size: 0.88rem; color: var(--danger); }
@@ -807,27 +778,17 @@
         /* Wochen-Streifen: eine Zelle je Kalenderwoche, Luecken sichtbar.
            Zellen und Monatsmarken teilen sich dieselbe Spaltenzahl (--wz-n),
            damit eine Marke nicht neben ihrer Woche stehen kann. */
-        .abk-wz-wrap { margin-bottom: 16px; }
-        .abk-wz-kopf {
-            display: flex; justify-content: space-between; align-items: baseline;
-            gap: 12px; margin-bottom: 7px;
-            font-size: 0.76rem; color: var(--text-faint);
-            font-variant-numeric: tabular-nums;
-        }
-        .abk-wz-luecke { color: var(--warning); }
         /* Der Streifen passt sich der Breite an, statt zu scrollen: mit
            minmax(9px) standen bei 62 Wochen in 590 px eine native, helle
            Windows-Scrollbar unter dem Streifen (vom Nutzer bemaengelt,
            20.11.2026). Scrollen bleibt nur als Notnagel fuer Extremfaelle
            (3,5 Jahre am Handy) — dann ohne sichtbare Leiste.
            min-width: 0 auf dem Kind, sonst waechst das Raster den Kasten auf. */
-        .abk-wz-scroll { overflow-x: auto; min-width: 0; scrollbar-width: none; }
-        .abk-wz-scroll::-webkit-scrollbar { display: none; }
-        .abk-wz-grid, .abk-wz-achse {
+        .abk-wz-grid {
             display: grid; grid-template-columns: repeat(var(--wz-n), minmax(2px, 1fr));
             gap: 2px; min-width: 100%;
         }
-        .abk-wz-grid.is-dicht, .abk-wz-achse.is-dicht { gap: 1px; }
+        .abk-wz-grid.is-dicht { gap: 1px; }
         .abk-wz {
             height: 22px; border-radius: 2px; background: var(--bg-raise);
             transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
@@ -847,15 +808,6 @@
             background: transparent;
             border: 1px dashed rgba(var(--warning-rgb), 0.45);
         }
-        .abk-wz-achse { margin-top: 5px; }
-        .abk-wz-m {
-            font-size: 0.62rem; color: var(--text-faint); line-height: 1;
-            white-space: nowrap; overflow: visible;
-        }
-        /* Beginnt der Monat in der LETZTEN Spalte, ragte die Marke rechts aus dem
-           Scroll-Kasten und wurde zu "No" gekappt (390 px, Streifen bis heute).
-           rtl laesst sie nach links ueberstehen statt nach rechts. */
-        .abk-wz-m:last-child, .abk-wz-m.is-ende { direction: rtl; }
         .abk-leg {
             display: inline-flex; align-items: center; gap: 6px;
             font-size: 0.76rem; color: var(--text-muted);
@@ -934,10 +886,6 @@
         .abk-hint { margin-top: 12px; font-size: 0.83rem; color: var(--text-faint); }
 
         @media (max-width: 640px) {
-            /* Auch die Vier-Kachel-Variante faellt hier auf zwei Spalten zurueck —
-               die Regel oben ist spezifischer und muss deshalb mit umgeschaltet
-               werden, sonst quetscht sie vier Kacheln in eine Handy-Zeile. */
-            .abk-kopf .abk-einladen { margin-left: 0; flex: 1 1 auto; }
             .abk-azubi { padding: 15px 14px; }
         }
         .abk-verlauf { margin-top: 12px; font-size: 0.82rem; }
@@ -1080,62 +1028,9 @@
         /* Steht bewusst im HTML und nicht hinter JS: ohne Nutzlast ist das
            der einzige Inhalt, den ein Crawler ueberhaupt zu sehen bekommt. */
         .ab-lead { font-size: 1.02rem; color: var(--text-muted); margin-top: 14px; }
-        .ab-steps { list-style: none; counter-reset: s; margin-top: 26px; }
-        .ab-step { display: flex; gap: 14px; padding: 13px 0; border-top: 1px solid var(--border); }
-        .ab-step-n {
-            flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
-            background: var(--bg-raise); border: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-        }
-        .ab-step-t { font-size: 0.93rem; color: var(--text-muted); }
-        .ab-note {
-            margin-top: 26px; padding: 16px 18px;
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-left: 2px solid rgba(var(--primary-rgb), 0.5);
-            border-radius: var(--radius-sm);
-        }
-        .ab-note-t { font-size: 0.88rem; color: var(--text-muted); }
-        .ab-note-t + .ab-note-t { margin-top: 8px; }
 
-        /* ── Die zwei Wege ───────────────────────────────────────
-           Bewusst KEINE zwei gleich grossen Karten nebeneinander: welcher
-           Weg fuehrt, ist die Aussage des Abschnitts. Der Kontoweg traegt
-           Flaeche und Akzentkante, der Link-Weg steht als ruhige Liste
-           darunter. */
-        .ab-way { margin-top: 30px; }
-        .ab-way.is-lead {
-            padding: 22px 22px 24px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-left: 2px solid var(--primary);
-            border-radius: var(--radius);
-        }
-        .ab-way-t { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.012em; }
-        .ab-way.is-lead .ab-way-t { font-size: 1.2rem; }
-        .ab-way-s { font-size: 0.93rem; color: var(--text-muted); margin-top: 8px; max-width: 58ch; }
-        .ab-feats { list-style: none; margin-top: 16px; }
-        .ab-feats li {
-            position: relative; padding: 10px 0 10px 18px;
-            border-top: 1px solid var(--border);
-            font-size: 0.9rem; color: var(--text-muted); max-width: 62ch;
-        }
-        .ab-feats li::before {
-            content: ""; position: absolute; left: 0; top: 17px;
-            width: 6px; height: 6px; border-radius: 50%;
-            background: rgba(var(--primary-rgb), 0.55);
-        }
-        .ab-way-note { font-size: 0.84rem; color: var(--text-faint); margin-top: 14px; max-width: 62ch; }
-        .ab-role { color: var(--text-main); font-weight: 600; }
         .ab-inl { color: var(--primary); text-decoration: none; border-bottom: 1px solid rgba(var(--primary-rgb), 0.35); }
         .ab-inl:hover { border-bottom-color: var(--primary); }
-        .ab-foot-link { margin-top: 32px; font-size: 0.88rem; }
-        .ab-foot-link a {
-            color: var(--text-muted); text-decoration: underline;
-            text-underline-offset: 3px; transition: color 0.2s ease;
-        }
-        .ab-foot-link a:hover { color: var(--text-main); }
 
         .ab-cta {
             display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
@@ -1160,353 +1055,6 @@
             * { transition: none !important; animation: none !important; }
         }
 
-        /* ═══ EINSTIEG (#abIntro) — Handschrift der Infoseiten ═══════════
-           Alles hier ist auf #abIntro begrenzt: .ab-title und .ab-cta
-           benutzen auch die Wochenpruefung und das Cockpit (per JS), und
-           die sollen bleiben, wie sie sind. Die Aufnahmen zeichnet der
-           echte Code dieser Seite mit Beispieldaten
-           (tools/ausbilder-screenshots.mjs).
-           Breiter als .ab-wrap (680 px Lesebreite fuer EINEN Nachweis):
-           der Einstieg bricht per margin nach beiden Seiten aus. 48 px
-           Luft statt 100vw, weil 100vw den Scrollbalken mitzaehlt.
-           🔴 KEIN position an #abIntro: daran haengt die volle Breite von .abi-bg. */
-        #abIntro {
-            --fd: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
-            --ease-out: cubic-bezier(.22, 1, .36, 1);
-            --edge: rgba(255, 255, 255, 0.07);
-            width: min(1120px, calc(100vw - 48px));
-            margin-left: calc(50% - min(560px, 50vw - 24px));
-            font-family: 'Geist', var(--font-main);
-        }
-        [data-theme="light"] #abIntro { --edge: rgba(255, 255, 255, 0.9); }
-        /* Bewusst KEIN Lichtschein hinter dem Titel (bis v9.9.5 ein blauer Radialverlauf
-           an #abIntro::before): er gab dem Kopf den Vorlagen-Ton, den der Nutzer ablehnte. */
-
-        /* Bewusst KEIN Etikett ueber dem Titel (bis v9.9.4 eine Pille mit Punkt
-           „Für Ausbilderinnen und Ausbilder“): der Titel sagt schon, fuer wen
-           die Seite ist, und die Pille ist das haeufigste KI-Vorlagen-Muster. */
-        /* Ruhiger Titel (v9.9.5, Nutzer: die Ueberschrift hatte einen „schau mich an“-Ton):
-           500 statt 600 — Bricolage ist nur in 400–500 geladen, 600 wurde vom Browser
-           kuenstlich nachgefettet. Dazu -0.02em statt -0.045em und KEIN 'opsz' 96
-           (der enge Display-Schnitt). Gilt genauso fuer die h2 (.ab-way-t) weiter unten. */
-        #abIntro .ab-title {
-            font-family: var(--fd);
-            font-size: clamp(2rem, 4.2vw, 2.75rem); font-weight: 500;
-            letter-spacing: -0.02em; line-height: 1.1; max-width: 22ch; text-wrap: balance;
-            margin-top: clamp(32px, 6vw, 64px);
-        }
-        #abIntro .ab-lead { font-size: 1.125rem; line-height: 1.65; max-width: 62ch; margin-top: 24px; text-wrap: pretty; }
-
-        /* ── Kopf: Buehne mit Blatt und Stempel (v9.9.5, Richtung vom Nutzer gewaehlt 05.12.2026) ──
-           Hinten das echte Cockpit, abgedunkelt und leicht unscharf (Tiefe: das Blatt liegt
-           davor), vorn ein Berichtsheft-Blatt auf einem zweiten. Beim Laden faellt EINMAL der
-           Stempel — das ist der eine Effekt der Seite (Kopf von ausbilder-heft.css); ein Klick
-           aufs Blatt stempelt noch einmal. Davor verworfen: Cockpit im gekippten Tablet-Rahmen,
-           danach flach im Kasten („einfach nur so standard reingeknallt“).
-           Volle Breite OHNE Querscrollen: .abi-bg ist absolut und hat KEINEN positionierten
-           Vorfahren (#abIntro, main), haengt also am Initial Containing Block. left/right: 0
-           ist damit die Fensterbreite ohne Scrollbalken — 100vw zaehlt ihn mit und gab hier
-           am 13.11.2026 32 px Querscrollen. height: 100% ist die Fensterhoehe; oben setzt
-           die Flaeche an ihrer statischen Lage an (im Raster: Oberkante des Inhalts von
-           .abi-hero; am Handy, wo .abi-hero ein Block ist: dort, wo das Blatt beginnt).
-           🔴 z-index -1 OHNE isolation an .abi-hero: so liegt die Flaeche im Stapel der
-           ganzen Seite unter ALLEM Inhalt. Mit isolation (bis zum ersten Entwurf) malte der
-           Kopf als Ganzes nach dem Fluss — der Teil der Flaeche, der unter den Kopf
-           hinausragt, deckte die 1-2-3-Zeile zu. Geht nur, weil zwischen hier und body
-           niemand eine Hintergrundfarbe hat (die von body liegt auf der Leinwand): bekommt
-           main oder #abIntro eine, verschwindet das Bild darunter. */
-        .abi-hero {
-            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            align-items: center; gap: clamp(32px, 4vw, 56px);
-            min-height: min(700px, calc(100svh - 64px));
-            padding: clamp(32px, 5vw, 56px) 0 clamp(40px, 5vw, 64px);
-        }
-        .abi-bg {
-            position: absolute; left: 0; right: 0; height: 100%;
-            z-index: -1; overflow: hidden; pointer-events: none;
-        }
-        .abi-bg img {
-            position: absolute; top: -2%; right: -6%;
-            width: max(1080px, 84%); height: auto; max-width: none;
-            opacity: 0.7; filter: blur(1.5px);
-        }
-        /* Text liegt auf ruhigem Grund: links, oben und unten laeuft die Aufnahme in den
-           Seitengrund aus. Grund aus dem Token, damit es im hellen Thema mitgeht. */
-        .abi-bg::after {
-            content: ''; position: absolute; inset: 0;
-            background:
-                linear-gradient(90deg, var(--bg-deep) 26%, color-mix(in srgb, var(--bg-deep) 72%, transparent) 50%, color-mix(in srgb, var(--bg-deep) 20%, transparent) 100%),
-                linear-gradient(0deg, var(--bg-deep) 4%, transparent 42%),
-                linear-gradient(180deg, var(--bg-deep), transparent 14%);
-        }
-        /* Hell: dieselbe (dunkle) Aufnahme umgekehrt — sonst steht ein grauer Block mit Kante auf dem
-           hellen Grund. hue-rotate(180deg) dreht die Farben nach dem invert zurueck, Blau bleibt Blau. */
-        [data-theme="light"] .abi-bg img { opacity: 0.55; filter: blur(1.5px) invert(1) hue-rotate(180deg) saturate(0.7); }
-        #abIntro .abi-hero .ab-title { margin-top: 0; }
-        #abIntro .abi-hero .ab-lead { max-width: 54ch; }
-        #abIntro .abi-hero + .abi-drei { margin-top: 0; }
-
-        /* Das Blatt: dieselbe Papiersprache wie die Wochen im Cockpit (Rotrand, Vordruck-
-           Schrift, Kuli fuer den Azubi, Rotstift fuer den Ausbilder), aber eigene Klassen —
-           die Seite sucht .ab-wk-card/.ab-stempel per JS, ein Zierblatt darf da nicht
-           mitgezaehlt werden. aria-hidden + data-nosnippet: Beispielinhalt, kein Seitentext. */
-        .abi-stapel {
-            position: relative; justify-self: end; width: min(100%, 500px);
-            cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none;
-        }
-        .abi-blatt, .abi-blatt-unter {
-            background:
-                linear-gradient(to right, transparent 33px, var(--papier-rand) 33px, var(--papier-rand) 34px, transparent 34px),
-                var(--papier);
-            border-radius: 5px; box-shadow: var(--papier-schatten);
-        }
-        .abi-blatt-unter { position: absolute; inset: 0; transform: rotate(3deg) translate(12px, 10px); filter: brightness(0.9); }
-        .abi-blatt {
-            position: relative; transform: rotate(-1.5deg);
-            padding: 20px 24px 20px 52px; color: var(--papier-tinte);
-        }
-        .abi-blatt-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-        .abi-vd, .abi-felder small, .abi-tage small, .abi-tage .abi-h, .abi-zeichen small {
-            font-family: var(--font-vordruck); font-size: 0.6875rem; letter-spacing: 0.02em;
-            color: var(--papier-tinte-2);
-        }
-        .abi-kw { font-family: var(--fd); font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
-        .abi-blatt-wer { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; font-size: 0.8125rem; color: var(--papier-tinte-2); }
-        .abi-blatt-wer span:first-child { color: var(--papier-tinte); font-weight: 500; }
-        .abi-felder { display: flex; margin-top: 12px; }
-        .abi-felder > span { display: grid; gap: 2px; padding: 4px 12px 6px; border: 1px solid rgba(22, 23, 26, 0.16); margin-right: -1px; }
-        .abi-felder b { font-size: 0.875rem; font-weight: 600; color: var(--kuli); }
-        .abi-tage { list-style: none; margin: 12px 0 0; padding: 0; }
-        .abi-tage li {
-            display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 12px; align-items: baseline;
-            padding: 8px 0; border-top: 1px solid var(--papier-linie);
-        }
-        .abi-tage span:not(.abi-h) { font-size: 0.8125rem; line-height: 1.45; color: var(--kuli); }
-        .abi-tage .abi-h { white-space: nowrap; }
-        .abi-zeichen {
-            display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
-            margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(22, 23, 26, 0.22);
-        }
-        .abi-unterschrift {
-            font-family: var(--font-hand); font-size: 1.75rem; line-height: 1; color: var(--rotstift);
-            transform: rotate(-4deg); margin-right: 8px; white-space: nowrap;
-        }
-        /* Der Stempel. Rauhe Kante ueber den SVG-Filter #abiTinte (steht im Markup am Blatt). */
-        .abi-stempel {
-            position: absolute; right: 28px; bottom: 68px;
-            display: grid; justify-items: center; gap: 2px;
-            padding: 10px 22px 8px; border: 5px double rgba(200, 70, 60, 0.9); border-radius: 12px;
-            color: rgba(200, 70, 60, 0.94); font-family: var(--font-vordruck);
-            transform: rotate(-10deg); mix-blend-mode: multiply; filter: url(#abiTinte);
-        }
-        .abi-stempel b { font-size: 1.5rem; font-weight: 500; letter-spacing: 0.12em; line-height: 1.2; text-transform: uppercase; }
-        .abi-stempel small { font-size: 0.8125rem; letter-spacing: 0.08em; }
-
-        /* ZACK: Stempel faellt, Blatt gibt nach, die Unterschrift schreibt sich. Nur Stempel
-           und Unterschrift warten unsichtbar — Titel und Blatt stehen sofort (sonst wuerfelt
-           der LCP, .claude/notes/performance.md). Ausgeloest wird erst, wenn der Stempel
-           ganz im Bild ist: am Handy liegt er unter dem ersten Bildschirm, beim Laden
-           abgespielt haette ihn dort niemand gesehen. Ohne JS (.js fehlt) oder bei ruhiger
-           Bewegung liegt alles fertig da. */
-        @media (prefers-reduced-motion: no-preference) {
-            .js .abi-stapel:not(.is-stempeln) .abi-stempel { opacity: 0; }
-            .js .abi-stapel:not(.is-stempeln) .abi-unterschrift { clip-path: inset(-20% 100% -20% 0); }
-            .abi-stapel.is-stempeln .abi-stempel { animation: abiStempel 0.5s cubic-bezier(0.3, 0.9, 0.3, 1) 0.4s both; }
-            .abi-stapel.is-stempeln .abi-blatt { animation: abiAufprall 0.36s ease-out 0.62s; }
-            .abi-stapel.is-stempeln .abi-unterschrift { animation: abiSchreiben 0.9s cubic-bezier(0.4, 0, 0.2, 1) 1s both; }
-        }
-        @keyframes abiStempel {
-            0%   { opacity: 0; transform: translateY(-36px) rotate(-18deg) scale(2.3); }
-            30%  { opacity: 1; }
-            45%  { transform: translateY(0) rotate(-9deg) scale(0.9); }
-            70%  { transform: rotate(-10.5deg) scale(1.03); }
-            100% { opacity: 1; transform: rotate(-10deg) scale(1); }
-        }
-        @keyframes abiAufprall {
-            0%, 100% { transform: rotate(-1.5deg); }
-            30% { transform: rotate(-1.5deg) translateY(3px) scale(0.992); }
-        }
-        @keyframes abiSchreiben {
-            from { clip-path: inset(-20% 100% -20% 0); }
-            to   { clip-path: inset(-20% 0 -20% 0); }
-        }
-        /* Nochmal per Klick: ohne die Wartezeit vom Seitenaufruf */
-        @media (prefers-reduced-motion: no-preference) {
-            .abi-stapel.is-stempeln.is-nochmal .abi-stempel { animation-delay: 0.05s; }
-            .abi-stapel.is-stempeln.is-nochmal .abi-blatt { animation-delay: 0.27s; }
-            .abi-stapel.is-stempeln.is-nochmal .abi-unterschrift { animation-delay: 0.6s; }
-        }
-        /* Handy: Block statt Raster — nur im Block richtet sich die statische Lage von
-           .abi-bg nach der Reihenfolge im Markup (Text, Flaeche, Blatt), die Aufnahme liegt
-           dann hinter dem Blatt statt hinter dem Text. */
-        @media (max-width: 900px) {
-            .abi-hero { display: block; min-height: 0; padding-top: 24px; }
-            .abi-bg { margin-top: -24px; height: min(100%, 600px); }   /* Blatt + 72 px Luft; laenger lief das Bild unter die Schritte */
-            .abi-bg img { top: 0; right: auto; left: -12%; width: 1040px; }
-            .abi-bg::after {
-                background: linear-gradient(180deg, var(--bg-deep), color-mix(in srgb, var(--bg-deep) 45%, transparent) 20%, color-mix(in srgb, var(--bg-deep) 45%, transparent) 66%, var(--bg-deep) 96%);
-            }
-            .abi-stapel { width: min(100% - 24px, 480px); margin: 48px auto 0; }
-        }
-        @media (max-width: 560px) {
-            .abi-blatt { padding: 16px 16px 16px 48px; }
-            .abi-tage li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
-            .abi-tage span:not(.abi-h) { grid-column: 1 / -1; grid-row: 2; }
-            /* Am Handy drei Tage statt fuenf: das Blatt soll unter die Knoepfe passen, nicht
-               einen zweiten Bildschirm fuellen. Der Stempel sitzt unten und bleibt sichtbar. */
-            .abi-tage li:nth-child(n+4) { display: none; }
-            .abi-felder > span:nth-child(3) { display: none; }
-            .abi-stempel { right: 12px; bottom: 64px; padding: 8px 16px 6px; }
-            .abi-stempel b { font-size: 1.125rem; }
-            .abi-stempel small { font-size: 0.75rem; }
-        }
-
-        /* Aufnahmen neben den zwei Wegen: flach, Haarlinie, ohne Einfliegen, und als
-           AUSSCHNITT in Lesegroesse — die ganze 1440-px-Aufnahme auf 559 px hatte ~5 px Schrift. */
-        .abi-frame {
-            position: relative; margin: 0; overflow: hidden;
-            border: 1px solid var(--border-strong); border-radius: 16px;
-            background: var(--bg-card);
-        }
-        .abi-frame img { display: block; width: 100%; height: auto; }
-        /* Ausschnitt: --x/--y/--w/--h = Lage im Bild als Anteil (0..1). Die
-           aspect-ratio am Element MUSS (w*1440)/(h*900) sein, sonst stimmt top nicht
-           (top in % rechnet gegen die Hoehe des Rahmens). Neue Aufnahme mit anderem
-           Aufbau = Werte neu ablesen. */
-        .abi-frame.is-crop img {
-            position: absolute; max-width: none;
-            width: calc(100% / var(--w));
-            left: calc(-100% * var(--x) / var(--w));
-            top: calc(-100% * var(--y) / var(--h));
-        }
-
-        /* Zwei Wege, jeder neben seiner Aufnahme; das Bild klebt, der Text laeuft. */
-        .abi-split {
-            display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-            gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: clamp(80px, 9vw, 128px);
-        }
-        .abi-split.is-rev { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
-        .abi-split .abi-frame { position: sticky; top: 90px; }
-        #abIntro .ab-way { margin-top: 0; }
-        #abIntro .ab-way.is-lead { padding: 0; background: none; border: 0; border-radius: 0; }
-        #abIntro .ab-way-t {
-            font-family: var(--fd);
-            font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15;
-            text-wrap: balance;
-        }
-        #abIntro .ab-way-s { font-size: 1rem; line-height: 1.7; margin-top: 16px; }
-        #abIntro .ab-way-note { font-size: 0.875rem; margin-top: 16px; }
-        #abIntro .ab-feats { margin-top: 24px; }
-        #abIntro .ab-feats li { padding: 12px 0 12px 32px; font-size: 0.9375rem; line-height: 1.55; }
-        #abIntro .ab-feats:not(.ab-roles) li::before {
-            top: 15px; width: 18px; height: 18px; border-radius: 6px;
-            background: rgba(var(--success-rgb), 0.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 11px no-repeat;
-        }
-        /* Kein farbiger Schein unter dem Knopf (bis v9.9.4 ein blauer Glow, der beim
-           Hover wuchs): Tinte auf Grund traegt den Hauptknopf allein. Hover = ein
-           Hauch Akzent in der Flaeche, wie in ausbilder-heft.css. */
-        #abIntro .ab-cta {
-            margin-top: 28px; padding: 12px 24px; border-radius: 999px;
-            background: var(--text-main); color: var(--bg-deep); font-size: 0.9375rem;
-            transition: background-color 0.2s ease, transform 0.16s var(--ease-out);
-        }
-        #abIntro .ab-cta:hover { background: color-mix(in srgb, var(--text-main) 86%, var(--primary)); }
-        #abIntro .ab-cta:active { transform: scale(0.97); }
-        #abIntro .ab-cta:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.6); outline-offset: 3px; }
-
-        /* Erster Bildschirm: Knopf + drei Schritte (echte Reihenfolge, deshalb Nummern) */
-        #abIntro .abi-start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-        #abIntro .abi-start .ab-cta { gap: 8px; }
-        #abIntro .abi-start .ab-cta svg { width: 17px; height: 17px; transition: transform 0.3s var(--ease-out); }
-        #abIntro .abi-start .ab-cta:hover svg { transform: translateX(3px); }
-        #abIntro .abi-demo {
-            display: inline-flex; align-items: center; gap: 8px;
-            margin-top: 28px; padding: 12px 24px; border-radius: 999px;
-            border: 1px solid var(--border-strong); color: var(--text-main);
-            font-size: 0.9375rem; font-weight: 600; text-decoration: none;
-            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        #abIntro .abi-demo svg { width: 14px; height: 14px; }
-        #abIntro .abi-demo:hover { border-color: var(--text-muted); background: rgba(255, 255, 255, 0.04); }
-        [data-theme="light"] #abIntro .abi-demo:hover { background: rgba(22, 23, 26, 0.04); }
-        #abIntro .abi-demo:active { transform: scale(0.97); }
-        #abIntro .abi-demo:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.6); outline-offset: 3px; }
-        /* Drei Schritte als ruhige Zeile OHNE Kaesten (bis v9.9.4 drei gleiche
-           Karten): Karten traegt auf dieser Seite nur das Papier (Rollen,
-           Nachweiswege). Die Haarlinie oben bindet die Schritte zur Folge. */
-        .abi-drei {
-            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px;
-            margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; max-width: 60rem;
-        }
-        .abi-drei li {
-            display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 4px;
-            padding: 16px 0 0; border-top: 1px solid var(--border-strong);
-        }
-        .abi-drei-n {
-            grid-row: 1 / span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-            border: 1px solid var(--border-strong); font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-        }
-        .abi-drei b { font-size: 1rem; font-weight: 600; color: var(--text-main); line-height: 1.75; }
-        .abi-drei span:not(.abi-drei-n) { font-size: 0.875rem; line-height: 1.5; color: var(--text-muted); }
-        @media (max-width: 760px) {
-            .abi-drei { grid-template-columns: 1fr; }
-            .abi-drei li { padding-bottom: 16px; }
-        }
-
-        /* Ohne Konto: eine echte Reihenfolge, deshalb nummeriert. */
-        #abIntro .ab-steps { margin-top: 24px; }
-        #abIntro .ab-step { gap: 16px; padding: 16px 0; align-items: flex-start; }
-        #abIntro .ab-step-n { width: 32px; height: 32px; }
-        #abIntro .ab-step-t { font-size: 1rem; line-height: 1.55; padding-top: 4px; color: var(--text-main); }
-        #abIntro .ab-note { margin-top: 24px; padding: 16px 20px; border-radius: 16px; border-left-width: 1px; }
-        #abIntro .ab-note-t { font-size: 0.875rem; }
-
-        /* Wer was sieht: drei Rollen nebeneinander, keine davon hervorgehoben. */
-        /* #abIntro davor: sonst schlaegt "#abIntro .ab-way { margin-top: 0 }" (1,1,0) die Regel. */
-        #abIntro .abi-roles { margin-top: clamp(80px, 9vw, 128px); }
-        /* Zweiter Kartenblock direkt unter "Wer was sieht": weniger Abstand,
-           sonst zerfaellt die Seite in lauter gleich grosse Luecken. */
-        #abIntro .abi-roles.abi-nachweis { margin-top: clamp(56px, 7vw, 88px); }
-
-        /* Aussehen der Karten (Papier, roter Kopfstrich): ausbilder-heft.css */
-        #abIntro .ab-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
-        #abIntro .ab-roles li { display: block; max-width: none; }
-        #abIntro .ab-roles li::before { display: none; }
-        #abIntro .ab-role { display: block; font-family: var(--fd); letter-spacing: -0.035em; }
-
-        /* Was der Betrieb davon hat: das Schlusswort, gross gesetzt, danach
-           noch einmal die zwei Knoepfe vom Anfang — ohne sie endete die Seite
-           ~4200 px unter dem letzten „Betrieb kostenlos einrichten“.
-           Bewusst ohne Farbschein, wie der Kopf der Seite. */
-        #abIntro .abi-nutzen {
-            margin-top: clamp(80px, 9vw, 128px); padding: clamp(28px, 5vw, 56px); border-radius: 28px;
-            border: 1px solid var(--border);
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
-            box-shadow: inset 0 1px 0 var(--edge);
-        }
-        #abIntro .abi-nutzen .ab-way-s:first-of-type {
-            font-family: var(--fd); font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.4;
-            letter-spacing: -0.02em; color: var(--text-main); max-width: 44ch;
-        }
-        #abIntro .abi-ende { margin-top: 32px; }
-        #abIntro .abi-ende .ab-cta, #abIntro .abi-ende .abi-demo { margin-top: 0; }
-        #abIntro .ab-foot-link { margin-top: 40px; font-size: 0.875rem; }
-
-        /* Bewusst KEIN Einblenden beim Scrollen mehr (bis v9.9.4 [data-reveal]):
-           der Einstieg steht still, und das LCP-Bild lag vorher bei opacity 0. */
-
-        @media (max-width: 900px) {
-            .abi-split, .abi-split.is-rev { grid-template-columns: 1fr; }
-            .abi-split .abi-frame { position: relative; top: auto; }   /* nicht static: der Ausschnitt (is-crop) braucht den Rahmen als Bezug */
-            .abi-split.is-rev .abi-frame { order: -1; }
-            #abIntro .ab-roles { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 560px) {
-            .abi-frame { border-radius: 12px; }
-            #abIntro .ab-cta { width: 100%; justify-content: center; }
-            #abIntro .abi-demo { width: 100%; justify-content: center; margin-top: 0; }
-        }
         /* ══ Cockpit als Arbeitsplatz (v7.8.0) ══════════════════════════
            Steht bewusst am ENDE des Stylesheets: `.ab-btn { flex: 1 1 0 }`
            und `.ab-wk-state { margin-left: auto }` stehen weiter oben, und
@@ -1688,7 +1236,6 @@
         }
         .abq-open:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.55); outline-offset: -2px; }
         .abq-open .abk-avatar { width: 30px; height: 30px; border-radius: 9px; font-size: 0.64rem; }
-        .abq-main { display: grid; gap: 1px; min-width: 0; }
         .abq-t {
             display: flex; align-items: baseline; gap: 8px; min-width: 0;
             font-size: 0.88rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -1764,11 +1311,6 @@
 
         /* Leerzustand: eine Antwort, keine leere Flaeche. */
         .abq-leer { display: grid; justify-items: center; gap: 8px; padding: 56px 24px 60px; text-align: center; }
-        .abq-leer-mark {
-            display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 4px;
-            border-radius: 999px; background: rgba(var(--success-rgb), 0.12); color: var(--success);
-        }
-        .abq-leer-mark svg { width: 20px; height: 20px; }
         .abq-leer-t { font-size: 1rem; font-weight: 650; letter-spacing: -0.01em; }
         .abq-leer-s { max-width: 46ch; font-size: 0.86rem; line-height: 1.6; color: var(--text-muted); }
         .abk-textknopf {
@@ -1837,11 +1379,8 @@
             animation: abkSk 1.4s ease-in-out infinite;
         }
         @keyframes abkSk { to { transform: translateX(100%); } }
-        .abk-sk-kopf { display: flex; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
-        .abk-sk-mono { width: 48px; height: 48px; border-radius: 14px; flex: 0 0 auto; }
         .abk-sk-t { width: 280px; max-width: 60vw; height: 26px; }
         .abk-sk-s { width: 190px; max-width: 45vw; height: 12px; margin-top: 10px; }
-        .abk-sk-lage { height: 148px; margin-top: 20px; border-radius: 16px; }
         .abk-sk-split { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 18px; margin-top: 62px; }
         .abk-sk-zeile { height: 50px; margin-bottom: 6px; }
         .abk-sk-detail { height: 440px; border-radius: var(--radius); }
@@ -1873,13 +1412,6 @@
             .abq-dfuss .abk-actions .ab-btn { flex: 1 1 0; min-width: 0; }
             .abk-menue-name { display: none; }
             .abk-menue-knopf { padding-right: 6px; }
-            /* Monogramm und Name in EINER Zeile — allein auf einer Zeile
-               schob das Monogramm die Arbeit weitere 60 px nach unten. */
-            .abk-kopf { gap: 12px; }
-            .abk-kopf .abk-firma-mono { width: 40px; height: 40px; border-radius: 12px; font-size: 0.86rem; }
-            .abk-kopf-text { flex: 1 1 0; }
-            .abk-kopf .abk-einladen { flex: 1 1 100%; }
-            .abk-kopf { align-items: flex-start; }
             /* Als Fliesstext statt flex: sonst steht der Haken allein in der
                ersten Zeile, weil der Satz daneben nicht mehr hineinpasst. */
             .abk-domok { display: block; line-height: 1.55; }
@@ -1894,8 +1426,10 @@
     </style>
     <!-- Heft-Stilschicht (Papier, Kuli, Rotstift, Stempel). Muss NACH dem Inline-Style
          stehen: sie ueberschreibt dessen Tokens und Bauteile bei gleicher Spezifitaet. -->
-    <link rel="stylesheet" href="/Assets/css/ausbilder-heft.css?v=02d6271607">
-    <link rel="stylesheet" href="/Assets/css/ausbilder-pruefen.css?v=30cd36a131">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-heft.css?v=5df6928ba6">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-pruefen.css?v=1f36e6cd3f">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-buehne.css?v=e79bbd8df2">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-einstieg.css?v=0ac2c10f6f">
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=73dad496e9"></script>
 </head>
@@ -1904,6 +1438,7 @@
     <header class="ab-head">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
         <span class="ab-brand" translate="no">MyWorkLog</span>
+        <div class="ab-head-konto" id="abKopfKonto" hidden></div>
         <span class="ab-head-note" id="abHeadNote">Freigabe</span>
     </header>
 
@@ -1919,18 +1454,19 @@
              genau das als Beschreibung der Seite wieder. Wer hier kuerzt,
              kuerzt an der oeffentlichen Beschreibung des Produkts. -->
         <section id="abIntro">
-            <!-- Kopf: Buehne (CSS-Kommentar „Kopf: Buehne mit Blatt und Stempel“). Die Aufnahmen zeichnet
-                 tools/ausbilder-screenshots.mjs (echter Code, Beispieldaten). KEINE id an den neuen
+            <!-- Aussehen: Assets/css/ausbilder-einstieg.css. Die Aufnahmen zeichnet
+                 tools/ausbilder-screenshots.mjs (echter Code, Beispieldaten). KEINE id an den
                  Huellen: der i18n-Schluessel haengt an der naechsten id darueber (#abIntro). -->
-            <div class="abi-hero">
+            <div class="abi-kopf">
                 <div class="abi-text">
                     <h1 class="ab-title">Berichtshefte Ihrer Azubis prüfen und abzeichnen</h1>
                     <!-- Seit 13.11.2026: Versprechen + Knopf + drei Schritte VOR den Bildern. Vorher erklaerte der
                          erste Satz die „zwei Betriebsarten“ der Seite, und der erste Knopf stand erst nach einem
                          Bildschirm Aufnahmen und Listen. Anlass: Google-Ads-Test zur IHK-Abschaltung, der hierher
                          fuehrt (Lokales/werbung/google-ads-plan.md). Die Link-Variante ohne Konto muss im Text
-                         bleiben (siehe Kommentar oben, Googles Beschreibung der Seite). -->
-                    <p class="ab-lead">Das Digitale Berichtsheft der IHK endet am 31. Dezember 2026. Hier sehen Sie die Wochen aller Azubis Ihres Betriebs an einem Ort, geben mit Anmerkung zurück und zeichnen digital ab. Kostenlos und ohne Vertrag. Es geht auch ganz ohne Konto: Dann prüfen Sie eine einzelne Woche über den Link aus dem Berichtsheft.</p>
+                         bleiben (siehe Kommentar oben, Googles Beschreibung der Seite), sie steht seit dem
+                         Umbau als eigener Satz unter den Knoepfen. -->
+                    <p class="ab-lead">Das Digitale Berichtsheft der IHK endet am 31. Dezember 2026. Hier sehen Sie die Wochen aller Azubis Ihres Betriebs an einem Ort, geben mit Anmerkung zurück und zeichnen digital ab. Kostenlos und ohne Vertrag.</p>
                     <div class="abi-start">
                         <a class="ab-cta" href="/?cloud=login&amp;back=ausbilder" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_einrichten_klick',{ort:'oben'},{transport:'sendBeacon'})">
                             <span>Betrieb kostenlos einrichten</span>
@@ -1944,10 +1480,18 @@
                             <span>Demo ansehen</span>
                         </a>
                     </div>
+                    <p class="abi-neben">Es geht auch ganz ohne Konto: Dann prüfen Sie eine einzelne Woche über den Link aus dem Berichtsheft.</p>
                 </div>
-                <div class="abi-bg">
-                    <img src="/Grafiken/ausbilder/cockpit.webp?v=7995d6815b" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Übersicht eines Ausbildungsbetriebs in MyWorkLog: oben Kennzahlen, links die offenen Wochen aller Azubis als Liste, rechts die gewählte Woche mit Tagen, Stunden und den Knöpfen Zurückgeben und Bestätigen">
+
+                <!-- Das Licht: ein Faden je Azubi, dieselben drei wie in der Demo und auf den Aufnahmen.
+                     Die Zeilen geben die Lage vor, das Skript unten legt das Canvas darauf. -->
+                <div class="abi-faeden" aria-hidden="true" data-nosnippet>
+                    <div class="abi-licht"></div>
+                    <span class="abi-faden" translate="no">Anna Beispiel</span>
+                    <span class="abi-faden" translate="no">Jonas Keller</span>
+                    <span class="abi-faden" translate="no">Mira Özdemir</span>
                 </div>
+
                 <!-- Zierblatt: Beispielwoche aus den Demodaten (Anna Beispiel, KW 46, abgezeichnet
                      von M. Weber). Fuenf Tage = 39,26 h wie auf der Aufnahme. -->
                 <div class="abi-stapel" aria-hidden="true" data-nosnippet>
@@ -2010,80 +1554,84 @@
                 })();
                 </script>
             </div>
-            <ol class="abi-drei">
-                <li><span class="abi-drei-n" aria-hidden="true">1</span><b>Anmelden und Betrieb anlegen</b><span>Der Name des Betriebs genügt für den Anfang.</span></li>
-                <li><span class="abi-drei-n" aria-hidden="true">2</span><b>Azubis einladen</b><span>Einmal je Azubi per Link oder QR-Code. Danach kommt jede fertige Woche von selbst.</span></li>
-                <li><span class="abi-drei-n" aria-hidden="true">3</span><b>Wochen prüfen</b><span>Ansehen und zurückgeben sofort, abzeichnen nach einer kurzen Bestätigung Ihres Betriebs.</span></li>
+
+            <ol class="abi-schritte">
+                <li><span class="abi-nr" aria-hidden="true">1</span><b>Anmelden und Betrieb anlegen</b><span>Der Name des Betriebs genügt für den Anfang.</span></li>
+                <li><span class="abi-nr" aria-hidden="true">2</span><b>Azubis einladen</b><span>Einmal je Azubi per Link oder QR-Code. Danach kommt jede fertige Woche von selbst.</span></li>
+                <li><span class="abi-nr" aria-hidden="true">3</span><b>Wochen prüfen</b><span>Ansehen und zurückgeben sofort, abzeichnen nach einer kurzen Bestätigung Ihres Betriebs.</span></li>
             </ol>
 
-            <div class="abi-split">
-                <!-- Ausschnitt: Reiter + linke Kartenspalte (Anna, Mira), je ~16 px Rand zum Rahmen -->
-                <figure class="abi-frame is-crop" style="--x:.042;--y:.275;--w:.466;--h:.70;aspect-ratio:1.065">
-                    <img src="/Grafiken/ausbilder/azubi.webp?v=abd4f8f11b" width="2880" height="1800" loading="lazy" decoding="async" alt="Reiter Azubis: je Azubi eine Karte mit abgezeichneten und offenen Wochen als Balken und Wochenstreifen und einem Knopf zu seinen offenen Wochen">
+            <section class="abi-teil">
+                <div class="abi-kopfzeile">
+                    <h2 class="abi-h2">Mit Konto: alle Azubis an einem Ort</h2>
+                    <p class="abi-p">Ihre Azubis verbinden ihr Berichtsheft einmalig über einen Einladungscode mit Ihrem Betrieb. Danach erscheint jede fertige Woche hier von selbst. Sie sammeln nichts ein, drucken nichts aus und verwalten keine Links.</p>
+                </div>
+                <!-- Am Handy ein Ausschnitt (Satz oben + Liste): die ganze Aufnahme hätte dort 3 px Schrift. -->
+                <figure class="abi-bild is-breit">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="/Grafiken/ausbilder/cockpit-handy.webp?v=d675e54e22" width="975" height="1900">
+                        <img src="/Grafiken/ausbilder/cockpit.webp?v=2c15ce9ffd" width="2880" height="1800" loading="lazy" decoding="async" alt="Übersicht eines Ausbildungsbetriebs in MyWorkLog: oben ein Faden je Azubi mit den wartenden Wochen, links die offenen Wochen aller Azubis als Liste, rechts die gewählte Woche mit Tagen, Stunden und den Knöpfen Zurückgeben und Bestätigen">
+                    </picture>
                 </figure>
-
-            <section class="ab-way is-lead">
-                <h2 class="ab-way-t">Mit Konto: alle Azubis an einem Ort</h2>
-                <p class="ab-way-s">Ihre Azubis verbinden ihr Berichtsheft einmalig über einen Einladungscode mit Ihrem Betrieb. Danach erscheint jede fertige Woche hier von selbst. Sie sammeln nichts ein, drucken nichts aus und verwalten keine Links.</p>
-                <ul class="ab-feats">
-                    <li>Alle offenen Wochen aller Azubis in einer Liste, die älteste zuerst, daneben die Woche mit Tagen und Tätigkeiten wie im Nachweis.</li>
-                    <li>Nach dem Bestätigen geht es direkt mit der nächsten Woche weiter, auch per Tastatur. Unauffällige Wochen lassen sich gesammelt abzeichnen.</li>
-                    <li>Bestätigen mit einem Klick, Zurückgeben mit Anmerkung. Ihre Entscheidung steht danach im Berichtsheft des Azubis.</li>
-                    <li>Ausbildungsnachweise sind nach §14 BBiG mindestens monatlich zu prüfen. Die Übersicht meldet, welche Woche zu lange liegt.</li>
-                    <li>Jede Entscheidung bleibt mit Name und Zeitpunkt im Prüfverlauf und wird auf Ihrem Gerät signiert.</li>
-                    <li>Mehrere Ausbilder je Betrieb, auch als Urlaubsvertretung über einen befristeten Code.</li>
-                    <li>Ändert ein Azubi eine Woche nach der Freigabe, führt die Übersicht sie wieder als offen.</li>
+                <ul class="abi-punkte is-drei">
+                    <li><b>Alle offenen Wochen in einer Liste</b><span>Die älteste zuerst. Ein Klick öffnet die Woche mit Tagen und Tätigkeiten wie im Nachweis.</span></li>
+                    <li><b>Bestätigen oder zurückgeben</b><span>Bestätigen mit einem Klick, zurückgeben mit Anmerkung. Ihre Entscheidung steht danach im Berichtsheft des Azubis.</span></li>
+                    <li><b>Direkt weiter zur nächsten Woche</b><span>Nach dem Bestätigen öffnet sie sich von selbst, auch per Tastatur. Unauffällige Wochen lassen sich gesammelt abzeichnen.</span></li>
                 </ul>
-
-                <a class="ab-cta" href="/?cloud=login&amp;back=ausbilder" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_einrichten_klick',{ort:'liste'},{transport:'sendBeacon'})">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
-                    <span>Anmelden und Übersicht öffnen</span>
-                </a>
-                <p class="ab-way-note">Noch kein Betrieb hinterlegt? Nach dem Anmelden legen Sie ihn hier an und erzeugen den ersten Einladungscode. Der Weg über den Link darunter bleibt daneben bestehen.</p>
-            </section>
-            </div>
-
-            <div class="abi-split is-rev">
-
-            <section class="ab-way">
-                <h2 class="ab-way-t">Ohne Konto: eine einzelne Woche über den Link</h2>
-                <p class="ab-way-s">Für Betriebe, die kein Konto anlegen möchten. Es genügt der Link oder der QR-Code aus dem Berichtsheft.</p>
-
-                <ol class="ab-steps">
-                    <li class="ab-step">
-                        <span class="ab-step-n">1</span>
-                        <span class="ab-step-t">Sie bekommen aus dem Berichtsheft einen QR-Code gezeigt oder einen Link geschickt.</span>
-                    </li>
-                    <li class="ab-step">
-                        <span class="ab-step-n">2</span>
-                        <span class="ab-step-t">Sie lesen die Woche hier und tippen auf Bestätigen oder Zurückgeben.</span>
-                    </li>
-                    <li class="ab-step">
-                        <span class="ab-step-n">3</span>
-                        <span class="ab-step-t">Sie erhalten einen kurzen Antwort-Code, der mit der Handykamera abgescannt wird. Danach steht Ihre Entscheidung im Berichtsheft.</span>
-                    </li>
-                </ol>
-
-                <div class="ab-note">
-                    <p class="ab-note-t">Bei diesem Weg steckt die Woche im Link selbst. Sie wird nicht an einen Server übertragen und nirgends gespeichert — der Teil einer Adresse hinter dem Rautezeichen verlässt das Gerät nicht.</p>
+                <!-- Ausschnitt: von der Zusammenfassung bis unter die letzte Azubi-Zeile, je ~16 px Rand -->
+                <figure class="abi-bild is-crop" style="--x:.0222;--y:.075;--w:.9556;--h:.455;--a:3.36">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="/Grafiken/ausbilder/azubi-handy.webp?v=71c9bfc918" width="975" height="1750">
+                        <img src="/Grafiken/ausbilder/azubi.webp?v=c7cacd79f9" width="2880" height="1800" loading="lazy" decoding="async" alt="Ansicht Azubis: je Azubi eine Zeile mit allen Wochen als Streifen, abgezeichnete grün, offene gelb, fehlende gestrichelt, dazu ein Knopf zu den offenen Wochen">
+                    </picture>
+                </figure>
+                <ul class="abi-punkte is-vier">
+                    <li><b>Monatsfrist im Blick</b><span>Ausbildungsnachweise sind nach §14 BBiG mindestens monatlich zu prüfen. Die Übersicht meldet, welche Woche zu lange liegt.</span></li>
+                    <li><b>Prüfverlauf mit Signatur</b><span>Jede Entscheidung bleibt mit Name und Zeitpunkt im Prüfverlauf und wird auf Ihrem Gerät signiert.</span></li>
+                    <li><b>Mehrere Ausbilder je Betrieb</b><span>Auch als Urlaubsvertretung über einen befristeten Code.</span></li>
+                    <li><b>Nachträglich geändert</b><span>Ändert ein Azubi eine Woche nach der Freigabe, führt die Übersicht sie wieder als offen.</span></li>
+                </ul>
+                <div class="abi-schluss">
+                    <a class="ab-cta" href="/?cloud=login&amp;back=ausbilder" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_einrichten_klick',{ort:'liste'},{transport:'sendBeacon'})">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+                        <span>Anmelden und Übersicht öffnen</span>
+                    </a>
+                    <p class="abi-klein">Noch kein Betrieb hinterlegt? Nach dem Anmelden legen Sie ihn hier an und erzeugen den ersten Einladungscode.</p>
                 </div>
             </section>
+
+            <section class="abi-teil abi-link">
+                <div class="abi-link-text">
+                    <h2 class="abi-h2">Ohne Konto: eine einzelne Woche über den Link</h2>
+                    <p class="abi-p">Für Betriebe, die kein Konto anlegen möchten. Es genügt der Link oder der QR-Code aus dem Berichtsheft. Dieser Weg bleibt auch neben einem Konto offen.</p>
+                    <ol class="abi-folge">
+                        <li><span class="abi-nr" aria-hidden="true">1</span><span>Sie bekommen aus dem Berichtsheft einen QR-Code gezeigt oder einen Link geschickt.</span></li>
+                        <li><span class="abi-nr" aria-hidden="true">2</span><span>Sie lesen die Woche hier und tippen auf Bestätigen oder Zurückgeben.</span></li>
+                        <li><span class="abi-nr" aria-hidden="true">3</span><span>Sie erhalten einen kurzen Antwort-Code, der mit der Handykamera abgescannt wird. Danach steht Ihre Entscheidung im Berichtsheft.</span></li>
+                    </ol>
+                    <p class="abi-klein">Bei diesem Weg steckt die Woche im Link selbst. Sie wird nicht an einen Server übertragen und nirgends gespeichert: Der Teil einer Adresse hinter dem Rautezeichen verlässt das Gerät nicht.</p>
+                </div>
                 <!-- Ausschnitt: Bitte des Azubis, das Blatt und die Antwortleiste -->
-                <figure class="abi-frame is-crop" style="--x:.248;--y:.086;--w:.496;--h:.914;aspect-ratio:.868">
-                    <img src="/Grafiken/ausbilder/woche.webp?v=62a324767d" width="2880" height="1800" loading="lazy" decoding="async" alt="Link-Ansicht einer Woche: Zeitraum, Name und Betrieb des Azubis, darunter die Tage mit Tätigkeiten und Stunden, unten die Leiste zum Antworten">
+                <figure class="abi-bild is-crop" style="--x:.248;--y:.086;--w:.496;--h:.914;--a:.868">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="/Grafiken/ausbilder/woche-handy.webp?v=49c5605420" width="975" height="1750">
+                        <img src="/Grafiken/ausbilder/woche.webp?v=0b37914314" width="2880" height="1800" loading="lazy" decoding="async" alt="Link-Ansicht einer Woche: Zeitraum, Name und Betrieb des Azubis, darunter die Tage mit Tätigkeiten und Stunden, unten die Leiste zum Antworten">
+                    </picture>
                 </figure>
-            </div>
+            </section>
 
             <!-- Rollen und Betriebsnutzen standen bis v7.4.1 nur in der Datenbank
                  (RLS) und im Kopf — hier als Text, damit ein Betrieb vor dem
                  Anmelden weiss, wer was sieht. -->
-            <section class="ab-way abi-roles">
-                <h2 class="ab-way-t">Wer was sieht</h2>
-                <p class="ab-way-s">Drei Rollen, jede sieht nur, was sie braucht. Der Betrieb sieht nie die Zeiterfassung, das Gleitzeitkonto oder die Notizen eines Azubis — nur die Berichtsheft-Wochen, die der Azubi verbunden hat, mit dem, was im Nachweis steht.</p>
-                <ul class="ab-feats ab-roles">
-                    <li><span class="ab-role">Azubi</span> <span>führt das Heft auf dem eigenen Gerät, verbindet es einmalig mit dem Betrieb und sieht dort jede Entscheidung. Die Verbindung lässt sich jederzeit lösen.</span></li>
-                    <li><span class="ab-role">Ausbilder</span> <span>legt den Betrieb an, erzeugt Einladungscodes, prüft die Wochen aller verbundenen Azubis, bestätigt oder gibt mit Anmerkung zurück. Jede Entscheidung trägt seinen Namen und wird auf seinem Gerät signiert.</span></li>
-                    <li><span class="ab-role">Vertretung</span> <span>ist ein zweiter Ausbilder desselben Betriebs, eingeladen über einen befristeten Code — etwa für den Urlaub. Sie sieht und entscheidet wie der erste Ausbilder; wer entschieden hat, steht im Prüfverlauf.</span></li>
+            <section class="abi-teil abi-doppel">
+                <div>
+                    <h2 class="abi-h2">Wer was sieht</h2>
+                    <p class="abi-p">Drei Rollen, jede sieht nur, was sie braucht. Der Betrieb sieht nie die Zeiterfassung, das Gleitzeitkonto oder die Notizen eines Azubis, nur die Berichtsheft-Wochen, die der Azubi verbunden hat, mit dem, was im Nachweis steht.</p>
+                </div>
+                <ul class="abi-zeilen">
+                    <li><b>Azubi</b><span>Führt das Heft auf dem eigenen Gerät, verbindet es einmalig mit dem Betrieb und sieht dort jede Entscheidung. Die Verbindung lässt sich jederzeit lösen.</span></li>
+                    <li><b>Ausbilder</b><span>Legt den Betrieb an, erzeugt Einladungscodes, prüft die Wochen aller verbundenen Azubis, bestätigt oder gibt mit Anmerkung zurück. Jede Entscheidung trägt seinen Namen und wird auf seinem Gerät signiert.</span></li>
+                    <li><b>Vertretung</b><span>Ein zweiter Ausbilder desselben Betriebs, eingeladen über einen befristeten Code, etwa für den Urlaub. Sieht und entscheidet wie der erste Ausbilder; wer entschieden hat, steht im Prüfverlauf.</span></li>
                 </ul>
             </section>
 
@@ -2091,35 +1639,43 @@
                  Anmelden. Vorher stand das nur im angemeldeten Cockpit — die
                  oeffentliche Seite sagte nichts dazu, und ein Betrieb wusste
                  nicht, was ihn nach der Anmeldung erwartet. -->
-            <section class="ab-way abi-roles abi-nachweis">
-                <h2 class="ab-way-t">Wie ein Betrieb bestätigt wird</h2>
-                <p class="ab-way-s">Ansehen, Einladen und Zurückgeben geht sofort nach dem Anlegen. Für das Abzeichnen bestätigen Sie Ihren Betrieb einmal auf einem von drei Wegen, denn einen Betriebsnamen kann jeder eintippen. Welcher Weg es war, sehen Ihre Azubis, und er steht auf jedem abgezeichneten Nachweis.</p>
-                <ul class="ab-feats ab-roles">
-                    <li><span class="ab-role">Firmenadresse</span> <span>Sie belegen Ihr Postfach bei der Firma mit einem Code, auch wenn Sie sich mit einer privaten Adresse anmelden. Weil so ein Postfach auch Azubis haben, reicht es allein nicht: Der Betriebsname muss im Impressum Ihrer Website stehen, und die Firma stimmt über die Adresse aus dem Impressum zu, ohne eigenes Konto. Ihre Zustimmung gilt zwölf Monate, und sie kann sie jederzeit zurücknehmen.</span></li>
-                    <li><span class="ab-role">DNS-Eintrag</span> <span>Für IT-Verantwortliche: ein TXT-Eintrag in der Domain der Firma. Wer die Domain verwaltet, spricht für die Firma.</span></li>
-                    <li><span class="ab-role">Von Hand</span> <span>Ohne eigene Website oder ohne Firmenadresse: eine kurze Mail an uns. Wir prüfen den Betrieb anhand von Impressum oder Handelsregister und rufen bei Bedarf unter der dort genannten Nummer zurück.</span></li>
-                </ul>
-                <p class="ab-way-note">Was keiner der Wege leisten kann: bestätigen, dass eine bestimmte Person Ausbilder ist — dafür gibt es keine Stelle, die man fragen könnte. Deshalb trägt jede Freigabe die Adresse dessen, der abgezeichnet hat, und wie der Betrieb zu diesem Zeitpunkt bestätigt war.</p>
-            </section>
-
-            <section class="ab-way" id="abPass">
-                <h2 class="ab-way-t">Ihre Azubis mit dem Ausbildungs-Pass ausstatten</h2>
-                <p class="ab-way-s">Das Berichtsheft und die Freigabe bleiben kostenlos. Mit dem Ausbildungs-Pass können Ihre Azubis mehrere Wochen auf einmal schreiben und vor der Abgabe prüfen, welche Inhalte des Rahmenplans noch fehlen.</p>
-                <p class="ab-way-s">Wählen Sie unter „Pässe“ einen oder mehrere verbundene Azubis und die Laufzeit aus. Sie zahlen einmal pro Azubi und erhalten die Rechnung auf Ihre Firma per E-Mail. Die Laufzeit beginnt mit dem Kauf. Sie können einen Pass jederzeit entziehen und die Restlaufzeit auf einen anderen Azubi übertragen.</p>
-                <div class="abi-start">
-                    <a class="abi-demo" href="/ausbilder/?demo=paesse">Passkauf in der Demo ausprobieren</a>
+            <section class="abi-teil abi-doppel">
+                <div>
+                    <h2 class="abi-h2">Wie ein Betrieb bestätigt wird</h2>
+                    <p class="abi-p">Ansehen, Einladen und Zurückgeben geht sofort nach dem Anlegen. Für das Abzeichnen bestätigen Sie Ihren Betrieb einmal auf einem von drei Wegen, denn einen Betriebsnamen kann jeder eintippen. Welcher Weg es war, sehen Ihre Azubis, und er steht auf jedem abgezeichneten Nachweis.</p>
                 </div>
-                <p class="ab-way-note">Die Demo läuft ohne Anmeldung und ohne Zahlung.</p>
+                <div>
+                    <ul class="abi-zeilen">
+                        <li><b>Firmenadresse</b><span>Sie belegen Ihr Postfach bei der Firma mit einem Code, auch wenn Sie sich mit einer privaten Adresse anmelden. Weil so ein Postfach auch Azubis haben, reicht es allein nicht: Der Betriebsname muss im Impressum Ihrer Website stehen, und die Firma stimmt über die Adresse aus dem Impressum zu, ohne eigenes Konto. Ihre Zustimmung gilt zwölf Monate, und sie kann sie jederzeit zurücknehmen.</span></li>
+                        <li><b>DNS-Eintrag</b><span>Für IT-Verantwortliche: ein TXT-Eintrag in der Domain der Firma. Wer die Domain verwaltet, spricht für die Firma.</span></li>
+                        <li><b>Von Hand</b><span>Ohne eigene Website oder ohne Firmenadresse: eine kurze Mail an uns. Wir prüfen den Betrieb anhand von Impressum oder Handelsregister und rufen bei Bedarf unter der dort genannten Nummer zurück.</span></li>
+                    </ul>
+                    <p class="abi-klein">Was keiner der Wege leisten kann: bestätigen, dass eine bestimmte Person Ausbilder ist. Dafür gibt es keine Stelle, die man fragen könnte. Deshalb trägt jede Freigabe die Adresse dessen, der abgezeichnet hat, und wie der Betrieb zu diesem Zeitpunkt bestätigt war.</p>
+                </div>
             </section>
 
-            <section class="ab-way abi-nutzen">
-                <h2 class="ab-way-t">Was der Betrieb davon hat</h2>
-                <p class="ab-way-s">Kein Papier, das eingesammelt und abgeheftet wird. Eine Übersicht statt einer Mail je Azubi und Woche, und die Monatsfrist nach §14 BBiG meldet sich von selbst. Die Ausbilder-Übersicht ist kostenlos und die Daten der Azubis liegen weiter bei den Azubis, nicht auf einem Server des Betriebs.</p>
-                <p class="ab-way-s"><span>Das Digitale Berichtsheft der IHK endet zum 31. Dezember 2026. Wer dort Azubis betreut, findet auf der Seite</span> <a class="ab-inl" href="/ihk-berichtsheft/">IHK-Berichtsheft endet 2026</a> <span>Frist, Exportweg und wie der Export hier weitergeführt wird.</span></p>
+            <section class="abi-teil abi-doppel" id="abPass">
+                <h2 class="abi-h2">Ihre Azubis mit dem Ausbildungs-Pass ausstatten</h2>
+                <div>
+                    <p class="abi-p">Das Berichtsheft und die Freigabe bleiben kostenlos. Mit dem Ausbildungs-Pass können Ihre Azubis mehrere Wochen auf einmal schreiben und vor der Abgabe prüfen, welche Inhalte des Rahmenplans noch fehlen.</p>
+                    <p class="abi-p">Wählen Sie unter „Pässe“ einen oder mehrere verbundene Azubis und die Laufzeit aus. Sie zahlen einmal pro Azubi und erhalten die Rechnung auf Ihre Firma per E-Mail. Die Laufzeit beginnt mit dem Kauf. Sie können einen Pass jederzeit entziehen und die Restlaufzeit auf einen anderen Azubi übertragen.</p>
+                    <div class="abi-start">
+                        <a class="abi-demo" href="/ausbilder/?demo=paesse">Passkauf in der Demo ausprobieren</a>
+                    </div>
+                    <p class="abi-klein">Die Demo läuft ohne Anmeldung und ohne Zahlung.</p>
+                </div>
+            </section>
+
+            <section class="abi-teil abi-fazit">
+                <h2 class="abi-h2">Was der Betrieb davon hat</h2>
+                <p class="abi-gross">Kein Papier, das eingesammelt und abgeheftet wird. Eine Übersicht statt einer Mail je Azubi und Woche, und die Monatsfrist nach §14 BBiG meldet sich von selbst. Die Ausbilder-Übersicht ist kostenlos und die Daten der Azubis liegen weiter bei den Azubis, nicht auf einem Server des Betriebs.</p>
+                <div class="abi-fazit-fuss">
+                <p class="abi-p"><span>Das Digitale Berichtsheft der IHK endet zum 31. Dezember 2026. Wer dort Azubis betreut, findet auf der Seite</span> <a class="ab-inl" href="/ihk-berichtsheft/">IHK-Berichtsheft endet 2026</a> <span>Frist, Exportweg und wie der Export hier weitergeführt wird.</span></p>
+                <div>
                 <!-- Dieselben zwei Knoepfe wie oben. Weil sie NACH den gleichlautenden oben
                      stehen, bekommen nur sie die i18n-Dublettennummer (_2); die Schluessel oben
                      bleiben, wie sie sind (notes/i18n.md). Nie davor einfuegen. -->
-                <div class="abi-start abi-ende">
+                <div class="abi-start">
                     <a class="ab-cta" href="/?cloud=login&amp;back=ausbilder" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_einrichten_klick',{ort:'unten'},{transport:'sendBeacon'})">
                         <span>Betrieb kostenlos einrichten</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -2129,10 +1685,83 @@
                         <span>Demo ansehen</span>
                     </a>
                 </div>
-                <p class="ab-way-note"><span>Fragen zur betrieblichen Nutzung, zu Datenschutz oder zu mehreren Standorten:</span> <a class="ab-inl" href="mailto:info@myworklog.de?subject=Betriebliche%20Nutzung%20von%20MyWorkLog">info@myworklog.de</a> <span>— eine Antwort kommt von der Person, die die App baut.</span></p>
+                <p class="abi-klein"><span>Fragen zur betrieblichen Nutzung, zu Datenschutz oder zu mehreren Standorten:</span> <a class="ab-inl" href="mailto:info@myworklog.de?subject=Betriebliche%20Nutzung%20von%20MyWorkLog">info@myworklog.de</a> <span>— eine Antwort kommt von der Person, die die App baut.</span></p>
+                </div>
+                </div>
             </section>
 
-            <p class="ab-foot-link"><a href="/about/">Was MyWorkLog sonst noch macht</a></p>
+            <p class="abi-mehr"><a href="/about/">Was MyWorkLog sonst noch macht</a></p>
+
+            <script>
+            /* Licht unter dem Blatt (Assets/js/ausbilder-licht.js, wird erst NACH dieser Stelle geladen,
+               deshalb DOMContentLoaded). Je Stempel wird die naechste wartende Woche gruen und ein
+               Impuls laeuft durch ihren Faden. Der Takt kommt vom Aufprall des Stempels
+               (animationstart), nicht aus einem eigenen Zeitgeber, sonst laufen beide auseinander.
+               🔴 Im angemeldeten Cockpit gehoert dasselbe Licht der Buehne dort: hier nie malen und
+               nie stopp() rufen, sobald #abIntro ausgeblendet ist. */
+            (function () {
+                var intro = document.getElementById('abIntro');
+                var kopf = intro && intro.querySelector('.abi-kopf');
+                if (!kopf) return;
+                var rahmen = kopf.querySelector('.abi-licht'), blatt = kopf.querySelector('.abi-stapel');
+                var namen = [].slice.call(kopf.querySelectorAll('.abi-faden'));
+                var ruhig = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var erledigt = ruhig ? 1 : 0, wartend = [], an = false;
+
+                function legen() {
+                    var licht = window.AusbilderLicht;
+                    if (!an || !licht || !intro.getClientRects().length) return;
+                    var r = rahmen.getBoundingClientRect(), b = blatt.getBoundingClientRect();
+                    if (!r.width) return;
+                    var letzter = namen[namen.length - 1].getBoundingClientRect();
+                    var darunter = b.top > letzter.top;   // einspaltig: das Blatt liegt unter den Faeden, nicht daneben
+                    var schmal = r.width < 700, step = schmal ? 11 : 17;
+                    var von = Math.max.apply(null, namen.map(function (n) { return n.getBoundingClientRect().right; })) + 18;
+                    var bis = Math.min(r.right, b.right + 190);
+                    var n = Math.floor((bis - von) / step);
+                    if (n < 8) return;
+                    var links = Math.floor((b.left - von) / step), rechts = Math.ceil((b.right - von) / step);
+                    if (darunter) { links = Math.round(n * 0.62); rechts = n; }
+                    var start = [0, Math.round(links * 0.3), Math.round(links * 0.62)];
+                    wartend = [[0, links - 3], [0, links - 2], [1, links - 5], [1, links - 4], [2, links - 2],
+                               [0, rechts + 2], [1, rechts + 3], [1, rechts + 4]]
+                        .filter(function (w) { return w[1] > start[w[0]] && w[1] < n; });
+                    var bahnen = start.map(function (s, i) {
+                        return Array.from({ length: n }, function (_, w) { return w < s ? '' : i === 2 && w < s + 2 ? 'ihk' : 'fertig'; });
+                    });
+                    wartend.slice(erledigt).forEach(function (w) { bahnen[w[0]][w[1]] = 'wartet'; });
+                    licht.bauen(rahmen);
+                    licht.setzen({
+                        bahnen: bahnen, x0: von - r.left, step: step, hoch: schmal ? 28 : 54,
+                        y: namen.map(function (el) { var q = el.getBoundingClientRect(); return q.top - r.top + q.height / 2; })
+                    });
+                    if (!rahmen.firstChild) kopf.classList.add('ohne-licht');
+                }
+                function los() {
+                    if (an || !intro.getClientRects().length) return;
+                    an = true;
+                    legen();
+                    if (!window.AusbilderLicht || !rahmen.firstChild) { kopf.classList.add('ohne-licht'); return; }
+                    AusbilderLicht.start();
+                    if (window.ResizeObserver) new ResizeObserver(legen).observe(kopf);
+                    blatt.addEventListener('animationstart', function (e) {
+                        if (e.animationName !== 'abiAufprall' || !intro.getClientRects().length) return;
+                        var w = wartend[Math.min(erledigt, wartend.length - 1)];
+                        if (!w) return;
+                        if (erledigt < wartend.length) { erledigt++; legen(); }
+                        AusbilderLicht.puls(w[0], w[1]);
+                    });
+                }
+                /* Wer angemeldet ist oder mit Link/Demo kommt, sieht diese Seite nur einen Augenblick,
+                   bis boot() umschaltet. Das Aufgehen von links gibt es je Seitenaufruf genau einmal,
+                   es soll dann dem Cockpit bleiben. */
+                document.addEventListener('DOMContentLoaded', function () {
+                    var gleichWeg = /[?&]demo/.test(location.search) || /[#&](w|firma)=/.test(location.hash);
+                    try { gleichWeg = gleichWeg || !!(window.BHB2B && BHB2B.angemeldet()); } catch (e) { /* ohne Konto */ }
+                    if (gleichWeg) setTimeout(los, 3000); else los();
+                });
+            })();
+            </script>
         </section>
 
         <!-- ══ Fehler ════════════════════════════════════════════════ -->
@@ -2254,12 +1883,13 @@
          Wochen seiner Azubis. supabase-config.js OHNE ?v= (SWR-Datei);
          bh-b2b.js laedt die Supabase-Bibliothek nur bei vorhandener Sitzung. -->
     <script defer src="/config/supabase-config.js"></script>
-    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=42a74c03af"></script>
+    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=aa75c9864d"></script>
     <script defer src="/Assets/js/ausbilder-pdf.js?v=e9663b50be"></script>
-    <script defer src="/Assets/js/ausbilder-rahmenplan.js?v=73b64b3b47"></script>
+    <script defer src="/Assets/js/ausbilder-rahmenplan.js?v=492d28e521"></script>
     <!-- Nur die Adresse der Demo (/ausbilder/?demo), geladen wird sie erst in
          demoStarten(). Im <template> fuehrt der Browser das Skript nicht aus,
          stamp-assets setzt aber den Inhalts-Hash. -->
+    <script src="/Assets/js/ausbilder-licht.js?v=ba94295a05"></script>
     <template id="abDemoSkript"><script src="/Assets/js/ausbilder-demo.js?v=b35f5b29a8"></script></template>
 
     <script>
@@ -3078,28 +2708,26 @@
             var mitTagen = werte.some(Boolean) || tage.some(function (d) { return ds[d]; });
             var max = Math.max(10, Math.max.apply(null, werte));
             var kurz = function (n) { return n.toLocaleString(abLocale(), { maximumFractionDigits: 1 }); };
+            var summe = fmtHours(inh.hours);
+            if (!summe && !mitTagen) return '';
 
-            var zahlen = '';
-            if (fmtHours(inh.hours)) zahlen += '<div><dt>' + abL('Stunden', 'Hours') + '</dt><dd>' + esc(fmtHours(inh.hours)) + '</dd></div>';
-            if (String(inh.department || '').trim()) zahlen += '<div><dt>' + abL('Abteilung', 'Department') + '</dt><dd>' + esc(inh.department) + '</dd></div>';
-            if (!zahlen && !mitTagen) return '';
-
+            // Die Tageswerte stehen am Blattrand; hier zaehlt nur die FORM: ein
+            // kurzer oder leerer Tag faellt auf, bevor man liest.
             var saeulen = '', vorlesen = [];
             if (mitTagen) {
                 tage.forEach(function (d, i) {
                     var n = werte[i], schule = !!ds[d];
-                    var kuerzel = dayLabel(d).slice(0, 2);
-                    vorlesen.push(dayLabel(d) + ' ' + (schule ? abL('Berufsschule', 'school') : n ? kurz(n) + ' h' : abL('kein Eintrag', 'no entry')));
+                    var sagt = dayLabel(d) + ' ' + (schule ? abL('Berufsschule', 'school') : n ? kurz(n) + ' h' : abL('kein Eintrag', 'no entry'));
+                    vorlesen.push(sagt);
                     saeulen += '<span class="abq-wt' + (schule ? ' is-schule' : '') + (!n && !schule ? ' is-leer' : '') + '"' +
-                        ' style="--h:' + (schule && !n ? 1 : (n / max)).toFixed(3) + '">' +
-                        '<span class="abq-wt-wert">' + (schule && !n ? abL('BS', 'Sch') : n ? kurz(n) : '–') + '</span>' +
+                        ' title="' + esc(sagt) + '" style="--h:' + (schule && !n ? 1 : (n / max)).toFixed(3) + '">' +
                         '<span class="abq-wt-saeule"><i></i></span>' +
-                        '<span class="abq-wt-tag">' + esc(kuerzel) + '</span></span>';
+                        '<span class="abq-wt-tag" translate="no">' + esc(dayLabel(d).slice(0, 2)) + '</span></span>';
                 });
             }
             return '<div class="abq-wbild">' +
-                (zahlen ? '<dl class="abq-wbild-zahlen">' + zahlen + '</dl>' : '') +
                 (saeulen ? '<div class="abq-wbild-tage" role="img" aria-label="' + esc(abL('Stunden je Tag: ', 'Hours per day: ') + vorlesen.join(', ')) + '">' + saeulen + '</div>' : '') +
+                (summe ? '<p class="abq-wbild-summe"><b>' + esc(summe) + '</b><span>' + abL('gesamt', 'in total') + '</span></p>' : '') +
                 '</div>';
         }
 
@@ -3109,7 +2737,10 @@
             var stL = standLabel(st, b);
             var name = (az && az.name) || abL('Azubi ohne Namen', 'Apprentice, no name');
             // b.jahr ist das AUSBILDUNGSjahr, nicht das Kalenderjahr.
-            var wer = esc(name) + (b.jahr ? '<span>' + abL(b.jahr + '. Lehrjahr', 'Year ' + b.jahr) + '</span>' : '');
+            var abteilung = String((b.inhalt || {}).department || '').trim();
+            var wer = '<b>' + esc(name) + '</b>' +
+                (b.jahr ? '<span>' + abL(b.jahr + '. Lehrjahr', 'Year ' + b.jahr) + '</span>' : '') +
+                (abteilung ? '<span>' + esc(abteilung) + '</span>' : '');
             var nav = gesamt > 1
                 ? '<div class="abq-dnav">' +
                   '<button type="button" class="abq-pfeil" data-q="prev"' + (pos <= 0 ? ' disabled' : '') +
@@ -3123,14 +2754,16 @@
                 '<button type="button" class="abq-zurueck" data-q="liste">' + PFEIL_L +
                 '<span>' + abL('Liste', 'List') + '</span></button>' +
                 '<div class="abq-dkopf-text">' +
-                '<p class="abq-d-wer">' + wer + '</p>' +
                 '<h2 class="abq-d-t" id="abqDT">' + abL('KW ', 'Week ') + b.kw +
                 '<span>' + esc(fmtRange(b.datum_von, b.datum_bis)) + '</span></h2>' +
+                '<p class="abq-d-wer">' + wer + '</p>' +
                 '</div>' +
-                '<span class="ab-wk-state ' + stL[0] + '">' + stL[1] + '</span>' +
+                wochenBild(b) +
+                // „Offen“ steht hier nicht als Etikett: dass die Woche wartet,
+                // sagen Liste und Knoepfe schon. Nur die Abweichung bekommt eins.
+                (st === 'open' ? '' : '<span class="ab-wk-state ' + stL[0] + '">' + stL[1] + '</span>') +
                 nav +
                 '</header>' +
-                wochenBild(b) +
                 '<div class="ab-wk-body abq-dbody">' +
                 (st === 'approved' ? stempelHTML(f && f.erstellt_at, f && f.ausbilder_name) : '') +
                 weekBodyHTML(zeileZuWoche(b)) +
@@ -3276,78 +2909,113 @@
             return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (t < 10 ? '0' : '') + t;
         }
 
-        function wochenStreifen(berichte, ai) {
-            var mitDatum = berichte.filter(function (b) { return b.datum_von; });
-            if (mitDatum.length < 2) return '';
-
-            // Zuordnung Montag → Bericht. Zwei Berichte in derselben Woche sind
-            // moeglich (Split), der staerkere Befund gewinnt. Die Farbe kommt
-            // aus standVon() — derselben Quelle wie Liste und Detail. Eine
-            // ueberarbeitete Woche liegt wieder beim Ausbilder, sie ist also
-            // "offen", nicht gelb wie eine, die noch beim Azubi liegt.
-            var rang = { arbeit: 0, ihk: 1, approved: 2, open: 3, rejected: 4, geaendert: 5 };
-            var proWoche = {}, bidProWoche = {};
-            var min = null, max = null;
-            mitDatum.forEach(function (b) {
-                var mo = montagVon(b.datum_von);
-                if (!mo) return;
-                if (!min || mo < min) min = mo;
-                if (!max || mo > max) max = mo;
+        // Eine Woche je Montag, an EINER Stelle: Faeden (Buehne) und Streifen
+        // (Reiter Azubis) lesen beide diese Karte. Zwei Berichte in derselben
+        // Woche sind moeglich (Split): `ids` behaelt BEIDE, gezeigt wird der
+        // Stand, der den Ausbilder am meisten angeht. Bis v10.2.5 gewann eine
+        // Rueckgabe gegen einen offenen Bericht, und der verschwand im Bild.
+        var WOCHEN_RANG = ['ihk', 'approved', 'arbeit', 'rejected', 'open', 'nachgebessert', 'geaendert'];
+        function wochenKarte(berichte) {
+            var wochen = {}, erste = null;
+            berichte.forEach(function (b) {
                 var st = standVon(b);
-                if (st === 'nachgebessert') st = 'open';
-                var k = isoDatum(mo);
-                if (!proWoche[k] || (rang[st] || 0) > (rang[proWoche[k]] || 0)) { proWoche[k] = st; bidProWoche[k] = b.id; }
+                montageVon(b).forEach(function (k) {
+                    var w = wochen[k];
+                    if (!erste || k < erste) erste = k;
+                    if (!w) { wochen[k] = { st: st, b: b, ids: [b.id] }; return; }
+                    w.ids.push(b.id);
+                    if (WOCHEN_RANG.indexOf(st) > WOCHEN_RANG.indexOf(w.st)) { w.st = st; w.b = b; }
+                });
             });
-            if (!min || !max) return '';
-            var bisher = montagVon(isoDatum(new Date()));
-            bisher.setDate(bisher.getDate() - 7);
-            if (bisher > max) max = bisher;
+            return { wochen: wochen, erste: erste };
+        }
 
-            var zellen = '', marken = '', spalten = 0, letzterMonat = -1, luecken = 0;
-            var gesamt = Math.round((max - min) / 6048e5) + 1;
-            var abstand = Math.max(3, Math.ceil(gesamt / 16)), letzteMarke = -Infinity;
-            for (var d = new Date(min); d <= max; d.setDate(d.getDate() + 7)) {
-                spalten++;
-                var k = isoDatum(d), st = proWoche[k];
-                if (!st) luecken++;
-                var titel = d.toLocaleDateString(abLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
-                // Eine Zelle mit Woche fuehrt direkt zu ihr — der Streifen ist
-                // sonst nur ein Bild, und man sucht die rote Woche danach in
-                // einer Liste von fuenfzig.
-                zellen += '<span class="abk-wz' + (st ? ' is-' + st : ' is-luecke') + '"' +
-                    (st ? ' data-wz="' + esc(bidProWoche[k]) + '" data-ai="' + esc(ai) + '"' : '') +
-                    ' title="' + esc(titel) + '"></span>';
-                // Monatswechsel bekommt eine Marke — in derselben Spalte.
-                // Bei schmalen Zellen nicht jeden Monat beschriften — sonst
-                // laufen "Sep Okt Nov" ineinander. Abstand waechst mit der
-                // Wochenzahl (62 Wochen → mind. 4 Spalten, 180 → 12).
-                var neuerMonat = d.getMonth() !== letzterMonat;
-                letzterMonat = d.getMonth();
-                if (neuerMonat && spalten - letzteMarke >= abstand) {
-                    letzteMarke = spalten;
-                    marken += '<span class="abk-wz-m' + (gesamt - spalten < 2 ? ' is-ende' : '') + '">' +
-                        esc(d.toLocaleDateString(abLocale(), { month: 'short' })) + '</span>';
-                } else {
-                    marken += '<span class="abk-wz-m"></span>';
-                }
+        // Alle Montage, die ein Bericht abdeckt. Ein Nachweis ueber zwei Wochen
+        // zaehlte bis v10.2.5 nur fuer seine erste: die zweite galt als fehlend,
+        // und die Glocke mahnte sie an. Deckel ein Jahr, damit ein Tippfehler im
+        // Enddatum nicht jede Luecke zudeckt.
+        function montageVon(b) {
+            var mo = b.datum_von && montagVon(b.datum_von);
+            if (!mo) return [];
+            var tage = [isoDatum(mo)], bis = b.datum_bis || '';
+            for (var i = 0; i < 52; i++) {
+                mo.setDate(mo.getDate() + 7);
+                if (isoDatum(mo) > bis) return tage;
+                tage.push(isoDatum(mo));
             }
-            if (spalten < 3) return '';
+            return [tage[0]];
+        }
 
-            var fuss = luecken
-                ? '<span class="abk-wz-luecke">' + luecken + ' ' +
-                  abL(luecken === 1 ? 'Woche ohne Eintrag' : 'Wochen ohne Eintrag',
-                      luecken === 1 ? 'week with no entry' : 'weeks with no entry') + '</span>'
-                : '<span>' + abL('Keine Lücke in diesem Zeitraum', 'No gap in this period') + '</span>';
+        // Kalenderwoche nach ISO 8601: das Jahr gehoert dem Donnerstag.
+        function kwVon(montag) {
+            var d = new Date(montag + 'T12:00:00');
+            d.setDate(d.getDate() + 3);
+            var eins = montagVon(d.getFullYear() + '-01-04');
+            return { kw: 1 + Math.round(((d - eins) / 864e5 - 3) / 7), jahr: d.getFullYear() };
+        }
 
-            return '<div class="abk-wz-wrap">' +
-                '<div class="abk-wz-kopf">' +
-                '<span>' + abL('Wochen im Verlauf', 'Weeks over time') + '</span>' + fuss + '</div>' +
-                '<div class="abk-wz-scroll">' +
-                '<div class="abk-wz-grid' + (spalten > 80 ? ' is-dicht' : '') + '" style="--wz-n:' + spalten + '" role="img" aria-label="' +
-                esc(abL(spalten + ' Wochen von ', spalten + ' weeks from ') + fmtDate(isoDatum(min)) +
-                    abL(' bis ', ' to ') + fmtDate(isoDatum(max))) + '">' + zellen + '</div>' +
-                '<div class="abk-wz-achse' + (spalten > 80 ? ' is-dicht' : '') + '" style="--wz-n:' + spalten + '" aria-hidden="true">' + marken + '</div>' +
-                '</div></div>';
+        // Gemeinsame Wochenachse ueber alle Azubis. Getrennte Achsen je Azubi
+        // (bis v10.2.5) machten die Reihen unvergleichbar: dieselbe Stelle lag
+        // bei jedem in einer anderen Woche. `deckel` begrenzt die Wochenzahl
+        // (Buehne), `mitHeute` nimmt die laufende Woche dazu.
+        function wochenRahmen(azubis, deckel, mitHeute) {
+            var min = null, max = montagVon(isoDatum(new Date()));
+            if (!mitHeute) max.setDate(max.getDate() - 7);
+            azubis.forEach(function (a) {
+                a.berichte.forEach(function (b) {
+                    var tage = montageVon(b);
+                    if (!tage.length) return;
+                    var von = montagVon(tage[0]), bis = montagVon(tage[tage.length - 1]);
+                    if (!min || von < min) min = von;
+                    if (bis > max) max = bis;
+                });
+            });
+            var vor = function (n) { var d = new Date(max); d.setDate(d.getDate() - 7 * n); return d; };
+            if (!min || min > vor(11)) min = vor(11);
+            var gekuerzt = !!deckel && min < vor(deckel - 1);
+            if (gekuerzt) min = vor(deckel - 1);
+            var tage = [];
+            for (var d = new Date(min); d <= max; d.setDate(d.getDate() + 7)) tage.push(isoDatum(d));
+            return { tage: tage, jetzt: isoDatum(montagVon(isoDatum(new Date()))), gekuerzt: gekuerzt };
+        }
+
+        // Monatsmarken zur Achse. Abstand waechst mit der Wochenzahl, sonst
+        // laufen "Sep Okt Nov" ineinander.
+        function achseHTML(rahmen, dichte, randFrei) {
+            var n = rahmen.tage.length, abstand = Math.max(3, Math.ceil(n / dichte));
+            var monat = -1, letzte = -Infinity, out = '';
+            rahmen.tage.forEach(function (iso, i) {
+                var d = new Date(iso + 'T12:00:00');
+                var neu = d.getMonth() !== monat;
+                monat = d.getMonth();
+                if (!neu || i - letzte < abstand || n - i < (randFrei ? abstand : 2)) return;
+                letzte = i;
+                out += '<span style="left:' + (i / n * 100).toFixed(2) + '%">' +
+                    esc(d.toLocaleDateString(abLocale(), { month: 'short' }).replace('.', '')) + '</span>';
+            });
+            return out;
+        }
+
+        // Vor der ersten Woche eines Azubis steht NICHTS (kein Fehlen): wann die
+        // Ausbildung begann, steht nirgends. Die Luecken danach sind gemessen.
+        function wochenStreifen(berichte, ai, rahmen) {
+            var k = wochenKarte(berichte);
+            if (!k.erste) return '';
+            var luecken = 0;
+            var zellen = rahmen.tage.map(function (iso) {
+                var w = k.wochen[iso];
+                var datum = fmtDate(iso);
+                if (w) {
+                    return '<span class="abk-wz is-' + (w.st === 'nachgebessert' ? 'open' : w.st) + '" data-wz="' + esc(w.b.id) + '" data-ai="' + esc(ai) + '"' +
+                        ' title="' + esc(abL('KW ', 'Week ') + w.b.kw + ', ' + standLabel(w.st, w.b)[1]) + '"></span>';
+                }
+                if (iso < k.erste || iso >= rahmen.jetzt) return '<span class="abk-wz is-vor"></span>';
+                luecken++;
+                return '<span class="abk-wz is-luecke" title="' + esc(abL('Woche vom ' + datum + ' fehlt', 'Week of ' + datum + ' is missing')) + '"></span>';
+            }).join('');
+            return '<div class="abk-wz-grid' + (rahmen.tage.length > 80 ? ' is-dicht' : '') + '" style="--wz-n:' + rahmen.tage.length + '" role="img" aria-label="' +
+                esc(abL('Wochen seit ' + fmtDate(k.erste) + ', ' + luecken + ' ohne Eintrag', 'Weeks since ' + fmtDate(k.erste) + ', ' + luecken + ' with no entry')) +
+                '">' + zellen + '</div>';
         }
 
         // Die Azubi-Sicht: WER steht wie da. Gepruefte wird hier nicht mehr —
@@ -3355,14 +3023,13 @@
         // die dieselbe Woche abzeichnen koennen, driften (zwei Regler auf einen
         // Zustand); die Knoepfe hier fuehren deshalb dorthin, gefiltert auf
         // diesen Azubi.
-        function azubiKarte(az, ai) {
+        function azubiKarte(az, ai, rahmen) {
             var z = zahlenFuer(az.berichte);
             var name = az.name || abL('Azubi ohne Namen', 'Apprentice, no name');
 
             var meta = [];
             if (z.lehrjahr) meta.push(abL(z.lehrjahr + '. Lehrjahr', 'Year ' + z.lehrjahr));
-            if (z.zuletzt) meta.push(abL('zuletzt ', 'last ') + fmtDate(z.zuletzt));
-            if (z.inArbeit) meta.push(z.inArbeit + abL(' in Arbeit', ' in progress'));
+            if (z.abgezeichnet) meta.push(abL(z.abgezeichnet + ' abgezeichnet', z.abgezeichnet + ' signed off'));
 
             // Drei Zustaende, nicht zwei: "nichts offen" hiess bis v7.7.0 auch
             // der Azubi, der noch nie eine Woche eingereicht hat — das las sich
@@ -3372,23 +3039,23 @@
                 : z.offen ? [' is-offen', abL(z.offen + ' offen', z.offen + ' open')]
                 : [' is-ok', abL('nichts offen', 'nothing open')];
 
-            var koerper;
+            var mitte, aktion = '';
             if (leer) {
-                koerper = '<p class="abk-leer">' + abL(
-                    'Noch keine Woche eingereicht. Sobald ' + esc(name) + ' im Berichtsheft eine Woche abschließt, erscheint sie im Reiter „Prüfen“.',
-                    'No week submitted yet. As soon as ' + esc(name) + ' completes a week in the report book, it shows up under “Review”.') + '</p>';
+                mitte = '<p class="abk-leer">' + abL(
+                    'Sobald ' + esc(name) + ' im Berichtsheft eine Woche abschließt, erscheint sie im Reiter „Prüfen“.',
+                    'As soon as ' + esc(name) + ' completes a week in the report book, it shows up under “Review”.') + '</p>';
             } else {
                 var nAlle = az.berichte.length;
-                koerper = anteilsBalken(z) + wochenStreifen(az.berichte, ai) +
-                    '<div class="abk-az-aktion">' +
+                mitte = wochenStreifen(az.berichte, ai, rahmen);
+                aktion = '<div class="abk-az-aktion">' +
                     (z.offen
-                        ? '<button type="button" class="ab-btn abk-cta" data-q="az-offen" data-ai="' + esc(ai) + '">' +
-                          abL(z.offen === 1 ? '1 offene Woche prüfen' : z.offen + ' offene Wochen prüfen',
-                              z.offen === 1 ? 'Review 1 open week' : 'Review ' + z.offen + ' open weeks') + '</button>'
+                        ? '<button type="button" class="ab-btn abk-az-los" data-q="az-offen" data-ai="' + esc(ai) + '">' +
+                          abL(z.offen === 1 ? '1 Woche prüfen' : z.offen + ' Wochen prüfen',
+                              z.offen === 1 ? 'Review 1 week' : 'Review ' + z.offen + ' weeks') + '</button>'
                         : '') +
                     '<button type="button" class="abk-textknopf" data-q="az-alle" data-ai="' + esc(ai) + '">' +
-                    abL(nAlle === 1 ? '1 Woche ansehen' : 'Alle ' + nAlle + ' Wochen ansehen',
-                        nAlle === 1 ? 'View 1 week' : 'View all ' + nAlle + ' weeks') + '</button>' +
+                    abL(nAlle === 1 ? '1 Woche ansehen' : 'Alle ' + nAlle + ' Wochen',
+                        nAlle === 1 ? 'View 1 week' : 'All ' + nAlle + ' weeks') + '</button>' +
                     // Gesamt-PDF fuer die Zulassung (Assets/js/ausbilder-pdf.js).
                     // Nur, wenn es eingereichte Wochen gibt — ein PDF aus Entwuerfen
                     // waere kein Nachweis.
@@ -3399,8 +3066,6 @@
                     '</div>';
             }
 
-            koerper += erinnerungsZeile(az, ai, leer);
-
             return '<section class="abk-azubi">' +
                 '<header class="abk-azubi-head">' +
                 '<span class="abk-avatar" aria-hidden="true">' + esc(monogramm(name)) + '</span>' +
@@ -3409,7 +3074,10 @@
                 (meta.length ? '<p class="abk-azubi-meta">' + meta.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</p>' : '') +
                 '</div>' +
                 '<span class="abk-azubi-stand' + stand[0] + '">' + stand[1] + '</span>' +
-                '</header>' + koerper + '</section>';
+                '</header>' +
+                '<div class="abk-azubi-mitte">' + mitte + erinnerungsZeile(az, ai, leer) + '</div>' +
+                (aktion ? '<div class="abk-azubi-fuss">' + aktion + '</div>' : '') +
+                '</section>';
         }
 
         // ── Erinnern an fehlende Wochen ──────────────────────────────────
@@ -3422,7 +3090,7 @@
 
         function fehlendFuer(az) {
             if (typeof BHB2B === 'undefined' || !BHB2B.fehlendeWochen) return { wochen: [], gesamt: 0 };
-            return BHB2B.fehlendeWochen(az.berichte.map(function (b) { return b.datum_von; }));
+            return BHB2B.fehlendeWochen([].concat.apply([], az.berichte.map(montageVon)));
         }
 
         function erinnerungsZeile(az, ai, leer) {
@@ -3435,7 +3103,7 @@
             else if (f.gesamt) {
                 info = '<strong>' + abL(f.gesamt === 1 ? '1 Woche fehlt' : f.gesamt + ' Wochen fehlen',
                     f.gesamt === 1 ? '1 week missing' : f.gesamt + ' weeks missing') + '</strong>' +
-                    ' · ' + abL('älteste vom ', 'oldest from ') + esc(fmtDate(f.wochen[0]));
+                    ' · ' + abL('älteste vom ', 'oldest from ') + esc(fmtDate(f.aelteste || f.wochen[0]));
             } else info = abL('Keine Woche fehlt', 'No week missing');
 
             var stand = '';
@@ -3486,7 +3154,7 @@
                     toast(abL('Erinnerung konnte nicht gesendet werden.', 'Reminder could not be sent.'), true);
                 }
             }
-            renderAnsicht();
+            renderKonto();
         }
 
         // ── Alle Wochen eines Azubis als PDF (Zulassung) ───────────────
@@ -3530,7 +3198,7 @@
         function relativTag(iso) {
             var d = new Date(iso);
             if (isNaN(d)) return '';
-            var tage = Math.floor((Date.now() - d.getTime()) / 864e5);
+            var tage = tageSeit(isoDatum(d));
             if (tage <= 0) return abL('heute', 'today');
             if (tage === 1) return abL('gestern', 'yesterday');
             if (tage < 30) return abL('vor ' + tage + ' Tagen', tage + ' days ago');
@@ -3652,6 +3320,7 @@
         window.abkTeamPanel = function (fehler) {
             ansicht = 'team';
             teamFehler = fehler || '';
+            wocheOffen(false);   // sonst bleibt schmal die Reiterleiste weg
             renderKonto();
         };
 
@@ -3711,17 +3380,15 @@
             if (typeof mwlEvent === 'function') { try { mwlEvent('firmenpass', Object.assign({ schritt: schritt }, extra || {})); } catch (e) {} }
         }
 
-        // Rote Leiste ueber den Reitern, solange ein Austritt unentschieden ist
+        // Eine ruhige Zeile, solange ein Austritt unentschieden ist. Im Reiter
+        // „Pässe“ steht der Fall ohnehin selbst, dort waere sie doppelt.
         function lizenzHinweisBlock() {
             var v = lizenzenVerlassen();
-            if (!v.length) return '';
-            return '<div class="abk-meld is-alarm" id="abpHinweis"><div class="abk-meld-kopf">' +
-                '<span class="abk-meld-t">' + (v.length === 1
-                    ? abL(esc(v[0].azubi_name || 'Ein Azubi') + ' hat Ihren Betrieb verlassen', esc(v[0].azubi_name || 'An apprentice') + ' has left your company')
-                    : abL(v.length + ' Azubis mit Pass haben Ihren Betrieb verlassen', v.length + ' apprentices with a pass have left your company')) + '</span>' +
-                '<span class="abk-meld-s">' + abL('Entscheiden Sie, ob der Pass bleibt oder an einen anderen Azubi geht.', 'Decide whether the pass stays or goes to another apprentice.') + '</span>' +
-                '<button type="button" class="abk-meld-alle" data-ansicht="paesse">' + abL('Zu den Pässen', 'Go to passes') + '</button>' +
-                '</div></div>';
+            if (!v.length || ansicht === 'paesse') return '';
+            return '<p class="abh-zeile is-alarm" id="abpHinweis"><span class="abh-text"><b>' + (v.length === 1
+                    ? abL(esc(v[0].azubi_name || 'Ein Azubi') + ' hat Ihren Betrieb verlassen.', esc(v[0].azubi_name || 'An apprentice') + ' has left your company.')
+                    : abL(v.length + ' Azubis mit Pass haben Ihren Betrieb verlassen.', v.length + ' apprentices with a pass have left your company.')) + '</b> ' +
+                '<button type="button" class="abk-textknopf" data-ansicht="paesse">' + abL('Pass entscheiden', 'Decide on the pass') + '</button></span></p>';
         }
 
         function lizenzZeile(l) {
@@ -3954,7 +3621,16 @@
             // "30", "KW 30", "week 30" meinen die Kalenderwoche, nicht jeden
             // Text, in dem eine 30 vorkommt.
             var nr = q.split('kw').join('').split('week').join('').trim();
-            if (nr !== '' && String(Number(nr)) === nr) return Number(e.b.kw) === Number(nr);
+            var zahl = function (x) { return x !== '' && String(Number(x)) === x; };
+            if (zahl(nr)) return Number(e.b.kw) === Number(nr);
+            // „KW 50/2026“: bei zwei Lehrjahren gibt es jede KW mehrfach.
+            var teile = nr.split('/');
+            if (teile.length === 2 && zahl(teile[0]) && zahl(teile[1])) {
+                return montageVon(e.b).some(function (tag) {
+                    var k = kwVon(tag);
+                    return k.kw === Number(teile[0]) && k.jahr === Number(teile[1]);
+                });
+            }
             return String(e.a.name || '').toLowerCase().indexOf(q) !== -1 || suchText(e.b).indexOf(q) !== -1;
         }
 
@@ -3970,7 +3646,14 @@
                 if (dx === dy) return 0;
                 return (dx < dy ? -1 : 1) * richtung;
             });
-            return liste;
+            // Danach je Azubi zusammen, in der Reihenfolge ihrer dringendsten
+            // Woche. Rein nach Datum sprang der Stapel bei jeder Woche zwischen
+            // den Azubis hin und her; man prueft aber EIN Heft am Stueck.
+            var platz = {}, n = 0;
+            liste.forEach(function (e) { if (platz[e.ai] === undefined) platz[e.ai] = n++; });
+            return liste.map(function (e, i) { return [e, i]; }).sort(function (x, y) {
+                return (platz[x[0].ai] - platz[y[0].ai]) || (x[1] - y[1]);
+            }).map(function (p) { return p[0]; });
         }
 
         // Sammel-Abzeichnen nur fuer die unauffaellige Woche. Eine geaenderte
@@ -3980,18 +3663,32 @@
         function sammelFaehig(b) { return standVon(b) === 'open'; }
 
         function tageSeit(iso) {
-            if (!iso) return null;
-            var t = new Date(iso + 'T12:00:00').getTime();
-            if (isNaN(t)) return null;
-            return Math.max(0, Math.floor((Date.now() - t) / 864e5));
+            // Kalendertage: 24-Stunden-Bloecke zaehlten vormittags und ueber die
+            // Zeitumstellung einen Tag zu wenig. Negativ = endet erst noch.
+            var d = iso ? new Date(String(iso).slice(0, 10) + 'T12:00:00') : null;
+            if (!d || isNaN(d)) return null;
+            var heute = new Date();
+            heute.setHours(12, 0, 0, 0);
+            return Math.round((heute - d) / 864e5);
         }
 
         function alterText(t) {
             if (t === null) return '';
+            if (t < 0) return abL(t === -1 ? 'bis morgen' : 'noch ' + -t + ' Tage', t === -1 ? 'until tomorrow' : -t + ' days left');
             if (t < 1) return abL('seit heute', 'today');
             if (t < 14) return abL(t === 1 ? 'seit 1 Tag' : 'seit ' + t + ' Tagen', t === 1 ? '1 day' : t + ' days');
             var w = Math.floor(t / 7);
             return abL('seit ' + w + ' Wochen', w + ' weeks');
+        }
+
+        // Kurzer Zeitraum fuer die Liste: der Name steht im Gruppenkopf, das
+        // Jahr in der Woche rechts.
+        function kurzSpanne(von, bis) {
+            var a = new Date(von + 'T12:00:00'), z = new Date(bis + 'T12:00:00');
+            if (isNaN(a) || isNaN(z)) return '';
+            var tm = function (d) { return d.toLocaleDateString(abLocale(), { day: 'numeric', month: 'short' }).replace(/\.$/, ''); };
+            if (a.getMonth() !== z.getMonth()) return tm(a) + ' – ' + tm(z);
+            return document.documentElement.lang === 'en' ? a.getDate() + '–' + tm(z) : a.getDate() + '.–' + tm(z);
         }
 
         function zeileHTML(e) {
@@ -4010,15 +3707,21 @@
                     ? '<label class="abq-check"><input type="checkbox" data-sel="' + bid + '"' + (auswahl[b.id] ? ' checked' : '') +
                       ' aria-label="' + esc(abL('KW ' + b.kw + ' von ' + name + ' auswählen', 'Select week ' + b.kw + ' of ' + name)) + '"></label>'
                     : '<span class="abq-check" aria-hidden="true"></span>') +
-                '<button type="button" class="abq-open" data-open="' + bid + '"' + (an ? ' aria-current="true"' : '') + '>' +
-                '<span class="abk-avatar" aria-hidden="true">' + esc(monogramm(name)) + '</span>' +
-                '<span class="abq-main">' +
-                '<span class="abq-t">' + abL('KW ', 'Week ') + b.kw + '<span class="abq-wer">' + esc(name) + '</span></span>' +
-                '<span class="abq-s">' + esc(fmtRange(b.datum_von, b.datum_bis)) + '</span>' +
-                '</span>' +
+                '<button type="button" class="abq-open" data-open="' + bid + '"' + (an ? ' aria-current="true"' : '') +
+                ' aria-label="' + esc(name + ', ' + abL('KW ', 'week ') + b.kw + ', ' + stL[1]) + '">' +
+                '<span class="abq-t">' + abL('KW ', 'Week ') + b.kw + '</span>' +
+                '<span class="abq-s">' + esc(kurzSpanne(b.datum_von, b.datum_bis)) + '</span>' +
                 '<span class="abq-side">' + pille +
-                (t !== null ? '<span class="abq-alter' + (t > 35 ? ' is-spaet' : '') + '">' + esc(alterText(t)) + '</span>' : '') +
+                (t !== null && st === 'open' ? '<span class="abq-alter' + (t > FRIST_TAGE ? ' is-spaet' : '') + '">' + esc(alterText(t)) + '</span>' : '') +
                 '</span></button></div>';
+        }
+
+        function gruppenKopfHTML(e, anzahl) {
+            var name = e.a.name || abL('Azubi ohne Namen', 'Apprentice, no name');
+            return '<div class="abq-gruppe">' +
+                '<span class="abk-avatar" aria-hidden="true">' + esc(monogramm(name)) + '</span>' +
+                '<span class="abq-wer">' + esc(name) + '</span>' +
+                '<span class="abq-gruppe-n">' + abL(anzahl === 1 ? '1 Woche' : anzahl + ' Wochen', anzahl === 1 ? '1 week' : anzahl + ' weeks') + '</span></div>';
         }
 
         var LUPE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
@@ -4070,9 +3773,13 @@
                     '<button type="button" class="abk-textknopf" data-q="suche-weg">' + abL('Suche leeren', 'Clear search') + '</button></div>';
             }
             if (filter.status === 'offen') {
+                // Dass nichts wartet, sagt schon der Satz auf der Buehne — ausser
+                // es ist auf EINEN Azubi gefiltert, dann gilt er nur fuer ihn.
+                var nur = filter.azubi !== '' && kontoDaten.azubis[+filter.azubi];
                 return '<div class="abq-leer is-fertig">' +
-                    '<span class="abq-leer-mark" aria-hidden="true">' + HAKEN + '</span>' +
-                    '<p class="abq-leer-t">' + abL('Nichts wartet auf Sie', 'Nothing is waiting for you') + '</p>' +
+                    '<p class="abq-leer-t">' + (nur
+                        ? abL('Bei ' + esc(nur.name || 'diesem Azubi') + ' wartet nichts auf Sie', 'Nothing from ' + esc(nur.name || 'this apprentice') + ' is waiting for you')
+                        : abL('Ihr Stapel ist leer', 'Your stack is empty')) + '</p>' +
                     '<p class="abq-leer-s">' + abL(
                         'Neue Wochen erscheinen hier, sobald Ihre Azubis sie im Berichtsheft abschließen.',
                         'New weeks show up here as soon as your apprentices complete them in the report book.') + '</p>' +
@@ -4086,35 +3793,60 @@
             var box = $('abqListe');
             if (!box) return;
             var liste = sichtbar();
+            // Die Auswahl gilt nur fuer Wochen, die man gerade SIEHT. Bis v10.2.5
+            // blieb sie beim Filterwechsel stehen: Anna markiert, auf Jonas
+            // gefiltert, „bestätigen“ — und Annas Wochen gingen ungesehen mit.
+            var da = {};
+            liste.forEach(function (e) { da[e.b.id] = true; });
+            Object.keys(auswahl).forEach(function (id) { if (!da[id]) delete auswahl[id]; });
+
             var split = $('abqSplit');
             split.classList.toggle('is-leer', !liste.length);
             if (!liste.length) {
                 aktivId = null;
-                mobilDetail = false;
-                split.classList.remove('is-detail');
+                wocheOffen(false);
                 box.innerHTML = leerHTML();
                 $('abqRechts').innerHTML = '';
                 renderSammel();
+                fadenZeig();
                 return;
             }
             if (!liste.some(function (e) { return String(e.b.id) === String(aktivId); })) aktivId = liste[0].b.id;
 
             var faehig = liste.filter(function (e) { return sammelFaehig(e.b); });
             var gewaehlt = faehig.filter(function (e) { return auswahl[e.b.id]; }).length;
-            box.innerHTML = '<div class="abq-lkopf">' +
-                (faehig.length
-                    ? '<label class="abq-check"><input type="checkbox" data-sel-alle' + (gewaehlt && gewaehlt === faehig.length ? ' checked' : '') +
-                      ' aria-label="' + abL('Alle unauffälligen Wochen auswählen', 'Select all unremarkable weeks') + '"></label>'
-                    : '<span class="abq-check" aria-hidden="true"></span>') +
-                '<span>' + abL(liste.length === 1 ? '1 Woche' : liste.length + ' Wochen', liste.length === 1 ? '1 week' : liste.length + ' weeks') + '</span>' +
-                (filter.status === 'offen' ? '<span class="abq-lkopf-r">' + abL('älteste zuerst', 'oldest first') + '</span>' : '') +
-                '</div>' +
-                '<div class="abq-zeilen">' + liste.map(zeileHTML).join('') + '</div>';
+            var jeAzubi = {};
+            liste.forEach(function (e) { jeAzubi[e.ai] = (jeAzubi[e.ai] || 0) + 1; });
+            var zeilen = '', vorher = null;
+            liste.forEach(function (e) {
+                if (e.ai !== vorher) { zeilen += gruppenKopfHTML(e, jeAzubi[e.ai]); vorher = e.ai; }
+                zeilen += zeileHTML(e);
+            });
+            box.innerHTML = (faehig.length > 1
+                    ? '<div class="abq-lkopf"><label class="abq-alle"><input type="checkbox" data-sel-alle' + (gewaehlt && gewaehlt === faehig.length ? ' checked' : '') +
+                      '><span>' + abL('Alle auswählen', 'Select all') + '</span></label>' +
+                      (filter.status === 'offen' ? '<span class="abq-lkopf-r">' + abL('älteste zuerst', 'oldest first') + '</span>' : '') + '</div>'
+                    : '') +
+                '<div class="abq-zeilen">' + zeilen + '</div>';
             var alleBox = box.querySelector('[data-sel-alle]');
             if (alleBox) alleBox.indeterminate = gewaehlt > 0 && gewaehlt < faehig.length;
 
             renderDetail(liste);
             renderSammel();
+            fadenZeig();
+        }
+
+        // Schmal steht die Woche ANSTELLE der Liste. Am <body>, weil dann auch
+        // die Reiterleiste unten weicht: dort liegen die Entscheidungs-Knoepfe.
+        function wocheOffen(auf) {
+            var war = mobilDetail;
+            mobilDetail = !!auf;
+            document.body.classList.toggle('ist-woche', mobilDetail);
+            var sp = $('abqSplit');
+            if (sp) sp.classList.toggle('is-detail', mobilDetail);
+            // Solange die Woche offen war, hatte die Buehne keine Breite: nach einer
+            // Freigabe hing das Licht noch am weggeworfenen Element.
+            if (war && !mobilDetail) fadenMessen();
         }
 
         function renderDetail(liste) {
@@ -4170,26 +3902,68 @@
             ansicht = 'pruefen';
             filter = { status: status, azubi: ai === undefined || ai === null ? '' : String(ai), q: '' };
             aktivId = bid || null;
-            mobilDetail = !!bid && istMobil();
+            wocheOffen(!!bid && istMobil());
             renderKonto();
-            var s = $('abqSplit');
-            if (s) s.scrollIntoView({ block: 'start', behavior: 'smooth' });
+            // Nur scrollen, wenn der Stapel nicht schon im Bild ist: ein Klick auf die Faeden schob
+            // sie sonst 177 px nach oben weg, der zweite Klick ging ins Leere.
+            var s = $('abqSplit'), oben = s && s.getBoundingClientRect().top;
+            if (s && (oben < 0 || oben > window.innerHeight * 0.6)) s.scrollIntoView({ block: 'start', behavior: 'smooth' });
         }
 
+        // Die Reiter stehen in der Kopfleiste (schmal: als Leiste am unteren
+        // Rand, dasselbe Element). Zeichen nur dort, breit reicht das Wort.
+        var REITER_ZEICHEN = {
+            pruefen: '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+            azubis: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/>',
+            stand: '<path d="M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M4 20l1.5 1.5L8 19"/><path d="M12 6h8M12 13h8M12 20h8"/>',
+            team: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+            paesse: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M15 6v12M7 10h4M7 14h3"/>'
+        };
         function reiterHTML(g, n) {
-            function r(key, de, en, zahl) {
+            function r(key, de, en, zahl, kurzDe, kurzEn) {
                 var an = ansicht === key;
+                var wort = abL(de, en);
                 return '<button type="button" class="abk-reiter' + (an ? ' is-an' : '') + '" role="tab" id="abkR-' + key + '"' +
                     ' aria-selected="' + an + '" aria-controls="abkAnsicht" tabindex="' + (an ? '0' : '-1') + '" data-ansicht="' + key + '">' +
-                    abL(de, en) + (zahl ? '<span class="abk-reiter-n">' + zahl + '</span>' : '') + '</button>';
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + REITER_ZEICHEN[key] + '</svg>' +
+                    (kurzDe ? '<span class="nur-breit">' + wort + '</span><span class="nur-schmal">' + abL(kurzDe, kurzEn) + '</span>' : '<span>' + wort + '</span>') +
+                    (zahl ? '<span class="abk-reiter-n">' + zahl + '</span>' : '') + '</button>';
             }
             return '<div class="abk-reiterleiste" role="tablist" aria-label="' + abL('Bereiche', 'Sections') + '">' +
                 r('pruefen', 'Prüfen', 'Review', g.offen) +
                 r('azubis', 'Azubis', 'Apprentices', n) +
-                (standFrei ? r('stand', 'Ausbildungsstand', 'Training progress') : '') +
+                (standFrei ? r('stand', 'Ausbildungsstand', 'Training progress', 0, 'Stand', 'Progress') : '') +
                 r('team', 'Team', 'Team', kontoTeam.length) +
                 r('paesse', 'Pässe', 'Passes', lizenzenVerlassen().length) +
                 '</div>';
+        }
+
+        function renderKopf(g, n) {
+            var d = kontoDaten, slot = $('abKopfKonto');
+            if (!slot) return;
+            slot.hidden = false;
+            slot.innerHTML = '<div class="abk-firmenkopf">' + kuerzelKnopf(d) +
+                '<h1 class="abk-firma"><span>' + esc(d.betrieb || abL('Ihr Betrieb', 'Your company')) + '</span>' + siegelHTML(d) + '</h1></div>' +
+                reiterHTML(g, n) +
+                '<button type="button" class="abk-einladen" onclick="abkEinladen()" aria-label="' + abL('Azubi einladen', 'Invite apprentice') + '">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>' +
+                '<span>' + abL('Azubi einladen', 'Invite apprentice') + '</span></button>';
+        }
+
+        // Siegel NUR fuer nachgewiesene Betriebe — dieselbe Bedingung, unter der
+        // das Abzeichnen freigeschaltet ist. Wie geprueft wurde, steht im Reiter Team.
+        function siegelHTML(d) {
+            return d.nachgewiesen ? '<span class="abk-siegel" role="img" aria-label="' + abL('Verifiziert', 'Verified') +
+                '" title="' + abL('Verifizierter Ausbildungsbetrieb', 'Verified training company') + '">' + SIEGEL + '</span>' : '';
+        }
+
+        function ansichtWechseln(key) {
+            ansicht = key;
+            wocheOffen(false);
+            renderKonto();
+            var neu = $('abkR-' + key);
+            if (neu) neu.focus({ preventScroll: true });
+            if (window.scrollY > 0) window.scrollTo(0, 0);
         }
 
         function renderAnsicht() {
@@ -4201,15 +3975,15 @@
                 // Anfang ist in beiden Reitern derselbe: einladen.
                 box.innerHTML = '<section class="abk-start">' +
                     '<p class="abk-anl-schritt">' + abL('Schritt 2 von 2', 'Step 2 of 2') + '</p>' +
-                    '<h2 class="abk-start-t">' + abL('Noch keine Azubis verbunden', 'No apprentices connected yet') + '</h2>' +
+                    '<h2 class="abk-start-t">' + abL('Noch ist kein Azubi verbunden.', 'No apprentice is connected yet.') + '</h2>' +
                     '<p class="abk-start-s">' + abL(
                         'Erzeugen Sie einen Einladungscode und geben Sie ihn weiter. Im Berichtsheft wird er unter „Betrieb & IHK“ eingetragen, danach erscheinen die Wochen hier.',
                         'Create an invite code and pass it to your apprentice. They enter it in the report book under “Company & chamber”, after that their weeks show up here.') + '</p>' +
-                    '<button type="button" class="ab-btn abk-cta" onclick="abkEinladen()">' +
+                    '<button type="button" class="ab-btn ab-btn-primary abk-start-los" onclick="abkEinladen()">' +
                     '<span>' + abL('Einladungscode erzeugen', 'Create invite code') + '</span></button>' +
                     '</section>';
             } else if (ansicht === 'azubis') {
-                box.innerHTML = '<div class="abk-azubis">' + kontoDaten.azubis.map(azubiKarte).join('') + '</div>';
+                box.innerHTML = azubisHTML();
             } else if (ansicht === 'stand') {
                 box.innerHTML = '<div class="ab-plan" translate="no"></div>';
                 if (window.AusbilderRahmenplan) {
@@ -4218,7 +3992,7 @@
                     box.textContent = abL('Rahmenplan nicht geladen. Bitte neu laden.', 'Training plan unavailable. Please reload.');
                 }
             } else if (ansicht === 'team') {
-                box.innerHTML = teamPanelHTML(teamFehler);
+                box.innerHTML = firmaKarteHTML(kontoDaten) + teamPanelHTML(teamFehler);
                 teamFehler = '';
             } else if (ansicht === 'paesse') {
                 box.innerHTML = paessePanelHTML();
@@ -4228,56 +4002,245 @@
             }
         }
 
-        // Lagebild ueber den Reitern: drei Antworten nebeneinander statt vier
-        // Textkacheln + Warnband untereinander (Nutzer 20.11.2026: "viel zu viel
-        // auf einmal, nichts sofort ersichtlich"). Jede Spalte beantwortet EINE
-        // Frage: Was wartet? Wie dringend (§14)? Wie steht der Rest?
-        // Die Frist-Leiste ersetzt das Warnband: dieselbe Aussage, ablesbar.
-        // Ihr Nenner ist benannt (Tage bis heute), die Marke ist die Schwelle,
-        // ab der die Seite schon vorher gewarnt hat (35 Tage = 5 Wochen).
+        // Alle Azubis untereinander auf EINER Wochenachse. Der Balken oben ist
+        // zugleich die Legende fuer die Farben der Reihen.
+        function azubisHTML() {
+            var alle = [];
+            kontoDaten.azubis.forEach(function (a) { alle = alle.concat(a.berichte); });
+            var g = zahlenFuer(alle), rahmen = wochenRahmen(kontoDaten.azubis);
+            return (g.eingereicht
+                    ? '<div class="abz-kopf"><h2 class="abz-satz">' + abL(
+                        (g.abgezeichnet + g.ihk) + ' von ' + g.eingereicht + (g.eingereicht === 1 ? ' eingereichten Woche ist abgezeichnet.' : ' eingereichten Wochen sind abgezeichnet.'),
+                        (g.abgezeichnet + g.ihk) + ' of ' + g.eingereicht + (g.eingereicht === 1 ? ' submitted week is signed off.' : ' submitted weeks are signed off.')) + '</h2>' + anteilsBalken(g) + '</div>'
+                    : '') +
+                '<div class="abk-azubis">' +
+                (g.eingereicht || g.inArbeit ? '<div class="abz-achse" aria-hidden="true"><div>' + achseHTML(rahmen, 14) + '</div></div>' : '') +
+                kontoDaten.azubis.map(function (a, i) { return azubiKarte(a, i, rahmen); }).join('') + '</div>';
+        }
+
+        function firmaKarteHTML(d) {
+            return '<section class="abk-firmakarte">' +
+                '<h2 class="abk-firmakarte-t">' + esc(d.betrieb || abL('Ihr Betrieb', 'Your company')) + siegelHTML(d) + '</h2>' +
+                nachweisZeile(d) + '</section>';
+        }
+
+        // ── Buehne ueber dem Stapel ──────────────────────────────────────
+        // Ein Satz beantwortet „muss ich etwas tun?“, die Faeden daneben „bei
+        // wem, und wo?“. Ersetzt das dreiteilige Lagebild (v9.8.7): dort standen
+        // sieben gleich laute Kaesten vor der ersten Woche, und keine der Zahlen
+        // sagte, WELCHER Azubi gemeint ist.
+        // Je Azubi ein Faden auf gemeinsamer Wochenachse, gezeichnet vom Licht
+        // (Assets/js/ausbilder-licht.js). Name und Klartext stehen als HTML
+        // daneben: ohne Canvas bleibt die Auskunft vollstaendig.
         var FRIST_TAGE = 35;
-        function abkLage(g, alter, ueberfaellig, n) {
-            var offen = '<div class="abk-lage-feld abk-lage-offen">' +
-                '<p class="abk-lage-t">' + abL('Zu prüfen', 'To review') + '</p>' +
-                '<p class="abk-lage-zahl' + (g.offen ? (ueberfaellig ? ' is-warn' : '') : ' is-ruhig') + '">' + g.offen + '</p>' +
-                '<p class="abk-lage-s">' + (g.offen
-                    ? abL(g.offen === 1 ? 'Woche wartet auf Ihre Freigabe' : 'Wochen warten auf Ihre Freigabe',
-                          g.offen === 1 ? 'week waiting for your approval' : 'weeks waiting for your approval')
-                    : abL('Nichts wartet auf Sie', 'Nothing is waiting for you')) + '</p>' +
-                (g.offen && n ? '<button type="button" class="ab-btn ab-btn-primary abk-lage-los" data-q="kachel-offen">' +
-                    abL('Jetzt prüfen', 'Review now') + '</button>' : '') +
-                '</div>';
+        var FADEN_MAX = 4, FADEN_WOCHEN = 52;
+        var fadenAlle = false, fadenReihe = null, faden = null;
+        var FADEN_LICHT = { approved: 'fertig', ihk: 'ihk', geaendert: 'alarm', open: 'wartet', nachgebessert: 'wartet', rejected: 'azubi', arbeit: 'arbeit' };
 
-            var frist;
-            if (alter === null) {
-                frist = '<div class="abk-lage-feld">' +
-                    '<p class="abk-lage-t">' + abL('Prüffrist', 'Review deadline') + '</p>' +
-                    '<p class="abk-lage-wert is-ruhig">' + abL('Keine Woche offen', 'No week open') + '</p>' +
-                    '<p class="abk-lage-s">' + abL('§14 BBiG: Nachweise mindestens monatlich prüfen.', '§14 BBiG: review records at least monthly.') + '</p></div>';
-            } else {
-                var skala = Math.max(Math.ceil(alter * 1.15), FRIST_TAGE + 14);
-                var proz = function (t) { return (Math.min(t, skala) / skala * 100).toFixed(1) + '%'; };
-                frist = '<div class="abk-lage-feld">' +
-                    '<p class="abk-lage-t">' + abL('Prüffrist', 'Review deadline') + '</p>' +
-                    '<p class="abk-lage-wert' + (ueberfaellig ? ' is-warn' : '') + '">' + alter +
-                    '<small>' + abL(alter === 1 ? ' Tag' : ' Tage', alter === 1 ? ' day' : ' days') + '</small>' +
-                    (ueberfaellig ? '<span class="abk-lage-marke">' + abL('überfällig', 'overdue') + '</span>' : '') + '</p>' +
-                    '<div class="abk-frist' + (ueberfaellig ? ' is-warn' : '') + '" role="img" aria-label="' +
-                    esc(abL('Älteste offene Woche wartet seit ' + alter + ' Tagen, Grenze ' + FRIST_TAGE + ' Tage',
-                            'Oldest open week has waited ' + alter + ' days, limit ' + FRIST_TAGE + ' days')) + '">' +
-                    '<span class="abk-frist-fuell" style="width:' + proz(alter) + '"></span>' +
-                    '<span class="abk-frist-grenze" style="left:' + proz(FRIST_TAGE) + '"></span></div>' +
-                    '<p class="abk-lage-s">' + abL('älteste Woche vom ' + fmtDate(g.aeltesteOffen) + ', Grenze 5 Wochen (§14 BBiG: monatlich)',
-                                                   'oldest week from ' + fmtDate(g.aeltesteOffen) + ', limit 5 weeks (§14 BBiG: monthly)') + '</p></div>';
+        function fadenDaten() {
+            var rahmen = wochenRahmen(kontoDaten.azubis, FADEN_WOCHEN, true);
+            var bahnen = kontoDaten.azubis.map(function (a, ai) {
+                var k = wochenKarte(a.berichte);
+                return {
+                    ai: ai, a: a, z: zahlenFuer(a.berichte), fehlt: fehlendFuer(a).gesamt, karte: k.wochen,
+                    // Der Entwurf der laufenden Woche ist normal, nur liegengebliebene zaehlen.
+                    entwurf: a.berichte.filter(function (b) { return standVon(b) === 'arbeit' && tageSeit(b.datum_bis) > 0; }).length,
+                    name: a.name || abL('Azubi ohne Namen', 'Apprentice, no name'),
+                    // Vor der ersten Woche und in der laufenden fehlt nichts.
+                    stand: rahmen.tage.map(function (t) {
+                        var w = k.wochen[t];
+                        if (w) return FADEN_LICHT[w.st] || '';
+                        return k.erste && t > k.erste && t < rahmen.jetzt ? 'fehlt' : '';
+                    })
+                };
+            });
+            // Dringendster zuerst — aber nur EINMAL je Besuch sortiert: nach jeder
+            // Freigabe neu geordnet, sprangen die Zeilen unter der Maus weg.
+            if (!fadenReihe) {
+                fadenReihe = bahnen.slice().sort(function (x, y) {
+                    var ax = x.z.aeltesteOffen || '9', ay = y.z.aeltesteOffen || '9';
+                    if (ax !== ay) return ax < ay ? -1 : 1;
+                    return x.z.offen ? 0 : y.fehlt - x.fehlt;
+                }).map(function (b) { return b.a.userId; });
             }
+            bahnen.sort(function (x, y) { return fadenReihe.indexOf(x.a.userId) - fadenReihe.indexOf(y.a.userId); });
+            return { rahmen: rahmen, alle: bahnen, bahnen: fadenAlle ? bahnen : bahnen.slice(0, FADEN_MAX) };
+        }
 
-            var stand = g.eingereicht
-                ? '<div class="abk-lage-feld abk-lage-stand">' +
-                  '<p class="abk-lage-t">' + abL('Stand aller ' + g.eingereicht + ' Wochen', 'All ' + g.eingereicht + ' weeks') + '</p>' +
-                  '<p class="abk-lage-wert">' + g.abgezeichnet + '<small>' + abL(' von Ihnen abgezeichnet', ' signed off by you') + '</small></p>' +
-                  anteilsBalken(g) + '</div>'
-                : '';
-            return '<section class="abk-lage" aria-label="' + abL('Überblick', 'Overview') + '">' + offen + frist + stand + '</section>';
+        function fadenText(b) {
+            var teile = [];
+            if (b.z.offen) teile.push('<b>' + abL(b.z.offen + ' zu prüfen', b.z.offen + ' to review') + '</b>');
+            if (b.fehlt) teile.push('<span>' + abL(b.fehlt === 1 ? '1 fehlt' : b.fehlt + ' fehlen', b.fehlt + ' missing') + '</span>');
+            if (!teile.length) teile.push('<span>' + (!b.a.berichte.length ? abL('noch nichts da', 'nothing yet')
+                : b.z.zurueck ? abL(b.z.zurueck + ' beim Azubi', b.z.zurueck + ' with apprentice')
+                : b.entwurf ? abL(b.entwurf + ' in Arbeit', b.entwurf + ' in progress')
+                : abL('alles geprüft', 'all reviewed')) + '</span>');
+            return teile.join('');
+        }
+
+        function fadenHTML(f) {
+            var vorname = function (b) { return b.name.split(' ')[0]; };
+            var zeilen = f.bahnen.map(function (b, i) {
+                var kurz = vorname(b);
+                if (f.alle.some(function (x) { return x !== b && vorname(x) === kurz; })) kurz = b.name;
+                var an = filter.azubi === String(b.ai);
+                var letzte = kontoErinnerungen[b.a.userId];
+                var gesperrt = letzte && (Date.now() - new Date(letzte.erstellt_at).getTime()) < ERINNERUNG_SPERRE_MS;
+                var erinnerText = gesperrt ? abL('Höchstens eine Erinnerung in 12 Stunden', 'At most one reminder per 12 hours')
+                    : abL(b.name + ' ans Berichtsheft erinnern', 'Remind ' + b.name + ' about the report book');
+                return '<div class="abb-bahn' + (an ? ' is-an' : '') + '">' +
+                    '<button type="button" class="abb-name" data-q="faden" data-ai="' + b.ai + '" aria-pressed="' + an + '" title="' +
+                    esc(an ? abL('Wieder alle zeigen', 'Show everyone again') : abL('Nur ' + b.name + ' zeigen', 'Show only ' + b.name)) + '"><span class="nur-breit">' + esc(b.name) + '</span><span class="nur-schmal">' + esc(kurz) + '</span></button>' +
+                    '<div class="abb-spur" data-spur="' + i + '"></div>' +
+                    '<p class="abb-text">' + fadenText(b) + '</p>' +
+                    (b.fehlt || !b.a.berichte.length
+                        ? '<button type="button" class="abb-glocke" data-q="erinnern" data-ai="' + b.ai + '"' + (gesperrt ? ' disabled' : '') +
+                          ' title="' + esc(erinnerText) + '" aria-label="' + esc(erinnerText) + '">' + GLOCKE + '</button>'
+                        : '<span class="abb-glocke" aria-hidden="true"></span>') +
+                    '</div>';
+            }).join('');
+            var rest = f.alle.length - FADEN_MAX;
+            return '<div class="abb-faeden">' + zeilen +
+                '<div class="abb-fuss">' + (f.rahmen.gekuerzt ? '<span class="abb-frist">' + abL('letzte 12 Monate', 'last 12 months') + '</span>' : '') +
+                '<div class="abb-achse" aria-hidden="true">' + achseHTML(f.rahmen, 9, true) + '<span class="abb-heute">' + abL('heute', 'today') + '</span></div>' +
+                (rest > 0 ? '<button type="button" class="abk-textknopf abb-mehr" data-q="faden-alle" aria-expanded="' + fadenAlle + '">' +
+                    (fadenAlle ? abL('Weniger zeigen', 'Show fewer') : abL(rest === 1 ? '1 weiterer' : rest + ' weitere', rest + ' more')) + '</button>' : '') +
+                '</div><p class="abb-zeig" id="abbZeig" aria-hidden="true" hidden></p></div>';
+        }
+
+        function buehnenSatz(g, alter, ueberfaellig) {
+            var alle = eintraege(), name = '';
+            var tage = function (n) { return n < 0 ? abL(n === -1 ? 'endet morgen' : 'endet in ' + -n + ' Tagen', n === -1 ? 'ends tomorrow' : 'ends in ' + -n + ' days')
+                : n < 1 ? abL('endet heute', 'ends today') : abL(n === 1 ? 'endete gestern' : 'endete vor ' + n + ' Tagen', n === 1 ? 'ended yesterday' : 'ended ' + n + ' days ago'); };
+            if (g.offen) {
+                var e = alle.filter(function (x) { return istOffen(x.b) && x.b.datum_bis === g.aeltesteOffen; })[0];
+                var unter;
+                if (g.offen === 1 && e) {
+                    name = e.a.name || '';
+                    unter = esc((name ? name + ', ' : '') + abL('KW ', 'week ') + e.b.kw) + (alter === null ? '' : ', ' + tage(alter));
+                } else unter = alter === null ? '' : abL('Die älteste ', 'The oldest ') + '<b' + (ueberfaellig ? ' class="is-warn"' : '') + '>' + tage(alter) + '</b>';
+                if (unter) unter += '.';
+                if (ueberfaellig) unter += ' <span class="abb-14">' + abL('§ 14 BBiG: mindestens monatlich.', '§ 14 BBiG: at least monthly.') + '</span>';
+                return [abL(g.offen === 1 ? '1 Woche wartet auf Sie.' : g.offen + ' Wochen warten auf Sie.',
+                            g.offen === 1 ? '1 week is waiting for you.' : g.offen + ' weeks are waiting for you.'), unter];
+            }
+            if (!alle.length) return [abL('Noch keine Woche eingereicht.', 'No week has been submitted yet.'),
+                abL('Neue Wochen erscheinen hier, sobald ein Azubi sie abschließt.', 'New weeks appear here as soon as an apprentice completes them.')];
+            var fehlt = 0, meist = null;
+            faden.alle.forEach(function (b) { fehlt += b.fehlt; if (b.fehlt && (!meist || b.fehlt > meist.fehlt)) meist = b; });
+            if (fehlt) return [abL(fehlt === 1 ? 'Nichts zu prüfen, 1 Woche fehlt.' : 'Nichts zu prüfen, ' + fehlt + ' Wochen fehlen.',
+                                   fehlt === 1 ? 'Nothing to review, 1 week is missing.' : 'Nothing to review, ' + fehlt + ' weeks are missing.'),
+                faden.alle.length > 1 ? abL('Die meisten bei ' + esc(meist.name) + '.', 'Most of them from ' + esc(meist.name) + '.')
+                                      : abL('Mit der Glocke erinnern Sie daran.', 'Use the bell to send a reminder.')];
+            return [abL('Nichts wartet auf Sie.', 'Nothing is waiting for you.'), abL('Es fehlt auch keine Woche.', 'No week is missing either.')];
+        }
+
+        function abkLage(g, alter, ueberfaellig, n) {
+            faden = null;
+            if (!n || ansicht !== 'pruefen') return '';
+            faden = fadenDaten();
+            var satz = buehnenSatz(g, alter, ueberfaellig);
+            var tun = (g.offen ? '<button type="button" class="ab-btn ab-btn-primary abb-los" data-q="aelteste">' + abL('Älteste prüfen', 'Review the oldest') + '</button>' : '') + lizenzHinweisBlock();
+            return '<section class="abb" id="abBuehne" aria-label="' + abL('Überblick', 'Overview') + '">' +
+                '<div class="abb-licht" id="abbLicht" aria-hidden="true"></div>' +
+                '<div class="abb-wort"><h2 class="abb-satz">' + satz[0] + '</h2>' +
+                (satz[1] ? '<p class="abb-unter">' + satz[1] + '</p>' : '') +
+                (tun ? '<div class="abb-tun">' + tun + '</div>' : '') +
+                '</div>' + fadenHTML(faden) + '</section>';
+        }
+
+        // Canvas auf die HTML-Zeilen legen. x0 ist der LINKE RAND der ersten
+        // Woche, die halbe Spalte zaehlt das Lichtmodul selbst dazu. Mit der Mitte
+        // stand jeder Strahl eine halbe Woche zu weit rechts und ein Klick auf
+        // ihn oeffnete die Nachbarwoche.
+        function fadenMessen() {
+            var licht = window.AusbilderLicht, rahmen = $('abbLicht');
+            if (!licht) return;
+            if (!rahmen || !faden) { licht.stopp(); return; }
+            var spuren = [].slice.call(document.querySelectorAll('.abb-spur'));
+            var r = rahmen.getBoundingClientRect();
+            if (!spuren.length || !r.width) return;
+            var s = spuren[0].getBoundingClientRect(), step = s.width / faden.rahmen.tage.length;
+            licht.bauen(rahmen);
+            licht.setzen({
+                bahnen: faden.bahnen.map(function (b) { return b.stand; }),
+                x0: s.left - r.left, step: step, hoch: s.height * 0.72,
+                y: spuren.map(function (el) { var q = el.getBoundingClientRect(); return q.top - r.top + q.height * 0.8; })
+            });
+            fadenBetonen();
+            fadenZeig();
+            licht.start();
+        }
+
+        function fadenBetonen() {
+            if (!window.AusbilderLicht || !faden) return;
+            AusbilderLicht.betonen(filter.azubi === '' ? null : faden.bahnen.map(function (b) {
+                var an = String(b.ai) === filter.azubi;
+                return b.stand.map(function () { return an; });
+            }));
+        }
+
+        function fadenOrt(bid) {
+            if (!faden) return null;
+            for (var i = 0; i < faden.bahnen.length; i++) {
+                for (var w = 0; w < faden.rahmen.tage.length; w++) {
+                    var k = faden.bahnen[i].karte[faden.rahmen.tage[w]];
+                    if (k && k.ids.some(function (id) { return String(id) === String(bid); })) return [i, w];
+                }
+            }
+            return null;
+        }
+
+        // Ohne Argument leuchtet die Woche, die rechts offen liegt.
+        function fadenZeig(bahn, woche) {
+            var el = $('abbZeig');
+            if (!faden || !el) return;
+            var ort = bahn === undefined ? fadenOrt(aktivId) : [bahn, woche];
+            if (window.AusbilderLicht) AusbilderLicht.zeigen(ort ? ort[0] : -1, ort ? ort[1] : -1);
+            if (bahn === undefined) { el.hidden = true; return; }
+            var tag = faden.rahmen.tage[woche], w = faden.bahnen[bahn].karte[tag], st = faden.bahnen[bahn].stand[woche];
+            if (!w && !st) { el.hidden = true; return; }
+            var spur = document.querySelectorAll('.abb-spur')[bahn], box = el.parentNode.getBoundingClientRect(), s = spur.getBoundingClientRect();
+            el.textContent = w
+                ? abL('KW ', 'Week ') + w.b.kw + ', ' + (w.ids.length > 1 ? abL(w.ids.length + ' Berichte', w.ids.length + ' reports')
+                    : w.st === 'open' ? abL('zu prüfen', 'to review') : standLabel(w.st, w.b)[1])
+                : abL('Woche vom ' + fmtDate(tag) + ' fehlt', 'Week of ' + fmtDate(tag) + ' is missing');
+            el.hidden = false;
+            var x = s.left - box.left + s.width * (woche + 0.5) / faden.rahmen.tage.length;
+            var halb = el.offsetWidth / 2;
+            el.style.transform = 'translate(' + Math.round(Math.max(0, Math.min(box.width - halb * 2, x - halb))) + 'px,' + Math.round(s.top - box.top - el.offsetHeight - 2) + 'px)';
+        }
+
+        function fadenWoche(spur, clientX) {
+            var s = spur.getBoundingClientRect(), n = faden.rahmen.tage.length;
+            return Math.max(0, Math.min(n - 1, Math.floor((clientX - s.left) / s.width * n)));
+        }
+
+        function fadenKlick(spur, clientX) {
+            var b = faden.bahnen[+spur.getAttribute('data-spur')];
+            // Am Handy ist eine Woche 4 px breit, also nicht zu treffen: dort
+            // gilt die ganze Zeile und fuehrt zum Stapel dieses Azubis.
+            if (istMobil()) { oeffneWocheImStapel(null, b.ai, b.z.offen ? 'offen' : 'alle'); return; }
+            var tag = faden.rahmen.tage[fadenWoche(spur, clientX)], w = b.karte[tag];
+            if (!w) return;
+            if (w.ids.length > 1) {
+                var kw = kwVon(tag);
+                filter = { status: 'alle', azubi: String(b.ai), q: abL('KW ', 'week ') + kw.kw + '/' + kw.jahr };
+                aktivId = w.b.id;
+                renderKonto();
+                return;
+            }
+            // Steht die Woche schon in der Liste, bleibt der Filter, wie er ist.
+            if (sichtbar().some(function (e) { return e.b.id === w.b.id; })) { aktivId = w.b.id; renderListe(); aktivInsBild(); }
+            else oeffneWocheImStapel(w.b.id, b.ai, 'alle');
+        }
+
+        function fadenPuls(ids) {
+            if (!window.AusbilderLicht || !faden) return;
+            ids.forEach(function (id, i) {
+                var ort = fadenOrt(id);
+                if (ort) setTimeout(function () { AusbilderLicht.puls(ort[0], ort[1]); }, 60 + i * 110);
+            });
         }
 
         function renderKonto() {
@@ -4300,31 +4263,13 @@
             // §14 Abs. 1 Nr. 4 BBiG: mindestens monatliche Pruefung. Ab ~5 Wochen
             // ist die aelteste offene Woche sicher ueberfaellig.
             var alter = g.offen ? tageSeit(g.aeltesteOffen) : null;
-            var ueberfaellig = alter !== null && alter > 35;
+            var ueberfaellig = alter !== null && alter > FRIST_TAGE;
 
             var n = d.azubis.length;
-            var kopf = '<header class="abk-kopf">' +
-                kuerzelKnopf(d) +
-                '<div class="abk-kopf-text">' +
-                '<p class="ab-eyebrow">' + abL('Ausbildungsbetrieb', 'Training company') + '</p>' +
-                '<h1 class="abk-firma">' + esc(d.betrieb || abL('Ihr Betrieb', 'Your company')) +
-                // Siegel NUR fuer nachgewiesene Betriebe — dieselbe Bedingung,
-                // unter der das Abzeichnen freigeschaltet ist.
-                (d.nachgewiesen ? '<span class="abk-siegel" role="img" aria-label="' + abL('Verifiziert', 'Verified') +
-                    '" title="' + abL('Verifizierter Ausbildungsbetrieb', 'Verified training company') + '">' + SIEGEL + '</span>' : '') +
-                '</h1>' +
-                nachweisZeile(d) +
-                '</div>' +
-                '<button type="button" class="ab-btn ab-btn-ghost abk-einladen" onclick="abkEinladen()">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>' +
-                '<span>' + abL('Azubi einladen', 'Invite apprentice') + '</span></button>' +
-                '</header>' +
-                // Kennzahlen als Lagebild (abkLage) statt der vier Kacheln
-                // (vormals "abk-kacheln") und des §14-Warnbands.
-                abkLage(g, alter, ueberfaellig, n) +
-                // Meldungen direkt unter dem Lagebild: eine Woche, die es nicht
-                // mehr gibt, wiegt schwerer als die allgemeine Monatsfrist.
-                lizenzHinweisBlock() + meldungenBlock() +
+            var buehne = abkLage(g, alter, ueberfaellig, n);
+            var kopf = buehne + (buehne ? '' : lizenzHinweisBlock()) + meldungenBlock() +
+                // Erneuern steht sonst in der Firmenkarte (Reiter Team).
+                (laeuftBaldAb(d) && ansicht !== 'team' ? '<div class="abh-zeile" id="abkErneuern" aria-live="polite">' + erneuernInhalt(d) + '</div>' : '') +
                 // Bestaetigung UNTER den Kennzahlen, nicht mehr als Wand ganz oben (13.11.2026,
                 // Entscheidung des Nutzers): gesperrt ist nur das Abzeichnen (Policy freigaben_insert),
                 // Ansehen, Einladen und Zurueckgeben gehen sofort. Offen bleibt der Weg trotzdem —
@@ -4340,10 +4285,12 @@
             // Die Reiter stehen auch ohne Azubis da: sonst ist "Team" (und
             // damit die Vertretung) fuer einen neuen Betrieb unerreichbar, und
             // "Team verwalten" im Konto-Menue liefe ins Leere.
-            $('abKonto').innerHTML = kopf + reiterHTML(g, n) +
+            renderKopf(g, n);
+            $('abKonto').innerHTML = kopf +
                 '<div class="abk-ansicht" id="abkAnsicht" role="tabpanel"></div>';
             renderAnsicht();
             renderKontoMenue();
+            fadenMessen();
             if (!d.nachgewiesen) bestaetigenLaden();
             else if (laeuftBaldAb(d)) erneuernLaden();
         }
@@ -4365,7 +4312,7 @@
                 : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
             slot.className = 'ab-head-note abk-konto-slot';
             slot.innerHTML = '<div class="abk-menue">' +
-                '<button type="button" class="abk-menue-knopf" id="abkMenueKnopf" aria-haspopup="menu" aria-expanded="false" aria-controls="abkMenue">' +
+                '<button type="button" class="abk-menue-knopf" id="abkMenueKnopf" aria-label="' + esc(abL('Konto: ', 'Account: ') + zeig) + '" aria-haspopup="menu" aria-expanded="false" aria-controls="abkMenue">' +
                 '<span class="abk-avatar is-klein" aria-hidden="true">' + mono + '</span>' +
                 '<span class="abk-menue-name">' + esc(zeig) + '</span>' +
                 '<svg class="abk-menue-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
@@ -4501,6 +4448,7 @@
             if (!box) return;
             if (einladungOffen) { box.innerHTML = ''; einladungOffen = false; return; }
             einladungOffen = true;
+            wocheOffen(false);
             box.innerHTML = '<div class="abk-einl"><p class="abk-einl-lade">' +
                 abL('Code wird erzeugt …', 'Creating code …') + '</p></div>';
             var code;
@@ -5384,9 +5332,10 @@
                     aktivId = jetzt !== -1
                         ? (nachher[jetzt + 1] || bid)
                         : (nachher[idx] || nachher[idx - 1] || null);
-                    if (!aktivId) mobilDetail = false;
+                    if (!aktivId) wocheOffen(false);
                 }
                 renderKonto();
+                if (entscheidung === 'approved') fadenPuls([bid]);
                 toast(entscheidung === 'approved'
                     ? abL('KW ' + bericht.kw + ' bestätigt', 'Week ' + bericht.kw + ' approved')
                     : widerruft ? abL('Freigabe für KW ' + bericht.kw + ' widerrufen', 'Approval for week ' + bericht.kw + ' revoked')
@@ -5407,7 +5356,8 @@
         }
 
         async function sammelBestaetigen() {
-            if (sammelLaeuft) return;
+            // Schmal mit offener Woche ist die Auswahl nicht zu sehen (Leiste per CSS weg).
+            if (sammelLaeuft || (mobilDetail && istMobil())) return;
             var status = $('abqSammelStatus');
             if (!kontoDaten.nachgewiesen) {
                 if (status) status.textContent = abL('Abzeichnen geht erst, wenn Ihr Betrieb bestätigt ist.',
@@ -5436,6 +5386,7 @@
             }
             sammelLaeuft = false;
             renderKonto();
+            fadenPuls(ids.slice(0, ok));
             if (fehler) {
                 toast(abL(ok + ' bestätigt, dann abgebrochen: ', ok + ' approved, then stopped: ') +
                       ((fehler && fehler.message) || abL('Fehler beim Speichern', 'error while saving')), true);
@@ -5459,29 +5410,22 @@
 
             wrap.addEventListener('click', function (e) {
                 var reiter = e.target.closest('[data-ansicht]');
-                if (reiter) {
-                    ansicht = reiter.getAttribute('data-ansicht');
-                    mobilDetail = false;
-                    renderKonto();
-                    var neu = $('abkR-' + ansicht);
-                    if (neu) neu.focus();
-                    return;
-                }
+                if (reiter) { ansichtWechseln(reiter.getAttribute('data-ansicht')); return; }
+                var spur = e.target.closest('[data-spur]');
+                if (spur && faden) { fadenKlick(spur, e.clientX); return; }
                 var fl = e.target.closest('[data-filter]');
                 if (fl) {
                     filter.status = fl.getAttribute('data-filter');
-                    mobilDetail = false;
+                    wocheOffen(false);
                     renderAnsicht();
                     return;
                 }
                 var auf = e.target.closest('[data-open]');
                 if (auf) {
                     aktivId = auf.getAttribute('data-open');
-                    if (istMobil()) mobilDetail = true;
-                    var sp = $('abqSplit');
-                    if (sp) sp.classList.toggle('is-detail', mobilDetail);
+                    if (istMobil()) wocheOffen(true);
                     renderListe();
-                    if (mobilDetail && sp) sp.scrollIntoView({ block: 'start' });
+                    if (mobilDetail) $('abqSplit').scrollIntoView({ block: 'start' });
                     return;
                 }
                 var wz = e.target.closest('[data-wz]');
@@ -5493,8 +5437,7 @@
                     if (was === 'prev') schritt(-1);
                     else if (was === 'next') schritt(1);
                     else if (was === 'liste') {
-                        mobilDetail = false;
-                        $('abqSplit').classList.remove('is-detail');
+                        wocheOffen(false);
                         var z = document.querySelector('.abq-row.is-aktiv');
                         if (z) z.scrollIntoView({ block: 'center' });
                     }
@@ -5503,7 +5446,18 @@
                     else if (was === 'suche-weg') { filter.q = ''; renderAnsicht(); }
                     else if (was === 'az-offen') oeffneWocheImStapel(null, q.getAttribute('data-ai'), 'offen');
                     else if (was === 'az-alle') oeffneWocheImStapel(null, q.getAttribute('data-ai'), 'alle');
-                    else if (was === 'kachel-offen') oeffneWocheImStapel(null, null, 'offen');
+                    else if (was === 'aelteste') {
+                        filter = { status: 'offen', azubi: '', q: '' };
+                        var erste = sichtbar()[0];
+                        oeffneWocheImStapel(erste ? erste.b.id : null, null, 'offen');
+                    }
+                    else if (was === 'faden') {
+                        filter.azubi = filter.azubi === q.getAttribute('data-ai') ? '' : q.getAttribute('data-ai');
+                        renderKonto();
+                        var fn = document.querySelector('.abb-name[data-ai="' + q.getAttribute('data-ai') + '"]');
+                        if (fn) fn.focus({ preventScroll: true });
+                    }
+                    else if (was === 'faden-alle') { fadenAlle = !fadenAlle; renderKonto(); }
                     else if (was === 'erinnern') erinnern(q.getAttribute('data-ai'), q);
                     else if (was === 'pdf') gesamtPdf(q.getAttribute('data-ai'), q);
                     return;
@@ -5544,6 +5498,7 @@
                     kontoEntscheiden(bid, 'approved', '', card); return;
                 }
                 if (k === 'zur-bestaetigung') {
+                    wocheOffen(false);
                     var ziel = $('abkBest');
                     if (ziel && ziel.tagName === 'DETAILS') ziel.open = true;
                     if (ziel) { ziel.scrollIntoView({ block: 'start', behavior: 'smooth' }); ziel.classList.add('is-hervor'); setTimeout(function () { ziel.classList.remove('is-hervor'); }, 1600); }
@@ -5582,8 +5537,23 @@
                     renderListe();
                     return;
                 }
-                if (e.target.id === 'abqAzubi') { filter.azubi = e.target.value; mobilDetail = false; renderAnsicht(); }
+                if (e.target.id === 'abqAzubi') { filter.azubi = e.target.value; renderKonto(); }
             });
+
+            // Zeiger ueber einem Faden: Woche benennen, am Rand wieder die offene.
+            wrap.addEventListener('pointermove', function (e) {
+                var spur = faden && e.pointerType !== 'touch' && e.target.closest('[data-spur]');
+                if (!spur) return;
+                var i = +spur.getAttribute('data-spur'), w = fadenWoche(spur, e.clientX);
+                spur.classList.toggle('is-woche', !!faden.bahnen[i].karte[faden.rahmen.tage[w]]);
+                fadenZeig(i, w);
+            });
+            wrap.addEventListener('pointerout', function (e) {
+                if (faden && e.target.closest('[data-spur]')) fadenZeig();
+            });
+            window.addEventListener('resize', fadenMessen);
+            // Die Webschrift aendert die Zeilenbreiten nach dem ersten Bild.
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fadenMessen);
 
             // Tippen filtert nur die Liste — die Filterleiste bleibt stehen,
             // sonst verloere das Suchfeld bei jedem Buchstaben den Fokus.
@@ -5594,18 +5564,21 @@
             });
 
             // Reiter per Pfeiltaste wechseln (ARIA-Tabs-Muster).
-            wrap.addEventListener('keydown', function (e) {
+            var leiste = document.querySelector('.ab-head');
+            leiste.addEventListener('keydown', function (e) {
                 var r = e.target.closest('[role="tab"]');
                 if (!r || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-                var alle = [].slice.call(wrap.querySelectorAll('[role="tab"]'));
+                var alle = [].slice.call(leiste.querySelectorAll('[role="tab"]'));
                 var i = alle.indexOf(r) + (e.key === 'ArrowRight' ? 1 : -1);
                 var ziel = alle[(i + alle.length) % alle.length];
                 e.preventDefault();
                 ziel.click();
             });
 
-            // Konto-Menue sitzt in der Kopfleiste, ausserhalb von #abKonto.
-            document.querySelector('.ab-head').addEventListener('click', function (e) {
+            // Reiter und Konto-Menue sitzen in der Kopfleiste, ausserhalb von #abKonto.
+            leiste.addEventListener('click', function (e) {
+                var tab = e.target.closest('[data-ansicht]');
+                if (tab) { ansichtWechseln(tab.getAttribute('data-ansicht')); return; }
                 if (e.target.closest('#abkMenueKnopf')) {
                     if ($('abkMenue').hidden) menueAuf(); else menueZu();
                     return;
@@ -5651,14 +5624,20 @@
             if (imFeld || hilfeOffen || menueOffen) return;
             if (e.key === '?') { e.preventDefault(); kuerzelHilfe(true); return; }
             if (ansicht !== 'pruefen' || !$('abqSplit')) return;
+            // Fokus auf Reiter oder Konto-Menue: A und R sind Entscheidungen, die
+            // darf niemand aus der Navigation heraus treffen.
+            if (t.closest && t.closest('.ab-head')) return;
 
             var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+            if (k === '/') { e.preventDefault(); var s = $('abqSuche'); if (s) s.focus(); return; }
+            // 🔴 Schmal liegt die Woche unsichtbar hinter der Liste. A zeichnete
+            // sie trotzdem ab: entschieden wird nur, was man vor sich hat.
+            if (istMobil() && !mobilDetail) return;
             // Pfeiltasten nur, wenn der Fokus in der Liste steht — sonst
             // gehoeren sie dem Scrollen der Seite.
             var inListe = t.closest && t.closest('.abq-liste');
             if (k === 'j' || (inListe && k === 'ArrowDown')) { e.preventDefault(); schritt(1); return; }
             if (k === 'k' || (inListe && k === 'ArrowUp')) { e.preventDefault(); schritt(-1); return; }
-            if (k === '/') { e.preventDefault(); var s = $('abqSuche'); if (s) s.focus(); return; }
             if (k === 'x') { e.preventDefault(); if (aktivId) auswahlUmschalten(aktivId); return; }
             if (k === 'a' || k === 'r') {
                 var b = document.querySelector('.abq-detail button[data-k="' + (k === 'a' ? 'approve' : 'reject') + '"]');
@@ -5670,11 +5649,11 @@
         // als Textzeile liess die Seite fuer die Dauer mehrerer Abfragen leer
         // aussehen, und danach sprang alles an seinen Platz.
         function skelettHTML() {
-            var zeilen = '';
+            var zeilen = '', faeden = '';
             for (var i = 0; i < 6; i++) zeilen += '<div class="abk-sk abk-sk-zeile"></div>';
+            for (var k = 0; k < 3; k++) faeden += '<div class="abk-sk abk-sk-faden"></div>';
             return '<div class="abk-skel" aria-busy="true" role="status" aria-label="' + abL('Wird geladen', 'Loading') + '">' +
-                '<div class="abk-sk-kopf"><div class="abk-sk abk-sk-mono"></div><div><div class="abk-sk abk-sk-t"></div><div class="abk-sk abk-sk-s"></div></div></div>' +
-                '<div class="abk-sk abk-sk-lage"></div>' +
+                '<div class="abk-sk-buehne"><div><div class="abk-sk abk-sk-t"></div><div class="abk-sk abk-sk-s"></div></div><div>' + faeden + '</div></div>' +
                 '<div class="abk-sk-split"><div>' + zeilen + '</div><div class="abk-sk abk-sk-detail"></div></div>' +
                 '</div>';
         }
@@ -5690,6 +5669,7 @@
             // mit "App öffnen / Anbieter-Vergleich" hat darunter nichts verloren.
             document.body.classList.add('is-konto');
             $('abHeadNote').textContent = '';
+            fadenReihe = null;
             $('abKonto').innerHTML = skelettHTML();
 
             try { kontoDaten = await BHB2B.azubiBerichte(); }
@@ -6097,7 +6077,7 @@
                 // Ohne Setter laesst sich renderKonto() nicht mit gestellten Daten
                 // aufrufen — kontoDaten ist eine Modulvariable. Alle Zustaende
                 // (auch der IHK-Fall) brauchen sonst ein echtes Konto samt Server.
-                setDaten: function (d) { kontoDaten = d; renderKonto(); },
+                setDaten: function (d) { kontoDaten = d; fadenReihe = null; renderKonto(); },
                 // Wer "ich" bin, entscheidet ueber den Widerruf-Knopf.
                 setIch: function (ich) { Object.assign(kontoIch, ich); } };
         }

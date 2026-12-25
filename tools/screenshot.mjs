@@ -57,18 +57,21 @@ const [url, out] = pos;
 if (!url || !out) { console.error('Aufruf: node tools/screenshot.mjs <url> <ausgabe.png> [--w] [--h] [--full] [--seed x.json]'); process.exit(2); }
 
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const port = 9340 + Math.floor(Math.random() * 50);
 const profile = mkdtempSync(join(tmpdir(), 'mwl-shot-'));
 const chrome = spawn(CHROME, [
-  '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
+  '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
   `--window-size=${opt.w},${opt.h}`, '--no-first-run', '--no-default-browser-check',
   '--disable-extensions', '--disable-background-networking', '--hide-scrollbars', 'about:blank'
 ], { stdio: 'ignore' });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Port 0 = Chrome sucht sich einen freien und schreibt ihn ins Profil. Bis 25.12.2026 war er aus 50
+// Nummern gewuerfelt: zwei parallele Aufnahmen trafen denselben, steuerten EINEN Browser, und das
+// Desktop-Bild zeigte die Handy-Ansicht. Ohne Fehlermeldung.
+let port = 0;
 async function waitPort() {
-  for (let i = 0; i < 60; i++) {
-    try { const r = await fetch(`http://127.0.0.1:${port}/json/version`); if (r.ok) return; } catch {}
+  for (let i = 0; i < 150; i++) {
+    try { port = +readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; const r = await fetch(`http://127.0.0.1:${port}/json/version`); if (r.ok) return; } catch {}
     await sleep(100);
   }
   throw new Error('chrome kam nicht hoch');

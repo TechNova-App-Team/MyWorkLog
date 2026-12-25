@@ -9,67 +9,6 @@
    - Entscheidungsleiste schwebt unten (sticky, mit Unschaerfe)
    Die Woche SELBST bleibt das Papier-Blatt (siehe unten) — bewusst. */
 
-/* ── Lagebild ueber den Reitern (abkLage() im Seiten-Skript) ──────────
-   Drei Fragen nebeneinander in EINEM Kasten. Ersetzt vier Textkacheln und
-   das §14-Warnband. Die Frist-Leiste ist die einzige Stelle mit Warnfarbe. */
-.abk-lage {
-    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr) minmax(0, 1.4fr);
-    margin-top: 22px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-}
-.abk-lage-feld {
-    display: flex; flex-direction: column; gap: 6px; min-width: 0;
-    padding: 20px 22px 20px;
-}
-.abk-lage-feld + .abk-lage-feld { border-left: 1px solid var(--border); }
-.abk-lage-t { font-size: 0.78rem; font-weight: 500; color: var(--text-faint); }
-.abk-lage-s { font-size: 0.78rem; line-height: 1.45; color: var(--text-faint); }
-.abk-lage-zahl {
-    font-family: var(--font-display); font-size: 2.7rem; font-weight: 700;
-    letter-spacing: -0.045em; line-height: 1; color: var(--text-main);
-    font-variant-numeric: tabular-nums;
-}
-.abk-lage-zahl.is-warn { color: var(--warning); }
-.abk-lage-zahl.is-ruhig { color: var(--text-faint); }
-.abk-lage-offen { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 14px; row-gap: 6px; }
-.abk-lage-offen .abk-lage-t { grid-column: 1 / -1; }
-.abk-lage-offen .abk-lage-zahl { grid-row: 2; }
-.abk-lage-offen .abk-lage-s { grid-row: 2; align-self: end; padding-bottom: 4px; }
-.abk-lage-offen .abk-lage-los {
-    grid-column: 1 / -1; justify-self: start; margin-top: 8px;
-    flex: 0 0 auto; padding: 8px 16px; font-size: 0.84rem; font-weight: 600;
-}
-.abk-lage-wert {
-    display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px;
-    font-size: 1.45rem; font-weight: 650; letter-spacing: -0.025em; line-height: 1.15;
-    font-variant-numeric: tabular-nums; color: var(--text-main);
-}
-.abk-lage-wert small { font-size: 0.8rem; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
-.abk-lage-wert.is-warn { color: var(--warning); }
-.abk-lage-wert.is-ruhig { font-size: 1rem; color: var(--text-muted); }
-.abk-lage-marke {
-    align-self: center; padding: 2px 8px; border-radius: 6px;
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0;
-    color: var(--warning); background: rgba(var(--warning-rgb), 0.13);
-}
-.abk-frist {
-    position: relative; height: 8px; margin: 6px 0 4px;
-    border-radius: 4px; background: var(--bg-raise);
-}
-.abk-frist-fuell {
-    position: absolute; left: 0; top: 0; bottom: 0;
-    border-radius: 4px; background: var(--primary);
-}
-.abk-frist.is-warn .abk-frist-fuell { background: var(--warning); }
-/* Die Grenze steht UEBER der Fuellung, sonst verschwindet sie im Warnfall. */
-.abk-frist-grenze {
-    position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px;
-    border-radius: 1px; background: var(--text-main); opacity: 0.75;
-}
-.abk-lage-stand .abk-bar { height: 10px; margin: 6px 0 8px; border-radius: 5px; }
-.abk-lage-stand .abk-legende { margin-bottom: 0; gap: 4px 14px; }
 
 /* Geloeschte Wochen: eine Zeile, aufklappbar. */
 .abk-meld { padding: 0 16px; }
@@ -91,11 +30,6 @@
 .abk-meld-alle-zeile { display: flex; justify-content: flex-end; padding: 0 0 8px; }
 .abk-meld[open] { padding-bottom: 4px; }
 
-@media (max-width: 760px) {
-    .abk-lage { grid-template-columns: minmax(0, 1fr); }
-    .abk-lage-feld + .abk-lage-feld { border-left: 0; border-top: 1px solid var(--border); }
-    .abk-lage-feld { padding: 16px 18px; }
-}
 
 /* ── Filterleiste: Segment-Schalter statt loser Pillen ───────────── */
 .abq-leiste { margin-bottom: 16px; }
@@ -215,21 +149,11 @@
     display: flex; align-items: flex-end; flex-wrap: wrap; gap: 18px 36px;
     margin: 20px 28px 22px;
 }
-.abq-wbild-zahlen { display: flex; gap: 28px; margin: 0; }
-.abq-wbild-zahlen dt { font-size: 0.74rem; color: var(--text-faint); }
-.abq-wbild-zahlen dd {
-    margin: 3px 0 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em;
-    font-variant-numeric: tabular-nums; color: var(--text-main);
-}
 .abq-wbild-tage {
     display: grid; grid-auto-flow: column; grid-auto-columns: 28px;
     gap: 10px; margin-left: auto;
 }
 .abq-wt { display: grid; justify-items: center; gap: 6px; }
-.abq-wt-wert {
-    font-size: 0.7rem; font-weight: 500; color: var(--text-muted);
-    font-variant-numeric: tabular-nums; line-height: 1;
-}
 .abq-wt-saeule {
     position: relative; display: block; width: 100%; height: 52px;
     border-radius: 5px; background: rgba(255, 255, 255, 0.04); overflow: hidden;
@@ -251,7 +175,6 @@
         rgba(22, 23, 26, 0.18) 0 3px, rgba(22, 23, 26, 0.07) 3px 6px);
 }
 .abq-wt.is-leer .abq-wt-saeule { box-shadow: inset 0 0 0 1px rgba(var(--warning-rgb), 0.45); background: transparent; }
-.abq-wt.is-leer .abq-wt-wert { color: var(--warning); }
 .abq-wt-tag { font-size: 0.72rem; font-weight: 500; color: var(--text-faint); }
 
 /* ── Die Woche selbst bleibt das Blatt aus ausbilder-heft.css ────────

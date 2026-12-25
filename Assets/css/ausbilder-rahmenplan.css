@@ -33,7 +33,7 @@
     padding: 8px 12px;
 }
 .ab-plan :is(select, input) { display: block; width: 100%; min-width: 0; font-size: 1rem; text-overflow: ellipsis; }
-.ab-plan input[type="search"] { max-width: 32rem; margin-bottom: 16px; }
+.ab-plan input[type="search"] { flex: 0 1 280px; width: auto; min-height: 36px; padding: 6px 12px; font-size: .86rem; }
 .ab-plan button { cursor: pointer; font-size: .86rem; font-weight: 550; }
 .ab-plan button:disabled { opacity: .6; cursor: wait; }
 .ab-plan button[aria-pressed="true"], .ab-plan .arp-aktion {
@@ -46,14 +46,24 @@
 .ab-plan .arp-status { margin: 10px 0 24px; }
 .ab-plan .arp-form { max-width: 640px; display: grid; gap: 16px; }
 .ab-plan [hidden] { display: none; }
-.ab-plan .arp-filter { margin: 20px 0 12px; }
-.ab-plan .arp-filter b { margin-left: 6px; font-variant-numeric: tabular-nums; }
-.ab-plan details { border-top: 1px solid var(--border-strong); }
-.ab-plan summary { position: relative; cursor: pointer; padding: 17px 120px 17px 4px; font-weight: 600; }
-.ab-plan summary span:last-child { position: absolute; top: 19px; right: 4px; color: var(--text-muted); font-weight: 500; font-size: .85rem; }
+.ab-plan .arp-leiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 22px 0 14px; }
+/* Dieselben Filterknoepfe wie im Reiter „Prüfen“ (.abq-chips): gefuellt = gewaehlt. */
+.ab-plan .arp-filter { gap: 4px; margin-left: -11px; }
+.ab-plan .arp-filter button { min-height: 32px; padding: 6px 11px; border-color: transparent; background: none; box-shadow: none; border-radius: 9px; font-size: .84rem; font-weight: 500; color: var(--text-muted); }
+.ab-plan .arp-filter button[aria-pressed="true"] { background: var(--schleier, var(--primary-dim)); color: var(--text-main); }
+.ab-plan .arp-filter button[aria-pressed="true"]::before { content: none; }
+.ab-plan .arp-filter b { margin-left: 5px; font-weight: 400; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.ab-plan details { border-top: 1px solid var(--border); }
+.ab-plan summary { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; cursor: pointer; list-style: none; padding: 15px 4px; font-weight: 500; }
+.ab-plan summary::-webkit-details-marker { display: none; }
+.ab-plan summary::before { content: ""; width: 7px; height: 7px; border: solid var(--text-faint); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .18s cubic-bezier(.16, 1, .3, 1); }
+.ab-plan details[open] > summary::before { transform: rotate(45deg); }
+.ab-plan summary > span:last-child { display: flex; align-items: center; gap: 14px; color: var(--text-muted); font-weight: 450; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.ab-plan .arp-balken { display: block; width: 96px; height: 4px; border-radius: 2px; background: var(--schleier, var(--border)); overflow: hidden; }
+.ab-plan .arp-balken i { display: block; height: 100%; border-radius: 2px; background: color-mix(in srgb, var(--success) 65%, var(--bg-deep)); }
 .ab-plan summary small { display: inline-block; margin-left: 12px; font-weight: 450; white-space: nowrap; }
 .ab-plan .arp-prio { font-weight: 650; color: var(--text-main); }
-.ab-plan section { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 18px 22px; }
+.ab-plan section { border-top: 1px solid var(--border); padding: 16px 4px 16px 28px; }
 .ab-plan .arp-werkzeug, .ab-plan .arp-beleg { margin-top: 12px; }
 .ab-plan .arp-wahl:not(:empty) { max-width: 640px; margin-top: 16px; }
 .ab-plan .arp-beleg button { border: none; padding: 6px; text-decoration: underline; text-underline-offset: 3px; }
@@ -63,9 +73,13 @@
 }
 @media (max-width: 760px) {
     .ab-plan header > label { width: 100%; }
-    .ab-plan summary { padding-right: 4px; }
-    .ab-plan summary span:last-child { position: static; display: block; margin: 6px 0 0 18px; }
-    .ab-plan summary small { display: block; margin: 4px 0 0 18px; }
-    .ab-plan section { padding: 14px 10px; }
+    .ab-plan summary { grid-template-columns: 12px minmax(0, 1fr); }
+    .ab-plan summary > span:last-child { grid-column: 2; }
+    .ab-plan summary small { display: block; margin: 4px 0 0; }
+    .ab-plan section { padding: 14px 0 14px 24px; }
+    .ab-plan .arp-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 5px; max-width: calc(100% + 32px); }
+    .ab-plan .arp-filter button { flex: 0 0 auto; }
+    .ab-plan .arp-leiste { flex-wrap: nowrap; flex-direction: column; align-items: stretch; }
+    .ab-plan input[type="search"] { flex: 0 0 auto; min-height: 44px; font-size: 1rem; }
     .ab-plan button { min-height: 44px; }
 }

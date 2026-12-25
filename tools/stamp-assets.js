@@ -63,7 +63,8 @@ const releaseDate = Object.values(versionJson.changelogDates || {}).sort().at(-1
 // tt-assets-1, das jeden Release ueberlebt — nach dem neuen Symbol (v8.1.7) zeigte
 // das Intro deshalb weiter das alte (gemeldet 07.10.2026). Favicons ohne ?v=
 // bleiben unberuehrt, siehe oben.
-const RE = /(\s(?:data-src|src|href)=")((?:\/(?:Assets|components)\/[^"?]+\.(?:js|css)|\/Grafiken\/[^"?]+\.(?:mp4|webm|webp)|\/Grafiken\/[^"?]+\.png(?=\?v=)))(?:\?v=[^"]*)?(")/g;
+// srcset nur mit EINER Adresse (<picture> auf /ausbilder/), keine Liste mit 1x/2x.
+const RE = /(\s(?:data-src|srcset|src|href)=")((?:\/(?:Assets|components)\/[^"?]+\.(?:js|css)|\/Grafiken\/[^"?]+\.(?:mp4|webm|webp)|\/Grafiken\/[^"?]+\.png(?=\?v=)))(?:\?v=[^"]*)?(")/g;
 
 // Zeichenketten in JS, die ein Skript zur Laufzeit nachlaedt (VIEW_SCRIPTS in
 // tab-navigation.js, qrcode.min.js). NUR Literale, die schon `?v=` tragen —
