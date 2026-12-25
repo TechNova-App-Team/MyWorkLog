@@ -1,4 +1,4 @@
-// Separater Lauf mit PGlite gegen den Schema-Abzug (Lokales/zwilling/schema-prod.sql, gitignored).
+// Separater Lauf mit PGlite gegen den Schema-Abzug von vor dieser Migration (basis-vor-002.sql, gitignored).
 // Weder Zugangsdaten noch Netz: NODE_PATH=<ordner mit @electric-sql/pglite> node <diese Datei>
 const { PGlite } = require('@electric-sql/pglite');
 const { pgcrypto } = require('@electric-sql/pglite/contrib/pgcrypto');
@@ -40,7 +40,7 @@ function anweisungen(sql) {
       create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.konto', true), '')::uuid $$;
       grant usage on schema auth, extensions to anon, authenticated;`);
     let aus = 0;
-    for (const s of anweisungen(lies(join(__dirname, '../../Lokales/zwilling/schema-prod.sql')))) {
+    for (const s of anweisungen(lies(join(__dirname, 'basis-vor-002.sql')))) {
         try { await db.exec(s); } catch (e) { aus++; try { await db.exec('rollback'); } catch { /* keine Transaktion offen */ } }
     }
     await db.exec(`reset role; set search_path = public; set check_function_bodies = on;`);
