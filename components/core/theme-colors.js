@@ -72,9 +72,9 @@
     }
 
     function resetColorPicker() {
-        const defaultColor = '#a855f7';
+        const defaultColor = '#5578a8';
         document.getElementById('customColorPicker').value = defaultColor;
-        document.getElementById('customColorHex').value = 'A855F7';
+        document.getElementById('customColorHex').value = '5578A8';
         document.getElementById('colorPreview').style.background = defaultColor;
         setThemeColor(defaultColor);
         showSettingsBtnFeedback(document.getElementById('btnResetCustomColor'), 'success', 'Zurückgesetzt');

@@ -126,7 +126,7 @@
         try { renderSchoolRules(); } catch(e) { console.warn('renderSchoolRules error', e); }
 
         // NEU: Custom Color Picker initialisieren
-        const currentTheme = data.settings.theme || '#a855f7';
+        const currentTheme = data.settings.theme || '#5578a8';
         document.getElementById('customColorPicker').value = currentTheme;
         document.getElementById('customColorHex').value = currentTheme.toUpperCase();
         document.getElementById('colorPreview').style.background = currentTheme;

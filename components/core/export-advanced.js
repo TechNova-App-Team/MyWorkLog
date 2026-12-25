@@ -448,7 +448,7 @@
         }
 
         // Color (für Kalender-Apps die Farben unterstützen)
-        const _icalPrimary = data.settings.theme || '#a855f7';
+        const _icalPrimary = data.settings.theme || '#5578a8';
         const colorMap = {
             'work': _icalPrimary,
             'school': '#3b82f6',
