@@ -109,14 +109,23 @@ Deno.serve(async (req) => {
 
   // 3. Nur jetzt — und nur von hier — wird der Nachweis gesetzt. Eine
   //    manuelle Pruefung (Rueckruf) ist staerker und bleibt stehen.
-  const { error } = await alsServer
+  //    🔴 Nur fuer die GEPRUEFTE Domain: die DNS-Abfrage dauert (ein eigener
+  //    Nameserver kann sie strecken). Wer dazwischen die Domain wechselt, haette
+  //    sonst eine fremde Firma nachgewiesen (Codex, 25.12.2026).
+  //    Ebenso, wenn inzwischen von Hand freigeschaltet wurde.
+  const schreiben = alsServer
     .from('betriebe')
     .update({
       domain_verifiziert_at: new Date().toISOString(),
       nachweis_art: betrieb.nachweis_art === 'manuell' ? 'manuell' : 'dns',
     })
-    .eq('id', betriebId);
+    .eq('id', betriebId)
+    .eq('domain', betrieb.domain);
+  const { data: gesetzt, error } = await (betrieb.nachweis_art === null
+    ? schreiben.is('nachweis_art', null)
+    : schreiben.eq('nachweis_art', betrieb.nachweis_art)).select('id');
   if (error) return json({ ok: false, fehler: error.message }, 500);
+  if (!gesetzt?.length) return json({ ok: false, fehler: 'Am Betrieb hat sich während der Prüfung etwas geändert. Bitte noch einmal prüfen.' });
 
   return json({ ok: true, domain: betrieb.domain, geprueft: name });
 });

@@ -373,6 +373,9 @@
   "dsBtL2": {
     "gespeichert_werden_ausserdem_der_name": "We also store the name of the company, the displayed names and roles of its members, the date they joined and, if the company confirms itself, its web address or company email address."
   },
+  "dsBtL7": {
+    "belegt_ein_ausbilder_seine_firmenadresse": "If a trainer proves their company address, we use Zoho Mail to send a code to that address and, at the trainer’s request, an enquiry to an email address from the company’s legal notice (Impressum). For this we store both addresses, the trainer’s name and sign-in address, the times and the company’s answer. We also receive the company’s answer by email. We delete unused codes after two to three days. Once a code has been entered, only the proven address stays stored until the account or the company is deleted. If the trainer deletes their account, we remove their name and addresses, while the company’s answer stays with the company. To limit abuse, we count every sending attempt with the account ID, a checksum of the address and its domain, and delete this count after about a month. The legal basis is Art. 6(1)(b) GDPR and, towards the company we write to, Art. 6(1)(f) GDPR (legitimate interest that nobody signs off under another company’s name)."
+  },
   "dsBtL3": {
     "zu_jeder_entscheidung_ueber_eine": "For each decision on a week we store the trainer’s name and email address, the time, the comment, the state of the week and a checksum, so that later changes can be detected. In addition, we store notices about deleted or restored weeks and reminders about missing weeks."
   },

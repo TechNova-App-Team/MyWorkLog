@@ -249,12 +249,22 @@ try {
     }).then(r => r.json()).catch(() => null);
     ok(fbUnbekannt && fbUnbekannt.ok === false && fbUnbekannt.zustand === 'unbekannt',
         'firma-bestaetigen: ein erfundener Token bestaetigt nichts');
-    const faAz = await fetch(`${BASE}/functions/v1/firma-anfragen`, {
-        method: 'POST',
-        headers: { apikey: ANON, Authorization: 'Bearer ' + azTok, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ betrieb_id: betriebId, an: 'info@b2b-test.invalid' }),
+    // Versand laeuft ueber den ai-proxy. Nur Faelle, die vor dem Versand enden: der Lauf verschickt keine Mail.
+    const betriebApi = (tok, pfad, daten) => fetch('https://ai-proxy.myworklog.de/betrieb/' + pfad, {
+        method: 'POST', headers: { Origin: 'https://myworklog.de', Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ betrieb_id: betriebId, ...daten }),
     }).then(r => r.json()).catch(() => null);
-    ok(faAz && faAz.ok !== true, 'firma-anfragen verschickt nichts im Auftrag des Azubis (' + (faAz && faAz.grund) + ')');
+    const faAz = await betriebApi(azTok, 'firma-anfragen', { an: 'info@b2b-test.invalid' });
+    ok(faAz?.grund === 'keine_rolle', 'keine Anfrage an die Firma im Auftrag des Azubis (' + faAz?.grund + ')');
+    const pfAz = await betriebApi(azTok, 'postfach', { email: 'azubi@b2b-test.invalid' });
+    ok(pfAz?.grund === 'keine_rolle', 'kein Firmenpostfach-Code fuer den Azubi (' + pfAz?.grund + ')');
+    const pfFrei = await betriebApi(trTok, 'postfach', { email: 'ausbilder@gmx.de' });
+    ok(pfFrei?.grund === 'freemail', 'Freemail-Adresse zaehlt nicht als Firmenpostfach (' + pfFrei?.grund + ')');
+    const pfCode = await betriebApi(trTok, 'postfach/code', { code: '000000' });
+    ok(pfCode?.ok === false && pfCode.grund === 'kein_code', 'ohne angeforderten Code ist nichts einzuloesen (' + pfCode?.grund + ')');
+    const widDirekt = await rpc(trTok, 'firma_anfrage_widerrufen', { p_token_hash: 'x' });
+    const dienst = await rpc(trTok, 'postfach_dienst_anlegen', { p_schluessel: 'x'.repeat(40), p_user: trId, p_betrieb: betriebId, p_email: 'a@b2b-test.invalid', p_code_hash: 'x' });
+    ok(widDirekt.status >= 400 && dienst.status >= 400, 'Widerruf und Dienst-Funktionen sind fuer Clients gesperrt');
 
     // Freischalten fuer den Rest des Laufs — ueber den ECHTEN Link der Firma.
     // Den Token kennt sonst nur das Postfach im Impressum; die Test-Domain
@@ -497,6 +507,18 @@ try {
     ok(raus.status >= 400, 'der letzte Ausbilder kann den Betrieb nicht verlassen');
     const nochMitglied = await tr(`betrieb_mitglieder?user_id=eq.${trId}&betrieb_id=eq.${betriebId}&select=rolle`);
     ok(nochMitglied.body?.[0]?.rolle === 'ausbilder', 'und ist danach noch Ausbilder');
+
+    // ── Bestaetigter Betrieb: Domain fest, Zustimmung ruecknehmbar ───────
+    const umhaengen = await tr(`betriebe?id=eq.${betriebId}`, { method: 'PATCH', body: JSON.stringify({ domain: 'andere-firma.invalid' }) });
+    ok(umhaengen.status >= 400 && /bestätigt/.test(umhaengen.body?.message || ''), 'die Domain eines bestaetigten Betriebs laesst sich nicht aendern');
+    const zurueck = await fb('widerrufen');
+    ok(zurueck?.ok === true && zurueck?.zustand === 'widerrufen', 'die Firma nimmt ihr Ja ueber denselben Link zurueck');
+    const nachWeg = await tr('freigaben', {
+        method: 'POST', body: JSON.stringify({ bericht_id: berichtId, betrieb_id: betriebId, ausbilder_id: trId, entscheidung: 'approved', pruefsumme: 'ps-w' }),
+    });
+    ok(nachWeg.status >= 400, 'danach laesst sich nichts mehr abzeichnen');
+    const alteFreigabe = await tr(`freigaben?bericht_id=eq.${berichtId}&pruefsumme=eq.ps-1&select=betrieb_nachweis`);
+    ok(alteFreigabe.body?.[0]?.betrieb_nachweis?.firma === 'info@b2b-test.invalid', 'fruehere Freigaben behalten ihren Nachweis');
 } catch (e) {
     if (!(e instanceof Ueberspringen)) throw e;
     uebersprungen = true;

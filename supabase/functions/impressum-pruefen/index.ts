@@ -182,14 +182,17 @@ Deno.serve(async (req) => {
 
   // 4. Nur von hier wird der Treffer geschrieben (Trigger sperrt Clients).
   // Die Adressen aus DEMSELBEN Impressum: an eine davon geht spaeter die
-  // Anfrage an die Firma (firma-anfragen), und die RPC dort nimmt nur, was
-  // hier steht.
-  const postfaecher = adressenAuswahl(impressumAdressen(treffer.html), dom);
+  // Anfrage an die Firma, und die RPC firma_anfrage_anlegen nimmt nur, was hier
+  // steht. Gespeichert werden ALLE, die passenden zuerst: ob es wirklich nur
+  // eine gibt, darf die Vorauswahl nicht entscheiden (private.firma_empfaenger).
+  // Den Host von impressum_url haelt ein Trigger gegen die aktuelle Domain.
+  const alle = impressumAdressen(treffer.html);
+  const postfaecher = adressenAuswahl(alle, dom);
   const { error } = await alsServer.from('betriebe')
     .update({
       impressum_url: treffer.url.slice(0, 300),
       impressum_geprueft_at: new Date().toISOString(),
-      impressum_emails: postfaecher,
+      impressum_emails: [...postfaecher, ...alle.filter((a) => !postfaecher.includes(a))],
     })
     .eq('id', betriebId);
   if (error) return json({ ok: false, fehler: error.message }, 500);

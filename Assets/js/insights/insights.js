@@ -255,6 +255,8 @@ var EVENT_LABELS = {
     'b2b_betrieb_angelegt': ['Ausbilder: Betrieb angelegt', 'Trainer: company created'],
     'b2b_betrieb_bestaetigt': ['Betrieb bestätigt', 'Company verified'],
     'b2b_firma_entschieden': ['Betrieb: Anfrage entschieden', 'Company: request decided'],
+    'b2b_firma_widerrufen': ['Betrieb: Zustimmung zurückgenommen', 'Company: approval withdrawn'],
+    'b2b_postfach_code': ['Betrieb: Firmenadresse per Code', 'Company: address code'],
     'b2b_erinnerung':   ['Ausbilder: an fehlende Wochen erinnert', 'Trainer: reminded about missing weeks'],
     'b2b_gesamt_pdf':   ['Ausbilder: alle Wochen eines Azubis als PDF', 'Trainer: all weeks of an apprentice as PDF'],
     'erinnerung_push':  ['Berichtsheft-Erinnerung aufs Handy', 'Report book reminder on phone'],

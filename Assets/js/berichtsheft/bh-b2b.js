@@ -275,6 +275,8 @@
                 impressumEmails: (b && Array.isArray(b.impressum_emails)) ? b.impressum_emails : [],
                 // Stufe 2: die Firma hat ueber diese Impressum-Adresse zugestimmt.
                 firmaEmail: (b && b.firma_bestaetigt_at && b.firma_email) || '',
+                // Das Ja der Firma gilt zwoelf Monate; danach fragt die Seite neu an.
+                firmaBis: firmaGiltBis(b),
                 kontoEmail: (u && u.email) || ''
             };
             statusCache = { at: Date.now(), wert: wert };
@@ -307,12 +309,22 @@
     // Beim E-Mail-Weg reicht die Domain nicht: ein Azubi mit eigener
     // Firmenadresse haette sie auch. Dazu gehoeren der Name im Impressum und
     // die Zustimmung der Firma ueber eine Impressum-Adresse.
+    function firmaGiltBis(b) {
+        if (!b || !b.firma_bestaetigt_at) return '';
+        const t = new Date(b.firma_bestaetigt_at);
+        if (isNaN(t)) return '';
+        const tag = t.getUTCDate();
+        t.setUTCFullYear(t.getUTCFullYear() + 1);
+        if (t.getUTCDate() !== tag) t.setUTCDate(0);   // 29. Februar → 28., wie Postgres rechnet
+        return t.toISOString();
+    }
+
     function nachweisGilt(b) {
         if (!b || !b.nachweis_art) return false;
         if (b.nachweis_art === 'manuell') return true;
         const domainOk = !!b.domain && !!b.domain_verifiziert_at;
         if (b.nachweis_art === 'dns') return domainOk;
-        if (b.nachweis_art === 'email') return domainOk && !!b.impressum_geprueft_at && !!b.firma_bestaetigt_at;
+        if (b.nachweis_art === 'email') return domainOk && !!b.impressum_geprueft_at && new Date(firmaGiltBis(b) || 0) > new Date();
         return false;
     }
 
@@ -1213,7 +1225,7 @@
                 domain: st.domain, domainToken: st.domainToken, domainOk: st.domainOk,
                 nachweisArt: st.nachweisArt, nachgewiesen: st.nachgewiesen,
                 impressumUrl: st.impressumUrl, impressumEmails: st.impressumEmails,
-                firmaEmail: st.firmaEmail, kontoEmail: st.kontoEmail
+                firmaEmail: st.firmaEmail, firmaBis: st.firmaBis, kontoEmail: st.kontoEmail
             };
         } catch (e) {
             console.warn('[B2B] Sammelansicht:', e && e.message);
@@ -1421,35 +1433,40 @@
         return data;
     }
 
-    // Antwort einer Edge Function mit Fehlerstatus: der Grund steckt dann in
-    // error.context, nicht in data.
-    async function fnKoerper(error) {
-        let koerper = null;
-        try { koerper = error.context && await error.context.json(); } catch (e) { /* ohne */ }
-        return koerper;
-    }
-
-    /**
-     * Stufe 2: Bitte um Bestaetigung an eine Adresse aus dem Impressum.
-     * → { ok, an } | { ok:false, grund }
-     */
-    async function bhb2bFirmaAnfragen(an, sprache) {
+    // Betriebs-Mails verschickt der ai-proxy ueber Zoho (POST /betrieb/…). Rolle, Mengen und
+    // Versuche prueft die Datenbank dahinter, nicht dieser Code.
+    // → Antwort des Servers, immer mit { ok } und bei Nein mit { grund }
+    async function betriebApi(pfad, daten) {
         const st = await bhb2bStatus(true);
         if (!st || st.rolle !== 'ausbilder') throw new Error('Nur ein Ausbilder kann das.');
-        const sb = await client();
-        const { data, error } = await sb.functions.invoke('firma-anfragen', {
-            body: { betrieb_id: st.betriebId, an: String(an || ''), sprache: sprache === 'en' ? 'en' : 'de' }
-        });
-        if (error) {
-            const k = await fnKoerper(error);
-            if (k && k.grund) return k;
-            throw new Error(error.message || 'Versand nicht erreichbar.');
-        }
+        let r;
+        try {
+            r = await passApi(pfad, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.assign({ betrieb_id: st.betriebId }, daten)) });
+        } catch (e) { return { ok: false, grund: 'netz' }; }
+        if (!r) return { ok: false, grund: 'anmelden' };
+        const d = await r.json().catch(() => null);
         statusVergessen();
-        return data;
+        return d || { ok: false, grund: 'server' };
     }
 
-    /** Letzte Anfrage an die Firma (ohne Token). → { zustand, an, erstellt_at, … } | null */
+    /** Code an ein Firmenpostfach schicken. → { ok, email } | { ok:false, grund } */
+    function bhb2bPostfachAnfordern(email, sprache) {
+        return betriebApi('/betrieb/postfach', { email: String(email || '').trim(), sprache: sprache === 'en' ? 'en' : 'de' });
+    }
+
+    /** Code einloesen: belegt die Domain des Betriebs. → { ok, domain } | { ok:false, grund, uebrig } */
+    function bhb2bPostfachEinloesen(code) {
+        return betriebApi('/betrieb/postfach/code', { code: String(code || '') });
+    }
+
+    /** Bitte um Zustimmung an eine Adresse aus dem Impressum. → { ok, an } | { ok:false, grund } */
+    function bhb2bFirmaAnfragen(an, sprache) {
+        return betriebApi('/betrieb/firma-anfragen', { an: String(an || ''), sprache: sprache === 'en' ? 'en' : 'de' });
+    }
+
+    /** Letzte Anfrage an die Firma (ohne Token) und an wen gefragt werden darf.
+     *  → { zustand | null, empfaenger: [...], an, erstellt_at, … } | null */
     async function bhb2bFirmaStand() {
         const st = await bhb2bStatus();
         if (!st || st.rolle !== 'ausbilder') return null;
@@ -1463,7 +1480,7 @@
      * Die Firma antwortet — OHNE Konto, der Token aus der Mail ist die
      * Berechtigung. Bewusst ein nackter fetch: die Person im Buero soll nicht
      * die ganze Supabase-Bibliothek laden, nur um Ja zu sagen.
-     * aktion: 'lesen' | 'ja' | 'nein'
+     * aktion: 'lesen' | 'ja' | 'nein' | 'widerrufen'
      */
     async function bhb2bFirmaAntwort(token, aktion) {
         const c = config();
@@ -1743,6 +1760,8 @@
         domainAusEmail: bhb2bDomainAusEmail,
         kontoEmailDomain: bhb2bKontoEmailDomain,
         impressumPruefen: bhb2bImpressumPruefen,
+        postfachAnfordern: bhb2bPostfachAnfordern,
+        postfachEinloesen: bhb2bPostfachEinloesen,
         firmaAnfragen: bhb2bFirmaAnfragen,
         firmaStand: bhb2bFirmaStand,
         firmaAntwort: bhb2bFirmaAntwort,
@@ -1754,6 +1773,6 @@
         erinnerungenOffen: bhb2bErinnerungenOffen,
         erinnerungenGelesen: bhb2bErinnerungenGelesen,
         // fuer Tests
-        _intern: { berichtZuZeile, berichtKern, berichtInhalt, zeileZuApproval, neuerCode, ganzzahl, freundlich, kanonisch, ketteVerifizieren, freigabeSignaturText, nachweisGilt, inhaltDiff: bhb2bInhaltDiff, meldungenEindampfen, fehlendeWochen, montagVon }
+        _intern: { berichtZuZeile, berichtKern, berichtInhalt, zeileZuApproval, neuerCode, ganzzahl, freundlich, kanonisch, ketteVerifizieren, freigabeSignaturText, nachweisGilt, firmaGiltBis, inhaltDiff: bhb2bInhaltDiff, meldungenEindampfen, fehlendeWochen, montagVon }
     };
 })();

@@ -34,7 +34,8 @@ runInContext(B2B, sb, { filename: 'bh-b2b.js' });
 const gilt = sb.BHB2B._intern.nachweisGilt;
 
 gruppe('nachweisGilt — dieselbe Matrix wie die SQL-Funktion');
-const jetzt = '2026-09-25T10:00:00Z';
+const jetzt = new Date(Date.now() - 30 * 86400000).toISOString();
+const vorMonaten = (n, tage = 0) => { const t = new Date(); t.setUTCMonth(t.getUTCMonth() - n); return new Date(+t - tage * 86400000).toISOString(); };
 const faelle = [
     [null, false, 'kein Betrieb'],
     [{}, false, 'keine Art'],
@@ -45,6 +46,8 @@ const faelle = [
     [{ nachweis_art: 'email', domain: 'brush-zahn.com', domain_verifiziert_at: jetzt, impressum_geprueft_at: jetzt }, false, 'E-Mail + Impressum, aber Firma hat nicht zugestimmt'],
     [{ nachweis_art: 'email', domain: 'brush-zahn.com', domain_verifiziert_at: jetzt, firma_bestaetigt_at: jetzt }, false, 'E-Mail + Firma, aber kein Impressum-Treffer'],
     [{ nachweis_art: 'email', domain: 'brush-zahn.com', domain_verifiziert_at: jetzt, impressum_geprueft_at: jetzt, firma_bestaetigt_at: jetzt }, true, 'E-Mail + Impressum + Zustimmung der Firma'],
+    [{ nachweis_art: 'email', domain: 'brush-zahn.com', domain_verifiziert_at: jetzt, impressum_geprueft_at: jetzt, firma_bestaetigt_at: vorMonaten(12, 1) }, false, 'Zustimmung der Firma aelter als zwoelf Monate: gesperrt'],
+    [{ nachweis_art: 'email', domain: 'brush-zahn.com', domain_verifiziert_at: vorMonaten(30), impressum_geprueft_at: vorMonaten(30), firma_bestaetigt_at: vorMonaten(11) }, true, 'nach elf Monaten gilt sie noch; Domain und Impressum laufen nicht ab'],
     [{ nachweis_art: 'dns', domain: 'brush-zahn.com', domain_verifiziert_at: jetzt, impressum_geprueft_at: null }, true, 'DNS braucht weder Impressum noch Firma'],
     [{ nachweis_art: 'dns', domain: 'brush-zahn.com', domain_verifiziert_at: jetzt }, true, 'DNS mit Domain + Zeitpunkt'],
     [{ nachweis_art: 'email', domain: 'brush-zahn.com', domain_verifiziert_at: null }, false, 'E-Mail ohne Zeitpunkt'],
@@ -84,7 +87,11 @@ function lade(lang, kontoDaten) {
         "var document = { documentElement: { lang: '" + lang + "' } };",
         'var kontoDaten = ' + JSON.stringify(kontoDaten) + ';',
         hole('abL'), escQuelle, holeVar('SUPPORT_MAIL'), holeVar('HAKEN'),
-        hole('nachweisZeile'), hole('wegFirmenadresse'), hole('wegManuell'),
+        hole('nachweisZeile'), hole('laeuftBaldAb'), hole('erneuernInhalt'), hole('wegFirmenadresse'), hole('wegManuell'),
+        'var speicher = ' + JSON.stringify((kontoDaten && kontoDaten.__postfach) || null) + ';',
+        'var sessionStorage = { getItem: () => speicher && JSON.stringify(speicher), setItem: (k, v) => { speicher = JSON.parse(v); }, removeItem: () => { speicher = null; } };',
+        "var POSTFACH_MERKER = 'x', postfachMerker = null, postfachMeldung = '', postfachText = " + JSON.stringify((kontoDaten && kontoDaten.__text) || '') + ';',
+        hole('postfachStand'), hole('wegPostfach'), holeBlock('var POSTFACH_GRUND = {', '        };'), hole('postfachGrund'),
         hole('freischaltText'), hole('freischaltMailto'),
         // Stufen beim E-Mail-Weg. domainPanel und abLocale sind hier nur
         // Attrappen — geprueft wird der Text der Stufen, nicht das DNS-Panel.
@@ -92,8 +99,8 @@ function lade(lang, kontoDaten) {
         'function abLocale() { return "de-DE"; }',
         'var firmaStand = ' + JSON.stringify((kontoDaten && kontoDaten.__stand) || null) + ';',
         'var firmaMeldung = ' + JSON.stringify((kontoDaten && kontoDaten.__meldung) || '') + ';',
-        hole('stufe'), hole('stufenInhalt'), hole('fmtTag'), holeBlock('var FIRMA_GRUND = {', '        };'), hole('firmaInhalt'),
-        'return { nachweisZeile, wegFirmenadresse, wegManuell, freischaltText, freischaltMailto, stufenInhalt, firmaInhalt };',
+        hole('stufe'), hole('stufenInhalt'), hole('fmtTag'), holeBlock('var FIRMA_GRUND = {', '        };'), hole('firmaGrund'), hole('firmaAdressen'), hole('firmaInhalt'),
+        'return { nachweisZeile, wegFirmenadresse, wegManuell, wegPostfach, postfachGrund, freischaltText, freischaltMailto, stufenInhalt, firmaInhalt };',
     ].join('\n');
     return new Function(quelle)();
 }
@@ -120,18 +127,35 @@ ok(body.length > 100 && body.length < 1500, 'Text hat Inhalt und bleibt unter de
 const en = lade('en', GMX).freischaltMailto();
 ok(new URLSearchParams(en.slice(en.indexOf('?') + 1)).get('subject').startsWith('Activate company: '), 'englische Fassung');
 
-gruppe('Weg fuer Freemail: Knopf UND Rueckfallebene');
-const html = f.wegManuell('gmx.de');
+gruppe('Private Anmelde-Adresse: Firmenpostfach per Code');
+const pf = f.wegPostfach('gmx.de');
+ok(pf.includes('id="abkPfMail"') && pf.includes('Code senden') && pf.includes('gmx.de bleibt'), 'fragt die Firmenadresse ab, die Anmeldung bleibt');
+ok(pf.includes('abkMailKopieren') && pf.includes('Keine Adresse bei der Firma?'), 'Rueckfall ohne Firmenadresse bleibt erreichbar');
+const offenerCode = { email: 'max@walder.com', betrieb: GMX.betriebId, konto: GMX.kontoEmail, at: Date.now() - 5 * 60000 };
+const pc = lade('de', Object.assign({}, GMX, { __postfach: offenerCode })).wegPostfach('gmx.de');
+ok(pc.includes('id="abkPfCode"') && pc.includes('<b>max@walder.com</b>') && pc.includes('one-time-code'), 'nach dem Neuladen steht wieder das Code-Feld da');
+ok(lade('de', Object.assign({}, GMX, { __postfach: Object.assign({}, offenerCode, { at: Date.now() - 31 * 60000 }) })).wegPostfach('gmx.de').includes('abkPfMail'), 'nach 30 Minuten wieder das Adressfeld');
+ok(lade('de', Object.assign({}, GMX, { __postfach: Object.assign({}, offenerCode, { betrieb: 'anderer' }) })).wegPostfach('gmx.de').includes('abkPfMail'), 'Merker eines anderen Betriebs zaehlt nicht');
+ok(lade('de', Object.assign({}, GMX, { __postfach: Object.assign({}, offenerCode, { konto: 'andere@gmx.de' }) })).wegPostfach('gmx.de').includes('abkPfMail'), 'Merker eines anderen Kontos auch nicht');
+const pboese = lade('de', Object.assign({}, GMX, { __text: '"><img src=x>', __postfach: null })).wegPostfach('"><img src=y>');
+ok(!pboese.includes('<img') && pboese.includes('&lt;img'), 'getippte Adresse und Domain escaped');
+ok(!lade('de', Object.assign({}, GMX, { __postfach: Object.assign({}, offenerCode, { email: '<img src=x>@y.de' }) })).wegPostfach('x').includes('<img'), 'gemerkte Adresse escaped');
+ok(f.postfachGrund({ grund: 'falsch', uebrig: 1 }).includes('ein Versuch.') && f.postfachGrund({ grund: 'falsch', uebrig: 3 }).includes('3 Versuche') && f.postfachGrund({ grund: 'falsch' }).includes('sechs Ziffern'), 'falscher Code: Zahl der Versuche');
+// Jeder Grund aus DB und Worker braucht einen eigenen Satz, sonst steht dort nur „ging nicht raus“.
+const allgemein = f.postfachGrund({ grund: 'gibtsnicht' });
+for (const g of ['adresse_ungueltig', 'freemail', 'zu_oft', 'zu_viele', 'abgelaufen', 'kein_code', 'ziel_voll', 'tag_voll', 'versand_fehlt', 'versand_gescheitert', 'netz', 'anmelden', 'schon_bestaetigt', 'eigene_adresse', 'adresse_fremd', 'keine_adresse', 'impressum_alt', 'abgelehnt', 'kein_impressum'])
+    ok(f.postfachGrund({ grund: g }) !== allgemein, 'eigener Satz fuer „' + g + '“');
+
+gruppe('Rueckfall per Mail: Knopf UND Adresse');
+const html = f.wegManuell();
 ok(html.includes('href="mailto:info@myworklog.de?subject='), 'fetter Knopf ist ein mailto-Link');
 ok(html.includes('abkMailKopieren'), '„Text kopieren" daneben — mailto tut ohne Mailprogramm NICHTS');
 ok(/>info@myworklog\.de</.test(html), 'Adresse steht lesbar da, nicht nur im href');
-ok(html.includes('<b>gmx.de</b>'), 'nennt den Grund: die Domain der Anmelde-Adresse');
 
 gruppe('Kein HTML aus Nutzerdaten');
 const boese = lade('de', Object.assign({}, GMX, { betrieb: '"><img src=x onerror=alert(1)>' }));
-const bhtml = boese.wegManuell('gmx.de" onmouseover="x');
+const bhtml = boese.wegManuell();
 ok(!bhtml.includes('<img'), 'Betriebsname landet nicht als Tag im href');
-ok(!bhtml.includes('onmouseover="x'), 'Domain wird escaped');
 ok(bhtml.includes('&quot;') || bhtml.includes('%22'), 'Gegenprobe: das Anfuehrungszeichen ist ueberhaupt angekommen');
 
 gruppe('Kopfzeile nennt, WIE bestaetigt wurde');
@@ -151,7 +175,13 @@ ok(zi.includes('Name steht im Impressum') && !zi.includes('abkImpressum()'), 'Im
 ok(z({ nachgewiesen: true, nachweisArt: 'email', domain: '<b>x' }).includes('&lt;b&gt;x'), 'Domain escaped');
 const zf = z({ nachgewiesen: true, nachweisArt: 'email', domain: 'brush-zahn.com', impressumUrl: 'https://brush-zahn.com/impressum', firmaEmail: 'info@brush-zahn.com' });
 ok(zf.includes('Firma hat zugestimmt') && zf.includes('info@brush-zahn.com'), 'E-Mail-Weg: Kopfzeile nennt die Zustimmung und die Adresse');
+const zb = (tage) => z({ nachgewiesen: true, nachweisArt: 'email', domain: 'x.de', impressumUrl: 'u', firmaEmail: 'info@x.de', firmaBis: new Date(Date.now() + tage * 86400000).toISOString() });
+ok(zb(20).includes('Zustimmung erneuern') && !zb(40).includes('Zustimmung erneuern'), 'in den letzten vier Wochen bietet die Seite das Erneuern an, vorher nicht');
+ok(!z({ nachgewiesen: true, nachweisArt: 'manuell' }).includes('Zustimmung erneuern'), 'von Hand freigeschaltete Betriebe laufen nicht ab');
 ok(!z({ nachgewiesen: true, nachweisArt: 'dns', domain: 'x.de' }).includes('Firma hat zugestimmt'), 'Gegenprobe: ohne Zustimmung keine solche Marke');
+
+const bis = sb.BHB2B._intern.firmaGiltBis;
+ok(bis({ firma_bestaetigt_at: '2028-02-29T10:00:00Z' }).startsWith('2029-02-28T10') && bis({ firma_bestaetigt_at: '2026-12-25T10:00:00Z' }).startsWith('2027-12-25T10'), 'Ablauf nach 12 Monaten, 29. Februar wie Postgres auf den 28.');
 
 gruppe('Stufen beim E-Mail-Weg');
 const EM = { betrieb: 'Walder GmbH', domain: 'walder.com', nachweisArt: 'email', nachgewiesen: false,
@@ -160,8 +190,10 @@ const s1 = lade('de', EM).stufenInhalt(EM);
 ok(s1.includes('id="abkImpBtn"') && s1.includes('id="abkImpErgebnis"'), 'ohne Impressum: Knopf + Ergebnisfeld in Schritt 2');
 ok(s1.includes('is-spaeter') && !s1.includes('id="abkFirma"'), 'Schritt 3 wartet, solange das Impressum fehlt');
 ok((s1.match(/class="abk-stufe /g) || []).length === 3, 'genau drei Schritte');
-ok(!s1.includes('So ein Postfach kann jeder anlegen') && !s1.includes('Sie haben eine Firmenadresse?'),
-    'Rueckfall-Weg ohne die Saetze fuer Freemail-Konten');
+ok(s1.includes('durch Ihre Anmeldung belegt') && lade('de', Object.assign({}, EM, { kontoEmail: 'max@gmail.com' })).stufenInhalt(Object.assign({}, EM, { kontoEmail: 'max@gmail.com' })).includes('per Code belegt'),
+    'Schritt 1 sagt, WIE die Adresse belegt wurde');
+const EMalt = Object.assign({}, EM, { impressumUrl: 'u', firmaEmail: 'info@walder.com', firmaBis: vorMonaten(0, 3) });
+ok(lade('de', EMalt).stufenInhalt(EMalt).includes('ist abgelaufen'), 'abgelaufene Zustimmung wird als solche benannt');
 ok(s1.includes('abkMailKopieren'), 'Rueckfall-Weg (Freischaltung per Mail) ist erreichbar');
 const EM2 = Object.assign({}, EM, { impressumUrl: 'https://walder.com/impressum', impressumEmails: ['info@walder.com'] });
 const s2 = lade('de', EM2).stufenInhalt(EM2);
@@ -180,19 +212,26 @@ const zwei = fi(Object.assign({}, EM2, { impressumEmails: ['info@walder.com', 'b
 ok((zwei.match(/type="radio"/g) || []).length === 2 && (zwei.match(/ checked/g) || []).length === 1, 'zwei Adressen: Auswahl, erste vorgewaehlt');
 ok(fi(Object.assign({}, EM2, { impressumEmails: [] })).includes('keine E-Mail-Adresse gefunden'), 'keine Adresse: Hinweis auf den manuellen Weg');
 const offen = fi(Object.assign({}, EM2, { __stand: { zustand: 'offen', an: 'info@walder.com', erstellt_at: '2026-09-25T10:00:00Z', laeuft_ab_at: '2026-10-02T10:00:00Z' } }));
-ok(offen.includes('<b>info@walder.com</b>') && offen.includes('Erneut senden') && offen.includes('Stand prüfen'), 'offene Anfrage: Adresse, Stand pruefen, erneut senden');
-ok(fi(Object.assign({}, EM2, { __stand: { zustand: 'abgelehnt', an: 'info@walder.com', entschieden_at: '2026-09-25T10:00:00Z' } })).includes('abgelehnt'), 'Ablehnung wird genannt');
+ok(offen.includes('Wir warten auf die Antwort von <b>info@walder.com</b>') && offen.includes('Erneut senden') && offen.includes('Stand prüfen'), 'offene Anfrage: Adresse, Stand pruefen, erneut senden');
+ok(fi(Object.assign({}, EM2, { __stand: { zustand: 'abgelehnt', an: 'info@walder.com', entschieden_at: new Date(Date.now() - 86400000).toISOString() } })).includes('abgelehnt'), 'Ablehnung wird genannt');
+ok(fi(Object.assign({}, EM2, { __stand: { zustand: 'abgelehnt', an: 'info@walder.com', entschieden_at: new Date(Date.now() - 8 * 86400000).toISOString() } })).includes('abkFirmaBtn'), 'nach sieben Tagen steht der Knopf wieder da');
+ok(fi(Object.assign({}, EM2, { __stand: { zustand: 'widerrufen', an: 'info@walder.com', entschieden_at: new Date().toISOString() } })).includes('zurückgenommen'), 'Widerruf der Firma wird genannt');
+ok(fi(Object.assign({}, EM2, { impressumEmails: ['max@walder.com', 'chef@walder.com'], __stand: { zustand: null, empfaenger: [] } })).includes('keine Adresse, die wir fragen können'), 'nur eigene Adressen im Impressum: eigener Hinweis statt „keine gefunden“');
+const eigen = fi(Object.assign({}, EM2, { kontoEmail: 'chef@walder.com', impressumEmails: ['chef@walder.com', 'info@walder.com'], __stand: { zustand: null, empfaenger: ['info@walder.com'] } }));
+ok(eigen.includes('info@walder.com') && !eigen.includes('chef@walder.com'), 'eigene Adresse steht nicht zur Wahl, solange es eine andere gibt');
+ok(fi(Object.assign({}, EM2, { kontoEmail: 'chef@walder.com', impressumEmails: ['chef@walder.com'] })).includes('chef@walder.com'), 'ist sie die einzige, bleibt sie waehlbar (Kleinbetrieb)');
 ok(fi(Object.assign({}, EM2, { __stand: { zustand: 'abgelaufen', an: 'info@walder.com' } })).includes('abgelaufen') , 'abgelaufene Anfrage: neu senden moeglich');
 ok(fi(Object.assign({}, EM2, { __meldung: 'zu_oft' })).includes('drei Anfragen'), 'Mengenbremse wird erklaert');
 const xa = fi(Object.assign({}, EM2, { impressumEmails: ['a"><img src=x>@x.de', 'b@x.de'] }));
 ok(!xa.includes('<img'), 'Adresse aus dem Impressum escaped (kommt von einer fremden Website)');
 
 gruppe('Link fuer die Firma: erst lesen, dann auf Klick entscheiden');
-const bf = SEITE.slice(SEITE.indexOf('        async function bootFirma('), SEITE.indexOf('        window.abfEntscheiden'));
+const bf = SEITE.slice(SEITE.indexOf('        async function bootFirma('), SEITE.indexOf('        // Die Firma oeffnet den Link nach ihrem Ja'));
 ok(bf.length > 200, 'bootFirma gefunden');
 ok(bf.includes("firmaAntwort(token, 'lesen')") && !/'ja'|'nein'/.test(bf), 'beim Oeffnen nur lesen — ein Mail-Scanner bestaetigt nichts');
 const ent = SEITE.slice(SEITE.indexOf('        window.abfEntscheiden'), SEITE.indexOf('        // ── Start'));
 ok(ent.includes("ja ? 'ja' : 'nein'") && ent.includes('replaceState'), 'Entscheidung erst im Klick-Handler, danach Token aus der Adresszeile');
+ok(ent.includes("ja ? 'ja' : 'nein'") && SEITE.includes("firmaAntwort(firmaToken, 'widerrufen')") && !bf.includes("'widerrufen')"), 'Widerruf erst nach Klick und Nachfrage, nie beim Oeffnen');
 const bootQ = SEITE.slice(SEITE.indexOf('        async function boot()'));
 ok(bootQ.indexOf('firma=') > -1 && bootQ.indexOf('firma=') < bootQ.indexOf('[#&]w='), '#firma= wird vor #w= und vor dem Konto-Weg ausgewertet');
 ok(B2B.slice(B2B.indexOf('async function bhb2bFirmaAntwort'), B2B.indexOf('/** Pruefung anstossen')).includes('fetch(') &&

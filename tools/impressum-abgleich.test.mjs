@@ -1,5 +1,5 @@
 // Impressum-Abgleich der Edge Function `impressum-pruefen`, die Adressen daraus
-// und der Text der Mail an die Firma (`firma-anfragen/mail.ts`).
+// Die Mail an die Firma verschickt der ai-proxy, ihr Test liegt neben dem Worker.
 // Laedt das echte Modul (Node >= 22.18 streift die TypeScript-Typen selbst ab).
 //
 //   node tools/impressum-abgleich.test.mjs
@@ -8,7 +8,6 @@ import {
     namensKern, normalisieren, nameImImpressum, istImpressum,
     impressumLinks, istPrivateIp, entitaetenAufloesen, impressumAdressen, adressenAuswahl,
 } from '../supabase/functions/impressum-pruefen/abgleich.ts';
-import { anfrageMail, entschaerfen } from '../supabase/functions/firma-anfragen/mail.ts';
 
 let bestanden = 0, fehler = 0;
 function ok(bed, name) {
@@ -118,22 +117,6 @@ ok(wahl.indexOf('chef@walder.com') > wahl.indexOf('info@walder.com'), 'persoenli
 const fremd = adressenAuswahl(['walder@t-online.de'], 'walder.com');
 ok(fremd.length === 1, 'Postfach bei einem anderen Anbieter bleibt waehlbar, wenn es das einzige ist');
 ok(impressumAdressen('<p>Impressum ohne Adresse</p>').length === 0, 'keine Adresse = leere Liste');
-
-// ── 8. Mail an die Firma: frei getippte Werte werden keine Links ─────────
-const mail = anfrageMail({
-    betrieb: 'Walder GmbH https://evil.example/login', domain: 'walder.com',
-    ausbilderName: '<script>x</script> www.evil.example', ausbilderEmail: 'max@walder.com',
-    link: 'https://myworklog.de/ausbilder/#firma=abc',
-});
-ok(!mail.html.includes('<script>'), 'kein HTML aus dem Anzeigenamen');
-ok((mail.html.match(/href=/g) || []).length === 1, 'genau EIN Link in der Mail — der Bestaetigungslink');
-ok(mail.html.includes('href="https://myworklog.de/ausbilder/#firma=abc"'), 'der Link zeigt auf myworklog.de');
-ok(!mail.text.includes('https://evil') && !mail.text.includes('www.evil'), 'Schema und www aus Nutzertext entfernt');
-ok(mail.text.includes('max@walder.com') && mail.text.includes('walder.com'), 'Person und Domain stehen drin');
-ok(!/[\r\n]/.test(mail.betreff), 'Betreff einzeilig');
-ok(entschaerfen('a'.repeat(200), 80).length === 80, 'Laenge begrenzt');
-const mailEn = anfrageMail({ betrieb: 'Walder GmbH', domain: 'walder.com', ausbilderName: '', ausbilderEmail: 'max@walder.com', link: 'https://myworklog.de/en/ausbilder/#firma=abc', en: true });
-ok(mailEn.betreff.startsWith('Please confirm') && mailEn.text.includes('max@walder.com'), 'englische Fassung, ohne Namen mit Adresse');
 
 console.log(`impressum-abgleich: ${bestanden} bestanden, ${fehler} fehlgeschlagen`);
 
