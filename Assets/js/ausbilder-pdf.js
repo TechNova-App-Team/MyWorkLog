@@ -25,8 +25,8 @@
 
     var SKRIPTE = [
         '/Assets/js/vendor/jspdf-2.5.1.umd.min.js?v=98ccf17aa1',
-        '/Assets/js/berichtsheft/bh-text.js?v=c09de7652e',
-        '/Assets/js/berichtsheft/ihk-formulare.js?v=bc0d94652b'
+        '/Assets/js/berichtsheft/bh-text.js?v=9708ed3a93',
+        '/Assets/js/berichtsheft/ihk-formulare.js?v=12e1186bd2'
     ];
 
     function eins(src) {

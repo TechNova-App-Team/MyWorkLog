@@ -120,12 +120,14 @@ async function blatt(stil) {
   const b = await browser(560, 900, 2.4, 'http://localhost:5001/berichtsheft/', `(async()=>{
     const r=reports.filter(x=>x.status==='signed').slice(-1)[0];
     openPDFModal(r.id);
-    await new Promise(z=>setTimeout(z,500));
-    selectPDFStyle('${stil}', document.querySelector('[data-style=${stil}]'));
-    await new Promise(z=>setTimeout(z,400));
-    const doc=document.getElementById('pdfDocPreview').cloneNode(true);
+    await new Promise(z=>setTimeout(z,1500));
+    selectPDFStyle('${stil}');
+    await new Promise(z=>setTimeout(z,1500));
+    // Die Vorschau ist das echte PDF als Canvas. Das Element selbst umhaengen: eine Kopie waere leer.
+    const doc=document.querySelector('#pdfDocPreview canvas');
+    if(!doc) throw new Error('keine Vorschau');
     document.body.innerHTML=''; document.body.style.cssText='margin:0;background:#fff;overflow:hidden';
-    doc.style.cssText='max-width:none;width:560px;box-shadow:none;border-radius:0;margin:0';
+    doc.style.cssText='display:block;width:560px;height:auto;box-shadow:none;border-radius:0;margin:0';
     document.body.appendChild(doc);
     await new Promise(z=>setTimeout(z,300));
     return Math.ceil(doc.getBoundingClientRect().height);
@@ -161,6 +163,6 @@ if (nur === 'alles' || nur === 'vorlagen') {
     const r=reports.filter(x=>x.status==='signed').slice(-1)[0];
     openPDFModal(r.id); await new Promise(z=>setTimeout(z,600));
     const reihe=['form','klassisch','klar','clean']; let jetzt=-1;
-    window.__f=t=>{ const i=Math.floor(t*4)%4; if(i!==jetzt){ jetzt=i; selectPDFStyle(reihe[i], document.querySelector('[data-style='+reihe[i]+']')); } return i; };
+    window.__f=t=>{ const i=Math.floor(t*4)%4; if(i!==jetzt){ jetzt=i; selectPDFStyle(reihe[i]); } return i; };
     return 'ok';})()`, 8);
 }

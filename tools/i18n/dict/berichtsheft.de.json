@@ -419,71 +419,63 @@
   "ihkBtnImport": {
     "wochen_importieren": "Wochen importieren"
   },
-  "pdfModal": {
-    "pdf_export_ihk_studio": "PDF Export — IHK Studio",
-    "konfigurieren": "Konfigurieren",
-    "vorschau": "Vorschau",
-    "export": "Export",
-    "persoenliche_daten": "Persönliche Daten",
-    "name_desder_auszubildenden": "Name des/der Auszubildenden",
-    "ausbildungsbetrieb": "Ausbildungsbetrieb",
-    "ausbilderin": "Ausbilder/in",
-    "ausbildungsberuf_abteilung": "Ausbildungsberuf / Abteilung",
-    "dokumentenvorlage": "Dokumenten-Vorlage",
+  "pdfTitel": {
+    "als_pdf_speichern": "Als PDF speichern"
+  },
+  "pdfVorlageT": {
+    "vorlage": "Vorlage"
+  },
+  "pdfDialog": {
     "ihkvordruck": "IHK-Vordruck",
     "klassisch": "Klassisch",
     "klar": "Klar",
     "schlicht": "Schlicht",
-    "optionen": "Optionen",
-    "exportieren": "Exportieren",
-    "drucken": "Drucken",
-    "ausbildungsnachweis_live_vorschau": "Ausbildungsnachweis — Live Vorschau",
     "pdfexport_schliessen": "PDF-Export schließen"
   },
-  "pdfModalSubtitle": {
-    "ausbildungsnachweis_konfigurieren_export": "Ausbildungsnachweis konfigurieren &\n                        exportieren"
-  },
   "pdfKammerSection": {
-    "kammer_vordruck": "Kammer & Vordruck",
     "deine_ihk": "Deine IHK",
     "vordruck": "Vordruck"
   },
+  "pdfAngaben": {
+    "deine_angaben": "Deine Angaben",
+    "dein_name": "Dein Name",
+    "ausbildungsbetrieb": "Ausbildungsbetrieb",
+    "ausbilderin": "Ausbilder/in",
+    "ausbildungsberuf_abteilung": "Ausbildungsberuf / Abteilung"
+  },
+  "pdfOptCover": {
+    "deckblatt_voranstellen": "Deckblatt voranstellen"
+  },
   "pdfCoverSection": {
-    "angaben_fuers_deckblatt": "Angaben fürs Deckblatt",
     "heftnr": "Heft-Nr.",
     "adresse": "Adresse",
     "fachrichtung_schwerpunkt": "Fachrichtung / Schwerpunkt",
     "beginn_der_ausbildung": "Beginn der Ausbildung",
     "ende_der_ausbildung": "Ende der Ausbildung"
   },
-  "pdfOptCover": {
-    "deckblatt_voranstellen": "Deckblatt voranstellen",
-    "stammdaten_hinweise_nach_bbig": "Stammdaten + Hinweise nach BBiG"
+  "pdfOptStyleList": {
+    "auf_dem_blatt": "Auf dem Blatt"
   },
   "pdfOptSig": {
-    "unterschriftenfeld": "Unterschriftenfeld",
-    "azubi_ausbilder_signatur": "Azubi + Ausbilder Signatur"
+    "unterschriftenfeld": "Unterschriftenfeld"
   },
   "pdfOptSchool": {
-    "berufsschule_einschliessen": "Berufsschule einschließen",
-    "wenn_daten_vorhanden": "Wenn Daten vorhanden"
-  },
-  "pdfOptFooter": {
-    "fusszeile_anzeigen": "Fußzeile anzeigen",
-    "appname_erstelldatum": "App-Name + Erstelldatum"
+    "berufsschule": "Berufsschule"
   },
   "pdfOptHours": {
-    "stundenspalte_zeigen": "Stunden-Spalte zeigen",
-    "std_pro_tag_sichtbar": "Std. pro Tag sichtbar"
+    "stunden_je_tag": "Stunden je Tag"
   },
-  "pdfExportBtn": {
-    "als_pdf_herunterladen": "Als PDF herunterladen"
+  "pdfOptFooter": {
+    "fusszeile_mit_erstelldatum": "Fußzeile mit Erstelldatum"
   },
-  "pdfExportAllBtn": {
-    "alle_kws": "Alle KWs"
+  "pdfExportText": {
+    "herunterladen": "Herunterladen"
   },
-  "pdfPreviewBadge": {
-    "ihk_format": "IHK Format"
+  "pdfDruckBtn": {
+    "drucken": "Drucken"
+  },
+  "pdfGanz": {
+    "ganzes_blatt_zeigen": "Ganzes Blatt zeigen"
   },
   "aiStudioFab": {
     "assistent": "Assistent",
@@ -743,26 +735,8 @@
   "freigabeResponse": {
     "link_oder_code_einfuegen": "Link oder Code einfügen"
   },
-  "pdfAzubiName": {
-    "zb_max_mustermann": "z.B. Max Mustermann"
-  },
-  "pdfBetrieb": {
-    "zb_musterfirma_gmbh": "z.B. Musterfirma GmbH"
-  },
-  "pdfAusbilder": {
-    "zb_maria_musterfrau": "z.B. Maria Musterfrau"
-  },
-  "pdfBeruf": {
-    "zb_fachinformatikerin_ae": "z.B. Fachinformatiker/in AE"
-  },
-  "pdfHeftNr": {
-    "zb_2": "z.B. 2"
-  },
   "pdfAdresse": {
     "strasse_plz_ort": "Straße, PLZ Ort"
-  },
-  "pdfFachrichtung": {
-    "zb_anwendungsentwicklung": "z.B. Anwendungsentwicklung"
   },
   "aisCustomPrompt": {
     "mo_alte_rechner_getauscht_windows": "Mo: alte Rechner getauscht, Windows aufgesetzt. Di: Tickets bearbeitet. Fr: Berufsschule, Netzwerktechnik"
@@ -807,6 +781,15 @@
   },
   "viewModal": {
     "ansicht_schliessen": "Ansicht schließen"
+  },
+  "pdfDocPreview": {
+    "vorschau_des_pdf": "Vorschau des PDF"
+  },
+  "pdfZurueck": {
+    "vorherige_woche": "Vorherige Woche"
+  },
+  "pdfVor": {
+    "naechste_woche": "Nächste Woche"
   },
   "aicKopf": {
     "schliessen": "Schließen"

@@ -76,7 +76,7 @@ const urls = [...SRC.matchAll(/'(\/Assets\/js\/[^'?]+)\?v=[0-9a-f]+'/g)].map(m =
 ist(urls.length === 3, 'drei Nachlade-Adressen mit ?v= (Stempel-Opt-in)', urls.join(', '));
 ist(urls.every(u => existsSync('.' + u)), 'alle Nachlade-Dateien existieren');
 const MODAL = lies('Assets/js/berichtsheft/bh-pdf-modal.js');
-ist(MODAL.includes('return ihkCtxAusBericht(report, {') && !MODAL.includes("'[Berufsschule] '"),
+ist(MODAL.includes('return ihkCtxAusBericht(report, {') && MODAL.includes('...stand') && !MODAL.includes("'[Berufsschule] '"),
     'Berichtsheft nutzt dieselbe Abbildung (keine zweite Kopie)');
 const AB = lies('pages/ausbilder/index.html');
 ist(/<script defer src="\/Assets\/js\/ausbilder-pdf\.js\?v=[0-9a-f]+"><\/script>/.test(AB), 'Seite laedt das Modul (gestempelt)');

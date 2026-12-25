@@ -1,108 +1,200 @@
 // ═══ BH-PDF-MODAL ═══
-// PDF-Dialog: Stilwahl, Kammer- und Vordruck-Auswahl, persoenliche Angaben,
-// Live-Vorschau.
-// Herausgeloest aus pages/berichtsheft/index.html.
+// Dialog „Als PDF speichern“: Vorlage, Kammer und Vordruck, Angaben, Vorschau, Drucken.
+// Die Vorschau IST das PDF: dieselbe Zeichenfunktion wie der Export (pdfWocheZeichnen in
+// bh-pdf-export.js), gerendert mit pdf.js. Bis v10.2.2 war sie ein nachgebautes HTML-Bild und zeigte
+// Tätigkeiten nach 65 Zeichen gekappt, keine Formatierung und nie das Deckblatt.
 
-// ═══════════════════════════════════════════════════════════
-// PDF EXPORT MODAL — IHK STUDIO
-// ═══════════════════════════════════════════════════════════
-
-let _pdfCurrentId = null;
+let _pdfCurrentId = null;       // offene Einzelwoche; null = mehrere
+let _pdfAuswahl = null;         // ids der in der Liste markierten Wochen; null = alle fertigen
 let _pdfCurrentStyle = 'form';
+let _pdfKonto = [];             // fertige Wochen, die nur im Betriebskonto liegen (pdfKontoWochen)
+let _pdfKontoLauf = 0;
+let _pdfBlatt = 0;              // welche Woche aus pdfUmfang() auf dem Tisch liegt
+let _pdfLauf = 0;               // laufende Nummer: ein überholter Lauf zeichnet nichts mehr
+let _pdfTimer = 0;
+const _pdfMiniLauf = {};       // dasselbe je Vorlage fuer die Miniaturen
+let _pdfFokusVorher = null;
+let _pdfScrollVorher = '';
 
-const PDF_LABELS = {
-    form: L('IHK-Vordruck', 'IHK form'),
-    klassisch: L('Klassisch', 'Classic'),
-    klar: L('Klar', 'Clear'),
-    clean: L('Schlicht', 'Plain')
-};
+const PDF_VORLAGEN = ['form', 'klassisch', 'klar', 'clean'];
 
-// Badge unter der Vorschau: Name der Vorlage + Wort fuer "Darstellung".
-function pdfBadgeLabel(style) {
-    return (PDF_LABELS[style] || '') + L(' Format', ' layout');
+const pdfEl = id => document.getElementById(id);
+const pdfWert = id => (pdfEl(id)?.value || '').trim();
+const pdfNachDatum = (a, b) => new Date(a.dateFrom || 0) - new Date(b.dateFrom || 0);
+
+// Welche Wochen kommen ins PDF? Markierte Wochen immer, auch Entwürfe: die hat jemand ausgesucht.
+// „Alle“ meint die fertigen.
+function pdfUmfang() {
+    if (_pdfAuswahl) return reports.filter(r => _pdfAuswahl.includes(r.id)).sort(pdfNachDatum);
+    if (_pdfCurrentId) return reports.filter(r => r.id === _pdfCurrentId).slice(0, 1);
+    return [...reports, ..._pdfKonto].filter(r => r.status === 'complete' || r.status === 'signed').sort(pdfNachDatum);
 }
 
-const DAYS_MAP = {
-    monday: 'Montag', tuesday: 'Dienstag', wednesday: 'Mittwoch',
-    thursday: 'Donnerstag', friday: 'Freitag'
-};
-const DAYS_ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+// Der IHK-Import legte den Ausbildungsbeginn als 01.09.2025 ab. Ein Datumsfeld nimmt nur 2025-09-01,
+// blieb leer und schrieb die Leere beim Oeffnen zurueck.
+function pdfIsoDatum(wert) {
+    const teile = String(wert || '').trim().split('.');
+    return teile.length === 3 ? `${teile[2]}-${teile[1].padStart(2, '0')}-${teile[0].padStart(2, '0')}` : String(wert || '');
+}
 
-function openPDFModal(id) {
-    bhMess('pdf_offen', { einzeln: !!id });
-    _pdfCurrentId = id || null;
-    const overlay = document.getElementById('pdfModal');
-    const subtitle = document.getElementById('pdfModalSubtitle');
+// id = eine Woche, null = alle fertigen; auswahl = mehrere bestimmte Wochen.
+function openPDFModal(id, auswahl) {
+    _pdfAuswahl = auswahl && auswahl.length > 1 ? [...auswahl] : null;
+    _pdfCurrentId = _pdfAuswahl ? null : (id || (auswahl && auswahl[0]) || null);
+    _pdfBlatt = 0;
+    _pdfKonto = [];
+    bhMess('pdf_offen', { einzeln: !!_pdfCurrentId });
 
-    // Load saved personal info
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem('pdf_personal_cfg') || '{}') || {}; } catch (e) { saved = {}; }
-    document.getElementById('pdfAzubiName').value = saved.name || '';
-    document.getElementById('pdfBetrieb').value = saved.betrieb || '';
-    document.getElementById('pdfAusbilder').value = saved.ausbilder || '';
-    document.getElementById('pdfBeruf').value = saved.beruf || '';
-    document.getElementById('pdfHeftNr').value = saved.heftNr || '';
-    document.getElementById('pdfAdresse').value = saved.adresse || '';
-    document.getElementById('pdfFachrichtung').value = saved.fachrichtung || '';
-    document.getElementById('pdfBeginn').value = saved.beginn || '';
-    document.getElementById('pdfEnde').value = saved.ende || '';
+    const setze = { pdfAzubiName: 'name', pdfBetrieb: 'betrieb', pdfAusbilder: 'ausbilder', pdfBeruf: 'beruf', pdfHeftNr: 'heftNr', pdfAdresse: 'adresse', pdfFachrichtung: 'fachrichtung', pdfBeginn: 'beginn', pdfEnde: 'ende' };
+    saved.beginn = pdfIsoDatum(saved.beginn);
+    saved.ende = pdfIsoDatum(saved.ende);
+    for (const feld in setze) pdfEl(feld).value = saved[setze[feld]] || '';
 
-    // Vorlage, Kammer und Vordruck wiederherstellen
+    const liste = pdfUmfang();
+    const einzeln = _pdfCurrentId ? liste[0] : null;
+    if (einzeln && !saved.beruf && einzeln.department) pdfEl('pdfBeruf').value = einzeln.department;
+
     // 'ihk' und 'modern' gab es bis v8.1.1 — gespeicherte Wahl auf die Nachfolger heben.
     const alt = { ihk: 'klassisch', modern: 'klar' }[saved.style] || saved.style;
-    _pdfCurrentStyle = PDF_LABELS[alt] ? alt : 'form';
-    document.querySelectorAll('.pdf-style-card').forEach(c =>
-        c.classList.toggle('selected', c.dataset.style === _pdfCurrentStyle));
-    document.getElementById('pdfPreviewBadge').textContent = pdfBadgeLabel(_pdfCurrentStyle);
-    document.getElementById('pdfDocPreview').className = 'pdf-doc style-' + _pdfCurrentStyle;
+    _pdfCurrentStyle = PDF_VORLAGEN.includes(alt) ? alt : 'form';
     populateIhkSelects(saved.kammer, saved.formular);
-    document.getElementById('pdfOptCover').classList.toggle('on', !!saved.cover);
+    pdfSchalterSetzen(pdfEl('pdfOptCover'), !!saved.cover);
     syncPDFPanels();
 
-    if (id) {
-        const r = reports.find(x => x.id === id);
-        if (r) {
-            subtitle.textContent = L(
-                `KW ${r.week} · ${r.year}. Ausbildungsjahr · ${formatDate(r.dateFrom)} – ${formatDate(r.dateTo)}`,
-                `CW ${r.week} · Training year ${r.year} · ${formatDate(r.dateFrom)} – ${formatDate(r.dateTo)}`);
-            // Pre-fill department if beruf empty
-            if (!saved.beruf && r.department) document.getElementById('pdfBeruf').value = r.department;
-        }
-        // Hide "Alle KWs" button, show single export
-        document.getElementById('pdfExportAllBtn').style.display = 'none';
-        document.getElementById('pdfExportBtn').textContent = '';
-        document.getElementById('pdfExportBtn').innerHTML = '<svg class="icon"><use href="#i-file"/></svg> ' + L('Als PDF herunterladen', 'Download as PDF');
-    } else {
-        subtitle.textContent = L('Alle Berichte als Jahresbericht exportieren', 'Export all reports as a yearly report');
-        document.getElementById('pdfExportAllBtn').style.display = '';
-    }
+    // Ausgefüllt reicht eine Zeile; fehlt etwas Wichtiges, stehen die Felder offen.
+    pdfEl('pdfAngaben').open = !(pdfWert('pdfAzubiName') && pdfWert('pdfBetrieb'));
 
-    updatePDFPreview();
-    overlay.classList.add('active');
+    _pdfExportLauf++;       // ein noch laufendes Sammel-PDF fasst diesen Dialog nicht mehr an
+    pdfExportSperre(false);
+    pdfKopfZeichnen(liste, einzeln);
+    updateFormNote();
+    pdfEl('pdfTisch').classList.remove('is-ganz');
+    pdfGanzText(false);
+    pdfEl('pdfDocPreview').replaceChildren(pdfLeeresBlatt());
+    document.querySelectorAll('.pdf-mini').forEach(m => m.replaceChildren());
+
+    if (!pdfEl('pdfModal').classList.contains('active')) {
+        _pdfFokusVorher = document.activeElement;
+        _pdfScrollVorher = document.body.style.overflow;    // darunter kann die Wochenansicht offen sein
+    }
+    pdfEl('pdfModal').classList.add('active');
     document.body.style.overflow = 'hidden';
+    pdfEl('pdfDialog').focus({ preventScroll: true });
+    _savePDFPersonalCfg();
+    pdfVorschauZeichnen().then(() => pdfMiniaturen(PDF_VORLAGEN));
+    if (!_pdfAuswahl && !_pdfCurrentId) pdfKontoNachladen(++_pdfKontoLauf);
+}
+
+async function pdfKontoNachladen(lauf) {
+    let wochen = [];
+    try { wochen = await pdfKontoWochen(); } catch (e) { console.warn('PDF, Betriebskonto:', e); }
+    // Laeuft schon ein Export, bleibt der Dialog bei dem, was gerade gespeichert wird.
+    if (!wochen.length || lauf !== _pdfKontoLauf || pdfEl('pdfExportBtn').classList.contains('is-laeuft')) return;
+    const offen = pdfUmfang()[_pdfBlatt];
+    _pdfKonto = wochen;
+    const liste = pdfUmfang();
+    _pdfBlatt = Math.max(0, liste.indexOf(offen));
+    pdfKopfZeichnen(liste, null);
+    updateFormNote();
+    pdfVorschauZeichnen().then(() => pdfMiniaturen(PDF_VORLAGEN));
 }
 
 function closePDFModal() {
     _savePDFPersonalCfg();
-    document.getElementById('pdfModal').classList.remove('active');
-    document.body.style.overflow = '';
+    clearTimeout(_pdfTimer);
+    _pdfLauf++;
+    _pdfKontoLauf++;
+    PDF_VORLAGEN.forEach(s => { _pdfMiniLauf[s] = (_pdfMiniLauf[s] || 0) + 1; });
+    if (!pdfEl('pdfModal').classList.contains('active')) return;
+    pdfEl('pdfModal').classList.remove('active');
+    document.body.style.overflow = _pdfScrollVorher;
+    if (_pdfFokusVorher && _pdfFokusVorher.isConnected) _pdfFokusVorher.focus({ preventScroll: true });
+    _pdfFokusVorher = null;
 }
 
-function selectPDFStyle(style, el) {
+// Tab bleibt im Dialog: dahinter liegt die ganze Seite.
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !pdfEl('pdfModal')?.classList.contains('active')) return;
+    const ziele = [...pdfEl('pdfDialog').querySelectorAll('button, input, select, summary, [tabindex="0"]')]
+        .filter(z => !z.disabled && z.getClientRects().length);
+    const drin = pdfEl('pdfDialog').contains(document.activeElement);
+    const rand = e.shiftKey ? ziele[0] : ziele[ziele.length - 1];
+    if (drin && document.activeElement !== rand && !(e.shiftKey && document.activeElement === pdfEl('pdfDialog'))) return;
+    e.preventDefault();
+    (e.shiftKey ? ziele[ziele.length - 1] : ziele[0]).focus();
+});
+
+function pdfKopfZeichnen(liste, einzeln) {
+    const n = liste.length;
+    const kw = pdfEl('pdfKw');
+    kw.hidden = !einzeln;
+    if (einzeln) {
+        kw.textContent = L('KW ', 'CW ') + einzeln.week;
+        pdfEl('pdfModalSubtitle').textContent = `${formatDate(einzeln.dateFrom)} – ${formatDate(einzeln.dateTo)}`;
+    } else if (_pdfAuswahl) {
+        pdfEl('pdfModalSubtitle').textContent = L(`${n} ausgewählte Wochen in einem PDF`, `${n} selected weeks in one PDF`);
+    } else {
+        pdfEl('pdfModalSubtitle').textContent = n === 0 ? L('Noch keine Woche ist fertig', 'No week is finished yet')
+            : n === 1 ? L('Deine fertige Woche', 'Your finished week')
+                : L(`Alle ${n} fertigen Wochen in einem PDF`, `All ${n} finished weeks in one PDF`);
+        const k = _pdfKonto.length;
+        if (k) pdfEl('pdfModalSubtitle').textContent += L(`, ${k} davon aus deinem Betriebskonto`, `, ${k} of them from your company account`);
+    }
+    const mehrere = n > 1;
+    pdfEl('pdfBlaettern').hidden = !mehrere;
+    pdfEl('pdfNurDieseBtn').hidden = !mehrere;
+    pdfEl('pdfDocPreview').classList.toggle('is-stapel', mehrere);
+    pdfEl('pdfExportBtn').disabled = !n;
+    pdfEl('pdfDruckBtn').disabled = !n;
+    // Ohne eingebauten PDF-Betrachter kann die Seite das PDF nicht an den Drucker geben. Am Handy
+    // druckt man das gespeicherte PDF.
+    pdfEl('pdfDruckBtn').hidden = navigator.pdfViewerEnabled === false || matchMedia('(pointer: coarse)').matches;
+    pdfHauptknopfText();
+    pdfStandZeichnen(liste);
+}
+
+function pdfHauptknopfText(text) {
+    const n = pdfUmfang().length;
+    pdfEl('pdfExportText').textContent = text
+        || (n > 1 ? L(`${n} Wochen herunterladen`, `Download ${n} weeks`) : L('Herunterladen', 'Download'));
+}
+
+function pdfStandZeichnen(liste) {
+    if (liste.length < 2) return;
+    const kw = L('KW ', 'CW ') + liste[_pdfBlatt].week;
+    pdfEl('pdfBlattStand').textContent = `${kw}, ${_pdfBlatt + 1} ${L('von', 'of')} ${liste.length}`;
+    pdfEl('pdfNurDieseBtn').textContent = L('Nur ', 'Only ') + kw;
+    pdfEl('pdfZurueck').disabled = _pdfBlatt === 0;
+    pdfEl('pdfVor').disabled = _pdfBlatt === liste.length - 1;
+}
+
+function pdfBlaettern(schritt) {
+    const liste = pdfUmfang();
+    _pdfBlatt = Math.max(0, Math.min(liste.length - 1, _pdfBlatt + schritt));
+    pdfStandZeichnen(liste);
+    pdfEl('pdfDocPreview').scrollTop = 0;
+    pdfEl('pdfDocPreview').classList.add('is-wechsel');     // das alte Blatt gehoert nicht mehr zur Beschriftung
+    pdfVorschauZeichnen();
+}
+
+function selectPDFStyle(style) {
     _pdfCurrentStyle = style;
-    document.querySelectorAll('.pdf-style-card').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    document.getElementById('pdfPreviewBadge').textContent = pdfBadgeLabel(style);
-    const doc = document.getElementById('pdfDocPreview');
-    doc.className = 'pdf-doc style-' + style;
     syncPDFPanels();
     updatePDFPreview();
+}
+
+function pdfSchalterSetzen(el, an) {
+    el.classList.toggle('on', an);
+    el.setAttribute('aria-checked', String(an));
 }
 
 function togglePDFOpt(el) {
-    el.classList.toggle('on');
+    pdfSchalterSetzen(el, !el.classList.contains('on'));
     syncPDFPanels();
     updatePDFPreview();
+    pdfMiniaturen(PDF_VORLAGEN);
 }
 
 // ── IHK-VORDRUCK: Kammer- und Formularauswahl ───────────────────────
@@ -110,7 +202,7 @@ function togglePDFOpt(el) {
 function isFormStyle() { return _pdfCurrentStyle === 'form'; }
 
 function populateIhkSelects(kammerId, formId) {
-    const kSel = document.getElementById('pdfKammer');
+    const kSel = pdfEl('pdfKammer');
     if (!kSel || typeof IHK_KAMMERN === 'undefined') return;
     kSel.innerHTML = IHK_KAMMERN.map(k =>
         `<option value="${k.id}">${escapeHtml(k.name)}</option>`).join('');
@@ -119,8 +211,8 @@ function populateIhkSelects(kammerId, formId) {
 }
 
 function fillFormularSelect(formId) {
-    const kammer = getIhkKammer(document.getElementById('pdfKammer').value);
-    const fSel = document.getElementById('pdfFormular');
+    const kammer = getIhkKammer(pdfEl('pdfKammer').value);
+    const fSel = pdfEl('pdfFormular');
     fSel.innerHTML = kammer.forms.map(id =>
         `<option value="${id}">${escapeHtml(ihkFormLabel(id))}</option>`).join('');
     fSel.value = kammer.forms.includes(formId) ? formId : kammer.forms[0];
@@ -128,27 +220,31 @@ function fillFormularSelect(formId) {
 }
 
 function onPDFKammerChange() {
-    fillFormularSelect(document.getElementById('pdfFormular').value);
+    fillFormularSelect(pdfEl('pdfFormular').value);
+    onPDFFormularChange();
+}
+
+function onPDFFormularChange() {
+    updateFormNote();
     updatePDFPreview();
+    pdfMiniaturen(['form']);
 }
 
 // Der Hinweis unter der Auswahl sagt, ob der Vordruck dieser Kammer
 // wirklich geprueft wurde. Alles andere waere eine Genauigkeit
 // vorgetaeuscht, die nicht dahintersteckt.
 function updateFormNote() {
-    const note = document.getElementById('pdfFormNote');
+    const note = pdfEl('pdfFormNote');
     if (!note) return;
-    const kammer = getIhkKammer(document.getElementById('pdfKammer').value);
-    const formId = document.getElementById('pdfFormular').value;
-    if (!IHK_FORMS[formId]) { note.innerHTML = ''; return; }
-    const en = ihkIsEnglish();
-    note.classList.toggle('checked', !!kammer.verified);
-    note.innerHTML = `<strong>${escapeHtml(ihkFormLabel(formId))}</strong> — ${escapeHtml(ihkFormHint(formId))}.<br>` +
-        (kammer.verified
-            ? (en ? 'Field labels taken verbatim from this chamber&#39;s official form.'
-                : 'Feldbeschriftungen wörtlich aus dem Vordruck dieser Kammer übernommen.')
-            : (en ? 'This chamber&#39;s own form was not checked individually — the DIHK standard applies, which most chambers hand out unchanged. If yours differs, pick another form above.'
-                : 'Vordruck dieser Kammer nicht einzeln geprüft — es gilt das DIHK-Muster, das die meisten Kammern unverändert ausgeben. Weicht deins ab, wähle oben einen anderen Vordruck.'));
+    const kammer = getIhkKammer(pdfEl('pdfKammer').value);
+    const formId = pdfEl('pdfFormular').value;
+    if (!IHK_FORMS[formId]) { note.textContent = ''; return; }
+    const ohneTage = IHK_FORMS[formId].cadence === 'daily' && pdfUmfang().some(r => r.mode !== 'daily');
+    note.textContent = (ohneTage ? L('Wochentexte ohne einzelne Tage stehen auf diesem Tagesblatt unten in der Zeile „Woche“. Auf dem Wochenblatt passen sie besser. ',
+        'Weekly texts without separate days go into the “Woche” row at the bottom of this daily form. The weekly form suits them better. ') : '') + `${ihkFormHint(formId)}. ` + (kammer.verified
+        ? L('Feldnamen wörtlich aus dem Vordruck dieser Kammer.', 'Field names taken verbatim from this chamber’s form.')
+        : L('Den Vordruck dieser Kammer haben wir nicht einzeln geprüft. Hier gilt das DIHK-Muster, das die meisten Kammern unverändert ausgeben. Weicht deiner ab, wähle oben einen anderen.',
+            'We have not checked this chamber’s own form individually. The DIHK standard applies here, which most chambers hand out unchanged. If yours differs, pick another one above.'));
 }
 
 // Blendet ein, was zur gewaehlten Vorlage gehoert. Beim amtlichen
@@ -157,16 +253,16 @@ function updateFormNote() {
 // wirkungslos und damit irrefuehrend.
 function syncPDFPanels() {
     const form = isFormStyle();
-    document.getElementById('pdfKammerSection').style.display = form ? '' : 'none';
-    document.getElementById('pdfOptFormList').style.display = form ? '' : 'none';
-    document.getElementById('pdfOptStyleList').style.display = form ? 'none' : '';
-    const coverOn = document.getElementById('pdfOptCover').classList.contains('on');
-    document.getElementById('pdfCoverSection').style.display = (form && coverOn) ? '' : 'none';
-    if (form) updateFormNote();
+    document.querySelectorAll('.pdf-vorlage').forEach(k =>
+        k.setAttribute('aria-pressed', String(k.dataset.style === _pdfCurrentStyle)));
+    pdfEl('pdfKammerSection').hidden = !form;
+    pdfEl('pdfOptFormList').hidden = !form;
+    pdfEl('pdfOptStyleList').hidden = form;
+    pdfEl('pdfCoverSection').hidden = !pdfEl('pdfOptCover').classList.contains('on');
 }
 
 function _savePDFPersonalCfg() {
-    const v = id => document.getElementById(id)?.value || '';
+    const v = id => pdfEl(id)?.value || '';
     const cfg = {
         name: v('pdfAzubiName'),
         betrieb: v('pdfBetrieb'),
@@ -180,147 +276,183 @@ function _savePDFPersonalCfg() {
         style: _pdfCurrentStyle,
         kammer: v('pdfKammer'),
         formular: v('pdfFormular'),
-        cover: !!document.getElementById('pdfOptCover')?.classList.contains('on')
+        cover: !!pdfEl('pdfOptCover')?.classList.contains('on')
     };
-    localStorage.setItem('pdf_personal_cfg', JSON.stringify(cfg));
+    // Voller Speicher darf den Dialog nicht festhalten: das hier laeuft auch beim Schliessen.
+    try { localStorage.setItem('pdf_personal_cfg', JSON.stringify(cfg)); } catch (e) { console.warn('PDF-Angaben nicht gemerkt:', e); }
+    pdfEl('pdfAngabenKurz').textContent = [cfg.name, cfg.betrieb].map(t => t.trim()).filter(Boolean).join(', ');
+}
+
+// Alles, was das Zeichnen aus dem Dialog braucht, einmal gelesen.
+function pdfStandLesen() {
+    const an = id => pdfEl(id).classList.contains('on');
+    return {
+        stil: _pdfCurrentStyle, formular: pdfWert('pdfFormular') || 'dihk-w', deckblatt: an('pdfOptCover'),
+        name: pdfWert('pdfAzubiName'), betrieb: pdfWert('pdfBetrieb'), ausbilder: pdfWert('pdfAusbilder'), beruf: pdfWert('pdfBeruf'),
+        adresse: pdfWert('pdfAdresse'), fachrichtung: pdfWert('pdfFachrichtung'), heftNr: pdfWert('pdfHeftNr'),
+        beginn: pdfWert('pdfBeginn'), ende: pdfWert('pdfEnde'),
+        optSig: an('pdfOptSig'), optSchool: an('pdfOptSchool'), optFooter: an('pdfOptFooter'), optHours: an('pdfOptHours')
+    };
 }
 
 // Kopfwerte aus dem PDF-Dialog; die Abbildung Bericht → Vordruck-Bloecke steht
 // EINMAL in ihk-formulare.js (ihkCtxAusBericht), die /ausbilder/ fuer das
 // Gesamt-PDF genauso nutzt.
-function buildIhkCtx(report) {
-    const v = id => (document.getElementById(id)?.value || '').trim();
-    return ihkCtxAusBericht(report, {
-        name: v('pdfAzubiName'), bereich: v('pdfBeruf'), adresse: v('pdfAdresse'),
-        beruf: v('pdfBeruf'), fachrichtung: v('pdfFachrichtung'), betrieb: v('pdfBetrieb'),
-        ausbilder: v('pdfAusbilder'), heftNr: v('pdfHeftNr'), beginn: v('pdfBeginn'), ende: v('pdfEnde')
-    });
+function buildIhkCtx(report, stand) {
+    return ihkCtxAusBericht(report, { ...stand, bereich: stand.beruf });
 }
 
-function currentIhkModel(report) {
-    const formId = document.getElementById('pdfFormular')?.value || 'dihk-w';
-    const model = buildIhkFormModel(formId, buildIhkCtx(report));
-    if (!document.getElementById('pdfOptCover')?.classList.contains('on')) model.cover = null;
+function currentIhkModel(report, stand) {
+    const model = buildIhkFormModel(stand.formular, buildIhkCtx(report, stand));
+    if (!stand.deckblatt) model.cover = null;
     return model;
 }
 
+// ── VORSCHAU ────────────────────────────────────────────────────────
+
 function updatePDFPreview() {
     _savePDFPersonalCfg();
-    const report = _pdfCurrentId ? reports.find(r => r.id === _pdfCurrentId) : reports[0];
-    if (!report) {
-        document.getElementById('pdfDocPreview').innerHTML = `<div style="padding:30px;text-align:center;font-size:9px;color:#888;font-family:Arial">${L('Kein Bericht ausgewählt', 'No report selected')}</div>`;
-        return;
-    }
-
-    if (isFormStyle()) {
-        document.getElementById('pdfDocPreview').innerHTML = ihkFormToHtml(currentIhkModel(report));
-        return;
-    }
-
-    const name = escapeHtml(document.getElementById('pdfAzubiName').value) || 'Max Mustermann';
-    const betrieb = escapeHtml(document.getElementById('pdfBetrieb').value) || 'Ausbildungsbetrieb';
-    const ausbilder = escapeHtml(document.getElementById('pdfAusbilder').value) || 'Ausbilder/in';
-    const beruf = escapeHtml(document.getElementById('pdfBeruf').value) || escapeHtml(report.department || '') || 'Ausbildungsberuf';
-
-    const showSig = document.getElementById('pdfOptSig')?.classList.contains('on');
-    const showSchool = document.getElementById('pdfOptSchool')?.classList.contains('on');
-    const showFooter = document.getElementById('pdfOptFooter')?.classList.contains('on');
-    const showHours = document.getElementById('pdfOptHours')?.classList.contains('on');
-
-    const statusLabel = { incomplete: 'Entwurf', complete: 'Vollständig', signed: 'Unterschrieben' }[report.status] || 'Entwurf';
-    const zeitraum = `${formatDate(report.dateFrom)} – ${formatDate(report.dateTo)}`;
-
-    // Vorschau zeigt Klartext: die Formatierung (bh-text.js) sieht man im PDF selbst
-    const kt = (t) => (typeof BHText !== 'undefined' ? BHText.klartext(t || '') : String(t || ''));
-    // Build activities rows
-    let activityRows = '';
-    if (report.mode === 'daily' && report.dailyActivities) {
-        DAYS_ORDER.forEach(key => {
-            const text = kt(report.dailyActivities[key]);
-            if (!text) return;
-            const hrs = report.dailyHours ? report.dailyHours[key] : null;
-            const firstLine = text.split('\n')[0].replace(/^[•\-]\s*/, '').substring(0, 65);
-            activityRows += `<tr>
-                        <td class="doc-day-label">${DAYS_MAP[key]}</td>
-                        <td>${escapeHtml(firstLine)}${text.split('\n').length > 1 ? '…' : ''}</td>
-                        ${showHours ? `<td class="doc-hours-label">${hrs ? hrs + ' h' : ''}</td>` : ''}
-                    </tr>`;
-        });
-    } else if (report.activities) {
-        const lines = kt(report.activities).split('\n').slice(0, 5);
-        lines.forEach((line, i) => {
-            const day = DAYS_ORDER[i];
-            const dayName = DAYS_MAP[day] || `Tag ${i + 1}`;
-            activityRows += `<tr>
-                        <td class="doc-day-label">${dayName}</td>
-                        <td>${escapeHtml(line.replace(/^[•\-]\s*/, '').substring(0, 65))}</td>
-                        ${showHours ? '<td class="doc-hours-label"></td>' : ''}
-                    </tr>`;
-        });
-    }
-
-    const schoolHtml = showSchool && report.school ? `
-                <div class="doc-school">
-                    <div class="doc-school-head">Berufsschule</div>
-                    <div class="doc-school-body">${escapeHtml(kt(report.school).split('\n')[0].substring(0, 120))}${report.school.length > 120 ? '…' : ''}</div>
-                </div>` : '';
-
-    const sigHtml = showSig ? `
-                <div class="doc-sig">
-                    <div><div class="doc-sig-line"></div><div class="doc-sig-label">Datum, Unterschrift Auszubildende/r</div></div>
-                    <div><div class="doc-sig-line"></div><div class="doc-sig-label">Datum, Unterschrift Ausbilder/in</div></div>
-                </div>` : '';
-
-    const footerHtml = showFooter ? `
-                <div class="doc-footer">MyWorkLog · Erstellt am ${new Date().toLocaleDateString((window.mwlLocale ? window.mwlLocale() : document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE'))} · Ausbildungsnachweis gem. §14 BBiG</div>` : '';
-
-    document.getElementById('pdfDocPreview').innerHTML = `
-                <div class="doc-header">
-                    <div class="doc-header-title">Ausbildungsnachweis</div>
-                    <div class="doc-header-week">Kalenderwoche ${report.week} · ${zeitraum}</div>
-                    <div class="doc-header-meta">${zeitraum} · ${report.year}. Ausbildungsjahr · ${statusLabel}</div>
-                    <div class="doc-header-sub">${report.year}. Ausbildungsjahr · ${statusLabel} · gemäß § 14 BBiG</div>
-                    <div class="doc-kw-num">KW ${report.week}</div>
-                </div>
-                <div class="doc-rule"></div>
-                <div class="doc-info-grid">
-                    <div class="doc-info-cell"><div class="doc-info-key">Auszubildende/r</div><div class="doc-info-val">${name}</div></div>
-                    <div class="doc-info-cell"><div class="doc-info-key">Ausbildungsbetrieb</div><div class="doc-info-val">${betrieb}</div></div>
-                    <div class="doc-info-cell is-zeitraum"><div class="doc-info-key">Zeitraum</div><div class="doc-info-val">${zeitraum}</div></div>
-                    <div class="doc-info-cell"><div class="doc-info-key">Beruf / Abteilung</div><div class="doc-info-val">${beruf}</div></div>
-                    <div class="doc-info-cell is-ausbilder"><div class="doc-info-key">Ausbilder/in</div><div class="doc-info-val">${ausbilder}</div></div>
-                </div>
-                <div class="doc-section">
-                    <div class="doc-section-head">Ausgeführte Tätigkeiten im Betrieb</div>
-                    <table class="doc-table">
-                        <thead><tr>
-                            <th>Tag</th><th>Tätigkeit</th>${showHours ? '<th>Std.</th>' : ''}
-                        </tr></thead>
-                        <tbody>${activityRows || '<tr><td colspan="3" style="color:#aaa;font-style:italic;padding:10px 8px;font-size:7px;">Keine Tätigkeiten eingetragen</td></tr>'}</tbody>
-                    </table>
-                </div>
-                ${schoolHtml}
-                ${sigHtml}
-                ${footerHtml}
-            `;
+    clearTimeout(_pdfTimer);
+    _pdfTimer = setTimeout(pdfVorschauZeichnen, 140);   // beim Tippen nicht je Buchstabe ein PDF
 }
+
+function pdfLeeresBlatt(text) {
+    const blatt = document.createElement('div');
+    blatt.className = 'pdf-blatt';
+    if (text) {
+        const p = document.createElement('p');
+        p.className = 'pdf-blatt-text';
+        p.textContent = text;
+        blatt.appendChild(p);
+    }
+    return blatt;
+}
+
+// Seiten einer Woche als Canvas. breite in CSS-Pixeln.
+async function pdfSeiten(report, stil, deckblatt, breite, nurErste) {
+    const stand = { ...pdfStandLesen(), stil };
+    const pdfjs = await ladePdfjs();
+    const doc = new jspdf.jsPDF('p', 'mm', 'a4');
+    pdfWocheZeichnen(doc, report, stand, deckblatt);
+    const pdf = await pdfjs.getDocument({ data: doc.output('arraybuffer'), isEvalSupported: false }).promise;
+    try {
+        const seiten = [];
+        for (let i = 1; i <= (nurErste ? 1 : pdf.numPages); i++) {
+            const seite = await pdf.getPage(i);
+            const dichte = Math.max(window.devicePixelRatio || 1, 2);
+            const viewport = seite.getViewport({ scale: breite * dichte / seite.getViewport({ scale: 1 }).width });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(viewport.width);
+            canvas.height = Math.round(viewport.height);
+            await seite.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+            canvas.setAttribute('aria-hidden', 'true');
+            // Ein Bild kann ein Screenreader nicht lesen: der Text der Seite kommt aus demselben PDF dazu.
+            if (!nurErste) canvas.mwlText = (await seite.getTextContent()).items.map(t => t.str + (t.hasEOL ? '\n' : ' ')).join('').trim();
+            seiten.push(canvas);
+        }
+        return seiten;
+    } finally { pdf.destroy(); }
+}
+
+async function pdfVorschauZeichnen() {
+    const lauf = ++_pdfLauf;
+    const tisch = pdfEl('pdfDocPreview');
+    const report = pdfUmfang()[_pdfBlatt];
+    pdfEl('pdfGanz').hidden = !report;
+    if (!report) {
+        tisch.replaceChildren(pdfLeeresBlatt(L('Hier liegt deine erste Woche, sobald sie auf „Vollständig“ steht. Einen Entwurf speicherst du über den PDF-Knopf in der Wochenliste.',
+            'Your first week appears here once it is marked “Complete”. To save a draft, use the PDF button in the list of weeks.')));
+        return;
+    }
+    try {
+        const breite = tisch.firstElementChild?.clientWidth || 480;
+        const seiten = await pdfSeiten(report, _pdfCurrentStyle, _pdfBlatt === 0, breite);
+        if (lauf !== _pdfLauf) return;
+        tisch.replaceChildren(...seiten.map(c => {
+            const blatt = pdfLeeresBlatt();
+            blatt.appendChild(c);
+            const text = document.createElement('p');
+            text.className = 'rm-vh';
+            text.translate = false;
+            text.textContent = c.mwlText;
+            blatt.appendChild(text);
+            return blatt;
+        }));
+        tisch.classList.remove('is-wechsel');
+    } catch (e) {
+        if (lauf !== _pdfLauf) return;
+        console.warn('PDF-Vorschau:', e);
+        tisch.classList.remove('is-wechsel');
+        tisch.replaceChildren(pdfLeeresBlatt(L('Die Vorschau lädt gerade nicht. Herunterladen geht trotzdem.',
+            'The preview is not loading right now. Downloading still works.')));
+    }
+}
+
+// Die vier Vorlagen klein, mit der eigenen Woche. Fehlt pdf.js, bleiben leere Blätter stehen — die
+// Namen darunter reichen zum Wählen, und die große Vorschau sagt schon, was los ist.
+async function pdfMiniaturen(stile) {
+    const report = pdfUmfang()[0];
+    if (!report) return;
+    const lauf = {};
+    stile.forEach(s => { lauf[s] = _pdfMiniLauf[s] = (_pdfMiniLauf[s] || 0) + 1; });
+    for (const stil of stile) {
+        if (lauf[stil] !== _pdfMiniLauf[stil]) continue;
+        const halter = document.querySelector(`.pdf-vorlage[data-style="${stil}"] .pdf-mini`);
+        try {
+            const [seite] = await pdfSeiten(report, stil, false, halter.clientWidth || 72, true);
+            if (lauf[stil] === _pdfMiniLauf[stil]) halter.replaceChildren(seite);
+        } catch (e) { return; }
+    }
+}
+
+function pdfGanzText(offen) {
+    pdfEl('pdfGanz').textContent = offen ? L('Blatt einklappen', 'Collapse sheet') : L('Ganzes Blatt zeigen', 'Show whole sheet');
+    pdfEl('pdfGanz').setAttribute('aria-expanded', String(offen));
+}
+function pdfBlattAufklappen() {
+    pdfGanzText(pdfEl('pdfTisch').classList.toggle('is-ganz'));
+}
+
+// ── AUSGABE ─────────────────────────────────────────────────────────
 
 function executePDFExport() {
     _savePDFPersonalCfg();
-    const targetId = _pdfCurrentId || (reports[0] ? reports[0].id : null);
-    if (!targetId) {
-        showToast(L('Keine Berichte vorhanden.', 'No reports yet.'), 'info');
+    const liste = pdfUmfang();
+    if (!liste.length) {
+        showToast(L('Noch keine Woche ist fertig.', 'No week is finished yet.'), 'info');
         return;
     }
-    exportReportPDFCore(targetId);
+    if (_pdfCurrentId) exportReportPDFCore(liste[0]);
+    else exportBulkPDFCore();
 }
 
-function executePDFExportAll() {
+// Bei mehreren Wochen: nur die, die gerade auf dem Tisch liegt.
+function executePDFExportWoche() {
     _savePDFPersonalCfg();
-    if (typeof exportBulkPDFCore === 'function') {
-        exportBulkPDFCore();
-    } else {
-        showToast(L('Das PDF aller Wochen geht gerade nicht. Lade die Seite einmal neu.', 'The PDF of all weeks is not available right now. Reload the page once.'), 'error');
-    }
+    const report = pdfUmfang()[_pdfBlatt];
+    if (report) exportReportPDFCore(report);
 }
 
+// Druckt das PDF, nicht die Webseite: window.print() brachte bis v10.2.2 die Berichtsheft-Seite mit
+// dem Dialog darüber aufs Papier.
+async function pdfDrucken() {
+    _savePDFPersonalCfg();
+    const doc = await pdfDocHolen();
+    if (!doc) return;
+    document.getElementById('pdfDruckRahmen')?.remove();
+    const rahmen = document.createElement('iframe');
+    rahmen.id = 'pdfDruckRahmen';
+    rahmen.title = L('Druckansicht', 'Print view');
+    // Nicht display:none — Firefox druckt einen ausgeblendeten Rahmen nicht.
+    rahmen.style.cssText = 'position:fixed;width:0;height:0;border:0;visibility:hidden';
+    const url = URL.createObjectURL(doc.output('blob'));
+    rahmen.onload = () => {
+        rahmen.contentWindow.focus();
+        rahmen.contentWindow.print();
+        // Die Adresse bleibt, solange der Druckdialog sie noch lesen kann.
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+    };
+    rahmen.src = url;
+    document.body.appendChild(rahmen);
+    bhMess('pdf_druck', { einzeln: !!_pdfCurrentId });
+}

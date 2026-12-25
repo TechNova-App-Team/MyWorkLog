@@ -56,7 +56,12 @@ setTimeout(function(){done(document.querySelectorAll('.ihk-week-card').length+' 
 const VORDRUCK = `
 var r=reports.filter(function(x){return x.status==='signed';}).sort(function(a,b){return a.dateFrom<b.dateFrom?1:-1;})[0];
 openPDFModal(r.id);
-setTimeout(function(){done('Vorlage '+_pdfCurrentStyle);},700);`;
+// Die Vorschau zeichnet pdf.js, das erst hier geladen wird: auf das Blatt und die vier Miniaturen warten.
+var n=0;(function schau(){
+  if(document.querySelector('#pdfDocPreview canvas')&&document.querySelectorAll('.pdf-mini canvas').length===4) return setTimeout(function(){done('Vorlage '+_pdfCurrentStyle);},400);
+  if(++n>100) return done('FEHLT: keine Vorschau');
+  setTimeout(schau,100);
+})();`;
 
 // Schritt 1 auf /ihk-berichtsheft/: wo der Import sitzt. Seit dem Heft-Design liegt
 // er im Menue "Importieren" (details#hfImport), nicht mehr als eigener Knopf — das

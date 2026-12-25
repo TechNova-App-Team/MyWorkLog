@@ -419,71 +419,63 @@
   "ihkBtnImport": {
     "wochen_importieren": "Import weeks"
   },
-  "pdfModal": {
-    "pdf_export_ihk_studio": "PDF export — IHK Studio",
-    "konfigurieren": "Configure",
-    "vorschau": "Preview",
-    "export": "Export",
-    "persoenliche_daten": "Personal details",
-    "name_desder_auszubildenden": "Apprentice's name",
-    "ausbildungsbetrieb": "Training company",
-    "ausbilderin": "Trainer",
-    "ausbildungsberuf_abteilung": "Occupation / department",
-    "dokumentenvorlage": "Document template",
+  "pdfTitel": {
+    "als_pdf_speichern": "Save as PDF"
+  },
+  "pdfVorlageT": {
+    "vorlage": "Template"
+  },
+  "pdfDialog": {
     "ihkvordruck": "IHK form",
     "klassisch": "Classic",
     "klar": "Clear",
     "schlicht": "Plain",
-    "optionen": "Options",
-    "exportieren": "Export",
-    "drucken": "Print",
-    "ausbildungsnachweis_live_vorschau": "Training record — live preview",
     "pdfexport_schliessen": "Close PDF export"
   },
-  "pdfModalSubtitle": {
-    "ausbildungsnachweis_konfigurieren_export": "Configure & export training record"
-  },
   "pdfKammerSection": {
-    "kammer_vordruck": "Chamber & form",
     "deine_ihk": "Your chamber (IHK)",
     "vordruck": "Form"
   },
+  "pdfAngaben": {
+    "deine_angaben": "Your details",
+    "dein_name": "Your name",
+    "ausbildungsbetrieb": "Training company",
+    "ausbilderin": "Trainer",
+    "ausbildungsberuf_abteilung": "Occupation / department"
+  },
+  "pdfOptCover": {
+    "deckblatt_voranstellen": "Add cover sheet"
+  },
   "pdfCoverSection": {
-    "angaben_fuers_deckblatt": "Details for the cover sheet",
     "heftnr": "Booklet no.",
     "adresse": "Address",
     "fachrichtung_schwerpunkt": "Specialisation / focus",
     "beginn_der_ausbildung": "Start of training",
     "ende_der_ausbildung": "End of training"
   },
-  "pdfOptCover": {
-    "deckblatt_voranstellen": "Add cover sheet",
-    "stammdaten_hinweise_nach_bbig": "Master data + BBiG notes"
+  "pdfOptStyleList": {
+    "auf_dem_blatt": "On the page"
   },
   "pdfOptSig": {
-    "unterschriftenfeld": "Signature field",
-    "azubi_ausbilder_signatur": "Apprentice + trainer signature"
+    "unterschriftenfeld": "Signature field"
   },
   "pdfOptSchool": {
-    "berufsschule_einschliessen": "Include vocational school",
-    "wenn_daten_vorhanden": "If data is available"
-  },
-  "pdfOptFooter": {
-    "fusszeile_anzeigen": "Show footer",
-    "appname_erstelldatum": "App name + creation date"
+    "berufsschule": "Vocational school"
   },
   "pdfOptHours": {
-    "stundenspalte_zeigen": "Show hours column",
-    "std_pro_tag_sichtbar": "Hours per day visible"
+    "stunden_je_tag": "Hours per day"
   },
-  "pdfExportBtn": {
-    "als_pdf_herunterladen": "Download as PDF"
+  "pdfOptFooter": {
+    "fusszeile_mit_erstelldatum": "Footer with creation date"
   },
-  "pdfExportAllBtn": {
-    "alle_kws": "All weeks"
+  "pdfExportText": {
+    "herunterladen": "Download"
   },
-  "pdfPreviewBadge": {
-    "ihk_format": "IHK format"
+  "pdfDruckBtn": {
+    "drucken": "Print"
+  },
+  "pdfGanz": {
+    "ganzes_blatt_zeigen": "Show whole sheet"
   },
   "aiStudioFab": {
     "assistent": "Assistant",
@@ -743,26 +735,8 @@
   "freigabeResponse": {
     "link_oder_code_einfuegen": "Paste link or code"
   },
-  "pdfAzubiName": {
-    "zb_max_mustermann": "e.g. John Doe"
-  },
-  "pdfBetrieb": {
-    "zb_musterfirma_gmbh": "e.g. Example Company Ltd."
-  },
-  "pdfAusbilder": {
-    "zb_maria_musterfrau": "e.g. Jane Doe"
-  },
-  "pdfBeruf": {
-    "zb_fachinformatikerin_ae": "e.g. IT specialist AD"
-  },
-  "pdfHeftNr": {
-    "zb_2": "e.g. 2"
-  },
   "pdfAdresse": {
     "strasse_plz_ort": "Street, postcode, town"
-  },
-  "pdfFachrichtung": {
-    "zb_anwendungsentwicklung": "e.g. application development"
   },
   "aisCustomPrompt": {
     "mo_alte_rechner_getauscht_windows": "Mon: swapped old machines, set up Windows. Tue: worked on tickets. Fri: vocational school, networking"
@@ -807,6 +781,15 @@
   },
   "viewModal": {
     "ansicht_schliessen": "Close view"
+  },
+  "pdfDocPreview": {
+    "vorschau_des_pdf": "Preview of the PDF"
+  },
+  "pdfZurueck": {
+    "vorherige_woche": "Previous week"
+  },
+  "pdfVor": {
+    "naechste_woche": "Next week"
   },
   "aicKopf": {
     "schliessen": "Close"

@@ -1,6 +1,6 @@
 // ═══ IHK PDF IMPORT MODULE ═══
 // Ermöglicht das Importieren von offiziellen IHK-PDF-Exporten in die MyWorkLog-App.
-// Lädt pdf.js dynamisch vom CDN, parst den Text und mappt die Struktur in das 
+// Lädt pdf.js bei Bedarf, parst den Text und mappt die Struktur in das
 // interne Berichtsheft-Datenmodell.
 
 const IHK_PDFJS_URL = '/Assets/js/vendor/pdf-3.11.174.min.js?v=5b5799e6f8';
@@ -8,7 +8,25 @@ const IHK_WORKER_URL = '/Assets/js/vendor/pdf.worker-3.11.174.min.js?v=feabdf309
 
 let ihkParsedWeeks = [];
 let ihkParsedMeta = null;
-let ihkPdfLoaded = false;
+
+// pdf.js erst holen, wenn es jemand braucht (1,4 MB): dieser Import und die Vorschau im PDF-Dialog.
+let _pdfjsLadung = null;
+function ladePdfjs() {
+    return _pdfjsLadung || (_pdfjsLadung = new Promise((fertig, fehler) => {
+        const script = document.createElement('script');
+        script.src = IHK_PDFJS_URL;
+        script.onload = () => {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = IHK_WORKER_URL;
+            fertig(window.pdfjsLib);
+        };
+        script.onerror = () => {
+            _pdfjsLadung = null;    // naechster Versuch darf wieder laden
+            script.remove();
+            fehler(new Error('pdf.js nicht geladen'));
+        };
+        document.head.appendChild(script);
+    }));
+}
 
 // --- UI Steuerung ---
 
@@ -27,16 +45,7 @@ function openIhkImport() {
     // Show overlay
     ov.classList.add('active');
     
-    // Load PDF.js if not already loaded
-    if (!ihkPdfLoaded) {
-        const script = document.createElement('script');
-        script.src = IHK_PDFJS_URL;
-        script.onload = () => {
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc = IHK_WORKER_URL;
-            ihkPdfLoaded = true;
-        };
-        document.head.appendChild(script);
-    }
+    ladePdfjs().catch(() => { /* ihkHandleFile versucht es noch einmal und meldet es dann */ });
 }
 
 function closeIhkImport() {
@@ -99,19 +108,24 @@ async function ihkHandleFile(file) {
         return;
     }
 
-    if (!ihkPdfLoaded || !window.pdfjsLib) {
-        ihkShowError(L('PDF-Engine wird noch geladen. Bitte einen Moment warten und erneut versuchen.',
-            'The PDF engine is still loading. Please wait a moment and try again.'));
-        return;
-    }
-
     document.getElementById('ihkError').style.display = 'none';
     ihkSetStep('busy');
     document.getElementById('ihkBar').style.width = '10%';
 
+    // Warten statt abweisen. Schlug das Laden beim Oeffnen fehl, hiess es hier bei jedem Versuch
+    // „wird noch geladen“, obwohl nichts mehr lud.
+    let pdfjsLib;
+    try {
+        pdfjsLib = await ladePdfjs();
+    } catch (e) {
+        ihkShowError(L('Das Lesen von PDFs konnte nicht geladen werden. Prüfe deine Verbindung und wähle die Datei noch einmal aus.',
+            'The PDF reader could not be loaded. Check your connection and choose the file again.'));
+        return;
+    }
+
     try {
         const arrayBuffer = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
         
         document.getElementById('ihkBar').style.width = '40%';
         
@@ -292,7 +306,8 @@ function ihkProcessExtractedText(pagesText) {
             const weekKey = `${startParts[2]}-${weekNum}`;
             if (!weeksMap.has(weekKey)) {
                 weeksMap.set(weekKey, {
-                    id: 'ihk_' + Date.now().toString() + '_' + weekNum,
+                    // Mit Datum: ein Heft ueber drei Jahre hat jede KW dreimal, alle in derselben Millisekunde.
+                    id: 'ihk_' + Date.now().toString() + '_' + weekNum + '_' + dateFrom,
                     year: yearNum,
                     week: weekNum,
                     dateFrom: dateFrom,
@@ -792,7 +807,7 @@ function ihkExecuteImport() {
         try {
             const pcfg = JSON.parse(localStorage.getItem('pdf_personal_cfg') || '{}');
             let pChanged = false;
-            if (!pcfg.beginn) { pcfg.beginn = ihkParsedMeta.start; pChanged = true; }
+            if (!pcfg.beginn) { pcfg.beginn = pdfIsoDatum(ihkParsedMeta.start); pChanged = true; }
             if (!pcfg.name && ihkParsedMeta.name && ihkParsedMeta.name !== '-') { pcfg.name = ihkParsedMeta.name; pChanged = true; }
             if (!pcfg.beruf && ihkParsedMeta.beruf && ihkParsedMeta.beruf !== '-') { pcfg.beruf = ihkParsedMeta.beruf; pChanged = true; }
             if (!pcfg.betrieb && ihkParsedMeta.betrieb && ihkParsedMeta.betrieb !== '-') { pcfg.betrieb = ihkParsedMeta.betrieb; pChanged = true; }

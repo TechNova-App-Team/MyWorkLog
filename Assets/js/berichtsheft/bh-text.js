@@ -200,9 +200,11 @@ function pdfSicher(s) {
 }
 
 const MM_EINZUG = 4.2;      // Einzug je Ebene
+// Die Schriftart bleibt die eingestellte: „Klassisch“ setzt Times. Fest verdrahtetes Helvetica machte
+// den Berichtstext dort zu Arial zwischen Serifen.
 function schrift(doc, l) {
     const st = l.b && l.i ? 'bolditalic' : l.b ? 'bold' : l.i ? 'italic' : 'normal';
-    doc.setFont('helvetica', st);
+    doc.setFont(doc.getFont().fontName, st);
 }
 function breite(doc, t, l) { schrift(doc, l); return doc.getTextWidth(t); }
 
@@ -245,7 +247,7 @@ function pdfUmbruch(doc, markupZeile, maxBreite, nr) {
         akt.push(wo); w += bw + lw;
     }
     fertig();
-    doc.setFont('helvetica', 'normal');
+    doc.setFont(doc.getFont().fontName, 'normal');
     return out.length ? out : [''];
 }
 function zusammen(ws) {
@@ -272,7 +274,7 @@ function pdfText(doc, zeile, x, y) {
     const vorher = doc.getFont();
     let cx = x + zeile.einzug;
     if (zeile.marker) {
-        doc.setFont('helvetica', 'normal');
+        doc.setFont(doc.getFont().fontName, 'normal');
         doc.text(zeile.marker, cx - (zeile.marker.length > 1 ? doc.getTextWidth(zeile.marker) + 1.2 : 3.2), y);
     }
     zeile.laeufe.forEach(l => {

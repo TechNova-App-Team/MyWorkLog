@@ -663,7 +663,8 @@
    ist das Blatt dunkles Papier — gleiche Heft-Farbnamen, nur hier im Dialog umgelegt. Das helle
    Design erbt die echten Papierfarben (inherit = Werte von :root, basis.css). Alle Regeln unten
    nutzen nur diese Namen; feste Farben gibt es im Block nicht (rgba über --rm-tinte-rgb). */
-.modal-content.rm {
+.modal-content.rm,
+.pdf-dialog {
     --papier: color-mix(in srgb, var(--bg-surface) 94%, var(--primary) 6%);
     --papier-2: color-mix(in srgb, var(--papier) 88%, #000);   /* deckend: --bg-input hat Alpha, der Fuß schien durch */
     --papier-tinte: var(--text-main);
@@ -677,7 +678,7 @@
     --rm-schema: dark;
     --rm-auf-kuli: #0d1220;    /* Schrift auf dem hellen Nacht-Kuli (Speichern) */
 }
-[data-theme="light"] .modal-content.rm {
+[data-theme="light"] :is(.modal-content.rm, .pdf-dialog) {
     --papier: inherit;
     --papier-2: inherit;
     --papier-tinte: inherit;

@@ -280,23 +280,3 @@
     transform: none;
     box-shadow: none;
 }
-
-@media (max-width: 720px) {
-    .pdf-modal-body {
-        grid-template-columns: 1fr;
-    }
-
-    .pdf-preview-panel {
-        display: none;
-    }
-
-    .pdf-modal-container {
-        border-radius: 16px;
-        max-height: 96vh;
-    }
-
-    .pdf-modal-step-badges {
-        display: none;
-    }
-}
-

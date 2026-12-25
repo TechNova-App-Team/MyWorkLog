@@ -263,11 +263,27 @@ async function saveReport(event) {
     let dailyActivities = null;
     let dailyHours = null;
     let dailySchool = null;
+    let stunden = parseFloat(document.getElementById('reportHours').value) || 0;
 
     if (currentMode === 'daily') {
         dailyActivities = getDailyActivitiesFromForm();
         dailyHours = getDailyHoursFromForm();
         dailySchool = getDailySchoolFromForm();
+        // Das Formular kennt nur Montag bis Freitag. Samstag und Sonntag (IHK-Import) mitnehmen,
+        // sonst loescht ein Bearbeiten sie still.
+        const alt = editingId && reports.find(r => r.id === editingId);
+        if (alt && alt.dailyActivities) {
+            // Das Stundenfeld zaehlt nur Mo–Fr. Steht dort eine eigene Zahl, bleibt sie.
+            const moFr = Object.values(dailyHours).reduce((s, h) => s + h, 0);
+            const automatisch = Math.abs(stunden - moFr) < 0.01;
+            ['saturday', 'sunday'].forEach(tag => {
+                if (!alt.dailyActivities[tag] && !(alt.dailyHours && alt.dailyHours[tag])) return;
+                dailyActivities[tag] = alt.dailyActivities[tag] || '';
+                dailyHours[tag] = (alt.dailyHours && alt.dailyHours[tag]) || 0;
+                dailySchool[tag] = !!(alt.dailySchool && alt.dailySchool[tag]);
+                if (automatisch) stunden = Math.round((stunden + (parseFloat(dailyHours[tag]) || 0)) * 100) / 100;
+            });
+        }
         // Combine daily texts into a single string for backward compat & search
         activities = combineDailyToWeeklyText(dailyActivities);
     } else {
@@ -294,7 +310,7 @@ async function saveReport(event) {
         // Angabe — ein zweiter Traeger derselben Tatsache waere nur eine Quelle fuer
         // Widersprueche.
         school: currentMode === 'daily' ? '' : document.getElementById('reportSchool').value,
-        hours: parseFloat(document.getElementById('reportHours').value) || 0,
+        hours: stunden,
         status: document.getElementById('reportStatus').value,
         createdAt: editingId ? (reports.find(r => r.id === editingId)?.createdAt || new Date().toISOString()) : new Date().toISOString(),
         updatedAt: new Date().toISOString()
@@ -480,7 +496,7 @@ function viewReport(id) {
 
     const taeglich = report.mode === 'daily';
     const beginn = bhParseDatum(report.dateFrom);
-    const tage = taeglich && report.dailyActivities && DAYS.map((day, i) => {
+    const tage = taeglich && report.dailyActivities && [...DAYS, ...WOCHENENDE].map((day, i) => {
         const schule = report.dailySchool?.[day.key];
         const text = report.dailyActivities[day.key];
         const stunden = report.dailyHours?.[day.key];
@@ -782,11 +798,7 @@ function confirmBulkDelete() {
 
 function bulkExportPDF() {
     if (selectedIds.size === 0) return;
-    // Open modal for first selected, rest will export directly after confirmation
-    const ids = [...selectedIds];
-    _pdfCurrentId = ids[0];
-    openPDFModal(ids[0]);
-    // After user clicks export in modal, executePDFExportAll handles the rest
+    openPDFModal(null, [...selectedIds]);
 }
 
 // ═══════════════════════════════════════

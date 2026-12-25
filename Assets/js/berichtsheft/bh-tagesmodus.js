@@ -198,9 +198,12 @@ function setDailyFieldsFromData(dailyActivities, dailyHours, dailySchool) {
     updateDailyTotalHours();
 }
 
+// Samstag und Sonntag bringt nur der IHK-Import mit, das Formular hat keine Felder dafuer.
+const WOCHENENDE = [{ key: 'saturday', name: L('Samstag', 'Saturday') }, { key: 'sunday', name: L('Sonntag', 'Sunday') }];
+
 function combineDailyToWeeklyText(dailyActivities) {
     if (!dailyActivities) return '';
-    return DAYS.map(day => {
+    return [...DAYS, ...WOCHENENDE].map(day => {
         const text = dailyActivities[day.key];
         return text ? `${day.name}:\n${text}` : null;
     }).filter(Boolean).join('\n\n');

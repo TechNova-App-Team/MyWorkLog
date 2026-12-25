@@ -373,7 +373,9 @@
     // stale-Regel unten frueher oder spaeter verloren.
     // `kopf`: name, bereich, adresse, beruf, fachrichtung, betrieb, ausbilder,
     // heftNr, beginn, ende — Datumsfelder als YYYY-MM-DD.
-    const TAG_KEYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+    // Samstag und Sonntag kommen aus dem IHK-Import. Bis v10.2.2 fehlten sie hier und damit auf
+    // jedem Vordruck, auch im Gesamt-PDF des Ausbilders.
+    const TAG_KEYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
     function ctxLocale() {
         return window.mwlLocale ? window.mwlLocale() : document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE';
     }
@@ -387,7 +389,8 @@
 
     function ihkCtxAusBericht(report, kopf) {
         const k = kopf || {};
-        const tagName = key => TAGE[TAG_KEYS.indexOf(key)];
+        const tagName = key => TAGE[TAG_KEYS.indexOf(key)] || 'Sonntag';
+        const istTagesmodus = report.mode === 'daily' && !!report.dailyActivities;
         const days = TAG_KEYS.map(key => {
             const isSchool = report.dailySchool && report.dailySchool[key];
             let text = report.dailyActivities ? (report.dailyActivities[key] || '') : '';
@@ -406,7 +409,6 @@
         // unterrichts" sortiert: bis v7.2.4 standen sie mit Marke unter „Betriebliche
         // Taetigkeiten" und der Schul-Block blieb leer — genau andersherum, als der
         // Vordruck es vorsieht. Die Stunden werden mitgeteilt.
-        const istTagesmodus = report.mode === 'daily' && !!report.dailyActivities;
         const istSchule = key => !!(report.dailySchool && report.dailySchool[key]);
         const tagesText = key => tagName(key) + ':\n' + (report.dailyActivities[key] || 'Berufsschule');
         const stundenVon = keys => {
@@ -427,6 +429,13 @@
             instruction: report.instruction || '',
             school: istTagesmodus ? schulTage.map(tagesText).join('\n\n') : (report.school || ''),
             days: days,
+            // Was zu keinem Tag gehoert. Der Tages-Vordruck hat dafuer kein Feld; ohne diese Zeile
+            // druckte er einen Wochentext als leere Tabelle und liess Unterweisungen weg.
+            woche: [
+                istTagesmodus ? '' : report.activities,
+                report.instruction && 'Unterweisungen:\n' + report.instruction,
+                !istTagesmodus && report.school && 'Berufsschule:\n' + report.school
+            ].filter(Boolean).join('\n\n'),
             gesamtStunden: report.hours ? ctxStunden(report.hours) : '',
             betriebStunden: istTagesmodus && schulTage.length && stundenVon(betriebKeys)
                 ? ctxStunden(stundenVon(betriebKeys)) : '',
@@ -500,8 +509,10 @@
             });
         } else {
             const days = (ctx && ctx.days) || [];
-            const rows = TAGE.map(tag => {
-                const d = days.find(x => x.label === tag);
+            const sonntag = days.find(x => x.label === 'Sonntag');
+            const zeilen = TAGE.concat(sonntag && (sonntag.text || sonntag.hours) ? ['Sonntag'] : [], val('woche') ? ['Woche'] : []);
+            const rows = zeilen.map(tag => {
+                const d = tag === 'Woche' ? { text: ctx.woche } : days.find(x => x.label === tag);
                 return {
                     label: tag,
                     lines: toLines(d && d.text),
@@ -760,6 +771,26 @@
         else if (ln) doc.text(ln, x, y);
     }
 
+    // Passt alles auf ein Blatt, bekommt eine lange Zeile, was sie braucht, und die uebrigen teilen
+    // sich den Rest. Gleich hohe Zeilen schoben einen langen Montag auf Blatt zwei, waehrend fuenf
+    // Tage leer standen. Passt es nicht, bleibt es bei rowAlloc und die Zeile laeuft weiter.
+    function zeilenNachBedarf(doc, model, tage, pool, CW) {
+        const breite = CW - PDF.DAY_W - (model.hoursCol ? PDF.HOURS_W : 0) - (tage.cols || []).reduce((s, c) => s + c.w, 0) - 3;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8.6);
+        // 0,1 mm Luft: sonst macht der Rundungsrest in drawRow aus der letzten Zeile eine Fortsetzung.
+        // Mindestens 9 mm; die letzte Zeile 12, darunter bricht drawDayTable um.
+        const bedarf = tage.rows.map((r, i) => Math.max(i === tage.rows.length - 1 ? 12 : 9, textZeilen(doc, r.lines, breite).length * PDF.LH + 3.1));
+        if (bedarf.reduce((s, b) => s + b, 0) > pool) return;
+        let frei = pool, offen = tage.rows.map((r, i) => i), anteil, gross;
+        do {
+            anteil = frei / offen.length;
+            gross = offen.filter(i => bedarf[i] > anteil);
+            gross.forEach(i => { tage.rows[i].alloc = bedarf[i]; frei -= bedarf[i]; });
+            offen = offen.filter(i => !gross.includes(i));
+        } while (gross.length && offen.length);
+        offen.forEach(i => { tage.rows[i].alloc = anteil; });
+    }
+
     // Verteilt die Resthoehe der Seite auf die Textbloecke. Wer mehr Text hat
     // als sein Anteil, bekommt was er braucht; der Rest wird unter den
     // uebrigen im Verhaeltnis ihrer Sollhoehen aufgeteilt.
@@ -775,6 +806,7 @@
             const pool = contentBottom - y - headH - (tage.sumRow ? SUM_ROW_H : 0) - 1;
             if (pool > 0 && tage.rows.length) {
                 tage.rowAlloc = Math.max(tage.rowH, pool / tage.rows.length);
+                zeilenNachBedarf(doc, model, tage, pool, CW);
             }
         }
 
@@ -971,7 +1003,7 @@
         // Blatt weiter, statt abgeschnitten zu werden.
         const drawRow = (label, txt, hours, isSum, row) => {
             const avail = contentBottom - y;
-            const wanted = isSum ? SUM_ROW_H : Math.max(sec.rowAlloc || sec.rowH, txt.length * PDF.LH + 3);
+            const wanted = isSum ? SUM_ROW_H : (row && row.alloc) || Math.max(sec.rowAlloc || sec.rowH, txt.length * PDF.LH + 3);
             const h = Math.min(wanted, avail);
             const capacity = Math.max(1, Math.floor((h - 3) / PDF.LH));
             const chunk = isSum ? [] : txt.slice(0, capacity);

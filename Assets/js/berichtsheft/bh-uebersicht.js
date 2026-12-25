@@ -62,11 +62,25 @@ function ihkAutoRepairReportYears(repList) {
     return changed;
 }
 
+// Der IHK-Import vergab bis v10.2.2 dieselbe id an gleiche KW verschiedener Jahre. Loeschen und
+// Speichern trafen dann beide Wochen. Die spaetere bekommt ihr Datum an die id, auf jedem Geraet gleich.
+function ihkDoppelteIdsTrennen(liste) {
+    const gesehen = new Map();
+    let n = 0;
+    (Array.isArray(liste) ? liste : []).forEach(r => {
+        if (!r || !String(r.id).startsWith('ihk_')) return;
+        if (gesehen.has(r.id) && gesehen.get(r.id) !== r.dateFrom) { r.id += '_' + r.dateFrom; n++; }
+        gesehen.set(r.id, r.dateFrom);
+    });
+    return n > 0;
+}
+
 function loadReports() {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
         reports = stored ? JSON.parse(stored) : [];
-        if (ihkAutoRepairReportYears(reports)) {
+        const jahre = ihkAutoRepairReportYears(reports), ids = ihkDoppelteIdsTrennen(reports);
+        if (jahre || ids) {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
             } catch (e) {}
@@ -802,7 +816,7 @@ function openWeek(week, year) {
 // Erste inhaltliche Zeile einer Woche — ohne Aufzaehlungszeichen, ohne die
 // Tagesueberschriften aus combineDailyToWeeklyText() ("Montag:"). Bei reinen
 // Fehlwochen ist der Statusvermerk der einzige Inhalt.
-const HF_TAGKOPF = /^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Monday|Tuesday|Wednesday|Thursday|Friday):?$/i;
+const HF_TAGKOPF = /^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday):?$/i;
 // Quelle nach r.mode wie die Wortzahl der Zeile, nicht danach, ob dailyActivities existiert:
 // der IHK-Import legt auch Wochen im Wochenmodus mit LEEREN Tagesfeldern an, und die Zeile
 // zeigte dann „fertig“ + „Noch kein Text“ neben einer Wortzahl > 0 (gemeldet 18.12.2026).
@@ -810,7 +824,7 @@ const HF_TAGKOPF = /^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Monday|Tuesday
 // Klartext über BHText: sonst stand „**Rocketmedia**“ mit Sternchen in der Vorschau.
 function hfVorschau(r) {
     const tage = r.dailyActivities
-        ? ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'].map(k => r.dailyActivities[k] || '').join('\n')
+        ? ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map(k => r.dailyActivities[k] || '').join('\n')
         : '';
     const quellen = r.mode === 'daily' ? [tage, r.activities, r.school] : [r.activities, tage, r.school];
     const klar = (s) => window.BHText && typeof BHText.klartext === 'function' ? BHText.klartext(String(s)) : String(s);

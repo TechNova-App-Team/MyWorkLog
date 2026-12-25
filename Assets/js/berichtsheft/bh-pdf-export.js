@@ -22,30 +22,32 @@ function exportReportPDF(id) {
     openPDFModal(id);
 }
 
-// CORE PDF GENERATION (called after modal confirmation)
-function exportReportPDFCore(id) {
+function pdfBereit() {
+    if (typeof jspdf !== 'undefined' && jspdf.jsPDF) return true;
+    showToast(L('PDF geht gerade nicht. Lade die Seite einmal neu.', 'PDF is not available right now. Reload the page once.'), 'error');
+    return false;
+}
 
-    const report = reports.find(r => r.id === id);
-    if (!report) return;
-
-    if (typeof jspdf === 'undefined' || !jspdf.jsPDF) {
-        showToast(L('PDF nicht verfügbar. Nutze die Druckfunktion.', 'PDF not available. Use the print function.'), 'error');
-        return;
-    }
-
-    const { jsPDF } = jspdf;
-    const doc = new jsPDF('p', 'mm', 'a4');
-
-    const isForm = isFormStyle();
-    if (isForm && typeof ihkFormToPdf === 'function') {
-        const model = currentIhkModel(report);
+// EINE Zeichenfunktion fuer Vorschau, Einzel-PDF, Sammel-PDF und Druck (bh-pdf-modal.js zeigt genau das).
+// `stand` = pdfStandLesen(): Vorlage, Angaben und Schalter von EINEM Zeitpunkt. Wer waehrend eines
+// langen Sammel-PDF weitertippt, aendert die hinteren Seiten damit nicht mehr.
+function pdfWocheZeichnen(doc, report, stand, deckblatt) {
+    if (stand.stil === 'form') {
+        const model = currentIhkModel(report, stand);
+        if (!deckblatt) model.cover = null;
         ihkFormToPdf(doc, model);
     } else {
-        renderSingleReportToDoc(doc, report);
+        renderSingleReportToDoc(doc, report, stand);
     }
+}
 
+// Nimmt den Bericht selbst, nicht seine id: gespeichert wird genau das, was zu sehen war.
+function exportReportPDFCore(report) {
+    if (!report || !pdfBereit()) return;
+    const doc = new jspdf.jsPDF('p', 'mm', 'a4');
+    pdfWocheZeichnen(doc, report, pdfStandLesen(), true);
     doc.save(`Ausbildungsnachweis_KW${report.week}_${report.year}.pdf`);
-    if (typeof mwlEvent === 'function') mwlEvent('berichtsheft', { aktion: 'pdf_einzeln', vordruck: !!isForm });
+    if (typeof mwlEvent === 'function') mwlEvent('berichtsheft', { aktion: 'pdf_einzeln', vordruck: isFormStyle() });
     showToast(L('PDF exportiert', 'PDF exported'), 'success');
 }
 
@@ -54,38 +56,37 @@ function exportReportPDFCore(id) {
 // (seit v8.1.2, ersetzen "IHK Classic" und "Modern Dark" — der Nutzer fand die
 // blau-goldene und die dunkle Fassung zu laut). "clean" (Schlicht) zeichnet
 // weiter mit grauem Kopf und Kaesten.
-function renderSingleReportToDoc(doc, report) {
+function renderSingleReportToDoc(doc, report, stand) {
     const PH = doc.internal.pageSize.getHeight(); // 297
     const PW = doc.internal.pageSize.getWidth();  // 210
     const ML = 14, MR = 14, CW = PW - ML - MR;
 
-    const pdfStyle = ['klassisch', 'klar', 'clean'].includes(_pdfCurrentStyle) ? _pdfCurrentStyle : 'klar';
-    const azubiName = document.getElementById('pdfAzubiName')?.value?.trim() || '—';
-    const betrieb = document.getElementById('pdfBetrieb')?.value?.trim() || '—';
-    const ausbilder = document.getElementById('pdfAusbilder')?.value?.trim() || '—';
-    const beruf = document.getElementById('pdfBeruf')?.value?.trim() || report.department || '—';
-    const optSig = document.getElementById('pdfOptSig')?.classList.contains('on');
-    const optSchool = document.getElementById('pdfOptSchool')?.classList.contains('on');
-    const optFooter = document.getElementById('pdfOptFooter')?.classList.contains('on');
-    const optHours = document.getElementById('pdfOptHours')?.classList.contains('on');
+    const pdfStyle = ['klassisch', 'klar', 'clean'].includes(stand.stil) ? stand.stil : 'klar';
+    const azubiName = stand.name || '—';
+    const betrieb = stand.betrieb || '—';
+    const ausbilder = stand.ausbilder || '—';
+    const beruf = stand.beruf || report.department || '—';
+    const { optSig, optSchool, optFooter, optHours } = stand;
     const statusLabel = { incomplete: 'Entwurf', complete: 'Vollständig', signed: 'Unterschrieben' }[report.status] || 'Entwurf';
     const zeitraum = `${formatDate(report.dateFrom)} – ${formatDate(report.dateTo)}`;
 
+    // Fliesstext nie unter 10 pt, Beschriftungen nie unter 7: „Schlicht“ hatte 8 und 5,5, das war auch
+    // ausgedruckt nicht zu lesen.
     const THEMES = {
         klassisch: {
             font: 'times', ink: [28, 35, 51], text: [45, 52, 68], muted: [105, 112, 128],
             accent: [28, 35, 51], hair: [214, 218, 226], footer: [150, 156, 168],
-            body: 10, lh: 4.9, dayW: 28
+            body: 11, lh: 5.2, dayW: 28
         },
         klar: {
             font: 'helvetica', ink: [23, 32, 51], text: [51, 65, 85], muted: [100, 116, 139],
             accent: [47, 95, 138], hair: [226, 232, 240], footer: [160, 170, 185],
-            body: 8.8, lh: 4.6, dayW: 28
+            body: 10, lh: 5, dayW: 28
         },
         clean: {
             font: 'helvetica', ink: [26, 26, 26], text: [60, 60, 60], muted: [100, 100, 100],
-            accent: [26, 26, 26], hair: [220, 220, 220], footer: [170, 170, 170],
-            body: 8, lh: 4.8, dayW: 26,
+            accent: [26, 26, 26], hair: [220, 220, 220], footer: [130, 130, 130],
+            body: 10, lh: 5, dayW: 28,
             hdrBg: [248, 249, 250], sectionBg: [240, 240, 240], rowB: [249, 249, 249], box: [200, 200, 200]
         }
     };
@@ -101,26 +102,26 @@ function renderSingleReportToDoc(doc, report) {
         return lines.length > 1 ? lines[0].replace(/\s*\S{0,3}$/, '') + '…' : lines[0];
     };
 
-    const DAYS_FULL = { monday: 'Montag', tuesday: 'Dienstag', wednesday: 'Mittwoch', thursday: 'Donnerstag', friday: 'Freitag' };
-    const DAYS_ORD = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+    const DAYS_FULL = { monday: 'Montag', tuesday: 'Dienstag', wednesday: 'Mittwoch', thursday: 'Donnerstag', friday: 'Freitag', saturday: 'Samstag', sunday: 'Sonntag' };
+    const DAYS_ORD = Object.keys(DAYS_FULL);
 
     function newPage() { doc.addPage(); return 18; }
 
     function sectionHead(label, yy) {
         if (isClean) {
             doc.setFillColor(...T.sectionBg);
-            doc.rect(ML, yy, CW, 7, 'F');
-            font('bold', 6.5, T.ink);
-            doc.text(label.toUpperCase(), ML + 3, yy + 4.8);
-            return yy + 9;
+            doc.rect(ML, yy, CW, 8, 'F');
+            font('bold', 8, T.ink);
+            doc.text(label.toUpperCase(), ML + 3, yy + 5.4);
+            return yy + 10;
         }
         if (pdfStyle === 'klassisch') {
-            font('bold', 11, T.ink);
+            font('bold', 12.5, T.ink);
             doc.text(label, ML, yy + 5);
             doc.setDrawColor(...T.ink); doc.setLineWidth(0.3);
             doc.line(ML, yy + 7.2, ML + CW, yy + 7.2);
         } else {
-            font('bold', 9, T.accent);
+            font('bold', 11, T.accent);
             doc.text(label, ML, yy + 5);
             doc.setDrawColor(...T.hair); doc.setLineWidth(0.25);
             doc.line(ML, yy + 7.5, ML + CW, yy + 7.5);
@@ -137,9 +138,9 @@ function renderSingleReportToDoc(doc, report) {
         doc.line(0, 44.5, PW, 44.5);
         font('bold', 19, T.ink);
         doc.text('AUSBILDUNGSNACHWEIS', ML, 27);
-        font('normal', 8, [120, 120, 120]);
+        font('normal', 9.5, T.muted);
         doc.text(`${statusLabel}  ·  ${report.year}. Ausbildungsjahr  ·  gem. §14 BBiG`, ML, 37);
-        font('bold', 26, [233, 234, 235]);
+        font('bold', 26, T.muted);
         doc.text(`KW${report.week}`, PW - MR, 33, { align: 'right' });
         y = 51;
     } else if (pdfStyle === 'klassisch') {
@@ -147,7 +148,7 @@ function renderSingleReportToDoc(doc, report) {
         doc.text('Ausbildungsnachweis', PW / 2, 24, { align: 'center' });
         font('italic', 10, T.muted);
         doc.text(`Kalenderwoche ${report.week}  ·  ${zeitraum}`, PW / 2, 31.5, { align: 'center' });
-        font('normal', 8.5, T.muted);
+        font('normal', 9.5, T.muted);
         doc.text(`${report.year}. Ausbildungsjahr  ·  ${statusLabel}  ·  gemäß § 14 BBiG`, PW / 2, 37, { align: 'center' });
         doc.setDrawColor(...T.ink);
         doc.setLineWidth(0.6); doc.line(ML, 42, PW - MR, 42);
@@ -158,7 +159,7 @@ function renderSingleReportToDoc(doc, report) {
         doc.text('Ausbildungsnachweis', ML, 22);
         font('bold', 18, T.accent);
         doc.text(`KW ${report.week}`, PW - MR, 22, { align: 'right' });
-        font('normal', 8.5, T.muted);
+        font('normal', 9.5, T.muted);
         doc.text(`${zeitraum}  ·  ${report.year}. Ausbildungsjahr  ·  ${statusLabel}`, ML, 29);
         doc.text('§ 14 BBiG', PW - MR, 29, { align: 'right' });
         doc.setDrawColor(...T.hair); doc.setLineWidth(0.25);
@@ -182,9 +183,9 @@ function renderSingleReportToDoc(doc, report) {
         infoFields.forEach((f, i) => {
             const cx = ML + i * cellW4;
             if (i > 0) doc.line(cx, y, cx, y + gridH);
-            font('bold', 5.5, T.muted);
+            font('bold', 7, T.muted);
             doc.text(f.label.toUpperCase(), cx + 2.5, y + 5.5);
-            font('bold', 7.5, T.ink);
+            font('bold', 9, T.ink);
             doc.text(fit(f.value, cellW4 - 5), cx + 2.5, y + 13);
         });
         y += gridH + 6;
@@ -194,7 +195,7 @@ function renderSingleReportToDoc(doc, report) {
         const colW = CW / 2;
         felder.forEach((f, i) => {
             const cx = ML + (i % 2) * colW, cy = y + Math.floor(i / 2) * 12;
-            font('italic', 8.5, T.muted);
+            font('italic', 9.5, T.muted);
             doc.text(f.label, cx, cy);
             font('bold', 10.5, T.ink);
             doc.text(fit(f.value, colW - 6), cx, cy + 5.2);
@@ -205,15 +206,17 @@ function renderSingleReportToDoc(doc, report) {
         const colW = CW / 4;
         felder.forEach((f, i) => {
             const cx = ML + i * colW;
-            font('normal', 7, T.muted);
+            font('normal', 8, T.muted);
             doc.text(f.label, cx, y);
-            font('bold', 8.5, T.ink);
+            font('bold', 9.5, T.ink);
             doc.text(fit(f.value, colW - 4), cx, y + 5);
         });
         y += 14;
     }
 
     // ── TAETIGKEITEN ──────────────────────────────────────────────────────
+    const textX = ML + T.dayW;
+    const textW = CW - T.dayW - (optHours ? 14 : 2);
     y = sectionHead(isClean ? 'Ausgeführte Tätigkeiten — Betrieb' : 'Ausgeführte Tätigkeiten im Betrieb', y);
 
     if (isClean) {
@@ -221,29 +224,44 @@ function renderSingleReportToDoc(doc, report) {
         doc.rect(ML, y, CW, 6, 'F');
         doc.setDrawColor(...T.hair); doc.setLineWidth(0.15);
         doc.rect(ML, y, CW, 6, 'S');
-        font('bold', 5.5, T.muted);
-        doc.text('TAG', ML + 2, y + 4);
-        doc.text('TÄTIGKEIT', ML + 27, y + 4);
-        if (optHours) doc.text('STD.', ML + CW - 2, y + 4, { align: 'right' });
+        font('bold', 7, T.muted);
+        doc.text('TAG', ML + 2, y + 4.2);
+        doc.text('TÄTIGKEIT', textX, y + 4.2);
+        if (optHours) doc.text('STD.', ML + CW - 2, y + 4.2, { align: 'right' });
         y += 7;
     }
 
     let rowFlip = false;
-    const textX = ML + T.dayW;
-    const textW = CW - T.dayW - (optHours ? 12 : 2);
+
+    // Bis hierhin duerfen Zeilen reichen, darunter stehen die Unterschriften.
+    const UNTEN = PH - 48;
+    const zeilenPlus = isClean ? 4 : 3.5;
 
     function drawRow(dayName, text, hrs) {
         font('normal', T.body, T.text);
         const lines = bhPdfZeilen(doc, text, textW);
-        const rH = Math.max(isClean ? 9 : 8, lines.length * T.lh + (isClean ? 4 : 3.5));
-        if (y + rH > PH - 48) y = newPage();
+        const hoehe = n => Math.max(isClean ? 9 : 8, n * T.lh + zeilenPlus);
+        // Passt der Eintrag auf eine Seite, bleibt er zusammen. Laengere laufen ab hier in Stuecken
+        // weiter, der Tag steht nur am ersten.
+        const ganz = 18 + hoehe(lines.length) <= UNTEN;
+        if (y + hoehe(lines.length) > UNTEN && (ganz || UNTEN - y < hoehe(4))) y = newPage();
+        let ab = 0;
+        do {
+            if (ab) y = newPage();
+            const passt = Math.max(1, Math.floor((UNTEN - y - zeilenPlus) / T.lh));
+            zeileZeichnen(ab ? '' : dayName, lines.slice(ab, ab + passt), ab ? null : hrs, hoehe);
+            ab += passt;
+        } while (ab < lines.length);
+    }
 
+    function zeileZeichnen(dayName, lines, hrs, hoehe) {
+        const rH = hoehe(lines.length);
         if (isClean) {
             doc.setFillColor(...(rowFlip ? T.rowB : [255, 255, 255]));
             doc.rect(ML, y, CW, rH, 'F');
             doc.setDrawColor(...T.hair); doc.setLineWidth(0.12);
             doc.rect(ML, y, CW, rH, 'S');
-            doc.line(ML + 24, y, ML + 24, y + rH);
+            doc.line(textX - 2.5, y, textX - 2.5, y + rH);
         } else {
             doc.setDrawColor(...T.hair); doc.setLineWidth(0.2);
             doc.line(ML, y + rH, ML + CW, y + rH);
@@ -252,14 +270,14 @@ function renderSingleReportToDoc(doc, report) {
         // Tag und erste Textzeile auf einer Grundlinie — bei mehrzeiligen
         // Eintraegen steht der Tag oben, nicht in der Mitte.
         const base = y + (isClean ? 5.5 : 5);
-        font('bold', isClean ? 7.5 : T.body, isClean ? T.ink : T.ink);
-        doc.text(dayName, ML + (isClean ? 1.5 : 0), base);
+        font('bold', T.body, T.ink);
+        if (dayName) doc.text(dayName, ML + (isClean ? 1.5 : 0), base);
 
         font('normal', T.body, T.text);
         lines.forEach((ln, li) => bhPdfText(doc, ln, textX, base + li * T.lh));
 
         if (optHours && hrs) {
-            font('normal', isClean ? 7 : T.body - 1, T.muted);
+            font('normal', T.body - 1, T.muted);
             doc.text(hrs + ' h', ML + CW - (isClean ? 2 : 0), base, { align: 'right' });
         }
         y += rH;
@@ -268,41 +286,45 @@ function renderSingleReportToDoc(doc, report) {
 
     if (report.mode === 'daily' && report.dailyActivities) {
         DAYS_ORD.forEach(dk => {
-            let txt = report.dailyActivities[dk];
+            let txt = report.dailyActivities[dk] || (report.dailySchool?.[dk] ? 'Berufsschule' : '');
             if (!txt) return;
             // Schultag kenntlich machen — dailySchool kam in den freien Stilen
             // bis v7.2.4 gar nicht vor, der Ausbilder sah Schulstoff als
             // Betriebsarbeit. Die Tagesspalte ist schmal, also in den Text.
-            if (report.dailySchool?.[dk] && !/^\s*(\[?Berufsschule\]?)/i.test(txt)) txt = 'Berufsschule: ' + txt;
+            if (report.dailySchool?.[dk] && !/^\s*(\[?Berufsschule\]?)/i.test(txt)) txt = 'Berufsschule:' + (/^\s*(?:[-•–]|\d+[.)])\s/.test(txt) ? '\n' : ' ') + txt;
             drawRow(DAYS_FULL[dk], txt, report.dailyHours?.[dk] || null);
         });
     } else if (report.activities) {
-        report.activities.split('\n').filter(l => l.trim()).slice(0, 5).forEach((ln, i) => {
-            drawRow(Object.values(DAYS_FULL)[i] || `Tag ${i + 1}`, ln, null);
-        });
+        // Ein Wochentext gehoert zu keinem Tag. Bis v10.2.2 standen seine ersten fuenf Zeilen als
+        // Montag bis Freitag im PDF, und ab der sechsten fehlte alles.
+        drawRow('Woche', report.activities, null);
     }
 
-    // ── BERUFSSCHULE ──────────────────────────────────────────────────────
-    if (optSchool && report.school) {
+    // ── UNTERWEISUNGEN, BERUFSSCHULE ──────────────────────────────────────
+    function textAbschnitt(titel, text) {
         y += isClean ? 5 : 7;
         if (y > PH - 60) y = newPage();
-        y = sectionHead('Berufsschule', y);
-        const sz = isClean ? 8.5 : T.body;
-        const lh = isClean ? 5 : T.lh;
+        y = sectionHead(titel, y);
+        const sz = T.body, lh = T.lh;
         font('normal', sz, T.text);
-        const sLines = bhPdfZeilen(doc, report.school, isClean ? CW - 6 : CW);
-        const sH = Math.max(isClean ? 14 : 6, sLines.length * lh + (isClean ? 6 : 2));
-        if (isClean) {
-            doc.setDrawColor(...T.hair); doc.setLineWidth(0.12);
-            doc.rect(ML, y, CW, sH, 'S');
+        const sLines = bhPdfZeilen(doc, text, isClean ? CW - 6 : CW);
+        const unten = PH - (optSig ? 36 : 14);     // die Unterschriften ruecken mit nach unten
+        for (let ab = 0; ab < sLines.length;) {
+            const teil = sLines.slice(ab, ab + Math.max(1, Math.floor((unten - y - 6) / lh)));
+            const sH = Math.max(isClean ? 14 : 6, teil.length * lh + (isClean ? 6 : 2));
+            if (isClean) {
+                doc.setDrawColor(...T.hair); doc.setLineWidth(0.12);
+                doc.rect(ML, y, CW, sH, 'S');
+            }
+            font('normal', sz, T.text);
+            teil.forEach((ln, li) => bhPdfText(doc, ln, isClean ? ML + 3 : ML, y + (isClean ? 5.5 : 3.5) + li * lh));
+            y += sH;
+            ab += teil.length;
+            if (ab < sLines.length) y = newPage();
         }
-        const sx = isClean ? ML + 3 : ML;
-        const sy = y + (isClean ? 5.5 : 3.5);
-        sLines.forEach((ln, li) => {
-            if (sy + li * lh < PH - 10) bhPdfText(doc, ln, sx, sy + li * lh);
-        });
-        y += sH;
     }
+    if (report.instruction) textAbschnitt('Unterweisungen', report.instruction);
+    if (optSchool && report.school) textAbschnitt('Berufsschule', report.school);
 
     // ── UNTERSCHRIFTEN ────────────────────────────────────────────────────
     if (optSig) {
@@ -316,16 +338,16 @@ function renderSingleReportToDoc(doc, report) {
         doc.setLineWidth(isClean ? 0.4 : 0.25);
         ziel.forEach(s => {
             doc.line(s.x, sigY, s.x + half, sigY);
-            font('bold', isClean ? 7 : T.body - 1, T.ink);
+            font('bold', T.body - 1, T.ink);
             doc.text(s.name, s.x, sigY + 5);
-            font(pdfStyle === 'klassisch' ? 'italic' : 'normal', isClean ? 6.5 : T.body - 2, T.muted);
+            font(pdfStyle === 'klassisch' ? 'italic' : 'normal', T.body - 2, T.muted);
             doc.text(`Datum, Unterschrift ${s.rolle}`, s.x, sigY + 9.5);
         });
     }
 
     // ── FUSSZEILE ─────────────────────────────────────────────────────────
     if (optFooter) {
-        font('normal', 6.5, T.footer);
+        font('normal', 7.5, T.footer);
         doc.text(
             `MyWorkLog  ·  Ausbildungsnachweis KW ${report.week}/${report.year}  ·  Erstellt am ${new Date().toLocaleDateString((window.mwlLocale ? window.mwlLocale() : document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE'))}  ·  § 14 BBiG`,
             PW / 2, PH - 6, { align: 'center' }
@@ -333,170 +355,82 @@ function renderSingleReportToDoc(doc, report) {
     }
 }
 
-// ── BULK EXPORT ─────────────────────────────────────────────────────────
-async function exportBulkPDFCore() {
-    if (typeof jspdf === 'undefined' || !jspdf.jsPDF) {
-        showToast(L('PDF nicht verfügbar.', 'PDF not available.'), 'error');
-        return;
-    }
-    
-    // UI-Overlay fuer Loading State (muss sofort im DOM sein, bevor das schwere Fetching/Rendering anläuft)
-    const overlay = document.createElement('div');
-    overlay.style.position = 'fixed';
-    overlay.style.top = '0';
-    overlay.style.left = '0';
-    overlay.style.width = '100vw';
-    overlay.style.height = '100vh';
-    overlay.style.background = 'rgba(0,0,0,0.85)';
-    overlay.style.zIndex = '999999';
-    overlay.style.display = 'flex';
-    overlay.style.flexDirection = 'column';
-    overlay.style.justifyContent = 'center';
-    overlay.style.alignItems = 'center';
-    overlay.style.color = 'white';
-    overlay.style.fontFamily = 'inherit';
-    
-    const spinner = document.createElement('div');
-    spinner.style.border = '4px solid rgba(255,255,255,0.1)';
-    spinner.style.borderTop = '4px solid #fff';
-    spinner.style.borderRadius = '50%';
-    spinner.style.width = '40px';
-    spinner.style.height = '40px';
-    spinner.style.animation = 'spin 1s linear infinite';
-    spinner.style.marginBottom = '20px';
-    
-    if (!document.getElementById('bulk-spinner-style')) {
-        const style = document.createElement('style');
-        style.id = 'bulk-spinner-style';
-        style.textContent = '@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }';
-        document.head.appendChild(style);
-    }
+// ── MEHRERE WOCHEN ─────────────────────────────────────────────────────
 
-    const progressText = document.createElement('div');
-    progressText.id = 'pdfBulkProgress';
-    progressText.textContent = L('Lade Daten aus der Cloud...', 'Loading data from the cloud …');
-    
-    overlay.appendChild(spinner);
-    overlay.appendChild(progressText);
-    document.body.appendChild(overlay);
-    
-    let bulkReports = [];
-    try {
-        // 1. Fetching von Supabase (Priorität, wenn angemeldet)
-        if (window.BHB2B && BHB2B.angemeldet()) {
-            const st = await BHB2B.status();
-            if (st && st.rolle === 'azubi') {
-                // Den vorhandenen Client nehmen, nie einen zweiten bauen
-                // (Begruendung steht bei BHB2B.client).
-                let sb = (window.cloudSync && window.cloudSync.client) || null;
-                if (!sb && window.BHB2B && typeof BHB2B.client === 'function') {
-                    sb = await BHB2B.client();
-                }
-                if (!sb) throw new Error('Supabase Client nicht bereit');
-                const { data: { user } } = await sb.auth.getUser();
-                if (user) {
-                    const { data: berichte, error } = await sb.from('berichte')
-                        .select('*')
-                        .eq('azubi_id', user.id)
-                        .in('status', ['complete', 'signed'])
-                        .is('geloescht_at', null)
-                        .order('datum_von', { ascending: true });
-                    
-                    if (!error && berichte) {
-                        const approvals = await BHB2B.freigabenRunter();
-                        bulkReports = berichte.map(row => {
-                            const rep = Object.assign({
-                                id: row.client_id,
-                                year: row.jahr,
-                                week: row.kw,
-                                dateFrom: row.datum_von,
-                                dateTo: row.datum_bis,
-                                status: row.status,
-                                source: row.quelle,
-                                aiGenerated: row.ki_erzeugt
-                            }, row.inhalt);
-                            if (approvals[rep.id]) {
-                                rep.approval = approvals[rep.id];
-                            }
-                            return rep;
-                        });
-                    }
-                }
-            }
+// Fertige Wochen, die nur im Betriebskonto liegen: nach einem Geraetewechsel ist das Heft hier leer.
+// Was es auf dem Geraet gibt (auch als Entwurf oder im Papierkorb), zaehlt vor der Datenbank.
+async function pdfKontoWochen() {
+    if (!window.BHB2B || !BHB2B.angemeldet()) return [];
+    const st = await BHB2B.status();
+    if (!st || st.rolle !== 'azubi') return [];
+    // Den vorhandenen Client nehmen, nie einen zweiten bauen (Begruendung steht bei BHB2B.client).
+    const sb = (window.cloudSync && window.cloudSync.client) || await BHB2B.client();
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return [];
+    const { data, error } = await sb.from('berichte').select('client_id, jahr, kw, datum_von, datum_bis, status, inhalt')
+        .eq('azubi_id', user.id).in('status', ['complete', 'signed']).is('geloescht_at', null);
+    if (error) throw error;
+    const da = [...reports, ...loadTrash().map(x => x.report).filter(Boolean)];
+    const fehlt = (data || []).filter(z => !da.some(r => String(r.id) === z.client_id || (r.dateFrom && r.dateFrom === z.datum_von)));
+    if (!fehlt.length) return [];
+    const freigaben = await BHB2B.freigabenRunter();
+    return Promise.all(fehlt.map(async z => {
+        const r = { ...z.inhalt, id: z.client_id, year: z.jahr, week: z.kw, dateFrom: z.datum_von, dateTo: z.datum_bis, status: z.status };
+        const a = freigaben[z.client_id];
+        if (!a) return r;
+        r.approval = a;
+        // Eine Freigabe kommt nur aufs Blatt, wenn die Woche danach unveraendert ist (wie freigabenEinspielen).
+        if (a.state === 'approved') {
+            if (a.pruefsumme) a.stale = await BHB2B.berichtVeraendert(r);
+            if ((await BHB2B.freigabePruefen(r))?.sig === 'ungueltig') a.stale = true;
         }
-    } catch (e) {
-        console.warn('Bulk Fetch Error:', e);
-    }
-
-    // 2. Fallback auf lokale Reports
-    if (bulkReports.length === 0) {
-        // `reports` ist ein let-Global (bh-basis.js) und steht NIE auf window. Bis 13.11.2026 stand
-        // hier window.reports — damit war die Liste immer leer, und „Alle als PDF" meldete bei jedem
-        // ohne Betriebskonto „Keine vollständigen … Berichte" (gemessen: 17 fertige Wochen im Heft).
-        bulkReports = [...(typeof reports !== 'undefined' && Array.isArray(reports) ? reports : [])]
-            .filter(r => r.status === 'complete' || r.status === 'signed')
-            .sort((a, b) => {
-                const da = new Date(a.dateFrom || 0);
-                const db = new Date(b.dateFrom || 0);
-                return da - db;
-            });
-    }
-
-    if (bulkReports.length === 0) {
-        document.body.removeChild(overlay);
-        showToast(L('Keine vollständigen oder unterschriebenen Berichte gefunden.',
-            'No complete or signed reports found.'), 'error');
-        return;
-    }
-
-    const { jsPDF } = jspdf;
-    const doc = new jsPDF('p', 'mm', 'a4');
-    let isFirstPage = true;
-    const isForm = isFormStyle();
-    
-    // Kleiner Sleep für UI Updates
-    const yieldUI = () => new Promise(r => setTimeout(r, 10));
-
-    // 3. Rendering-Loop
-    for (let i = 0; i < bulkReports.length; i++) {
-        const report = bulkReports[i];
-        progressText.textContent = L(`Generiere PDF: Woche ${i + 1} von ${bulkReports.length}...`,
-            `Generating PDF: week ${i + 1} of ${bulkReports.length} …`);
-        await yieldUI();
-
-        if (!isFirstPage) {
-            doc.addPage();
-        }
-        isFirstPage = false;
-
-        if (isForm && typeof ihkFormToPdf === 'function') {
-            const model = currentIhkModel(report);
-            ihkFormToPdf(doc, model);
-        } else {
-            // Wir überschreiben die doc.save Funktion temporär, da renderSingleReportToDoc doc.save aufruft.
-            const originalSave = doc.save;
-            doc.save = function() {}; // No-op during bulk
-            
-            // UI Toasts während des Bulks unterdrücken
-            const originalShowToast = window.showToast;
-            window.showToast = function() {};
-
-            renderSingleReportToDoc(doc, report);
-            
-            // Restore functions
-            doc.save = originalSave;
-            window.showToast = originalShowToast;
-        }
-    }
-
-    progressText.textContent = L('Speichere PDF...', 'Saving PDF …');
-    await yieldUI();
-
-    doc.save(`Ausbildungsnachweis_Komplett.pdf`);
-    if (typeof mwlEvent === 'function') mwlEvent('berichtsheft', { aktion: 'pdf_sammel', berichte: bulkReports.length });
-    document.body.removeChild(overlay);
-    showToast(bulkReports.length === 1
-        ? L('1 Woche als PDF gespeichert', '1 week saved as PDF')
-        : L(`${bulkReports.length} Wochen in einem PDF gespeichert`, `${bulkReports.length} weeks saved in one PDF`), 'success');
+        return r;
+    }));
 }
 
+// Ein Dokument mit genau den Wochen, die der Dialog gerade zeigt.
+let _pdfExportLauf = 0;
+async function pdfDocHolen() {
+    if (!pdfBereit()) return null;
+    // Alles vor dem ersten Warten festhalten: der Dialog kann danach zu sein oder etwas anderes zeigen.
+    const wochen = pdfUmfang(), stand = pdfStandLesen(), lauf = ++_pdfExportLauf;
+    if (!wochen.length) {
+        showToast(L('Noch keine Woche ist fertig.', 'No week is finished yet.'), 'info');
+        return null;
+    }
+    pdfExportSperre(true);
+    try {
+        const doc = new jspdf.jsPDF('p', 'mm', 'a4');
+        for (let i = 0; i < wochen.length; i++) {
+            if (wochen.length > 1) {
+                if (lauf === _pdfExportLauf) pdfHauptknopfText(L(`Woche ${i + 1} von ${wochen.length}`, `Week ${i + 1} of ${wochen.length}`));
+                await new Promise(r => setTimeout(r, 10));      // Knopf zeichnen lassen
+            }
+            if (i) doc.addPage();
+            pdfWocheZeichnen(doc, wochen[i], stand, i === 0);   // ein Deckblatt je Heft, nicht je Woche
+        }
+        doc.mwlWochen = wochen.length;
+        return doc;
+    } finally {
+        if (lauf === _pdfExportLauf) pdfExportSperre(false);
+    }
+}
+
+function pdfExportSperre(an) {
+    const aus = an || !pdfUmfang().length;
+    ['pdfExportBtn', 'pdfNurDieseBtn', 'pdfDruckBtn'].forEach(id => { document.getElementById(id).disabled = aus; });
+    document.getElementById('pdfExportBtn').classList.toggle('is-laeuft', an);
+    if (!an) pdfHauptknopfText();
+}
+
+async function exportBulkPDFCore() {
+    const markiert = !!_pdfAuswahl;     // vor dem Warten lesen: der Dialog kann inzwischen zu sein
+    const doc = await pdfDocHolen();
+    if (!doc) return;
+    const n = doc.mwlWochen;
+    doc.save(markiert ? `Ausbildungsnachweis_${n}_Wochen.pdf` : 'Ausbildungsnachweis_Komplett.pdf');
+    if (typeof mwlEvent === 'function') mwlEvent('berichtsheft', { aktion: 'pdf_sammel', berichte: n });
+    showToast(n === 1
+        ? L('1 Woche als PDF gespeichert', '1 week saved as PDF')
+        : L(`${n} Wochen in einem PDF gespeichert`, `${n} weeks saved in one PDF`), 'success');
+}
