@@ -9,6 +9,10 @@
     // Adblocker matchen den Pfad, nicht die Absicht (siehe CLAUDE.md).
     const UMFRAGE_ENDPOINT = 'https://ai-proxy.myworklog.de/umfrage';
 
+    // Beendet 25.12.2026: Die Frage (stärkere KI etwas wert?) ist seit dem Pass-Start am 04.11. beantwortet.
+    // 90 Tage: 4 Antworten, 27 „Nein danke“, zuletzt 30 Tage ohne Antwort. Der Banner schob ausserdem das
+    // Berichtsheft nach dem ersten Bild um 180 px nach unten (CLS 0,8 bei allen mit Berichten).
+    const UMF_AKTIV        = false;
     const UMF_LS_VOTED     = 'mwl_umfrage_voted';
     const UMF_LS_DISMISSED = 'mwl_umfrage_dismissed';
 
@@ -154,7 +158,7 @@
     function umfApplyBanner() {
         const banner = document.getElementById('umfrageBanner');
         if (!banner) return;
-        const zeigen = umfHatGenutzt() && !umfHasVoted() && !umfDismissed();
+        const zeigen = UMF_AKTIV && umfHatGenutzt() && !umfHasVoted() && !umfDismissed();
         banner.style.display = zeigen ? 'flex' : 'none';
     }
 

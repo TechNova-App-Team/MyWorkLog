@@ -190,6 +190,16 @@
     isolation: isolate;
 }
 .hf-buehne > * { min-width: 0; }
+/* Text und Blattstapel kommen erst per JS, meist nach dem ersten Bild: Ohne reservierten Platz sprang alles darunter
+   um 310 px (gemessen 25.12.2026, CLS 0,10 bis 0,39). Hoehen = gemessene Endhoehen fuer neue Besucher; :empty gibt
+   sie beim Fuellen von selbst frei. */
+.hf-links:has(> .hf-now:empty) { min-height: 465px; }
+.hf-stapel:empty { min-height: 381px; }
+.hf-now:empty ~ :is(.hf-kaestchen, .hf-ki), .hf-jahr:has(> .hf-karte:empty) { display: none; }
+@media (max-width: 640px) {
+    .hf-links:has(> .hf-now:empty) { min-height: 490px; }
+    .hf-stapel:empty { min-height: 409px; }
+}
 .hf-riesen {
     position: absolute;
     right: -0.04em;

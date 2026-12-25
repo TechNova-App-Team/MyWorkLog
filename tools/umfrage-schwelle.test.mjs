@@ -27,9 +27,12 @@ function pruefe(name, bedingung, detail) {
 // umfrage.js laeuft als IIFE und exportiert nur ueber window. Also im DOM laden
 // und ueber window.umfApplyBanner testen — das ist auch der Weg, den die Seiten
 // selbst nehmen.
-const quelle = fs.readFileSync(UMFRAGE, 'utf8');
+// Seit 25.12.2026 ist die Umfrage beendet (UMF_AKTIV = false). Die Schwelle wird mit eingeschaltetem
+// Schalter geprueft, damit sie stimmt, falls die Umfrage mit neuer Frage wiederkommt.
+const original = fs.readFileSync(UMFRAGE, 'utf8');
+const quelle = original.replace(/(const UMF_AKTIV\s*=\s*)false;/, '$1true;');
 
-function bannerBei(bestand) {
+function bannerBei(bestand, code = quelle) {
   const dom = new JSDOM('<!doctype html><body><div id="umfrageBanner" style="display:none"></div></body>', {
     url: 'https://myworklog.de/berichtsheft/', runScripts: 'outside-only',
   });
@@ -42,7 +45,7 @@ function bannerBei(bestand) {
       setItem: () => {}, removeItem: () => {},
     },
   });
-  w.eval(quelle);
+  w.eval(code);
   w.umfApplyBanner();
   return w.document.getElementById('umfrageBanner').style.display;
 }
@@ -52,6 +55,8 @@ pruefe('Erstbesucher ohne jeden Bestand sieht ihn nicht',
   bannerBei({}) === 'none');
 pruefe('leere Listen zaehlen nicht als Nutzung',
   bannerBei({ berichtsheft_reports: '[]', tg_pro_data: '{"entries":[]}' }) === 'none');
+pruefe('Umfrage ist beendet: auch mit Bestand kein Banner',
+  quelle !== original && bannerBei({ berichtsheft_reports: '[{"id":"x"}]' }, original) === 'none');
 pruefe('ein Bericht reicht',
   bannerBei({ berichtsheft_reports: '[{"id":"x"}]' }) === 'flex');
 pruefe('Zeiterfassungs-Eintraege reichen auch (die Datei laeuft auf vier Seiten)',
