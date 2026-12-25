@@ -382,8 +382,10 @@ async function pdfKontoWochen() {
         // Eine Freigabe kommt nur aufs Blatt, wenn die Woche danach unveraendert ist (wie freigabenEinspielen).
         if (a.state === 'approved') {
             if (a.pruefsumme) a.stale = await BHB2B.berichtVeraendert(r);
-            if ((await BHB2B.freigabePruefen(r))?.sig === 'ungueltig') a.stale = true;
+            a.sigStatus = (await BHB2B.freigabePruefen(r))?.sig;
         }
+        // Sonst stuende in den freien Vorlagen weiter „Unterschrieben“.
+        r.status = a.state === 'approved' && !a.stale && a.sigStatus !== 'ungueltig' ? 'signed' : 'complete';
         return r;
     }));
 }

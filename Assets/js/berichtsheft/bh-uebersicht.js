@@ -63,14 +63,14 @@ function ihkAutoRepairReportYears(repList) {
 }
 
 // Der IHK-Import vergab bis v10.2.2 dieselbe id an gleiche KW verschiedener Jahre. Loeschen und
-// Speichern trafen dann beide Wochen. Die spaetere bekommt ihr Datum an die id, auf jedem Geraet gleich.
+// Speichern trafen dann beide Wochen. Eine freigegebene Woche behaelt ihre id: die Signatur deckt sie ab.
 function ihkDoppelteIdsTrennen(liste) {
-    const gesehen = new Map();
+    const importe = (Array.isArray(liste) ? liste : []).filter(r => r && String(r.id).startsWith('ihk_'));
     let n = 0;
-    (Array.isArray(liste) ? liste : []).forEach(r => {
-        if (!r || !String(r.id).startsWith('ihk_')) return;
-        if (gesehen.has(r.id) && gesehen.get(r.id) !== r.dateFrom) { r.id += '_' + r.dateFrom; n++; }
-        gesehen.set(r.id, r.dateFrom);
+    importe.forEach(r => {
+        if (r.approval || !importe.some(x => x !== r && x.id === r.id && x.dateFrom !== r.dateFrom)) return;
+        r.id += '_' + r.dateFrom;
+        n++;
     });
     return n > 0;
 }

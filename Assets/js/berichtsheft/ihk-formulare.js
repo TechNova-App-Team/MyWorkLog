@@ -452,8 +452,9 @@
             // im PDF nicht vor — eine freigegebene Woche druckte exakt wie eine, die
             // nie jemand gesehen hat.
             // `stale` = die Woche wurde nach dem Abzeichnen geaendert; dann darf die
-            // alte Unterschrift NICHT aufs Blatt (sie deckt einen anderen Inhalt ab).
-            approval: (report.approval && !report.approval.stale) ? report.approval : null
+            // alte Unterschrift NICHT aufs Blatt (sie deckt einen anderen Inhalt ab). Dasselbe gilt fuer
+            // eine ungueltige Signatur: davor warnt die App, gedruckt wurde sie bis v10.2.2 trotzdem.
+            approval: (report.approval && !report.approval.stale && report.approval.sigStatus !== 'ungueltig') ? report.approval : null
         };
     }
 

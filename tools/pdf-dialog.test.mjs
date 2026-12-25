@@ -139,6 +139,10 @@ ok(pdf.inhalt.includes('Jahr2025') && !pdf.inhalt.includes('Jahr2026'), 'gleiche
 lauf(funktion('bh-uebersicht.js', 'ihkDoppelteIdsTrennen'));
 ok(lauf('ihkDoppelteIdsTrennen(reports)') === true && lauf('new Set(reports.map(r => r.id)).size') === 2, 'doppelte Kennungen aus alten Importen werden getrennt');
 ok(lauf('ihkDoppelteIdsTrennen(reports)') === false, 'und beim naechsten Laden nicht noch einmal');
+w.testdaten = [woche('ihk_1_45', 45, '02', { dateFrom: '2025-11-03' }), woche('ihk_1_45', 45, '02', { approval: { state: 'approved' } })];
+ok(lauf('ihkDoppelteIdsTrennen(testdaten); testdaten[1].id === "ihk_1_45" && testdaten[0].id !== "ihk_1_45"') === true, 'die freigegebene Woche behaelt ihre Kennung, daran haengt die Signatur');
+w.testdaten = ['gueltig', 'ungueltig'].map(s => woche(s, 45, '02', { approval: { state: 'approved', by: 'Weber', sigStatus: s } }));
+ok(lauf('!!ihkCtxAusBericht(testdaten[0], {}).approval && ihkCtxAusBericht(testdaten[1], {}).approval === null') === true, 'eine Freigabe mit ungueltiger Signatur kommt nicht aufs Blatt');
 
 console.log('Neues Geraet mit Betriebskonto');
 w.kontoZeile = (id, kw, tag, mehr) => ({ client_id: id, jahr: 2, kw, datum_von: '2026-11-' + tag, datum_bis: '2026-11-' + tag, status: 'signed', inhalt: { mode: 'weekly', activities: 'Konto ' + id }, ...mehr });
@@ -152,7 +156,7 @@ lauf(`reports = testdaten; openPDFModal(null)`);
 await warte(50);
 ok(lauf('pdfUmfang().map(r => r.id).join()') === 'k1,k2', 'die Wochen aus dem Konto sind da; Geloeschtes und was es hier gibt, nicht');
 ok(lauf('pdfModalSubtitle.textContent').includes('2 davon aus deinem Betriebskonto') && !lauf('pdfExportBtn.disabled'), 'und der Dialog sagt, woher sie kommen');
-ok(lauf('!pdfUmfang()[0].approval.stale && pdfUmfang()[1].approval.stale') === true, 'nach der Freigabe geaendert: die Freigabe kommt nicht aufs Blatt');
+ok(lauf('!pdfUmfang()[0].approval.stale && pdfUmfang()[1].approval.stale && pdfUmfang()[0].status === "signed" && pdfUmfang()[1].status === "complete"') === true, 'nach der Freigabe geaendert: die Freigabe kommt nicht aufs Blatt');
 pdf = await exportiere('executePDFExport()');
 ok(pdf.seiten >= 2 && pdf.inhalt.includes('Konto k1') && pdf.inhalt.includes('Konto k2'), 'gespeichert werden dieselben Wochen');
 w.testdaten = [woche('x', 45, '02')];
