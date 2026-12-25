@@ -355,6 +355,8 @@ var SUB_LABELS = {
     'assistent_ohne_ki': ['Woche ohne KI geschrieben', 'week written without AI'], 'assistent_ohne_ki_gescheitert': ['Ohne KI gescheitert', 'without AI failed'], 'assistent_uebernommen': ['Entwurf übernommen', 'draft applied'],
     'assistent_bearbeiten': ['Entwurf zum Bearbeiten', 'draft to edit'], 'assistent_zu_uebernommen': ['Assistent zu, Woche übernommen', 'assistant closed, week applied'], 'assistent_zu_mit_entwurf': ['Assistent zu MIT Entwurf, nicht übernommen', 'assistant closed with draft, not applied'], 'assistent_zu_ohne_entwurf': ['Assistent zu, geschrieben aber kein Entwurf', 'assistant closed, wrote but no draft'], 'assistent_zu_ungenutzt': ['Assistent zu, nichts geschrieben', 'assistant closed unused'],
     'assistent_antwort_ohne_entwurf': ['Antwort ohne eingetragenen Tag', 'reply without a filled day'],
+    'assistent_ohne_entwurf_verworfen': ['Ohne Tag: Inhalt aussortiert', 'no day: content filtered out'], 'assistent_ohne_entwurf_kurz': ['Ohne Tag: sehr kurze Nachricht', 'no day: very short message'],
+    'assistent_ohne_entwurf_rueckfrage': ['Ohne Tag: Assistent fragt nach', 'no day: assistant asks back'], 'assistent_ohne_entwurf_sonst': ['Ohne Tag: anderer Grund', 'no day: other reason'],
     'entwurf_wartet_gesehen': ['Zurück, Entwurf wartet', 'came back, draft waiting'],
     'assistent_weg_mit_entwurf': ['Seite verlassen, Chat offen MIT Entwurf', 'left page, chat open with draft'],
     'assistent_weg_entwurf_zu': ['Seite verlassen, Entwurf nicht übernommen', 'left page, draft not applied'],

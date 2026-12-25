@@ -131,6 +131,9 @@ t.ok(!lauf(nein[0], [[], [], schule('Englisch', ['Englisch']), [], []]).verloren
 t.ok(I.hatArbeitstag([{ entries: ['a'] }]) && !I.hatArbeitstag([{ entries: ['a'], schule: true }, { entries: [] }]), 'hatArbeitstag: Schule zählt nicht');
 
 t.gruppe('Verdrahtung in senden()');
+t.ok(I.ohneEntwurfArt('Hallo', { days: [{ entries: ['Ticket'] }], antwort: 'Passt?' }) === 'verworfen' && I.ohneEntwurfArt('Hallo', { days: [], antwort: 'Was war los?' }) === 'kurz'
+    && I.ohneEntwurfArt('Kannst du mir bitte beim Bericht helfen', { days: [], antwort: 'Was hast du gemacht?' }) === 'rueckfrage' && I.ohneEntwurfArt('Kannst du mir bitte beim Bericht helfen', { antwort: 'Gern.' }) === 'sonst', 'Antwort ohne Tag: Grund richtig eingeordnet');
+t.ok(CHAT.includes("bhMess('assistent_ohne_entwurf_' + ohneEntwurfArt(text, ergebnis))") && ['verworfen', 'kurz', 'rueckfrage', 'sonst'].every(x => readFileSync(new URL('../Assets/js/insights/insights.js', import.meta.url), 'utf8').includes("'assistent_ohne_entwurf_" + x + "'")), 'Grund wird gemessen und hat in /insights/ einen Namen');
 t.ok(/frei && gespraech\.id === chatId && !hatArbeitstag\(ergebnis\.days\)/.test(CHAT) && (CHAT.match(/NACHFASS_HINWEIS, beiStrom/g) || []).length === 1, 'fasst genau einmal nach');
 t.ok(/const frei = datum \|\| \(opt && Array\.isArray\(opt\.nurTage\)\) \? null : freieAufzaehlung\(text\)/.test(CHAT), 'Datum und Tag-Knopf schalten die Aufzählung ab');
 t.ok(/zus\.entwurf = auf\.entwurf/.test(CHAT) && /antwortRichtigstellen\(ergebnis\.antwort/.test(CHAT), 'Tage und Antwort laufen durch die Kontrolle');

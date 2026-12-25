@@ -319,6 +319,13 @@ function aufzaehlungHinweis() {
 // EINMAL nach, statt die Woche halb leer stehen zu lassen.
 const NACHFASS_HINWEIS = '[Hinweis der App: Deine letzte Antwort auf diese Nachricht ließ alle Arbeitstage leer, obwohl er Tätigkeiten nennt. ' +
     'Trag sie jetzt in "days" ein, jede einmal, verteilt auf die leeren Arbeitstage. Der Schultag bleibt dabei Schultag.]';
+// Warum eine Antwort keinen Tag eintrug (nur die Art, nie Text). 25.12.2026: 92 solche Antworten in 30 Tagen,
+// der fehlende Beruf erklaerte nur 17. „verworfen“ = das Modell hatte Inhalt, unsere Aufraeumung nahm ihn weg.
+function ohneEntwurfArt(text, ergebnis) {
+    if (hatArbeitstag(ergebnis && ergebnis.days)) return 'verworfen';
+    if (String(text || '').trim().length < 25) return 'kurz';
+    return String((ergebnis && ergebnis.antwort) || '').includes('?') ? 'rueckfrage' : 'sonst';
+}
 function hatArbeitstag(days) {
     return Array.isArray(days) && days.some(d => d && !d.schule && !d.status && Array.isArray(d.entries) && d.entries.some(x => typeof x === 'string' && x.trim()));
 }
@@ -2586,6 +2593,7 @@ async function senden(e, vorgabeText, opt) {
     // weil der Proxy die Eigenschaft 'tage' nicht auswertet.
     if (!entwurfHatInhalt(gespraech.entwurf) && typeof bhMess === 'function') {
         bhMess('assistent_antwort_ohne_entwurf');
+        bhMess('assistent_ohne_entwurf_' + ohneEntwurfArt(text, ergebnis));
         if (!k.bereit) bhMess('assistent_antwort_ohne_entwurf_ohne_beruf');
     }
     let antwortText = antwortRichtigstellen(ergebnis.antwort.trim().slice(0, 600), auf);
@@ -3314,7 +3322,7 @@ return {
         vorschlaegeFuer, mehrwochenWunsch, schreibBitte, SCHREIB_HINWEIS, kwAusText, vorwissenText, vorwissenSetzen, vorwissenBitte, eigeneBerichte, berichteAlsVorwissen, VORWISSEN_MAX,
         lernProfil,
         ersterJsonWert, teilAntwort, streamLesen, streamFaehig, stromHTML, denken, systemPrompt, chipsFuer, profilTeile, wochenSchluessel, istAbgelaufen,
-        kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage, tagAbschnitte, abschnittHinweis, freieAufzaehlung, wocheAufraeumen, antwortRichtigstellen, hatArbeitstag, NACHFASS_HINWEIS,
+        kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage, tagAbschnitte, abschnittHinweis, freieAufzaehlung, wocheAufraeumen, antwortRichtigstellen, hatArbeitstag, ohneEntwurfArt, NACHFASS_HINWEIS,
         leererEntwurf, entwurfLesen, wochenwechsel, schnellHTML, feinHTML, entwurfHTML, tagAlsText, wocheAlsText,
         vorStand: () => vorStand, werHatGeschrieben, hinweisHTML, HINWEIS_KEY, preisHinweisHTML, PREIS_HINWEIS_KEY, stilStufe, stilNaechster,
         speichern, montagFuer, gespraech: () => gespraech, setzeEntwurf: (e) => { gespraech.entwurf = e; },
