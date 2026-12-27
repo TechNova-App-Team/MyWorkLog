@@ -27,20 +27,18 @@
         });
     }
 
-    // Dieselben Kennungen wie Assets/js/support.js — aendert sich das Template, beide nachziehen.
-    var EMAILJS_KEY = 'dLaRbQLynU5R8A0ti', EMAILJS_SERVICE = 'service_22m5bcs', EMAILJS_TEMPLATE = 'template_xe5xc1k';
-    var EMPFAENGER = 'sven9micha37@gmail.com';
-    var VENDOR = '/Assets/js/vendor/emailjs-4.4.1.min.js';
+    // Eigener Worker → Zoho-Postfach (bis 27.12.2026 EmailJS). Der Empfaenger steht nur im Worker.
+    var ZIEL = 'https://ai-proxy.myworklog.de/kontakt';
 
-    // Der Praefix steht vorn in der Mail, damit Kauf-Probleme im Postfach sofort auffallen.
+    // Die ids kennt auch der Worker (KONTAKT_ARTEN): er macht daraus das Etikett im Betreff.
     var THEMEN = [
-        { id: 'frage',   de: 'Frage',               en: 'Question',          tag: 'FRAGE',
+        { id: 'frage',   de: 'Frage',               en: 'Question',
           ph: ['Was möchtest du wissen?', 'What would you like to know?'] },
-        { id: 'problem', de: 'Etwas klappt nicht',  en: 'Something is broken', tag: 'PROBLEM',
+        { id: 'problem', de: 'Etwas klappt nicht',  en: 'Something is broken',
           ph: ['Was ist passiert, und was hast du davor gemacht?', 'What happened, and what did you do right before?'] },
-        { id: 'kauf',    de: 'Kauf und Pass',       en: 'Purchase and pass', tag: 'PASS',
+        { id: 'kauf',    de: 'Kauf und Pass',       en: 'Purchase and pass',
           ph: ['Was ist mit deinem Kauf oder Pass? Wenn du bezahlt hast: wann ungefähr und womit?', 'What is wrong with your purchase or pass? If you paid: roughly when and how?'] },
-        { id: 'idee',    de: 'Idee',                en: 'Idea',              tag: 'IDEE',
+        { id: 'idee',    de: 'Idee',                en: 'Idea',
           ph: ['Was wünschst du dir?', 'What would you like to see?'] }
     ];
     function HINWEIS_MAIL() { return L('Freiwillig. Ohne Adresse kann keine Antwort kommen.', 'Optional. Without an address there is no way to reply.'); }
@@ -107,7 +105,7 @@
     var IC_X = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
     var IC_OK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-    var dlg = null, ort = 'unbekannt', ejReady = false, ejLaden = null;
+    var dlg = null, ort = 'unbekannt';
 
     function hell() {
         var t = document.documentElement.getAttribute('data-theme') || (document.body && document.body.getAttribute('data-theme'));
@@ -134,9 +132,9 @@
                 '<p class="mwl-k-hinweis" id="mwlKMailHinweis">' + HINWEIS_MAIL() + '</p></div>' +
             '<div class="mwl-k-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>' +
             '<label class="mwl-k-ok"><input type="checkbox" id="mwlKOk"><span>' +
-                L('Ich bin einverstanden, dass Nachricht, Thema, die aktuelle Seite und, falls angegeben, meine E-Mail über EmailJS an den Entwickler gehen.',
-                  'I agree that my message, topic, the current page and, if given, my email are sent to the developer via EmailJS.') +
-                ' <a href="' + (isEN ? '/en/DSGVO/' : '/DSGVO/') + '#feedback-emailjs" target="_blank" rel="noopener">' + L('Datenschutz', 'Privacy') + '</a></span></label>' +
+                L('Ich bin einverstanden, dass Nachricht, Thema, die aktuelle Seite und, falls angegeben, meine E-Mail an den Entwickler gehen.',
+                  'I agree that my message, topic, the current page and, if given, my email are sent to the developer.') +
+                ' <a href="' + (isEN ? '/en/DSGVO/' : '/DSGVO/') + '#feedback" target="_blank" rel="noopener">' + L('Datenschutz', 'Privacy') + '</a></span></label>' +
             '<p class="mwl-k-status" id="mwlKStatus" role="status"></p>' +
             '<div class="mwl-k-fuss"><a href="' + (isEN ? '/en/support/' : '/support/') + '">' + L('Mehr auf der Support-Seite', 'More on the support page') + '</a>' +
                 '<button type="submit" class="mwl-k-senden">' + L('Nachricht senden', 'Send message') + '</button></div>' +
@@ -181,19 +179,20 @@
         dlg.addEventListener('submit', senden);
     }
 
-    // EmailJS erst beim ersten Senden holen — die Seiten sollen dafuer nichts vorladen.
-    function mailer() {
-        if (window.emailjs) return Promise.resolve(window.emailjs);
-        if (!ejLaden) {
-            ejLaden = new Promise(function (ok, nein) {
-                var s = document.createElement('script');
-                s.src = VENDOR;
-                s.onload = function () { window.emailjs ? ok(window.emailjs) : nein(new Error('emailjs fehlt')); };
-                s.onerror = function () { ejLaden = null; nein(new Error('emailjs nicht ladbar')); };
-                document.head.appendChild(s);
-            });
-        }
-        return ejLaden;
+    // Lehnt mit err.grund ab ('zu_viele', 'versand_gescheitert', …); offline oder blockiert ohne grund.
+    function abschicken(daten) {
+        var ac = typeof AbortController === 'function' ? new AbortController() : null;
+        var uhr = setTimeout(function () { if (ac) ac.abort(); }, 25000);
+        return fetch(ZIEL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten), signal: ac ? ac.signal : undefined })
+            .then(function (r) {
+                return r.json().catch(function () { return {}; }).then(function (j) {
+                    if (r.ok && j.ok) return;
+                    var f = new Error('kontakt ' + r.status);
+                    f.grund = j.grund || 'server';
+                    throw f;
+                });
+            })
+            .finally(function () { clearTimeout(uhr); });
     }
 
     function senden(e) {
@@ -224,36 +223,21 @@
         // Honeypot: ein Bot fuellt das versteckte Feld; dann still "fertig" zeigen, nichts senden.
         if (form.elements.website && form.elements.website.value) { fertig(adresse); return; }
 
-        var seite = location.pathname;
-        var kopf = '[' + t.tag + '] ' + nachricht;
-        var anhang = '\n\n---\n' +
-            'Antwort an: ' + (adresse || '(keine Adresse angegeben)') + '\n' +
-            'Seite: ' + seite + '\n' +
-            'Sprache: ' + (isEN ? 'EN' : 'DE');
-        var payload = {
-            email: EMPFAENGER,
-            message: kopf + anhang,
-            rating: '0',
-            rating_emoji: '—',
-            from_name: adresse || L('Kontaktfenster', 'Contact window'),
-            reply_to: adresse,
-            date: new Date().toLocaleString(isEN ? 'en-GB' : 'de-DE'),
-            data_mode: 'kontakt'
-        };
+        var daten = { art: t.id, nachricht: nachricht, antwort: adresse, seite: location.pathname, sprache: isEN ? 'en' : 'de' };
 
         var knopf = dlg.querySelector('.mwl-k-senden');
         knopf.disabled = true;
         knopf.textContent = L('Wird gesendet …', 'Sending …');
-        mailer().then(function (ej) {
-            if (!ejReady) { ej.init(EMAILJS_KEY); ejReady = true; }
-            return ej.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, payload);
-        }).then(function () {
+        abschicken(daten).then(function () {
             ev('kontakt_gesendet', { thema: t.id, ort: ort, mit_adresse: !!adresse });
             fertig(adresse);
         }).catch(function (err) {
             console.warn('Kontakt: Senden fehlgeschlagen', err);
-            status(L('Senden hat nicht geklappt (offline oder blockiert). Dein Text steht noch da. Versuch es gleich nochmal oder schreib an support@myworklog.de.',
-                     'Sending failed (offline or blocked). Your text is still here. Try again in a moment or write to support@myworklog.de.'));
+            status(err.grund === 'adresse'
+                ? L('Diese E-Mail-Adresse nimmt der Server nicht an. Prüf sie oder lass das Feld leer.', 'The server does not accept this email address. Check it or leave the field empty.')
+                : err.grund === 'zu_viele'
+                ? L('Heute sind schon zu viele Nachrichten eingegangen. Dein Text steht noch da. Schick ihn morgen oder schreib an support@myworklog.de.', 'Too many messages have come in today. Your text is still here. Send it tomorrow or write to support@myworklog.de.')
+                : L('Senden hat nicht geklappt. Dein Text steht noch da. Versuch es gleich nochmal oder schreib an support@myworklog.de.', 'Sending failed. Your text is still here. Try again in a moment or write to support@myworklog.de.'));
             knopf.disabled = false;
             knopf.textContent = L('Nachricht senden', 'Send message');
         });

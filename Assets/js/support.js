@@ -17,8 +17,8 @@
     }
     function $(id) { return document.getElementById(id); }
 
-    // EmailJS-Kennungen wie bisher in der App (init-app.js / support-feedback.js).
-    var EMAILJS_KEY = 'dLaRbQLynU5R8A0ti', EMAILJS_SERVICE = 'service_22m5bcs', EMAILJS_TEMPLATE = 'template_xe5xc1k';
+    // Eigener Worker → Zoho-Postfach (bis 27.12.2026 EmailJS). Der Empfaenger steht nur im Worker.
+    var ZIEL = 'https://ai-proxy.myworklog.de/kontakt';
     var LOG_KEY = 'mwl_feedback_log';
 
     function readData() {
@@ -105,7 +105,7 @@
 
     // ═══ FORMULAR ═══
     var state = { kind: 'feedback', rating: 0, mode: 'minimal' };
-    var KIND_PREFIX = { feedback: '', idea: 'IDEE: ', bug: 'FEHLER: ' };
+    var KIND_ART = { feedback: 'rueckmeldung', idea: 'idee', bug: 'fehler' };   // Kennungen des Workers (KONTAKT_ARTEN)
     var PLACEHOLDER = {
         feedback: ['Was fehlt dir, was stört dich, was gefällt dir?', 'What are you missing, what bothers you, what do you like?'],
         idea: ['Was wünschst du dir in MyWorkLog?', 'What would you like to see in MyWorkLog?'],
@@ -134,8 +134,8 @@
         state.mode = mode;
         pressGroup('[data-mode]', 'data-mode', mode);
         $('spModeInfo').textContent = mode === 'minimal'
-            ? L('Nur Nachricht, Bewertung, Zeitpunkt, dein Name und, falls eingetragen, deine E-Mail werden gesendet. Keine Gerätedaten, keine Statistiken.',
-                'Only your message, rating, time, name and, if entered, your email are sent. No device data, no statistics.')
+            ? L('Nur Nachricht, Thema, Bewertung, Zeitpunkt, Sprache der Seite, dein Name und, falls eingetragen, deine E-Mail werden gesendet. Keine Gerätedaten, keine Statistiken.',
+                'Only your message, topic, rating, time, page language, name and, if entered, your email are sent. No device data, no statistics.')
             : L('Zusätzlich Nutzungsstatistiken, App-Einstellungen und Gerätedaten. Nie einzelne Einträge, Notizen oder das Schatten-Berichtsheft.',
                 'Additionally usage statistics, app settings and device data. Never individual entries, notes or the shadow report book.');
     }
@@ -191,7 +191,8 @@
         return { total: r(total) + unit, used: r(used) + unit, left: r(Math.max(0, total - used)) + unit };
     }
 
-    // Feldnamen = Variablen der EmailJS-Vorlage (template_xe5xc1k) — nicht umbenennen.
+    // Der Worker nimmt nur Felder an, die er kennt (KONTAKT_FELDER in ai-proxy). Neues Feld: dort,
+    // in FIELD_LABELS und in der Datenschutzerklaerung nachtragen, kontakt.test.mjs prueft das Erste.
     function gatherAppStats(data) {
         var entries = data.entries, s = data.settings, now = new Date(), year = String(now.getFullYear());
         var yearEntries = entries.filter(function (e) { return e.date && String(e.date).indexOf(year) === 0; });
@@ -211,7 +212,6 @@
         var fb = (data.feedback || []).length + readLog().length;
         var signed = function (n) { return (n >= 0 ? '+' : '') + n.toFixed(2); };
         return {
-            user_name: s.name || 'Anonym',
             total_entries: String(entries.length),
             total_work_days: String(distinctDays(entries, isWork)),
             total_school_days: String(distinctDays(entries, isType('school'))),
@@ -257,7 +257,6 @@
         };
     }
 
-    // Die Zeichen im Bericht landen nur in der E-Mail an den Entwickler, nie im UI.
     function antwortAdresse() { var m = $('spMail'); return m ? m.value.trim() : ''; }
     // Ohne Regex, Grund im Kopf von Assets/js/kontakt.js.
     function mailOk(s) {
@@ -267,53 +266,22 @@
 
     function buildFeedbackData(message, rating) {
         var data = readData();
-        var antwort = antwortAdresse();
-        if (antwort) message = message + '\n\nAntwort an: ' + antwort;
-        var emojis = ['—', '😞', '😕', '😐', '😊', '🤩'];
-        var base = {
-            email: 'sven9micha37@gmail.com',
-            message: message,
-            rating: String(rating),
-            rating_emoji: emojis[rating] || '—',
-            from_name: data.settings.name || 'Anonym',
-            date: new Date().toLocaleString(isEN ? 'en-GB' : 'de-DE'),
-            data_mode: state.mode
+        var voll = state.mode === 'full';
+        var d = {
+            art: KIND_ART[state.kind] || 'rueckmeldung', nachricht: message, bewertung: rating,
+            name: data.settings.name === 'User' ? '' : (data.settings.name || ''),   // 'User' = Vorgabe der App
+            antwort: antwortAdresse(),
+            sprache: isEN ? 'en' : 'de', modus: state.mode
         };
-        if (antwort) base.reply_to = antwort;
-        if (state.mode !== 'full') return base;
-        var st = gatherAppStats(data);
-        base.message = [
-            message, '',
-            '━━━━━━━━━━━━━━━━━━━━━━━━━━', '📊 VOLLSTÄNDIGER REPORT', '━━━━━━━━━━━━━━━━━━━━━━━━━━', '',
-            '── GESAMTSTATISTIK ──',
-            '📋 Einträge: ' + st.total_entries, '⏱️ Stunden: ' + st.total_hours + 'h', '📈 Saldo: ' + st.total_saldo + 'h',
-            '💼 Arbeitstage: ' + st.total_work_days, '🎓 Schultage: ' + st.total_school_days, '🏖️ Urlaub: ' + st.total_vacation_days,
-            '🤒 Krank: ' + st.total_sick_days, '🎉 Feiertag: ' + st.total_holiday_days, '',
-            '── JAHR ' + st.year + ' ──',
-            '📋 Einträge: ' + st.year_entries, '⏱️ Stunden: ' + st.year_hours + 'h', '📈 Saldo: ' + st.year_saldo + 'h', '',
-            '── PRODUKTIVITÄT ──',
-            '⌀ Stunden/Tag: ' + st.avg_hours + 'h', '📐 Wöchentl. Soll: ' + st.weekly_soll + 'h',
-            '🏆 Bester Tag: ' + st.best_weekday + ' (' + st.best_weekday_hours + 'h)', '📆 Aktive Monate: ' + st.active_months,
-            '🔥 Serie: ' + st.current_streak + ' Arbeitstage', '',
-            '── URLAUB ──',
-            '🏖️ Anspruch: ' + st.vacation_total + ' | ✈️ Genommen: ' + st.vacation_used + ' | ✅ Übrig: ' + st.vacation_remaining, '',
-            '── APP-ENGAGEMENT ──',
-            '📅 Erster Eintrag: ' + st.first_entry, '📅 Letzter Eintrag: ' + st.last_entry, '📆 Tage aktiv: ' + st.days_using_app,
-            '💬 Feedbacks: ' + st.feedback_count, '💡 Feature Requests: ' + st.feature_request_count,
-            '🎨 Theme: ' + st.theme_color + ' (' + st.theme_mode + ')', '',
-            '── GERÄT ──',
-            '🖥️ Screen: ' + st.screen_size + ' @ ' + st.pixel_ratio + 'x', '📐 Viewport: ' + st.viewport, '💻 Platform: ' + st.platform,
-            '🌐 Sprache: ' + st.language, '🕐 Zeitzone: ' + st.timezone, '📶 Online: ' + st.online, '👆 Touch: ' + st.touch_device
-        ].join('\n');
-        for (var k in st) base[k] = st[k];
-        return base;
+        if (voll) d.werte = gatherAppStats(data);
+        return d;
     }
 
     // ── Datenvorschau: jedes Feld, das der Versand mitnimmt, mit echtem Wert.
     var FIELD_LABELS = {
-        email: ['Empfänger', 'Recipient'], message: ['Nachricht', 'Message'], rating: ['Bewertung', 'Rating'],
-        rating_emoji: ['Bewertung (Symbol)', 'Rating (symbol)'], from_name: ['Name', 'Name'], date: ['Datum & Uhrzeit', 'Date & time'],
-        data_mode: ['Datenmodus', 'Data mode'], reply_to: ['Antwortadresse', 'Reply address'], user_name: ['Name (App-Einstellung)', 'Name (app setting)'],
+        art: ['Worum geht es', 'Topic'], nachricht: ['Nachricht', 'Message'], bewertung: ['Bewertung', 'Rating'], name: ['Name', 'Name'],
+        antwort: ['Antwortadresse', 'Reply address'], sprache: ['Sprache der Seite', 'Page language'],
+        modus: ['Datenmodus', 'Data mode'], zeit: ['Datum & Uhrzeit', 'Date & time'],
         total_entries: ['Einträge gesamt', 'Entries total'], total_hours: ['Stunden gesamt', 'Hours total'],
         total_saldo: ['Saldo gesamt', 'Balance total'], total_work_days: ['Arbeitstage', 'Working days'],
         total_school_days: ['Schultage', 'School days'], total_vacation_days: ['Urlaubstage', 'Vacation days'],
@@ -339,15 +307,19 @@
     };
     function openPreview() {
         var msg = $('spText').value.trim() || L('(Deine Nachricht)', '(Your message)');
-        var d = buildFeedbackData(msg, state.rating);
+        var voll = buildFeedbackData(msg, state.rating), d = {}, k;
+        for (k in voll) if (k !== 'werte') d[k] = voll[k];
+        d.zeit = new Date().toLocaleString(isEN ? 'en-GB' : 'de-DE');   // setzt der Server beim Eingang
+        for (k in voll.werte || {}) d[k] = voll.werte[k];
+        if (!d.bewertung) d.bewertung = '—';
+        var artKnopf = document.querySelector('[data-kind="' + state.kind + '"]');
+        if (artKnopf) d.art = artKnopf.textContent.trim();
         var full = state.mode === 'full';
+        d.modus = full ? L('Vollständig', 'Full') : 'Minimal';
         var modeName = full ? L('Vollständig', 'Full') : 'Minimal';
         var rows = Object.keys(d).map(function (k) {
             var pair = FIELD_LABELS[k];
-            var val = k === 'message'
-                ? (full ? L('(Deine Nachricht + die Werte aus dieser Tabelle als Text)', '(Your message + the values from this table as text)')
-                        : L('(Deine Nachricht)', '(Your message)'))
-                : k === 'email' ? L('(Entwickler)', '(Developer)') : d[k];
+            var val = k === 'nachricht' ? L('(Deine Nachricht)', '(Your message)') : (d[k] === '' ? '—' : d[k]);
             return '<tr><td>' + esc(pair ? L(pair[0], pair[1]) : k) + '</td><td>' + esc(val) + '</td></tr>';
         }).join('');
         var n = Object.keys(d).length;
@@ -357,8 +329,8 @@
                                         n + ' fields are sent in “' + modeName + '” mode — shown here with your real values:') + '</p>'
             + '<div class="fdp-table-wrap"><table class="fdp-table"><thead><tr><th>' + L('Feld', 'Field') + '</th><th>' + L('Wert', 'Value')
             + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-            + '<p class="fdp-note">' + L('Einzelne Zeiteinträge, Notizen, Projektnamen und das Schatten-Berichtsheft sind nie dabei — auch nicht im Modus „Vollständig“. Die Übertragung läuft verschlüsselt über EmailJS (HTTPS) direkt an den Entwickler.',
-                                          'Individual time entries, notes, project names and the shadow report book are never included — not even in “Full” mode. The transfer runs encrypted via EmailJS (HTTPS) straight to the developer.')
+            + '<p class="fdp-note">' + L('Einzelne Zeiteinträge, Notizen, Projektnamen und das Schatten-Berichtsheft sind nie dabei — auch nicht im Modus „Vollständig“. Die Nachricht geht verschlüsselt (HTTPS) an unseren Server und von dort als E-Mail in das Postfach des Entwicklers.',
+                                          'Individual time entries, notes, project names and the shadow report book are never included — not even in “Full” mode. Your message goes encrypted (HTTPS) to our server and from there as an email to the developer’s inbox.')
             + ' <a href="' + (isEN ? '/en/DSGVO/' : '/DSGVO/') + '" target="_blank" rel="noopener">' + L('Datenschutzerklärung lesen', 'Read the privacy policy') + '</a></p>';
         var dlg = $('spPreview');
         $('spPreviewBody').scrollTop = 0;
@@ -380,11 +352,20 @@
         btn.querySelector('.sp-send-lbl').textContent = on ? L('Wird gesendet …', 'Sending …') : L('Senden', 'Send');
     }
 
-    var emailjsReady = false;
-    function mailer() {
-        if (typeof window.emailjs === 'undefined') return null;
-        if (!emailjsReady) { try { window.emailjs.init(EMAILJS_KEY); emailjsReady = true; } catch (e) { return null; } }
-        return window.emailjs;
+    // Lehnt mit err.grund ab ('zu_viele', 'zu_lang', …); offline oder blockiert ohne grund.
+    function abschicken(daten) {
+        var ac = typeof AbortController === 'function' ? new AbortController() : null;
+        var uhr = setTimeout(function () { if (ac) ac.abort(); }, 25000);
+        return fetch(ZIEL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten), signal: ac ? ac.signal : undefined })
+            .then(function (r) {
+                return r.json().catch(function () { return {}; }).then(function (j) {
+                    if (r.ok && j.ok) return;
+                    var f = new Error('kontakt ' + r.status);
+                    f.grund = j.grund || 'server';
+                    throw f;
+                });
+            })
+            .finally(function () { clearTimeout(uhr); });
     }
 
     function send(ev) {
@@ -411,20 +392,12 @@
             consent.focus();
             return;
         }
-        var message = (KIND_PREFIX[state.kind] || '') + text.value.trim();
-        var payload = buildFeedbackData(message, state.rating);
+        var payload = buildFeedbackData(text.value.trim(), state.rating);
         var log = function (sent) {
             appendLog({ date: new Date().toISOString(), kind: state.kind, rating: state.rating, sent: sent, dataMode: state.mode });
         };
-        var ej = mailer();
-        if (!ej) {
-            log(false);
-            showStatus('warn', L('Der Mail-Dienst ist gerade nicht erreichbar (offline oder blockiert). Dein Text steht noch im Feld — versuch es später nochmal.',
-                                 'The mail service is not reachable right now (offline or blocked). Your text is still in the field — try again later.'));
-            return;
-        }
         setSending(true);
-        ej.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, payload)
+        abschicken(payload)
             .then(function () {
                 log(true);
                 text.value = '';
@@ -433,13 +406,16 @@
                 showStatus('ok', adresse
                     ? L('Gesendet. Die Antwort geht an ' + adresse + ', schau auch im Spam-Ordner nach.', 'Sent. The reply goes to ' + adresse + ', check your spam folder too.')
                     : L('Gesendet. Danke — deine Nachricht ist beim Entwickler angekommen.', 'Sent. Thanks — your message has reached the developer.'));
-                if (typeof window.mwlEvent === 'function') window.mwlEvent('feedback_gesendet', { art: state.kind, modus: state.mode, bewertet: payload.rating !== '0', mit_adresse: !!adresse });
+                if (typeof window.mwlEvent === 'function') window.mwlEvent('feedback_gesendet', { art: state.kind, modus: state.mode, bewertet: payload.bewertung > 0, mit_adresse: !!adresse });
             })
             .catch(function (err) {
-                console.warn('EmailJS Fehler:', err);
+                console.warn('Feedback: Senden fehlgeschlagen', err);
                 log(false);
-                showStatus('warn', L('Senden hat nicht geklappt. Dein Text steht noch im Feld — versuch es gleich nochmal.',
-                                     'Sending failed. Your text is still in the field — please try again.'));
+                showStatus('warn', err.grund === 'adresse'
+                    ? L('Diese E-Mail-Adresse nimmt der Server nicht an. Prüf sie oder lass das Feld leer.', 'The server does not accept this email address. Check it or leave the field empty.')
+                    : err.grund === 'zu_viele'
+                    ? L('Heute sind schon zu viele Nachrichten eingegangen. Dein Text steht noch im Feld. Schick ihn morgen oder schreib an support@myworklog.de.', 'Too many messages have come in today. Your text is still in the field. Send it tomorrow or write to support@myworklog.de.')
+                    : L('Senden hat nicht geklappt. Dein Text steht noch im Feld. Versuch es gleich nochmal oder schreib an support@myworklog.de.', 'Sending failed. Your text is still in the field. Try again in a moment or write to support@myworklog.de.'));
             })
             .then(function () { setSending(false); });
     }

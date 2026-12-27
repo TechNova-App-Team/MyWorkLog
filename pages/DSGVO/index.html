@@ -486,8 +486,8 @@
 
             <h3>Feedback-Funktion (optional)</h3>
             <p>Feedback senden Sie freiwillig, und Sie legen vor dem Versand selbst fest, wie viel mitgeht. Im
-                Standardmodus „Minimal" sind das ausschließlich Ihre Nachricht, die Sterne-Bewertung, der Zeitpunkt des
-                Versands und der Name, den Sie in der App eingetragen haben.</p>
+                Standardmodus „Minimal" sind das ausschließlich Ihre Nachricht, das Thema, die Bewertung, die Sprache der Seite, der Zeitpunkt des
+                Versands, der Name, den Sie in der App eingetragen haben, und, falls Sie eine eintragen, Ihre E-Mail-Adresse.</p>
             <p>Im Modus „Vollständig" kommen erheblich mehr Daten hinzu: aggregierte Nutzungsstatistiken (Anzahl und Art
                 Ihrer Einträge, Stunden, Saldo, Streak, Datum des ersten und letzten Eintrags), Ihre App-Einstellungen
                 (Soll-Stunden, Pausenschwelle, Urlaubskontingent, Theme) sowie Gerätedaten (Bildschirmgröße, Viewport,
@@ -607,7 +607,7 @@
             <div class="highlight-box">
                 <svg class="dsgvo-icon" aria-hidden="true">
                     <use xlink:href="#icon-shield" />
-                </svg><strong>Hinweis zur Drittlandübermittlung:</strong> Supabase und EmailJS haben ihren Sitz in den
+                </svg><strong>Hinweis zur Drittlandübermittlung:</strong> Supabase hat seinen Sitz in den
                 <strong>USA</strong>. Die Datenübermittlung erfolgt auf Basis Ihrer Einwilligung (Art. 49 Abs. 1 lit. a
                 DSGVO). Die USA verfügen über das EU-U.S. Data Privacy Framework. Sie können Ihre Einwilligung jederzeit
                 widerrufen.
@@ -619,11 +619,10 @@
             <p id="dsCdnP1">Schriften und Programmbibliotheken liefert MyWorkLog von den eigenen Servern aus. Beim Aufruf der Seiten gehen dafür keine Daten an Google oder andere Anbieter solcher Dateien.</p>
             <p id="dsCdnP2">Eine Ausnahme ist die Texterkennung beim Foto-Import im Berichtsheft: Erst wenn Sie diese Funktion starten, lädt Ihr Browser ihre Programmteile und Sprachdaten von cdn.jsdelivr.net. Der Betreiber kann dabei technisch bedingt Ihre IP-Adresse verarbeiten. Das Foto selbst bleibt auf Ihrem Gerät. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bereitstellung der angeforderten Funktion).</p>
 
-            <span id="feedback-emailjs"></span>
-            <h4>c) Feedback-Funktion &amp; EmailJS</h4>
-            <p>Beim Senden von Feedback oder Feature-Anfragen werden Daten <strong>mit Ihrer ausdrücklichen
-                    Einwilligung</strong> über den Dienst <strong>EmailJS</strong> (EmailJS Inc., USA) per E-Mail an den
-                Entwickler übermittelt.</p>
+            <span id="feedback"></span>
+            <h4 id="dsFeedbackH">c) Feedback-Funktion</h4>
+            <p id="dsFeedbackP1">Beim Senden von Feedback oder Feature-Anfragen werden Daten mit Ihrer ausdrücklichen Einwilligung per E-Mail an den Entwickler übermittelt. Die Nachricht geht verschlüsselt an einen Cloudflare Worker von MyWorkLog und von dort in unser Postfach bei Zoho Mail (Rechenzentren in der EU, siehe Abschnitt „Kontakt per E-Mail“). Ein weiterer Versanddienst ist nicht beteiligt.</p>
+            <p id="dsFeedbackP2">Der Worker speichert die Nachricht nicht. Zum Schutz vor Missbrauch zählt er, wie viele Nachrichten am selben Tag von einem Internetanschluss kommen. Der Zähler liegt unter einer Kennung, die aus der IP-Adresse, dem Datum und einem Geheimwert gehasht wird, und löscht sich nach 48 Stunden. Die IP-Adresse selbst wird dabei nicht gespeichert.</p>
             <p id="dsKontaktP">Dasselbe gilt für das Kontaktfenster „Schreib dem Entwickler“, das sich auf mehreren Seiten öffnen lässt. Dort werden nur Ihre Nachricht, das gewählte Thema, die Adresse der Seite, auf der Sie das Fenster geöffnet haben, die Sprache sowie Datum und Uhrzeit übermittelt, außerdem Ihre E-Mail-Adresse, falls Sie eine angeben.</p>
             <p id="dsKontaktMail">Die E-Mail-Adresse ist in beiden Formularen freiwillig und dient ausschließlich dazu, Ihnen zu antworten. Ohne sie ist keine Antwort möglich.</p>
 
@@ -635,7 +634,8 @@
             <p>Im Standardmodus werden <strong>nur</strong> folgende Daten übermittelt:</p>
             <ul>
                 <li>Ihre Nachricht (Freitext)</li>
-                <li>Bewertung (1–5 Sterne)</li>
+                <li>Thema (Rückmeldung, Idee oder Fehler) und Sprache der Seite</li>
+                <li>Bewertung (1 bis 5), falls Sie eine wählen</li>
                 <li>Datum &amp; Uhrzeit des Versands</li>
                 <li>Ihr in der App eingetragener Name</li>
                 <li>Ihre E-Mail-Adresse, falls Sie eine für die Antwort eintragen</li>
@@ -677,15 +677,6 @@
             <h4>Widerruf der Einwilligung</h4>
             <p>Sie können Ihre Einwilligung jederzeit widerrufen, indem Sie die Checkbox deaktivieren. Ein Widerruf
                 berührt nicht die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung.</p>
-
-            <div class="highlight-box">
-                <svg class="dsgvo-icon" aria-hidden="true">
-                    <use xlink:href="#icon-lock" />
-                </svg><strong>Hinweis:</strong> EmailJS überträgt Daten verschlüsselt (HTTPS/TLS). Die E-Mail wird
-                direkt an den Entwickler zugestellt. EmailJS speichert keine Nachrichteninhalte dauerhaft. Weitere
-                Informationen: <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener"
-                    >EmailJS Privacy Policy</a>.
-            </div>
 
             <h4 id="dsKiH">d) Cloud-KI im Berichtsheft (OpenRouter)</h4>
             <p id="dsKiP1">Wenn Sie im Berichtsheft-Assistenten die Cloud-KI nutzen, gehen Ihre Angaben für die Woche an
@@ -932,8 +923,8 @@
                     target="_blank" rel="noopener">Cloudflare Cookies (Developer Docs)</a>.</p>
 
             <h3>Drittanbieter-Cookies durch Sie aktiv genutzte Funktionen</h3>
-            <p>Wenn Sie optionale Funktionen wie Cloud-Sync (Supabase) oder die Feedback-Funktion (EmailJS) aktiv
-                nutzen, können diese Dienste eigene Cookies setzen. Die jeweilige Verarbeitung ist in <a
+            <p>Wenn Sie optionale Funktionen wie Cloud-Sync (Supabase) aktiv
+                nutzen, kann dieser Dienst eigene Cookies setzen. Die jeweilige Verarbeitung ist in <a
                     href="#s4">Abschnitt 4</a> beschrieben und erfolgt erst mit Ihrer
                 ausdrücklichen Einwilligung.</p>
 

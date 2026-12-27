@@ -13,7 +13,7 @@
  *   manifest.json): Stale-While-Revalidate — sofort aus dem Cache, Auffrischung
  *   im Hintergrund. Damit sind auch sie offline da.
  * → maintenance.json (Wartungs-Schalter) und der Rest von /pages/: nie aus dem Cache
- * → CDN-Scripts (supabase, emailjs etc.): nicht cachen
+ * → CDN-Scripts (supabase etc.): nicht cachen
  * ============================================================
  */
 

@@ -93,7 +93,7 @@
     "crosssitetracking_oder_verkauf_von_daten": "Cross-site tracking or sale of data to third parties",
     "google_search_console": "Google Search Console",
     "feedbackfunktion_optional": "Feedback function (optional)",
-    "feedback_senden_sie_freiwillig_und": "Sending feedback is voluntary, and you decide before sending how much goes with it. In the default “Minimal” mode this is exclusively your message, the star rating, the time it was sent and the name you entered in the app.",
+    "feedback_senden_sie_freiwillig_und": "Sending feedback is voluntary, and you decide before sending how much goes with it. In the default “Minimal” mode this is exclusively your message, the topic, the rating, the page language, the time it was sent, the name you entered in the app and, if you enter one, your email address.",
     "im_modus_vollstaendig_kommen_erheblich": "In “Full” mode considerably more data is added: aggregated usage statistics (number and type of your entries, hours, balance, streak, date of the first and last entry), your app settings (target hours, break threshold, vacation allowance, theme) and device data (screen size, viewport, platform, language, time zone, user agent). This data is not anonymous, because your name is sent in both modes.",
     "abschnitt_4_datenweitergabe": "section 4 — Sharing of data",
     "wuensche_und_umfragen_optional": "Wishes and surveys (optional)",
@@ -138,15 +138,13 @@
     "supabase_privacy_policy": "Supabase Privacy Policy",
     "hinweis_zur_drittlanduebermittlung": "Note on third-country transfer:",
     "usa": "USA",
-    "c_feedbackfunktion_emailjs": "c) Feedback function & EmailJS",
-    "mit_ihrer_ausdruecklichen_einwilligung": "with your explicit consent",
-    "emailjs": "EmailJS",
     "rechtsgrundlage_2": "Legal basis",
     "art_6_abs_1_lit": "Art. 6 (1) lit. a GDPR (consent). You give consent by ticking the checkbox before sending.",
     "datenmodus_minimal": "\"Minimal\" data mode",
     "nur": "only",
     "ihre_nachricht_freitext": "Your message (free text)",
-    "bewertung_15_sterne": "Rating (1–5 stars)",
+    "thema_rueckmeldung_idee_oder_fehler": "Topic (feedback, idea or bug) and page language",
+    "bewertung_1_bis_5_falls": "Rating (1 to 5), if you choose one",
     "datum_uhrzeit_des_versands": "Date & time of sending",
     "ihr_in_der_app_eingetragener": "The name you entered in the app",
     "ihre_emailadresse_falls_sie_eine": "Your email address, if you enter one for the reply",
@@ -168,8 +166,6 @@
     "direkt_ueber_dem_absendeknopf_finden": "Directly above the send button you will find the “Which data is sent?” button. It opens a table listing every field with its actual value in the currently selected mode — exactly what the email will contain. Next to it, “View email template” shows how the message arrives at the developer.",
     "widerruf_der_einwilligung": "Withdrawal of consent",
     "sie_koennen_ihre_einwilligung_jederzeit": "You can withdraw your consent at any time by unticking the checkbox. A withdrawal does not affect the lawfulness of processing carried out up to that point.",
-    "hinweis": "Note:",
-    "emailjs_privacy_policy": "EmailJS Privacy Policy",
     "openrouter_privacy_policy": "OpenRouter Privacy Policy",
     "google_privacy_policy": "Google Privacy Policy",
     "datenschutzerklaerung_von_stripe": "Stripe privacy policy",
@@ -186,6 +182,15 @@
   },
   "dsCdnP2": {
     "eine_ausnahme_ist_die_texterkennung": "One exception is the text recognition in the photo import of the report book: only when you start this function does your browser load its program parts and language data from cdn.jsdelivr.net. The operator may process your IP address for technical reasons. The photo itself stays on your device. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in providing the requested function)."
+  },
+  "dsFeedbackH": {
+    "c_feedbackfunktion": "c) Feedback function"
+  },
+  "dsFeedbackP1": {
+    "beim_senden_von_feedback_oder": "When you send feedback or feature requests, data is transmitted to the developer by email with your explicit consent. The message goes encrypted to a Cloudflare Worker run by MyWorkLog and from there to our mailbox at Zoho Mail (data centres in the EU, see the section “Contact by e-mail”). No other sending service is involved."
+  },
+  "dsFeedbackP2": {
+    "der_worker_speichert_die_nachricht": "The worker does not store the message. To prevent abuse, it counts how many messages arrive from one internet connection on the same day. The counter is stored under an identifier hashed from the IP address, the date and a secret value, and deletes itself after 48 hours. The IP address itself is not stored."
   },
   "dsKontaktP": {
     "dasselbe_gilt_fuer_das_kontaktfenster": "The same applies to the contact window “Message the developer”, which can be opened on several pages. Only your message, the selected topic, the address of the page on which you opened the window, the language and the date and time are transmitted there, plus your email address if you provide one."

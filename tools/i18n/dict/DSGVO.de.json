@@ -93,7 +93,7 @@
     "crosssitetracking_oder_verkauf_von_daten": "Cross-Site-Tracking oder Verkauf von Daten an Dritte",
     "google_search_console": "Google Search Console",
     "feedbackfunktion_optional": "Feedback-Funktion (optional)",
-    "feedback_senden_sie_freiwillig_und": "Feedback senden Sie freiwillig, und Sie legen vor dem Versand selbst fest, wie viel mitgeht. Im\n                Standardmodus „Minimal\" sind das ausschließlich Ihre Nachricht, die Sterne-Bewertung, der Zeitpunkt des\n                Versands und der Name, den Sie in der App eingetragen haben.",
+    "feedback_senden_sie_freiwillig_und": "Feedback senden Sie freiwillig, und Sie legen vor dem Versand selbst fest, wie viel mitgeht. Im\n                Standardmodus „Minimal\" sind das ausschließlich Ihre Nachricht, das Thema, die Bewertung, die Sprache der Seite, der Zeitpunkt des\n                Versands, der Name, den Sie in der App eingetragen haben, und, falls Sie eine eintragen, Ihre E-Mail-Adresse.",
     "im_modus_vollstaendig_kommen_erheblich": "Im Modus „Vollständig\" kommen erheblich mehr Daten hinzu: aggregierte Nutzungsstatistiken (Anzahl und Art\n                Ihrer Einträge, Stunden, Saldo, Streak, Datum des ersten und letzten Eintrags), Ihre App-Einstellungen\n                (Soll-Stunden, Pausenschwelle, Urlaubskontingent, Theme) sowie Gerätedaten (Bildschirmgröße, Viewport,\n                Plattform, Sprache, Zeitzone, User-Agent). Diese Daten sind nicht anonym, denn Ihr Name wird in beiden\n                Modi mitgesendet.",
     "abschnitt_4_datenweitergabe": "Abschnitt 4 —\n                    Datenweitergabe",
     "wuensche_und_umfragen_optional": "Wünsche und Umfragen (optional)",
@@ -138,15 +138,13 @@
     "supabase_privacy_policy": "Supabase Privacy Policy",
     "hinweis_zur_drittlanduebermittlung": "Hinweis zur Drittlandübermittlung:",
     "usa": "USA",
-    "c_feedbackfunktion_emailjs": "c) Feedback-Funktion & EmailJS",
-    "mit_ihrer_ausdruecklichen_einwilligung": "mit Ihrer ausdrücklichen\n                    Einwilligung",
-    "emailjs": "EmailJS",
     "rechtsgrundlage_2": "Rechtsgrundlage",
     "art_6_abs_1_lit": "Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Sie erteilen die Einwilligung durch Aktivierung der Checkbox\n                vor dem Versand.",
     "datenmodus_minimal": "Datenmodus „Minimal\"",
     "nur": "nur",
     "ihre_nachricht_freitext": "Ihre Nachricht (Freitext)",
-    "bewertung_15_sterne": "Bewertung (1–5 Sterne)",
+    "thema_rueckmeldung_idee_oder_fehler": "Thema (Rückmeldung, Idee oder Fehler) und Sprache der Seite",
+    "bewertung_1_bis_5_falls": "Bewertung (1 bis 5), falls Sie eine wählen",
     "datum_uhrzeit_des_versands": "Datum & Uhrzeit des Versands",
     "ihr_in_der_app_eingetragener": "Ihr in der App eingetragener Name",
     "ihre_emailadresse_falls_sie_eine": "Ihre E-Mail-Adresse, falls Sie eine für die Antwort eintragen",
@@ -168,8 +166,6 @@
     "direkt_ueber_dem_absendeknopf_finden": "Direkt über dem Absende-Knopf finden Sie die Schaltfläche „Welche Daten werden gesendet?\". Sie öffnet\n                eine Tabelle mit allen Feldern und deren tatsächlichen Werten im gerade gewählten Modus — also genau\n                das, was die E-Mail enthalten wird. Daneben zeigt „E-Mail-Vorlage ansehen\", wie die Nachricht beim\n                Entwickler ankommt.",
     "widerruf_der_einwilligung": "Widerruf der Einwilligung",
     "sie_koennen_ihre_einwilligung_jederzeit": "Sie können Ihre Einwilligung jederzeit widerrufen, indem Sie die Checkbox deaktivieren. Ein Widerruf\n                berührt nicht die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung.",
-    "hinweis": "Hinweis:",
-    "emailjs_privacy_policy": "EmailJS Privacy Policy",
     "openrouter_privacy_policy": "OpenRouter Privacy Policy",
     "google_privacy_policy": "Google Privacy Policy",
     "datenschutzerklaerung_von_stripe": "Datenschutzerklärung von Stripe",
@@ -186,6 +182,15 @@
   },
   "dsCdnP2": {
     "eine_ausnahme_ist_die_texterkennung": "Eine Ausnahme ist die Texterkennung beim Foto-Import im Berichtsheft: Erst wenn Sie diese Funktion starten, lädt Ihr Browser ihre Programmteile und Sprachdaten von cdn.jsdelivr.net. Der Betreiber kann dabei technisch bedingt Ihre IP-Adresse verarbeiten. Das Foto selbst bleibt auf Ihrem Gerät. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bereitstellung der angeforderten Funktion)."
+  },
+  "dsFeedbackH": {
+    "c_feedbackfunktion": "c) Feedback-Funktion"
+  },
+  "dsFeedbackP1": {
+    "beim_senden_von_feedback_oder": "Beim Senden von Feedback oder Feature-Anfragen werden Daten mit Ihrer ausdrücklichen Einwilligung per E-Mail an den Entwickler übermittelt. Die Nachricht geht verschlüsselt an einen Cloudflare Worker von MyWorkLog und von dort in unser Postfach bei Zoho Mail (Rechenzentren in der EU, siehe Abschnitt „Kontakt per E-Mail“). Ein weiterer Versanddienst ist nicht beteiligt."
+  },
+  "dsFeedbackP2": {
+    "der_worker_speichert_die_nachricht": "Der Worker speichert die Nachricht nicht. Zum Schutz vor Missbrauch zählt er, wie viele Nachrichten am selben Tag von einem Internetanschluss kommen. Der Zähler liegt unter einer Kennung, die aus der IP-Adresse, dem Datum und einem Geheimwert gehasht wird, und löscht sich nach 48 Stunden. Die IP-Adresse selbst wird dabei nicht gespeichert."
   },
   "dsKontaktP": {
     "dasselbe_gilt_fuer_das_kontaktfenster": "Dasselbe gilt für das Kontaktfenster „Schreib dem Entwickler“, das sich auf mehreren Seiten öffnen lässt. Dort werden nur Ihre Nachricht, das gewählte Thema, die Adresse der Seite, auf der Sie das Fenster geöffnet haben, die Sprache sowie Datum und Uhrzeit übermittelt, außerdem Ihre E-Mail-Adresse, falls Sie eine angeben."

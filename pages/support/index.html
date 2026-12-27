@@ -37,7 +37,6 @@
     <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
-    <script defer src="/Assets/js/vendor/emailjs-4.4.1.min.js?v=052f6916a2"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
     <script src="/components/weihnachten/weihnachten-seite.js?v=6564dd4071"></script>
@@ -111,7 +110,7 @@
                 <p class="sp-desc">Dein Feedback hilft uns, besser zu werden — ehrlich und direkt.</p>
                 <ul class="sp-facts">
                     <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Geht als E-Mail direkt an den Entwickler.</span></li>
-                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Von sich aus nur Nachricht, Bewertung, Zeitpunkt und dein Name. Deine E-Mail nur, wenn du sie einträgst.</span></li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Von sich aus nur Nachricht, Thema, Bewertung, Zeitpunkt, Sprache der Seite und dein Name. Deine E-Mail nur, wenn du sie einträgst.</span></li>
                     <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ohne deine Zustimmung wird nichts gesendet.</span></li>
                 </ul>
             </header>
@@ -139,7 +138,7 @@
 
                 <div class="sp-field">
                     <label class="sp-lbl" for="spText"><span>Deine Nachricht</span></label>
-                    <textarea id="spText" class="sp-textarea" rows="5"
+                    <textarea id="spText" class="sp-textarea" rows="5" maxlength="6000"
                         placeholder="Was fehlt dir, was stört dich, was gefällt dir?"></textarea>
                 </div>
 
@@ -155,7 +154,7 @@
                         <button type="button" class="sp-seg-btn is-on" data-mode="minimal" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Minimal</span></button>
                         <button type="button" class="sp-seg-btn" data-mode="full" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Vollständig</span></button>
                     </div>
-                    <p class="sp-hint" id="spModeInfo">Nur Nachricht, Bewertung, Zeitpunkt, dein Name und, falls eingetragen, deine E-Mail werden gesendet. Keine Gerätedaten, keine Statistiken.</p>
+                    <p class="sp-hint" id="spModeInfo">Nur Nachricht, Thema, Bewertung, Zeitpunkt, Sprache der Seite, dein Name und, falls eingetragen, deine E-Mail werden gesendet. Keine Gerätedaten, keine Statistiken.</p>
                     <div class="sp-links">
                         <button type="button" class="sp-link" id="spPreviewBtn"><span>Welche Daten werden gesendet?</span></button>
                         <a class="sp-link" href="/email/send/" target="_blank" rel="noopener"><span>E-Mail-Vorlage ansehen</span></a>
@@ -166,7 +165,7 @@
                     <label class="sp-consent" for="spConsent">
                         <input type="checkbox" id="spConsent">
                         <span class="sp-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                        <span class="sp-consent-txt"><span>Ich stimme zu, dass meine Nachricht über EmailJS an den Entwickler gesendet wird.</span> <a href="/DSGVO/" target="_blank" rel="noopener">Datenschutzerklärung</a></span>
+                        <span class="sp-consent-txt"><span>Ich stimme zu, dass meine Nachricht an den Entwickler gesendet wird.</span> <a href="/DSGVO/" target="_blank" rel="noopener">Datenschutzerklärung</a></span>
                     </label>
                     <button type="submit" id="spSend" class="sp-btn sp-btn--main"><span class="sp-send-lbl">Senden</span><span class="sp-btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span></button>
                 </div>
@@ -278,7 +277,7 @@ fetch('/pages/footer/footer.html')
     .catch(function () {});
 </script>
 
-<script src="/Assets/js/support.js?v=aa1e9fbd46"></script>
+<script src="/Assets/js/support.js?v=227e6f21e3"></script>
 
 <!-- Cloudflare Web Analytics (lazy + skip Localhost) -->
 <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h===''||location.protocol==='file:')return;window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3aa3f484545341a0a8a390cd4dc9983a"}');document.body.appendChild(s);},2000);});})();</script>
