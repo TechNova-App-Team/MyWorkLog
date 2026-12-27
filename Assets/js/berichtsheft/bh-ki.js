@@ -39,9 +39,10 @@
             const d = e.daten;
             return '<div class="bh-ki-zeile">' +
                 '<svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkles" /></svg>' +
-                // In der Leiste stehen nur noch Wochen, die es schon gibt — die
-                // neuen hat selbstAnlegen() erledigt.
-                '<span class="bh-ki-text">' + L('KW ' + d.kw + '/' + d.jahr + ' gibt es schon — dein KI-Assistent hat eine neue Fassung vorgeschlagen', 'CW ' + d.kw + '/' + d.jahr + ' already exists — your AI assistant suggested a new version') +
+                // Neue Wochen legt selbstAnlegen() an. Eine neue steht hier nur, wenn das Speichern scheiterte.
+                '<span class="bh-ki-text">' + (wocheGibtEs(d)
+                    ? L('KW ' + d.kw + '/' + d.jahr + ' gibt es schon — dein KI-Assistent hat eine neue Fassung vorgeschlagen', 'CW ' + d.kw + '/' + d.jahr + ' already exists — your AI assistant suggested a new version')
+                    : L('KW ' + d.kw + '/' + d.jahr + ' ist noch nicht angelegt — Vorschlag deines KI-Assistenten', 'CW ' + d.kw + '/' + d.jahr + ' has not been created yet — suggested by your AI assistant')) +
                     (d.client ? ' <small>(' + L('laut Client: ', 'client says: ') + esc(d.client) + ')</small>' : '') + '</span>' +
                 '<button type="button" class="hf-chip" onclick="bhKiOeffnen(\'' + e.id + '\')">' + L('Prüfen', 'Review') + '</button>' +
                 '<button type="button" class="hf-chip" onclick="bhKiVerwerfen(\'' + e.id + '\')">' + L('Verwerfen', 'Discard') + '</button>' +
@@ -105,18 +106,31 @@
 
     // Netz nur, wenn dieses Geraet den Briefkasten schon kennt (Merker der
     // Datenschicht) und eine Sitzung da ist — sonst kein einziger Abruf.
-    let letzter = 0;
-    async function pruefen(sofort) {
+    // 🔴 Schreibt der Nutzer gerade selbst, wartet der ganze Durchlauf, bis das Formular zu ist: es gibt nur EIN
+    // Formular. Wer auf pruefen() wartet (PDF-Link, Freigabe-Link), bekommt so auch dann den neuen Stand.
+    const formularOffen = () => !!document.querySelector('#reportModal.active');
+    const formularZu = () => new Promise(fertig => {
+        if (!formularOffen()) return fertig();
+        const waechter = new MutationObserver(() => { if (!formularOffen()) { waechter.disconnect(); fertig(); } });
+        waechter.observe(document.getElementById('reportModal'), { attributes: true, attributeFilter: ['class'] });
+    });
+    let letzter = 0, laeuft = null;
+    // Nie zwei Durchlaeufe zugleich: beide legten dieselbe Woche an
+    function pruefen(sofort) {
+        return laeuft || (laeuft = abarbeiten(sofort).finally(() => { laeuft = null; }));
+    }
+    async function abarbeiten(sofort) {
         if (!BHB2B.angemeldet() || !(MWLKiApp.gemerkt() || MWLKiApp.gewuenscht())) {
             verbindungAnzeigen(MWLKiApp.gemerkt() ? 'konto' : 'aus');
             return;
         }
         if (!sofort && Date.now() - letzter < 20000) return;
-        letzter = Date.now();
-        await MWLKiApp.laden(false);
+        // Nach dem Warten neu laden, und waehrend des Ladens kann das Formular wieder aufgehen
+        do { await formularZu(); letzter = Date.now(); await MWLKiApp.laden(false); } while (formularOffen());
         deckblattUebernehmen();
-        await selbstAnlegen();
-        await aendernUndLoeschen();
+        // Speicher voll: nichts weiter abarbeiten. Ein Aenderungsauftrag fuer eine Woche, die gerade
+        // nicht angelegt werden konnte, fiele sonst als „gibt es nicht" aus dem Briefkasten.
+        if (await selbstAnlegen()) await aendernUndLoeschen();
         render();
         // Der lokale Merker belegt nur den Briefkasten. Die Freigabe kann widerrufen sein.
         verbindungPruefen();
@@ -176,11 +190,15 @@
         const auftraege = MWLKiApp.alle.filter(a => !a.fehler && a.daten && (a.daten.art === 'bericht_aendern' || a.daten.art === 'bericht_loeschen'));
         if (!auftraege.length) return;
         const undo = [], getan = [];
+        let gescheitert = '';
         for (const a of auftraege) {
             const d = a.daten, w = 'KW ' + d.kw + '/' + d.jahr;
             if (d.art === 'bericht_aendern') {
                 const e = aendern(d);
                 if (e.fehler) { MWLKiApp.protokollieren('Berichtsheft', 'NICHT geändert: ' + e.fehler); }
+                // Je Auftrag speichern, VOR dem Loeschen aus dem Briefkasten: sonst waere er nach
+                // einem vollen Speicher weder im Heft noch im Briefkasten.
+                else if (!saveToStorage()) { gescheitert = w; MWLKiApp.protokollieren('Berichtsheft', 'NICHT geändert: ' + w + ' — Speicher voll oder gesperrt'); break; }
                 else {
                     MWLKiApp.protokollieren('Berichtsheft', e.ok);
                     getan.push(w);
@@ -193,19 +211,20 @@
                 else if (typeof bhIsLocked === 'function' && bhIsLocked(r)) MWLKiApp.protokollieren('Berichtsheft', 'NICHT gelöscht: ' + w + ' ist abgezeichnet');
                 else {
                     // Gleicher Weg wie der Papierkorb-Knopf (Papierkorb, Betriebs-Spiegel, eigener Toast mit Rueckgaengig)
-                    entferneBericht(r.id);
+                    if (!entferneBericht(r.id)) { gescheitert = w; MWLKiApp.protokollieren('Berichtsheft', 'NICHT gelöscht: ' + w + ' — Speicher voll oder gesperrt'); break; }
                     MWLKiApp.protokollieren('Berichtsheft', w + ' in den Papierkorb');
                 }
             }
             try { await MWLKiApp.loeschen(a.id); } catch (x) { /* naechstes Mal; Aendern ist idempotent */ }
         }
         if (getan.length) {
-            saveToStorage();
             if (typeof updateUI === 'function') updateUI();
             if (typeof showToast === 'function') {
-                showToast(L('Dein KI-Assistent hat ' + getan.join(', ') + ' geändert', 'Your AI assistant changed ' + getan.join(', ')), 'success', {
+                // Ein neuer Hinweis ersetzt den alten — der Fehlschlag muss deshalb mit in diesen.
+                showToast(L('Dein KI-Assistent hat ' + getan.join(', ') + ' geändert', 'Your AI assistant changed ' + getan.join(', ')) +
+                    (gescheitert ? L('. ' + gescheitert + ' nicht: Speicher voll oder gesperrt.', '. Not ' + gescheitert + ': storage full or blocked.') : ''), gescheitert ? 'error' : 'success', {
                     label: L('Rückgängig', 'Undo'),
-                    onClick: () => { undo.forEach(f => f()); saveToStorage(); if (typeof updateUI === 'function') updateUI(); MWLKiApp.protokollieren('Berichtsheft', 'Nutzer hat Änderung an ' + getan.join(', ') + ' rückgängig gemacht'); spiegelBald(); },
+                    onClick: () => { undo.forEach(f => f()); if (!saveToStorage()) return; if (typeof updateUI === 'function') updateUI(); MWLKiApp.protokollieren('Berichtsheft', 'Nutzer hat Änderung an ' + getan.join(', ') + ' rückgängig gemacht'); spiegelBald(); },
                 });
             }
         }
@@ -222,7 +241,7 @@
     }
     if (typeof window.saveToStorage === 'function' && !window.saveToStorage._kiKopie) {
         const orig = window.saveToStorage;
-        window.saveToStorage = function () { const r = orig.apply(this, arguments); spiegelBald(); return r; };
+        window.saveToStorage = function () { const r = orig.apply(this, arguments); if (r) spiegelBald(); return r; };
         window.saveToStorage._kiKopie = true;
     }
 
@@ -288,14 +307,34 @@
     // Hand. Gibt es die Woche schon, bleibt der Vorschlag in der Leiste: ein
     // vorhandener Bericht wird nie still ueberschrieben.
     function wocheGibtEs(d) { return !!berichtZurWoche(d.jahr, d.kw); }
+    // → false, wenn das Speichern gescheitert ist
     async function selbstAnlegen() {
-        if (MWLKiApp.status !== 'an' || typeof saveReport !== 'function') return;
+        if (MWLKiApp.status !== 'an' || typeof saveReport !== 'function') return true;
+        if (formularOffen()) return false;
+        // Eben daneben geklickt: der Text steht nur noch im Formular, das gleich ueberschrieben wird
+        if (autoSaveTimer) { try { saveDraft(); } catch (e) { return false; } }
         const neu = MWLKiApp.entwuerfe('bericht').filter(e => !wocheGibtEs(e.daten));
         const kw = [];
-        for (const e of neu) {
-            bhKiOeffnen(e.id, true);
-            try { await saveReport({ preventDefault() {} }); kw.push(e.daten.kw); }
-            catch (x) { console.warn('[KI-Berichtsheft]', x && x.message); bhKiAbbrechen(); }
+        let gescheitert = '';
+        bhEntwurfSchonen = true;
+        try {
+            for (const e of neu) {
+                bhKiOeffnen(e.id, true);
+                try {
+                    if (await saveReport({ preventDefault() {} })) { kw.push(e.daten.kw); continue; }
+                    // Der Entwurf bleibt im Briefkasten, das Formular hat niemand geoeffnet: wieder zu.
+                    gescheitert = 'KW ' + e.daten.kw;
+                    bhFormularOffen = false;
+                    closeReportModal();
+                    MWLKiApp.protokollieren('Berichtsheft', 'NICHT angelegt: ' + gescheitert + '/' + e.daten.jahr + ' — nicht gespeichert, der Entwurf bleibt');
+                    break;
+                }
+                catch (x) { console.warn('[KI-Berichtsheft]', x && x.message); bhKiAbbrechen(); }
+            }
+        } finally {
+            clearTimeout(autoSaveTimer);   // vom Ausfuellen, nicht vom Nutzer
+            autoSaveTimer = null;
+            bhEntwurfSchonen = false;
         }
         MWLKiApp.entwuerfe('bericht').filter(e => wocheGibtEs(e.daten) && !neu.includes(e))
             .forEach(e => {
@@ -303,12 +342,14 @@
                 const t = 'KW ' + e.daten.kw + '/' + e.daten.jahr + ' gibt es schon — nicht angelegt; zum Ändern berichtsheft_woche_aendern';
                 if (!MWLKiApp.protokoll().some(p => p.text === t)) MWLKiApp.protokollieren('Berichtsheft', t);
             });
-        if (!kw.length) return;
+        if (!kw.length) return !gescheitert;
         kw.forEach(k => MWLKiApp.protokollieren('Berichtsheft', 'KW ' + k + ' angelegt'));
         if (typeof showToast === 'function') {
-            showToast(L('Dein KI-Assistent hat KW ' + kw.join(', ') + ' angelegt', 'Your AI assistant created CW ' + kw.join(', ')), 'success');
+            showToast(L('Dein KI-Assistent hat KW ' + kw.join(', ') + ' angelegt', 'Your AI assistant created CW ' + kw.join(', ')) +
+                (gescheitert ? L('. ' + gescheitert + ' wurde nicht gespeichert.', '. ' + gescheitert.replace('KW', 'CW') + ' was not saved.') : ''), gescheitert ? 'error' : 'success');
         }
         MWLKiApp.spiegelBerichteAktualisieren().catch(() => {});
+        return !gescheitert;
     }
     function verbindungAnzeigen(status) {
         const box = document.getElementById('kiPilleBh');
@@ -368,5 +409,5 @@
     window.bhKiNachSpeichern = bhKiNachSpeichern;
     window.bhKiAbbrechen = bhKiAbbrechen;
     // fuer tools/ki-app.test.mjs
-    window.__bhki = { aendern, berichtZurWoche };
+    window.__bhki = { aendern, berichtZurWoche, aendernUndLoeschen, selbstAnlegen, pruefen };
 })();

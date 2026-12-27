@@ -802,6 +802,9 @@ function ihkExecuteImport() {
         }
     });
     
+    // Gescheitert: Dialog und Auswahl bleiben stehen, ein zweiter Klick versucht es neu.
+    if (!saveToStorage()) return;
+
     // Deckblatt-Metadaten in pdf_personal_cfg sichern falls noch leer
     if (ihkParsedMeta && ihkParsedMeta.start && ihkParsedMeta.start !== '-') {
         try {
@@ -815,9 +818,6 @@ function ihkExecuteImport() {
         } catch (e) {}
     }
     
-    // Speichern und UI aktualisieren
-    saveToStorage();
-
     // 🔴 Erst nach saveToStorage(): der Betrieb muss die importierten Wochen
     // auch bekommen. saveReport() stoesst b2bOnReportSaved() an, der Import
     // laeuft aber daran vorbei — ohne diese Schleife lagen sie bis zum

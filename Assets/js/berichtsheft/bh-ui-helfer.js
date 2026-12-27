@@ -7,7 +7,13 @@
 // AUTO-SAVE DRAFTS
 // ═══════════════════════════════════════
 
+// true, waehrend bh-ki.js Wochen ueber das Formular anlegt: ein eigener Entwurf des Nutzers darf dabei
+// weder angeboten noch geloescht werden.
+let bhEntwurfSchonen = false;
+
 function saveDraft() {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = null;
     const draft = {
         year: document.getElementById('reportYear').value,
         week: document.getElementById('reportWeek').value,
@@ -32,7 +38,7 @@ function saveDraft() {
 }
 
 async function restoreDraft() {
-    if (editingId) return; // Don't restore draft when editing
+    if (editingId || bhEntwurfSchonen) return; // Don't restore draft when editing
     try {
         const draft = JSON.parse(localStorage.getItem(AUTOSAVE_KEY));
         if (!draft) return;
@@ -78,6 +84,11 @@ async function restoreDraft() {
 }
 
 function clearDraft() {
+    // Laeuft 1,5 s nach der letzten Eingabe und schriebe den eben gespeicherten Text sonst wieder als Entwurf hin.
+    // Nicht am geschlossenen Formular festmachen: ein Klick daneben schliesst es auch, und da muss er noch laufen.
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = null;
+    if (bhEntwurfSchonen) return;
     localStorage.removeItem(AUTOSAVE_KEY);
 }
 

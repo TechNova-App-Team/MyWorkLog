@@ -479,6 +479,7 @@
         for (const r of reports) {
             const a = map[String(r.id)];
             if (!a) continue;
+            const geprueft = JSON.stringify(r);
             if (a.state === 'approved' && a.pruefsumme && BHB2B.berichtVeraendert) {
                 try {
                     a.stale = await BHB2B.berichtVeraendert(Object.assign({}, r, { approval: a }));
@@ -491,6 +492,9 @@
                     if (p) { a.sigStatus = p.sig; a.sigTrust = p.trust; }
                 } catch (e) { /* ohne Pruefung */ }
             }
+            // Waehrend der Pruefungen geaendert oder neu geladen: a.stale gilt fuer den alten Text und
+            // sperrte sonst den neuen als „abgezeichnet". Naechster Abgleich holt es nach.
+            if (!reports.includes(r) || JSON.stringify(r) !== geprueft) continue;
             const vorher = JSON.stringify(r.approval || null);
             r.approval = a;
             // status spiegeln wie im Link-Weg (bh-freigabe.js). Eine ungueltige
@@ -499,13 +503,23 @@
             else if (r.status === 'signed') r.status = 'complete';
             if (JSON.stringify(r.approval) !== vorher) n++;
         }
-        if (n && typeof saveToStorage === 'function') saveToStorage();
+        if (n && typeof saveToStorage === 'function' && !saveToStorage()) return 0;
         return n;
     }
 
     async function berichteHochladen() {
         if (typeof reports === 'undefined' || !Array.isArray(reports) || !reports.length) return;
-        try { await BHB2B.berichteHoch(reports); } catch (e) { /* still, Geraet bleibt Wahrheit */ }
+        // Je Woche den Stand von JETZT, als Kopie: das Hochladen dauert, dazwischen wird gespeichert, geloescht
+        // oder ein gescheitertes Speichern zurueckgenommen. Aendert sich die Woche waehrend sie hochgeht,
+        // geht sie noch einmal — sonst koennte die alte Fassung zuletzt ankommen.
+        try {
+            // Mit Datum: alte Importe koennen in zwei Jahren dieselbe id tragen
+            for (const { id, dateFrom } of reports.slice()) {
+                const jetzt = () => JSON.stringify(reports.find(r => r.id === id && r.dateFrom === dateFrom));
+                let stand;
+                while ((stand = jetzt()) && await BHB2B.berichtHoch(JSON.parse(stand)) && jetzt() !== stand) { /* noch einmal */ }
+            }
+        } catch (e) { /* still, Geraet bleibt Wahrheit */ }
     }
 
     // Von viewReport() gerufen: den Freigabe-Verlauf vom Server in die
@@ -573,6 +587,7 @@
 
     // Von saveReport() gerufen (bh-bericht.js). Einzelner Bericht, sofort.
     window.b2bOnReportSaved = async function (report) {
+        report = JSON.parse(JSON.stringify(report));   // Stand von JETZT, nicht der nach den Netzabfragen
         if (typeof BHB2B === 'undefined' || !BHB2B || !BHB2B.angemeldet()) return;
         if (erOffen.length) erZeichnen();
         try {

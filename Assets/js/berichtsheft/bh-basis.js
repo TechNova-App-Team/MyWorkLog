@@ -235,11 +235,15 @@ function loadTrash() {
     }
 }
 
+// Nur fuer Aenderungen am Papierkorb allein. Wandert eine Woche zwischen Heft und
+// Papierkorb: saveToStorage(papierkorb), das schreibt beide oder keinen.
 function saveTrash(list) {
     try {
         localStorage.setItem(TRASH_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+        return true;
     } catch (e) {
         console.warn('[Trash] Fehler beim Speichern:', e);
+        return false;
     }
 }
 
@@ -261,9 +265,8 @@ function cleanupExpiredTrash(maxDays = TRASH_MAX_DAYS) {
             kept.push(item);
         }
     }
-    if (expired.length > 0) {
-        saveTrash(kept);
-    }
+    // Nicht geschrieben = nicht abgelaufen: der Aufrufer loescht `expired` auch auf dem Server.
+    if (expired.length > 0 && !saveTrash(kept)) return { kept: list, expired: [] };
     return { kept, expired };
 }
 

@@ -168,7 +168,7 @@ function autoFillFromTimeTracker() {
     });
 
     if (imported > 0) {
-        saveToStorage();
+        if (!saveToStorage()) return;
         updateUI();
         showToast(imported === 1
             ? L('1 Bericht importiert', '1 report imported')

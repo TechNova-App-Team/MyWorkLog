@@ -77,7 +77,7 @@ pruefe('wer abgestimmt hat, sieht ihn trotz Nutzung nicht',
 // derselben Sitzung anlegt, saehe ihn erst beim naechsten Aufruf.
 console.log('\nNachzieher beim Speichern');
 const uebersicht = fs.readFileSync(UEBERSICHT, 'utf8');
-const speicher = uebersicht.slice(uebersicht.indexOf('function saveToStorage()'));
+const speicher = uebersicht.slice(uebersicht.indexOf('function saveToStorage('));
 pruefe('saveToStorage() wertet den Banner neu aus',
   /umfApplyBanner\(\)/.test(speicher.slice(0, speicher.indexOf('function updateUI'))),
   'sonst erscheint der Banner erst beim naechsten Laden');

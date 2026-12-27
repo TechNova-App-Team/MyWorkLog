@@ -391,7 +391,7 @@ async function bhApplyResponse(code, opts) {
         return false;
     }
 
-    saveToStorage();
+    if (!saveToStorage()) return false;
     updateUI();
 
     const von = d.by ? bhL(' von ', ' by ') + d.by : '';

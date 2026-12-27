@@ -231,6 +231,7 @@ function closeViewModal() {
 // SAVE REPORT
 // ═══════════════════════════════════════
 
+// → true nur, wenn der Bericht wirklich gespeichert ist (bh-ki.js selbstAnlegen haengt daran)
 async function saveReport(event) {
     event.preventDefault();
     // closeReportModal() setzt editingId zurueck — bis 11.10.2026 wurde es DANACH
@@ -254,7 +255,7 @@ async function saveReport(event) {
                 confirmText: L('Trotzdem anlegen', 'Create anyway'),
                 danger: false
             });
-            if (!weiter) return;
+            if (!weiter) return false;
         }
     }
 
@@ -319,11 +320,19 @@ async function saveReport(event) {
     if (editingId) {
         const index = reports.findIndex(r => r.id === editingId);
         if (index !== -1) reports[index] = report;
+        else {
+            // Inzwischen in einem anderen Tab geloescht: neu aufnehmen, sonst stuende der Text nirgends (bis
+            // v10.3.2 hiess es trotzdem „Bericht aktualisiert"). Eigene id: die alte Fassung liegt unter
+            // ihrer id im Papierkorb, und Wiederherstellen wuerde beide verwechseln.
+            report.id = Date.now().toString();
+            reports.push(report);
+        }
     } else {
         reports.push(report);
     }
 
-    saveToStorage();
+    // Gescheitert: Formular, editingId und Entwurf bleiben — der Text steht sonst nirgends mehr.
+    if (!saveToStorage()) return false;
     // Lernprofil: Entwurf gegen das Gespeicherte halten (bh-lernen.js). Darf
     // das Speichern nie stoeren — der Bericht ist zu diesem Zeitpunkt schon sicher.
     if (window.BHLernen) { try { BHLernen.berichtGespeichert(report); } catch (e) { } }
@@ -354,6 +363,7 @@ async function saveReport(event) {
     if (warNeu && !bhStill && (report.status === 'complete' || report.status === 'signed')) {
         launchConfetti();
     }
+    return true;
 }
 
 // Speichern ohne sichtbares Formular — fuer „Ins Heft speichern“ im Assistenten (13.11.2026).
@@ -380,7 +390,7 @@ function bhStillZurueck(id) {
     const r = reports.find(x => x.id === id);
     if (!r) return;
     reports = reports.filter(x => x.id !== id);
-    saveToStorage();
+    if (!saveToStorage()) return;
     if (typeof b2bOnReportDeleted === 'function') b2bOnReportDeleted(id);
     if (window.AISChat && typeof AISChat.uebernahmeZurueck === 'function') AISChat.uebernahmeZurueck(r);
     if (typeof hfFrischWeg === 'function') hfFrischWeg();
@@ -424,9 +434,11 @@ async function editReport(id) {
             confirmText: L('Trotzdem bearbeiten', 'Edit anyway')
         });
         if (!weiter) return;
+        // Waehrend der Frage neu geladen, oder der Betrieb hat inzwischen abgezeichnet: von vorn, mit Sperrpruefung
+        if (!reports.includes(report) || (report.approval && report.approval.server)) return editReport(id);
         delete report.approval;
         report.status = 'complete';
-        saveToStorage();
+        if (!saveToStorage()) return;
         updateUI();
     }
 
@@ -623,9 +635,10 @@ function confirmDeleteReport(id) {
 
 // Beide Loeschwege laufen hier zusammen.
 // Verschiebt den Bericht in den Papierkorb (Soft-Delete) und benachrichtigt die Cloud.
+// true = liegt im Papierkorb (bh-ki.js haengt daran)
 function entferneBericht(id) {
     const reportToDelete = reports.find(r => r.id === id);
-    if (!reportToDelete) return;
+    if (!reportToDelete) return false;
 
     // 1. In Papierkorb schieben
     const trash = typeof loadTrash === 'function' ? loadTrash() : [];
@@ -633,11 +646,10 @@ function entferneBericht(id) {
         report: reportToDelete,
         deletedAt: new Date().toISOString()
     });
-    if (typeof saveTrash === 'function') saveTrash(trash);
 
     // 2. Aus aktiver Liste entfernen
     reports = reports.filter(r => r.id !== id);
-    saveToStorage();
+    if (!saveToStorage(trash)) return false;
     updateUI();
     if (typeof updateTrashBadge === 'function') updateTrashBadge();
 
@@ -649,6 +661,7 @@ function entferneBericht(id) {
 
     // 4. Cloud benachrichtigen (Soft-Delete)
     if (typeof b2bOnReportDeleted === 'function') b2bOnReportDeleted(id);
+    return true;
 }
 
 // ═══════════════════════════════════════
@@ -693,7 +706,7 @@ function duplicateReport(id) {
     delete newReport.approval;
 
     reports.push(newReport);
-    saveToStorage();
+    if (!saveToStorage()) return;
     updateUI();
     showToast(L('Bericht dupliziert (KW ', 'Report duplicated (CW ') + newReport.week + ')', 'success');
 }
@@ -771,11 +784,10 @@ function confirmBulkDelete() {
     for (const r of toDelete) {
         trash.push({ report: r, deletedAt: nowIso });
     }
-    if (typeof saveTrash === 'function') saveTrash(trash);
 
     // 2. Aus aktiver Liste entfernen
     reports = reports.filter(r => !selectedIds.has(r.id));
-    saveToStorage();
+    if (!saveToStorage(trash)) return;
     toggleBulkMode();
     updateUI();
     if (typeof updateTrashBadge === 'function') updateTrashBadge();
@@ -886,7 +898,6 @@ function restoreReport(id) {
 
     const item = trash[idx];
     trash.splice(idx, 1);
-    if (typeof saveTrash === 'function') saveTrash(trash);
 
     // Nicht doppelt einfuegen
     if (!reports.some(r => String(r.id) === String(item.report.id))) {
@@ -898,7 +909,7 @@ function restoreReport(id) {
         });
     }
 
-    saveToStorage();
+    if (!saveToStorage(trash)) return;
     updateUI();
     if (typeof updateTrashBadge === 'function') updateTrashBadge();
     showToast(L('Bericht wiederhergestellt', 'Report restored'), 'success');
@@ -924,15 +935,13 @@ function restoreReports(ids) {
         }
     }
 
-    if (typeof saveTrash === 'function') saveTrash(remaining);
-
     reports.sort((a, b) => {
         const yA = Number(a.year || a.jahr || 1), yB = Number(b.year || b.jahr || 1);
         if (yA !== yB) return yB - yA;
         return Number(b.week || b.kw || 0) - Number(a.week || a.kw || 0);
     });
 
-    saveToStorage();
+    if (!saveToStorage(remaining)) return;
     updateUI();
     if (typeof updateTrashBadge === 'function') updateTrashBadge();
     showToast(
@@ -956,7 +965,7 @@ async function permanentDeleteReport(id) {
 
     const trash = typeof loadTrash === 'function' ? loadTrash() : [];
     const updated = trash.filter(t => !t.report || String(t.report.id) !== String(id));
-    if (typeof saveTrash === 'function') saveTrash(updated);
+    if (!saveTrash(updated)) { showToast(L('Löschen fehlgeschlagen', 'Deleting failed'), 'error'); return; }
     if (typeof updateTrashBadge === 'function') updateTrashBadge();
     renderTrashModal();
     showToast(L('Bericht endgültig gelöscht', 'Report permanently deleted'), 'info');
@@ -977,7 +986,7 @@ async function emptyTrashConfirm() {
     if (!ok) return;
 
     const allIds = trash.map(t => t.report && (t.report.client_id || t.report.id)).filter(Boolean);
-    if (typeof saveTrash === 'function') saveTrash([]);
+    if (!saveTrash([])) { showToast(L('Löschen fehlgeschlagen', 'Deleting failed'), 'error'); return; }
     if (typeof updateTrashBadge === 'function') updateTrashBadge();
     renderTrashModal();
     showToast(L('Papierkorb geleert', 'Trash emptied'), 'info');
@@ -1026,10 +1035,10 @@ async function openTrashModal() {
                             fromCloud: true
                         });
                         trashIdSet.add(cid);
-                        hingezufuegt = true;
+                        hinzugefuegt = true;
                     }
                 }
-                if (hingezufuegt && typeof saveTrash === 'function') {
+                if (hinzugefuegt && typeof saveTrash === 'function') {
                     saveTrash(trash);
                     if (typeof updateTrashBadge === 'function') updateTrashBadge();
                 }

@@ -373,7 +373,7 @@ ok(bpos('Assets/js/berichtsheft/bh-b2b.js') > 0 && bpos('Assets/js/berichtsheft/
     bpos('Assets/js/ki-app-briefkasten.js') > bpos('Assets/js/berichtsheft/bh-b2b.js'), 'Berichtsheft: bh-b2b → ki-app-briefkasten → bh-ki');
 const save = lies('Assets/js/berichtsheft/bh-bericht.js');
 const s0 = save.indexOf('async function saveReport');
-ok(save.indexOf('bhKiNachSpeichern()', s0) > save.indexOf('saveToStorage();', s0) &&
+ok(save.indexOf('bhKiNachSpeichern()', s0) > save.indexOf('saveToStorage()', s0) &&
     save.indexOf('bhKiNachSpeichern()', s0) < save.indexOf('closeReportModal();', s0), 'Entwurf erst nach dem Speichern und vor dem Schliessen geloescht');
 const kia = lies('components/core/ki-assistent.js');
 const ka = kia.indexOf('async function kiaAusfuehren');
@@ -389,7 +389,7 @@ bhw.eval(
     ' { id: "w2", week: 43, year: 2, dateFrom: "2026-10-19", dateTo: "2026-10-23", mode: "daily", dailyActivities: { monday: "Mo alt", tuesday: "Di alt" }, activities: "", status: "complete" },' +
     ' { id: "w3", week: 42, year: 2, dateFrom: "2026-10-12", dateTo: "2026-10-16", mode: "weekly", activities: "x", status: "signed", approval: { state: "approved", server: true } },' +
     ' { id: "w4", week: 41, year: 2, dateFrom: "2026-10-05", dateTo: "2026-10-09", mode: "weekly", activities: "y", status: "signed", approval: { state: "approved", by: "Herr M." } } ];\n' +
-    'function saveToStorage() { localStorage.setItem("berichtsheft_reports", JSON.stringify(reports)); }\nfunction updateUI() {}\n' +
+    'function saveToStorage() { localStorage.setItem("berichtsheft_reports", JSON.stringify(reports)); return true; }\nfunction updateUI() {}\n' +
     'var BHB2B = { client: async () => null, angemeldet: () => false };\n' +
     lies('Assets/js/berichtsheft/bh-tagesmodus.js').replace(/^document\.addEventListener[\s\S]*$/m, '') + '\n' +
     lies('Assets/js/berichtsheft/bh-freigabe.js') + '\n' +

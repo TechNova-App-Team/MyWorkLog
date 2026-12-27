@@ -2429,7 +2429,8 @@ function stapelInsHeft(nr) {
     const n = gespraech.nachrichten[nr];
     if (!n || !n.stapel || n.stapelImHeft) return;
     if (!window.BHMehrwochen) return melden(Lx('Mehrere Wochen ist gerade nicht verfügbar.', 'Several weeks is currently unavailable.'), 'error');
-    const { n: anzahl, doppelt } = BHMehrwochen.insHeft(n.stapel);
+    const { n: anzahl, doppelt, fehler } = BHMehrwochen.insHeft(n.stapel);
+    if (fehler) return;   // nicht gespeichert, Meldung ist raus: der Knopf bleibt fuer den zweiten Versuch
     const aktiv = n.stapel.filter(w => w.an !== false);
     n.stapelImHeft = aktiv.length > 0 && aktiv.every(w => w.status === 'fertig' && w.tage) &&
         anzahl + doppelt === aktiv.length;

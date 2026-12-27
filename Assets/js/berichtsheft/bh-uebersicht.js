@@ -75,12 +75,21 @@ function ihkDoppelteIdsTrennen(liste) {
     return n > 0;
 }
 
+// Zuletzt gespeicherter Stand als Text, fuer den Rueckweg, wenn auch das Lesen gesperrt ist
+let letzterStand = '[]';
+
+// Gespeicherten Stand nach `reports` holen. true = Altbestand wurde dabei repariert.
+function reportsAusSpeicher() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    reports = stored ? JSON.parse(stored) : [];
+    const jahre = ihkAutoRepairReportYears(reports), ids = ihkDoppelteIdsTrennen(reports);
+    letzterStand = JSON.stringify(reports);
+    return jahre || ids;
+}
+
 function loadReports() {
     try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        reports = stored ? JSON.parse(stored) : [];
-        const jahre = ihkAutoRepairReportYears(reports), ids = ihkDoppelteIdsTrennen(reports);
-        if (jahre || ids) {
+        if (reportsAusSpeicher()) {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
             } catch (e) {}
@@ -99,19 +108,59 @@ function loadReports() {
     updateUI();
 }
 
-function saveToStorage() {
+// Schreibt alle Paare [Schluessel, Text] oder keins. → null oder der Fehler
+function speicherSchreiben(paare) {
+    const geschrieben = [];
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
-        showAutoSave();
-        // Der Umfrage-Banner erscheint erst ab dem ersten Bericht und wird
-        // sonst nur beim Laden ausgewertet — hier nachziehen, damit er nicht
-        // bis zum naechsten Aufruf wartet. Name gegengeprueft:
-        // components/umfrage/umfrage.js setzt window.umfApplyBanner.
-        if (typeof umfApplyBanner === 'function') umfApplyBanner();
+        paare.forEach(([key, neu]) => {
+            const alt = localStorage.getItem(key);
+            localStorage.setItem(key, neu);
+            geschrieben.push([key, alt]);
+        });
+        return null;
     } catch (e) {
-        console.error('Fehler beim Speichern:', e);
-        showToast(L('Speichern fehlgeschlagen', 'Saving failed'), 'error');
+        geschrieben.forEach(([key, alt]) => {
+            try { alt === null ? localStorage.removeItem(key) : localStorage.setItem(key, alt); }
+            catch (e2) { console.error('Fehler beim Zuruecknehmen:', e2); }
+        });
+        return e;
     }
+}
+
+// 🔴 false = nicht gespeichert (Speicher voll oder gesperrt). `reports` steht dann wieder auf dem
+// gespeicherten Stand und die Meldung ist raus: der Aufrufer MUSS abbrechen — kein Erfolg, kein
+// Abgleich mit dem Betrieb, Formular/Dialog offen lassen. Bis v10.3.2 kam nichts zurueck: der Import
+// meldete Erfolg samt Konfetti, und beim Neuladen fehlte die Woche.
+// Wer vorher ein Objekt aus `reports` geholt und dann gewartet hat (await), prueft danach
+// reports.includes(r) — nach einem Fehlschlag sind es neue Objekte.
+// Mit `papierkorb` werden Heft und Papierkorb zusammen geschrieben, beide oder keiner. Getrennt
+// stand eine Woche nach einem Fehlschlag in KEINER der beiden Listen.
+function saveToStorage(papierkorb) {
+    const paare = [[STORAGE_KEY, JSON.stringify(reports)]];
+    if (papierkorb) {
+        // Zuerst die Liste, die waechst: bricht es dazwischen ab, steht die Woche doppelt statt nirgends.
+        const heftWaechst = paare[0][1].length >= letzterStand.length;
+        paare[heftWaechst ? 'push' : 'unshift']([TRASH_KEY, JSON.stringify(papierkorb)]);
+    }
+    let fehler = speicherSchreiben(paare);
+    // Speicher fast voll: erst Platz machen, sonst ginge Loeschen genau dann nicht, wenn man es braucht.
+    if (fehler && papierkorb) fehler = speicherSchreiben(paare.reverse());
+    if (fehler) {
+        console.error('Fehler beim Speichern:', fehler);
+        try { reportsAusSpeicher(); } catch (e) { reports = JSON.parse(letzterStand); }   // auch Lesen gesperrt
+        showToast(L('Nicht gespeichert. Der Speicher deines Browsers ist voll oder gesperrt.',
+            'Not saved. Your browser storage is full or blocked.'), 'error');
+        return false;
+    }
+    letzterStand = JSON.stringify(reports);
+    showAutoSave();
+    // Der Umfrage-Banner erscheint erst ab dem ersten Bericht und wird
+    // sonst nur beim Laden ausgewertet — hier nachziehen, damit er nicht
+    // bis zum naechsten Aufruf wartet. Name gegengeprueft:
+    // components/umfrage/umfrage.js setzt window.umfApplyBanner.
+    // Eigener Schutz: ein Fehler HIER darf nicht wie ein gescheitertes Speichern aussehen.
+    if (typeof umfApplyBanner === 'function') { try { umfApplyBanner(); } catch (e) { console.warn('Umfrage-Banner:', e); } }
+    return true;
 }
 
 function updateUI() {
