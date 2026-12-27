@@ -55,8 +55,7 @@ function _trackingToDailyText(kw, year) {
 // Modal-Button „Aus Zeiterfassung füllen" — füllt die Tagesfelder der eingestellten KW.
 function fillDailyFromTracking() {
     const kw = parseInt(document.getElementById('reportWeek')?.value, 10) || getWeekNumber(new Date());
-    const year = new Date().getFullYear();
-    const { texts, hours, total, found, days } = _trackingToDailyText(kw, year);
+    const { texts, hours, total, found, days } = _trackingToDailyText(kw, bhFormularJahr());
 
     if (!days) {
         showToast(L(`Für KW ${kw} sind keine Zeiten erfasst.`, `No times logged for week ${kw}.`), 'info');
@@ -147,7 +146,7 @@ function autoFillFromTimeTracker() {
             id: Date.now().toString() + imported,
             // Lehrjahr aus dem Ausbildungsbeginn; ohne Angabe bleibt 1 — vorher
             // stand JEDE importierte Woche im 1. Ausbildungsjahr.
-            year: bhAusbildungsjahrFuer(monday) || 1,
+            year: bhAusbildungsjahrGeschaetzt(monday) || 1,
             week: group.week,
             dateFrom: monday,
             dateTo: friday,

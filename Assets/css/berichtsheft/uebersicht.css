@@ -534,6 +534,27 @@
    der FORM — Stempelring, Kuli-Haken, Strichelrahmen, Rotstift-Kringel — und
    nie in Abstufungen der Theme-Farbe: die Registerreiter (v8.1.12) stuften nur
    --primary ab und waren bei einem gedeckten Theme ununterscheidbar. */
+.hf-jahr-kopf { display: flex; align-items: center; gap: 12px; }
+.hf-jahr-nav { display: flex; gap: 4px; }
+.hf-jahr-nav[hidden] { display: none; }
+.hf-jahr-k {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.hf-jahr-k .icon { width: 16px; height: 16px; }
+.hf-jahr-k:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-hover); }
+.hf-jahr-k:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.7); outline-offset: 2px; }
+.hf-jahr-k:disabled { opacity: 0.35; cursor: default; }
+@media (pointer: coarse) { .hf-jahr-k { width: 44px; height: 44px; } }
 .hf-legende { display: flex; gap: 16px; flex-wrap: wrap; }
 .hf-leg { display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--text-secondary); }
 /* Legende auf der Buehne: dieselben Formen wie auf der Karte, in Buehnenfarben. */

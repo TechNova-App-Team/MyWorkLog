@@ -369,6 +369,41 @@ t.ok(wochenSchluessel(datumAusText(faelle[0][0], heute)) === '2026-W38', 'gemeld
     t.ok(kwt('und 47') === '2026-W47' && kwt('jetzt 45 bitte') === '2026-W45' && kwt('and 47?') === '2026-W47', '"und 47" = KW 47');
     t.ok(kwt('8') === null, 'Gegenprobe: eine nackte "8" (Antwort auf eine Rueckfrage) ist keine KW');
     t.ok(kwt('bis 16') === null && kwt('8 stunden') === null && kwt('und 99') === null, 'Gegenprobe: Zahlen mit Inhalt bzw. unmoegliche KW');
+    // 27.12.2026: „KW 48 2025“ landete in 2026, das Jahr wurde nie gelesen.
+    {
+        const { jahrAusText, kwBezug, wocheHinweis: hin, einstellungenAus } = e.sandbox.AISChat._intern;
+        const so27 = new Date(2026, 11, 27);
+        for (const s of ['KW 48 2025', 'KW48/2025', 'kw 48.2025', 'KW 48/25', 'KW 48 (2025)', '2025 KW 48', '2025-KW48', 'schreib mir KW 48 aus 2025 nach',
+            'KW 48 im Jahr 2025: Server gepatcht', 'KW 48 vom letzten Jahr', 'letztes Jahr KW 48', 'KW 48 Vorjahr', 'week 48 of 2025', 'week 48 last year',
+            'Ich will für 2025 noch KW 48 nachtragen'])
+            t.ok(kwt(s, so27) === '2025-W48', 'Jahr gelesen: „' + s + '“', kwt(s, so27));
+        for (const s of ['KW 48', 'KW 48: 2025 Rechnungen sortiert', 'KW 48 Windows Server 2022 installiert', 'KW 48: Inventur für 2025 gemacht',
+            'KW 48: Rechnungen vom letzten Jahr abgeheftet', 'KW 48/49', 'KW 48 2019', 'KW 48/2099'])
+            t.ok(kwt(s, so27) === '2026-W48', 'Gegenprobe, kein Jahr: „' + s + '“', kwt(s, so27));
+        t.ok(kwt('KW 24/25', so27) === '2026-W24', '„KW 24/25“ sind zwei Wochen, nicht 2025', kwt('KW 24/25', so27));
+        t.ok(kwt('KW 40-48 2025', so27) === '2025-W40', 'Zeitraum mit Jahr', kwt('KW 40-48 2025', so27));
+        t.ok(kwt('KW 53 2025', so27) === null, '2025 hat keine KW 53');
+        t.ok(jahrAusText('Einträge aus dem Jahr 2025 nachtragen', so27) === 2025 && jahrAusText('schreib mir 3 Wochen aus 2025', so27) === 2025, 'Jahr im Satz übers Nachtragen');
+        t.ok(/KW 48, 24\.11\.–30\.11\.2025/.test(hin(kwAusText('KW 48 2025', so27))), 'der Hinweis ans Modell nennt 2025', hin(kwAusText('KW 48 2025', so27)));
+        const mitBezug = (txt, g) => { const d = kwAusText(txt, so27, kwBezug(Object.assign({ montag: '2026-12-21', woche: '2026-W52', nachrichten: [] }, g), so27)); return d && wochenSchluessel(d); };
+        const sagt = (text) => ({ nachrichten: [{ rolle: 'nutzer', text }] });
+        t.ok(mitBezug('KW 48', {}) === '2026-W48', 'Bezug: ohne Vorgeschichte das laufende Jahr');
+        t.ok(mitBezug('KW 48', sagt('Kann ich Einträge aus 2025 nachtragen?')) === '2025-W48', 'Bezug: Jahr in einer früheren Nachricht gilt weiter');
+        t.ok(mitBezug('KW 48', { montag: '2025-11-24' }) === '2025-W48', 'Bezug: aus der Karte geöffnete KW 48/2025 bleibt 2025');
+        t.ok(mitBezug('KW 49', { montag: '2025-11-24' }) === '2025-W49' && mitBezug('KW 49', { bezugJahr: 2025 }) === '2025-W49', 'Bezug: nächste Woche beim Nachtragen');
+        t.ok(mitBezug('KW 51', { montag: '2026-12-14' }) === '2026-W51', 'Gegenprobe: eine frische Woche macht kein Nachtragen');
+        t.ok(einstellungenAus({ einstellungen: { kw: 12, kwJahr: 1999 } }, new Date(2025, 10, 24), '').kwJahr === 2025, 'Jahr kommt aus dem Datum, nie vom Modell');
+        // Stunden aus der Zeiterfassung: dieselbe KW, zwei Jahre.
+        const f = frisch({ tg_pro_data: JSON.stringify({ entries: [{ date: '2025-11-24', type: 'work', worked: 6 }, { date: '2026-11-23', type: 'work', worked: 9 }] }) });
+        const jahre = [2025, 2026].map(j => f.AIStudio.loadTrackingForWeek(48, j).perDay[0]?.dateLabel || f.AIStudio.loadTrackingForWeek(48, j).perDay[0]?.date);
+        t.ok(jahre[0] && jahre[1] && jahre[0] !== jahre[1], 'Zeiterfassung unterscheidet KW 48 nach Jahr', jahre.join(' / '));
+        const feld = { value: '' };
+        f.sandbox.document.getElementById = (id) => id === 'aisCalendarWeek' ? feld : null;
+        f.AIStudio.konfigSetzen({ kw: 48, kwJahr: 2025 });
+        t.ok(f.AIStudio.konfig().kwJahr === 2025, 'konfigSetzen merkt sich das Jahr');
+        f.AIStudio.konfigSetzen({ kw: 48 });
+        t.ok(f.AIStudio.konfig().kwJahr !== 2025, 'ohne Jahr gilt wieder das laufende');
+    }
     t.ok(wocheAusText('letzte Woche', di).getDay() === 1, 'liefert den Montag, keinen einzelnen Tag (sonst griffe "nur dieser Tag")');
     t.ok(kw('Fachinformatiker, 2. Lehrjahr') === null && kw('die Woche war stressig') === null && kw('Wochenplan') === null, 'ohne relative Angabe: nichts');
     t.ok(/KW 39, 21\.9\.–27\.9\.2026/.test(wocheHinweis(wocheAusText('letzte Woche', di))), 'Hinweis nennt KW und Zeitraum', wocheHinweis(wocheAusText('letzte Woche', di)));

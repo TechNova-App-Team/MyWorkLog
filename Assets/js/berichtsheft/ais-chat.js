@@ -102,17 +102,28 @@ function leeresGespraech() {
     return { id: neueId(), erstellt: jetzt, geaendert: jetzt, montag: null, nachrichten: [],
         woche: '', erledigt: false, entwurf: leererEntwurf(), uebergeben: null, berichtId: null };
 }
+// Wer Wochen aus einem frueheren Jahr nachtraegt, schreibt nach dem Speichern nur noch „KW 49“ —
+// und der naechste Chat rechnete wieder mit dem laufenden Jahr. Nur kurz nach dem Vorgaenger:
+// Tage spaeter meint „KW 1“ wieder die laufende Ausbildung.
+function folgeGespraech() {
+    const alt = gespraech, neu = leeresGespraech();
+    if (alt && Date.now() - alt.geaendert < 2 * 36e5) {
+        const jahr = alt.montag && (alt.erledigt || entwurfHatInhalt(alt.entwurf)) ? wochenDaten(alt.montag).jahr : alt.bezugJahr;
+        if (jahr && jahr < wochenDaten(montagHeute()).jahr) neu.bezugJahr = jahr;
+    }
+    return neu;
+}
 function wochenwechsel() {
     if (beschaeftigt) return;
     if (gespraech.erledigt || !entwurfHatInhalt(gespraech.entwurf)) {
-        wechseln(leeresGespraech());
+        wechseln(folgeGespraech());
         return;
     }
     // Die Zielwoche bleibt fest, woche merkt sich nur den letzten Öffnungszeitraum.
     gespraech.montag = zielMontag(gespraech);
     gespraech.entwurf.kw = wochenDaten(gespraech.montag).kw;
     gespraech.woche = wochenSchluessel(new Date());
-    if (studioDa()) AIStudio.konfigSetzen({ kw: gespraech.entwurf.kw });
+    if (studioDa()) AIStudio.konfigSetzen(wocheKonfig(gespraech.montag));
     schreiben(archiv, gespraech);
     if (typeof bhMess === 'function') bhMess('assistent_entwurf_gerettet');
 }
@@ -474,7 +485,7 @@ function antwortRichtigstellen(antwort, auf) {
 
 // Aus dem Entwurf die Woche im Format von generate() — damit Formular,
 // Vorschau, Verlauf und PDF sie genau so nehmen wie jede andere.
-function entwurfAlsWoche(e, k) {
+function entwurfAlsWoche(e, k, montag) {
     const stunden = (i) => (studioDa() && AIStudio.stundenFuer) ? AIStudio.stundenFuer(i)
         : (typeof bhSollStunden === 'function' ? bhSollStunden(i) : 8);
     const days = e.tage
@@ -490,6 +501,8 @@ function entwurfAlsWoche(e, k) {
         profession: k.beruf, professionName: k.berufName, yearNum: k.lehrjahr,
         umfang: k.umfang, form: k.form, calendarWeek: e.kw || k.kw,
         department: k.abteilung, source: 'cloud', timestamp: jetzt, generatedAt: jetzt,
+        // calendarWeek hat kein Jahr: ohne den Montag landet KW 48/2025 im Formular in 2026.
+        ...(montag ? { montag } : {}),
         days, totalHours: days.reduce((n, d) => n + (Number(d.hours) || 0), 0),
     };
 }
@@ -553,6 +566,20 @@ function wochenDaten(montag) {
     const [jahr, kw] = wochenSchluessel(new Date(montag + 'T12:00:00')).split('-W').map(Number);
     return { jahr, kw };
 }
+const montagHeute = () => { const { jahr, kw } = wochenDaten(wochenTag(new Date())); return montagFuer(kw, jahr); };
+const wochenTag = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+// Fuer AIStudio.konfigSetzen(): die KW nie ohne ihr Jahr, sonst kommen die Stunden aus der
+// Zeiterfassung des laufenden Jahres.
+function wocheKonfig(montag) {
+    const { kw, jahr } = wochenDaten(montag);
+    return { kw, kwJahr: jahr };
+}
+// „KW 48“, bei einem anderen als dem laufenden Jahr „KW 48/2025“ — nur so sieht man vor dem
+// Speichern, in welchem Jahr die Woche landet.
+function kwName(kw, jahr) {
+    return Lx('KW ', 'Week ') + kw + (jahr && jahr !== wochenDaten(montagHeute()).jahr ? '/' + jahr : '');
+}
+const kwNameVon = (montag) => { const { kw, jahr } = wochenDaten(montag); return kwName(kw, jahr); };
 function zielMontag(g) {
     if (g.montag && (!g.entwurf.kw || wochenDaten(g.montag).kw === g.entwurf.kw)) return g.montag;
     const [jahr, w] = (g.woche || wochenSchluessel(new Date())).split('-W').map(Number);
@@ -678,7 +705,7 @@ function chats() {
     return archiv.slice().sort(neueste).map(g => {
         const { kw, jahr } = wochenDaten(g.montag);
         const erste = g.nachrichten.find(n => n.rolle === 'nutzer' && typeof n.text === 'string' && n.text.trim());
-        const titel = erste ? Array.from(erste.text.trim().replace(/\s+/g, ' ')).slice(0, 48).join('') : Lx('KW ', 'Week ') + kw;
+        const titel = erste ? Array.from(erste.text.trim().replace(/\s+/g, ' ')).slice(0, 48).join('') : kwName(kw, jahr);
         return { id: g.id, titel, montag: g.montag, kw, jahr, geaendert: g.geaendert,
             anzahl: g.nachrichten.length, offen: !g.erledigt && entwurfHatInhalt(g.entwurf),
             imHeft: !!g.erledigt, aktiv: g === gespraech };
@@ -722,7 +749,7 @@ function wechselZeichnen(vorher) {
     zuletztGeaendert = [];
     vorStand = null;
     enthuellen = false;
-    if (studioDa()) AIStudio.konfigSetzen({ kw: gespraech.montag ? wochenDaten(gespraech.montag).kw : kwVon(new Date()) });
+    if (studioDa()) AIStudio.konfigSetzen(wocheKonfig(gespraech.montag || montagHeute()));
     if (offen) { zeichnen(); verlaufZeichnen(); knopfZustand(); }
 }
 function wechseln(g) {
@@ -743,7 +770,7 @@ function chatOeffnen(id) {
 }
 function neuerChat() {
     laden();
-    if (!wechseln(leeresGespraech())) return false;
+    if (!wechseln(folgeGespraech())) return false;
     chatMess('assistent_chat_neu');
     return true;
 }
@@ -1003,7 +1030,7 @@ function entwurfHTML() {
     const leer = tage.length - gefuellt;
     const sf = (studioDa() && AIStudio.stundenFuer) ? AIStudio.stundenFuer : null;
     return '<article class="aic-woche is-entwurf" aria-label="' + esc(Lx('Wochenentwurf', 'Week draft')) + '">' +
-        '<header class="aic-woche-kopf"><span>' + esc(Lx('KW ', 'Week ') + (e.kw || k.kw)) + '</span>' +
+        '<header class="aic-woche-kopf"><span>' + esc(kwNameVon(zielMontag(gespraech))) + '</span>' +
         '<span class="aic-woche-meta">' + esc(Lx(gefuellt + ' von ' + tage.length + ' Tagen eingetragen', gefuellt + ' of ' + tage.length + ' days filled in')) + '</span></header>' +
         '<div class="aic-woche-tage">' + tage.map(t => tagHTML(t, {
             stunden: sf, neu: zuletztGeaendert, aktionen: true,
@@ -1226,7 +1253,7 @@ function rueckgaengig() {
 // Karte einer frueheren Woche aus dem Verlauf — fest, nicht der Entwurf.
 function wocheHTML(w, nr) {
     if (!w || !Array.isArray(w.days) || !w.days.length) return '';
-    const kw = w.calendarWeek ? Lx('KW ', 'Week ') + w.calendarWeek : '';
+    const kw = w.montag ? kwNameVon(w.montag) : w.calendarWeek ? Lx('KW ', 'Week ') + w.calendarWeek : '';
     const tage = w.days.map(d => tagHTML({
         index: d.index, name: d.name, entries: d.entries || [], isSchoolDay: !!d.isSchoolDay,
         schoolTopic: d.schoolTopic || '', dayStatus: d.dayStatus || '',
@@ -1700,7 +1727,7 @@ function tippenHTML() {
     const en = Lx(0, 1);
     const tage = (k.tage && k.tage.length ? k.tage : [0, 1, 2, 3, 4]).filter(t => t >= 0 && t < 5).sort();
     const kopf = [
-        k.kw ? Lx('KW ', 'CW ') + k.kw : '',
+        k.kw ? kwName(k.kw, k.kwJahr) : '',
         k.berufName || '',
         k.lehrjahr ? Lx(k.lehrjahr + '. Lehrjahr', 'Year ' + k.lehrjahr) : '',
     ].filter(Boolean);
@@ -1860,7 +1887,39 @@ function wocheAusText(text, heute) {
 // kannte die KW, aber nichts setzte sie durch. Genau eine genannte KW zählt, zwei sind ein
 // Zeitraum und nichts, was hier zu raten wäre. Ohne Jahr gilt die nächstliegende Vergangenheit:
 // eine KW mehr als acht Wochen in der Zukunft meint das Vorjahr (im Januar „KW 50").
-function kwAusText(text, heute) {
+// 🔴 Bis v10.4.2 zaehlte in „KW 48 2025“ nur die 48: alle Schreibweisen landeten in 2026
+// (Anfrage eines Azubis 27.12.2026, der Wochen aus 2025 nachtragen wollte). Das Jahr gilt nur
+// direkt an der KW oder in einem Satz uebers Nachtragen — „KW 2: Inventur für 2026“ und
+// „Windows Server 2022“ sind Inhalt, keine Jahresangabe.
+const JAHR_WORT = /(20\d{2}(?!\w)|vorletzte[nms]?\s+jahr(?:es)?|(?:letzte|vorige|vergangene)[nms]?\s+jahr(?:es)?|vorjahr(?:e?s)?|last year)/.source;
+const KW_WORT = /\b(?:kw|kalenderwoche|cw|calendar week|week)\s*\.?\s*/.source;
+const JAHR_NACH_KW = new RegExp(KW_WORT + /\d{1,2}(?:\s*(?:-|–|bis|und|to|and)\s*(?:kw\s*)?\d{1,2})?\s*[/.(-]?\s*(?:(?:von|vom|aus|in|im|of|from)\s+)?(?:(?:dem\s+)?jahr\s+)?/.source + JAHR_WORT, 'i');
+const JAHR_VOR_KW = new RegExp('(?:^|[^0-9.])' + JAHR_WORT + /\s*[/-]?\s*(?:(?:in\s+)?(?:der|die)\s+|in\s+)?/.source + KW_WORT + /\d{1,2}\b/.source, 'i');
+const JAHR_KURZ = new RegExp(KW_WORT + /(\d{1,2})\s*\/\s*(\d{2})(?![\d./])/.source, 'i');
+const JAHR_IM_SATZ = new RegExp(/\b(?:jahre?s?|aus|in|im|für|fuer|vom|from|for|of)\s+(?:dem\s+)?/.source + JAHR_WORT, 'i');
+const NACHTRAG = /nachtr|nachschreib|nachhol|nachzu|\bwochen\b|\bweeks\b|berichtsheft|\bberichte\b|catch up|report book/i;
+function jahrAusText(text, heute) {
+    const s = String(text || '');
+    const jetzt = parseInt(wochenSchluessel(heute).split('-W')[0], 10);
+    const m = JAHR_NACH_KW.exec(s) || JAHR_VOR_KW.exec(s) || (NACHTRAG.test(s) ? JAHR_IM_SATZ.exec(s) : null);
+    let jahr = null;
+    if (m) jahr = /^20/.test(m[1]) ? +m[1] : jetzt - (/^vorletzte/i.test(m[1]) ? 2 : 1);
+    else {
+        // „KW 48/25“ ist 2025, „KW 24/25“ sind zwei Wochen.
+        const k = JAHR_KURZ.exec(s);
+        if (k && +k[2] !== +k[1] + 1) jahr = 2000 + +k[2];
+    }
+    return jahr && jahr >= jetzt - 5 && jahr <= jetzt + 1 ? jahr : null;
+}
+// Worauf sich eine KW OHNE Jahr in diesem Gespraech bezieht: die fest eingestellte Woche
+// (nachtragen()), ein frueher genanntes Jahr oder das Jahr des Chats davor.
+function kwBezug(g, heute) {
+    const fest = g.montag && wochenSchluessel(new Date(g.montag + 'T12:00:00')) !== g.woche ? g.montag : null;
+    const genannt = g.nachrichten.filter(n => n.rolle === 'nutzer' && n.text).map(n => jahrAusText(n.text, heute)).filter(Boolean).pop();
+    const alt = fest && heute - new Date(fest + 'T12:00:00') > 56 * 864e5;
+    return { montag: fest, jahr: genannt || (alt ? wochenDaten(fest).jahr : null) || g.bezugJahr || null };
+}
+function kwAusText(text, heute, bezug) {
     const s = String(text || '');
     const re = /\b(?:kw|kalenderwoche|cw|calendar week|week)\s*\.?\s*(\d{1,2})\b/gi;
     const gefunden = new Set();
@@ -1886,6 +1945,15 @@ function kwAusText(text, heute) {
         return kwVon(mo) === kw ? mo : null;
     };
     if (kw < 1 || kw > 53) return null;
+    const genannt = jahrAusText(s, h);
+    if (genannt) return montagIn(genannt);
+    if (bezug && bezug.montag && wochenDaten(bezug.montag).kw === kw) return montagIn(wochenDaten(bezug.montag).jahr);
+    if (bezug && bezug.jahr) {
+        // Steht die Woche dort schon fertig im Heft, ist sie kaum noch einmal gemeint.
+        const mo = montagIn(bezug.jahr);
+        const da = mo && typeof hfBerichtFuer === 'function' ? hfBerichtFuer(mo) : null;
+        if (mo && mo <= h && (!da || da.status === 'incomplete')) return mo;
+    }
     const jahr = parseInt(wochenSchluessel(h).split('-W')[0], 10);
     const dies = montagIn(jahr);
     if (dies && dies - h <= 56 * 864e5) return dies;
@@ -2084,12 +2152,13 @@ function systemPrompt() {
         '- abteilung: Text',
         '- tage: REGELMÄSSIGE Arbeitstage als Liste 0=Montag bis 4=Freitag, nur wenn er sagt, dass er z. B. nie freitags arbeitet',
         '- schultage: REGELMÄSSIGE Berufsschultage 0 bis 4, nur bei "immer"/"jeden" ("Mittwoch ist immer Schule"). Ein einzelner Schultag gehört NUR in days.',
-        '- kw: Kalenderwoche aus der Tabelle unten, wenn er ein Datum oder "letzte Woche" nennt; nennt er selbst eine KW, genau diese. Nicht selbst rechnen.',
+        '- kw: Kalenderwoche aus der Tabelle unten, wenn er ein Datum oder "letzte Woche" nennt; nennt er selbst eine KW, genau diese. Nicht selbst rechnen. Steht an der Nachricht ein Hinweis der App mit KW und Datum, gilt dessen Jahr.',
         'Ändert er Schreibform oder Umfang, schreibst du die schon gefüllten Tage in der neuen Form neu.',
         vw ? 'Fehlen beruf oder lehrjahr im Stand der Einstellungen und stehen sie eindeutig im VORWISSEN, setzt du sie auch ohne Nennung in dieser Nachricht.' : '',
         '',
         '[ANTWORT] antwort: deine Rückmeldung an den Azubi, 1 bis 2 kurze Sätze, Du-Form, ' + (istEn() ? 'Englisch' : 'Deutsch') + '. Hebe die genannten Tage mit **fett** hervor, sonst kein Markdown, keine Aufzählung.',
         '- Sag konkret, was du eingetragen oder geändert hast ("Mittwoch steht drin: erster Schultag in der 11c.").',
+        '- Fragt er, ob er Wochen aus einem früheren Jahr nachtragen oder bearbeiten kann: ja, das geht. Er nennt dir KW und Jahr, zum Beispiel „KW 48 ' + (heute.getFullYear() - 1) + '“, und was in der Woche los war.',
         '- HÖCHSTENS eine Frage, und nur, wenn noch Arbeitstage leer sind UND du in deiner letzten Antwort nicht schon gefragt hast. Dann nenne die leeren Tage und biete an, sie zu füllen.',
         '- KEINE Frage, wenn er signalisiert, dass das alles war ("nur", "sonst nichts", "das wars", "passt") oder alle Arbeitstage gefüllt sind. Dann sag, dass er die Woche übernehmen kann.',
         '- Fehlt der Beruf, schreib trotzdem ein, was er erzählt hat, und frag nebenbei nach dem Beruf.',
@@ -2107,7 +2176,7 @@ function systemPrompt() {
         // Bis 06.12.2026 stand hier nur „bleibt der Tag leer" — absolut formuliert und NACH der
         // Fuell-Regel oben, also gewann sie: auf „standard dinge bitte" blieb der Mittwoch leer
         // (Bildschirmfoto des Nutzers). Beide Regeln muessen dasselbe sagen.
-        'AKTUELLER ENTWURF (KW ' + (gespraech.entwurf.kw || k.kw) + '): ' + entwurfFuerPrompt(gespraech.entwurf),
+        'AKTUELLER ENTWURF (KW ' + (gespraech.entwurf.kw || k.kw) + (gespraech.montag ? '/' + wochenDaten(gespraech.montag).jahr : '') + '): ' + entwurfFuerPrompt(gespraech.entwurf),
         'Berufsliste: ' + berufsliste(),
         'Heute ist ' + heute.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '.',
         'Kalenderwochen: ' + kwTabelle(heute),
@@ -2306,7 +2375,7 @@ function chipsFuer(geaendert) {
         else if (f === 'abteilung') c.push(Lx('Abteilung: ', 'Department: ') + k.abteilung);
         else if (f === 'schultage') c.push(k.schultage.length ? Lx('Schule immer: ', 'School always: ') + k.schultage.map(i => TAGE()[i]).join(', ') : Lx('Kein fester Schultag', 'No fixed school day'));
         else if (f === 'tage') c.push(Lx('Tage: ', 'Days: ') + k.tage.map(i => TAGE()[i].slice(0, 2)).join(' '));
-        else if (f === 'kw') c.push(Lx('KW ', 'Week ') + k.kw);
+        else if (f === 'kw') c.push(kwName(k.kw, k.kwJahr));
     });
     return c.filter(Boolean);
 }
@@ -2325,8 +2394,12 @@ const SPRICHT_VON_TAGEN = /\b(mo|di|mi|do|fr|montag|dienstag|mittwoch|donnerstag
 function einstellungenAus(ergebnis, datum, nachricht) {
     const e = Object.assign({}, (ergebnis && ergebnis.einstellungen) || {});
     delete e.tagStatus;
+    delete e.kwJahr;
     if (!SPRICHT_VON_TAGEN.test(String(nachricht || ''))) { delete e.tage; delete e.schultage; }
-    if (datum) e.kw = kwVon(datum);
+    if (datum) { e.kw = kwVon(datum); e.kwJahr = Number(wochenSchluessel(datum).split('-W')[0]); }
+    // Spiegelt das Modell nur die KW zurueck, bleibt es beim Jahr dieses Gespraechs.
+    else if (Number.isInteger(+e.kw) && +e.kw >= 1 && +e.kw <= 53)
+        e.kwJahr = wochenDaten(zielMontag({ montag: gespraech.montag, woche: gespraech.woche, entwurf: { kw: +e.kw } })).jahr;
     return e;
 }
 
@@ -2373,7 +2446,15 @@ function schreibBitte(text) {
 async function mehrereSchreiben(text, anzahl) {
     const chatId = gespraech.id;
     if (!AIStudio.konfig().cloud) { ohneAntwort('aus'); return; }
-    const liste = BHMehrwochen.wochenFuer(anzahl || 3);
+    // Der Tisch nimmt die juengsten Luecken. Mit einem genannten Jahr waeren das die falschen Wochen.
+    const jahr = jahrAusText(text, new Date());
+    const liste = BHMehrwochen.wochenFuer(anzahl || 3, jahr).filter(w => !jahr || w.jahr === jahr);
+    if (!liste.length && jahr) {
+        sagen({ rolle: 'assistent', text: Lx('Für ' + jahr + ' gehe ich lieber Woche für Woche mit dir durch. Nenn mir eine, zum Beispiel „KW 48 ' + jahr + '“, und was da los war.',
+            'For ' + jahr + ' let’s go week by week. Name one, for example “week 48 ' + jahr + '”, and tell me what happened.') });
+        knopfZustand();
+        return;
+    }
     if (!liste.length) {
         sagen({ rolle: 'assistent', text: Lx('Dir fehlt gerade keine Woche: Dein Heft ist bis zur Vorwoche vollständig.', 'No week is missing right now: your book is complete up to last week.') });
         knopfZustand();
@@ -2394,7 +2475,7 @@ async function mehrereSchreiben(text, anzahl) {
     const fertig = liste.filter(w => w.status === 'fertig');
     const fehler = liste.find(w => w.status === 'fehler');
     const von = liste[0], bis = liste[liste.length - 1];
-    const zeitraum = liste.length > 1 ? 'KW ' + von.kw + ' ' + Lx('bis', 'to') + ' KW ' + bis.kw : 'KW ' + von.kw;
+    const zeitraum = liste.length > 1 ? kwName(von.kw, von.jahr) + ' ' + Lx('bis', 'to') + ' ' + kwName(bis.kw, bis.jahr) : kwName(von.kw, von.jahr);
     sagen({
         rolle: 'assistent', stapel: liste,
         text: fertig.length
@@ -2412,7 +2493,7 @@ function stapelHTML(n, nr) {
     const fertig = liste.filter(w => w.status === 'fertig' && w.tage);
     if (!fertig.length) return '';
     const status = { urlaub: Lx('Urlaub', 'Vacation'), krank: Lx('Krank', 'Sick'), feiertag: Lx('Feiertag', 'Public holiday'), gleittag: Lx('Gleittag', 'Flexi day') };
-    const wochen = fertig.map(w => '<div class="aic-stapel-woche"><b>KW ' + w.kw + '</b>' +
+    const wochen = fertig.map(w => '<div class="aic-stapel-woche"><b>' + kwName(w.kw, w.jahr) + '</b>' +
         w.tage.map(t => {
             const inhalt = t.status ? status[t.status] || t.status : (t.entries[0] || (t.schule && t.thema) || '');
             return inhalt ? '<p><span>' + esc(TAGE()[t.i].slice(0, 2)) + '</span><em>' + eintragHtml(String(inhalt).replace(/^\s*-\s*/, '')) +
@@ -2503,7 +2584,7 @@ async function senden(e, vorgabeText, opt) {
 
     const datum = datumAusText(text, new Date());
     // Ein genanntes Datum schlaegt "letzte Woche" — es ist genauer.
-    const woche = datum ? null : (kwAusText(text, new Date()) || wocheAusText(text, new Date()));
+    const woche = datum ? null : (kwAusText(text, new Date(), kwBezug(gespraech, new Date())) || wocheAusText(text, new Date()));
     // Der Entwurf gehoert zu EINER Woche. Unten wuerde nur die Nummer umgeschrieben: was schon fuer
     // KW 45 dasteht, stuende danach unter KW 44. Dann lieber anhalten; die Nachricht bleibt sichtbar.
     const zielDatum = datum || woche;
@@ -2512,8 +2593,8 @@ async function senden(e, vorgabeText, opt) {
         beschaeftigt = false;
         wartenEnden();
         sagen({ rolle: 'assistent', text: Lx(
-            'Dein Entwurf für KW ' + gespraech.entwurf.kw + ' ist noch nicht im Berichtsheft. Übernimm ihn oder fang mit „Neue Woche“ an, dann schick mir das für KW ' + kwVon(zielDatum) + ' noch einmal.',
-            'Your draft for week ' + gespraech.entwurf.kw + ' is not in your report book yet. Add it or choose “New week”, then send me that for week ' + kwVon(zielDatum) + ' again.') });
+            'Dein Entwurf für ' + kwNameVon(gespraech.montag) + ' ist noch nicht im Berichtsheft. Übernimm ihn oder fang mit „Neue Woche“ an, dann schick mir das für ' + kwNameVon(ziel) + ' noch einmal.',
+            'Your draft for ' + kwNameVon(gespraech.montag).toLowerCase() + ' is not in your report book yet. Add it or choose “New week”, then send me that for ' + kwNameVon(ziel).toLowerCase() + ' again.') });
         knopfZustand();
         return;
     }
@@ -2718,7 +2799,7 @@ function oeffnen(chatId, leise) {
     if (!leise && typeof bhMess === 'function') bhMess('assistent_offen', { laufend: gespraech.nachrichten.length > 0 && !gespraech.erledigt });
     // Die Seite kann tagelang offen stehen — deshalb hier pruefen, nicht nur beim Laden.
     if (!chatId && istAbgelaufen(gespraech, new Date())) wochenwechsel();
-    if (!beschaeftigt && gespraech.montag) AIStudio.konfigSetzen({ kw: wochenDaten(gespraech.montag).kw });
+    if (!beschaeftigt && gespraech.montag) AIStudio.konfigSetzen(wocheKonfig(gespraech.montag));
     document.body.classList.add('aic-offen');
     if (window.MWLDiktat) MWLDiktat.einsetzen();   // Mikrofon am Eingabefeld (Pass) — erst hier, der Code kann inzwischen eingeloest sein
     ohneGleiten = true;
@@ -2808,7 +2889,8 @@ function entwurfUebernehmen(chatId) {
     const montag = zielMontag(gespraech);
     const { kw, jahr } = wochenDaten(montag);
     gespraech.entwurf.kw = kw;
-    AIStudio.wocheSetzen(entwurfAlsWoche(gespraech.entwurf, AIStudio.konfig()));
+    AIStudio.konfigSetzen(wocheKonfig(montag));   // Stunden aus der Zeiterfassung DIESER Woche
+    AIStudio.wocheSetzen(entwurfAlsWoche(gespraech.entwurf, AIStudio.konfig(), montag));
     // Erledigt ist der Entwurf erst, wenn die Woche GESPEICHERT ist (berichtGespeichert unten).
     // Bis 13.11.2026 stand hier gespraech.erledigt = true: „Übernehmen" oeffnet aber nur das
     // vorbefuellte Formular — wer dort „Abbrechen" tippte oder wegwischte, hatte die Woche weder
@@ -2833,7 +2915,7 @@ function entwurfUebernehmen(chatId) {
         if (!r) return;   // Doppelte Woche, Rückfrage abgebrochen: das Formular steht jetzt sichtbar offen
         if (typeof bhMess === 'function') bhMess('assistent_direkt_gespeichert', { vollstaendig: r.status === 'complete' });
         if (typeof hfFrischZeigen === 'function') hfFrischZeigen(r.id);
-        if (typeof showToast === 'function') showToast(Lx('KW ' + r.week + ' ist im Heft', 'Week ' + r.week + ' is in your report book'), 'success',
+        if (typeof showToast === 'function') showToast(kwName(r.week, jahr) + Lx(' ist im Heft', ' is in your report book'), 'success',
             { label: Lx('Rückgängig', 'Undo'), onClick: () => bhStillZurueck(r.id) });
     });
 }
@@ -2885,11 +2967,11 @@ function nachtragen(kw, jahr) {
         if (!neuerChat()) return false;
         gespraech.montag = mo;
         gespraech.entwurf.kw = kw;
-        AIStudio.konfigSetzen({ kw });
+        AIStudio.konfigSetzen(wocheKonfig(mo));
         const zeitraum = mo && typeof hfZeitraumText === 'function' ? ' (' + hfZeitraumText(new Date(mo + 'T12:00:00')) + ')' : '';
         gespraech.nachrichten.push({ rolle: 'assistent', text: Lx(
-            'Wir tragen KW ' + kw + zeitraum + ' nach. Was war da los? Ein paar Stichworte reichen, auch wenn du nicht mehr jeden Tag weißt.',
-            'Let’s add week ' + kw + zeitraum + '. What happened that week? A few keywords are enough, even if you no longer remember every day.') });
+            'Wir tragen ' + kwNameVon(mo) + zeitraum + ' nach. Was war da los? Ein paar Stichworte reichen, auch wenn du nicht mehr jeden Tag weißt.',
+            'Let’s add ' + kwNameVon(mo).toLowerCase() + zeitraum + '. What happened that week? A few keywords are enough, even if you no longer remember every day.') });
         gespraech.woche = wochenSchluessel(new Date());
         speichern();
     }
@@ -2900,7 +2982,7 @@ function nachtragen(kw, jahr) {
 function entwurfBearbeiten() {
     if (!entwurfHatInhalt(gespraech.entwurf)) return;
     if (typeof bhMess === 'function') bhMess('assistent_bearbeiten');
-    AIStudio.wocheSetzen(entwurfAlsWoche(gespraech.entwurf, AIStudio.konfig()));
+    AIStudio.wocheSetzen(entwurfAlsWoche(gespraech.entwurf, AIStudio.konfig(), zielMontag(gespraech)));
     verlaufZeichnen();
     einstellungen('preview');
 }
@@ -3320,7 +3402,7 @@ return {
     gelernt, gelerntZu, lpSchalten, lpRegelNeu, lpLoesePin, lpAnpinnen, lpVerbergen, lpKorrekturWeg, lpAusbilderWeg, lpVergessen,
     // Fuer tools/ais-chat.test.mjs: die reinen Teile ohne DOM.
     _intern: {
-        vorschlaegeFuer, mehrwochenWunsch, schreibBitte, SCHREIB_HINWEIS, kwAusText, vorwissenText, vorwissenSetzen, vorwissenBitte, eigeneBerichte, berichteAlsVorwissen, VORWISSEN_MAX,
+        vorschlaegeFuer, mehrwochenWunsch, schreibBitte, SCHREIB_HINWEIS, kwAusText, jahrAusText, kwBezug, vorwissenText, vorwissenSetzen, vorwissenBitte, eigeneBerichte, berichteAlsVorwissen, VORWISSEN_MAX,
         lernProfil,
         ersterJsonWert, teilAntwort, streamLesen, streamFaehig, stromHTML, denken, systemPrompt, chipsFuer, profilTeile, wochenSchluessel, istAbgelaufen,
         kwTabelle, datumAusText, datumHinweis, wocheAusText, wocheHinweis, entwurfZusammenfuehren, entwurfAlsWoche, einstellungenAus, erlaubteTage, tagAbschnitte, abschnittHinweis, freieAufzaehlung, wocheAufraeumen, antwortRichtigstellen, hatArbeitstag, ohneEntwurfArt, NACHFASS_HINWEIS,

@@ -26,6 +26,7 @@ function kontext(speicher, dom = {}) {
     sb.window = sb;
     createContext(sb);
     const src = [
+        'var bhJahrSelbst = false;',
         funktion('bh-basis.js', 'ihkCalculateAusbildungsjahr'),
         funktion('bh-basis.js', 'bhHauptAppSettings'),
         funktion('bh-basis.js', 'bhParseDatum'),
@@ -36,6 +37,8 @@ function kontext(speicher, dom = {}) {
         funktion('bh-bericht.js', 'isoWeekYear'),
         funktion('bh-bericht.js', 'bhFormularJahr'),
         funktion('bh-bericht.js', 'bhAusbildungsjahrFuer'),
+        funktion('bh-bericht.js', 'bhBeginnGeschaetzt'),
+        funktion('bh-bericht.js', 'bhAusbildungsjahrGeschaetzt'),
         funktion('bh-bericht.js', 'bhAusbildungsjahrVorbelegen'),
         funktion('bh-bericht.js', 'getWeekDates'),
     ].join('\n');
@@ -74,16 +77,19 @@ console.log('Ausbildungsjahr');
     ok(runInContext(`bhAusbildungsjahrFuer('2024-03-04')`, sb) === 1, 'vor Beginn = 1');
     ok(runInContext(`bhAusbildungsjahrFuer('2026-09-14')`, kontext({})) === null, 'ohne Beginn: null, nicht geraten');
 
-    // Vorbelegung: mit Beginn setzt sie; ohne Beginn nimmt sie den juengsten Bericht —
-    // aber nur, wenn nurMitBeginn nicht gesetzt ist (Wochenwechsel darf nichts raten).
+    // Vorbelegung ohne Beginn: aus den vorhandenen Berichten geschaetzt, auch beim Wochenwechsel —
+    // aber nie ueber eine Auswahl von Hand. Mehr dazu: berichtsheft-jahre.test.mjs
     const sel = { value: '1' };
     const sb2 = kontext({}, { reportYear: sel });
     sb2.reports = [{ year: 2, dateFrom: '2025-10-06' }, { year: 3, dateFrom: '2026-09-07' }];
     runInContext(`bhAusbildungsjahrVorbelegen('2026-09-14', false)`, sb2);
-    ok(sel.value === '3', 'ohne Beginn: Jahr des juengsten Berichts (nach dateFrom, nicht Reihenfolge)');
+    ok(sel.value === '3', 'ohne Beginn: passt zu den vorhandenen Berichten');
     sel.value = '1';
     runInContext(`bhAusbildungsjahrVorbelegen('2026-09-14', true)`, sb2);
-    ok(sel.value === '1', 'nurMitBeginn: ohne Beginn bleibt die Auswahl unangetastet');
+    ok(sel.value === '3', 'Wochenwechsel: das Ausbildungsjahr zieht mit');
+    sel.value = '1';
+    runInContext(`bhJahrSelbst = true; bhAusbildungsjahrVorbelegen('2026-09-14', true)`, sb2);
+    ok(sel.value === '1', 'Wochenwechsel: eine Auswahl von Hand bleibt unangetastet');
 }
 
 console.log('ISO-Wochenjahr');

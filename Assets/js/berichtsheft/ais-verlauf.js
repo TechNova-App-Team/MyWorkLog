@@ -83,7 +83,7 @@
             const wann = Number(w.generatedAt || w.timestamp) || 0;
             const da = montagVon(wann ? new Date(wann) : new Date());
             const kwDa = kwVon(da);
-            const mo = montagAus(kw, kwJahr(da) + (kw > kwDa + 26 ? -1 : kw < kwDa - 26 ? 1 : 0));
+            const mo = w.montag ? montagVon(ausYmd(w.montag)) : montagAus(kw, kwJahr(da) + (kw > kwDa + 26 ? -1 : kw < kwDa - 26 ? 1 : 0));
             if (kwVon(mo) !== kw) return null;
             const erste = (w.days || []).find(t => t && t.entries && t.entries.length);
             return { i, key: ymd(mo), mo, wann, vor: erste ? String(erste.entries[0]) : '' };

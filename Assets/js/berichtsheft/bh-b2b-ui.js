@@ -507,6 +507,15 @@
         return n;
     }
 
+    // Auf dem Server gibt es je Azubi, Ausbildungsjahr und KW EINE Zeile. Stehen KW 48/2025 und KW 48/2026
+    // im selben Ausbildungsjahr, ueberschriebe die zweite beim Ausbilder die erste, samt Freigabe-Bezug.
+    // Den Platz behaelt, was zuerst angelegt wurde. → die andere Woche oder null
+    function platzBelegt(report) {
+        const alter = r => String(r.createdAt || '') + '|' + r.id;
+        return reports.find(r => r.id !== report.id && r.year === report.year && r.week === report.week && r.dateFrom && report.dateFrom
+            && Math.abs(new Date(r.dateFrom) - new Date(report.dateFrom)) > 7 * 864e5 && alter(r) < alter(report)) || null;
+    }
+
     async function berichteHochladen() {
         if (typeof reports === 'undefined' || !Array.isArray(reports) || !reports.length) return;
         // Je Woche den Stand von JETZT, als Kopie: das Hochladen dauert, dazwischen wird gespeichert, geloescht
@@ -514,7 +523,7 @@
         // geht sie noch einmal — sonst koennte die alte Fassung zuletzt ankommen.
         try {
             // Mit Datum: alte Importe koennen in zwei Jahren dieselbe id tragen
-            for (const { id, dateFrom } of reports.slice()) {
+            for (const { id, dateFrom } of reports.filter(r => !platzBelegt(r))) {
                 const jetzt = () => JSON.stringify(reports.find(r => r.id === id && r.dateFrom === dateFrom));
                 let stand;
                 while ((stand = jetzt()) && await BHB2B.berichtHoch(JSON.parse(stand)) && jetzt() !== stand) { /* noch einmal */ }
@@ -594,6 +603,14 @@
             const st = await BHB2B.status();
             // Ohne Gegenbestaetigung geht nichts an den Betrieb (siehe zeigeBestaetigen).
             if (st && st.rolle === 'azubi' && bestaetigt() === st.betriebId) {
+                const andere = platzBelegt(report);
+                if (andere) {
+                    const kw = r => r.week + '/' + reportCalendarYear(r);
+                    if (typeof showToast === 'function') showToast(b2bL(
+                        'KW ' + kw(report) + ' ist im Heft, geht aber noch nicht an deinen Betrieb: KW ' + kw(andere) + ' steht im selben Ausbildungsjahr. Stell es in einer der beiden Wochen richtig.',
+                        'Week ' + kw(report) + ' is in your book but not sent to your company yet: week ' + kw(andere) + ' has the same training year. Correct it in one of the two weeks.'), 'warning');
+                    return;
+                }
                 await BHB2B.berichtHoch(report);
             }
         } catch (e) { /* egal */ }

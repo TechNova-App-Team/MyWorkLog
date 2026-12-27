@@ -46,7 +46,8 @@ function exportReportPDFCore(report) {
     if (!report || !pdfBereit()) return;
     const doc = new jspdf.jsPDF('p', 'mm', 'a4');
     pdfWocheZeichnen(doc, report, pdfStandLesen(), true);
-    doc.save(`Ausbildungsnachweis_KW${report.week}_${report.year}.pdf`);
+    // Kalenderjahr: mit dem Ausbildungsjahr hiessen KW 48/2025 und KW 48/2026 leicht gleich
+    doc.save(`Ausbildungsnachweis_KW${report.week}_${reportCalendarYear(report) || report.year}.pdf`);
     if (typeof mwlEvent === 'function') mwlEvent('berichtsheft', { aktion: 'pdf_einzeln', vordruck: isFormStyle() });
     showToast(L('PDF exportiert', 'PDF exported'), 'success');
 }
@@ -349,7 +350,7 @@ function renderSingleReportToDoc(doc, report, stand) {
     if (optFooter) {
         font('normal', 7.5, T.footer);
         doc.text(
-            `MyWorkLog  ·  Ausbildungsnachweis KW ${report.week}/${report.year}  ·  Erstellt am ${new Date().toLocaleDateString((window.mwlLocale ? window.mwlLocale() : document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE'))}  ·  § 14 BBiG`,
+            `MyWorkLog  ·  Ausbildungsnachweis KW ${report.week}/${reportCalendarYear(report) || report.year}  ·  Erstellt am ${new Date().toLocaleDateString((window.mwlLocale ? window.mwlLocale() : document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE'))}  ·  § 14 BBiG`,
             PW / 2, PH - 6, { align: 'center' }
         );
     }

@@ -66,6 +66,9 @@ export function ladeEngine(opts = {}) {
     // nur pruefen sie so jetzt die ECHTE Funktion.
     if (opts.deterministisch) runInContext('Math.random = () => 0;', sandbox);
 
+    // Kalenderrechnung aus bh-bericht.js: rein, ohne DOM — deshalb echt statt Attrappe.
+    runInContext(['getWeekNumber', 'isoWeekMonday', 'isoWeekYear'].map(n => funktion('bh-bericht.js', n)).join('\n'), sandbox);
+
     const quelle = DATEIEN.map(lies).join('\n;\n') +
         '\n;window.__AIStudio = AIStudio;';
     runInContext(quelle, sandbox, { filename: 'berichtsheft-engine.js' });

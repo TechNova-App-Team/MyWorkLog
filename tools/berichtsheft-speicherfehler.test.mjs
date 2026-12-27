@@ -435,10 +435,11 @@ for (const [name, einspielen] of [['selbes Objekt', 'Object.assign(reports[0], _
 gruppe('Abgleich mit dem Betrieb (bh-b2b-ui.js)');
 {
     const ui = lies(BH + 'bh-b2b-ui.js');
-    const i = ui.indexOf('window.b2bOnReportSaved = async function'), j = ui.indexOf('};', i);
+    const i = ui.indexOf('window.b2bOnReportSaved = async function'), j = ui.indexOf('\n    };\n', i) + 5;
+    const p = ui.indexOf('function platzBelegt('), platz = ui.slice(p, ui.indexOf('\n    }\n', p) + 6);
     const gesendet = [];
     let weiter;
-    const f = new Function('window', 'BHB2B', 'erOffen', 'bestaetigt', ui.slice(i, j + 2) + '; return window.b2bOnReportSaved;')({},
+    const f = new Function('window', 'BHB2B', 'erOffen', 'bestaetigt', 'var reports = []; ' + platz + ui.slice(i, j + 2) + '; return window.b2bOnReportSaved;')({},
         { angemeldet: () => true, status: () => new Promise(r => { weiter = () => r({ rolle: 'azubi', betriebId: 'b' }); }), berichtHoch: async (r) => { gesendet.push(r.activities); } }, [], () => 'b');
     const bericht = { id: 'a1', activities: 'gespeichert' };
     const lauf = f(bericht);
@@ -449,7 +450,7 @@ gruppe('Abgleich mit dem Betrieb (bh-b2b-ui.js)');
     // Sammelabgleich: waehrend KW 40 hochgeht, wird KW 41 gespeichert, KW 42 geloescht und KW 40 selbst geaendert
     const a = ui.indexOf('async function berichteHochladen()'), b = ui.indexOf('\n    }\n', a) + 6;
     const hoch = [], w = { reports: [{ id: '40', t: 'alt' }, { id: '41', t: 'alt' }, { id: '42', t: 'alt' }] };
-    const alle = new Function('w', 'BHB2B', 'with (w) { ' + ui.slice(a, b) + '; return berichteHochladen; }')(w, { berichtHoch: async (r) => {
+    const alle = new Function('w', 'BHB2B', 'with (w) { ' + platz + ui.slice(a, b) + '; return berichteHochladen; }')(w, { berichtHoch: async (r) => {
         const beim = r.t;
         if (!hoch.length) { w.reports[0].t = 'neu'; w.reports = [w.reports[0], { id: '41', t: 'neu' }]; }
         await null;
@@ -464,6 +465,16 @@ gruppe('Abgleich mit dem Betrieb (bh-b2b-ui.js)');
     w.reports = [{ id: 'k', dateFrom: '2025-09-29', t: 'A' }, { id: 'k', dateFrom: '2026-09-28', t: 'B' }];
     await alle();
     ok(hoch.slice(1).join() === 'kA,kB', 'Alle Wochen: gleiche id in zwei Jahren, beide gehen hinaus', hoch);
+
+    // KW 48 aus zwei Jahren im selben Ausbildungsjahr: am Server nur EINE Zeile. Die zuerst angelegte geht hinaus
+    hoch.length = 0; hoch.push('x');
+    w.reports = [{ id: 'n', year: 2, week: 48, dateFrom: '2025-11-24', createdAt: '2026-12-27', t: 'nachgetragen' }, { id: 'e', year: 2, week: 48, dateFrom: '2026-11-23', createdAt: '2026-11-28', t: 'erste' }];
+    await alle();
+    ok(hoch.slice(1).join() === 'eerste', 'Alle Wochen: KW 48/2025 überschreibt KW 48/2026 beim Betrieb nicht', hoch);
+    hoch.length = 0; hoch.push('x');
+    w.reports[0].year = 1;
+    await alle();
+    ok(hoch.slice(1).join() === 'nnachgetragen,eerste', 'Gegenprobe: mit richtigem Ausbildungsjahr gehen beide hinaus', hoch);
 
     // Freigabe einspielen: der Text aendert sich waehrend der Signaturpruefung
     const c = ui.indexOf('async function freigabenEinspielen('), d = ui.indexOf('\n    }\n', c) + 6;

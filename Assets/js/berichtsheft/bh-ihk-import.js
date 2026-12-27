@@ -677,7 +677,8 @@ function ihkFindReportIndex(list, week) {
         });
         if (byCalWeek !== -1) return byCalWeek;
     }
-    return list.findIndex(r => r.year === week.year && r.week === week.week);
+    // Nur ohne Datum: sonst traefe KW 48/2025 die KW 48/2026, sobald ein Ausbildungsjahr falsch ist
+    return list.findIndex(r => (!r.dateFrom || !week.dateFrom) && r.year === week.year && r.week === week.week);
 }
 
 function ihkShowResult(meta) {

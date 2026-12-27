@@ -122,7 +122,7 @@ function bhWeekEntry(report) {
 // Was steht zur Freigabe an? Standard sind alle Wochen, die noch keine
 // Bestaetigung tragen — das ist fast immer genau das, was gemeint ist.
 function bhFreigabeKandidaten() {
-    return reports.slice().sort((a, b) => (a.year - b.year) || (a.week - b.week));
+    return reports.slice().sort((a, b) => bhNeuesteZuerst(b, a));
 }
 
 // Ausgewaehlte Bericht-IDs fuer die Freigabe
@@ -170,7 +170,7 @@ function renderFreigabeAuswahl() {
             '<input type="checkbox" ' + (an ? 'checked' : '') +
             ' onchange="toggleFreigabeWeek(\'' + r.id + '\')"' +
             ' style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer;flex:0 0 auto;">' +
-            '<span style="font-size:0.82rem;font-weight:600;min-width:52px;">KW ' + r.week + '</span>' +
+            '<span style="font-size:0.82rem;font-weight:600;min-width:52px;white-space:nowrap;">KW ' + hfKwText(r.week, r.dateFrom) + '</span>' +
             '<span style="font-size:0.76rem;color:var(--text-muted);flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
             escapeHtml(r.department || '') + '</span>' + st + '</label>';
     }).join('') || '<p style="font-size:0.82rem;color:var(--text-muted);">' +
@@ -357,9 +357,14 @@ async function bhApplyResponse(code, opts) {
         if (x.s !== 'approved' && x.s !== 'rejected') return;
         let report = x.r ? reports.find(r => r.id === x.r) : null;
         // Faellt der Bericht ueber die ID nicht auf (geloescht und neu
-        // angelegt), ueber KW + Ausbildungsjahr suchen — das ist die
-        // fachliche Identitaet.
-        if (!report) report = reports.find(r => r.week === x.w && r.year === x.y);
+        // angelegt), ueber KW + Ausbildungsjahr suchen. Nur wenn das EINE Woche
+        // trifft: ohne eingetragenen Ausbildungsbeginn koennen KW 48/2025 und
+        // KW 48/2026 im selben Ausbildungsjahr stehen, und die Unterschrift
+        // laege auf der falschen.
+        if (!report) {
+            const passend = reports.filter(r => r.week === x.w && r.year === x.y);
+            if (passend.length === 1) report = passend[0];
+        }
         if (!report) { fehlend.push(x.w); return; }
 
         report.approval = {

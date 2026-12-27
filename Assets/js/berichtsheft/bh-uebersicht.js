@@ -263,6 +263,24 @@ function hfZeitraumText(montag) {
     return L(`${a} bis ${b}`, `${a} to ${b}`);
 }
 
+// „ 2025“ hinter dem Zeitraum, sobald es nicht das laufende Jahr ist. Eigene Funktion, weil
+// „Alle Wochen“ (zeitVon in bh-wochenbuch.js) das Jahr an hfZeitraumText() selbst anhaengt.
+function hfJahrZusatz(montag) {
+    const jahr = isoWeekYear(montag);
+    return jahr === isoWeekYear(new Date()) ? '' : ' ' + jahr;
+}
+// „48" oder „48/2025": die Nummer allein gibt es in jeder Ausbildung mehrmals.
+function hfKwText(kw, dateFrom) {
+    const tag = dateFrom ? hfAusDatum(String(dateFrom)) : null;
+    return kw + (tag && !isNaN(tag) ? hfJahrZusatz(tag).replace(' ', '/') : '');
+}
+// Die Reihenfolge im Speicher. Ausbildungsjahr + KW taugt nicht: in einem Ausbildungsjahr kommt
+// KW 48 vor KW 5. Ohne Datum (Altbestand) bleibt nur das.
+function bhNeuesteZuerst(a, b) {
+    if (a.dateFrom && b.dateFrom) return String(b.dateFrom).localeCompare(String(a.dateFrom));
+    return Number(b.year || 1) - Number(a.year || 1) || Number(b.week || 0) - Number(a.week || 0);
+}
+
 // Tage mit Text in einer Woche im Tagesmodus (fuer "3 von 5 Tagen").
 function hfTageMitText(r) {
     if (!r || !r.dailyActivities) return null;
@@ -311,6 +329,9 @@ let hfEntwurfGemeldet = false;
 let hfFrisch = null;
 function hfFrischZeigen(id) {
     hfFrisch = { id, neu: true };
+    // „Dein Jahr“ springt mit: wer 2025 nachtraegt, sieht dort die naechste Luecke.
+    const frisch = reports.find(r => r.id === id);
+    if (frisch) { hfJahrGewaehlt = reportCalendarYear(frisch); renderCalendarHeatmap(); }
     renderNow();
     // Das Blatt muss GANZ zu sehen sein, sonst landet es unbemerkt: am Handy (390 px) liegt der
     // Stapel unter den Knöpfen, gemessen 870–1279 px bei 844 px Bildhöhe. Sofort springen, nicht
@@ -369,7 +390,7 @@ function renderNow() {
         fokusR = frisch;
         const tage = hfTageMitText(frisch);
         const n = tage ? tage.filter(Boolean).length : 5;
-        titel = L(t(`KW ${frisch.week} steht im `, 'Heft'), t(`Week ${frisch.week} is in your `, 'report book'));
+        titel = L(t(`KW ${hfKwText(frisch.week, frisch.dateFrom)} steht im `, 'Heft'), t(`Week ${hfKwText(frisch.week, frisch.dateFrom)} is in your `, 'report book'));
         text = frisch.status === 'complete'
             ? L('Alle Tage sind drin. Ändern kannst du die Woche jederzeit.', 'Every day is filled in. You can change the week at any time.')
             : L(`${n} von 5 Tagen haben Text. Den Rest trägst du nach, wann du willst.`, `${n} of 5 days have text. Add the rest whenever you like.`);
@@ -377,13 +398,13 @@ function renderNow() {
         // 13.11.2026: 39 schrieben eine erste Woche, nur 20 öffneten je ein PDF.
         const g = luecken[0];
         aktionen = cta(L('Als PDF', 'As PDF'), `exportReportPDF('${frisch.id}')`, 'file') +
-            (g ? chip(L(`KW ${getWeekNumber(g)} nachtragen`, `Add week ${getWeekNumber(g)}`), `AISChat.nachtragen(${getWeekNumber(g)}, ${isoWeekYear(g)})`, 'sparkles')
+            (g ? chip(L(`KW ${hfKwText(getWeekNumber(g), hfYMD(g))} nachtragen`, `Add week ${hfKwText(getWeekNumber(g), hfYMD(g))}`), `AISChat.nachtragen(${getWeekNumber(g)}, ${isoWeekYear(g)})`, 'sparkles')
                : chip(L('Bearbeiten', 'Edit'), `editReport('${frisch.id}')`, 'pen'));
     } else if (zurueck) {
         fokusMo = zurueck.dateFrom ? hfMontag(hfAusDatum(zurueck.dateFrom)) : mo;
         fokusR = zurueck;
         const wer = zurueck.approval.by || L('Dein Ausbilder', 'Your trainer');
-        titel = L(t(`KW ${zurueck.week} wurde `, 'zurückgegeben'), t(`Week ${zurueck.week} was `, 'returned'));
+        titel = L(t(`KW ${hfKwText(zurueck.week, zurueck.dateFrom)} wurde `, 'zurückgegeben'), t(`Week ${hfKwText(zurueck.week, zurueck.dateFrom)} was `, 'returned'));
         text = zurueck.approval.note
             ? L(`${wer} möchte, dass du nachbesserst. Die Anmerkung steht auf dem Blatt.`, `${wer} would like you to revise it. The note is on the sheet.`)
             : L(`${wer} möchte, dass du die Woche überarbeitest.`, `${wer} would like you to revise this week.`);
@@ -393,7 +414,7 @@ function renderNow() {
         fokusMo = entwurf.montag;
         fokusR = null;
         const n = entwurf.voll.filter(Boolean).length;
-        titel = L(t(`Dein Entwurf für KW ${entwurf.kw} `, 'wartet'), t(`Your draft for week ${entwurf.kw} is `, 'waiting'));
+        titel = L(t(`Dein Entwurf für KW ${hfKwText(entwurf.kw, entwurf.montag)} `, 'wartet'), t(`Your draft for week ${hfKwText(entwurf.kw, entwurf.montag)} is `, 'waiting'));
         text = L('Der Assistent hat ihn geschrieben, im Heft steht er noch nicht. Übernimm ihn, dann ist die Woche gesichert.',
             'The assistant wrote it, but it is not in your report book yet. Add it to keep the week.');
         extra = `<div class="hf-tage" role="img" aria-label="${escapeHtml(L(`${n} von ${entwurf.voll.length} Tagen im Entwurf`, `${n} of ${entwurf.voll.length} days in the draft`))}">` +
@@ -441,7 +462,7 @@ function renderNow() {
         fokusR = null;
         titel = L(t(`KW ${gkw} `, 'fehlt', ' noch.'), t(`Week ${gkw} is still `, 'missing'));
         text = luecken.length === 1
-            ? L(`Diese Woche ist fertig. Nur KW ${gkw} (${hfZeitraumText(g)}) ist noch leer.`, `This week is done. Only week ${gkw} (${hfZeitraumText(g)}) is still empty.`)
+            ? L(`Diese Woche ist fertig. Nur KW ${gkw} (${hfZeitraumText(g)}${hfJahrZusatz(g)}) ist noch leer.`, `This week is done. Only week ${gkw} (${hfZeitraumText(g)}${hfJahrZusatz(g)}) is still empty.`)
             : L(`Diese Woche ist fertig. Insgesamt fehlen noch ${luecken.length} Wochen, das ist die älteste.`,
                 `This week is done. ${luecken.length} weeks are still missing in total, this is the oldest.`);
         // Nachtragen ist der Fall, fuer den der Assistent am meisten hilft ("weiss nicht
@@ -467,7 +488,7 @@ function renderNow() {
         (aktionen.match(/<button /g) || []).length === 2;
     box.innerHTML =
         `<div class="hf-now-kopf"><span class="hf-now-kw">${escapeHtml(L(`KW ${fokusKw}`, `CW ${fokusKw}`))}</span>` +
-        `<span>${escapeHtml(hfZeitraumText(fokusMo))}</span></div>` +
+        `<span>${escapeHtml(hfZeitraumText(fokusMo) + hfJahrZusatz(fokusMo))}</span></div>` +
         `<h2 class="hf-now-titel">${titel.replace(/(KW|[Ww]eek) (?=\d)/g, '$1&nbsp;')}</h2>` +
         `<p class="hf-now-text">${escapeHtml(text)}</p>` + extra +
         `<div class="hf-now-aktionen${yinYang ? ' hf-yy' : ''}">${aktionen}</div>` + nach;
@@ -576,6 +597,8 @@ function hfBlattInnen(fokusMo, r) {
                 .filter(z => z && !HF_TAGKOPF.test(z));
             txt = alle[i] || '';
         }
+        // Sonst stehen die Sternchen der Fettschrift als Text auf dem Blatt (**Drucker**).
+        if (txt && window.BHText) txt = BHText.klartext(txt);
         const status = /keine Tätigkeiten|no activities/i.test(txt);
         const leerText = !r && i === 0 ? L('Was war los?', 'What happened?') : '';
         const p = txt
@@ -683,7 +706,8 @@ function updateProgress() {
     const maxWeeks = zeitraumBekannt
         ? Math.max(1, Math.round((ende - beginn) / (7 * 86400000)))
         : 156;
-    const documentedWeeks = new Set(reports.map(r => `${r.year}-${r.week}`)).size;
+    // Nach Montag, nicht nach Ausbildungsjahr + KW: dort zaehlten KW 48/2025 und KW 48/2026 als eine.
+    const documentedWeeks = new Set(reports.map(r => r.dateFrom ? hfYMD(hfMontag(hfAusDatum(r.dateFrom))) : `${r.year}-${r.week}`)).size;
     const percent = Math.min(Math.round((documentedWeeks / maxWeeks) * 100), 100);
 
     animateCounter(document.getElementById('progressNum'), percent, ' %');
@@ -746,6 +770,33 @@ function reportCalendarYear(r) {
     return d && !isNaN(d) ? isoWeekYear(d) : null;
 }
 
+// Blaettern in „Dein Jahr“. Bis v10.4.2 zeigte die Karte fest das laufende Jahr: wer dort schon
+// Berichte hatte, kam an keine Woche aus dem Vorjahr (Anfrage eines Azubis 27.12.2026).
+let hfJahrGewaehlt = null;
+// Ab Ausbildungsbeginn; ohne ihn drei Jahre zurueck, so lang wie eine Ausbildung.
+function hfErstesJahr(years, nowYear) {
+    const { beginn } = bhAusbildungsZeitraum();
+    return Math.min(nowYear, ...years, beginn ? isoWeekYear(beginn) : nowYear - 3);
+}
+function hfJahrBlaettern(schritt) {
+    hfJahrGewaehlt = Number(document.getElementById('calendarYear').textContent) + schritt;
+    renderCalendarHeatmap();
+    // Am Rand wird der gedrueckte Knopf inaktiv und verloere den Fokus.
+    const nav = document.getElementById('calendarNav');
+    if (nav && document.activeElement === document.body) nav.querySelector('button:not(:disabled)')?.focus();
+}
+function hfJahrKnoepfe(year, erstes, letztes) {
+    const nav = document.getElementById('calendarNav');
+    if (!nav) return;
+    nav.hidden = erstes === letztes;
+    [...nav.querySelectorAll('button')].forEach((b, i) => {
+        const ziel = year + (i ? 1 : -1);
+        b.disabled = ziel < erstes || ziel > letztes;
+        b.setAttribute('aria-label', L(`Jahr ${ziel} zeigen`, `Show ${ziel}`));
+        b.title = b.disabled ? '' : String(ziel);
+    });
+}
+
 function renderCalendarHeatmap() {
     const grid = document.getElementById('calendarGrid');
     if (!grid) return;
@@ -755,8 +806,11 @@ function renderCalendarHeatmap() {
     // Standard ist das laufende Jahr. Liegt darin nichts, aber in einem früheren,
     // wird das jüngste Jahr mit Berichten gezeigt — die Überschrift nennt es.
     const years = [...new Set(reports.map(reportCalendarYear).filter(Boolean))];
-    const year = (years.includes(nowYear) || !years.length) ? nowYear : Math.max(...years);
+    const erstes = hfErstesJahr(years, nowYear), letztes = Math.max(nowYear, ...years);
+    const standard = (years.includes(nowYear) || !years.length) ? nowYear : Math.max(...years);
+    const year = hfJahrGewaehlt === null ? standard : Math.min(letztes, Math.max(erstes, hfJahrGewaehlt));
     document.getElementById('calendarYear').textContent = year;
+    hfJahrKnoepfe(year, erstes, letztes);
 
     // Je Woche der weiteste Stand; eine Freigabe zaehlt wie "unterschrieben".
     const weekMap = {};
@@ -844,7 +898,7 @@ function statusPriority(status) {
 // „KW 12" den Bericht aus dem Vorjahr, und ein neuer Bericht bekam die Daten
 // des laufenden Jahres, egal welches Jahr ueber der Uebersicht stand.
 function openWeek(week, year) {
-    const jahr = year || new Date().getFullYear();
+    const jahr = year || isoWeekYear(new Date());
     const filtered = reports.filter(r => r.week === week
         && (reportCalendarYear(r) === null || reportCalendarYear(r) === jahr));
     if (filtered.length > 0) {
@@ -910,7 +964,7 @@ function renderReports() {
     const reportCount = document.getElementById('reportCount');
 
     // Filters
-    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim().replace(/^(?:kw|cw|week|woche)\s*(?=\d)/, 'kw ');
     const yearFilter = document.getElementById('yearFilter').value;
     const statusFilter = document.getElementById('statusFilter').value;
     const sortOrder = document.getElementById('sortOrder')?.value || 'newest';
@@ -923,7 +977,7 @@ function renderReports() {
         }
         const matchesSearch = searchableText.includes(searchTerm) ||
             (r.department && r.department.toLowerCase().includes(searchTerm)) ||
-            `kw ${r.week}`.includes(searchTerm);
+            [`kw ${r.week}`, `kw ${r.week}/${reportCalendarYear(r)}`, `kw ${r.week} ${reportCalendarYear(r)}`].some(x => x.includes(searchTerm));
         const matchesYear = !yearFilter || r.year.toString() === yearFilter;
         const matchesStatus = !statusFilter || (statusFilter === 'offen' ? hfWartetAufUnterschrift(r) : r.status === statusFilter);
         return matchesSearch && matchesYear && matchesStatus;

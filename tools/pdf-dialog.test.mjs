@@ -44,6 +44,7 @@ var ladePdfjs = () => Promise.reject(new Error('pdf.js fehlt'));
         return d;
     } };
 })();`);
+lauf([funktion('bh-uebersicht.js', 'hfAusDatum'), funktion('bh-uebersicht.js', 'reportCalendarYear'), funktion('bh-bericht.js', 'isoWeekYear')].join('\n'));
 for (const d of ['bh-text.js', 'ihk-formulare.js', 'bh-pdf-modal.js', 'bh-pdf-export.js']) lauf(lies('Assets/js/berichtsheft/' + d), d);
 
 const zahl = (t, muster) => t.split(muster).length - 1;
@@ -64,7 +65,7 @@ ok(pdf && pdf.name === 'Ausbildungsnachweis_3_Wochen.pdf', 'der Dateiname nennt 
 pdf = await exportiere(`openPDFModal(null); executePDFExport()`);
 ok(pdf && ['a', 'c', 'd'].every(x => pdf.inhalt.includes('Taetigkeit ' + x)) && !pdf.inhalt.includes('Taetigkeit b'), 'ohne Auswahl: alle fertigen, kein Entwurf');
 pdf = await exportiere(`openPDFModal('b'); executePDFExport()`);
-ok(pdf && pdf.seiten === 1 && pdf.inhalt.includes('Taetigkeit b') && pdf.name === 'Ausbildungsnachweis_KW46_2.pdf', 'eine Woche: eine Seite, eigener Name');
+ok(pdf && pdf.seiten === 1 && pdf.inhalt.includes('Taetigkeit b') && pdf.name === 'Ausbildungsnachweis_KW46_2026.pdf', 'eine Woche: eine Seite, eigener Name');
 pdf = await exportiere(`openPDFModal(null); pdfBlaettern(1); executePDFExportWoche()`);
 ok(pdf && pdf.inhalt.includes('Taetigkeit c') && !pdf.inhalt.includes('Taetigkeit a'), '„Nur KW x“ speichert die Woche, die gerade zu sehen ist');
 lauf(`reports = []; openPDFModal(null)`);

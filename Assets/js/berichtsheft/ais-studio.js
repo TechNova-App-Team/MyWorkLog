@@ -72,6 +72,7 @@ const state = {
     useTracking: false,         // ✦ Tracking-Pipe: Projekt/Notizen aus der Zeiterfassung nutzen
     trackingOff: new Set(),     // ✦ abgewählte Tracking-Fundstücke (Key: "dayIdx|kind|text")
     trackingWeek: null,         // ✦ zuletzt geladene Tracking-Woche (Cache für Render + Prompt)
+    kwJahr: null,               // Jahr zur KW im Feld, null = laufendes (setzt nur konfigSetzen)
     dayStatus: {},              // ✦ {0: 'krank'|'urlaub'|'feiertag'} pro Wochentag-Index
     sundayReminder: false,      // ✦ Sonntag 18 Uhr Push-Reminder
 };
@@ -1073,6 +1074,9 @@ function _doFillForm(week, nachher) {
     const yearSelect = document.getElementById('reportYear');
     if (yearSelect && week.yearNum) yearSelect.value = week.yearNum;
 
+    // Zuerst das Datum: der change-Handler der KW nimmt das Jahr aus „Datum von" (bhFormularJahr).
+    const vonInput = document.getElementById('reportDateFrom');
+    if (vonInput && week.montag) vonInput.value = week.montag;
     const weekInput = document.getElementById('reportWeek');
     if (weekInput && week.calendarWeek) {
         weekInput.value = week.calendarWeek;
@@ -1080,6 +1084,9 @@ function _doFillForm(week, nachher) {
         // Re-render daily fields with correct dates after week change
         if (typeof renderDailyFields === 'function') renderDailyFields();
     }
+    // yearNum ist das Lehrjahr von HEUTE, die Woche kann aus dem Vorjahr sein.
+    if (yearSelect && week.yearNum && vonInput && typeof bhAusbildungsjahrGeschaetzt === 'function')
+        yearSelect.value = String(bhAusbildungsjahrGeschaetzt(vonInput.value, week.yearNum) || week.yearNum);
 
     const deptInput = document.getElementById('reportDepartment');
     if (deptInput && week.department) deptInput.value = week.department;
@@ -1705,12 +1712,15 @@ function _saveTrackingOff() {
     } catch (e) { }
 }
 
+// ISO-Wochenjahr, nicht getFullYear(): der 1.1.2027 liegt in KW 53/2026.
+function _kwJahr() { return state.kwJahr || isoWeekYear(new Date()); }
+
 // Lädt die Woche neu und rendert. reason='kw' → Auswahl zurücksetzen (andere Woche, andere Daten).
 function _refreshTracking(reason) {
-    const kw = _currentTrackingKw();
+    const kw = _currentTrackingKw(), jahr = _kwJahr();
     const prev = state.trackingWeek;
-    if (reason === 'kw' && prev && prev.kw !== kw) state.trackingOff.clear();
-    state.trackingWeek = _loadTrackingForWeek(kw, new Date().getFullYear());
+    if (reason === 'kw' && prev && (prev.kw !== kw || prev.year !== jahr)) state.trackingOff.clear();
+    state.trackingWeek = _loadTrackingForWeek(kw, jahr);
     _renderTrackingCard();
 }
 
@@ -1849,8 +1859,10 @@ function toggleAllTracking() {
     _renderTrackingCard();
 }
 
-// KW-Feld geändert → andere Woche, andere Daten.
-function onWeekChange() {
+// KW-Feld geändert → andere Woche, andere Daten. Von Hand getippt gilt das laufende Jahr.
+function onWeekChange() { _wocheNeu(null); }
+function _wocheNeu(jahr) {
+    state.kwJahr = jahr;
     _refreshTracking('kw');
     if (state.useTracking) _applyTrackingPrefill();
 }
@@ -1986,7 +1998,7 @@ function _scheduleSundayCheck() {
         try { lastKW = localStorage.getItem(STORAGE_KEYS.lastReminderKW); } catch (e) { }
         if (lastKW === String(currentKW)) return;
         // Wurde diese KW schon generiert? → kein Reminder
-        const generated = state.generationHistory.some(w => w.calendarWeek === currentKW);
+        const generated = state.generationHistory.some(w => w.calendarWeek === currentKW && now - (w.timestamp || 0) < 8 * 864e5);
         if (generated) return;
         // Notification feuern
         try {
@@ -3049,6 +3061,7 @@ function konfig() {
         schultage: [...state.schoolDayIndices],
         tagStatus: { ...state.dayStatus },
         kw: parseInt(document.getElementById('aisCalendarWeek')?.value) || getCalendarWeek(),
+        kwJahr: _kwJahr(),
         cloud: !!state.useCloud,
         bereit: !!state.selectedProfession,
     };
@@ -3134,9 +3147,10 @@ function konfigSetzen(k) {
         if (st) geaendert.push('tagStatus');
     }
     const kw = parseInt(k.kw);
-    if (kw >= 1 && kw <= 53 && kw !== vorher.kw) {
+    const kwJahr = parseInt(k.kwJahr) || isoWeekYear(new Date());
+    if (kw >= 1 && kw <= 53 && (kw !== vorher.kw || kwJahr !== vorher.kwJahr)) {
         const el = document.getElementById('aisCalendarWeek');
-        if (el) { el.value = kw; onWeekChange(); geaendert.push('kw'); }
+        if (el) { el.value = kw; _wocheNeu(kwJahr); geaendert.push('kw'); }
     }
     if (geaendert.length) _updateProfileSummary();
     return geaendert;

@@ -72,10 +72,6 @@ function bhFormularJahr() {
 }
 
 // Ausbildungsjahr aus dem Ausbildungsbeginn (Stichtag Donnerstag der Woche).
-// Ohne bekannten Beginn beim Anlegen das Jahr des juengsten Berichts — ein Azubi
-// im 3. Lehrjahr soll nicht bei jedem Bericht von „1." umstellen muessen.
-// nurMitBeginn: beim Wechsel der Woche nichts raten, sonst ueberschriebe der
-// Rueckfall eine Auswahl, die der Nutzer gerade von Hand getroffen hat.
 function bhAusbildungsjahrFuer(dateFromStr) {
     const { beginn } = bhAusbildungsZeitraum();
     const from = bhParseDatum(dateFromStr);
@@ -84,15 +80,45 @@ function bhAusbildungsjahrFuer(dateFromStr) {
     return ihkCalculateAusbildungsjahr(donnerstag, beginn);
 }
 
-function bhAusbildungsjahrVorbelegen(dateFromStr, nurMitBeginn) {
+// Beginn nicht eingetragen: der Monatserste, zu dem die Ausbildungsjahre der vorhandenen Berichte am besten
+// passen. August und September gehen vor (0.4 je Bericht), dort beginnt fast jede Ausbildung.
+// heuteJahr: das Lehrjahr aus dem Assistenten. Es gilt fuer heute und wiegt mehr als alle Berichte.
+function bhBeginnGeschaetzt(heuteJahr) {
+    const punkte = reports.map(r => [bhParseDatum(r.dateFrom), r.year, 1]).filter(p => p[0] && p[1] >= 1 && p[1] <= 4);
+    const n = punkte.length;
+    if (heuteJahr >= 1 && heuteJahr <= 4) punkte.push([new Date(), Number(heuteJahr), n + 1]);
+    if (!punkte.length) return null;
+    const monate = punkte.map(p => p[0].getFullYear() * 12 + p[0].getMonth());
+    let beginn = null, beste = Infinity;
+    for (let m = Math.max(...monate); m >= Math.min(...monate) - 48; m--) {
+        const start = new Date(Math.floor(m / 12), m % 12, 1);
+        let wert = m % 12 === 8 || m % 12 === 7 ? 0 : 0.4 * (n || 1);
+        for (const [tag, jahr, gewicht] of punkte) {
+            const donnerstag = new Date(tag.getFullYear(), tag.getMonth(), tag.getDate() + 3);
+            if (donnerstag < start || ihkCalculateAusbildungsjahr(donnerstag, start) !== jahr) wert += gewicht;
+        }
+        if (wert < beste) { beste = wert; beginn = start; }
+    }
+    return beginn;
+}
+// Bis 27.12.2026 bekam jede neue Woche ohne eingetragenen Beginn das Jahr des JUENGSTEN Berichts. Wer
+// KW 48/2025 nachtrug, hatte „2. Ausbildungsjahr" auf einem Nachweis aus dem ersten.
+function bhAusbildungsjahrGeschaetzt(dateFromStr, heuteJahr) {
+    const fest = bhAusbildungsjahrFuer(dateFromStr);
+    if (fest) return fest;
+    const from = bhParseDatum(dateFromStr), beginn = from && bhBeginnGeschaetzt(heuteJahr);
+    return beginn ? ihkCalculateAusbildungsjahr(new Date(from.getFullYear(), from.getMonth(), from.getDate() + 3), beginn) : null;
+}
+
+// beimWechsel: die Woche im offenen Formular aendert sich. Eine Auswahl von Hand bleibt dann stehen,
+// ueber sie geht nur der eingetragene Beginn.
+let bhJahrSelbst = false;
+document.addEventListener('change', (e) => { if (e.target && e.target.id === 'reportYear') bhJahrSelbst = true; });
+function bhAusbildungsjahrVorbelegen(dateFromStr, beimWechsel) {
     const sel = document.getElementById('reportYear');
     if (!sel) return;
-    const jahr = bhAusbildungsjahrFuer(dateFromStr);
-    if (jahr) { sel.value = String(jahr); return; }
-    if (nurMitBeginn) return;
-    const juengster = reports.slice()
-        .sort((a, b) => String(b.dateFrom || '').localeCompare(String(a.dateFrom || '')))[0];
-    if (juengster && juengster.year >= 1 && juengster.year <= 4) sel.value = String(juengster.year);
+    const jahr = beimWechsel && bhJahrSelbst ? bhAusbildungsjahrFuer(dateFromStr) : bhAusbildungsjahrGeschaetzt(dateFromStr);
+    if (jahr) sel.value = String(jahr);
 }
 
 function getWeekDates(weekNum, year) {
@@ -170,6 +196,7 @@ document.addEventListener('input', (e) => {
 function openNewReportModal() {
     editingId = null;
     bhStatusSelbst = false;
+    bhJahrSelbst = false;
     bhFormularOffen = true;
     bhMess('formular_offen');
     document.getElementById('modalTitle').textContent = L('Neuen Bericht erstellen', 'Create new report');
@@ -445,6 +472,7 @@ async function editReport(id) {
     editingId = id;
     // Bearbeiten: der gespeicherte Status gilt als gewaehlt — nichts automatisch umstellen
     bhStatusSelbst = true;
+    bhJahrSelbst = true;
     document.getElementById('modalTitle').textContent = L('Bericht bearbeiten', 'Edit report');
     document.getElementById('reportYear').value = report.year;
     document.getElementById('reportWeek').value = report.week;
@@ -695,7 +723,7 @@ function duplicateReport(id) {
         week,
         dateFrom: monday,
         dateTo: friday,
-        year: bhAusbildungsjahrFuer(monday) || original.year,
+        year: bhAusbildungsjahrGeschaetzt(monday) || original.year,
         status: 'incomplete',
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
@@ -902,11 +930,7 @@ function restoreReport(id) {
     // Nicht doppelt einfuegen
     if (!reports.some(r => String(r.id) === String(item.report.id))) {
         reports.push(item.report);
-        reports.sort((a, b) => {
-            const yA = Number(a.year || a.jahr || 1), yB = Number(b.year || b.jahr || 1);
-            if (yA !== yB) return yB - yA;
-            return Number(b.week || b.kw || 0) - Number(a.week || a.kw || 0);
-        });
+        reports.sort(bhNeuesteZuerst);
     }
 
     if (!saveToStorage(trash)) return;
@@ -935,11 +959,7 @@ function restoreReports(ids) {
         }
     }
 
-    reports.sort((a, b) => {
-        const yA = Number(a.year || a.jahr || 1), yB = Number(b.year || b.jahr || 1);
-        if (yA !== yB) return yB - yA;
-        return Number(b.week || b.kw || 0) - Number(a.week || a.kw || 0);
-    });
+    reports.sort(bhNeuesteZuerst);
 
     if (!saveToStorage(remaining)) return;
     updateUI();

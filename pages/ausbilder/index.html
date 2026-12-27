@@ -1101,7 +1101,7 @@
     <!-- Heft-Stilschicht (Papier, Kuli, Rotstift, Stempel). Muss NACH dem Inline-Style
          stehen: sie ueberschreibt dessen Tokens und Bauteile bei gleicher Spezifitaet. -->
     <link rel="stylesheet" href="/Assets/css/ausbilder-heft.css?v=8f6a84856e">
-    <link rel="stylesheet" href="/Assets/css/ausbilder-pult.css?v=afee13307f">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-pult.css?v=24690aa1ac">
     <link rel="stylesheet" href="/Assets/css/ausbilder-verwaltung.css?v=1f5617bdd5">
     <link rel="stylesheet" href="/Assets/css/ausbilder-einstieg.css?v=3804ad08ce">
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
@@ -2536,6 +2536,12 @@
             return { kw: 1 + Math.round(((d - eins) / 864e5 - 3) / 7), jahr: d.getFullYear() };
         }
 
+        // Nachgetragenes aus dem Vorjahr: KW 48 stuende sonst zweimal gleich in der Liste.
+        function kwText(b) {
+            var j = b.datum_von ? kwVon(b.datum_von).jahr : null;
+            return b.kw + (j && j !== kwVon(isoDatum(montagVon(isoDatum(new Date())))).jahr ? '/' + j : '');
+        }
+
         // Gemeinsame Wochenachse ueber alle Azubis. Getrennte Achsen je Azubi
         // (bis v10.2.5) machten die Reihen unvergleichbar: dieselbe Stelle lag
         // bei jedem in einer anderen Woche. `deckel` begrenzt die Wochenzahl
@@ -3347,11 +3353,11 @@
             return '<div class="abq-row' + (an ? ' is-aktiv' : '') + (auswahl[b.id] ? ' is-sel' : '') + '" data-bid="' + bid + '">' +
                 (sammelFaehig(b)
                     ? '<label class="abq-check"><input type="checkbox" data-sel="' + bid + '"' + (auswahl[b.id] ? ' checked' : '') +
-                      ' aria-label="' + esc(abL('KW ' + b.kw + ' von ' + name + ' auswählen', 'Select week ' + b.kw + ' of ' + name)) + '"></label>'
+                      ' aria-label="' + esc(abL('KW ' + kwText(b) + ' von ' + name + ' auswählen', 'Select week ' + kwText(b) + ' of ' + name)) + '"></label>'
                     : '<span class="abq-check" aria-hidden="true"></span>') +
                 '<button type="button" class="abq-open" data-open="' + bid + '"' + (an ? ' aria-current="true"' : '') +
-                ' aria-label="' + esc(name + ', ' + abL('KW ', 'week ') + b.kw + ', ' + stL[1]) + '">' +
-                '<span class="abq-t">' + abL('KW ', 'Week ') + b.kw + '</span>' +
+                ' aria-label="' + esc(name + ', ' + abL('KW ', 'week ') + kwText(b) + ', ' + stL[1]) + '">' +
+                '<span class="abq-t">' + abL('KW ', 'Week ') + kwText(b).replace(/\/(\d+)$/, '<small>$1</small>') + '</span>' +
                 '<span class="abq-s">' + esc(kurzSpanne(b.datum_von, b.datum_bis)) + '</span>' +
                 // Nur schmal zu sehen: dort ist jede Zeile ein Blatt, das man antippt.
                 '<span class="abq-auszug" aria-hidden="true">' + esc(auszugVon(b)) + '</span>' +
