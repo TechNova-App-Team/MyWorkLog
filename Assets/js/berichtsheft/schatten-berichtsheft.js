@@ -534,7 +534,15 @@ const AUTO_LOCK_MS = 10 * 60 * 1000; // 10 minutes inactivity
 // ═════════════════════════════════════════
 
 function strToU8(str) { return new TextEncoder().encode(str); }
-function u8ToB64(arr) { return btoa(String.fromCharCode.apply(null, arr)); }
+// 🔴 In 32k-Bloecken: apply() legt jedes Byte als eigenes Argument auf den Stapel.
+// Am Stueck war bei rund 125.000 Byte Schluss („Maximum call stack size exceeded“) —
+// am 27.12.2026 ging ein Tresor mit 123 KB Eintraegen deshalb nicht mehr auf, und
+// jedes Speichern waere genauso gescheitert.
+function u8ToB64(arr) {
+    let bin = '';
+    for (let i = 0; i < arr.length; i += 0x8000) bin += String.fromCharCode.apply(null, arr.subarray(i, i + 0x8000));
+    return btoa(bin);
+}
 function b64ToU8(b64) {
     const bs = atob(b64);
     const arr = new Uint8Array(bs.length);
@@ -805,6 +813,13 @@ async function createVault(password) {
     await vsRequestPersist();
 }
 
+// Nur DIESER Fehler darf „Tresor zurücksetzen“ anbieten (handleUnlock).
+function wrongPasswordError() {
+    const e = new Error(L('Falsches Passwort', 'Wrong password'));
+    e.wrongPassword = true;
+    return e;
+}
+
 async function unlockVault(password) {
     if (!vaultMeta) throw new Error(L('Kein Tresor gefunden', 'No vault found'));
 
@@ -816,7 +831,7 @@ async function unlockVault(password) {
         try {
             masterRaw = await unwrapMasterKey(vaultMeta.wrappedKey, kek);
         } catch (e) {
-            throw new Error(L('Falsches Passwort', 'Wrong password'));
+            throw wrongPasswordError();
         }
         derivedKey = await importMasterKey(masterRaw);
         masterRaw.fill(0);
@@ -846,7 +861,7 @@ async function unlockVault(password) {
         try {
             entries = JSON.parse(await decrypt(vaultMeta.entries, kek));
         } catch (e) {
-            throw new Error(L('Falsches Passwort', 'Wrong password'));
+            throw wrongPasswordError();
         }
         await migrateLegacyVault(kek);
     }
@@ -858,8 +873,22 @@ async function unlockVault(password) {
         vaultMeta.caseId = generateCaseId();
         await vsPutMeta(vaultMeta);
     }
-    if (pendingCloudVault) await mergeCloudVault(password);
-    await scrubLegacySecrets();
+    // Ab hier ist der lokale Tresor offen und lesbar. Abgleich und Aufraeumen sind
+    // Nebenarbeiten: scheitern sie, bleibt der Tresor trotzdem benutzbar.
+    if (pendingCloudVault) {
+        try {
+            await mergeCloudVault(password);
+        } catch (e) {
+            console.error('[Tresor] Cloud-Abgleich gescheitert:', e);
+            showToast(L('Der neuere Stand aus der Cloud konnte nicht übernommen werden. Er bleibt dort unverändert liegen, du siehst den Stand dieses Geräts.',
+                        'The newer cloud state could not be adopted. It stays there unchanged; you see the state of this device.'), 'warning');
+        }
+    }
+    try {
+        await scrubLegacySecrets();
+    } catch (e) {
+        console.warn('[Tresor] Altlasten nicht entfernt, naechstes Mal erneut:', e && e.name);
+    }
     await vsRequestPersist();
 }
 
@@ -919,9 +948,16 @@ async function scrubLegacySecrets() {
 // herstellbar. Vereinigt wird ueber die Eintrags-ID; kollidiert dieselbe ID,
 // gewinnt der neuere `updatedAt` und die unterlegene Fassung wandert in
 // dessen Aenderungsverlauf, statt verloren zu gehen.
+//
+// 🔴 `pendingCloudVault` wird erst geleert, wenn der Abgleich DURCH ist. Bis
+// v10.3.0 stand das in der ersten Zeile: scheiterte der Abgleich, war der neuere
+// Cloud-Stand beim zweiten Klick auf „Entsperren“ vergessen, der Tresor ging mit dem
+// alten Stand auf, und das naechste Speichern haette die Cloud damit ueberschrieben.
+// Solange die Variable steht, laedt syncCloudMirror() nichts hoch und
+// stampVault() laesst den Zeitstempel stehen — sonst hielte sich dieses Geraet
+// nach dem Neuladen fuer neuer und der Schutz waere weg.
 async function mergeCloudVault(password) {
     const cloud = pendingCloudVault;
-    pendingCloudVault = null;
     if (!cloud) return;
 
     // Anderer Passwort-Stamm: dann gehoert die Kopie zu einem anderen Tresor
@@ -930,8 +966,8 @@ async function mergeCloudVault(password) {
     // Geprueft wird durch Auspacken, nicht mehr per Hash-Vergleich (siehe
     // passwordOpensVault) — der Hash war die Luecke.
     if (!(await passwordOpensVault(password, cloud))) {
-        showToast(L('In der Cloud liegt ein Tresor mit anderem Passwort — dein lokaler Stand bleibt unverändert',
-                    'The cloud holds a vault with a different password — your local state is unchanged'), 'warning');
+        showToast(L('In der Cloud liegt ein neuerer Tresor mit anderem Passwort. Beide Stände bleiben unverändert, dieses Gerät lädt nichts hoch.',
+                    'The cloud holds a newer vault with a different password. Both states stay unchanged; this device uploads nothing.'), 'warning');
         return;
     }
 
@@ -964,8 +1000,8 @@ async function mergeCloudVault(password) {
             } catch (e) { /* ohne eigene Kategorien weitermachen */ }
         }
     } catch (e) {
-        showToast(L('Cloud-Stand konnte nicht gelesen werden — dein lokaler Stand bleibt unverändert',
-                    'Could not read the cloud state — your local state is unchanged'), 'warning');
+        showToast(L('Der Cloud-Stand konnte nicht gelesen werden. Beide Stände bleiben unverändert, dieses Gerät lädt nichts hoch.',
+                    'The cloud state could not be read. Both states stay unchanged; this device uploads nothing.'), 'warning');
         return;
     }
     if (!Array.isArray(cloudEntries)) return;
@@ -973,6 +1009,8 @@ async function mergeCloudVault(password) {
     // Kategorien vereinigen statt ersetzen — dieselbe Regel wie bei den
     // Eintraegen. Bei gleicher ID gewinnt der lokale Name; ihn von der
     // Gegenseite umbenennen zu lassen waere fuer den Nutzer nicht erklaerbar.
+    const beforeEntries = entries;
+    const beforeCategories = customCategories.slice();
     if (cloudCategories.length) {
         const known = new Set(customCategories.map(c => c.id));
         cloudCategories.forEach(c => { if (!known.has(c.id)) customCategories.push(c); });
@@ -1003,11 +1041,25 @@ async function mergeCloudVault(password) {
         aktualisiert++;
     }
 
-    if (!neu && !aktualisiert) return;
+    // cloudHeld: hier wurde gespeichert, waehrend der Abgleich offen war — das
+    // muss jetzt hoch, auch wenn von drueben nichts Neues kam.
+    const nachholen = vaultMeta.cloudHeld === true;
+    if (!neu && !aktualisiert && !nachholen) { pendingCloudVault = null; return; }
 
     entries = Array.from(byId.values());
-    await saveVault();
+    pendingCloudVault = null;
+    delete vaultMeta.cloudHeld;
+    try {
+        await saveVault();
+    } catch (e) {
+        pendingCloudVault = cloud;
+        if (nachholen) vaultMeta.cloudHeld = true;
+        entries = beforeEntries;
+        customCategories = beforeCategories;
+        throw e;
+    }
     await refreshFileMetaCache();
+    if (!neu && !aktualisiert) return;
 
     const teile = [];
     if (neu) teile.push(neu + L(neu === 1 ? ' neuer Eintrag' : ' neue Einträge', neu === 1 ? ' new entry' : ' new entries'));
@@ -1116,7 +1168,7 @@ async function setTimeBasis(basis) {
     if (!isTimeBasis(basis) || !vaultMeta) return;
     if (getTimeBasis() === basis) { syncTimeBasisControls(); return; }
     vaultMeta.timeBasis = basis;
-    vaultMeta.updatedAt = new Date().toISOString();
+    stampVault();
     await vsPutMeta(vaultMeta);
     syncCloudMirror();
     syncTimeBasisControls();
@@ -1195,6 +1247,14 @@ async function journalRecord(action, entry) {
     }
 }
 
+// Zeitstempel entscheidet beim naechsten Start, welche Seite neuer ist (Geraet
+// oder Cloud-Kopie). Steht noch ein Abgleich aus, bleibt er stehen, damit der
+// neuere Cloud-Stand beim naechsten Start wieder als neuer erkannt wird.
+function stampVault() {
+    if (pendingCloudVault) vaultMeta.cloudHeld = true;
+    else vaultMeta.updatedAt = new Date().toISOString();
+}
+
 async function saveVault() {
     if (!derivedKey || !vaultMeta) return;
     // Kein automatisches Kuerzen bei vollem Speicher (anders als das
@@ -1204,9 +1264,7 @@ async function saveVault() {
     await vsPutEntries(await encrypt(JSON.stringify(entries), derivedKey));
     await saveCustomCategories();
     await saveJournal();
-    // Zeitstempel entscheidet beim naechsten Start, welche Seite neuer ist
-    // (Geraet oder Cloud-Kopie) — ohne ihn kann der Abgleich nur raten.
-    vaultMeta.updatedAt = new Date().toISOString();
+    stampVault();
     await vsPutMeta(vaultMeta);
     syncCloudMirror();
     // Lesekopie fuer den KI-Assistenten nachziehen, falls Lesen erlaubt ist.
@@ -1224,7 +1282,8 @@ async function saveVault() {
 // Speicherns: IndexedDB ist ab jetzt die Wahrheit.
 function syncCloudMirror() {
     try {
-        if (!vaultMeta) return;
+        // Ein neuerer, noch nicht uebernommener Cloud-Stand wird nie ueberschrieben.
+        if (!vaultMeta || pendingCloudVault) return;
         const mirror = {
             v: vaultMeta.v, caseId: vaultMeta.caseId, salt: vaultMeta.salt,
             wrappedKey: vaultMeta.wrappedKey,
@@ -1783,11 +1842,17 @@ async function handleUnlock() {
         document.getElementById('pwInput').value = '';
         enterApp();
     } catch (e) {
-        errEl.textContent = e.message;
         btn.disabled = false; btnText.textContent = L('Entsperren', 'Unlock');
-        // Erst nach einem tatsaechlich falschen Passwort zeigen — sonst waere
-        // es eine Einladung, den eigenen Tresor grundlos zu loeschen.
-        document.getElementById('forgotPasswordLink').style.display = 'block';
+        // „Tresor zurücksetzen“ nur nach einem tatsaechlich falschen Passwort zeigen.
+        // Bis v10.3.0 stand der Link auch unter einem technischen Fehler — eine
+        // Einladung, einen heilen Tresor zu loeschen.
+        const falsch = !!(e && e.wrongPassword);
+        document.getElementById('forgotPasswordLink').style.display = falsch ? 'block' : 'none';
+        if (falsch) { errEl.textContent = e.message; return; }
+        console.error('[Tresor] Entsperren gescheitert:', e);
+        errEl.textContent = L('Der Tresor ließ sich nicht öffnen. Am Passwort liegt es nicht, und es wurde nichts gelöscht. Lade die Seite neu und versuch es noch einmal.',
+                              'The vault could not be opened. Your password is not the problem, and nothing was deleted. Reload the page and try again.')
+            + ' (' + ((e && e.name) || 'Error') + ')';
     }
 }
 
@@ -1825,6 +1890,7 @@ async function confirmResetVault() {
     if (window.vcKi) { try { await window.vcKi.freigabeLoeschen(); } catch (e) { /* abgemeldet: der Cron-Job loescht sie nach Fristende */ } }
     vaultMeta = null;
     legacyVault = null;
+    pendingCloudVault = null;
     entries = [];
     customCategories = [];
     derivedKey = null;
@@ -3216,10 +3282,20 @@ function confirmDelete(id) {
         // raus und es gaebe nichts mehr, worauf sich das Protokoll bezieht.
         // Ein geloeschter Eintrag bleibt so in der Kette nachweisbar — dass
         // etwas da war, laesst sich nicht mehr wegwischen.
+        const beforeEntries = entries;
+        const beforeJournal = vaultJournal.slice();
         await journalRecord('delete', { id: id });
         entries = entries.filter(e => e.id !== id);
+        try {
+            await saveVault();
+        } catch (e) {
+            entries = beforeEntries;
+            vaultJournal = beforeJournal;
+            closeModal('deleteModal');
+            showToast(L('Löschen fehlgeschlagen, der Eintrag ist noch da', 'Deleting failed, the entry is still there'), 'error');
+            return;
+        }
         if (typeof exportSelection !== 'undefined') exportSelection.delete(id);
-        await saveVault();
         await cleanupUnusedFiles();   // Anhaenge des Eintrags mit entfernen
         closeModal('deleteModal');
         renderEntries();
