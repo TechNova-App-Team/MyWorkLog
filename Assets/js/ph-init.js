@@ -36,7 +36,8 @@ window.mwlPassWerben = function () {
         var g = JSON.parse(localStorage.getItem('mwl_pass') || 'null');
         if (g && g.token && g.bis > Date.now() && !g.bonus) return false;
     } catch (e) {}
-    var app = document.referrer.indexOf('android-app://') === 0 || /[?&]utm_source=android(&|$)/.test(location.search);
+    // Mit Paketnamen: auch die Google-Such-App meldet sich als android-app://…
+    var app = document.referrer.indexOf('android-app://de.myworklog.app') === 0 || /[?&]utm_source=android(&|$)/.test(location.search);
     try {
         if (app) localStorage.setItem('mwl_twa', '1');
         else if (localStorage.getItem('mwl_twa') && matchMedia('(display-mode: standalone)').matches) app = true;

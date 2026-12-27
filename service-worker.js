@@ -36,6 +36,25 @@ const CACHE_NAME  = `tt-cache-${SW_VERSION}`;
 // kommt eine neue Fassung, fliegt die alte. Die Ziffer am Ende ist der
 // Notschalter: hochzaehlen wirft den ganzen Bestand einmal weg.
 const ASSET_CACHE = 'tt-assets-1';
+// Womit die installierte App startet, geschrieben von seitenwechsel.js. Ueberlebt jedes Update.
+const START_CACHE = 'mwl-app-start';
+const BLEIBT = [CACHE_NAME, ASSET_CACHE, START_CACHE];
+
+// Nur der App-Start traegt utm_source=pwa|android auf "/"; alles andere bleibt unberuehrt.
+// Dieselbe Zuordnung wie im Kopf von index.template.html (Rueckfall ohne Worker).
+async function startSeite() {
+  const wahl = await (await caches.open(START_CACHE)).match('/app-start');
+  const ziel = wahl && { 'berichtsheft': '/berichtsheft/', 'en/berichtsheft': '/en/berichtsheft/', 'en/zeiterfassung': '/en/' }[await wahl.text()];
+  return typeof ziel === 'string' ? ziel : null;
+}
+async function appStartZiel(request) {
+  const u = new URL(request.url);
+  if (u.pathname !== '/' || !/^(pwa|android)$/.test(u.searchParams.get('utm_source') || '')) return null;
+  // Neu laden ist kein App-Start: wer auf der Zeiterfassung gerade das Heft gewaehlt hat, bleibt dort.
+  if (request.isReloadNavigation) return null;
+  const ziel = await startSeite();
+  return ziel ? u.origin + ziel + u.search : null;
+}
 const OFFLINE_URL = './offline/';
 const DEBUG       = true;
 
@@ -229,6 +248,11 @@ self.addEventListener('install', event => {
       .then(cache => Promise.all([OFFLINE_URL, './'].map(u =>
         cache.add(new Request(u, { cache: 'reload' })).catch(() => {}))))
       .then(() => huelleVorladen())
+      // activate wirft den alten Seiten-Cache weg. Ohne die gewaehlte Startseite im neuen
+      // stuende die App nach einem Update ohne Netz auf der Offline-Seite.
+      .then(() => startSeite())
+      .then(ziel => ziel && seiteVorladen(ziel))
+      .catch(() => {})
   );
 });
 
@@ -242,8 +266,8 @@ self.addEventListener('install', event => {
 // Hashes noch nie angefragt wurden. Deshalb hier alles holen, was die Huelle
 // referenziert. Nur put, kein legeAssetAb: die alte Fassung gehoert noch der
 // offenen Seite des alten Workers — aufgeraeumt wird in activate.
-async function huelleRefs(cache) {
-  const huelle = await cache.match('./');
+async function huelleRefs(cache, seite = './') {
+  const huelle = await cache.match(seite);
   if (!huelle) return [];
   const html = await huelle.clone().text();
   const basis = new URL('./', self.location.href);
@@ -277,6 +301,26 @@ async function huelleVorladen() {
   } catch (e) { log('Vorladen fehlgeschlagen', e); }
 }
 
+// Wer die App mit dem Berichtsheft startet, oeffnet "/" vielleicht nie: der Worker kennt die Seite dann
+// erst nach dem zweiten Start, und die App stuende ohne Netz mit der Offline-Seite da. Deshalb legt
+// bh-app.js sie nach der ersten Anmeldung hiermit samt Stylesheets und Skripten ab.
+async function seiteVorladen(url) {
+  const u = new URL(url, self.location.href);
+  if (u.origin !== self.location.origin) return;
+  const cache = await caches.open(CACHE_NAME), schluessel = seitenSchluessel(u.href);
+  const seite = await fetch(new Request(schluessel, { cache: 'reload' }));
+  if (seite.status !== 200) return;
+  await cache.put(schluessel, seite);
+  const assets = await caches.open(ASSET_CACHE);
+  await Promise.all((await huelleRefs(cache, schluessel)).map(async ref => {
+    if (await assets.match(ref)) return;
+    try {
+      const res = await fetch(ref, { credentials: 'same-origin' });
+      if (res.status === 200) await assets.put(ref, res);
+    } catch (e) { /* holt der fetch-Zweig spaeter */ }
+  }));
+}
+
 // Gegenstueck zu huelleVorladen: je Pfad bleibt die Fassung, die die aktuelle
 // Huelle referenziert. Pfade ohne Referenz (Nachlade-Ansichten) raeumt
 // legeAssetAb beim naechsten Abruf.
@@ -300,7 +344,7 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(keys => Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME && key !== ASSET_CACHE)
+          .filter(key => !BLEIBT.includes(key))
           .map(key => { log('Delete old cache:', key); return caches.delete(key); })
       ))
       .then(async () => {
@@ -349,6 +393,11 @@ self.addEventListener('fetch', event => {
   // Ohne Preload (Browser kann es nicht, erster Start vor activate): wie bisher.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
+      const start = await appStartZiel(request).catch(() => null);
+      if (start) {
+        Promise.resolve(event.preloadResponse).catch(() => {});   // unbenutzt, aber nicht unbehandelt
+        return Response.redirect(start, 302);
+      }
       try {
         const response = (await event.preloadResponse)
           || await fetch(new Request(request, { cache: 'reload' }));
@@ -535,9 +584,12 @@ self.addEventListener('message', event => {
       // keinem Release-Wechsel hinterherhinken.
       caches.keys()
         .then(keys => Promise.all(
-          keys.filter(k => k !== CACHE_NAME && k !== ASSET_CACHE).map(k => caches.delete(k))
+          keys.filter(k => !BLEIBT.includes(k)).map(k => caches.delete(k))
         ))
         .then(() => self.skipWaiting());
+      break;
+    case 'SEITE_ABLEGEN':
+      if (event.source?.url) event.waitUntil(seiteVorladen(event.source.url).catch(() => {}));
       break;
     case 'GET_VERSION':
       event.source?.postMessage({ type: 'VERSION_INFO', version: SW_VERSION });

@@ -216,282 +216,104 @@ if ('serviceWorker' in navigator) {
     // das eigene Update reagieren (bis v3.9.2 war das ein Banner-Loop).
 }
 
-// ===== INSTALL PROMPT HANDLER (Add to Home Screen) =====
-let deferredPrompt;
+// ===== APP INSTALLIEREN =====
+// Alles haengt an beforeinstallprompt: nur dann kann der Browser wirklich installieren. iPhone, Firefox
+// und eine schon installierte App melden es nie und sehen deshalb auch keine Einladung (bis v10.3.2 kam
+// dort ein Banner mit Anleitung). Dasselbe fuers Berichtsheft: Assets/js/berichtsheft/bh-app.js.
+let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
-    // Prompt speichern für manuellen Trigger via Install-Button
     deferredPrompt = e;
+    const zeile = document.getElementById('pwaInstallSection');
+    if (zeile) zeile.hidden = false;
+    document.dispatchEvent(new Event('mwl:installierbar'));
 });
 
 window.addEventListener('appinstalled', () => {
-    console.log('[PWA] App installed successfully');
-    if (typeof mwlEvent === 'function') mwlEvent('pwa_installiert', {});
-    deferredPrompt = null;
-    // Hide PWA section after install
-    hidePWAInstallSection();
-    // Hide install banner
-    var bnr = document.getElementById('pwaInstallBanner');
-    if (bnr) { bnr.classList.remove('visible'); setTimeout(function(){ bnr.style.display='none'; }, 500); }
-    localStorage.setItem('pwa_banner_dismissed', Date.now().toString());
+    if (typeof mwlEvent === 'function') mwlEvent('pwa_installiert', { ort: 'zeiterfassung' });
+    installFertig();
     if (typeof showCustomMessage === 'function') {
-        showCustomMessage('🎉 Installiert!', 'MyWorkLog ist jetzt auf deinem Homescreen!', 'success');
+        const en = document.documentElement.lang === 'en';
+        showCustomMessage(en ? 'App installed' : 'App installiert',
+            en ? 'You will find MyWorkLog with your other apps.' : 'Du findest MyWorkLog jetzt bei deinen Apps.', 'success');
     }
 });
 
-// Function to trigger install (call from UI)
-async function triggerInstallPrompt() {
-    if (!deferredPrompt) {
-        console.log('[PWA] Install prompt not available');
-        // If no prompt available, user may have declined or already installed
-        localStorage.setItem('pwa_install_dismissed', 'true');
-        hidePWAInstallSection();
-        showCustomMessage('ℹ️ Info', 'PWA ist bereits installiert oder auf diesem Gerät nicht verfügbar.', 'info');
-        return;
-    }
-
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    console.log(`[PWA] User response to install prompt: ${outcome}`);
-    if (outcome === 'dismissed') {
-        localStorage.setItem('pwa_install_dismissed', 'true');
-        hidePWAInstallSection();
-    }
+function installFertig() {
     deferredPrompt = null;
+    const zeile = document.getElementById('pwaInstallSection');
+    if (zeile) zeile.hidden = true;
+    pwaBannerZu();
 }
 
-// PWA Install Section Auto-Hide Logic
-function hidePWAInstallSection() {
-    const section = document.getElementById('pwaInstallSection');
-    if (section) section.style.display = 'none';
+// Aus den Einstellungen und aus dem Banner. Das Ereignis gilt fuer genau eine Abfrage.
+async function triggerInstallPrompt() {
+    if (!deferredPrompt) return 'dismissed';
+    const abfrage = deferredPrompt;
+    deferredPrompt = null;
+    abfrage.prompt();
+    const { outcome } = await abfrage.userChoice;
+    const zeile = document.getElementById('pwaInstallSection');
+    if (zeile) zeile.hidden = true;   // Chrome meldet beforeinstallprompt erneut, wenn es wieder geht
+    return outcome;
 }
 
-function checkAndHidePWASection() {
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches
-        || window.navigator.standalone === true;
-    const isDismissed = localStorage.getItem('pwa_install_dismissed') === 'true';
-    
-    if (isStandalone || isDismissed) {
-        hidePWAInstallSection();
-    }
-}
-
-// Run on load
-checkAndHidePWASection();
-
-// Expose install function globally
-window.triggerInstallPrompt = triggerInstallPrompt;
-
-// ===== PWA STATUS CHECK FUNCTION =====
-function checkPWAStatus() {
-    const statusEl = document.getElementById('pwaStatus');
-    if (!statusEl) return;
-
-    let status = '🔍 PWA Status:\n\n';
-
-    status += '📂 Resolved base path: ' + (window._pwaBasePath || './') + '\n\n';
-
-    if ('serviceWorker' in navigator) {
-        status += '✅ Service Worker: Unterstützt\n';
-        navigator.serviceWorker.getRegistrations().then(registrations => {
-            if (registrations.length > 0) {
-                status += '   → ' + registrations.length + ' aktiv\n';
-            } else {
-                status += '   → Wird gerade aktiviert...\n';
-            }
-        });
-    } else {
-        status += '❌ Service Worker: Nicht unterstützt\n';
-    }
-
-    status += navigator.serviceWorker ? '✅ Manifest: Vorhanden\n' : '❌ Manifest: Fehlt\n';
-
-    if (window.navigator.standalone === true) {
-        status += '✅ Installiert: Ja (als App läufig)\n';
-    } else if (deferredPrompt) {
-        status += '⏳ Installierbar: Ja (verwende den Button oben!)\n';
-    } else {
-        status += 'ℹ️  Installation: Nicht möglich (oder bereits installiert)\n';
-    }
-
-    status += navigator.onLine ? '✅ Online: Ja\n' : '❌ Online: Nein (Offline-Modus)\n';
-
-    try {
-        const test = '__test__';
-        localStorage.setItem(test, test);
-        localStorage.removeItem(test);
-        status += '✅ localStorage: Verfügbar\n';
-    } catch {
-        status += '❌ localStorage: Nicht verfügbar\n';
-    }
-
-    if (window.indexedDB) {
-        status += '✅ IndexedDB: Verfügbar\n';
-    } else {
-        status += '❌ IndexedDB: Nicht verfügbar\n';
-    }
-
-    statusEl.innerHTML = '<strong>📱 PWA Status:</strong><br>' + status.replace(/\n/g, '<br>');
-    
-    if (typeof showCustomMessage === 'function') {
-        showCustomMessage('📱 PWA Status', status, 'info');
-    }
-}
-
-// ===== PWA AUTO-INSTALL PROMPT (nach 3 Besuchen) =====
-function initAutoInstallPrompt() {
-    // Old visit-count logic kept for compatibility but banner handles UX now
-    let visitCount = parseInt(localStorage.getItem('pwa_visit_count') || '0');
-    visitCount++;
-    localStorage.setItem('pwa_visit_count', visitCount.toString());
-}
-
-// ===== PWA SMART INSTALL BANNER =====
-// Show PWA install banner only after accumulated visit time (30 minutes)
+// Einladung auf dem Dashboard: erst nach 30 Minuten Nutzung, danach 60 Tage Ruhe, auch wenn sie niemand
+// beachtet. „Nein danke“ gilt fuer immer. Bis v10.3.2 kam sie jede Woche: 13-mal „Später“ von 6 Leuten,
+// 1 Klick auf Installieren (gemessen 27.12.2026, 120 Tage).
 (function initPWABanner() {
     const banner = document.getElementById('pwaInstallBanner');
-    if (!banner) return;
+    const darf = () => localStorage.getItem('pwa_banner_never') !== 'true' &&
+        Date.now() - (parseInt(localStorage.getItem('pwa_banner_dismissed'), 10) || 0) >= 60 * 864e5;
+    if (!banner || !darf()) return;
 
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches
-        || window.navigator.standalone === true;
-    const wasDismissed = localStorage.getItem('pwa_banner_dismissed');
-    const dismissedAt = wasDismissed ? parseInt(wasDismissed, 10) : 0;
-    // Show again after 7 days if dismissed
-    const dismissCooldown = 7 * 24 * 60 * 60 * 1000;
-    const cooldownPassed = Date.now() - dismissedAt > dismissCooldown;
-
-    if (isStandalone) return; // Already installed as PWA
-    if (localStorage.getItem('pwa_banner_never') === 'true') return; // Permanently opted out
-    if (wasDismissed && !cooldownPassed) return; // Dismissed recently
-
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-
-    // Required accumulated time before showing banner: 30 minutes
-    const REQUIRED_MS = 30 * 60 * 1000;
-    const TOTAL_KEY = 'pwa_total_time_ms';
-    const START_KEY = 'pwa_visit_start';
-
-    function getTotalTime() {
-        return parseInt(localStorage.getItem(TOTAL_KEY) || '0', 10);
+    const NOETIG_MS = 30 * 60 * 1000, SUMME = 'pwa_total_time_ms';
+    let beginn = document.hidden ? 0 : Date.now(), uhr = null, fertig = false;
+    const summe = () => parseInt(localStorage.getItem(SUMME), 10) || 0;
+    function verbuchen() {
+        if (beginn) try { localStorage.setItem(SUMME, summe() + Date.now() - beginn); } catch (e) { /* Speicher voll */ }
+        beginn = 0;
     }
-    function setTotalTime(ms) {
-        localStorage.setItem(TOTAL_KEY, Math.max(0, ms).toString());
+    function pruefen() {
+        if (fertig) return;
+        clearTimeout(uhr);
+        verbuchen();
+        if (!document.hidden) beginn = Date.now();
+        const fehlt = NOETIG_MS - summe();
+        if (fehlt > 0) { if (beginn) uhr = setTimeout(pruefen, fehlt + 50); return; }
+        if (!deferredPrompt || document.hidden) return;
+        fertig = true;
+        if (!darf()) return;   // inzwischen in einem anderen Tab gezeigt oder abgelehnt
+        try { localStorage.setItem('pwa_banner_dismissed', Date.now().toString()); } catch (e) { /* Speicher gesperrt */ }
+        banner.style.display = 'block';
+        requestAnimationFrame(() => requestAnimationFrame(() => banner.classList.add('visible')));
+        if (typeof mwlEvent === 'function') mwlEvent('installbanner', { aktion: 'angezeigt' });
     }
-    function startSession() {
-        try { localStorage.setItem(START_KEY, Date.now().toString()); } catch (e) {}
-    }
-    function endSession() {
-        try {
-            const s = parseInt(localStorage.getItem(START_KEY) || '0', 10);
-            if (s && s > 0) {
-                const delta = Date.now() - s;
-                setTotalTime(getTotalTime() + delta);
-                localStorage.removeItem(START_KEY);
-            }
-        } catch (e) {}
-    }
-
-    // Visibility handler to account for time when the tab becomes hidden
-    function visibilityHandler() {
-        if (document.visibilityState === 'hidden') {
-            endSession();
-        } else {
-            startSession();
-        }
-    }
-
-    // Check whether we should show banner now or later
-    let showTimeout = null;
-    function maybeShowBanner() {
-        // Ensure we have current session accounted for
-        endSession();
-        const total = getTotalTime();
-        if (total >= REQUIRED_MS) {
-            // Show banner now
-            if (isIOS) {
-                const hint = document.getElementById('pwaIOSHint');
-                if (hint) hint.style.display = 'flex';
-                const btn = document.getElementById('pwaInstallBtn');
-                if (btn) {
-                    btn.textContent = 'Verstanden';
-                    btn.onclick = function() { pwaInstallBannerDismiss(); };
-                }
-            }
-            banner.style.display = 'block';
-            requestAnimationFrame(function() { requestAnimationFrame(function() { banner.classList.add('visible'); }); });
-            if (typeof mwlEvent === 'function') mwlEvent('installbanner', { aktion: 'angezeigt', ios: !!isIOS });
-            // cleanup listeners and timers
-            document.removeEventListener('visibilitychange', visibilityHandler);
-            window.removeEventListener('pagehide', endSession);
-            if (showTimeout) { clearTimeout(showTimeout); showTimeout = null; }
-        } else {
-            // Schedule to check when remaining time elapses
-            const remaining = REQUIRED_MS - total;
-            if (showTimeout) clearTimeout(showTimeout);
-            // If remaining is very large, it's still safe to setTimeout (browsers may clamp).
-            showTimeout = setTimeout(maybeShowBanner, remaining);
-        }
-        // restart session after measurement
-        startSession();
-    }
-
-    // Start tracking session time
-    startSession();
-    document.addEventListener('visibilitychange', visibilityHandler);
-    window.addEventListener('pagehide', endSession);
-
-    // Kick off check (do not show immediately; maybeShowBanner will show after 30m)
-    maybeShowBanner();
-
+    document.addEventListener('visibilitychange', pruefen);
+    document.addEventListener('mwl:installierbar', pruefen);
+    window.addEventListener('pagehide', verbuchen);
+    pruefen();
 })();
 
-function pwaInstallBannerInstall() {
-    var banner = document.getElementById('pwaInstallBanner');
-    if (typeof mwlEvent === 'function') mwlEvent('installbanner', { aktion: 'installieren_geklickt', dialog: !!deferredPrompt });
-    if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function(result) {
-            if (typeof mwlEvent === 'function') mwlEvent('installbanner', { aktion: result.outcome === 'accepted' ? 'dialog_angenommen' : 'dialog_abgelehnt' });
-            if (result.outcome === 'accepted') {
-                localStorage.setItem('pwa_banner_dismissed', Date.now().toString());
-                if (banner) { banner.classList.remove('visible'); setTimeout(function(){ banner.style.display='none'; }, 500); }
-            }
-            deferredPrompt = null;
-        });
-    } else {
-        // Fallback: Show manual instructions
-        if (typeof showCustomMessage === 'function') {
-            var ua = navigator.userAgent.toLowerCase();
-            if (ua.indexOf('chrome') > -1) {
-                showCustomMessage('Chrome', 'Tippe auf ⋮ (Menü oben rechts) → "App installieren" oder "Zum Startbildschirm hinzufügen"', 'info');
-            } else if (ua.indexOf('firefox') > -1) {
-                showCustomMessage('Firefox', 'Tippe auf ⋮ (Menü) → "Installieren" oder "Zum Startbildschirm hinzufügen"', 'info');
-            } else if (ua.indexOf('safari') > -1) {
-                showCustomMessage('Safari', 'Tippe auf das Teilen-Symbol (□↑) → "Zum Home-Bildschirm"', 'info');
-            } else {
-                showCustomMessage('Installieren', 'Öffne das Browser-Menü und wähle "Zum Startbildschirm hinzufügen"', 'info');
-            }
-        }
-        pwaInstallBannerDismiss(true);
-    }
+function pwaBannerZu() {
+    const banner = document.getElementById('pwaInstallBanner');
+    if (!banner) return;
+    banner.classList.remove('visible');
+    setTimeout(() => { banner.style.display = 'none'; }, 500);
 }
 
-// still = true: Aufruf aus einem anderen Knopf, der schon selbst gezaehlt hat.
-function pwaInstallBannerDismiss(still) {
-    if (still !== true && typeof mwlEvent === 'function') mwlEvent('installbanner', { aktion: 'spaeter' });
-    localStorage.setItem('pwa_banner_dismissed', Date.now().toString());
-    var banner = document.getElementById('pwaInstallBanner');
-    if (banner) {
-        banner.classList.remove('visible');
-        setTimeout(function(){ banner.style.display = 'none'; }, 500);
-    }
+async function pwaInstallBannerInstall() {
+    if (typeof mwlEvent === 'function') mwlEvent('installbanner', { aktion: 'installieren_geklickt' });
+    const ergebnis = await triggerInstallPrompt();
+    if (typeof mwlEvent === 'function') mwlEvent('installbanner', { aktion: ergebnis === 'accepted' ? 'dialog_angenommen' : 'dialog_abgelehnt' });
+    pwaBannerZu();
 }
 
-// Permanent opt-out: banner never shows again (guarded in initPWABanner)
-function pwaInstallBannerNever() {
-    try { localStorage.setItem('pwa_banner_never', 'true'); } catch (e) {}
-    if (typeof mwlEvent === 'function') mwlEvent('installbanner', { aktion: 'nie_wieder' });
-    pwaInstallBannerDismiss(true);
+// pwa_banner_never gilt auch fuer den Hinweis im Berichtsheft (bh-app.js): ein Nein reicht.
+function pwaInstallBannerNein() {
+    try { localStorage.setItem('pwa_banner_never', 'true'); } catch (e) { /* Speicher gesperrt */ }
+    if (typeof mwlEvent === 'function') mwlEvent('installbanner', { aktion: 'nein' });
+    pwaBannerZu();
 }
 
 // ===== PWA OFFLINE-DATEN TRACKING =====
@@ -562,9 +384,6 @@ window.addEventListener('online', () => {
 // per Service-Worker gecacht und läuft offline einfach weiter. Der Netzwerk-Status-
 // Indikator (netStatus) signalisiert den Offline-Zustand.
 
-// Run on load
-initAutoInstallPrompt();
-
 function detectLocalhostAndWarn() {
     try {
         const host = location.hostname;
@@ -589,7 +408,6 @@ function detectLocalhostAndWarn() {
     }
 }
 
-window.checkPWAStatus = checkPWAStatus;
 
 // ===== ADVANCED NETWORK MONITOR =====
 const networkMonitor = (() => {

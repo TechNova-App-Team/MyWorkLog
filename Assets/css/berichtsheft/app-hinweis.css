@@ -1,0 +1,63 @@
+/* Hinweis "Dein Berichtsheft als App" und die Frage nach dem App-Start (bh-app.js laedt die Datei erst,
+   wenn sie gebraucht wird). Ruhig wie die Kaestchen der Seite: das App-Symbol ist das Einzige, was auffaellt. */
+.bh-app {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 40px;
+    padding: 14px;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    background: var(--bg-glass);
+}
+.bh-app-bild { display: block; width: 52px; height: 52px; border-radius: 13px; }
+.bh-app-text { min-width: 0; margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--text-secondary); text-wrap: pretty; }
+.bh-app-text strong { display: block; font-size: 0.96rem; font-weight: 600; color: var(--text-main); }
+.bh-app-text span { display: block; margin-top: 2px; }
+.bh-app-ja, .bh-app-nein {
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.14s var(--ease-out), background-color 0.15s ease;
+}
+.bh-app-ja { background: var(--ink); color: var(--on-ink); }
+.bh-app-nein { border-color: var(--border-light); background: transparent; color: var(--text-main); }
+.bh-app-zu {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 -6px 0 -10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+.bh-app-zu svg { width: 18px; height: 18px; }
+.bh-app-ja:active, .bh-app-nein:active { transform: scale(0.97); }
+.bh-app-ja:focus-visible, .bh-app-nein:focus-visible, .bh-app-zu:focus-visible { outline: 2px solid var(--text-main); outline-offset: 2px; }
+.bh-app-wahl { display: flex; gap: 8px; }
+
+/* Die Frage steht ganz oben und hat kein Symbol; die Antwort ist nur noch ein Satz. */
+.container > .bh-app { grid-template-columns: minmax(0, 1fr) auto; margin: 0 0 18px; padding-left: 18px; }
+.bh-app.is-antwort { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; }
+
+@media (hover: hover) and (pointer: fine) {
+    .bh-app-nein:hover, .bh-app-zu:hover { background: var(--bg-hover); color: var(--text-main); }
+}
+/* Handy: Symbol und Text oben, der Knopf ueber die ganze Breite darunter, dort liegt der Daumen. */
+@media (max-width: 640px) {
+    .bh-app { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; margin-bottom: 32px; padding: 16px; }
+    .bh-app-zu { grid-column: 3; grid-row: 1; align-self: start; margin: -8px -8px 0 -6px; }
+    .bh-app > .bh-app-ja { grid-column: 1 / -1; min-height: 44px; }
+    .container > .bh-app { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .bh-app-wahl > * { flex: 1; min-height: 44px; }
+}

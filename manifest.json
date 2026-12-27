@@ -50,72 +50,84 @@
   ],
   "shortcuts": [
     {
-      "name": "Timer starten",
-      "short_name": "Start",
-      "description": "Zeiterfassung sofort starten",
-      "url": "/?action=start&utm_source=pwa_shortcut",
-      "icons": [
-        {
-          "src": "/Grafiken/shortcut-timer.svg",
-          "sizes": "96x96",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
-      "name": "Eintrag erstellen",
-      "short_name": "Neu",
-      "description": "Neuen Zeiteintrag manuell hinzufügen",
-      "url": "/?action=new&utm_source=pwa_shortcut",
-      "icons": [
-        {
-          "src": "/Grafiken/shortcut-neu.svg",
-          "sizes": "96x96",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
       "name": "Berichtsheft",
-      "short_name": "IHK",
-      "description": "IHK-konforme Ausbildungsnachweise verwalten",
+      "short_name": "Berichtsheft",
+      "description": "Direkt ins Berichtsheft",
       "url": "/berichtsheft/?utm_source=pwa_shortcut",
       "icons": [
         {
-          "src": "/Grafiken/shortcut-berichtsheft.svg",
-          "sizes": "96x96",
-          "type": "image/svg+xml"
+          "src": "/Grafiken/shortcuts/berichtsheft.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/Grafiken/shortcuts/berichtsheft-voll.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "maskable"
+        }
+      ]
+    },
+    {
+      "name": "Einstempeln",
+      "short_name": "Einstempeln",
+      "description": "Startet die Stempeluhr oder beendet die Pause",
+      "url": "/?action=start&utm_source=pwa_shortcut",
+      "icons": [
+        {
+          "src": "/Grafiken/shortcuts/timer.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/Grafiken/shortcuts/timer-voll.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "maskable"
+        }
+      ]
+    },
+    {
+      "name": "Zeit eintragen",
+      "short_name": "Eintrag",
+      "description": "Öffnet einen neuen Eintrag für heute",
+      "url": "/?action=new&utm_source=pwa_shortcut",
+      "icons": [
+        {
+          "src": "/Grafiken/shortcuts/eintrag.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/Grafiken/shortcuts/eintrag-voll.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "maskable"
         }
       ]
     },
     {
       "name": "Aufgaben",
-      "short_name": "Tasks",
-      "description": "Tagesaufgaben und To-Dos verwalten",
+      "short_name": "Aufgaben",
+      "description": "Aufgaben und Notizen öffnen",
       "url": "/aufgaben/?utm_source=pwa_shortcut",
       "icons": [
         {
-          "src": "/Grafiken/shortcut-aufgaben.svg",
-          "sizes": "96x96",
-          "type": "image/svg+xml"
+          "src": "/Grafiken/shortcuts/aufgaben.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/Grafiken/shortcuts/aufgaben-voll.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "maskable"
         }
       ]
-    }
-  ],
-  "share_target": {
-    "action": "./share",
-    "method": "POST",
-    "enctype": "multipart/form-data",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  },
-  "protocol_handlers": [
-    {
-      "protocol": "web+myworklog",
-      "url": "/?handler=%s"
     }
   ],
   "related_applications": [

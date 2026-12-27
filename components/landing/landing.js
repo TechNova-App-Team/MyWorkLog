@@ -27,6 +27,8 @@
     if(/[?&]import=tabelle(?:&|$)/.test(location.search)){ return; }
     // Und fuer den Anmeldedialog (/?cloud=login von /freunde/ und /kaufen/): er laege unsichtbar unter dem Intro.
     if(/[?&]cloud=login(?:&|$)/.test(location.search)){ return; }
+    // Shortcuts am App-Symbol (app-shortcuts.js): wer die Stempeluhr startet, will keinen Rundgang davor.
+    if(/[?&]action=(?:start|new)(?:&|$)/.test(location.search)){ return; }
     var intro=document.getElementById('pro-intro');
     intro.style.display='block';
 

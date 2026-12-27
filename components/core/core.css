@@ -146,8 +146,7 @@
         .weather-forecast-day-icon,
         .school-inline-result__icon,
         .mc-panel-icon,
-        .mc-config-icon,
-        .pwa-install-icon {
+        .mc-config-icon {
             display: inline-flex;
             align-items: center;
             gap: 7px;
@@ -159,8 +158,7 @@
         .weather-icon,
         .weather-forecast-day-icon,
         .mc-panel-icon,
-        .mc-config-icon,
-        .pwa-install-icon {
+        .mc-config-icon {
             justify-content: center;
             line-height: 0;
         }

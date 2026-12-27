@@ -127,6 +127,7 @@
         
         const savedLog = localStorage.getItem('tg_timer_log');
         if (savedLog) timer.log = JSON.parse(savedLog);
+        window.addEventListener('storage', (e) => { if (e.key === 'tg_timer_log') timerAusAnderemFenster(); });
         renderTimerLogBar(); 
 
         function _updateDate() {
@@ -134,7 +135,7 @@
         }
         _updateDate();
         setInterval(_updateDate, 1000);
-        document.getElementById('inpDate').valueAsDate = new Date();
+        document.getElementById('inpDate').value = new Date().toLocaleDateString('sv');   // valueAsDate nimmt UTC: nach Mitternacht stand hier gestern
 
         renderLists(); 
         
@@ -171,6 +172,8 @@
 
         // NFC: URL-Parameter prüfen (?nfc=1 kommt vom NFC-Chip-Scan)
         try { if (typeof checkNFCUrlParam === 'function') checkNFCUrlParam(); } catch(e) { console.warn('NFC init failed', e); }
+
+        try { if (typeof appShortcutPruefen === 'function') appShortcutPruefen(); } catch(e) { console.warn('App-Shortcut failed', e); }
 
         // Auto-Recovery-Status an den User melden (loadPersistedData hat evtl. eingegriffen)
         try {

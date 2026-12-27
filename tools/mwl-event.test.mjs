@@ -85,7 +85,7 @@ for (const [f, n] of [['components/umfrage/umfrage.js', 3],
 for (const [name, quelle, url] of [
   ['ph-init.js', phInit, 'https://myworklog.de/ausbilder/#firma=GEHEIM1'],
   ['index.template.html', (() => { const t = readFileSync('index.template.html', 'utf8');
-     const a = t.indexOf('(function(){'), e = t.indexOf('})();', a); return t.slice(a, e + 5); })(), 'https://myworklog.de/#p2p=GEHEIM1'],
+     const b = t.indexOf('before_send:'), a = t.lastIndexOf('<script>', b) + 8; return t.slice(a, t.indexOf('</script>', b)); })(), 'https://myworklog.de/#p2p=GEHEIM1'],
 ]) {
   const d = new JSDOM('<!doctype html><html><body><script></script></body></html>', { url, runScripts: 'outside-only' });
   d.window.eval(quelle);

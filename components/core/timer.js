@@ -74,6 +74,21 @@
         saveTimerState();
         renderTimerLogBar();
     }
+    // App und Browser-Tab teilen sich den Speicher. Ohne Abgleich startet das zweite Fenster eine Uhr, die im
+    // ersten schon laeuft, und ueberschreibt deren Beginn. Ausgeloest von tg_timer_log: saveTimerState() schreibt
+    // ihn zuletzt, tg_timer steht dann schon.
+    function timerAusAnderemFenster() {
+        let stand, log;
+        try { stand = JSON.parse(localStorage.getItem('tg_timer')); log = JSON.parse(localStorage.getItem('tg_timer_log')); } catch (e) { return; }
+        if (!stand) return;
+        const lief = timer.running;
+        Object.assign(timer, stand, { log: Array.isArray(log) ? log : [] });
+        document.getElementById('timerBox').classList.toggle('timer-active', !!timer.running);
+        if (timer.running && !lief) timerRun();   // laeuft die Schleife schon, genuegt sie
+        if (!timer.running) displayTimerTime(timer.paused || 0);
+        renderTimerLogBar();
+    }
+
     function timerRun() {
         if (!timer.running) return;
         requestAnimationFrame(timerRun);

@@ -8,6 +8,20 @@
 -->
 <script>if(location.pathname==='/index.html')location.replace(location.href.replace('/index.html','/')+''+location.search+location.hash);</script>
 <script>
+/* Womit die installierte App startet, waehlt der Nutzer selbst (mwlAppStart in Assets/js/seitenwechsel.js).
+   Vor allem anderen, damit hier nichts laedt, was gleich wieder weg ist. Nur der App-Start traegt
+   utm_source=pwa|android; Links auf "/" fuehren weiter hierher. mwl_start (siehe Startbild unten) haelt
+   ein Neuladen auf. Meist leitet schon der Service Worker um (appStartZiel), das hier ist der Rueckfall:
+   Bedingungen und Zuordnung an beiden Stellen gleich halten. Die Query geht mit: daran erkennt die Messung App-Starts und ph-init.js die Play-App. */
+(function(){try{
+  if(location.pathname!=='/'||!/[?&]utm_source=(pwa|android)(&|$)/.test(location.search)||sessionStorage.getItem('mwl_start'))return;
+  var z={'berichtsheft':'/berichtsheft/','en/berichtsheft':'/en/berichtsheft/','en/zeiterfassung':'/en/'}[localStorage.getItem('mwl_app_start')];
+  if(typeof z!=='string')return;
+  if(z!=='/en/')sessionStorage.setItem('mwl_start','1');
+  location.replace(z+location.search);
+}catch(e){}})();
+</script>
+<script>
   // Analytics NUR in Produktion initialisieren. Auf localhost/dev wuerde das Snippet
   // array.js vom PostHog-CDN laden und dort 503/ERR_ABORTED in die Konsole schreiben,
   // ohne je sinnvoll Events zu senden. Gleiche Gate-Konvention wie beim CF-Beacon.
@@ -82,7 +96,8 @@
           var g = JSON.parse(localStorage.getItem('mwl_pass') || 'null');
           if (g && g.token && g.bis > Date.now() && !g.bonus) return false;
       } catch (e) {}
-      var app = document.referrer.indexOf('android-app://') === 0 || /[?&]utm_source=android(&|$)/.test(location.search);
+      // Mit Paketnamen: auch die Google-Such-App meldet sich als android-app://…
+      var app = document.referrer.indexOf('android-app://de.myworklog.app') === 0 || /[?&]utm_source=android(&|$)/.test(location.search);
       try {
           if (app) localStorage.setItem('mwl_twa', '1');
           else if (localStorage.getItem('mwl_twa') && matchMedia('(display-mode: standalone)').matches) app = true;
@@ -292,7 +307,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
 </style>
 <script>(function(){try{
   var h=document.documentElement;
-  if(!(matchMedia('(display-mode: standalone)').matches||document.referrer.indexOf('android-app://')===0))return;
+  if(!(matchMedia('(display-mode: standalone)').matches||document.referrer.indexOf('android-app://de.myworklog.app')===0))return;
   if(sessionStorage.getItem('mwl_start'))return;
   sessionStorage.setItem('mwl_start','1');
   h.classList.add('mwl-start');
@@ -311,7 +326,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
 <meta name="rating" content="general">
 <meta name="referrer" content="origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
-<meta name="generator" content="MyWorkLog v10.3.3">
+<meta name="generator" content="MyWorkLog v10.4.0">
 
 <!-- ===== CANONICAL & ALTERNATE ===== -->
 <link rel="canonical" href="https://myworklog.de/">
@@ -401,7 +416,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
       "applicationSubCategory": "Zeiterfassung",
       "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
       "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-      "softwareVersion": "10.3.3",
+      "softwareVersion": "10.4.0",
       "datePublished": "2025-01-01",
       "dateModified": "2026-12-27",
       "inLanguage": "de",
@@ -643,7 +658,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 
     <!-- ═══ Component CSS (externalized) ═══ -->
     <!-- Critical — block render until loaded -->
-    <link rel="stylesheet" href="/components/core/core.css?v=45f41ed021">
+    <link rel="stylesheet" href="/components/core/core.css?v=ffd164896d">
     <link rel="stylesheet" href="/components/core/alerts.css?v=b8c139902a">
     <link rel="stylesheet" href="/components/dashboard/dashboard.css?v=2b85a69512">
     <link rel="stylesheet" href="/components/dashboard/weather-live.css?v=9a0f54a818">
@@ -698,7 +713,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <noscript><link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-dm-serif-display-c380c273.css?v=27a46ccaac"></noscript>
 
 <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
-<script defer src="/Assets/js/seitenwechsel.js?v=73dad496e9"></script>
+<script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
 </head>
 <body>
     <!-- Fallback-Ladescreen: erscheint NUR bei spürbarer Verzögerung (> 3000ms).
@@ -895,7 +910,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
             <!-- Sichtbarkeit: MWLPassMarke.einsetzen() -->
             <a class="vi-alt" id="viPass" href="/preise/#pass" hidden onclick="if(typeof mwlEvent==='function')mwlEvent('pass_werbung',{ort:'intro'},{transport:'sendBeacon'})">Ausbildungs-Pass ab 9,99 €</a>
           </div>
-          <span class="vi-ver" data-app-version translate="no">v10.3.3</span>
+          <span class="vi-ver" data-app-version translate="no">v10.4.0</span>
         </div>
       </div>
 
@@ -919,29 +934,24 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 
     <link rel="stylesheet" href="/components/landing/landing.css?v=a9588806ee">
 
-    <script defer src="/components/landing/landing.js?v=cb81b40363"></script>
+    <script defer src="/components/landing/landing.js?v=079e048363"></script>
 </div>
 
 
     <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-    <!-- PWA INSTALL BANNER -->
-    <div class="pwa-install-banner" id="pwaInstallBanner">
-        <div class="pwa-install-banner-inner">
-            <div class="pwa-install-icon"><svg class="mwl-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div>
+    <!-- Einladung "MyWorkLog als App": onboarding.js, CSS in modals.html -->
+    <div class="pwa-install-banner" id="pwaInstallBanner" role="region" aria-label="MyWorkLog als App">
+        <div class="pwa-install-kopf">
+            <img src="/Grafiken/icon-192.png" width="48" height="48" alt="" loading="lazy">
             <div class="pwa-install-text">
-                <strong>MyWorkLog installieren</strong>
-                <span>Als App auf dem Homescreen — schneller, offline, kein Browser nötig</span>
-                <div class="pwa-ios-steps" id="pwaIOSHint" style="display:none;">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-                    Tippe auf <strong style="margin:0 3px;">Teilen</strong> → <strong style="margin:0 3px;">Zum Home-Bildschirm</strong>
-                </div>
-                <button type="button" class="pwa-install-never" onclick="pwaInstallBannerNever()">Nicht mehr anzeigen</button>
+                <strong>MyWorkLog als App</strong>
+                <span>Ein Tipp auf das Symbol und du bist drin, auch ohne Netz. Womit die App startet, wählst du selbst.</span>
             </div>
-            <div class="pwa-install-actions">
-                <button class="pwa-install-btn pwa-install-btn-primary" id="pwaInstallBtn" onclick="pwaInstallBannerInstall()">Installieren</button>
-                <button class="pwa-install-btn pwa-install-btn-dismiss" onclick="pwaInstallBannerDismiss()">Später</button>
-            </div>
+        </div>
+        <div class="pwa-install-actions">
+            <button type="button" class="pwa-install-btn" onclick="pwaInstallBannerNein()">Nein danke</button>
+            <button type="button" class="pwa-install-btn pwa-install-btn-primary" onclick="pwaInstallBannerInstall()">Installieren</button>
         </div>
     </div>
 
@@ -1040,7 +1050,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/core/entry-edit.js?v=d2d5c9852f"></script>
     <script defer src="/components/core/trash.js?v=edb52f95ca"></script>
     <script defer src="/components/core/tab-navigation.js?v=e495c047a9"></script>
-    <script defer src="/components/core/timer.js?v=e5986a8324"></script>
+    <script defer src="/components/core/timer.js?v=d88ce5dba4"></script>
     <script defer src="/components/core/vacation-holidays.js?v=5b12da00b7"></script>
     <script defer src="/components/core/weather-szene.js?v=4fbc530319"></script>
     <script defer src="/components/core/weather.js?v=aa8eeafbf7"></script>
@@ -1064,7 +1074,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/core/mini-calendar-week.js?v=1abbe4f4cb"></script>
     <script defer src="/components/core/mobile-nav-extras.js?v=e1259a81b1"></script>
     <script defer src="/components/core/api-cloud-sync.js?v=c103a4f353"></script>
-    <script defer src="/components/core/init-app.js?v=4a80607e6f"></script>
+    <script defer src="/components/core/init-app.js?v=514862ebf1"></script>
     <script defer src="/components/dashboard/dashboard.js?v=b51ea3c72d"></script>
     <script defer src="/components/dashboard/dashboard-neu.js?v=bc124cd717"></script>
     <script defer src="/components/ihk/ihk.js?v=a30afe9d38"></script>
@@ -1093,7 +1103,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/Assets/js/kontakt.js?v=73b06d3a23"></script>
     <script defer src="/components/core/ki-assistent.js?v=fd59cdebae"></script>
 <!-- Ensure touch-mobile-optimizations is loaded as a fallback -->
-    <script defer src="/components/core/onboarding.js?v=6442621905"></script>
+    <script defer src="/components/core/onboarding.js?v=adde152837"></script>
 
 <!-- Mobile Bottom Navigation Bar — SaaS Rework -->
 <div class="mobile-bottom-nav" id="mobileBottomNav">
@@ -1380,6 +1390,9 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 <div class="break-warning-banner" id="breakWarningBanner" onclick="this.classList.remove('visible')">
     <svg class="mwl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> <span id="breakWarningText">Du arbeitest seit 6h ohne Pause!</span>
 </div>
+
+    <!-- Shortcuts am App-Symbol + "Die App startet mit" -->
+    <script defer src="/components/core/app-shortcuts.js?v=a26a2d7b52"></script>
 
     <!-- NFC MODULE -->
     <script defer src="/components/nfc/nfc.js?v=94fb1d1b67"></script>

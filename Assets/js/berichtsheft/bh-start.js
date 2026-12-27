@@ -106,6 +106,9 @@ document.addEventListener('DOMContentLoaded', () => {
         autoSaveTimer = setTimeout(saveDraft, 1500);
     });
 
+    // Wer die App wegwischt oder die Seite verlaesst, verlor sonst den Text der letzten 1,5 Sekunden.
+    document.addEventListener('visibilitychange', () => { if (document.hidden && autoSaveTimer) saveDraft(); });
+
     // Auto-set dates when week changes. Das Jahr kommt aus dem Datum, das
     // gerade im Formular steht (bhFormularJahr) — VOR dem Ueberschreiben lesen.
     document.getElementById('reportWeek').addEventListener('change', (e) => {

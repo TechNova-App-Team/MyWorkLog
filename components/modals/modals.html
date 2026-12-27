@@ -330,121 +330,53 @@
         </div>
     </div>
 
-    <!-- PWA-INSTALL-BANNER STYLES -->
+    <!-- Einladung "MyWorkLog als App" (Markup in index.template.html, Logik in onboarding.js) -->
     <style id="pwa-banner-styles">
-        /* ====== PWA INSTALL BANNER ====== */
         .pwa-install-banner {
             display: none;
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            left: 16px;
+            right: 16px;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
             z-index: 99998;
-            background: linear-gradient(135deg, rgba(30,30,46,0.98), rgba(24,24,37,0.98));
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid rgba(var(--primary-rgb),0.3);
-            padding: 0 0 env(safe-area-inset-bottom, 0);
-            transform: translateY(100%);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 -8px 32px rgba(0,0,0,0.4);
-        }
-        .pwa-install-banner.visible {
-            display: block;
-            transform: translateY(0);
-        }
-        .pwa-install-banner-inner {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 16px 20px;
-            max-width: 600px;
+            max-width: 440px;
             margin: 0 auto;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: linear-gradient(var(--bg-surface), var(--bg-surface)), var(--bg-deep);   /* --bg-surface ist durchscheinend */
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.24s cubic-bezier(.23,1,.32,1), transform 0.24s cubic-bezier(.23,1,.32,1);
         }
-        .pwa-install-icon {
-            flex-shrink: 0;
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--primary), #7c3aed);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            box-shadow: 0 4px 16px rgba(var(--primary-rgb),0.35);
-        }
-        .pwa-install-text {
-            flex: 1;
-            min-width: 0;
-        }
-        .pwa-install-text strong {
-            display: block;
-            color: #fff;
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 2px;
-        }
-        .pwa-install-text span {
-            color: #94a3b8;
-            font-size: 0.8rem;
-            line-height: 1.3;
-        }
-        .pwa-install-actions {
-            display: flex;
-            gap: 8px;
-            flex-shrink: 0;
-        }
+        .pwa-install-banner.visible { display: block; opacity: 1; transform: none; }
+        .pwa-install-kopf { display: flex; align-items: center; gap: 14px; }
+        .pwa-install-kopf img { flex: none; width: 48px; height: 48px; border-radius: 12px; }
+        .pwa-install-text strong { display: block; margin-bottom: 2px; font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
+        .pwa-install-text span { display: block; font-size: 0.84rem; line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }
+        .pwa-install-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
         .pwa-install-btn {
-            padding: 10px 20px;
-            border-radius: 10px;
-            border: none;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-        .pwa-install-btn-primary {
-            background: linear-gradient(135deg, var(--primary), #7c3aed);
-            color: #fff;
-            box-shadow: 0 2px 12px rgba(var(--primary-rgb),0.4);
-        }
-        .pwa-install-btn-primary:hover { transform: scale(1.04); box-shadow: 0 4px 20px rgba(var(--primary-rgb),0.5); }
-        .pwa-install-btn-primary:active { transform: scale(0.97); }
-        .pwa-install-btn-dismiss {
-            background: rgba(255,255,255,0.06);
-            color: #94a3b8;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-        .pwa-install-btn-dismiss:hover { background: rgba(255,255,255,0.1); color:#fff; }
-        [data-theme="light"] .pwa-install-banner {
-            background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(248,250,252,0.97));
-            border-top: 1px solid rgba(var(--primary-rgb),0.2);
-            box-shadow: 0 -4px 24px rgba(0,0,0,0.1);
-        }
-        [data-theme="light"] .pwa-install-text strong { color: #1e293b; }
-        [data-theme="light"] .pwa-install-text span { color: #64748b; }
-        [data-theme="light"] .pwa-install-btn-dismiss { background: rgba(0,0,0,0.04); color:#64748b; border-color:rgba(0,0,0,0.08); }
-        /* iOS-specific hint styling */
-        .pwa-ios-steps {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 6px;
-            padding: 8px 12px;
+            height: 40px;
+            border: 1px solid var(--border);
             border-radius: 8px;
-            background: rgba(var(--primary-rgb),0.08);
-            font-size: 0.78rem;
-            color: #c4b5fd;
+            background: transparent;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.14s ease-out, background-color 0.15s ease;
         }
-        .pwa-ios-steps svg { flex-shrink:0; }
-        [data-theme="light"] .pwa-ios-steps { background: rgba(var(--primary-rgb),0.06); color: #7c3aed; }
-        @media (max-width: 480px) {
-            .pwa-install-banner-inner { padding: 14px 16px; gap:10px; }
-            .pwa-install-icon { width:44px; height:44px; font-size:22px; border-radius:12px; }
-            .pwa-install-actions { flex-direction: column; gap:6px; }
-            .pwa-install-btn { padding: 8px 14px; font-size:0.8rem; text-align:center; }
+        .pwa-install-btn:active { transform: scale(0.97); }
+        .pwa-install-btn:focus-visible { outline: 2px solid var(--text-main); outline-offset: 2px; }
+        .pwa-install-btn-primary { border-color: transparent; background: var(--text-main); color: var(--bg-deep); }
+        @media (hover: hover) and (pointer: fine) {
+            .pwa-install-btn:not(.pwa-install-btn-primary):hover { background: var(--bg-surface-hover); }
         }
+        /* Handy: ueber der Navigationsleiste (mobile-nav.css, 80 px), nicht darauf */
+        @media (max-width: 767px) { .pwa-install-banner { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }
+        @media (prefers-reduced-motion: reduce) { .pwa-install-banner { transform: none; transition: opacity 0.2s ease; } }
     </style>
 
     <!-- ═══ EINSTELLUNGEN — Neubau 25.10.2026 ═══
@@ -1087,6 +1019,25 @@
                     })();
                     </script>
 
+                        <!-- Nur in der installierten App sichtbar, app-shortcuts.js -->
+                        <div class="st-group" id="stAppStart" hidden>
+                            <h4 class="st-group-title">App-Start</h4>
+                            <div class="st-list">
+                                <div class="st-row">
+                                    <span class="st-row-text">
+                                        <span class="st-row-label">Die App startet mit</span>
+                                        <span class="st-row-desc">Gilt für die App auf diesem Gerät</span>
+                                    </span>
+                                    <span class="st-row-ctrl">
+                                        <span class="st-seg" role="radiogroup" aria-label="Die App startet mit">
+                                            <label><input type="radio" name="appStart" value="zeiterfassung"><span>Zeiterfassung</span></label>
+                                            <label><input type="radio" name="appStart" value="berichtsheft"><span>Berichtsheft</span></label>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="st-group">
                             <h4 class="st-group-title">Dashboard</h4>
                             <div class="st-list">
@@ -1701,18 +1652,16 @@
                             </div>
                         </div>
 
-                        <!-- onboarding.js blendet den Abschnitt aus, wenn die App schon
-                             installiert ist oder die Installation abgelehnt wurde. -->
-                        <div class="st-group" id="pwaInstallSection">
+                        <!-- Sichtbar nur, wenn der Browser wirklich installieren kann (beforeinstallprompt, onboarding.js). -->
+                        <div class="st-group" id="pwaInstallSection" hidden>
                             <h4 class="st-group-title">Als App installieren</h4>
                             <div class="st-list">
                                 <div class="st-row">
                                     <span class="st-row-text">
-                                        <span class="st-row-label">Auf den Home-Bildschirm</span>
-                                        <span class="st-row-desc" id="pwaStatus">Startet wie eine App, schneller und auch offline</span>
+                                        <span class="st-row-label">MyWorkLog als App</span>
+                                        <span class="st-row-desc">Eigenes Symbol, eigenes Fenster, auch ohne Netz. Womit die App startet, wählst du selbst</span>
                                     </span>
                                     <span class="st-row-ctrl">
-                                        <button type="button" class="st-btn st-btn--leise" onclick="checkPWAStatus();"><span>Status</span></button>
                                         <button type="button" class="st-btn" onclick="triggerInstallPrompt();"><span>Installieren</span></button>
                                     </span>
                                 </div>

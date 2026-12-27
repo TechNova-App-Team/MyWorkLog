@@ -56,6 +56,7 @@ class FakeResponse {
     this.marke = opt.marke;
     this.headers = opt.headers instanceof FakeHeaders ? opt.headers : new FakeHeaders(opt.headers || {});
   }
+  static redirect(url, status) { const r = new FakeResponse('', { status, marke: 'umleitung' }); r.ziel = url; return r; }
   clone() {
     return new FakeResponse(this.body, { status: this.status, marke: this.marke,
                                          headers: new FakeHeaders(Object.fromEntries(this.headers.m)) });
@@ -103,7 +104,7 @@ function ladeSW({ netz, cacheVorbelegt = {}, benannt = null } = {}) {
   };
 
   const self = {
-    location: { href: 'https://myworklog.de/service-worker.js?v=6.5.3' },
+    location: { href: 'https://myworklog.de/service-worker.js?v=6.5.3', origin: 'https://myworklog.de' },
     addEventListener: (name, fn) => { hoerer[name] = fn; },
     clients: { claim: async () => {} },
     skipWaiting: async () => {},
@@ -152,9 +153,9 @@ const ohneKommentar = QUELLE
   .replace(/\/\*[\s\S]*?\*\//g, '');
 
 const reloadStellen = [...ohneKommentar.matchAll(/cache:\s*'reload'/g)].length;
-// Zwei Stellen, beide HTML: der navigate-Zweig und das Vorab-Ablegen der
-// App-Huelle im install. Ein drittes 'reload' waere ein Asset am HTTP-Cache vorbei.
-ok(reloadStellen === 2, `cache:'reload' nur im navigate-Zweig und im install (gefunden: ${reloadStellen})`);
+// Drei Stellen, alle HTML: der navigate-Zweig, die App-Huelle im install und seiteVorladen
+// (Berichtsheft, wenn die App dort startet). Ein viertes 'reload' waere ein Asset am HTTP-Cache vorbei.
+ok(reloadStellen === 3, `cache:'reload' nur fuer HTML: navigate, install, seiteVorladen (gefunden: ${reloadStellen})`);
 ok(/request\.mode === 'navigate'/.test(ohneKommentar), 'navigate-Zweig steht noch');
 ok(!/\(mp4\|webm\|m4v/.test(ohneKommentar), 'Medien-Ausnahme-Regex ist raus');
 // Gegenprobe zur Negativ-Behauptung: es gibt ueberhaupt etwas zu pruefen.
@@ -526,6 +527,77 @@ console.log('\n6. Navigation');
   await w;
   ok(!assets.eintraege.has('https://myworklog.de/a.css?v=000'), '6d activate raeumt die alte Fassung weg');
   ok(assets.eintraege.has('https://myworklog.de/view.js?v=999'), '6d … aber nichts, was die Huelle nicht kennt');
+}
+
+// 6e: die App startet mit dem Berichtsheft. Die Umleitung kommt vom Worker, nicht von der Seite — sonst
+// steht zwischen Startbild und Heft fast eine Sekunde Weiss (Emulator, 27.12.2026).
+{
+  const start = async (wahl, url, neuGeladen = false) => {
+    const benannt = new Map();
+    if (wahl) { const c = new FakeCache(); c.eintraege.set('/app-start', new FakeResponse(wahl)); benannt.set('mwl-app-start', c); }
+    const sw = ladeSW({ benannt, netz: async () => new FakeResponse('seite', { marke: 'netz' }) });
+    let antwort;
+    const anfrage = new FakeRequest(url, { mode: 'navigate' });
+    anfrage.isReloadNavigation = neuGeladen;
+    sw.hoerer.fetch({ request: anfrage, respondWith: (p) => { antwort = p; }, waitUntil: () => {} });
+    const r = await antwort;
+    return r.ziel || r.marke;
+  };
+  const M = 'https://myworklog.de', Q = '/?utm_source=android&utm_medium=twa';
+  ok(await start('berichtsheft', M + Q) === M + '/berichtsheft' + Q, '6e App-Start mit Berichtsheft: direkt dorthin, Herkunft bleibt dran');
+  ok(await start('en/berichtsheft', M + Q) === M + '/en/berichtsheft' + Q, '6e … auch auf Englisch');
+  ok(await start('berichtsheft', M + '/') === 'netz', '6e ein Link auf "/" bleibt bei der Zeiterfassung');
+  ok(await start('berichtsheft', M + '/?action=start&utm_source=pwa_shortcut') === 'netz', '6e der Shortcut zur Stempeluhr auch');
+  ok(await start(null, M + Q) === 'netz' && await start('zeiterfassung', M + Q) === 'netz', '6e ohne Wahl oder mit Zeiterfassung wie bisher');
+  ok(await start('constructor', M + Q) === 'netz', '6e ein fremder Wert leitet nirgendwohin');
+  ok(await start('berichtsheft', M + Q, true) === 'netz', '6e Neuladen ist kein App-Start');
+}
+
+// 6f: Seite, die den Worker gerade angemeldet hat, samt Stylesheets und Skripten ablegen; die Startwahl
+// ueberlebt ein Update.
+{
+  const benannt = new Map([['mwl-app-start', new FakeCache()], ['tt-cache-alt', new FakeCache()]]);
+  const sw = ladeSW({ benannt, netz: async (r) => {
+    const u = typeof r === 'string' ? r : r.url;
+    return new FakeResponse(u.endsWith('/berichtsheft/') ? '<link href="/h.css?v=1"><script src="/h.js?v=2"></script>' : 'x');
+  } });
+  let w;
+  sw.hoerer.message({ data: { type: 'SEITE_ABLEGEN' }, source: { url: 'https://myworklog.de/berichtsheft/?utm_source=android' }, waitUntil: (p) => { w = p; } });
+  await w;
+  const assets = benannt.get('tt-assets-1');
+  ok([...benannt.get('tt-cache-6.5.3').eintraege.keys()].some((k) => /\/berichtsheft\/$/.test(k)), '6f das Berichtsheft liegt im Cache');
+  ok(assets.eintraege.has('https://myworklog.de/h.css?v=1') && assets.eintraege.has('https://myworklog.de/h.js?v=2'), '6f … samt Stylesheet und Skript');
+  sw.hoerer.activate({ waitUntil: (p) => { w = p; } });
+  await w;
+  ok(benannt.has('mwl-app-start') && !benannt.has('tt-cache-alt'), '6f ein Update raeumt alte Caches, nicht die Startwahl');
+}
+
+// 6g: Update einspielen, danach sofort ohne Netz starten. Das Heft lag nur im alten Cache.
+{
+  const lauf = async (wahl) => {
+    const wahlCache = new FakeCache();
+    if (wahl) wahlCache.eintraege.set('/app-start', new FakeResponse(wahl));
+    const alt = new FakeCache(); alt.eintraege.set('https://myworklog.de/berichtsheft/', new FakeResponse('altes Heft'));
+    const benannt = new Map([['mwl-app-start', wahlCache], ['tt-cache-alt', alt]]);
+    let netz = true;
+    const sw = ladeSW({ benannt, netz: async (r) => {
+      if (!netz) throw new TypeError('offline');
+      const u = typeof r === 'string' ? r : r.url;
+      return new FakeResponse(u.endsWith('/berichtsheft/') ? '<script src="/h.js?v=2"></script>' : 'x');
+    } });
+    let w;
+    sw.hoerer.install({ waitUntil: (p) => { w = p; } }); await w;
+    sw.hoerer.activate({ waitUntil: (p) => { w = p; } }); await w;
+    netz = false;
+    const gehe = async (url) => { let a; sw.hoerer.fetch({ request: new FakeRequest(url, { mode: 'navigate' }), respondWith: (p) => { a = p; }, waitUntil: () => {} }); return a; };
+    const r = await gehe('https://myworklog.de/?utm_source=android');
+    if (!r.ziel) return { umgeleitet: false };
+    const heft = await gehe(r.ziel);
+    return { umgeleitet: true, heft: heft && /h\.js/.test(await heft.text()), skript: benannt.get('tt-assets-1').eintraege.has('https://myworklog.de/h.js?v=2') };
+  };
+  const mit = await lauf('berichtsheft'), ohne = await lauf(null);
+  ok(mit.umgeleitet && mit.heft && mit.skript, '6g nach einem Update startet die App auch ohne Netz im Berichtsheft');
+  ok(!ohne.umgeleitet, '6g ohne Wahl holt das Update das Heft nicht ungefragt');
 }
 
 // ── 7. Gestempelte Dateien ueberleben den Release ───────────────────────────

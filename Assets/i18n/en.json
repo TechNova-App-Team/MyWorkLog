@@ -84,17 +84,11 @@
     "ueberspringen": "Skip"
   },
   "pwaInstallBanner": {
-    "myworklog_installieren": "Install MyWorkLog",
-    "als_app_auf_dem_homescreen": "As an app on your home screen — faster, offline, no browser needed",
-    "nicht_mehr_anzeigen": "Don't show again",
-    "spaeter": "Later"
-  },
-  "pwaIOSHint": {
-    "teilen": "Share",
-    "zum_homebildschirm": "Add to Home Screen"
-  },
-  "pwaInstallBtn": {
-    "installieren": "Install"
+    "myworklog_als_app": "MyWorkLog as an app",
+    "ein_tipp_auf_das_symbol": "One tap on the icon and you’re in, even offline. You choose what the app starts with.",
+    "nein_danke": "No thanks",
+    "installieren": "Install",
+    "myworklog_als_app_2": "MyWorkLog as an app"
   },
   "cmdPalette": {
     "esc": "esc",
@@ -1103,6 +1097,14 @@
   "btnApplyCustomColor": {
     "uebernehmen": "Import"
   },
+  "stAppStart": {
+    "appstart": "App start",
+    "die_app_startet_mit": "The app starts with",
+    "gilt_fuer_die_app_auf": "Applies to the app on this device",
+    "zeiterfassung": "Time tracking",
+    "berichtsheft": "Report book",
+    "die_app_startet_mit_2": "The app starts with"
+  },
   "btnResetLayout": {
     "zuruecksetzen": "Reset",
     "standardlayout_wiederherstellen": "Restore default layout"
@@ -1376,12 +1378,9 @@
   },
   "pwaInstallSection": {
     "als_app_installieren": "Install as an app",
-    "auf_den_homebildschirm": "On the home screen",
-    "status": "Status",
+    "myworklog_als_app": "MyWorkLog as an app",
+    "eigenes_symbol_eigenes_fenster_auch": "Its own icon, its own window, works offline too. You choose what the app starts with",
     "installieren": "Install"
-  },
-  "pwaStatus": {
-    "startet_wie_eine_app_schneller": "Opens like an app, faster and offline too"
   },
   "btnDeleteLocal": {
     "loeschen": "Delete"
@@ -2255,7 +2254,7 @@
           "applicationSubCategory": "Time tracking",
           "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
           "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-          "softwareVersion": "10.3.3",
+          "softwareVersion": "10.4.0",
           "datePublished": "2025-01-01",
           "dateModified": "2026-12-27",
           "inLanguage": "en",

@@ -64,7 +64,11 @@
             { k: 'breite', nurBreit: true, titel: T('Breite der Seite', 'Page width'), wahl: [
                 o('schmal', 'Schmal', 'Narrow', bild([15, 4, 18, 24, 0.5])),
                 o('normal', 'Normal', 'Normal', bild([9, 4, 30, 24, 0.5])),
-                o('breit', 'Breit', 'Wide', bild([2, 4, 44, 24, 0.5]))] }
+                o('breit', 'Breit', 'Wide', bild([2, 4, 44, 24, 0.5]))] },
+            // Nur in der installierten App: im Browser-Tab haette die Wahl keine Folge.
+            ...(window.mwlInApp && window.mwlAppStart ? [{ art: 'appstart', titel: T('Die App startet mit', 'The app starts with'), wahl: [
+                o('zeiterfassung', 'Zeiterfassung', 'Time tracking', bild([5, 16, 7, 11, 0.5], [15, 9, 7, 18, 0.5], [25, 12, 7, 15, 0.5], [35, 5, 7, 22, 0.5])),
+                o('berichtsheft', 'Berichtsheft', 'Report book', bild([15, 3, 18, 26, 0.35], [18, 8, 12, 2], [18, 13, 12, 2], [18, 18, 8, 2]))] }] : [])
         ],
         stil: () => [
             { art: 'farbe', titel: T('Farbe', 'Colour') },
@@ -206,6 +210,14 @@
     const BAU = {
         wahl: (g, id) => [wahlFeld(g, id, () => G.wert(g.k), (v) => { messen(g.k); aendern({ [g.k]: v }); zeigeOrt(g.orte); })],
         hell: (g, id) => [wahlFeld(g, id, () => istHell() ? 'light' : 'dark', (v) => { messen('hell'); aendern({}, '', v === 'light'); })],
+        // Kein Teil der Gestaltung: liegt je Geraet in mwl_app_start und geht nicht ueber den Rueckgaengig-Stapel.
+        appstart: (g, id) => {
+            const f = wahlFeld(g, id, () => window.mwlAppStart.lesen() || 'zeiterfassung', (v) => {
+                if (window.mwlAppStart.setzen(v)) messen('appstart_' + v);
+                f.nachziehen();
+            });
+            return [f];
+        },
         farbe: (g, id) => {
             const f = el('<div class="gb-farben" role="radiogroup" aria-labelledby="' + id + '"></div>');
             const app = el('<button type="button" role="radio" class="gb-farbe-app"></button>');
