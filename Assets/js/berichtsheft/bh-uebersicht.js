@@ -470,10 +470,11 @@ function hfStempel(r) {
     return '';
 }
 
-function hfRotstift(r) {
+// ganz: die volle Anmerkung, wo Platz zum Lesen ist
+function hfRotstift(r, ganz) {
     const n = r && r.approval && r.approval.state === 'rejected' && String(r.approval.note || '').trim();
     if (!n) return '';
-    return `<div class="hf-rotstift">${escapeHtml(n.length > 70 ? n.slice(0, 68) + '…' : n)}</div>`;
+    return `<div class="hf-rotstift">${escapeHtml(!ganz && n.length > 70 ? n.slice(0, 68) + '…' : n)}</div>`;
 }
 
 function renderStapel(fokusMo, r) {
@@ -494,6 +495,18 @@ function renderStapel(fokusMo, r) {
         `<div class="hf-blatt b1" role="button" tabindex="0" onclick="${klick}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-label="${escapeHtml(label)}">` +
         hfBlattInnen(fokusMo, r) +
         `</div>`;
+}
+
+// Beide Unterschriften; auch fuer das Heft am Handy (bh-wochenbuch.js)
+function hfUnterschriften(r) {
+    const cfg = hfPdfCfg();
+    const azubiUnterschrieben = r && (r.status === 'complete' || r.status === 'signed');
+    const ausbilderUnterschrieben = r && (r.status === 'signed' || (r.approval && r.approval.state === 'approved' && !r.approval.stale));
+    const nameAzubi = azubiUnterschrieben && cfg.name ? `<span class="hf-hand">${escapeHtml(String(cfg.name).trim())}</span>` : '';
+    const nameAusb = ausbilderUnterschrieben && ((r.approval && r.approval.by) || cfg.ausbilder)
+        ? `<span class="hf-hand">${escapeHtml(String((r.approval && r.approval.by) || cfg.ausbilder).trim())}</span>` : '';
+    return `<div class="hf-unterschrift"><div class="hf-us">${nameAzubi}${escapeHtml(L('Unterschrift Azubi', 'Trainee signature'))}</div>` +
+        `<div class="hf-us">${nameAusb}${escapeHtml(L('Unterschrift Ausbilder', 'Trainer signature'))}</div></div>`;
 }
 
 // Inhalt EINES Vordruck-Blatts (Kopf, fuenf Tageslinien, Rotstift,
@@ -523,19 +536,10 @@ function hfBlattInnen(fokusMo, r) {
         return `<div class="hf-blatt-tag${schule ? ' is-schule' : ''}"><span>${name}</span>${p}</div>`;
     }).join('');
 
-    const cfg = hfPdfCfg();
-    const azubiUnterschrieben = r && (r.status === 'complete' || r.status === 'signed');
-    const ausbilderUnterschrieben = r && (r.status === 'signed' || (r.approval && r.approval.state === 'approved' && !r.approval.stale));
-    const nameAzubi = azubiUnterschrieben && cfg.name ? `<span class="hf-hand">${escapeHtml(String(cfg.name).trim())}</span>` : '';
-    const nameAusb = ausbilderUnterschrieben && ((r.approval && r.approval.by) || cfg.ausbilder)
-        ? `<span class="hf-hand">${escapeHtml(String((r.approval && r.approval.by) || cfg.ausbilder).trim())}</span>` : '';
-
     return `<div class="hf-vk"><span>${escapeHtml(L('Ausbildungsnachweis', 'Training record'))}</span><b>${escapeHtml(L(`KW ${kw}`, `CW ${kw}`))}</b>` +
         `<span>${kurz(fokusMo)} ${escapeHtml(L('bis', 'to'))} ${kurz(fr)}${fr.getFullYear()}</span></div>` +
         `<div>${zeilen}</div>` + hfRotstift(r) +
-        `<div class="hf-unterschrift"><div class="hf-us">${nameAzubi}${escapeHtml(L('Unterschrift Azubi', 'Trainee signature'))}</div>` +
-        `<div class="hf-us">${nameAusb}${escapeHtml(L('Unterschrift Ausbilder', 'Trainer signature'))}</div></div>` +
-        hfStempel(r);
+        hfUnterschriften(r) + hfStempel(r);
 }
 
 // ═══════════════════════════════════════
@@ -687,10 +691,11 @@ function isoWeeksInYear(year) {
 
 // report.year ist das AUSBILDUNGSjahr (1/2/3), nicht das Kalenderjahr — der
 // Streifen muss das Kalenderjahr aus dateFrom lesen, sonst leuchtet KW 35 aus 2025
-// im Jahr 2026 mit.
+// im Jahr 2026 mit. Und zwar das Jahr der KALENDERWOCHE: der 29.12.2025 ist KW 1/2026, mit den
+// ersten vier Ziffern des Datums oeffnete eine Luecke in KW 1/2025 diesen Bericht.
 function reportCalendarYear(r) {
-    const y = parseInt(String(r.dateFrom || '').slice(0, 4), 10);
-    return Number.isFinite(y) ? y : null;
+    const d = hfAusDatum(r.dateFrom);
+    return d && !isNaN(d) ? isoWeekYear(d) : null;
 }
 
 function renderCalendarHeatmap() {
@@ -797,16 +802,18 @@ function openWeek(week, year) {
     if (filtered.length > 0) {
         viewReport(filtered[0].id);
     } else {
-        // Open new report for this week
-        openNewReportModal();
-        document.getElementById('reportWeek').value = week;
-        const { monday, friday } = getWeekDates(week, jahr);
-        document.getElementById('reportDateFrom').value = monday;
-        document.getElementById('reportDateTo').value = friday;
-        bhAusbildungsjahrVorbelegen(monday, true);
-        // Die Tagesfelder wurden im Modal schon fuer die laufende Woche gebaut.
-        if (currentMode === 'daily') renderDailyFields();
+        neueWoche(week, jahr);
     }
+}
+function neueWoche(week, jahr) {
+    openNewReportModal();
+    document.getElementById('reportWeek').value = week;
+    const { monday, friday } = getWeekDates(week, jahr);
+    document.getElementById('reportDateFrom').value = monday;
+    document.getElementById('reportDateTo').value = friday;
+    bhAusbildungsjahrVorbelegen(monday, true);
+    // Die Tagesfelder wurden im Modal schon fuer die laufende Woche gebaut.
+    if (currentMode === 'daily') renderDailyFields();
 }
 
 // ═══════════════════════════════════════
@@ -849,6 +856,7 @@ function bhImBetrieb() {
 }
 
 function renderReports() {
+    if (window.BHWochenbuch) BHWochenbuch.auffrischen();
     const list = document.getElementById('reportList');
     const emptyState = document.getElementById('emptyState');
     const reportCount = document.getElementById('reportCount');

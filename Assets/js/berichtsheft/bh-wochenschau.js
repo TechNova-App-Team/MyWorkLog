@@ -372,6 +372,8 @@ function oeffneAktuelle(blatt) {
 }
 
 function oeffnen() {
+    // Am Handy ein anderes Bild: 9 Blaetter im Raum ruckelten dort (bh-wochenbuch.js)
+    if (window.BHWochenbuch && BHWochenbuch.zustaendig()) { BHWochenbuch.oeffnen(); return; }
     liste = sortiert();
     if (!liste.length) return;
     zuletztFokus = document.activeElement;

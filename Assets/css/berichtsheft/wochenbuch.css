@@ -1,0 +1,263 @@
+/* wochenbuch.css — Teil von /berichtsheft/
+   „Alle Wochen" am Handy (bh-wochenbuch.js): ein Blatt zum Lesen, das naechste darunter, unten der
+   Schnitt des Hefts mit einer Seitenkante je Woche. Am PC steht dort die Trommel (uebersicht.css).
+
+   Ohne Media-Query: das JS entscheidet, welche der beiden Ansichten aufgeht.
+   Auf dem Papier nur Papier-Tokens, das Blatt ist in beiden Themen hell. */
+
+.wb {
+    --wb-kante: var(--papier);
+    --wb-fuss: color-mix(in srgb, var(--primary) 82%, white);
+    --wb-rand: 14px;
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    overflow: hidden;
+    contain: layout paint style;
+    background:
+        radial-gradient(90% 44% at 50% 40%, rgba(var(--primary-rgb), 0.2), transparent 74%),
+        linear-gradient(180deg, var(--buehne-1), var(--buehne-3));
+    color: var(--text-main);
+    animation: wbDa 0.18s var(--ease-out) both;
+}
+[data-theme="light"] .wb { --wb-kante: var(--papier-tinte); --wb-fuss: var(--primary); }
+.wb[hidden] { display: none; }
+@keyframes wbDa { from { opacity: 0; } }
+
+/* ── Leiste oben ──────────────────────────────────────────────── */
+.wb-oben {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: calc(8px + env(safe-area-inset-top)) 8px 8px 20px;
+}
+.wb-oben h2 { margin: 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 650; letter-spacing: -0.02em; white-space: nowrap; }
+.wb-zahl { margin-right: auto; font-size: 0.84rem; font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+.wb :is(.wb-auf, .wb-zu, .wb-schreiben) {
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--pille, 999px);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s var(--ease-out);
+}
+.wb :is(.wb-auf, .wb-zu, .wb-schreiben):active { transform: scale(0.96); }
+.wb-auf { padding: 0 18px; background: var(--text-main); color: var(--bg-deep); }
+.wb-zu { display: grid; place-items: center; width: 44px; padding: 0; background: none; color: var(--text-main); }
+.wb-zu .icon { width: 19px; height: 19px; }
+.wb :is(button, .wb-schnitt):focus-visible { outline: 2px solid var(--text-main); outline-offset: 2px; }
+.wb-blatt .wb-schreiben:focus-visible { outline-color: var(--papier-tinte); }
+
+/* ── Die Blaetter ─────────────────────────────────────────────── */
+.wb-tisch { position: relative; min-height: 0; animation: wbHoch 0.38s var(--ease-out) both; }
+@keyframes wbHoch { from { transform: translateY(36px); } }
+.wb-seiten {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: auto hidden;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    isolation: isolate;
+}
+.wb-seiten::-webkit-scrollbar { display: none; }
+.wb-seite { position: relative; flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.wb-lage { position: absolute; inset: 4px var(--wb-rand) 24px; }
+/* Das Papier selbst rollt, die Kanten stehen: so bleibt es ein Blatt und wird keine Seite */
+.wb-blatt {
+    position: absolute;
+    inset: 0;
+    overflow: hidden auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+    padding-bottom: 26px;
+    border-radius: 6px;
+    background: linear-gradient(var(--papier-rand), var(--papier-rand)) 57px 0 / 1.5px 100% no-repeat var(--papier);
+    color: var(--papier-tinte);
+    box-shadow: 0 1px 0 rgba(5, 4, 10, 0.12), 0 18px 34px -18px rgba(5, 4, 10, 0.7);
+}
+.wb-blatt::-webkit-scrollbar { display: none; }
+/* Der Text laeuft vor der Unterkante aus; ohne das lugte unter dem Blatt eine Textzeile des naechsten hervor */
+.wb-lage::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 34px;
+    border-radius: 0 0 6px 6px;
+    /* links und rechts der roten Randlinie, darueber wuerde sie doppelt so kraeftig */
+    background: linear-gradient(transparent, var(--papier) 58%) 0 0 / 57px 100% no-repeat, linear-gradient(transparent, var(--papier) 58%) 58.5px 0 / calc(100% - 58.5px) 100% no-repeat;
+    pointer-events: none;
+}
+.wb-dunkel { z-index: 1; position: absolute; inset: 0; border-radius: 6px; background: #000; opacity: 0; pointer-events: none; }
+/* Zweite Kante unter dem naechsten Blatt: da liegen noch mehr */
+.wb-rest { position: absolute; left: calc(var(--wb-rand) + 15px); right: calc(var(--wb-rand) + 15px); bottom: 8px; height: 40px; border-radius: 6px; background: color-mix(in srgb, var(--papier-2) 52%, black); }
+[data-theme="light"] .wb-rest { background: color-mix(in srgb, var(--papier-2) 86%, black); }
+.wb-rest[hidden] { display: none; }
+
+/* Beim Wischen hebt sich das vordere Blatt ab, das naechste liegt schon da und kommt hoch. Haengt
+   am Rollen selbst (Compositor), ohne JS. Browser ohne animation-timeline: schlichtes Nebeneinander.
+   Nur gefuellte Plaetze: 160 leere mitzubewegen waere Arbeit fuer nichts. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .wb-seite.ist-da { view-timeline: --wb-seite x; }
+        .ist-da > .wb-lage, .ist-da > .wb-lage > .wb-dunkel { animation: wbBlatt linear both; animation-timeline: --wb-seite; animation-range: cover; }
+        .ist-da > .wb-lage { transform-origin: 50% 100%; will-change: transform; }
+        .ist-da > .wb-lage > .wb-dunkel { animation-name: wbDunkel; will-change: opacity; }
+    }
+}
+/* 100% + zweimal der Rand = genau eine Bildschirmbreite, so weit ist der Platz noch weg */
+@keyframes wbBlatt {
+    0% { transform: translate(calc(-100% - 2 * var(--wb-rand)), 9px) scale(0.962); }
+    50% { transform: none; }
+    100% { transform: translateY(10px) rotate(-3.5deg); }
+}
+@keyframes wbDunkel { 0% { opacity: 0.42; } 50%, 100% { opacity: 0; } }
+
+/* ── Auf dem Blatt ────────────────────────────────────────────── */
+.wb-kopf { position: relative; padding: 18px 16px 16px 72px; }
+.wb :is(.wb-zeit, .wb-dazu, .wb-kw, .wb-stand) { margin: 0; }
+.wb-dazu { font-size: 0.82rem; line-height: 1.5; color: var(--papier-tinte-2); }
+.wb-kw {
+    margin-left: -3px !important;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 96;
+    font-size: 4.9rem;
+    font-weight: 750;
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+    color: var(--papier-tinte);
+}
+.wb-kw small { position: absolute; left: 16px; font-family: var(--font-main); font-size: 0.82rem; font-weight: 500; line-height: 1; letter-spacing: 0; translate: 0 3.3rem; color: var(--papier-tinte-2); }
+.wb-kw b { font-weight: inherit; }
+.wb-zeit { margin-top: 5px !important; font-size: 0.98rem; font-weight: 550; line-height: 1.4; }
+.wb-stand { margin-top: 6px !important; font-size: 0.86rem; line-height: 1.45; color: var(--papier-tinte-2); }
+.wb-stand.is-rueck { color: var(--rotstift); }
+/* Die Warnung aus bh-freigabe.js ist fuer die dunkle Buehne gefaerbt, auf Papier war sie unlesbar */
+.wb-stand.is-warnung > * { padding: 0; border: 0; background: none; font-size: inherit; color: var(--rotstift); }
+.wb-kopf .hf-stempel { top: 26px; right: 18px; bottom: auto; }
+
+.wb-tag { display: grid; grid-template-columns: 57px minmax(0, 1fr); padding: 0 16px 0 0; }
+.wb-tag + .wb-tag { margin-top: 13px; }
+.wb-tag h4 { margin: 0; padding: 4px 0 0 14px; font-size: 0.88rem; font-weight: 600; line-height: 1.35; color: var(--papier-tinte); }
+.wb-tag h4 span { display: block; }
+.wb-tag h4 small { display: block; font-size: 0.72rem; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--papier-tinte-2); }
+.wb .bt-ansicht {
+    --zeile: 26px;
+    min-width: 0;
+    padding: 0 0 0 15px;
+    font-size: 0.97rem;
+    line-height: var(--zeile);
+    color: var(--kuli);
+    overflow-wrap: break-word;
+    hyphens: auto;
+    background: repeating-linear-gradient(transparent 0 calc(var(--zeile) - 1px), var(--papier-linie) calc(var(--zeile) - 1px) var(--zeile));
+}
+.wb .bt-ansicht .bt-z { min-height: var(--zeile); }
+.wb .bt-ansicht .bt-z + .bt-z[data-art]:not([data-ebene]) { margin-top: 0; }
+.wb .bt-z strong { color: inherit; }
+.wb .bt-z[data-art]::before { color: var(--papier-tinte-2); }
+.wb-schule { display: block; height: var(--zeile); font-style: normal; font-weight: 600; }
+.wb-leer { margin: 8px 24px 0 72px; font-size: 0.97rem; line-height: 26px; color: var(--papier-tinte-2); }
+.wb .wb-schreiben { margin: 18px 0 0 72px; padding: 0 20px; background: var(--papier-tinte); color: var(--papier); }
+
+.wb-blatt .hf-rotstift { position: relative; max-width: none; margin: 20px 18px 0 72px; font-size: 1.55rem; line-height: 1.12; transform: rotate(-1.2deg); }
+.wb-blatt .hf-unterschrift { gap: 18px; margin: 58px 16px 0 72px; }
+.wb-blatt .hf-us { font-family: var(--font-main); font-size: 0.72rem; font-weight: 400; }
+.wb-blatt .hf-hand { max-width: 100%; font-size: 1.45rem; }
+
+/* ── Daumenkino: EIN Blatt, auf dem nur kurze Texte wechseln ──── */
+.wb-kino {
+    position: absolute;
+    inset: 4px var(--wb-rand) 24px;
+    z-index: 2;
+    overflow: hidden;
+    padding: 18px 16px 0 72px;
+    border-radius: 6px;
+    background: linear-gradient(var(--papier-rand), var(--papier-rand)) 57px 0 / 1.5px 100% no-repeat var(--papier);
+    color: var(--papier-tinte);
+    transform-origin: 50% 110%;
+    will-change: transform;
+    pointer-events: none;
+}
+.wb-kino[hidden] { display: none; }
+.wb-kino-text { margin: 22px 0 0; font-size: 0.97rem; line-height: 26px; color: var(--kuli); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+
+/* ── Der Schnitt ──────────────────────────────────────────────── */
+.wb-schnitt {
+    position: relative;
+    z-index: 3;
+    margin: 0 10px calc(8px + env(safe-area-inset-bottom));
+    padding: 0 6px;
+    border-radius: 10px;
+    touch-action: none;
+    cursor: ew-resize;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+/* Ohne Uebergang: bei „Bewegung reduzieren" haengt an jedem Element einer von 0.01 ms, und die Farbprobe
+   in farbenLesen() las dann dreimal die alte Farbe (kein Rot, kein Blau im Schnitt) */
+.wb-schnitt canvas { display: block; width: 100%; height: 56px; transition: none !important; }
+.wb-monate { position: relative; height: 24px; }
+.wb-monate span { position: absolute; top: 5px; font-size: 0.75rem; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-secondary); }
+.wb-monate .is-jahr { font-weight: 600; color: var(--text-main); }
+
+.wb-pfeil {
+    position: absolute;
+    left: 20px;
+    bottom: 104px;
+    z-index: 4;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: var(--pille, 999px);
+    background: var(--text-main);
+    color: var(--bg-deep);
+    font: inherit;
+    font-weight: 600;
+}
+.wb-pfeil:not(:focus-visible), .wb-ansage {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 345px) {
+    .wb-oben { gap: 6px; padding-left: 16px; }
+    .wb-zahl { font-size: 0.78rem; }
+    .wb-auf { padding-inline: 14px; }
+    .wb-kw { font-size: 4.1rem; }
+    .wb-kw small { translate: 0 2.75rem; }
+}
+/* Schmaler als 375 px reichte der Stempel in die zweistellige Wochenzahl */
+@media (max-width: 374px) {
+    .wb-kopf .hf-stempel { top: 20px; right: 12px; scale: 0.76; transform-origin: 100% 0; }
+}
+/* Quer gehalten: breites Blatt, flacher Schnitt */
+@media (max-height: 500px) {
+    .wb-oben { padding-block: 4px; }
+    /* Der Rand selbst waechst: wbBlatt rechnet damit, wie weit das naechste Blatt weg ist */
+    .wb { --wb-rand: max(14px, calc((100vw - 660px) / 2)); }
+    .wb-schnitt canvas { height: 40px; }
+    .wb-kopf { padding-block: 12px 10px; }
+    .wb-kw { font-size: 3.1rem; }
+    .wb-kw small { translate: 0 1.95rem; }
+    .wb-kopf .hf-stempel { top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wb, .wb-tisch { animation: none; }
+}
+@media (forced-colors: active) {
+    .wb-blatt, .wb-kino { border: 1px solid; }
+}

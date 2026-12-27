@@ -42,7 +42,8 @@ document.addEventListener('keydown', (e) => {
     if (inModal
         || document.getElementById('pdfModal')?.classList.contains('active')
         || document.getElementById('aiStudioPanel')?.classList.contains('open')
-        || document.getElementById('fotoImport')?.classList.contains('active')) return;
+        || document.getElementById('fotoImport')?.classList.contains('active')
+        || document.querySelector('#hfBuch:not([hidden])')) return;
 
     switch (e.key.toLowerCase()) {
         case 'n':
