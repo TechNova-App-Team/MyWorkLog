@@ -204,7 +204,7 @@
     font-variant-numeric: lining-nums;
 }
 /* Diese Stellen setzen selbst tabular-nums und verlieren damit die geerbten Versalziffern. */
-:root[data-g-schrift="buch"] :is(.hf-tage-text, .hf-h2 small, .hf-kaestchen b, .hf-kaestchen small, .hf-schau-hinweis) { font-variant-numeric: lining-nums tabular-nums; }
+:root[data-g-schrift="buch"] :is(.hf-tage-text, .hf-h2 small, .hf-kaestchen b, .hf-kaestchen small) { font-variant-numeric: lining-nums tabular-nums; }
 :root[data-g-schrift="buch"] :is(.hf-now-titel, .hf-h2, .aic-leer-t) { letter-spacing: -0.015em; font-weight: 400; }
 :root[data-g-schrift="buch"] .hf-h2 { font-size: 1.45rem; }
 :root[data-g-schrift="maschine"] { --font-display: 'Geist Mono', ui-monospace, monospace; --font-main: 'Geist Mono', ui-monospace, monospace; }
@@ -238,16 +238,16 @@
 }
 
 /* ══════════ PAPIER ══════════ */
-:root[data-g-papier] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .gb-plan),
+:root[data-g-papier] :is(.hf-blatt, .hf-karte, .report-item, .wb-papier, .gb-plan),
 :root[data-g-papier][data-g-entwurf="blatt"] .aic-woche { --papier-tinte-2: rgba(var(--papier-tinte-rgb), 0.6); }
-:root[data-g-papier="grau"] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) { --papier: #d3d4d6; --papier-2: #c3c4c7; --papier-linie: rgba(21, 19, 29, 0.17); }
-:root[data-g-papier="farbig"] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) {
+:root[data-g-papier="grau"] :is(.hf-blatt, .hf-karte, .report-item, .wb-papier, .aic-woche, .gb-plan) { --papier: #d3d4d6; --papier-2: #c3c4c7; --papier-linie: rgba(21, 19, 29, 0.17); }
+:root[data-g-papier="farbig"] :is(.hf-blatt, .hf-karte, .report-item, .wb-papier, .aic-woche, .gb-plan) {
     --papier: color-mix(in srgb, var(--primary) 24%, #ffffff);
     --papier-2: color-mix(in srgb, var(--primary) 36%, #ffffff);
     --papier-linie: rgba(var(--primary-rgb), 0.42);
     --kuli: color-mix(in srgb, var(--primary) 52%, #0c1130);
 }
-:root[data-g-papier="nacht"] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) {
+:root[data-g-papier="nacht"] :is(.hf-blatt, .hf-karte, .report-item, .wb-papier, .aic-woche, .gb-plan) {
     --papier: #23242b;
     --papier-2: #1c1d23;
     --papier-tinte: #eceaf4;
@@ -265,7 +265,7 @@
 }
 
 /* ── Lineatur: liegt als Hintergrundbild auf dem Blatt, unter Text und Randstrich ── */
-:root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"]) :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .gb-plan),
+:root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"]) :is(.hf-blatt, .hf-karte, .report-item, .gb-plan),
 :root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"])[data-g-entwurf="blatt"] :is(.aic-woche, .aic-woche-haupt) {
     background-color: var(--papier);
     background-image: var(--g-muster);
@@ -282,14 +282,28 @@
 }
 /* An :root aufgeloest nimmt das Muster die Linienfarbe von :root. Auf anderem Papier braucht es
    deshalb dieselbe Zeile noch einmal an der Papierflaeche. */
-:root[data-g-lineatur="kariert"][data-g-papier] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) { --g-muster: linear-gradient(var(--papier-linie) 1px, transparent 1px), linear-gradient(90deg, var(--papier-linie) 1px, transparent 1px); }
-:root[data-g-lineatur="punkte"][data-g-papier] :is(.hf-blatt, .hf-karte, .report-item, .hf-schau-blatt, .aic-woche, .gb-plan) { --g-muster: radial-gradient(circle at 1.5px 1.5px, var(--papier-linie) 1.3px, transparent 1.6px); }
+:root[data-g-lineatur="kariert"][data-g-papier] :is(.hf-blatt, .hf-karte, .report-item, .wb-papier, .aic-woche, .gb-plan) { --g-muster: linear-gradient(var(--papier-linie) 1px, transparent 1px), linear-gradient(90deg, var(--papier-linie) 1px, transparent 1px); }
+:root[data-g-lineatur="punkte"][data-g-papier] :is(.hf-blatt, .hf-karte, .report-item, .wb-papier, .aic-woche, .gb-plan) { --g-muster: radial-gradient(circle at 1.5px 1.5px, var(--papier-linie) 1.3px, transparent 1.6px); }
 :root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"]) .hf-blatt-tag { border-bottom-color: transparent; }
 :root[data-g-lineatur="blanko"] .hf-blatt-tag { border-bottom-color: transparent; }
-:root[data-g-lineatur="blanko"] :is(.hf-blatt.b1, .hf-blatt.b2, .hf-schau-blatt)::before,
+/* „Alle Wochen": der Randstrich ist dort selbst ein Hintergrundbild und bleibt, ausser bei blanko */
+:root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"]) :is(.wb-blatt, .wb-kino, .wd-text.wb-papier) {
+    background-image: linear-gradient(var(--papier-rand), var(--papier-rand)), var(--g-muster);
+    background-size: 1.5px 100%, var(--g-muster-mass), var(--g-muster-mass);
+    background-position: 57px 0, 0 0, 0 0;
+    background-repeat: no-repeat, repeat, repeat;
+}
+:root[data-g-lineatur="blanko"] :is(.wb-blatt, .wb-kino, .wd-text.wb-papier) { background-image: none; }
+:root[data-g-lineatur="blanko"] :is(.hf-blatt.b1, .hf-blatt.b2)::before,
 :root[data-g-lineatur="blanko"] .report-item::after { display: none; }
 
 /* ── Schrift auf dem Papier ── */
+:root[data-g-papierschrift="hand"] .wb :is(.bt-ansicht, .wb-kino-text) { font-family: var(--font-hand); font-size: 1.32rem; }
+:root[data-g-papierschrift="hand"] .wd-text.is-gross .bt-ansicht { font-size: 1.55rem; }
+:root[data-g-papierschrift="maschine"] .wd-text.is-gross .bt-ansicht { font-size: 0.95rem; }
+:root[data-g-papierschrift="hand"] .wd-text.is-eng .bt-ansicht { font-size: 1.18rem; }
+:root[data-g-papierschrift="hand"] .wd-text.is-enger .bt-ansicht { font-size: 1.06rem; }
+:root[data-g-papierschrift="maschine"] .wb :is(.bt-ansicht, .wb-kino-text) { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: -0.03em; }
 :root[data-g-papierschrift="hand"] :is(.hf-blatt-tag p, .hf-zeile-vorschau) { font-family: var(--font-hand); font-size: 1.32rem; line-height: 1.05; letter-spacing: 0; font-weight: 500; }
 :root[data-g-papierschrift="maschine"] :is(.hf-blatt-tag p, .hf-zeile-vorschau) { font-family: var(--font-mono); font-size: 0.84rem; letter-spacing: -0.03em; }
 

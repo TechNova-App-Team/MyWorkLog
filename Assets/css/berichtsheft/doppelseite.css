@@ -1,0 +1,191 @@
+/* doppelseite.css — Teil von /berichtsheft/
+   „Alle Wochen" am PC (bh-doppelseite.js): das aufgeschlagene Heft auf der Buehne. Rahmen, Kopf der
+   Seite, Tage und Schnitt kommen aus wochenbuch.css, hier stehen Heft, Falz und fliegende Blaetter.
+
+   --wd-b / --wd-h = Breite und Hoehe EINER Seite, setzt groesse() in ganzen Pixeln.
+   Farbe traegt nur der Umschlag (Akzent des Nutzers), der Rest ist Papier und Buehne. */
+
+.wb.is-doppel {
+    --wd-schatten: color-mix(in srgb, var(--papier-tinte) 55%, black);
+    background:
+        radial-gradient(58% 62% at 50% 46%, rgba(var(--primary-rgb), 0.34), transparent 78%),
+        linear-gradient(180deg, var(--buehne-1), var(--buehne-3));
+}
+.is-doppel .wb-seiten, .is-doppel .wb-auf, .is-doppel .wb-kino { display: none; }
+.is-doppel .wb-oben { padding: 14px 20px 6px 28px; }
+/* Fliegende Blaetter ragen oben und unten ueber den Tisch hinaus: sie liegen ueber Titel und Schnitt.
+   Der Schnitt baut dafuer keinen eigenen Stapel, sonst laege auch sein Zettel darunter */
+.is-doppel .wb-tisch {
+    --wd-aussen: 400px;
+    z-index: 3;
+}
+.is-doppel .wb-schnitt { z-index: auto; }
+.is-doppel .wb-oben h2 { font-size: 1.25rem; }
+.is-doppel .wb-zahl { font-size: 0.92rem; }
+
+.wd-heft {
+    --wd-b: var(--wd-aussen);
+    --wd-h: 560px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(2 * var(--wd-b));
+    height: var(--wd-h);
+    margin: calc(var(--wd-h) / -2) 0 0 calc(var(--wd-b) * -1);
+    outline: none;
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: translate 0.32s var(--ease-out);
+}
+.wd-heft.am-rand { cursor: grab; }
+.wd-heft.wird-gezogen { cursor: grabbing; transition: none; }
+.wd-heft:focus-visible > .wd-deckel { outline: 2px solid var(--text-main); outline-offset: 5px; }
+
+/* ── Umschlag und Seitenstapel ────────────────────────────────── */
+.wd-deckel {
+    position: absolute;
+    inset: -11px -19px;
+    border-radius: 10px;
+    background:
+        linear-gradient(90deg, transparent calc(50% - 15px), rgba(0, 0, 0, 0.4) calc(50% - 5px) calc(50% + 5px), transparent calc(50% + 15px)),
+        color-mix(in srgb, var(--primary) 52%, var(--papier-tinte));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 3px rgba(5, 4, 10, 0.4), 0 46px 60px -34px rgba(5, 4, 10, 0.85);
+}
+.wd-stapel {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    background: repeating-linear-gradient(90deg, var(--papier-2) 0 1px, color-mix(in srgb, var(--papier-2) 74%, var(--papier-tinte)) 1px 2px);
+}
+.wd-stapel.is-links { right: 100%; border-radius: 4px 0 0 4px; }
+.wd-stapel.is-rechts { left: 100%; border-radius: 0 4px 4px 0; }
+
+/* ── Eine Seite ───────────────────────────────────────────────── */
+.wd-seite { position: absolute; top: 0; width: var(--wd-b); height: var(--wd-h); }
+.wd-seite.is-links { left: 0; }
+.wd-seite.is-rechts { left: 50%; }
+.wd-mass { left: 0; visibility: hidden; pointer-events: none; }
+.wd-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--wd-b);
+    height: var(--wd-h);
+    overflow: hidden;
+    background: linear-gradient(var(--papier-rand), var(--papier-rand)) 57px 0 / 1.5px 100% no-repeat var(--papier);
+    color: var(--papier-tinte);
+}
+.wd-text.is-links { border-radius: 7px 0 0 7px; }
+.wd-text.is-rechts { border-radius: 0 7px 7px 0; }
+/* Der Falz: die Seite woelbt sich in die Mitte hinein */
+.wd-text::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.wd-text.is-links::after { background: linear-gradient(270deg, rgba(10, 8, 24, 0.34), rgba(10, 8, 24, 0.13) 14px, rgba(10, 8, 24, 0.045) 44px, transparent 92px); }
+.wd-text.is-rechts::after { background: linear-gradient(90deg, rgba(10, 8, 24, 0.34), rgba(10, 8, 24, 0.13) 14px, rgba(10, 8, 24, 0.045) 44px, transparent 92px); }
+.wd-text.is-innen { background: color-mix(in srgb, var(--primary) 40%, var(--papier-tinte)); }
+
+.wd-rolle { flex: 1; min-height: 0; overflow: hidden; }
+.rollt > .wd-rolle { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(var(--papier-tinte-rgb), 0.28) transparent; }
+.wd-lauf { display: flex; flex-direction: column; box-sizing: border-box; min-height: 100%; padding-bottom: 6px; }
+.wd-lauf > * { flex: none; }
+.wd-lauf > .wb-schreiben { align-self: flex-start; }
+/* Unterschriften stehen wie auf dem Vordruck unten auf der Seite */
+.wd-lauf > .hf-unterschrift { margin-top: auto; padding-top: 46px; }
+
+.wd-fuss { display: flex; flex: none; align-items: center; justify-content: space-between; height: 46px; padding: 0 20px 0 62px; }
+.wd-fuss span { margin-left: auto; font-size: 0.78rem; font-variant-numeric: tabular-nums; color: var(--papier-tinte-2); }
+.is-links > .wd-fuss { padding-right: 34px; }
+/* Geht der Text unten weiter, laeuft er aus statt mitten in der Zeile abzureissen (links und rechts der Randlinie) */
+.rollt > .wd-fuss { position: relative; }
+.rollt > .wd-fuss::before {
+    content: '';
+    position: absolute;
+    inset: auto 14px 100% 0;
+    height: 34px;
+    background: linear-gradient(transparent, var(--papier)) 0 0 / 57px 100% no-repeat, linear-gradient(transparent, var(--papier)) 58.5px 0 / calc(100% - 58.5px) 100% no-repeat;
+    pointer-events: none;
+}
+.wd-auf {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--pille, 999px);
+    background: none;
+    color: var(--papier-tinte);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s var(--ease), transform 0.12s var(--ease-out);
+}
+.wd-auf:active { transform: scale(0.96); }
+.wb .wd-auf:focus-visible, .wd-text .wb-schreiben:focus-visible { outline-color: var(--papier-tinte); }
+@media (hover: hover) and (pointer: fine) {
+    .wd-seite:hover .wd-auf { background: rgba(var(--papier-tinte-rgb), 0.08); }
+    .wd-seite .wd-auf:hover { background: var(--papier-tinte); color: var(--papier); }
+}
+
+/* Lange Wochen: erst engere Zeilen, dann rollt die Seite (passt() in bh-doppelseite.js) */
+.wd-text .bt-ansicht { font-size: 0.95rem; }
+.wd-text.is-gross .bt-ansicht { --zeile: 31px; font-size: 1.12rem; }
+.wd-text.is-gross .wb-tag + .wb-tag { margin-top: 20px; }
+.wd-text.is-gross .wb-tag h4 { padding-top: 5px; font-size: 1rem; }
+.wd-text.is-gross .wb-tag h4 small { font-size: 0.78rem; }
+.wd-text.is-eng .bt-ansicht { --zeile: 22px; font-size: 0.875rem; }
+.wd-text.is-eng .wb-tag + .wb-tag { margin-top: 8px; }
+.wd-text.is-eng .wb-tag h4 { padding-top: 2px; font-size: 0.82rem; }
+.wd-text.is-eng .wd-lauf > .hf-unterschrift { padding-top: 34px; }
+.wd-text.is-enger .bt-ansicht { --zeile: 19px; font-size: 0.8125rem; }
+.wd-text.is-enger .wb-tag + .wb-tag { margin-top: 5px; }
+.wd-text.is-enger .wb-tag h4 small { font-size: 0.66rem; }
+/* Vorbeifliegende Seiten tragen nur Kopf und erste Zeile, die leeren Linien darunter machen sie zur Heftseite */
+.wd-text .wb-kino-text { display: block; min-height: 312px; margin: 8px 16px 0 57px; padding: 0 0 0 15px; background: repeating-linear-gradient(transparent 0 25px, var(--papier-linie) 25px 26px); }
+
+/* Flaches Fenster (Laptop mit viel Browser drumherum): der Seitenkopf wird eine Zeile kuerzer */
+.is-flach .wb-kopf { padding-block: 12px 10px; }
+.is-flach .wb-kw { font-size: 3.2rem; }
+.is-flach .wb-kw small { translate: 0 2rem; }
+.is-flach .wb-zeit { margin-top: 2px !important; font-size: 0.9rem; }
+.is-flach .wb-kopf .hf-stempel { top: 16px; }
+.is-flach .wd-fuss { height: 40px; }
+
+/* ── Deckblatt ────────────────────────────────────────────────── */
+.wd-deck-t { margin: 0; padding: 26% 40px 0 72px; font-family: var(--font-display); font-variation-settings: 'opsz' 96; font-size: clamp(2.3rem, calc(var(--wd-b) * 0.1), 3.9rem); font-weight: 750; line-height: 1; letter-spacing: -0.045em; }
+.wd-deck { margin: 34px 40px 0 72px; }
+.wd-deck div { padding: 9px 0; border-bottom: 1px solid var(--papier-linie); }
+.wd-deck dt { font-size: 0.76rem; color: var(--papier-tinte-2); }
+.wd-deck dd { margin: 1px 0 0; font-size: 1rem; line-height: 1.4; color: var(--kuli); overflow-wrap: anywhere; }
+.wd-deck-n { margin: 20px 40px 0 72px; font-size: 0.9rem; color: var(--papier-tinte-2); }
+
+/* ── Fliegende Blaetter ───────────────────────────────────────── */
+/* perspective und preserve-3d zusammen: alle Blaetter teilen sich EINEN Raum und verdecken einander richtig */
+.wd-fluege { position: absolute; inset: 0; z-index: 3; perspective: 2700px; perspective-origin: 50% 42%; transform-style: preserve-3d; pointer-events: none; }
+.wd-blatt { position: absolute; left: 50%; top: 0; width: 0; height: 100%; transform-style: preserve-3d; }
+.wd-streif { position: absolute; left: 0; top: 0; height: 100%; transform-style: preserve-3d; transform-origin: 0 50%; will-change: transform; }
+.wd-face { position: absolute; left: 0; top: 0; height: 100%; overflow: hidden; }
+.wd-face.is-hinten { transform: rotateY(180deg); }
+.wd-licht { position: absolute; inset: 0; background: linear-gradient(90deg, var(--wd-schatten), transparent); opacity: 0; will-change: opacity; }
+.is-vorn > .wd-licht.is-aussen, .is-hinten > .wd-licht:not(.is-aussen) { background: linear-gradient(270deg, var(--wd-schatten), transparent); }
+.wd-schatten { position: absolute; z-index: 2; top: 0; width: 50%; height: 100%; opacity: 0; pointer-events: none; will-change: opacity; }
+.wd-schatten.is-links { left: 0; background: linear-gradient(270deg, rgba(10, 8, 24, 0.62), rgba(10, 8, 24, 0.2) 55%, transparent); }
+.wd-schatten.is-rechts { left: 50%; background: linear-gradient(90deg, rgba(10, 8, 24, 0.62), rgba(10, 8, 24, 0.2) 55%, transparent); }
+
+/* ── Pfeile neben dem Heft, Schnitt darunter ──────────────────── */
+.is-doppel .wb-pfeil { top: 50%; bottom: auto; width: 52px; height: 52px; margin-top: -26px; background: color-mix(in srgb, var(--text-main) 11%, transparent); color: var(--text-main); }
+.is-doppel .wb-pfeil.is-zurueck { left: max(14px, calc(50% - var(--wd-aussen) - 92px)); }
+.is-doppel .wb-pfeil.is-vor { right: max(14px, calc(50% - var(--wd-aussen) - 92px)); left: auto; }
+@media (hover: hover) and (pointer: fine) {
+    .is-doppel .wb-pfeil:not(:disabled):hover { background: var(--text-main); color: var(--bg-deep); }
+}
+.is-doppel .wb-schnitt { width: min(1100px, calc(100% - 180px)); margin: 6px auto calc(12px + env(safe-area-inset-bottom)); }
+
+@media (prefers-reduced-motion: reduce) {
+    .wd-heft { transition: none; }
+}
+@media (forced-colors: active) {
+    .wd-text { border: 1px solid; }
+}

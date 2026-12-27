@@ -497,7 +497,7 @@ function renderStapel(fokusMo, r) {
         `</div>`;
 }
 
-// Beide Unterschriften; auch fuer das Heft am Handy (bh-wochenbuch.js)
+// Beide Unterschriften; auch fuer „Alle Wochen" (bh-wochenbuch.js)
 function hfUnterschriften(r) {
     const cfg = hfPdfCfg();
     const azubiUnterschrieben = r && (r.status === 'complete' || r.status === 'signed');
@@ -510,9 +510,8 @@ function hfUnterschriften(r) {
 }
 
 // Inhalt EINES Vordruck-Blatts (Kopf, fuenf Tageslinien, Rotstift,
-// Unterschriften, Stempel). Teilen sich der Stapel auf der Buehne und die
-// Wochenschau (bh-wochenschau.js) — zwei Fassungen desselben Blatts wuerden
-// auseinanderlaufen (CLAUDE.md: Markup nie ein zweites Mal ablegen).
+// Unterschriften, Stempel) fuer den Stapel auf der Buehne. „Alle Wochen" zeigt
+// den ganzen Wochentext und baut ihn selbst (blattHtml in bh-wochenbuch.js).
 function hfBlattInnen(fokusMo, r) {
     const kw = getWeekNumber(fokusMo);
     const fr = new Date(fokusMo); fr.setDate(fr.getDate() + 4);

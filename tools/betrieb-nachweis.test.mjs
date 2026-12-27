@@ -99,7 +99,7 @@ function lade(lang, kontoDaten) {
         'function abLocale() { return "de-DE"; }',
         'var firmaStand = ' + JSON.stringify((kontoDaten && kontoDaten.__stand) || null) + ';',
         'var firmaMeldung = ' + JSON.stringify((kontoDaten && kontoDaten.__meldung) || '') + ';',
-        hole('stufe'), hole('stufenInhalt'), hole('fmtTag'), holeBlock('var FIRMA_GRUND = {', '        };'), hole('firmaGrund'), hole('firmaAdressen'), hole('firmaInhalt'),
+        hole('stufe'), hole('stufenInhalt'), hole('fmtTag'), hole('fmtTagJahr'), holeBlock('var FIRMA_GRUND = {', '        };'), hole('firmaGrund'), hole('firmaAdressen'), hole('firmaInhalt'),
         'return { nachweisZeile, wegFirmenadresse, wegManuell, wegPostfach, postfachGrund, freischaltText, freischaltMailto, stufenInhalt, firmaInhalt };',
     ].join('\n');
     return new Function(quelle)();

@@ -1,85 +1,262 @@
+/* ausbilder-rahmenplan.css — Reiter „Ausbildungsstand“
+   Ein aufgeschlagener Ausbildungsplan: Abschnitte, Lernziele, ein Lernziel mit seinen Wochen.
+   Ein Feld je Lernziel statt eines Balkens: der Balken zeigte nur, WIE VIEL fehlt, die Felder zeigen WAS.
+   Papier ist nur die Woche aus dem Berichtsheft, denn nur sie ist in Wirklichkeit Papier.
+   Laedt VOR dem Inline-<style> der Seite: jede Regel traegt deshalb .ab-plan davor. */
+
 .ab-plan {
-    font-size: .94rem;
+    --feld: 11px;
+    padding-top: 34px;
+    font-size: 0.94rem;
     line-height: 1.5;
+    color: var(--text-main);
     overflow-wrap: anywhere;
-    color: var(--text-main);
+    scroll-margin-top: var(--kopf-h, 60px);
 }
-.ab-plan :is(header, .arp-filter, .arp-werkzeug, .arp-beleg, .arp-form > div) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-}
-.ab-plan header { justify-content: space-between; align-items: end; gap: 14px; }
-.ab-plan header > * { min-width: 0; max-width: 100%; }
-.ab-plan h2 { font-size: 1.25rem; letter-spacing: -.025em; }
-.ab-plan h3 { font-weight: 500; font-size: .95rem; max-width: 80ch; }
-.ab-plan p, .ab-plan label, .ab-plan small {
-    color: var(--text-muted);
-    font-size: .85rem;
-    max-width: 85ch;
-}
-.ab-plan p { margin: 6px 0; }
-.ab-plan a { color: inherit; text-underline-offset: 3px; }
-.ab-plan label { display: grid; gap: 4px; min-width: 0; }
-.ab-plan :is(button, input, select) {
-    border: 1px solid var(--border-strong);
-    background: var(--bg-card);
-    border-radius: var(--radius-sm);
-    color: var(--text-main);
-    font: inherit;
-    min-height: 42px;
-    max-width: 100%;
-    padding: 8px 12px;
-}
-.ab-plan :is(select, input) { display: block; width: 100%; min-width: 0; font-size: 1rem; text-overflow: ellipsis; }
-.ab-plan input[type="search"] { flex: 0 1 280px; width: auto; min-height: 36px; padding: 6px 12px; font-size: .86rem; }
-.ab-plan button { cursor: pointer; font-size: .86rem; font-weight: 550; }
-.ab-plan button:disabled { opacity: .6; cursor: wait; }
-.ab-plan button[aria-pressed="true"], .ab-plan .arp-aktion {
-    background: var(--primary-dim);
-    border-color: var(--primary);
-    box-shadow: inset 0 -3px var(--primary);
-}
-.ab-plan button[aria-pressed="true"]::before { content: "✓ "; }
-.ab-plan :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.ab-plan .arp-status { margin: 10px 0 24px; }
-.ab-plan .arp-form { max-width: 640px; display: grid; gap: 16px; }
 .ab-plan [hidden] { display: none; }
-.ab-plan .arp-leiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 22px 0 14px; }
-/* Dieselben Filterknoepfe wie im Reiter „Prüfen“ (.abq-chips): gefuellt = gewaehlt. */
-.ab-plan .arp-filter { gap: 4px; margin-left: -11px; }
-.ab-plan .arp-filter button { min-height: 32px; padding: 6px 11px; border-color: transparent; background: none; box-shadow: none; border-radius: 9px; font-size: .84rem; font-weight: 500; color: var(--text-muted); }
-.ab-plan .arp-filter button[aria-pressed="true"] { background: var(--schleier, var(--primary-dim)); color: var(--text-main); }
-.ab-plan .arp-filter button[aria-pressed="true"]::before { content: none; }
-.ab-plan .arp-filter b { margin-left: 5px; font-weight: 400; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-.ab-plan details { border-top: 1px solid var(--border); }
-.ab-plan summary { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; cursor: pointer; list-style: none; padding: 15px 4px; font-weight: 500; }
-.ab-plan summary::-webkit-details-marker { display: none; }
-.ab-plan summary::before { content: ""; width: 7px; height: 7px; border: solid var(--text-faint); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .18s cubic-bezier(.16, 1, .3, 1); }
-.ab-plan details[open] > summary::before { transform: rotate(45deg); }
-.ab-plan summary > span:last-child { display: flex; align-items: center; gap: 14px; color: var(--text-muted); font-weight: 450; font-size: .82rem; font-variant-numeric: tabular-nums; }
-.ab-plan .arp-balken { display: block; width: 96px; height: 4px; border-radius: 2px; background: var(--schleier, var(--border)); overflow: hidden; }
-.ab-plan .arp-balken i { display: block; height: 100%; border-radius: 2px; background: color-mix(in srgb, var(--success) 65%, var(--bg-deep)); }
-.ab-plan summary small { display: inline-block; margin-left: 12px; font-weight: 450; white-space: nowrap; }
-.ab-plan .arp-prio { font-weight: 650; color: var(--text-main); }
-.ab-plan section { border-top: 1px solid var(--border); padding: 16px 4px 16px 28px; }
-.ab-plan .arp-werkzeug, .ab-plan .arp-beleg { margin-top: 12px; }
-.ab-plan .arp-wahl:not(:empty) { max-width: 640px; margin-top: 16px; }
-.ab-plan .arp-beleg button { border: none; padding: 6px; text-decoration: underline; text-underline-offset: 3px; }
-.ab-plan .arp-beleg button:last-child { color: var(--text-muted); }
-@media (hover:hover) {
-    .ab-plan button:hover, .ab-plan summary:hover { background: var(--primary-dim); }
+.ab-plan button { font: inherit; color: inherit; cursor: pointer; }
+.ab-plan button:disabled { cursor: wait; }
+.ab-plan :focus-visible { outline: 2px solid var(--text-main); outline-offset: 2px; }
+.ab-plan .arp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Bedienelemente ─────────────────────────────────────────── */
+.ab-plan .arp-text {
+    padding: 0; border: 0; background: none;
+    font-weight: 500; color: var(--text-main);
+    text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px;
+    transition: text-decoration-color 0.16s ease;
 }
-@media (max-width: 760px) {
-    .ab-plan header > label { width: 100%; }
-    .ab-plan summary { grid-template-columns: 12px minmax(0, 1fr); }
-    .ab-plan summary > span:last-child { grid-column: 2; }
-    .ab-plan summary small { display: block; margin: 4px 0 0; }
-    .ab-plan section { padding: 14px 0 14px 24px; }
-    .ab-plan .arp-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 5px; max-width: calc(100% + 32px); }
-    .ab-plan .arp-filter button { flex: 0 0 auto; }
-    .ab-plan .arp-leiste { flex-wrap: nowrap; flex-direction: column; align-items: stretch; }
-    .ab-plan input[type="search"] { flex: 0 0 auto; min-height: 44px; font-size: 1rem; }
-    .ab-plan button { min-height: 44px; }
+.ab-plan .arp-haupt {
+    min-height: 42px; padding: 9px 18px; border: 0; border-radius: var(--form);
+    background: var(--ink); color: var(--on-ink); font-size: 0.92rem; font-weight: 600;
+    transition: transform 0.16s var(--gleit), opacity 0.16s ease;
+}
+.ab-plan .arp-haupt:active { transform: scale(0.98); }
+.ab-plan .arp-haupt:disabled { opacity: 0.45; cursor: default; transform: none; }
+.ab-plan .arp-still-knopf {
+    min-height: 40px; padding: 8px 15px; border: 1px solid var(--border-strong); border-radius: var(--form);
+    background: none; font-size: 0.9rem; font-weight: 500;
+    transition: background-color 0.16s ease;
+}
+.ab-plan :is(select, input) {
+    width: 100%; min-width: 0; min-height: 44px; padding: 9px 13px;
+    border: 1px solid var(--border-strong); border-radius: var(--form);
+    background: var(--bg-raise); color: var(--text-main); font: inherit; font-size: 1rem; text-overflow: ellipsis;
+}
+
+/* ── Wer ────────────────────────────────────────────────────── */
+.ab-plan .arp-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px; }
+.ab-plan .arp-namen { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.ab-plan .arp-namen > * {
+    padding: 2px 0; border: 0; background: none;
+    font-family: var(--font-display); font-size: 1.72rem; font-weight: 600; letter-spacing: -0.034em; line-height: 1.2;
+    color: var(--text-faint); transition: color 0.16s ease;
+}
+.ab-plan .arp-namen > :is([aria-pressed="true"], span) { color: var(--text-main); }
+.ab-plan .arp-az { display: grid; gap: 5px; width: min(100%, 340px); font-size: 0.86rem; color: var(--text-muted); }
+.ab-plan .arp-az[hidden] { display: none; }
+.ab-plan .arp-abgleich { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; font-size: 0.86rem; color: var(--text-muted); }
+.ab-plan .arp-titel { margin-top: 8px; color: var(--text-muted); }
+.ab-plan .arp-titel h2 { font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; color: var(--text-main); }
+.ab-plan .arp-titel p { max-width: 80ch; font-size: 0.92rem; }
+.ab-plan .arp-titel a { color: inherit; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
+.ab-plan .arp-titel .arp-text { margin-left: 8px; }
+.ab-plan .arp-achtung { margin-top: 6px; color: var(--wartet); }
+
+/* ── Filter und Suche gelten fuer alle drei Bereiche ────────── */
+.ab-plan .arp-leiste { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 26px; }
+.ab-plan .arp-filter { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -12px; }
+.ab-plan .arp-filter button {
+    min-height: 36px; padding: 6px 12px; border: 0; border-radius: var(--form); background: none;
+    font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+    transition: color 0.16s ease, background-color 0.16s ease;
+}
+.ab-plan .arp-filter button[aria-pressed="true"] { background: var(--bg-raise); color: var(--text-main); }
+.ab-plan .arp-filter b { margin-left: 4px; font-weight: 500; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.ab-plan input[type="search"] { flex: 0 1 260px; min-height: 40px; padding: 7px 13px; font-size: 0.92rem; }
+
+/* ── Das Feld: voll = vermittelt, halb blau = Woche zugeordnet, leer = nichts ── */
+.ab-plan .arp-feld {
+    display: block; flex: 0 0 auto; width: var(--feld); height: var(--feld);
+    border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--text-faint);
+}
+.ab-plan .arp-feld.is-woche { background: linear-gradient(to top, var(--feld-woche) 55%, transparent 55%); box-shadow: inset 0 0 0 1.5px var(--feld-woche); }
+.ab-plan .arp-feld.is-voll { background: var(--text-main); box-shadow: none; }
+.ab-plan .arp-feld.is-fern { opacity: 0.22; }
+/* Kuli-Blau aus dem Heft liegt auf Graphit bei 1,6:1. Aufgehellt 4,6:1, im Hellen bleibt es das Kuli-Blau. */
+.ab-plan { --feld-woche: color-mix(in srgb, var(--kuli) 45%, var(--papier)); }
+[data-theme="light"] .ab-plan { --feld-woche: var(--kuli); }
+
+/* ── Drei Bereiche ──────────────────────────────────────────── */
+.ab-plan .arp-plan {
+    display: grid; grid-template-columns: minmax(250px, 0.82fr) minmax(0, 1.35fr) minmax(330px, 1fr);
+    gap: 0 36px; align-items: start; margin-top: 18px; border-top: 1px solid var(--border);
+}
+/* Die Abschnitte laufen mit der Seite, Lernziele und Lernziel bleiben daneben stehen: beim
+   12. Abschnitt laege die Antwort sonst oberhalb des Bildes. */
+.ab-plan :is(.arp-mitte, .arp-rechts) {
+    position: sticky; top: calc(var(--kopf-h, 60px) + 12px); min-height: calc(100dvh - var(--kopf-h, 60px) - 24px);
+    max-height: calc(100dvh - var(--kopf-h, 60px) - 24px); overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
+}
+.ab-plan .arp-links { padding: 18px 0 32px; }
+.ab-plan .arp-legende { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; font-size: 0.82rem; color: var(--text-muted); }
+.ab-plan .arp-legende span { display: inline-flex; align-items: center; gap: 7px; }
+.ab-plan .arp-abschnitte { margin: 0 -12px; }
+.ab-plan .arp-abschnitte button {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 14px; align-items: end;
+    width: 100%; padding: 12px; border: 0; border-radius: var(--form); background: none; text-align: left;
+    transition: background-color 0.16s ease;
+}
+.ab-plan .arp-abschnitte button[aria-current="true"] { background: var(--bg-raise); }
+.ab-plan .arp-abschnitt-t { grid-column: 1 / -1; font-size: 0.92rem; font-weight: 500; line-height: 1.4; }
+.ab-plan .arp-felder { display: flex; flex-wrap: wrap; gap: 4px; }
+.ab-plan .arp-abschnitt-n { font-size: 0.82rem; line-height: 1.2; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ab-plan .arp-abschnitte .is-leer :is(.arp-abschnitt-t, .arp-abschnitt-n) { color: var(--text-faint); }
+.ab-plan .arp-fussnote { margin-top: 20px; font-size: 0.82rem; color: var(--text-muted); }
+
+/* ── Lernziele ──────────────────────────────────────────────── */
+.ab-plan .arp-mitte { padding: 18px 12px 32px; margin: 0 -12px; }
+.ab-plan .arp-liste h3 { font-family: var(--font-display); font-size: 1.32rem; font-weight: 600; letter-spacing: -0.026em; line-height: 1.22; text-wrap: balance; }
+.ab-plan .arp-liste h4 { margin: 22px 0 2px; font-size: 0.86rem; font-weight: 500; color: var(--text-muted); }
+.ab-plan .arp-angaben { margin-top: 5px; font-size: 0.86rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.ab-plan .arp-leer { margin-top: 14px; color: var(--text-muted); }
+.ab-plan .arp-zeile {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 14px; align-items: start;
+    width: calc(100% + 24px); margin: 0 -12px; padding: 12px; border: 0; border-radius: var(--form);
+    background: none; text-align: left; transition: background-color 0.16s ease;
+}
+.ab-plan .arp-liste > :is(h3, .arp-angaben) + .arp-zeile { margin-top: 12px; }
+.ab-plan .arp-zeile .arp-feld { --feld: 13px; margin-top: 4px; }
+.ab-plan .arp-zeile-t { max-width: 64ch; line-height: 1.48; }
+.ab-plan .arp-zeile-n { display: grid; justify-items: end; font-size: 0.82rem; line-height: 1.7; color: var(--text-muted); white-space: nowrap; }
+.ab-plan .arp-prio { font-weight: 600; color: var(--text-main); }
+.ab-plan .arp-zeile[aria-current="true"] { background: var(--bg-raise); }
+
+/* ── Ein Lernziel ───────────────────────────────────────────── */
+.ab-plan .arp-rechts { padding: 18px 0 32px 36px; border-left: 1px solid var(--border); }
+.ab-plan .arp-rechts h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.014em; line-height: 1.42; }
+.ab-plan .arp-belege { display: grid; gap: 16px; justify-items: start; margin-top: 18px; }
+.ab-plan .arp-belege > .arp-wahl:empty { display: none; }
+.ab-plan .arp-still { color: var(--text-muted); font-size: 0.92rem; }
+.ab-plan :is(.arp-beleg, .arp-wahl) { width: 100%; }
+.ab-plan .arp-blatt {
+    padding: 14px 18px 16px; border-radius: 3px;
+    background: var(--papier); color: var(--papier-tinte); box-shadow: var(--papier-schatten);
+}
+.ab-plan .arp-blatt-kopf { padding-bottom: 8px; border-bottom: 1px solid var(--papier-linie); font-family: var(--font-vordruck); font-size: 0.68rem; letter-spacing: 0; color: var(--papier-tinte-2); }
+.ab-plan .arp-blatt-text { color: var(--kuli); font-size: 0.92rem; line-height: 1.62; }
+.ab-plan .arp-blatt-kopf + .arp-blatt-text { margin-top: 9px; }
+.ab-plan .arp-beleg-fuss { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-size: 0.88rem; }
+.ab-plan .arp-beleg-fuss [data-aktion="loesen"] { color: var(--text-muted); }
+.ab-plan .arp-wahl { display: grid; gap: 12px; justify-items: start; }
+.ab-plan .arp-wahl > :is(label, .arp-blatt) { width: 100%; }
+.ab-plan .arp-wahl label { display: grid; gap: 5px; font-size: 0.86rem; color: var(--text-muted); }
+.ab-plan .arp-urteil { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); }
+.ab-plan .arp-urteil p { font-size: 0.88rem; color: var(--text-muted); }
+.ab-plan .arp-werkzeug { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ab-plan .arp-schalter {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 17px 9px 14px;
+    border: 1px solid var(--border-strong); border-radius: var(--form); background: none; font-size: 0.94rem; font-weight: 600;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.ab-plan .arp-schalter .arp-feld { --feld: 15px; }
+.ab-plan .arp-schalter[aria-pressed="true"] { background: var(--bg-raise); border-color: var(--text-muted); }
+
+/* ── Einrichten: ein Formular ───────────────────────────────── */
+.ab-plan .arp-form { display: grid; max-width: 720px; margin-top: 26px; padding: 26px 28px 24px; border-radius: 14px; background: var(--bg-card); }
+.ab-plan .arp-form h2 { font-family: var(--font-display); font-size: 1.42rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+.ab-plan .arp-form p { max-width: 62ch; font-size: 0.92rem; color: var(--text-muted); }
+.ab-plan .arp-form-kopf { padding-bottom: 20px; }
+.ab-plan .arp-form-kopf p { margin-top: 5px; }
+.ab-plan .arp-form label { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); font-size: 0.92rem; }
+.ab-plan .arp-form label[hidden] { display: none; }
+.ab-plan .arp-info:not(:empty) { padding: 14px 0 0; border-top: 1px solid var(--border); }
+.ab-plan .arp-form-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-top: 20px; }
+
+.ab-plan .arp-zurueck { display: none; }
+
+@media (hover: hover) {
+    .ab-plan .arp-text:hover { text-decoration-color: currentColor; }
+    .ab-plan .arp-haupt:hover:not(:disabled) { opacity: 0.9; }
+    .ab-plan .arp-still-knopf:hover { background: var(--bg-raise); }
+    .ab-plan .arp-namen > button:hover, .ab-plan .arp-filter button:hover { color: var(--text-main); }
+    .ab-plan :is(.arp-abschnitte button, .arp-zeile):not([aria-current="true"]):hover { background: var(--bg-card); }
+    .ab-plan .arp-felder .arp-feld:hover { outline: 1.5px solid var(--text-main); outline-offset: 1.5px; }
+    .ab-plan .arp-schalter:hover { border-color: var(--text-muted); }
+}
+
+/* Untereinander stand das Ergebnis eines Klicks bei 1050 px oft eine ganze Seite über der Liste.
+   Die Zusatzangaben passen unter den Text, so bleiben alle drei Spalten im Blick. */
+@media (min-width: 900px) and (max-width: 1239px) {
+    .ab-plan .arp-plan { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) minmax(260px, 1fr); column-gap: 32px; }
+    .ab-plan .arp-rechts { padding-left: 20px; }
+    .ab-plan .arp-abschnitte button { grid-template-columns: minmax(0, 1fr); }
+    .ab-plan .arp-schalter { padding-inline: 8px; gap: 6px; }
+}
+@media (max-width: 1239px) {
+    .ab-plan .arp-zeile { grid-template-columns: auto minmax(0, 1fr); }
+    .ab-plan .arp-zeile-n { grid-column: 2; grid-row: 2; grid-auto-flow: column; justify-content: start; gap: 12px; margin-top: 4px; }
+}
+
+/* ── Handy: drei Ansichten nacheinander, jede mit Rueckweg ──── */
+@media (max-width: 899px) {
+    .ab-plan { --feld: 12px; display: flex; flex-direction: column; padding-top: 16px; }
+    .ab-plan .arp-kopf { display: contents; }
+    .ab-plan .arp-inhalt { order: 1; }
+    /* Beim Lernziel steht die Rueckmeldung unter den Schaltern, sonst laege sie ausserhalb des Bildes. */
+    .ab-plan .arp-abgleich:has(.is-ruhig), .ab-plan[data-tiefe="2"] .arp-abgleich { order: 2; }
+    .ab-plan .arp-namen { gap: 0 20px; }
+    .ab-plan .arp-namen > button { min-height: 44px; font-size: 1.36rem; }
+    .ab-plan .arp-namen > span { font-size: 1.5rem; }
+    .ab-plan .arp-titel { margin-top: 4px; }
+    .ab-plan .arp-titel .arp-text { display: block; min-height: 44px; margin: 0; }
+    .ab-plan .arp-abgleich .arp-text { min-height: 44px; }
+    .ab-plan .arp-leiste { display: grid; margin-top: 8px; }
+    .ab-plan .arp-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 4px; }
+    .ab-plan .arp-filter button { flex: 0 0 auto; min-height: 44px; }
+    .ab-plan input[type="search"] { min-height: 46px; font-size: 1rem; }
+
+    .ab-plan .arp-plan { display: block; margin-top: 14px; }
+    .ab-plan :is(.arp-mitte, .arp-rechts) { position: static; min-height: 0; max-height: none; overflow: visible; margin: 0; padding: 0 0 24px; border: 0; }
+    .ab-plan[data-tiefe="0"] .arp-rechts,
+    .ab-plan[data-tiefe="0"]:not(.zeigt-treffer) .arp-mitte,
+    .ab-plan[data-tiefe="0"].zeigt-treffer :is(.arp-links, .arp-zurueck),
+    .ab-plan[data-tiefe="1"] :is(.arp-namen, .arp-az, .arp-abgleich:has(.is-ruhig), .arp-titel, .arp-leiste, .arp-links, .arp-rechts),
+    .ab-plan[data-tiefe="2"] :is(.arp-titel, .arp-leiste, .arp-links, .arp-mitte, .arp-namen, .arp-az, [data-laden]) { display: none; }
+    .ab-plan:is([data-tiefe="1"], [data-tiefe="2"]) .arp-plan { margin-top: 0; border-top: 0; }
+    .ab-plan:is([data-tiefe="1"], [data-tiefe="2"]) { padding-top: 8px; }
+
+    .ab-plan .arp-links { padding: 16px 0 24px; }
+    .ab-plan .arp-abschnitte button { padding: 15px 12px; border-radius: 0; border-top: 1px solid var(--border); }
+    .ab-plan .arp-abschnitte button:first-child { border-top: 0; }
+    .ab-plan .arp-abschnitte { margin: 0 -16px; }
+    .ab-plan .arp-abschnitte button { padding-inline: 16px; }
+    .ab-plan .arp-abschnitte button[aria-current="true"] { background: none; }
+    .ab-plan .arp-abschnitte .is-leer { display: none; }
+    .ab-plan .arp-abschnitt-t { font-size: 1rem; }
+
+    .ab-plan .arp-zurueck {
+        display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin-left: -6px; padding: 0 10px 0 0; border-radius: var(--form);
+        border: 0; background: none; font-weight: 500; color: var(--text-muted);
+    }
+    .ab-plan .arp-zurueck svg { width: 22px; height: 22px; }
+    .ab-plan .arp-liste h3 { margin-top: 6px; font-size: 1.5rem; }
+    .ab-plan .arp-zeile { width: calc(100% + 32px); margin: 0 -16px; padding: 15px 16px; border-radius: 0; border-top: 1px solid var(--border); }
+    .ab-plan .arp-zeile[aria-current="true"] { background: none; }
+    .ab-plan .arp-zeile-t { font-size: 1rem; }
+
+    .ab-plan .arp-rechts h3 { margin-top: 6px; font-size: 1.24rem; line-height: 1.36; }
+    .ab-plan .arp-beleg-fuss .arp-text, .ab-plan .arp-still-knopf, .ab-plan .arp-haupt { min-height: 44px; }
+    .ab-plan :is(.arp-still-knopf, .arp-wahl .arp-haupt) { width: 100%; min-height: 48px; }
+    .ab-plan .arp-werkzeug { display: grid; grid-template-columns: 1fr 1fr; }
+    .ab-plan .arp-schalter { min-height: 52px; justify-content: center; }
+
+    .ab-plan .arp-form { margin: 16px -4px 0; padding: 22px 18px; }
+    .ab-plan .arp-form label { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+    .ab-plan .arp-form-fuss > * { width: 100%; min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ab-plan * { transition: none !important; }
 }

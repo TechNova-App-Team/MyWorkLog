@@ -1,0 +1,642 @@
+/* ausbilder-pult.css — Kopfleiste, „Prüfen“ und „Azubis“ im Ausbilder-Portal
+   Laedt nach ausbilder-heft.css. Ersetzt ausbilder-pruefen.css und ausbilder-buehne.css.
+
+   Aufteilung, die nicht kippen darf:
+   - Das Blatt ist der Arbeitsplatz. Es liegt frei auf dem Tisch, nicht in einem Kasten.
+   - Die Entscheidung steht breit in der Spalte daneben, schmal am Daumen. Nie ueber dem Text.
+   - EIN Schaustueck: die Blattreihe (Assets/js/ausbilder-blaetter.js). Sonst nichts.
+   - Vor der ersten Woche hoechstens 170 px Buehne, sonst rutscht das Blatt unter die Falz. */
+
+body.is-konto { --kopf-h: 60px; --spalte: 288px; --rand: 268px; background: var(--bg-deep); }
+.ab-wrap.is-konto { max-width: 1520px; padding: 0 36px 72px; }
+body.is-konto .abk-textknopf {
+    font-weight: 500; color: var(--text-main);
+    text-decoration-color: var(--border-strong); text-underline-offset: 3px;
+}
+body.is-konto .abk-textknopf:hover { text-decoration-color: currentColor; }
+body.is-konto .ab-btn { border-radius: var(--form); }
+body.is-konto .ab-btn:focus-visible,
+body.is-konto button:focus-visible,
+body.is-konto input:focus-visible,
+body.is-konto select:focus-visible,
+body.is-konto summary:focus-visible { outline: 2px solid var(--text-main); outline-offset: 2px; box-shadow: none; }
+
+/* ── Kopfleiste: ein Register. Der offene Reiter geht in den Tisch ueber ── */
+body.is-konto .ab-head {
+    height: var(--kopf-h); padding: 0 28px 0 36px; gap: 12px; align-items: center;
+    background: var(--leiste); border-bottom: 0;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.is-konto .ab-head > svg,
+body.is-konto .ab-brand { display: none; }
+.ab-head-konto:not([hidden]) { display: contents; }
+.abk-firmenkopf { display: flex; align-items: center; gap: 11px; flex: 0 1 auto; min-width: 0; max-width: 290px; }
+.abk-firmenkopf .abk-firma-mono {
+    width: 32px; height: 32px; border-radius: 8px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0;
+    background: var(--bg-raise); border-color: var(--border); color: var(--text-main);
+}
+.abk-firmenkopf .abk-kuerzel-stift { width: 16px; height: 16px; right: -5px; bottom: -5px; }
+.abk-firmenkopf .abk-firma {
+    display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0;
+    font-family: var(--font-main); font-size: 0.94rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.3;
+}
+.abk-firmenkopf .abk-firma > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.abk-siegel { flex: 0 0 auto; }
+.abk-firmenkopf .abk-siegel { width: 16px; height: 16px; margin: 0; }
+.abk-firmenkopf .abk-siegel svg { width: 100%; height: 100%; }
+
+.ab-head .abk-reiterleiste {
+    flex: 0 0 auto; align-self: flex-end; display: flex; gap: 2px;
+    margin: 0 0 0 20px; padding: 0; border: 0; overflow: visible;
+}
+.ab-head .abk-reiter {
+    height: 46px; padding: 0 17px; gap: 8px; border-radius: 10px 10px 0 0;
+    font-size: 0.92rem; font-weight: 500; color: var(--text-muted);
+    transition: color 0.16s ease, background-color 0.16s ease;
+}
+.ab-head .abk-reiter svg, .ab-head .abk-reiter .nur-schmal { display: none; }
+.ab-head .abk-reiter.is-an { color: var(--text-main); background: var(--bg-deep); }
+.ab-head .abk-reiter.is-an::after { display: none; }
+body.is-konto .ab-head .abk-reiter:focus-visible { outline-offset: -3px; }
+.ab-head .abk-reiter-n, .ab-head .abk-reiter.is-an .abk-reiter-n {
+    min-width: 0; padding: 0; background: none;
+    font-family: var(--font-main); font-size: 0.86rem; font-weight: 500; font-variant-numeric: tabular-nums;
+    color: var(--text-faint);
+}
+/* „Prüfen“ zaehlt, was auf den Ausbilder wartet, „Pässe“, was er entscheiden muss: Orange.
+   Die anderen Zahlen sind nur Mengen. */
+.ab-head #abkR-pruefen .abk-reiter-n, .ab-head #abkR-paesse .abk-reiter-n { color: var(--wartet); font-weight: 600; }
+
+.ab-head .abk-einladen {
+    display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; margin-left: auto;
+    height: 38px; padding: 0 13px; border: 0; border-radius: var(--form); background: none;
+    color: var(--text-main); font-size: 0.9rem; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.ab-head .abk-einladen svg { width: 17px; height: 17px; color: var(--text-muted); }
+body.is-konto .ab-head-note { flex: 0 0 auto; margin-left: 0; }
+.ab-head .abk-menue-knopf { border-color: transparent; padding: 4px 9px 4px 5px; border-radius: var(--form); font-size: 0.88rem; }
+.ab-head .abk-menue-knopf svg { color: var(--text-faint); width: 14px; height: 14px; }
+@media (hover: hover) {
+    .ab-head .abk-reiter:not(.is-an):hover { color: var(--text-main); background: color-mix(in srgb, var(--bg-deep) 45%, transparent); }
+    .ab-head .abk-einladen:hover, .ab-head .abk-menue-knopf:hover { background: var(--bg-card); border-color: transparent; }
+}
+
+/* ── Buehne: links der Satz, rechts das Heft ─────────────────────── */
+.abb {
+    display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); column-gap: 40px;
+    align-items: end; padding: 14px 0 0;
+}
+.abb-wort { min-width: 0; padding-bottom: 14px; }
+.abb-satz {
+    font-family: var(--font-display); font-weight: 600; font-size: 1.86rem;
+    letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance;
+}
+.abb-unter { margin-top: 8px; font-size: 0.92rem; line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }
+.abb-unter b { font-weight: 500; color: var(--text-main); }
+.abb-unter b.is-warn { color: var(--wartet); }
+.abb-14 { color: var(--text-faint); }
+.abb-heft { position: relative; min-width: 0; }
+.abb-zeile { display: flex; align-items: baseline; gap: 4px 14px; min-height: 24px; font-size: 0.9rem; color: var(--text-muted); white-space: nowrap; }
+.abb-wer { font-weight: 600; color: var(--text-main); }
+.abb-text { display: inline-flex; gap: 12px; font-variant-numeric: tabular-nums; }
+.abb-text b { font-weight: 500; color: var(--wartet); }
+.abb-frist { margin-left: auto; font-size: 0.84rem; color: var(--text-faint); }
+.abb-glocke {
+    display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none;
+    color: var(--text-main); font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px;
+}
+.abb-glocke svg { width: 14px; height: 14px; color: var(--text-muted); }
+.abb-glocke:disabled { cursor: default; color: var(--text-faint); text-decoration: none; }
+.abb-reihe { height: 128px; }
+.abb-reihe-in {
+    width: 100%; height: 100%;
+    --blatt-wartet: var(--wartet-marke); --blatt-stempel: var(--rotstift); --blatt-alarm: var(--danger); --blatt-kuli: var(--kuli);
+}
+[data-theme="light"] .abb-reihe-in {
+    --blatt: #ffffff; --blatt-ruhend: #f4f5f6; --blatt-still: #c3c6cb; --blatt-tief: #cfd2d6;
+    --blatt-ihk: #dfe2e6; --blatt-luecke: rgba(22, 23, 26, 0.34); --blatt-schatten: 60, 64, 72;
+}
+.abb-reihe.is-woche, .abz-reihe.is-woche { cursor: pointer; }
+.abb-zeig {
+    position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+    padding: 5px 10px; border-radius: 7px; white-space: nowrap;
+    font-size: 0.8rem; font-weight: 500; color: var(--on-ink); background: var(--ink);
+}
+.abb-zeig[hidden] { display: none; }
+
+/* Hinweise: eine Zeile, kein Kasten. */
+.abh-zeile { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 14px; font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
+.abh-zeile b { font-weight: 500; color: var(--text-main); }
+.abh-zeile.is-alarm .abh-text { box-shadow: inset 2px 0 0 var(--danger); padding-left: 10px; }
+.abb .abh-zeile { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.45; }
+.abh-zeile .abk-textknopf { font-size: inherit; white-space: nowrap; }
+#abkErneuern.abh-zeile { margin: 14px 0 0; color: var(--wartet); }
+
+/* Geloeschte Wochen: eine Zeile, aufklappbar. */
+body.is-konto .abk-meld { margin: 14px 0 0; padding: 0; background: none; border: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; }
+body.is-konto .abk-meld.is-alarm { background: none; border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.abk-meld-kopf { list-style: none; cursor: pointer; padding: 11px 0; align-items: center; }
+.abk-meld-kopf::-webkit-details-marker { display: none; }
+body.is-konto .abk-meld-t { font-size: 0.92rem; font-weight: 500; }
+body.is-konto .abk-meld-s { font-size: 0.88rem; }
+.abk-meld-auf {
+    margin-left: auto; width: 16px; height: 16px; flex: 0 0 auto; background: var(--text-faint);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.2s var(--gleit);
+}
+.abk-meld[open] .abk-meld-auf { transform: rotate(180deg); }
+.abk-meld-alle-zeile { display: flex; justify-content: flex-end; padding: 0 0 8px; }
+
+/* ── Filterzeile ────────────────────────────────────────────────── */
+body.is-konto .abk-ansicht { padding-top: 0; }
+body.is-konto .abq-leiste {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
+    margin: 0 0 22px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+body.is-konto .abq-chips { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -12px; padding: 0; background: none; border: 0; border-radius: 0; }
+body.is-konto .abq-chip, .abb-name {
+    display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px;
+    border: 0; border-radius: var(--form); background: none; box-shadow: none;
+    color: var(--text-muted); font-size: 0.9rem; font-weight: 500; white-space: nowrap; cursor: pointer;
+    transition: color 0.16s ease, background-color 0.16s ease;
+}
+body.is-konto .abq-chip.is-an, .abb-name.is-an { color: var(--text-main); background: var(--bg-raise); }
+body.is-konto .abq-chip-n, body.is-konto .abq-chip.is-an .abq-chip-n, .abb-name-n {
+    min-width: 0; padding: 0; background: none; font-family: var(--font-main);
+    font-size: 0.86rem; font-weight: 500; color: var(--text-faint); font-variant-numeric: tabular-nums;
+}
+.abb-name-n { color: var(--wartet); }
+body.is-konto .abq-chip.is-alarm .abq-chip-n { color: var(--danger); }
+.abq-namen { display: flex; gap: 2px; }
+@media (min-width: 1240px) {
+    .abq-select.statt-namen { display: none; }
+}
+@media (hover: hover) {
+    body.is-konto .abq-chip:hover, .abb-name:hover { color: var(--text-main); background: var(--bg-card); }
+    body.is-konto .abq-chip.is-an:hover, .abb-name.is-an:hover { background: var(--bg-raise); }
+}
+body.is-konto .abq-felder { display: flex; align-items: center; gap: 14px; flex: 0 1 auto; }
+body.is-konto .abq-select, body.is-konto .abq-suche input {
+    height: 38px; padding-top: 0; padding-bottom: 0; border-radius: var(--form);
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); font-size: 0.9rem;
+}
+body.is-konto .abq-suche input::placeholder { color: var(--text-faint); opacity: 1; }
+body.is-konto .abq-select:focus, body.is-konto .abq-suche input:focus { border-color: var(--border-strong); box-shadow: none; }
+
+/* ── Liste: Register links ──────────────────────────────────────── */
+body.is-konto .abq-split {
+    display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); column-gap: 40px; align-items: start;
+    scroll-margin-top: calc(var(--kopf-h) + 20px);
+}
+body.is-konto .abq-split.is-leer { grid-template-columns: minmax(0, 1fr); }
+.abq-links { position: sticky; top: calc(var(--kopf-h) + 20px); display: flex; flex-direction: column; max-height: calc(100dvh - var(--kopf-h) - 40px); min-width: 0; }
+.is-leer .abq-links { position: static; max-height: none; }
+body.is-konto .abq-liste {
+    position: static; flex: 0 1 auto; min-height: 0; max-height: none; overflow-y: auto; margin: 0 0 0 -10px; padding: 0;
+    background: none; border: 0; border-radius: 0; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
+}
+.abq-lkopf {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 0 10px 10px; border: 0; border-radius: 0; background: none; font-size: 0.86rem; font-weight: 400; color: var(--text-faint);
+}
+.abq-waehlen { display: none; }
+.abq-alle { display: flex; align-items: center; gap: 11px; cursor: pointer; color: var(--text-muted); }
+.abq-alle input, .abq-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.abq-zeilen { padding: 0; }
+.abq-stapel + .abq-stapel { margin-top: 18px; }
+.abq-gruppe { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 10px 6px; }
+.abq-gruppe .abk-avatar { display: none; }
+.abq-gruppe .abq-wer { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 0.95rem; font-weight: 600; color: var(--text-main); white-space: nowrap; }
+.abq-gruppe-n { flex: 0 0 auto; font-size: 0.84rem; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.abq-row { display: grid; grid-template-columns: 37px minmax(0, 1fr); align-items: stretch; margin: 0; border-radius: 4px; background: none; box-shadow: none; }
+.abq-row + .abq-row { margin-top: 0; }
+.abq-row::before { display: none; }
+.abq-row .abq-check { display: grid; place-items: center; width: 37px; }
+.abq-open {
+    display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+    min-height: 44px; padding: 6px 12px 6px 0; text-align: left; border: 0; background: none; color: inherit; cursor: pointer;
+}
+html[lang="en"] .abq-open { grid-template-columns: 68px minmax(0, 1fr) auto; }
+.abq-t { font-size: 0.93rem; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.abq-s { overflow: hidden; text-overflow: ellipsis; font-size: 0.87rem; color: var(--text-muted); white-space: nowrap; }
+.abq-auszug { display: none; }
+.abq-side { display: flex; align-items: center; justify-content: flex-end; }
+.abq-alter { padding: 0; background: none; font-size: 0.84rem; font-weight: 400; color: var(--text-faint); white-space: nowrap; }
+.abq-alter.is-spaet { background: none; font-weight: 500; color: var(--wartet); }
+[data-theme="light"] .abq-alter { background: none; }
+@media (hover: hover) { .abq-row:not(.is-aktiv):hover { background: var(--bg-card); } }
+/* Die offene Woche ist in der Liste das, was sie auf dem Tisch ist: Papier. */
+.abq-row.is-aktiv, [data-theme="light"] .abq-row.is-aktiv { background: var(--papier); color: var(--papier-tinte); box-shadow: 0 1px 2px rgba(8, 9, 10, 0.25); }
+.abq-row.is-aktiv :is(.abq-s, .abq-alter) { color: rgba(22, 23, 26, 0.72); }
+.abq-row.is-aktiv .abq-alter.is-spaet { color: #985104; }
+.abq-row.is-aktiv .abq-check input { accent-color: var(--papier-tinte); }
+.abq-row.is-aktiv, .abq-row.is-aktiv input { color-scheme: light; }
+
+/* Zustand als Wort, nicht als Pille. */
+body.is-konto .ab-wk-state { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 0.84rem; font-weight: 500; line-height: 1.25; }
+.abq-side .ab-wk-state { max-width: 104px; text-align: right; white-space: normal; }
+/* Unter „Abgezeichnet“ steht der Zustand schon im Filter. Nur Abweichungen bleiben stehen. */
+.abq-liste[data-sicht="erledigt"] .ab-wk-state.s-ok { display: none; }
+body.is-konto .ab-wk-state.s-ok, body.is-konto .ab-wk-state.s-ihk, body.is-konto .ab-wk-state.s-no, body.is-konto .ab-wk-state.s-open { color: var(--text-faint); }
+body.is-konto .ab-wk-state.s-neu { color: var(--wartet); }
+body.is-konto .ab-wk-state.s-alarm { color: var(--danger); }
+body.is-konto .abq-row.is-aktiv .ab-wk-state:is(.s-ok, .s-ihk, .s-no, .s-open) { color: var(--papier-tinte-2); }
+body.is-konto .abq-row.is-aktiv .ab-wk-state.s-neu { color: var(--papier-wartet); }
+body.is-konto .abq-row.is-aktiv .ab-wk-state.s-alarm { color: var(--papier-alarm); }
+
+/* Sammelauswahl: steht unter der Liste, zu der sie gehoert. */
+body.is-konto .abq-sammel {
+    position: static; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px 12px;
+    margin: 14px 0 0; padding: 14px 0 0; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0;
+    background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: 0.88rem;
+}
+body.is-konto .abq-sammel[hidden] { display: none; }
+.abq-sammel .abq-sammel-status { grid-column: 1 / -1; order: 3; color: var(--text-muted); }
+.abq-sammel .abq-sammel-status:empty { display: none; }
+.abq-sammel .abk-textknopf { font-size: inherit; }
+.abq-sammel .abq-sammel-ok { grid-column: 1 / -1; min-height: 44px; }
+
+/* ── Die Woche: Blatt links, Entscheidung rechts ────────────────── */
+body.is-konto .abq-detail {
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--rand); column-gap: 40px; align-items: start;
+    margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+    scroll-margin-top: calc(var(--kopf-h) + 20px);
+}
+.abq-rand { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--kopf-h) + 20px); display: flex; flex-direction: column; min-width: 0; }
+body.is-konto .abq-dkopf { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 0; }
+.abq-zurueck { display: none; }
+body.is-konto .abq-dnav {
+    order: -1; display: flex; align-items: center; gap: 4px; margin: -4px 0 14px -9px; padding: 0; border: 0; border-radius: 0; background: none;
+}
+.abq-pfeil { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--form); background: none; color: var(--text-main); cursor: pointer; }
+.abq-pfeil svg { width: 18px; height: 18px; }
+.abq-pfeil:disabled { color: var(--text-faint); opacity: 0.5; cursor: default; }
+@media (hover: hover) { body.is-konto .abq-pfeil:hover:not(:disabled) { background: var(--bg-card); } }
+.abq-pos { min-width: 0; order: 3; margin-left: 6px; font-family: var(--font-main); font-size: 0.88rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.abq-dkopf-text { flex: 0 0 auto; min-width: 0; }
+body.is-konto .abq-d-t {
+    display: block; margin: 0; font-family: var(--font-display); font-size: 2.3rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1;
+}
+body.is-konto .abq-d-t span { display: block; margin-top: 9px; font-family: var(--font-main); font-size: 0.95rem; font-weight: 400; letter-spacing: -0.005em; line-height: 1.4; color: var(--text-muted); }
+body.is-konto .abq-d-wer { margin-top: 1px; font-size: 0.95rem; font-weight: 500; color: var(--text-main); }
+body.is-konto .abq-dkopf .ab-wk-state { margin-top: 10px; font-size: 0.92rem; }
+
+/* Stunden je Tag: nur die Form zaehlt, die Werte stehen auf dem Blatt. */
+.abq-wbild { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 22px 0 0; padding: 0; }
+.abq-wbild-tage { display: grid; grid-auto-flow: column; grid-auto-columns: 26px; gap: 6px; margin: 0; }
+.abq-wt { display: grid; justify-items: center; gap: 7px; }
+.abq-wt-saeule { position: relative; display: block; width: 100%; height: 60px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--border-strong); overflow: hidden; }
+.abq-wt-saeule i { position: absolute; inset: 0; border-radius: 3px 3px 0 0; background: var(--text-muted); transform: none; clip-path: inset(calc((1 - var(--h, 0)) * 100%) 0 0 0 round 3px 3px 0 0); }
+.abq-wt.is-schule .abq-wt-saeule i { background: repeating-linear-gradient(135deg, var(--text-faint) 0 2px, transparent 2px 6px); }
+.abq-wt.is-leer .abq-wt-saeule { box-shadow: inset 0 -2px 0 var(--wartet); background: none; }
+.abq-wt-tag { font-size: 0.78rem; font-weight: 500; line-height: 1; color: var(--text-faint); }
+.abq-wbild-summe { display: grid; justify-items: end; line-height: 1.25; text-align: right; }
+.abq-wbild-summe b { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.abq-wbild-summe span { font-size: 0.84rem; color: var(--text-faint); }
+
+body.is-konto .abq-dfuss {
+    position: static; margin: 24px 0 0; padding: 0; border: 0; border-radius: 0; background: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.abq-dfuss .abk-hint { margin: 0 0 14px; font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+.abq-dfuss .abk-hint.is-warn { color: var(--danger); }
+.abq-dfuss .abk-hint.is-fehler { margin: 12px 0 0; color: var(--danger); }
+/* Reihenfolge im Quelltext: erst Zurueckgeben, dann Abzeichnen. Untereinander steht die
+   haeufige Handlung oben. */
+.abq-dfuss .abk-actions { display: flex; flex-direction: column-reverse; gap: 10px; margin: 0; }
+.abq-dfuss .abk-actions .ab-btn { flex: 0 0 auto; width: 100%; min-width: 0; min-height: 46px; padding: 0 16px; font-size: 0.96rem; font-weight: 600; box-shadow: none; }
+.abq-dfuss .abk-actions .ab-btn-primary { min-height: 52px; font-size: 1.02rem; }
+.abq-dfuss .ab-btn .abq-kbd { margin-left: auto; background: none; border: 0; padding: 0; font-family: var(--font-main); font-size: 0.86rem; font-weight: 500; color: inherit; opacity: 0.55; }
+.abq-dfuss .ab-btn:has(.abq-kbd) { justify-content: flex-start; }
+.abq-dfuss .abk-reject { margin-top: 14px; }
+.abq-dfuss .abk-reject .ab-textarea { min-height: 132px; margin-bottom: 10px; border-radius: var(--form); background: var(--bg-card); border-color: var(--border-strong); font-size: 0.96rem; }
+.abq-dfuss .ab-textarea:focus { border-color: var(--rotstift); box-shadow: none; outline: none; }
+.abq-dfuss .abk-gesperrt { margin-top: 12px; font-size: 0.88rem; color: var(--wartet); }
+/* Waehrend der Anmerkung sind die zwei Knoepfe darueber dieselbe Frage noch einmal. */
+.abq-dfuss:has(.abk-reject:not([hidden])) > .abk-actions { display: none; }
+.abq-dfuss:has(.abk-reject:not([hidden])) .abk-reject { margin-top: 0; }
+.abq-dmehr:empty { display: none; }
+.abq-dmehr { margin-top: 22px; }
+.abq-dmehr .abk-verlauf { margin: 0; font-size: 0.9rem; }
+.abq-dmehr .abk-verlauf ul { list-style: none; padding: 0; margin-top: 10px; line-height: 1.5; }
+.abq-dmehr .abk-verlauf li + li { margin-top: 8px; }
+
+/* ── Das Blatt: der Vordruck, wie ihn der Azubi ausfuellt ───────── */
+.abq-detail .ab-wk-body.abq-dbody {
+    grid-column: 1; grid-row: 1; position: relative; display: block; min-width: 0; min-height: min(720px, calc(100dvh - 330px));
+    margin: 0; padding: 34px 44px 44px; background: var(--papier); border-radius: 3px; box-shadow: var(--papier-schatten);
+}
+/* Darunter liegt nur dann ein weiteres Blatt, wenn wirklich noch eine Woche folgt. */
+.abq-detail.folgt .abq-dbody::before, .abq-detail.folgt .abq-dbody::after {
+    content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 3px;
+    background: var(--papier-unten); box-shadow: 0 1px 2px rgba(8, 9, 10, 0.3);
+}
+.abq-detail.folgt .abq-dbody { isolation: auto; }
+.abq-detail.folgt { isolation: isolate; }
+.abq-detail.folgt .abq-dbody::before { transform: translate(5px, 5px); }
+.abq-detail.folgt .abq-dbody::after { transform: translate(10px, 10px); z-index: -2; }
+.abq-vordruck { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 16px 28px; align-items: start; margin: 0 0 14px; }
+.abq-vd-t { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--papier-tinte); }
+.abq-vordruck dl { grid-column: 1; display: flex; flex-wrap: wrap; gap: 12px 26px; margin: 0; }
+.abq-vordruck dt, .abq-vd-feld > span:first-child { font-family: var(--font-vordruck); font-size: 0.66rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.5; color: var(--papier-tinte-2); text-transform: none; }
+.abq-vordruck dd { margin: 1px 0 0; font-size: 1rem; font-weight: 500; line-height: 1.35; color: var(--kuli); }
+.abq-vd-feld { grid-column: 2; grid-row: 1 / span 2; position: relative; height: 98px; padding: 6px 10px; border: 1px solid rgba(22, 23, 26, 0.22); border-radius: 2px; }
+.abq-vd-feld .ab-stempel { top: 50%; left: 50%; right: auto; margin: 0; translate: -50% -33%; scale: 0.94; white-space: nowrap; }
+.abq-detail .ab-chips { display: none; }
+.abq-detail .abk-diff { margin-top: 22px; padding: 14px 0 0; border: 0; border-top: 1.5px solid var(--rotstift); border-radius: 0; background: none; }
+.abq-detail .abk-diff summary { font-size: 0.95rem; }
+.abq-detail .abk-diff-zeile { font-size: 0.93rem; }
+
+.abq-flug { position: fixed; z-index: 60; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+body.is-konto .abq-flug.abq-detail, .abq-flug { display: block; margin: 0; }
+.abq-flug > .ab-wk-body.abq-dbody { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+.abq-detail.kommt-rechts .abq-dbody { animation: blattRechts 0.24s var(--gleit); }
+.abq-detail.kommt-links .abq-dbody { animation: blattLinks 0.24s var(--gleit); }
+@keyframes blattRechts { from { transform: translateX(34%); opacity: 0.4; } }
+@keyframes blattLinks { from { transform: translateX(-34%); opacity: 0.4; } }
+
+/* Leerer Stapel */
+body.is-konto .abq-leer { justify-items: start; text-align: left; padding: 34px 10px 72px; gap: 8px; border: 0; background: none; }
+body.is-konto .abq-leer-t { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+body.is-konto .abq-leer-s { max-width: 52ch; font-size: 0.96rem; }
+.abq-ohne { width: 100%; max-width: 780px; margin: 12px 0 18px; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.abq-ohne li { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: center; gap: 4px 24px; min-height: 60px; border-bottom: 1px solid var(--border); }
+.abq-ohne-wer { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--text-main); }
+body.is-konto .abq-ohne .abk-er { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding: 0; border: 0; background: none; }
+
+/* ── Azubis: Hefte uebereinander auf EINER Wochenachse ──────────── */
+.abz-kopf { display: block; padding: 34px 0 30px; }
+.abz-satz { max-width: 24ch; font-family: var(--font-display); font-size: 2.15rem; font-weight: 600; letter-spacing: -0.038em; line-height: 1.08; text-wrap: balance; }
+.abz-kopf .abk-bar { display: none; }
+.abz-kopf .abk-legende { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 14px 0 0; }
+.abz-kopf .abk-leg { gap: 8px; font-size: 0.92rem; color: var(--text-muted); }
+.abk-leg i { width: 8px; height: 13px; border-radius: 1.5px; }
+body.is-konto .abk-leg i.is-ok { background: var(--papier); box-shadow: inset 0 0 0 1px var(--border-strong); }
+body.is-konto .abk-leg i.is-offen { background: var(--wartet-marke); }
+body.is-konto .abk-leg i.is-zurueck { background: var(--text-faint); }
+body.is-konto .abk-leg i.is-ihk { background: color-mix(in srgb, var(--papier) 72%, var(--bg-deep)); }
+body.is-konto .abk-leg i.is-warn { background: var(--danger); }
+.abk-azubis { display: block; margin: 0; --reihe: 210px minmax(0, 1fr) 190px; }
+.abz-achse { display: grid; grid-template-columns: var(--reihe); column-gap: 36px; padding-bottom: 8px; }
+.abz-achse > div { grid-column: 2; position: relative; height: 18px; font-size: 0.84rem; color: var(--text-faint); }
+.abz-achse span { position: absolute; top: 0; white-space: nowrap; }
+body.is-konto .abk-azubi {
+    display: grid; grid-template-columns: var(--reihe); column-gap: 36px; align-items: center;
+    margin: 0; padding: 20px 0 22px; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none;
+}
+body.is-konto .abk-azubi-head { display: block; margin: 0; padding: 0; border: 0; }
+body.is-konto .abk-azubi-head .abk-avatar { display: none; }
+body.is-konto .abk-azubi-name { font-family: var(--font-display); font-size: 1.28rem; font-weight: 600; letter-spacing: -0.028em; line-height: 1.2; }
+body.is-konto .abk-azubi-meta { display: grid; gap: 0; margin-top: 4px; font-size: 0.9rem; line-height: 1.45; color: var(--text-muted); }
+body.is-konto .abk-azubi-stand { display: block; margin: 0; padding: 0; border: 0; background: none; font-size: 0.9rem; font-weight: 500; line-height: 1.45; color: var(--text-faint); }
+body.is-konto .abk-azubi-stand.is-offen { color: var(--wartet); }
+body.is-konto .abk-azubi-stand.is-ok { color: var(--text-muted); }
+.abk-azubi-mitte { min-width: 0; }
+.abz-heft { position: relative; }
+.abz-reihe { height: 118px; }
+.abk-azubis.sind-viele .abz-reihe { height: 72px; }
+.abk-azubis.sind-viele .abk-azubi { padding: 12px 0 14px; }
+body.is-konto .abk-azubi-mitte .abk-er { display: flex; justify-content: flex-start; align-items: baseline; gap: 4px 16px; margin: 10px 0 0; padding: 0; border: 0; background: none; }
+body.is-konto .abk-er-text { display: flex; flex-flow: row wrap; align-items: baseline; gap: 0 14px; }
+body.is-konto .abk-er-info { font-size: 0.9rem; color: var(--text-muted); }
+/* Orange heisst „wartet auf Sie“. Eine fehlende Woche liegt beim Azubi. */
+body.is-konto .abk-er.is-fehlt .abk-er-info strong { font-weight: 500; color: var(--text-main); }
+body.is-konto .abk-er-stand { font-size: 0.86rem; }
+body.is-konto .abk-er-stand .is-gelesen { color: var(--text-muted); }
+body.is-konto .abk-er .abk-er-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 4px; background: none;
+    color: var(--text-main); font-size: 0.9rem; font-weight: 500;
+    text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px;
+}
+body.is-konto .abk-er .abk-er-btn svg { width: 14px; height: 14px; color: var(--text-muted); }
+body.is-konto .abk-er .abk-er-btn:disabled { color: var(--text-faint); text-decoration: none; }
+.abk-azubi-mitte .abk-leer { max-width: 62ch; font-size: 0.95rem; }
+.abk-azubi-fuss { min-width: 0; }
+body.is-konto .abk-az-aktion { display: grid; justify-items: start; gap: 9px; margin: 0; padding: 0; border: 0; }
+body.is-konto .abk-az-aktion .abk-textknopf { font-size: 0.9rem; }
+body.is-konto .abk-az-los { width: 100%; min-height: 42px; padding: 0 14px; font-size: 0.92rem; font-weight: 600; background: var(--ink); border: 0; color: var(--on-ink); }
+
+.nur-schmal { display: none; }
+
+/* ── Meldung, Laden, Demo-Band ──────────────────────────────────── */
+body.is-konto .abq-toast { border: 0; border-radius: var(--form); background: var(--ink); color: var(--on-ink); font-weight: 500; box-shadow: 0 12px 30px -10px rgba(8, 9, 10, 0.6); }
+/* Breit unten in der Entscheidungsspalte: mittig stand die Meldung auf dem Text der naechsten Woche. */
+@media (min-width: 1240px) {
+    body.is-konto .abq-toast { left: auto; right: max(36px, calc((100vw - 1520px) / 2 + 36px)); transform: translateY(12px); }
+    body.is-konto .abq-toast.is-da { transform: none; }
+}
+.abk-sk-buehne { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); gap: 40px; align-items: end; min-height: 150px; }
+.abk-sk-reihe { height: 84px; border-radius: 3px; }
+body.is-konto .abk-sk-split { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); gap: 40px; margin-top: 74px; }
+body.is-konto .abk-sk-zeile { height: 36px; margin-bottom: 8px; border-radius: 4px; }
+body.is-konto .abk-sk-detail { min-height: 480px; border-radius: 3px; }
+.ab-wrap.is-konto .ab-demo-band {
+    display: flex; align-items: center; justify-content: space-between; margin: 0 -36px; padding: 8px 36px; gap: 6px 20px;
+    border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: var(--bg-card);
+}
+.ab-wrap.is-konto .ab-demo-t { font-size: 0.88rem; }
+.ab-wrap.is-konto .ab-demo-t b { font-weight: 600; }
+.ab-wrap.is-konto .ab-demo-neu, .ab-wrap.is-konto .ab-demo-los { min-height: 34px; padding: 0 13px; font-size: 0.88rem; border-radius: var(--form); font-weight: 500; }
+
+/* ── Mittelbreit: Entscheidung wieder ueber und unter dem Blatt ─── */
+@media (max-width: 1239px) {
+    .ab-head .abk-einladen span, .ab-head .abk-menue-name { display: none; }
+    body.is-konto { --spalte: 272px; }
+    /* Die Namen stehen schon als Ueberschriften in der Liste. */
+    .abq-namen { display: none; }
+    .abb, body.is-konto .abq-split { column-gap: 28px; }
+    .abk-azubis { --reihe: 170px minmax(0, 1fr) 180px; }
+    .abz-achse, body.is-konto .abk-azubi { column-gap: 26px; }
+    body.is-konto .abq-detail { display: flex; flex-direction: column; align-items: stretch; }
+    .abq-rand { display: contents; }
+    body.is-konto .abq-dkopf { order: 1; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 6px 24px; padding-bottom: 16px; }
+    .abq-dkopf-text { flex: 1 1 200px; }
+    body.is-konto .abq-d-t { font-size: 1.8rem; }
+    body.is-konto .abq-d-t span { margin-top: 6px; }
+    body.is-konto .abq-dnav { order: 9; margin: 0; }
+    .abq-wbild { margin: 0; }
+    .abq-wbild-tage { grid-auto-columns: 20px; gap: 4px; }
+    .abq-wt-saeule { height: 34px; }
+    .abq-detail .ab-wk-body.abq-dbody { order: 2; }
+    .abq-dmehr { order: 3; }
+    body.is-konto .abq-dfuss { order: 4; position: sticky; bottom: 0; z-index: 4; margin: 14px -14px 0; padding: 14px 14px; background: var(--bg-deep); border-top: 1px solid var(--border); }
+    .abq-dfuss .abk-actions { flex-direction: row; justify-content: flex-end; }
+    .abq-dfuss .abk-actions .ab-btn { width: auto; min-width: 170px; }
+    .abq-dfuss .abk-actions .ab-btn-primary { min-height: 46px; }
+}
+
+/* ── Handy: erst auswaehlen, dann lesen ─────────────────────────── */
+@media (max-width: 899px) {
+    .ab-wrap.is-konto { padding: 0 16px calc(92px + env(safe-area-inset-bottom)); }
+    /* 🔴 Kein backdrop-filter an der Kopfleiste: er macht sie zum Bezugsrahmen fuer
+       position:fixed, die Reiterleiste klebte dann oben statt unten. */
+    body.is-konto { --kopf-h: 56px; }
+    body.is-konto .ab-head { padding: 0 10px 0 16px; }
+    .abk-firmenkopf { flex: 1 1 0; max-width: none; }
+    .ab-head .abk-einladen, .ab-head .abk-menue-knopf { min-width: 44px; height: 44px; justify-content: center; }
+    .ab-head .abk-reiterleiste {
+        position: fixed; inset: auto 0 0; z-index: 30; margin: 0;
+        display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0;
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: var(--leiste); border-top: 1px solid var(--border);
+    }
+    .ab-head .abk-reiter { position: relative; flex-direction: column; justify-content: center; gap: 4px; height: 52px; padding: 0 2px; border-radius: var(--form); font-size: 0.75rem; }
+    .ab-head .abk-reiter svg { display: block; width: 21px; height: 21px; color: inherit; }
+    .ab-head .abk-reiter .nur-breit { display: none; }
+    .ab-head .abk-reiter .nur-schmal { display: inline; }
+    .ab-head .abk-reiter.is-an { background: none; }
+    .ab-head .abk-reiter:not(.is-an) { color: var(--text-faint); }
+    .ab-head .abk-reiter-n { position: absolute; top: 3px; left: calc(50% + 13px); font-size: 0.76rem; line-height: 1; }
+    #abkR-azubis .abk-reiter-n, #abkR-team .abk-reiter-n { display: none; }
+
+    /* Lesen: nur das Blatt und die Entscheidung. */
+    body.ist-woche .ab-head,
+    body.ist-woche #abBuehne, body.ist-woche .abq-leiste, body.ist-woche .ab-wrap.is-konto .ab-demo-band, body.ist-woche .abq-links,
+    body.ist-woche .abk-meld, body.ist-woche #abkBest, body.ist-woche #abkErneuern { display: none; }
+    body.ist-woche .ab-wrap.is-konto { padding: 0 10px; }
+    /* 🔴 „1 Woche abzeichnen“ stand unter einer ANDEREN, gerade offenen Woche. */
+    body.ist-woche .abq-sammel { display: none; }
+
+    .abb { display: block; padding: 20px 0 16px; }
+    .abb-wort { padding: 0; }
+    .abb-satz { font-size: 1.78rem; }
+    .abb-unter { margin-top: 6px; font-size: 0.95rem; }
+    .abb-heft, .abb-14 { display: none; }
+
+    /* nowrap ist hier Pflicht: eine umbrechende Spalte misst jede Zeile an der vollen
+       Textbreite, die Filter drueckten die Seite so auf 469 px auf. */
+    body.is-konto .abq-leiste { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; margin: 0 0 18px; padding: 0; border: 0; }
+    body.is-konto .abq-felder { order: -1; width: 100%; flex-direction: column; align-items: stretch; gap: 8px; }
+    .abq-namen { display: none; }
+    body.is-konto .abq-suche { width: 100%; }
+    body.is-konto .abq-suche input { width: 100%; padding-right: 12px; }
+    body.is-konto .abq-select { width: 100%; max-width: none; }
+    body.is-konto .abq-select, body.is-konto .abq-suche input { height: 46px; font-size: 16px; }
+    body.is-konto .abq-kbd { display: none; }
+    body.is-konto .abq-chips { flex-wrap: nowrap; margin: 0 -16px; padding: 0 6px; overflow-x: auto; scrollbar-width: none; }
+    body.is-konto .abq-chips::-webkit-scrollbar { display: none; }
+    body.is-konto .abq-chip { flex: 0 0 auto; height: 44px; font-size: 0.95rem; }
+
+    /* Je Azubi ein Stapel Blaetter zum Schieben, statt der Liste vom PC. */
+    body.is-konto .abq-split { display: block; }
+    body.is-konto .abq-split:not(.is-detail) .abq-rechts { display: none; }
+    .abq-links { position: static; display: block; max-height: none; }
+    body.is-konto .abq-liste { margin: 0; overflow: visible; }
+    .abq-lkopf { padding: 0 0 14px; }
+    .abq-waehlen { display: inline-block; min-height: 44px; font-size: 0.95rem; }
+    .abq-alle { display: none; }
+    .ist-waehlen .abq-alle { display: flex; order: -1; min-height: 44px; }
+    .ist-waehlen .abq-lkopf-r { display: none; }
+    .abq-alle input, .abq-check input { width: 22px; height: 22px; }
+    .abq-stapel + .abq-stapel { margin-top: 26px; }
+    .abq-gruppe { padding: 0 0 12px; }
+    .abq-gruppe .abq-wer { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -0.025em; }
+    .abq-gruppe-n { font-size: 0.92rem; }
+    /* Unten Platz fuer den Schatten, der Rollbereich schneidet ihn sonst als graue Kante ab. */
+    .abq-blaetter { display: flex; gap: 12px; margin: 0 -16px -26px; padding: 4px 16px 40px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 16px; scrollbar-width: none; }
+    .abq-blaetter::-webkit-scrollbar { display: none; }
+    body.is-konto .abq-leer { padding: 22px 0 48px; }
+    .abq-ohne li { grid-template-columns: minmax(0, 1fr); padding: 12px 0; }
+    .abq-row, .abq-row.is-aktiv, [data-theme="light"] .abq-row.is-aktiv {
+        position: relative; display: block; flex: 0 0 158px; scroll-snap-align: start; margin: 0;
+        background: var(--papier); color: var(--papier-tinte); border-radius: 3px; box-shadow: var(--papier-schatten); color-scheme: light; --wartet: #8a4700;
+    }
+    .abq-row .abq-check { display: none; }
+    .ist-waehlen .abq-row label.abq-check { display: grid; position: absolute; right: 0; top: 0; z-index: 1; width: 48px; height: 48px; }
+    .ist-waehlen .abq-row.is-sel { outline: 3px solid var(--wartet-marke); outline-offset: 0; }
+    .abq-row .abq-check input { accent-color: var(--papier-tinte); }
+    html .abq-open { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; height: 196px; padding: 14px 14px 12px; }
+    .abq-t { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -0.03em; line-height: 1.1; }
+    .abq-row .abq-s, .abq-row.is-aktiv .abq-s { flex: 0 0 auto; margin-top: 3px; font-size: 0.88rem; color: rgba(22, 23, 26, 0.68); }
+    .abq-auszug {
+        display: block; flex: 1 1 auto; min-height: 0; overflow: hidden; margin: 10px 0 8px; padding-top: 9px;
+        border-top: 1px solid rgba(22, 23, 26, 0.3); font-size: 0.8rem; line-height: 1.42; color: var(--kuli); white-space: pre-line; overflow-wrap: anywhere;
+    }
+    .abq-side { flex: 0 0 auto; align-self: flex-start; justify-content: flex-start; }
+    .abq-row .abq-alter, .abq-row.is-aktiv .abq-alter { font-size: 0.86rem; font-weight: 500; color: #985104; }
+    .abq-side .ab-wk-state { max-width: none; text-align: left; }
+    body.is-konto .abq-row .ab-wk-state:is(.s-ok, .s-ihk, .s-no, .s-open) { color: var(--papier-tinte-2); }
+    body.is-konto .abq-row .ab-wk-state.s-neu { color: var(--papier-wartet); }
+    body.is-konto .abq-row .ab-wk-state.s-alarm { color: var(--papier-alarm); }
+    /* Einzige Woche eines Azubis: volle Breite, sonst klafft rechts ein Loch. */
+    .abq-row:only-child { flex: 1 1 100%; }
+    .abq-row:only-child .abq-open { height: 168px; }
+    body.is-konto .abq-sammel {
+        position: fixed; z-index: 29; inset: auto 0 calc(65px + env(safe-area-inset-bottom)); margin: 0; padding: 12px 16px;
+        background: var(--bg-raise); border-top: 1px solid var(--border-strong);
+    }
+    .abq-sammel .abk-textknopf { min-height: 32px; }
+    .abq-sammel .abq-sammel-ok { min-height: 50px; font-size: 1rem; }
+
+    /* Die Woche */
+    body.is-konto .abq-detail { min-height: 100dvh; }
+    body.is-konto .abq-dkopf { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 8px; margin: 0 -10px; padding: 6px 6px; background: var(--bg-deep); }
+    .abq-zurueck { display: inline-flex; align-items: center; gap: 4px; min-width: 44px; height: 44px; margin: 0; padding: 0 8px 0 4px; border: 0; background: none; color: var(--text-main); font-size: 0.95rem; font-weight: 500; }
+    .abq-zurueck svg { width: 20px; height: 20px; }
+    .abq-dkopf-text { grid-column: 2; text-align: center; }
+    body.is-konto .abq-d-t { font-size: 1.12rem; letter-spacing: -0.02em; line-height: 1.2; }
+    body.is-konto .abq-d-t span { margin: 0; font-size: 0.8rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    body.is-konto .abq-d-wer, .abq-wbild { display: none; }
+    body.is-konto .abq-dnav { grid-column: 3; grid-row: 1; gap: 0; }
+    .abq-dkopf:not(:has(.abq-dnav))::after { content: ""; width: 60px; }
+    .abq-pfeil { width: 44px; height: 44px; }
+    .abq-pos { display: none; }
+    body.is-konto .abq-dkopf .ab-wk-state { grid-column: 1 / -1; margin: 0 0 6px; text-align: center; font-size: 0.88rem; }
+    .abq-detail .ab-wk-body.abq-dbody { flex: 1 0 auto; min-height: 0; padding: 20px 18px 28px; }
+    .abq-detail.folgt .abq-dbody::after { display: none; }
+    .abq-detail.folgt .abq-dbody::before { transform: translate(4px, 4px); }
+    .abq-vordruck { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
+    .abq-vd-t { font-size: 1.3rem; }
+    .abq-vordruck dl { gap: 10px 22px; }
+    .abq-vd-feld { grid-column: 1; grid-row: auto; display: none; }
+    .abq-vd-feld:has(.ab-stempel) { display: block; }
+    .abq-dmehr { padding: 0 8px; }
+    body.is-konto .abq-dfuss { margin: 18px -10px 0; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); }
+    .abq-dfuss .abk-hint { margin: 2px 6px 10px; }
+    .abq-dfuss .abk-actions { flex-direction: row; gap: 10px; }
+    .abq-dfuss .abk-actions .ab-btn, .abq-dfuss .abk-actions .ab-btn-primary { flex: 1 1 0; min-width: 0; min-height: 54px; font-size: 1.02rem; justify-content: center; }
+    .abq-dfuss .abk-actions .ab-btn-primary { flex-grow: 1.45; }
+    /* Mit offener Anmerkung nicht kleben: die Bildschirmtastatur von Android schiebt sich
+       sonst ueber das Feld (.claude/notes/css-layout.md). */
+    body.is-konto .abq-dfuss:has(.abk-reject:not([hidden])) { position: static; }
+    .abq-dfuss .abk-reject .ab-textarea { font-size: 16px; }
+    body.is-konto .abq-toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+    .abz-kopf { padding: 22px 0 24px; }
+    .abz-satz { font-size: 1.78rem; }
+    .abz-kopf .abk-legende { display: grid; gap: 4px; }
+    .abz-achse { display: none; }
+    body.is-konto .abk-azubi { display: block; padding: 20px 0 24px; }
+    body.is-konto .abk-azubi-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 12px; }
+    body.is-konto .abk-azubi-stand { grid-column: 2; grid-row: 1; }
+    body.is-konto .abk-azubi-wer { display: contents; }
+    body.is-konto .abk-azubi-meta { grid-column: 1 / -1; display: flex; gap: 0 14px; }
+    .abz-reihe, .abk-azubis.sind-viele .abz-reihe { height: 132px; margin: 6px 0 0; }
+    body.is-konto .abk-azubi-mitte .abk-er { flex-wrap: wrap; }
+    body.is-konto .abk-er .abk-er-btn { min-height: 44px; }
+    .abk-azubi-fuss { margin-top: 14px; }
+    body.is-konto .abk-az-aktion { grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: 4px 16px; }
+    body.is-konto .abk-az-aktion .abk-textknopf { min-height: 44px; font-size: 0.95rem; }
+    body.is-konto .abk-az-los { grid-column: 1 / -1; min-height: 50px; font-size: 1rem; }
+
+    .abk-sk-buehne, body.is-konto .abk-sk-split { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; }
+    .abk-sk-reihe, body.is-konto .abk-sk-detail { display: none; }
+    .ab-wrap.is-konto .ab-demo-band { margin: 0 -16px; padding: 8px 8px 8px 16px; flex-wrap: nowrap; }
+    .ab-wrap.is-konto .ab-demo-t { flex: 1 1 auto; white-space: nowrap; }
+    .ab-demo-band .nur-breit { display: none; }
+    .ab-demo-band .nur-schmal { display: inline; }
+    .ab-wrap.is-konto .ab-demo-t span { display: none; }
+    .ab-wrap.is-konto .ab-demo-knoepfe { width: auto; flex-wrap: nowrap; }
+    .ab-wrap.is-konto .ab-demo-knoepfe > * { flex: 0 0 auto; }
+    .ab-wrap.is-konto .ab-demo-neu, .ab-wrap.is-konto .ab-demo-los { min-height: 40px; }
+    .ab-wrap.is-konto .ab-demo-los { order: 0; }
+    @media (max-width: 374px) {
+        .ab-wrap.is-konto .ab-demo-band { gap: 6px; padding-inline: 8px; }
+        .ab-wrap.is-konto .ab-demo-neu, .ab-wrap.is-konto .ab-demo-los { padding-inline: 7px; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .abq-detail.kommt-rechts .abq-dbody, .abq-detail.kommt-links .abq-dbody { animation: none; }
+}

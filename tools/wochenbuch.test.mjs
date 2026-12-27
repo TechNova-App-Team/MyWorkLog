@@ -1,5 +1,5 @@
 // „Alle Wochen" am Handy (Assets/js/berichtsheft/bh-wochenbuch.js): welche Wochen es gibt, was auf
-// dem Blatt steht, wohin der Daumen fuehrt. Und dass der PC bei der Trommel bleibt.
+// dem Blatt steht, wohin der Daumen fuehrt. Das aufgeschlagene Heft am PC prueft doppelseite.test.mjs.
 // Lauf: node tools/wochenbuch.test.mjs
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
@@ -18,7 +18,7 @@ function neueWelt(reports, { handy = true, breite = 384 } = {}) {
     const dom = new JSDOM('<!doctype html><html><body><button id="knopf">Alle Wochen</button><div id="viewModal"><button id="vmZu">zu</button></div><div id="reportModal"><button>zu</button></div></body></html>', { runScripts: 'outside-only', pretendToBeVisual: true });
     const w = dom.window;
     const rufe = [];
-    w.matchMedia = (q) => ({ matches: handy && /max-width: 760px/.test(q) });
+    w.matchMedia = (q) => ({ matches: handy && /max-width: 900px/.test(q) });
     w.L = (de) => de;
     w.escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     w.bhTextHtml = (t) => String(t).split('\n').map(z => '<div class="bt-z">' + w.escapeHtml(z) + '</div>').join('');
@@ -27,7 +27,7 @@ function neueWelt(reports, { handy = true, breite = 384 } = {}) {
     w.hfUnterschriften = () => '<div class="hf-unterschrift"></div>';
     w.hfStempel = (r) => r && r.status === 'signed' ? '<span class="hf-stempel">x</span>' : '';
     w.hfVorschau = (r) => (r.dailyActivities || {}).monday || '';
-    w.hfBlattInnen = () => '';
+    w.hfPdfCfg = () => ({ name: 'Mira' });
     w.bhApprovalBadge = () => '<span>Freigabe veraltet</span>';
     w.viewReport = (id) => rufe.push('lesen ' + id);
     w.neueWoche = (kw, jahr) => rufe.push('neu ' + kw + '/' + jahr);
@@ -43,7 +43,7 @@ function neueWelt(reports, { handy = true, breite = 384 } = {}) {
     w.HTMLElement.prototype.scrollTo = function (o) { this.scrollLeft = o.left; };
     w.HTMLCanvasElement.prototype.getContext = () => ({ setTransform() {}, clearRect() {}, fillRect() {} });
     w.HTMLCanvasElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0 });
-    w.eval(lies('Assets/js/berichtsheft/bh-wochenschau.js'));
+    w.eval(lies('Assets/js/berichtsheft/bh-doppelseite.js'));
     w.eval(lies('Assets/js/berichtsheft/bh-wochenbuch.js'));
     return { w, d: w.document, rufe, B: w.BHWochenbuch, K: w.BHWochenbuch._intern };
 }
@@ -51,15 +51,21 @@ const vorn = (x) => x.d.querySelectorAll('.wb-seite')[x.K.idx()];
 
 // ── Weiche ──
 {
-    const pc = neueWelt([woche(0)], { handy: false });
-    pc.w.BHWochenschau.oeffnen();
-    ok(!pc.d.getElementById('hfBuch') && !!pc.d.getElementById('hfSchau'), 'am PC geht weiter die Trommel auf');
+    const pc = neueWelt([woche(0)], { handy: false, breite: 1440 });
+    pc.B.oeffnen();
+    ok(!!pc.K.doppel() && !!pc.d.getElementById('wdHeft') && !pc.d.querySelector('.wb-seite'), 'am PC liegt das Heft aufgeschlagen');
     const h = neueWelt([woche(0)]);
-    h.w.BHWochenschau.oeffnen();
-    ok(!!h.d.getElementById('hfBuch') && !h.d.getElementById('hfSchau'), 'am Handy geht das Heft auf');
+    h.B.oeffnen();
+    ok(!h.K.doppel() && !h.d.getElementById('wdHeft') && !!vorn(h).querySelector('.wb-blatt'), 'am Handy liegt ein Blatt');
+    const ohne = neueWelt([woche(0)], { handy: false });
+    delete ohne.w.BHDoppelseite;
+    ohne.B.oeffnen();
+    ok(!ohne.K.doppel() && !!vorn(ohne).querySelector('.wb-blatt'), 'fehlt das PC-Skript, kommt das Blatt statt nichts');
     const leer = neueWelt([]);
-    leer.w.BHWochenschau.oeffnen();
+    leer.B.oeffnen();
     ok(!leer.d.getElementById('hfBuch'), 'ohne Berichte passiert nichts');
+    const seite = lies('pages/berichtsheft/index.html');
+    ok(seite.includes('onclick="BHWochenbuch.oeffnen()"') && seite.includes('bh-doppelseite.js') && seite.includes('doppelseite.css') && !seite.includes('bh-wochenschau'), 'die Seite laedt beide Fassungen, der Knopf ruft sie auf');
 }
 
 // ── Welche Wochen, welcher Zustand ──

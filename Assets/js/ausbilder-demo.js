@@ -100,9 +100,11 @@
             nachweisArt: 'dns', nachgewiesen: true, impressumUrl: 'https://musterwerk.de/impressum',
             kontoEmail: 'm.weber@musterwerk.de',
             azubis: [
-                azubi('demo-a1', 'Anna Beispiel', 3, reihe(30, 9, 'ok').concat([[8, 'neu'], [7, 'neu'], [6, 'neu'], [1, 'arbeit']])),
-                azubi('demo-a2', 'Jonas Keller', 2, reihe(14, 9, 'ok').concat([[8, 'nachgebessert'], [7, 'neu'], [5, 'zurueck']])),
-                azubi('demo-a3', 'Mira Özdemir', 1, [[9, 'ihk'], [8, 'ihk'], [7, 'ok'], [6, 'ok'], [5, 'neu']])
+                // Alltag statt Rueckstand: bis 27.12.2026 warteten hier Wochen von vor acht Wochen,
+                // die Demo begann mit „endete vor 58 Tagen“.
+                azubi('demo-a1', 'Anna Beispiel', 3, reihe(30, 13, 'ok').concat(reihe(11, 4, 'ok'), reihe(3, 1, 'neu'), [[0, 'arbeit']])),
+                azubi('demo-a2', 'Jonas Keller', 2, reihe(24, 4, 'ok').concat([[3, 'nachgebessert'], [2, 'zurueck'], [1, 'neu']])),
+                azubi('demo-a3', 'Mira Özdemir', 1, reihe(16, 14, 'ihk').concat(reihe(13, 5, 'ok'), [[2, 'ok'], [1, 'neu']]))
             ]
         };
         // Entscheidungen aus dieser Vorschau-Sitzung wieder anbringen
@@ -115,6 +117,36 @@
             });
         });
         return konto;
+    }
+
+    // Ausbildungsstand je Azubi: drittes, zweites und erstes Lehrjahr. Die Zahlen sind die Nummern der
+    // Lernziele in der FIAusbV (Systemintegration), die Woerter stehen in TAETIGKEITEN. Mit leerem Stand
+    // stand in der Demo ueberall „0 von 9 vermittelt“, und man sah nicht, wozu der Reiter da ist.
+    var LERNSTAND = {
+        'demo-a1': { vermittelt: [0, 1, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 29, 30, 34, 35, 37, 40, 41, 43, 44, 45, 46,
+                                  52, 54, 55, 58, 59, 64, 65, 68, 69, 70, 71, 72, 73, 75, 77, 78, 80, 81, 82, 83, 85, 87, 88, 89],
+                     prioritaet: [60, 66],
+                     wochen: { 2: 'Wiederanlauf', 11: 'Kundentermin', 23: 'Fehlerprotokoll', 38: 'Messprotokoll', 43: 'Schwellwerte', 44: 'Tickets', 45: 'Patchfeld',
+                               52: 'Arbeitsplatz-PC', 59: 'Switch', 65: 'Backup-Lauf', 66: 'Wiederanlauf', 67: 'Monitoring', 68: 'Monitoring', 69: 'Passwort' } },
+        'demo-a2': { vermittelt: [1, 3, 4, 5, 8, 11, 13, 17, 23, 29, 34, 41, 44, 52, 59, 69, 70, 71, 72, 73, 75, 77, 80, 81, 82, 83, 87, 88],
+                     prioritaet: [40, 65],
+                     wochen: { 2: 'Wiederanlauf', 11: 'Kundentermin', 23: 'Fehlerprotokoll', 43: 'Schwellwerte', 44: 'Tickets', 45: 'Wiki', 52: 'Arbeitsplatz-PC', 59: 'Switch', 65: 'Backup-Lauf', 69: 'Passwort' } },
+        'demo-a3': { vermittelt: [29, 70, 71, 77, 80, 81, 83, 88], prioritaet: [44, 69],
+                     wochen: { 44: 'Tickets', 45: 'Patchfeld', 52: 'Arbeitsplatz-PC', 69: 'Passwort' } }
+    };
+    async function lernziele(id) {
+        var soll = LERNSTAND[id], ziele = {}, keys;
+        try { keys = await window.AusbilderRahmenplan.lernzielKeys('fiausbv', 0, 'Systemintegration'); } catch (e) { return ziele; }
+        var berichte = daten().azubis.filter(function (a) { return a.userId === id; })[0].berichte
+            .filter(function (b) { return b.freigabe && b.freigabe.entscheidung === 'approved'; });
+        keys.forEach(function (key, i) {
+            // Nur Wochen, die mit der Taetigkeit beginnen: der Auszug zeigt die ersten drei Zeilen.
+            var passend = !soll.wochen[i] ? [] : berichte.filter(function (b) { return b.inhalt.dailyActivities.monday.indexOf(soll.wochen[i]) !== -1; })
+                .filter(function (b, n) { return n === i % 3 || (i % 4 === 1 && n === i % 3 + 1); });
+            var ziel = { prioritaet: soll.prioritaet.indexOf(i) !== -1, vermittelt: soll.vermittelt.indexOf(i) !== -1, wochen: passend.map(function (b) { return b.id; }) };
+            if (ziel.prioritaet || ziel.vermittelt || ziel.wochen.length) ziele[key] = ziel;
+        });
+        return ziele;
     }
 
     function lizenzen() {
@@ -144,12 +176,15 @@
                      nachweisArt: 'dns', nachgewiesen: true, anzeigeName: 'M. Weber', userId: 'demo-ich' };
         },
         azubiBerichte: async function () { return daten(); },
-        ausbildungsstand: async function (betriebId, id, plan, revision) {
+        ausbildungsstand: async function (betriebId, id, plan, revision, kurz) {
             const z = zustand();
             const staende = z.ausbildungsstand || (z.ausbildungsstand = {});
             const stand = staende[id] || { beruf: 'fiausbv', beruf_index: 0, variante: 'Systemintegration',
                 beginn: iso(montag(id === 'demo-a1' ? 119 : id === 'demo-a2' ? 67 : 15)), ziele: {}, revision: '0' };
-            if (!plan) return stand;
+            if (!plan) {
+                if (!kurz && !staende[id]) stand.ziele = await lernziele(id);
+                return stand;
+            }
             if (stand.revision !== revision) throw Object.assign(new Error('Stand geändert'), { code: 'KONFLIKT' });
             staende[id] = { ...plan, revision: String(Number(revision) + 1) };
             sessionStorage.setItem(SPEICHER, JSON.stringify(z));
@@ -250,7 +285,7 @@
                          'Made-up apprentices and weeks. Try everything: nothing is saved, sent or charged.') + '</span></p>' +
             '<div class="ab-demo-knoepfe">' +
             '<button type="button" class="ab-demo-neu">' + L('Neu starten', 'Start over') + '</button>' +
-            '<a class="ab-demo-los" href="' + einrichtenUrl().replace(/"/g, '&quot;') + '">' + L('Eigenen Betrieb einrichten', 'Set up your company') + '</a>' +
+            '<a class="ab-demo-los" href="' + einrichtenUrl().replace(/"/g, '&quot;') + '">' + '<span class="nur-breit">' + L('Eigenen Betrieb einrichten', 'Set up your company') + '</span><span class="nur-schmal">' + L('Einrichten', 'Set up') + '</span></a>' +
             '</div>';
         band.querySelector('.ab-demo-neu').addEventListener('click', function () {
             melden('neu');

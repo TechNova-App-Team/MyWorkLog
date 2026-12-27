@@ -1,344 +1,285 @@
-/* ausbilder-einstieg.css — /ausbilder/ fuer abgemeldete Besucher (#abIntro, seit v10.3.0)
+/* ausbilder-einstieg.css — /ausbilder/ fuer abgemeldete Besucher (#abIntro)
    Laedt als LETZTES Stylesheet der Seite. Alles unter #abIntro: .ab-title, .ab-cta und
-   .ab-inl benutzen auch Wochenpruefung und Cockpit, die bleiben, wie sie sind.
+   .ab-inl benutzen auch Wochenpruefung und Cockpit.
 
    Was nicht kippen darf:
-   - EIN Schaustueck: das Blatt mit dem Stempel im Kopf, darunter EIN Licht
-     (Assets/js/ausbilder-licht.js). Kein Lichtschein hinter dem Titel, keine zweite
-     Animation, kein Einblenden beim Scrollen (das LCP-Element lag damit bei opacity 0).
-   - Papier gibt es nur dort. Rollen und Nachweiswege sind Zeilen; bis v10.2.5 waren es
-     sechs weisse Karteikarten, die mit dem Blatt im Kopf um den Blick stritten.
-   - Kein Etikett ueber Titeln (bis v9.9.4 eine Pille „Für Ausbilderinnen und Ausbilder“).
-   - Ruhiger Titel: 500 statt 600, -0.02em, kein 'opsz' 96. Bricolage ist nur in 400–500
-     geladen, 600 fettet der Browser kuenstlich nach (Nutzer: „schau mich an“-Ton). */
+   - EIN Schaustueck: die Blattreihe mit dem Blatt davor (Assets/js/ausbilder-start.js).
+     Darunter bewegt sich nichts, auch kein Einblenden beim Scrollen.
+   - Papier nur dort. Alles andere liegt ohne Kasten auf dem Tisch: keine Karten, keine
+     Etiketten ueber Titeln, keine Pillen (v10.3.0 vom Nutzer als „ai slop“ abgelehnt).
+   - Farbe nur in drei Rollen: Kuli-Blau = Azubi, Rotstift = Ausbilder, Orange = wartet.
+   - Bricolage hoechstens 500, sonst wird der Titel zum „schau mich an“-Ton. */
+
+/* .ab-wrap ist 680 px schmal (Lesebreite EINES Nachweises). Der Einstieg geht bis an den Rand;
+   mit 100vw statt :has() gaebe es Querscrollen um die Breite des Scrollbalkens (13.11.2026). */
+.ab-wrap:has(> #abIntro:not([style*="none"])) { max-width: none; padding: 0; }
+@supports not selector(:has(a)) {
+    #abIntro { width: 100vw; margin-left: calc(50% - 50vw); overflow-x: clip; }
+}
 
 #abIntro {
-    --gleit: cubic-bezier(0.22, 1, 0.36, 1);
-    --luft: clamp(88px, 8.8vw, 128px);
-    --spalt: clamp(40px, 6.5vw, 96px);
-    /* .ab-wrap ist 680 px schmal (Lesebreite EINES Nachweises), der Einstieg bricht nach beiden
-       Seiten aus. 48 px Luft statt 100vw, weil 100vw den Scrollbalken mitzaehlt.
-       🔴 KEIN position, transform oder filter an #abIntro, .abi-kopf oder .abi-faeden:
-       daran haengt die volle Breite von .abi-licht. */
-    width: min(1200px, calc(100vw - 48px));
-    margin-left: calc(50% - min(600px, 50vw - 24px));
-    padding-bottom: 40px;
+    /* cqw statt %: der Wert gilt so auch in verschachtelten Kaesten, und ohne Scrollbalken. */
+    container-type: inline-size;
+    --innen: max(clamp(20px, 4.5cqw, 72px), calc((100cqw - 1360px) / 2));
+    --luft: clamp(84px, 7.2vw, 108px);
+    --h1: clamp(2.375rem, 4.3vw, 4.5rem);
+    --stift-kuli: color-mix(in srgb, var(--primary) 72%, var(--text-main));
+    --stift-rot: var(--rot-hell);
+    --linie: var(--border-strong);
+    padding-bottom: 36px;
     font-family: var(--font-main);
 }
+[data-theme="light"] #abIntro { --stift-kuli: var(--kuli); --stift-rot: var(--rotstift); }
 
 /* ── Schrift ────────────────────────────────────────────────────── */
-#abIntro .ab-title {
-    margin: 0; max-width: 20ch;
-    font-family: var(--font-display); font-size: clamp(2.125rem, 1.4rem + 2.1vw, 3.125rem);
-    font-weight: 500; letter-spacing: -0.025em; line-height: 1.06; text-wrap: balance;
+#abIntro .ab-title, #abIntro .abi-h2, #abIntro .abi-ablauf h3, #abIntro .abi-gross, #abIntro .abi-ft {
+    font-family: var(--font-display); font-weight: 500; letter-spacing: -0.03em; color: var(--text-main);
 }
-#abIntro .ab-lead {
-    margin-top: 22px; max-width: 34rem;
-    font-size: 1.0938rem; line-height: 1.6; color: color-mix(in srgb, var(--text-main) 45%, var(--text-muted)); text-wrap: pretty;
-}
-#abIntro .abi-h2 {
-    max-width: 21ch;
-    font-family: var(--font-display); font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem);
-    font-weight: 500; letter-spacing: -0.02em; line-height: 1.14; text-wrap: pretty;
-}
-/* Laengere Absaetze ohne text-wrap: pretty: Chrome kuerzt damit die letzten vier Zeilen sichtbar ein. */
-#abIntro .abi-p { max-width: 62ch; font-size: 1rem; line-height: 1.65; color: var(--text-muted); }
-#abIntro .abi-h2 + .abi-p { margin-top: 18px; }
-#abIntro .abi-p + .abi-p { margin-top: 16px; }
-#abIntro .abi-klein, #abIntro .abi-neben { max-width: 62ch; font-size: 0.875rem; line-height: 1.6; color: var(--text-muted); }
+#abIntro .ab-title { font-size: var(--h1); line-height: 1.02; max-width: 11.5em; text-wrap: balance; }
+#abIntro .ab-lead { margin-top: 22px; max-width: 31rem; font-size: 1.125rem; line-height: 1.55; color: var(--text-muted); text-wrap: balance; }
+#abIntro .abi-h2 { font-size: clamp(1.875rem, 1.35rem + 1.7vw, 2.75rem); line-height: 1.1; text-wrap: balance; }
+#abIntro .abi-p { max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
+#abIntro .abi-klein { font-size: 0.9375rem; line-height: 1.55; color: var(--text-muted); text-wrap: pretty; }
 #abIntro .ab-inl {
-    color: var(--text-main); text-decoration: underline; border: 0;
+    color: var(--text-main); border: 0; text-decoration: underline;
     text-decoration-color: var(--border-strong); text-underline-offset: 3px; text-decoration-thickness: 1px;
     padding-block: 13px;   /* Tippflaeche 44 px; bei einem Inline-Link verschiebt das die Zeilen nicht */
 }
-#abIntro .ab-inl:hover { text-decoration-color: currentColor; }
+/* Nur fuer Vorleseprogramme und Suchmaschinen */
+#abIntro .abi-vor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ── Knoepfe ────────────────────────────────────────────────────── */
-/* Kein farbiger Schein unter dem Knopf (bis v9.9.4 ein blauer Glow): Tinte auf Grund
-   traegt den Hauptknopf allein. */
-#abIntro .abi-start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
-#abIntro .ab-cta, #abIntro .abi-demo {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 48px; margin: 0; padding: 11px 24px; border-radius: 999px;
-    font-size: 0.9375rem; font-weight: 600; line-height: 1.3; text-decoration: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--gleit);
+#abIntro .abi-start { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+#abIntro .ab-cta, #abIntro .abi-demo, #abIntro .abi-nochmal {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; margin: 0; padding: 11px 20px; border: 1px solid transparent; border-radius: var(--form);
+    font: 600 0.9688rem/1.3 var(--font-main); text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s var(--gleit);
 }
 #abIntro .ab-cta { background: var(--ink); color: var(--on-ink); }
-#abIntro .ab-cta:hover { background: color-mix(in srgb, var(--ink) 86%, var(--primary)); }
-#abIntro .ab-cta svg { width: 17px; height: 17px; flex: 0 0 auto; transition: transform 0.3s var(--gleit); }
-#abIntro .abi-start .ab-cta:hover svg { transform: translateX(3px); }
-#abIntro .abi-demo { border: 1px solid var(--border-strong); background: color-mix(in srgb, var(--bg-card) 55%, transparent); color: var(--text-main); }
-#abIntro .abi-demo:hover { border-color: var(--text-faint); background: var(--bg-raise); }
-#abIntro .abi-demo svg { width: 14px; height: 14px; flex: 0 0 auto; }
-#abIntro .ab-cta:active, #abIntro .abi-demo:active { transform: scale(0.97); }
-#abIntro a:focus-visible { outline: 2px solid color-mix(in srgb, var(--primary) 60%, var(--text-main)); outline-offset: 3px; }
+#abIntro .abi-demo { background: none; border-color: var(--border-strong); color: var(--text-main); }
+#abIntro .abi-nochmal { background: none; padding-inline: 12px; color: var(--text-muted); }
+#abIntro .ab-cta:active, #abIntro .abi-demo:active, #abIntro .abi-nochmal:active { transform: scale(0.98); }
+#abIntro a:focus-visible, #abIntro button:focus-visible, #abIntro summary:focus-visible {
+    outline: 2px solid var(--text-main); outline-offset: 3px; border-radius: var(--form);
+}
+@media (hover: hover) {
+    #abIntro .ab-cta:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg-deep)); }
+    #abIntro .abi-demo:hover { background: var(--bg-raise); }
+    #abIntro .abi-nochmal:hover { color: var(--text-main); }
+    #abIntro .ab-inl:hover { text-decoration-color: currentColor; }
+}
 
-/* ── Kopf ───────────────────────────────────────────────────────── */
-/* clip: der fallende Stempel (scale 2.3) ragte sonst fuer ein paar Bilder 74 px aus dem Fenster und
-   machte die Seite kurz querscrollbar. --rand gibt dem gedrehten Unterblatt samt Schatten Platz;
-   mindestens 14 px, mehr waere mit Scrollbalken schon wieder zu breit. .abi-licht wird davon nicht
-   beschnitten, es haengt nicht an diesem Kasten. */
+/* ── Erster Bildschirm ──────────────────────────────────────────── */
+/* clip statt hidden: kein Scroll-Container, das fliegende Blatt darf nur nicht querscrollen. */
 #abIntro .abi-kopf {
-    --rand: clamp(14px, (100vw - 100%) / 2 - 14px, 90px);
-    margin: 0 calc(-1 * var(--rand)); overflow-x: clip;
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
-    grid-template-rows: auto 1fr; column-gap: clamp(32px, 5vw, 72px);
-    padding: clamp(28px, 5.2vh, 60px) var(--rand) clamp(44px, 6vh, 72px);
+    --bb: clamp(340px, min(31vw, 49svh), 490px);   /* Breite des Blatts, alles darauf rechnet in em */
+    --blatt-links: calc(var(--innen) + var(--h1) * 10.3);
+    --rh: clamp(270px, 43svh, 460px);              /* Hoehe der Blattreihe */
+    position: relative; overflow: clip;
+    /* Bei zwei Knopfzeilen muss die Blattreihe samt Hinweis unter „Demo ansehen“ bleiben. */
+    min-height: clamp(560px, calc(100svh - 64px), 1060px);
+    padding: clamp(36px, 8.5svh, 92px) var(--innen) calc(var(--rh) + 38px);
 }
-#abIntro .abi-text { grid-column: 1; grid-row: 1; }
-#abIntro .abi-neben { margin-top: 20px; max-width: 30rem; text-wrap: pretty; }
+#abIntro .abi-text { position: relative; z-index: 1; width: calc(var(--h1) * 9.8); }
 
-/* Ein Faden je Azubi, eine Spalte je Woche: dieselbe Sprache wie die Buehne im Cockpit. */
-#abIntro .abi-faeden { grid-column: 1; grid-row: 2; align-self: end; padding-top: 60px; }
-#abIntro .abi-faden {
-    position: relative; display: flex; align-items: center; width: max-content; height: 56px;
-    font-size: 0.8125rem; font-weight: 500; color: var(--text-muted);
+/* Die Reihe laeuft links und rechts ueber den Rand hinaus: das Heft hat mehr Wochen, als hier stehen. */
+#abIntro .abi-reihe {
+    --blatt-wartet: var(--wartet-marke); --blatt-luecke: var(--text-faint); --blatt-stempel: var(--rotstift); --blatt-kuli: var(--kuli);
+    position: absolute; left: -48px; right: -64px; bottom: 0; height: var(--rh);
+    touch-action: pan-y;
 }
-/* Volle Fensterbreite OHNE Querscrollen: absolut und ohne positionierten Vorfahren haengt die
-   Flaeche am Initial Containing Block, left/right 0 ist damit die Breite ohne Scrollbalken
-   (100vw gab hier am 13.11.2026 32 px Querscrollen). Oben sitzt sie an ihrer statischen Lage,
-   also am Anfang von .abi-faeden.
-   🔴 z-index -1: nur so liegt sie unter Text UND Blatt. Geht nur, weil zwischen hier und body
-   niemand eine Hintergrundfarbe hat; bekommt main oder #abIntro eine, ist das Licht weg. */
-#abIntro .abi-licht {
-    position: absolute; left: 0; right: 0; z-index: -1; height: 244px; margin-top: -40px;
-    overflow: hidden; pointer-events: none;
+#abIntro .abi-reihe canvas { display: block; }
+
+#abIntro .abi-offen, #abIntro .abi-zettel {
+    position: absolute; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; color: var(--text-main); white-space: nowrap;
 }
-/* Ohne Canvas (kein JS, kein Kontext) stehen dieselben Faeden als Haarlinien da. */
-:root:not(.js) #abIntro .abi-faden::after, #abIntro .ohne-licht .abi-faden::after {
-    content: ''; position: absolute; z-index: -1; left: calc(100% + 18px); top: 50%; width: 460px; height: 1px;
-    background: linear-gradient(90deg, var(--success), color-mix(in srgb, var(--success) 30%, transparent) 78%, var(--warning) 78%, var(--warning) 84%, transparent);
-    opacity: 0.6;
+#abIntro .abi-offen {
+    /* Bei 1280 px mit Scrollbalken ragt die englische Zeile sonst 10 px hinter das Blatt. */
+    left: calc(var(--blatt-links) + var(--bb) + 12px); right: clamp(20px, 2.4vw, 40px); bottom: calc(var(--rh) + 6px);
+    white-space: normal; text-align: right; text-wrap: balance;
 }
+#abIntro .abi-zettel {
+    z-index: 3; left: 0; bottom: calc(var(--rh) + 4px); padding: 5px 9px; border-radius: 6px;
+    background: var(--ink); color: var(--on-ink); font-size: 0.8125rem;
+    opacity: 0; transition: opacity 0.12s ease; pointer-events: none;
+}
+#abIntro .abi-zettel.is-da { opacity: 1; }
 
 /* ── Das Blatt ──────────────────────────────────────────────────── */
-/* Dieselbe Papiersprache wie die Wochen im Cockpit (Rotrand, Vordruck-Schrift, Kuli fuer den
-   Azubi, Rotstift fuer den Ausbilder), aber eigene Klassen: die Seite sucht .ab-wk-card und
-   .ab-stempel per JS, ein Zierblatt darf da nicht mitzaehlen. aria-hidden + data-nosnippet:
-   Beispielinhalt, kein Seitentext. */
-#abIntro .abi-stapel {
-    grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end;
-    position: relative; width: 100%;
-    cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none;
-}
-#abIntro .abi-blatt, #abIntro .abi-blatt-unter {
+/* Seitenverhaeltnis 0.72 wie die Blaetter der Reihe (ausbilder-blaetter.js: mass.b = mass.h * 0.72),
+   sonst staucht der Flug das Blatt sichtbar. Alle Masse in em, damit es als Ganzes skaliert. */
+#abIntro .abi-blatt {
+    position: absolute; z-index: 2; left: var(--blatt-links); top: clamp(28px, 6svh, 68px);
+    width: var(--bb); height: calc(var(--bb) / 0.72);
+    font-size: calc(var(--bb) / 28);
+    --abi-rahmen: color-mix(in srgb, var(--papier-tinte) 22%, var(--papier));
+    display: flex; flex-direction: column; padding: 1.7em 1.7em 1.5em 3.4em; border-radius: 3px;
     background:
-        linear-gradient(to right, transparent 37px, var(--papier-rand) 37px, var(--papier-rand) 38px, transparent 38px),
+        linear-gradient(to right, transparent 2.3em, var(--papier-rand) 2.3em, var(--papier-rand) calc(2.3em + 1px), transparent calc(2.3em + 1px)),
         var(--papier);
-    border-radius: 5px; box-shadow: var(--papier-schatten);
+    color: var(--papier-tinte); box-shadow: var(--papier-schatten);
+    transform-origin: 0 0;
 }
-#abIntro .abi-blatt-unter { position: absolute; inset: 0; transform: rotate(3deg) translate(12px, 10px); filter: brightness(0.9); }
-#abIntro .abi-blatt { position: relative; transform: rotate(-1.5deg); padding: 24px 28px 22px 60px; color: var(--papier-tinte); }
-#abIntro .abi-blatt-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-#abIntro .abi-vd, #abIntro .abi-felder small, #abIntro .abi-tage small, #abIntro .abi-tage .abi-h, #abIntro .abi-zeichen small {
-    font-family: var(--font-vordruck); font-size: 0.7188rem; letter-spacing: 0.02em; color: var(--papier-tinte-2);
+#abIntro .abi-bk { display: flex; align-items: baseline; justify-content: space-between; }
+#abIntro .abi-bt { font-family: var(--font-display); font-weight: 500; font-size: 1.5em; letter-spacing: -0.02em; line-height: 1.1; }
+#abIntro .abi-kw { font-family: var(--font-vordruck); font-weight: 500; font-size: 0.86em; }
+#abIntro .abi-bf { display: grid; grid-template-columns: 1.7fr 1fr; margin-top: 1.1em; border: solid var(--abi-rahmen); border-width: 1px 0 0 1px; }
+#abIntro .abi-bf > div { padding: 0.45em 0.6em 0.5em; border: solid var(--abi-rahmen); border-width: 0 1px 1px 0; min-width: 0; }
+#abIntro .abi-bf dt, #abIntro .abi-fl, #abIntro .abi-tage th {
+    font-family: var(--font-vordruck); font-weight: 400; font-size: 0.66em; line-height: 1.5; color: color-mix(in srgb, var(--papier-tinte) 68%, var(--papier));
 }
-#abIntro .abi-kw { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
-#abIntro .abi-blatt-wer { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; font-size: 0.875rem; color: var(--papier-tinte-2); }
-#abIntro .abi-blatt-wer span:first-child { color: var(--papier-tinte); font-weight: 500; }
-#abIntro .abi-felder { display: flex; margin-top: 14px; }
-#abIntro .abi-felder > span { display: grid; gap: 2px; padding: 5px 14px 7px; border: 1px solid rgba(22, 23, 26, 0.16); margin-right: -1px; }
-#abIntro .abi-felder b { font-size: 0.9375rem; font-weight: 600; color: var(--kuli); }
-#abIntro .abi-tage { list-style: none; margin: 14px 0 0; padding: 0; }
-#abIntro .abi-tage li {
-    display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 12px; align-items: baseline;
-    padding: 9px 0; border-top: 1px solid var(--papier-linie);
+#abIntro .abi-bf dd { font-size: 0.9em; line-height: 1.35; font-weight: 500; }
+#abIntro .abi-tage { width: 100%; margin-top: 0.5em; border-collapse: collapse; flex: 1 1 auto; }
+#abIntro .abi-tage tr { border-bottom: 1px solid var(--papier-linie); }
+#abIntro .abi-tage th, #abIntro .abi-tage td { text-align: left; vertical-align: middle; padding: 0.3em 0; }
+#abIntro .abi-tage th { width: 3.4em; font-size: 0.72em; }
+#abIntro .abi-tage td:nth-child(2) { font-size: 0.93em; line-height: 1.4; color: var(--kuli); text-wrap: pretty; }
+#abIntro .abi-tage td:last-child { width: 3.6em; text-align: right; font-size: 0.9em; color: var(--kuli); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#abIntro .abi-bu { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1em; margin-top: 0.9em; }
+#abIntro .abi-feld { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 5.3em; }
+#abIntro .abi-fl { order: 2; border-top: 1px solid color-mix(in srgb, var(--papier-tinte) 42%, var(--papier)); padding-top: 0.4em; }
+#abIntro .abi-hand { font-family: var(--font-hand); font-size: 1.75em; line-height: 1.1; color: var(--kuli); padding-left: 0.2em; }
+
+/* Knopf und Stempel sitzen im selben Feld: was man drueckt, wird der Abdruck. */
+#abIntro .abi-probe {
+    width: 100%; height: 2.9em; margin-bottom: 0.45em; padding: 0 0.6em;
+    border: 0; border-radius: var(--form); background: var(--rotstift); color: var(--papier);
+    font: 600 1em/1 var(--font-main); white-space: nowrap; cursor: pointer;
+    transition: transform 0.16s var(--gleit), background-color 0.18s ease;
 }
-#abIntro .abi-tage span:not(.abi-h) { font-size: 0.875rem; line-height: 1.45; color: var(--kuli); }
-#abIntro .abi-tage .abi-h { white-space: nowrap; }
-#abIntro .abi-zeichen {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
-    margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(22, 23, 26, 0.22);
-}
-#abIntro .abi-unterschrift {
-    font-family: var(--font-hand); font-size: 1.9375rem; line-height: 1; color: var(--rotstift);
-    transform: rotate(-4deg); margin-right: 8px; white-space: nowrap;
-}
-/* Rauhe Kante ueber den SVG-Filter #abiTinte (steht im Markup am Blatt). */
+#abIntro .abi-probe:active { transform: scale(0.98); }
+#abIntro .abi-probe:focus-visible { outline-color: var(--papier-tinte); }
+@media (hover: hover) { #abIntro .abi-probe:hover { background: color-mix(in srgb, var(--rotstift) 88%, var(--papier-tinte)); } }
+:root:not(.js) #abIntro .abi-probe { visibility: hidden; }
 #abIntro .abi-stempel {
-    position: absolute; right: 30px; bottom: 76px;
-    display: grid; justify-items: center; gap: 2px;
-    padding: 10px 22px 8px; border: 5px double rgba(200, 70, 60, 0.9); border-radius: 12px;
-    color: rgba(200, 70, 60, 0.94); font-family: var(--font-vordruck);
-    transform: rotate(-10deg); mix-blend-mode: multiply; filter: url(#abiTinte);
-}
-#abIntro .abi-stempel b { font-size: 1.5625rem; font-weight: 500; letter-spacing: 0.12em; line-height: 1.2; text-transform: uppercase; }
-#abIntro .abi-stempel small { font-size: 0.8125rem; letter-spacing: 0.08em; }
-
-/* Ein Ablauf: das Licht laeuft von links ein (850 ms), der Stempel faellt, das Blatt gibt nach,
-   der Impuls laeuft durch den Faden, die Unterschrift schreibt sich. Nur Stempel und Unterschrift
-   warten unsichtbar — Titel und Blatt stehen sofort (sonst wuerfelt der LCP,
-   .claude/notes/performance.md). Ausgeloest wird erst, wenn der Stempel ganz im Bild ist: am
-   Handy liegt er unter dem ersten Bildschirm, beim Laden abgespielt haette ihn dort niemand
-   gesehen. Ohne JS (.js fehlt) oder bei ruhiger Bewegung liegt alles fertig da. */
-@media (prefers-reduced-motion: no-preference) {
-    .js #abIntro .abi-stapel:not(.is-stempeln) .abi-stempel { opacity: 0; }
-    .js #abIntro .abi-stapel:not(.is-stempeln) .abi-unterschrift { clip-path: inset(-20% 100% -20% 0); }
-    #abIntro .abi-stapel.is-stempeln .abi-stempel { animation: abiStempel 0.5s cubic-bezier(0.3, 0.9, 0.3, 1) 0.8s both; }
-    #abIntro .abi-stapel.is-stempeln .abi-blatt { animation: abiAufprall 0.36s ease-out 1.02s; }
-    #abIntro .abi-stapel.is-stempeln .abi-unterschrift { animation: abiSchreiben 0.9s cubic-bezier(0.4, 0, 0.2, 1) 1.4s both; }
-    /* Nochmal per Klick: ohne die Wartezeit vom Seitenaufruf */
-    #abIntro .abi-stapel.is-stempeln.is-nochmal .abi-stempel { animation-delay: 0.05s; }
-    #abIntro .abi-stapel.is-stempeln.is-nochmal .abi-blatt { animation-delay: 0.27s; }
-    #abIntro .abi-stapel.is-stempeln.is-nochmal .abi-unterschrift { animation-delay: 0.6s; }
-}
-@keyframes abiStempel {
-    0%   { opacity: 0; transform: translateY(-36px) rotate(-18deg) scale(2.3); }
-    30%  { opacity: 1; }
-    45%  { transform: translateY(0) rotate(-9deg) scale(0.9); }
-    70%  { transform: rotate(-10.5deg) scale(1.03); }
-    100% { opacity: 1; transform: rotate(-10deg) scale(1); }
-}
-@keyframes abiAufprall {
-    0%, 100% { transform: rotate(-1.5deg); }
-    30% { transform: rotate(-1.5deg) translateY(3px) scale(0.992); }
-}
-@keyframes abiSchreiben {
-    from { clip-path: inset(-20% 100% -20% 0); }
-    to   { clip-path: inset(-20% 0 -20% 0); }
+    position: absolute; left: 50%; bottom: 1.85em; margin-left: -4.6em; width: 9.2em;
+    padding: 0.38em 0 0.34em; border: 0.17em solid currentColor; border-radius: 0.3em;
+    font-family: var(--font-vordruck); font-weight: 500; font-size: 1.12em; line-height: 1.2; text-align: center;
+    color: var(--rotstift); transform: rotate(-7deg); opacity: 0; pointer-events: none; mix-blend-mode: multiply;
 }
 
-/* ── Drei Schritte ──────────────────────────────────────────────── */
-/* Nummern, weil es eine echte Reihenfolge ist; Kaestchen wie im Vordruck. */
-#abIntro .abi-nr {
-    display: grid; place-items: center; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 4px;
-    border: 1px solid var(--border-strong); color: var(--text-main);
-    font-family: var(--font-vordruck); font-size: 0.75rem;
-}
-#abIntro .abi-schritte {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 56px);
-    margin: 0; padding: 26px 0 0; list-style: none; border-top: 1px solid var(--border);
-}
-#abIntro .abi-schritte li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-content: start; }
-#abIntro .abi-schritte .abi-nr { grid-row: 1 / span 2; }
-#abIntro .abi-schritte b { font-size: 1rem; font-weight: 600; line-height: 26px; }
-#abIntro .abi-schritte span:not(.abi-nr) { font-size: 0.9063rem; line-height: 1.55; color: var(--text-muted); text-wrap: pretty; }
+/* Endzustand ohne Papier: der Tisch ist leer. Er steht ueber den Wochen, die eben eingesteckt wurden,
+   nicht neben dem Titel: dort laege „Betrieb kostenlos einrichten“ zweimal auf einer Hoehe. */
+#abIntro .abi-fertig { position: absolute; z-index: 2; right: var(--innen); bottom: calc(var(--rh) + 4px); width: min(29rem, 40vw); outline: none; }
+#abIntro .abi-fertig[hidden] { display: none; }
+#abIntro .abi-ft { font-size: clamp(1.625rem, 2.2vw, 2.125rem); line-height: 1.12; }
+#abIntro .abi-fs { max-width: 26rem; margin-top: 14px; font-size: 1.0625rem; line-height: 1.55; color: var(--text-muted); text-wrap: pretty; }
+#abIntro .abi-fk { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 22px; }
 
-/* ── Abschnitte ─────────────────────────────────────────────────── */
-#abIntro .abi-teil { margin-top: var(--luft); }
-/* Links Titel und Satz, rechts die Zeilen. Eine Teilung fuer die ganze untere Seite, damit das
-   Auge zwei Kanten hat statt bei jedem Abschnitt eine neue. */
-#abIntro .abi-doppel, #abIntro .abi-kopfzeile {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px var(--spalt); align-items: start;
-}
-#abIntro .abi-kopfzeile .abi-h2 { max-width: 15.5ch; }   /* bricht vor „an einem Ort“ um */
-#abIntro .abi-kopfzeile .abi-p { margin-top: 0; padding-top: 5px; }
-#abIntro .abi-doppel > div > .abi-p:first-child { padding-top: 5px; }
+/* ── Ablauf: eine Linie, drei Stifte ────────────────────────────── */
+#abIntro .abi-teil { margin-top: var(--luft); padding-inline: var(--innen); }
+#abIntro .abi-ablauf ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+#abIntro .abi-ablauf li { display: grid; grid-template-rows: auto 80px auto; row-gap: 14px; align-content: start; }
+#abIntro .abi-ablauf h3 { font-size: clamp(1.625rem, 1.1rem + 1.5vw, 2.375rem); line-height: 1.1; }
+#abIntro .abi-ablauf svg { display: block; width: 100%; height: 80px; stroke-width: 2.25; overflow: visible; }
+#abIntro .abi-strich { display: flex; min-width: 0; color: var(--text-main); }
+#abIntro .abi-strich svg:last-child { flex: 1 1 0; min-width: 0; }
+#abIntro .abi-ablauf .abi-qr { flex: 0 0 auto; width: 58px; height: 58px; margin: -1px 8px 0 0; }
+#abIntro .is-kuli svg { color: var(--stift-kuli); }
+#abIntro .is-rot svg { color: var(--stift-rot); }
+#abIntro .abi-ablauf p { padding: 2px clamp(24px, 3.4vw, 56px) 0 0; font-size: 1.0625rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
 
-#abIntro .abi-zeilen { margin: 0; padding: 0; list-style: none; }
-#abIntro .abi-zeilen li {
-    display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 4px 24px;
-    padding: 22px 0; border-top: 1px solid var(--border);
-}
-#abIntro .abi-zeilen li:first-child { padding-top: 6px; border-top: 0; }
-#abIntro .abi-zeilen b { font-size: 1rem; font-weight: 600; line-height: 1.6; }
-#abIntro .abi-zeilen span { max-width: 60ch; font-size: 0.9688rem; line-height: 1.65; color: var(--text-muted); }
-#abIntro .abi-zeilen + .abi-klein { padding-top: 22px; border-top: 1px solid var(--border); max-width: none; }
-#abIntro .abi-start + .abi-klein { margin-top: 16px; }
-
-/* ── Das Produkt ────────────────────────────────────────────────── */
-#abIntro .abi-bild {
-    position: relative; margin: 0; overflow: hidden;
-    border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-card);
-}
+/* ── Uebersicht ─────────────────────────────────────────────────── */
+#abIntro .abi-sicht .abi-p { margin-top: 16px; }
+#abIntro .abi-bild { margin: 36px 0 0; overflow: hidden; border-radius: 14px; background: var(--bg-card); box-shadow: 0 0 0 1px var(--border-strong); }
 #abIntro .abi-bild img { display: block; width: 100%; height: auto; }
-/* Ausschnitt: --x/--y/--w/--h = Lage im Bild als Anteil (0..1), --a = (w*1440)/(h*900). --a MUSS
-   dazu passen, sonst stimmt top nicht (top in % rechnet gegen die Hoehe des Rahmens). Neue
-   Aufnahme mit anderem Aufbau = Werte neu ablesen. Bis 700 px kommt statt des Ausschnitts die
-   eigene Handy-Aufnahme (*-handy.webp), ganz. */
-#abIntro .abi-bild.is-crop { aspect-ratio: var(--a); }
-#abIntro .abi-bild.is-crop img {
-    position: absolute; max-width: none; width: calc(100% / var(--w));
-    left: calc(-100% * var(--x) / var(--w)); top: calc(-100% * var(--y) / var(--h));
-}
-#abIntro .abi-kopfzeile + .abi-bild { margin-top: clamp(28px, 3.6vw, 48px); }
-#abIntro .abi-punkte + .abi-bild { margin-top: clamp(48px, 5.4vw, 76px); }
-#abIntro .abi-punkte { display: grid; gap: 28px clamp(28px, 4vw, 56px); margin: 28px 0 0; padding: 0; list-style: none; }
-#abIntro .abi-punkte.is-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-#abIntro .abi-punkte.is-vier { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 40px); }
-#abIntro .abi-punkte li { display: grid; gap: 6px; align-content: start; }
-#abIntro .abi-punkte b { font-size: 1rem; font-weight: 600; line-height: 1.4; }
-#abIntro .abi-punkte span { max-width: 46ch; font-size: 0.9375rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
-#abIntro .abi-schluss { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 44px; }
-#abIntro .abi-schluss .abi-klein { flex: 1 1 22rem; }
+#abIntro .abi-frist { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(32px, 6vw, 96px); align-items: start; margin-top: 36px; }
+#abIntro .abi-gross { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem); line-height: 1.3; letter-spacing: -0.02em; text-wrap: pretty; }
+#abIntro .abi-frist .abi-klein { margin-top: 14px; }
 
-/* ── Ohne Konto ─────────────────────────────────────────────────── */
-#abIntro .abi-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 32px var(--spalt); align-items: center; }
-#abIntro .abi-folge { margin: 28px 0 0; padding: 0; list-style: none; max-width: 34rem; }
-#abIntro .abi-folge li { display: flex; gap: 16px; padding: 14px 0; font-size: 1rem; line-height: 1.6; }
-#abIntro .abi-link .abi-klein { margin-top: 20px; max-width: 34rem; }
+/* ── Ohne Konto: der Link ist die Woche ─────────────────────────── */
+/* Laeuft bewusst rechts aus dem Fenster: so lang ist so ein Link wirklich. */
+#abIntro .abi-link { overflow: clip; }
+#abIntro .abi-adresse {
+    margin: 34px calc(-1 * var(--innen)) 0 0; overflow: clip; white-space: nowrap;
+    font-family: var(--font-mono); font-size: clamp(1.25rem, 2.35vw, 2.125rem); line-height: 1.5; letter-spacing: -0.02em; color: var(--text-main);
+}
+#abIntro .abi-adresse b { font-weight: 400; color: var(--stift-kuli); }
+#abIntro .abi-link-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(32px, 6vw, 96px); margin-top: 26px; }
 
-/* ── Schluss ────────────────────────────────────────────────────── */
-/* Gross gesetzt und noch einmal die zwei Knoepfe vom Anfang: ohne sie endete die Seite rund
-   4200 px unter dem letzten „Betrieb kostenlos einrichten“. */
-#abIntro .abi-fazit { padding-top: clamp(48px, 5.6vw, 80px); border-top: 1px solid var(--border); }
-/* Titel und Satz in einer Groesse, der Titel leiser: so liest sich beides als ein Gedanke. */
-#abIntro .abi-fazit .abi-h2, #abIntro .abi-gross { font-size: clamp(1.375rem, 0.95rem + 1.5vw, 2rem); line-height: 1.3; }
-#abIntro .abi-fazit .abi-h2 { max-width: none; color: var(--text-muted); }
-#abIntro .abi-gross {
-    margin-top: 4px; max-width: 34em;
-    font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; color: var(--text-main); text-wrap: pretty;
+/* ── Fragen ─────────────────────────────────────────────────────── */
+#abIntro .abi-fragen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(32px, 6vw, 96px); align-items: start; }
+#abIntro .abi-fragen-kopf { position: sticky; top: 96px; }
+#abIntro .abi-fragen-kopf .abi-p { margin-top: 18px; max-width: 26rem; }
+#abIntro details { border-bottom: 1px solid var(--border); scroll-margin-top: calc(var(--kopf-h, 60px) + 12px); }
+#abIntro summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; padding: 14px 0;
+    font-size: 1.0625rem; font-weight: 500; line-height: 1.4; cursor: pointer; list-style: none; text-wrap: pretty;
 }
-#abIntro .abi-fazit-fuss {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px var(--spalt); align-items: start;
-    margin-top: clamp(32px, 3.6vw, 48px);
+#abIntro details:first-child summary { padding-top: 6px; }
+#abIntro summary::-webkit-details-marker { display: none; }
+#abIntro summary::after {
+    content: ''; flex: 0 0 auto; width: 9px; height: 9px; margin: -5px 4px 0 0;
+    border: solid var(--text-faint); border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); transition: transform 0.18s var(--gleit);
 }
-#abIntro .abi-fazit-fuss .abi-start { margin-top: 0; }
-#abIntro .abi-mehr { margin-top: 56px; font-size: 0.875rem; }
+#abIntro details[open] summary::after { transform: translateY(5px) rotate(225deg); }
+@media (hover: hover) { #abIntro summary:hover::after { border-color: var(--text-main); } }
+#abIntro details > div { padding: 2px 44px 26px 0; }
+#abIntro details p, #abIntro details dd { max-width: 66ch; font-size: 1rem; line-height: 1.62; color: var(--text-muted); text-wrap: pretty; }
+#abIntro details p + p, #abIntro details dl + p { margin-top: 14px; }
+#abIntro details dl { margin-top: 16px; display: grid; gap: 14px; }
+#abIntro details dt { font-weight: 600; font-size: 1rem; color: var(--text-main); }
+#abIntro .abi-mehr { margin-top: 44px; padding-inline: var(--innen); font-size: 0.9375rem; }
 #abIntro .abi-mehr a {
     display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted);
     text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px;
 }
-#abIntro .abi-mehr a:hover { color: var(--text-main); }
 
-/* ── Schmaler ───────────────────────────────────────────────────── */
-/* Das gedrehte Unterblatt ragt rund 25 px ueber seinen Kasten, daneben sind hier nur noch 24 px. */
-@media (max-width: 1290px) {
-    #abIntro .abi-stapel { width: calc(100% - 18px); justify-self: start; }
+@media (min-width: 900px) and (max-width: 1279px) {
+    #abIntro .abi-offen { right: 12px; font-size: 0.875rem; }
 }
-@media (max-width: 1000px) {
-    #abIntro .abi-kopf { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-    #abIntro .abi-text, #abIntro .abi-faeden, #abIntro .abi-stapel { grid-column: 1; grid-row: auto; }
-    #abIntro .abi-stapel { width: min(100% - 20px, 520px); justify-self: center; margin-top: 10px; }
-    #abIntro .abi-doppel, #abIntro .abi-kopfzeile, #abIntro .abi-link, #abIntro .abi-fazit-fuss { grid-template-columns: minmax(0, 1fr); }
-    #abIntro .abi-kopfzeile .abi-p, #abIntro .abi-doppel > div > .abi-p:first-child { padding-top: 0; }
-    #abIntro .abi-doppel { row-gap: 28px; }
-    #abIntro .abi-zeilen li:first-child { padding-top: 22px; border-top: 1px solid var(--border); }
-    #abIntro .abi-punkte.is-vier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #abIntro .abi-link .abi-bild { max-width: 560px; }
-}
-@media (max-width: 700px) {
-    #abIntro { --luft: 88px; }
-    #abIntro .abi-kopf { padding: 12px var(--rand) 48px; }
-    #abIntro .abi-start { flex-direction: column; align-items: stretch; }
-    #abIntro .abi-schluss { flex-direction: column; align-items: stretch; }
-    #abIntro .abi-schluss .abi-klein { flex: none; }
-    #abIntro .abi-faeden { padding-top: 44px; }
-    #abIntro .abi-faden { height: 34px; font-size: 0.75rem; }
-    #abIntro .abi-licht { height: 176px; margin-top: -36px; }
-    /* Am Handy drei Tage statt fuenf: das Blatt soll unter die Knoepfe passen, nicht einen
-       zweiten Bildschirm fuellen. Der Stempel sitzt unten und bleibt sichtbar. */
-    #abIntro .abi-blatt { padding: 16px 16px 16px 48px; }
-    #abIntro .abi-blatt, #abIntro .abi-blatt-unter {
-        background:
-            linear-gradient(to right, transparent 31px, var(--papier-rand) 31px, var(--papier-rand) 32px, transparent 32px),
-            var(--papier);
-    }
-    #abIntro .abi-tage li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
-    #abIntro .abi-tage span:not(.abi-h) { grid-column: 1 / -1; grid-row: 2; font-size: 0.8125rem; }
-    #abIntro .abi-tage li:nth-child(n+4), #abIntro .abi-felder > span:nth-child(3) { display: none; }
-    #abIntro .abi-stempel { right: 12px; bottom: 66px; padding: 8px 16px 6px; }
-    #abIntro .abi-stempel b { font-size: 1.125rem; }
-    #abIntro .abi-stempel small { font-size: 0.75rem; }
 
-    #abIntro .abi-schritte, #abIntro .abi-punkte.is-drei, #abIntro .abi-punkte.is-vier { grid-template-columns: minmax(0, 1fr); }
-    #abIntro .abi-schritte { row-gap: 24px; }
-    #abIntro .abi-punkte { gap: 22px; margin-top: 24px; }
-    #abIntro .abi-zeilen li { grid-template-columns: minmax(0, 1fr); }
-    #abIntro .abi-bild { border-radius: 12px; }
-    #abIntro .abi-bild.is-crop { aspect-ratio: auto; }
-    #abIntro .abi-bild.is-crop img { position: static; width: 100%; }
+/* ── Handy und kleines Tablet: eigene Anordnung ─────────────────── */
+/* Blatt in voller Breite mit dem Knopf unten am Daumen, darunter die Reihe mit nur 14 Wochen. */
+@media (max-width: 899px) {
+    #abIntro { --luft: 84px; --h1: clamp(2.125rem, 9.6vw, 3.25rem); }
+    #abIntro .abi-kopf { --bb: min(100vw - 24px, 480px); --rh: 208px; min-height: 0; padding: 18px 0 0; display: flex; flex-direction: column; }
+    /* Reihenfolge am Handy: Titel, Hauptknopf, Blatt, Reihe, erst dann die Demo. Beide Knoepfe oben
+       schoben „Probeweise abzeichnen“ bei 390x844 unter die Kante. */
+    #abIntro .abi-text, #abIntro .abi-text .abi-start { display: contents; }
+    #abIntro .abi-text > *, #abIntro .abi-text .abi-start > * { margin-inline: 20px; }
+    #abIntro .ab-lead { margin-top: 10px; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+    #abIntro .abi-text .ab-cta { margin-top: 16px; }
+    #abIntro .abi-text .abi-demo { order: 2; margin-top: 18px; }
+
+    /* Beim Drehen hat der Canvas zuerst noch die alte Pixelbreite. Eine auto-Spalte drückt das Blatt aus dem Bild. */
+    #abIntro .abi-pult { position: relative; order: 1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; margin-top: 16px; }
+    #abIntro .abi-blatt, #abIntro .abi-fertig { position: relative; grid-area: 1 / 1; left: auto; top: auto; }
+    #abIntro .abi-blatt { height: auto; font-size: calc(var(--bb) / 26); padding: 1em 1.1em 0.9em 2.5em; background:
+        linear-gradient(to right, transparent 1.6em, var(--papier-rand) 1.6em, var(--papier-rand) calc(1.6em + 1px), transparent calc(1.6em + 1px)), var(--papier); }
+    #abIntro .abi-bf { margin-top: 0.6em; }
+    #abIntro .abi-tage { margin-top: 0.2em; }
+    #abIntro .abi-tage th, #abIntro .abi-tage td { padding: 0.34em 0; line-height: 1.35; }
+    #abIntro .abi-bu { grid-template-columns: 1fr 1.9fr; margin-top: 0.6em; }
+    #abIntro .abi-probe { height: 48px; }
+    #abIntro .abi-feld { height: auto; min-height: 5.1em; }
+    #abIntro .abi-fertig { align-self: end; justify-self: stretch; right: auto; bottom: auto; width: auto; padding-inline: 20px; }
+    #abIntro .abi-fertig .abi-nochmal { padding-inline: 0; }
+    #abIntro .abi-fk { column-gap: 20px; }
+    #abIntro .abi-reihe { position: relative; grid-area: 2 / 1; left: auto; right: auto; bottom: auto; justify-self: stretch; margin: 14px -30px 0 -40px; }
+    #abIntro .abi-offen { position: static; grid-area: 3 / 1; justify-self: start; margin: 12px 20px 0; min-height: 1.3em; }
+    #abIntro .abi-zettel { bottom: calc(var(--rh) + 2px); }
+
+    #abIntro .abi-ablauf ol { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    #abIntro .abi-ablauf li { grid-template-rows: auto 64px auto; row-gap: 8px; }
+    #abIntro .abi-ablauf .is-tinte { row-gap: 22px; }
+    #abIntro .abi-ablauf svg { height: 64px; }
+    #abIntro .is-kuli svg, #abIntro .is-rot svg { margin-left: -20px; width: calc(100% + 40px); }
+    #abIntro .abi-strich { margin-right: -20px; }
+    #abIntro .abi-ablauf .abi-qr { margin-top: -13px; }
+    #abIntro .abi-ablauf p { padding: 0; }
+    #abIntro .abi-ablauf .is-tinte p { margin-top: -14px; }
+    #abIntro .abi-frist, #abIntro .abi-link-text, #abIntro .abi-fragen { grid-template-columns: minmax(0, 1fr); }
+    #abIntro .abi-fragen-kopf { position: static; }
+    #abIntro .abi-frist .abi-demo, #abIntro .abi-fragen .abi-start > * { width: 100%; }
+    #abIntro details > div { padding-right: 8px; }
+    #abIntro .abi-mehr { margin-top: 48px; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+    #abIntro .abi-text .ab-cta, #abIntro .abi-text .abi-demo { align-self: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
-    #abIntro .ab-cta:active, #abIntro .abi-demo:active { transform: none; }
+    #abIntro .ab-cta:active, #abIntro .abi-demo:active, #abIntro .abi-probe:active { transform: none; }
+    #abIntro summary::after { transition: none; }
 }

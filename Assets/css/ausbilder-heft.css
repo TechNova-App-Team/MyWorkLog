@@ -1,61 +1,83 @@
-/* ausbilder-heft.css — Stilschicht fuer /ausbilder/ (seit v8.5.17)
+/* ausbilder-heft.css — Farben, Papier und Stempel fuer /ausbilder/
    Laedt NACH dem Inline-<style> der Seite und gewinnt bei gleicher Spezifitaet.
-   Sprache wie das Berichtsheft (Assets/css/berichtsheft/basis.css, vom Nutzer am
-   04.10.2026 abgenommen): Buehne bei Nacht, Papier in BEIDEN Themen hell,
-   Kuli-Blau = was der Azubi schreibt, Rotstift = was der Ausbilder anmerkt,
-   Stempel = freigegeben. Diese drei Rollen nicht vermischen.
-   Bewusst NUR EIN Effekt: der Stempel beim Bestaetigen (Wunsch "eine Stufe
-   ruhiger", Cloud-Login v8.2.3). Kein Lila — vom Nutzer abgelehnt; bis hierher
-   stand --primary auf #a855f7. Und auch die NEUTRALEN Flaechen bleiben
-   ungetoent: bis 20.11.2026 lagen sie auf #131428/#1b1a31 (Blau-Violett,
-   Text #eeedf5) — der Nutzer las das als "komisch lila". Grau heisst hier
-   Zink, Farbe traegt nur --primary und die Statusfarben.
-   Formregel wie im Berichtsheft: Bedienelemente rund (999px), Behaelter 16px,
-   Papier 4-6px. */
+   Drei Farbrollen, die sich nicht mischen duerfen: Kuli-Blau = was der Azubi
+   schreibt, Rotstift und Stempel = was der Ausbilder tut, Orange = wartet auf ihn.
+   Der Rahmen ist neutrales Graphit, bewusst NICHT fast schwarz (v10.3.0 lag auf
+   #0b0c0e mit Leuchtfaeden, vom Nutzer abgelehnt) und ohne jeden Farbstich:
+   #131428/#1b1a31 las er als „komisch lila“. Kein Verlauf, kein Leuchten.
+   Papier ist in BEIDEN Themen hell (Entscheidung 20.11.2026).
+   Formregel: Bedienelemente 10px, Behaelter 14px, Papier 3px. */
 
 :root {
-    --bg-deep: #0b0c0e;
-    --bg-card: #131417;
-    --bg-raise: #1b1c20;
+    --bg-deep: #1c1d20;
+    --bg-card: #242529;
+    --bg-raise: #2c2e33;
+    --leiste: #141517;
     --primary: #5578a8;
     --primary-rgb: 85, 120, 168;
     --primary-dim: rgba(85, 120, 168, 0.14);
-    --text-main: #ededef;
-    --text-muted: #a1a1aa;
-    --text-faint: #71717a;
-    --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.13);
+    --text-main: #eeeff1;
+    --text-muted: #b1b3b9;
+    --text-faint: #94979e;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.17);
+    /* Schrift und Marke getrennt: das Orange der Reiterfahne traegt hell keine Schrift (2,5:1). */
+    --wartet: #f0a03c;
+    --wartet-marke: #f0a03c;
+    --form: 10px;
+    --gleit: cubic-bezier(0.23, 1, 0.32, 1);
     --font-main: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'Geist Mono', ui-monospace, 'Menlo', monospace;
     --font-display: 'Bricolage Grotesque', 'Geist', sans-serif;
     --font-vordruck: 'Martian Mono', 'Geist Mono', ui-monospace, monospace;
     --font-hand: 'Caveat', 'Segoe Script', cursive;
 
-    --papier: #f2f2f0;
+    --papier: #f7f7f6;
+    --papier-unten: #dcdddd;
     --papier-tinte: #16171a;
-    --papier-tinte-2: rgba(22, 23, 26, 0.58);
+    --papier-tinte-2: rgba(22, 23, 26, 0.66);
     --papier-linie: rgba(var(--primary-rgb), 0.16);
     --papier-rand: rgba(214, 86, 86, 0.45);
-    --papier-schatten: 0 1px 0 rgba(4, 5, 6, 0.1), 0 28px 60px -26px rgba(4, 5, 6, 0.75);
-    --kuli: color-mix(in srgb, var(--primary) 74%, #16235e);
-    --rotstift: #c8463c;
+    --papier-schatten: 0 1px 1px rgba(8, 9, 10, 0.28), 0 10px 22px -10px rgba(8, 9, 10, 0.42), 0 34px 60px -34px rgba(8, 9, 10, 0.6);
+    --kuli: #234c92;
+    --rotstift: #bf3a30;
     --rot-hell: #f0857a;
+    --danger: var(--rot-hell);
+    --papier-wartet: #8a4700;
+    --papier-alarm: #b42318;
+    --blatt: #f1f2f3;
+    --blatt-ruhend: #d3d4d6;
+    --blatt-still: #54565c;
+    --blatt-tief: #b4b6ba;
+    --blatt-kante: #fff;
+    --blatt-rand: #d65656;
+    --blatt-druck: #55575e;
+    --blatt-ihk: #c9ccd1;
+    --blatt-luecke: rgba(255,255,255,.26);
+    --blatt-schatten: 10,11,13;
+    --blatt-alarm: var(--papier-alarm);
     /* Hauptknopf wie im Intro und im Berichtsheft: Tinte auf Grund — im Dunkeln hell. */
-    --ink: #ededef;
+    --ink: #f3f4f5;
     --on-ink: #16171a;
     color-scheme: dark;
 }
 [data-theme="light"] {
-    --bg-deep: #f4f4f5;
-    --bg-card: #ffffff;
-    --bg-raise: #eeeef0;
+    /* Mittelgraue Tischplatte: auf #f4f4f5 lag das weisse Blatt weiss auf weiss. */
+    --bg-deep: #e2e4e7;
+    --bg-card: #eceef0;
+    --bg-raise: #f6f7f8;
+    --leiste: #d3d6da;
     --text-main: #16171a;
-    --text-muted: rgba(22, 23, 26, 0.7);
-    --text-faint: rgba(22, 23, 26, 0.5);
-    --border: rgba(22, 23, 26, 0.1);
-    --border-strong: rgba(22, 23, 26, 0.17);
-    --papier: #fbfbfd;
-    --papier-schatten: 0 1px 0 rgba(22, 23, 26, 0.04), 0 26px 50px -24px rgba(22, 23, 26, 0.4);
+    --text-muted: #484b52;
+    --text-faint: #55585f;
+    --border: rgba(22, 23, 26, 0.12);
+    --border-strong: rgba(22, 23, 26, 0.24);
+    --wartet: var(--papier-wartet);
+    --danger: var(--papier-alarm);
+    --wartet-marke: #c96f0a;
+    --papier: #ffffff;
+    --papier-unten: #f0f1f2;
+    --papier-schatten: 0 1px 1px rgba(22, 23, 26, 0.16), 0 10px 22px -12px rgba(22, 23, 26, 0.26), 0 34px 60px -36px rgba(22, 23, 26, 0.4);
     --ink: #16171a;
     --on-ink: #ffffff;
     color-scheme: light;
@@ -89,167 +111,202 @@ body { background: var(--bg-deep); }
 }
 .ab-btn-ghost { color: var(--text-main); border-color: var(--border-strong); }
 /* Zurueckgeben = der Rotstift des Ausbilders */
-.ab-btn-ghost:hover { border-color: rgba(240, 133, 122, 0.45); color: var(--rot-hell); }
+.ab-btn-ghost:hover { border-color: var(--danger); color: var(--danger); }
+.ab-nur-leser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ab-btn:active, .ab-cta:active { transform: scale(0.98); }
 .ab-btn, .ab-cta { transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); }
 
 /* ── Das Blatt ──────────────────────────────────────────────────
-   Die Woche liegt als Papier auf dem Pult: linker Rotrand, leise Linien,
-   der Text des Azubis in Kuli. Auf dem Papier gelten eigene Tokens — alles,
-   was darin gezeichnet wird (Verlauf, Vergleich, Hinweise), liest sie mit. */
+   Die Woche liegt als Vordruck auf dem Tisch: Tag links, Rotrand, der Text des Azubis in
+   Kuli, Stunden rechts. Gilt im Cockpit (.abq-dbody) UND ueber den Link (.ab-wk-card,
+   #abWeekList bei einer einzelnen Woche). Auf dem Papier gelten eigene Tokens: alles, was
+   darin gezeichnet wird (Verlauf, Vergleich, Knoepfe), liest sie mit. */
 .abq-detail .abq-dbody,
 .ab-wk-card,
-#abWeekList > .ab-rule + .ab-chips,
 #abWeekList:not(:has(.ab-wk)) {
     --text-main: var(--papier-tinte);
-    --text-muted: rgba(22, 23, 26, 0.72);
-    --text-faint: rgba(22, 23, 26, 0.52);
-    --border: rgba(22, 23, 26, 0.12);
-    --border-strong: rgba(22, 23, 26, 0.2);
+    --text-muted: rgba(22, 23, 26, 0.74);
+    --text-faint: rgba(22, 23, 26, 0.68);
+    --wartet: var(--papier-wartet);
+    --danger: var(--papier-alarm);
+    --border: rgba(22, 23, 26, 0.13);
+    --border-strong: rgba(22, 23, 26, 0.24);
     --bg-card: transparent;
     --bg-raise: rgba(22, 23, 26, 0.05);
     --bg-deep: var(--papier);
+    --ink: var(--papier-tinte);
+    --on-ink: var(--papier);
     color: var(--papier-tinte);
-}
-.abq-detail .abq-dbody,
-.ab-wk-card,
-#abWeekList:not(:has(.ab-wk)) {
-    position: relative;
-    background:
-        linear-gradient(to right, transparent 33px, var(--papier-rand) 33px, var(--papier-rand) 34px, transparent 34px),
-        var(--papier);
+    color-scheme: light;
+    background: var(--papier);
     border: 0;
-    border-radius: 5px;
+    border-radius: 3px;
     box-shadow: var(--papier-schatten);
 }
-.abq-detail .abq-dbody { margin: 0 18px; padding: 8px 24px 16px 52px; }
-.abq-detail .ab-wk-body.abq-dbody { display: block; }
-.ab-wk-card { padding: 16px 20px 16px 52px; }
-/* Eine einzelne Woche ueber den Link: das ganze Blatt ist Papier. */
-#abWeekList:not(:has(.ab-wk)) { padding: 6px 24px 18px 52px; margin-top: 18px; }
-#abWeekList:not(:has(.ab-wk)) > .ab-rule { display: none; }
 
-/* Stapel: mehrere Wochen liegen leicht versetzt uebereinander */
-.ab-wk + .ab-wk { margin-top: 14px; }
-.ab-wk-kw { font-family: var(--font-display); font-size: 1.08rem; color: var(--papier-tinte); }
-.ab-wk-sub { color: var(--papier-tinte-2); }
-.ab-wk-chev { color: var(--papier-tinte-2); }
-.ab-wk-card .ab-wk-state.s-open { color: var(--papier-tinte-2); border-color: rgba(22, 23, 26, 0.22); }
-.ab-wk-card.is-approved, .ab-wk-card.is-rejected,
-.ab-wk-card.is-geaendert, .ab-wk-card.is-nachgebessert { border: 0; }
-.ab-wk-card.is-rejected { box-shadow: var(--papier-schatten), inset 3px 0 0 var(--rotstift); }
-
-/* Kopf einer Woche im Cockpit auf dem Pult, darunter das Blatt */
-.abq-detail { background: var(--bg-card); }
-.abq-dkopf { border-bottom: 0; padding-bottom: 14px; }
-.abq-dfuss { border-top: 0; margin-top: 14px; }
-
-/* Formularkaestchen statt Pillen (Vordruck) */
-.ab-chips { gap: 0; margin-top: 14px; }
+/* Formularfelder: Beschriftung in Vordruck-Schrift, Eintrag in Kuli */
+.ab-chips { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 0 0 16px; }
 .ab-chip {
-    border-radius: 0; border: 1px solid rgba(22, 23, 26, 0.16); background: transparent;
-    padding: 6px 12px 7px; margin: 0 -1px -1px 0;
-    flex-direction: column; align-items: flex-start; gap: 1px;
-    font-family: var(--font-vordruck); font-size: 0.6rem; letter-spacing: 0.02em;
-    color: var(--papier-tinte-2);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+    margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+    font-family: var(--font-vordruck); font-size: 0.66rem; letter-spacing: -0.01em; line-height: 1.5; color: var(--papier-tinte-2);
 }
 .ab-chip svg { display: none; }
-.ab-chip-val { font-family: var(--font-main); font-size: 0.92rem; letter-spacing: 0; color: var(--kuli); font-weight: 600; }
+.ab-chip-val { font-family: var(--font-main); font-size: 1rem; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: var(--kuli); }
 
-/* Tage wie Zeilen im Vordruck, der Text in Kuli */
-.ab-day::before { background: rgba(22, 23, 26, 0.12); }
-[data-theme="light"] .ab-day::before { background: rgba(22, 23, 26, 0.12); }
-.ab-dot { background: var(--papier); box-shadow: inset 0 0 0 1.5px rgba(22, 23, 26, 0.3); }
-.ab-day-filled .ab-dot { box-shadow: inset 0 0 0 5.5px var(--kuli); }
-.ab-day-name { font-family: var(--font-vordruck); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.02em; color: var(--papier-tinte-2); }
-.ab-day-h { color: var(--papier-tinte-2); }
-.ab-day-text, .ab-block-text { color: var(--kuli); font-size: 0.95rem; }
-.ab-day-empty { color: rgba(22, 23, 26, 0.42); }
-.ab-block { background: transparent; border: 0; border-top: 1px solid var(--papier-linie); border-radius: 0; padding: 14px 0 4px; }
-.ab-block-label { font-family: var(--font-vordruck); text-transform: none; letter-spacing: 0.02em; font-size: 0.66rem; color: var(--papier-tinte-2); }
+.ab-days {
+    margin: 0; padding: 0; list-style: none; border-top: 1.5px solid rgba(22, 23, 26, 0.55);
+    background: linear-gradient(to right, transparent 111px, var(--papier-rand) 111px, var(--papier-rand) 112px, transparent 112px);
+}
+.ab-day {
+    display: grid; grid-template-columns: 112px minmax(0, 1fr) 64px; gap: 0; align-items: baseline;
+    padding: 15px 0 16px; border-bottom: 1px solid var(--border);
+}
+.ab-day::before, [data-theme="light"] .ab-day::before, .ab-dot { display: none; }
+.ab-day-body, .ab-day-head { display: contents; }
+.ab-day-name { grid-column: 1; grid-row: 1; font-family: var(--font-main); font-size: 0.93rem; font-weight: 600; letter-spacing: 0; color: var(--papier-tinte); }
+.ab-day-h { grid-column: 3; grid-row: 1; margin: 0; text-align: right; font-family: var(--font-main); font-size: 0.93rem; font-variant-numeric: tabular-nums; color: var(--papier-tinte-2); }
+.ab-day-text, .ab-day-empty { grid-column: 2; grid-row: 1; margin: 0; padding: 0 20px; max-width: 72ch; font-size: 1.02rem; line-height: 1.58; }
+.ab-day-text { color: var(--kuli); }
+.ab-day-empty { font-style: normal; color: rgba(22, 23, 26, 0.68); }
+/* Leere Wochenendtage sind kein Befund, nur Rauschen. Ein leerer WERKTAG bleibt stehen. */
+.ab-day:not(.ab-day-filled):nth-child(n+6) { display: none; }
+.ab-block { padding: 16px 0 6px; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+.ab-block-label { font-family: var(--font-vordruck); font-size: 0.66rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.5; text-transform: none; color: var(--papier-tinte-2); }
+.ab-block-text { max-width: 74ch; font-size: 1.02rem; line-height: 1.6; color: var(--kuli); }
 
-/* Anmerkung des Ausbilders = Rotstift, in Handschrift. Nur hier und auf dem
-   Stempel steht Handschrift — nie im Berichtstext. */
+/* Anmerkung des Ausbilders = Rotstift, in Handschrift. Nur hier steht Handschrift,
+   nie im Berichtstext. */
 .ab-wk-note {
-    background: none; border-left: 0; padding: 4px 0 0;
-    font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.25;
-    color: var(--rotstift);
+    margin-top: 20px; padding: 0 0 0 132px; border-left: 0; background: none;
+    font-family: var(--font-hand); font-size: 1.5rem; line-height: 1.2; color: var(--rotstift);
 }
 
 /* ── Der Stempel ────────────────────────────────────────────────
-   Rot wie im Berichtsheft (gestempelt = roter Doppelring). Er landet beim
-   Bestaetigen auf dem Blatt; bei ruhiger Bewegung liegt er einfach da. */
+   Rot wie im Berichtsheft (gestempelt = roter Doppelring). Sitzt im Feld
+   „Ausbilder/in“ des Vordrucks, nie ueber dem Text. */
 .ab-stempel {
     position: absolute; top: 14px; right: 18px; z-index: 2;
     display: grid; justify-items: center; gap: 1px;
     padding: 7px 14px 6px;
     border: 3px double rgba(200, 70, 60, 0.82);
     border-radius: 8px;
-    color: rgba(200, 70, 60, 0.86);
+    color: var(--rotstift);
     font-family: var(--font-vordruck);
     transform: rotate(-8deg);
     pointer-events: none;
     mix-blend-mode: multiply;
 }
 .ab-stempel b { font-size: 0.86rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
-.ab-stempel small { font-size: 0.56rem; letter-spacing: 0.04em; }
-.ab-stempel.is-neu { animation: abStempel 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.ab-stempel small { font-size: 0.6rem; letter-spacing: 0.02em; }
+.ab-stempel.is-neu { animation: abStempel 0.26s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
 @keyframes abStempel {
     0%   { opacity: 0; transform: rotate(-14deg) scale(1.7); }
     55%  { opacity: 1; transform: rotate(-7deg) scale(0.94); }
     100% { opacity: 1; transform: rotate(-8deg) scale(1); }
 }
-/* Das Blatt gibt beim Aufsetzen einen Hauch nach */
-.abq-dbody.is-gestempelt-jetzt { animation: abBlatt 0.32s ease-out 0.18s; }
-@keyframes abBlatt { 0%, 100% { transform: none; } 40% { transform: translateY(1.5px) scale(0.997); } }
+/* Klein in der Kopfzeile einer Woche (Link-Ansicht) */
+.ab-stempel.is-klein { position: static; margin-left: auto; padding: 3px 10px 2px; border-radius: 6px; }
+.ab-stempel.is-klein b { font-size: 0.72rem; letter-spacing: 0.14em; }
 
-/* Klein in der Kopfzeile einer zugeklappten Woche (Link-Ansicht) */
-.ab-stempel.is-klein {
-    position: static; margin-left: auto; padding: 2px 9px 1px; border-width: 3px; border-radius: 6px;
-}
-.ab-stempel.is-klein b { font-size: 0.66rem; letter-spacing: 0.14em; }
+/* ── Link-Ansicht: pruefen ohne Konto ───────────────────────────
+   Hier landet jemand kalt aus einer Nachricht. Erst wer was moechte, dann das Papier. */
+.ab-wrap:has(> #abWeek:not([style*="none"])) { max-width: 860px; padding-top: 44px; padding-bottom: 130px; }
+#abWeek .ab-title { font-family: var(--font-display); font-size: 2.3rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.08; text-wrap: balance; }
+#abWeek .ab-person { margin-top: 12px; font-size: 1.05rem; line-height: 1.5; color: var(--text-muted); }
+#abWeek .ab-person-s { color: inherit; }
+#abWeek .ab-range, #abWeek .ab-firm { margin-top: 4px; line-height: 1.4; font-size: 0.95rem; color: var(--text-faint); }
+#abWeekList { margin-top: 30px; }
+#abWeekList > .ab-rule { display: none; }
+.ab-wk + .ab-wk { margin-top: 12px; }
+.ab-wk-card { position: relative; padding: 0 40px; }
+/* Eine einzelne Woche: das ganze Blatt ist Papier. */
+#abWeekList:not(:has(.ab-wk)) { padding: 32px 40px 36px; }
+.ab-wk-head { display: flex; align-items: center; gap: 4px 14px; min-height: 68px; padding: 0; cursor: pointer; }
+.ab-wk-head:focus-visible { outline: 2px solid var(--papier-tinte); outline-offset: -6px; }
+.ab-wk-kw { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; color: var(--papier-tinte); white-space: nowrap; }
+.ab-wk-sub { padding-top: 4px; font-size: 0.93rem; color: var(--papier-tinte-2); }
+.ab-wk-card .ab-wk-state { margin-left: auto; padding: 0; border: 0; border-radius: 0; background: none; font-size: 0.9rem; font-weight: 500; }
+.ab-wk-card .ab-wk-state.s-open { border: 0; color: var(--papier-tinte-2); }
+.ab-wk-card .ab-wk-state.s-no { color: var(--rotstift); }
+.ab-wk-chev { width: 18px; height: 18px; color: var(--papier-tinte-2); transition: transform 0.2s var(--gleit); }
+.ab-wk-card .ab-wk-body { padding: 4px 0 30px; }
+.ab-wk-card.is-approved, .ab-wk-card.is-rejected { border: 0; }
+.ab-wk-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+.ab-wk-actions .ab-btn { flex: 0 0 auto; min-width: 170px; min-height: 48px; padding: 0 18px; border-radius: var(--form); font-size: 0.98rem; font-weight: 600; box-shadow: none; }
+.ab-wk-actions .ab-btn-primary { background: var(--ink); border: 0; color: var(--on-ink); }
 
-/* ── Cockpit auf dem Pult ───────────────────────────────────── */
+body:has(#abWeek:not([style*="none"])) .ab-head { background: var(--bg-deep); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ab-bar { background: var(--leiste); border-top: 1px solid var(--border); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ab-bar::before { display: none; }
+.ab-bar-inner { max-width: 820px; align-items: center; justify-content: flex-end; }
+#abBarSingle .ab-btn { flex: 0 0 auto; min-width: 190px; }
+.ab-bar .ab-btn { min-height: 50px; border-radius: var(--form); font-size: 0.98rem; font-weight: 600; box-shadow: none; }
+#abTally { font-size: 0.98rem !important; }
+#abTallyHint { font-size: 0.88rem !important; color: var(--text-muted) !important; }
 
-.abq-row.is-aktiv { background: rgba(255, 255, 255, 0.06); }
-[data-theme="light"] .abq-row.is-aktiv { background: rgba(22, 23, 26, 0.06); }
-/* Das aktive Blatt bekommt den Rotrand des Papiers */
-.abq-row.is-aktiv::before { background: var(--rot-hell); }
-.abk-reiter.is-an::after { background: var(--text-main); }
-.abk-firma-mono { background: rgba(var(--primary-rgb), 0.16); border-color: rgba(var(--primary-rgb), 0.3); color: var(--text-main); }
+.ab-sheet-card { border-radius: 14px; }
+.ab-sheet .ab-btn, .ab-sheet .ab-input, .ab-sheet .ab-textarea { border-radius: var(--form); }
+.ab-sheet .ab-input, .ab-sheet .ab-textarea { font-size: 1rem; }
+.ab-sheet-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
 
-/* ── Ergebnis nach dem Abzeichnen (Link-Ansicht) ────────────── */
-.ab-seal-ok {
-    background: none; color: var(--rot-hell);
-    border: 3px double rgba(240, 133, 122, 0.8); border-radius: 14px;
-    transform: rotate(-8deg);
-    animation: abStempel 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
-}
-
-/* Einladung zum Betriebskonto unter dem Ergebnis — ruhig, kein Verkaufsblock */
-.ab-weiter {
-    margin: 28px auto 0; max-width: 440px; padding: 18px 20px;
-    border: 1px solid var(--border-strong); border-radius: 16px;
-    background: color-mix(in srgb, var(--bg-card) 70%, transparent);
-    text-align: left;
-}
-.ab-weiter-t { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; letter-spacing: -0.015em; }
-.ab-weiter-s { margin-top: 6px; font-size: 0.86rem; line-height: 1.55; color: var(--text-muted); }
-.ab-weiter .ab-cta { margin-top: 14px; padding: 10px 18px; font-size: 0.88rem; }
+/* ── Ergebnis nach dem Abzeichnen (Link-Ansicht) ──────────────
+   Links, was zu tun ist; rechts der Zettel zum Abscannen, mit dem Stempel darauf. */
+.ab-wrap:has(> #abDone:not([style*="none"])) { max-width: 940px; padding-top: 64px; }
+.ab-result { display: grid; grid-template-columns: minmax(0, 1fr) 348px; gap: 44px 64px; align-items: start; }
+.ab-result-title { font-size: 2.5rem; line-height: 1.06; text-wrap: balance; }
+.ab-result-sub { margin-top: 14px; max-width: 44ch; font-size: 1.05rem; line-height: 1.55; color: var(--text-muted); }
+.ab-res-link { display: flex; align-items: stretch; margin-top: 28px; border: 1px solid var(--border-strong); border-radius: var(--form); overflow: hidden; }
+.ab-code { flex: 1 1 0; min-width: 0; align-self: center; padding: 0 14px; font-family: var(--font-mono); font-size: 0.84rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ab-res-link .ab-btn { flex: 0 0 auto; min-height: 50px; margin: 0; padding: 0 18px; border: 0; border-radius: 0; font-size: 0.96rem; font-weight: 600; box-shadow: none; }
+.ab-res-link .ab-btn:focus-visible { outline-offset: -4px; }
+.ab-res-zurueck { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 14px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 0.96rem; font-weight: 500; color: var(--text-muted); cursor: pointer; }
+.ab-res-zurueck svg { width: 17px; height: 17px; }
+.ab-res-zettel { padding: 24px 24px 20px; background: var(--papier); color: var(--papier-tinte); border-radius: 3px; box-shadow: var(--papier-schatten); }
+.ab-seal { display: flex; justify-content: flex-end; margin: 0 -4px 18px 0; }
+.ab-seal:empty { display: none; }
+.ab-seal .ab-stempel { position: static; }
+/* Reines Weiss unter dem Code: Kameras wollen den vollen Kontrast. */
+.ab-qr { padding: 0; line-height: 0; background: none; }
+.ab-qr img, .ab-qr canvas { display: block; width: 100%; height: auto; max-width: 300px; }
+.ab-qr-note { margin-top: 16px; font-size: 0.92rem; line-height: 1.5; color: rgba(22, 23, 26, 0.72); }
+.ab-weiter { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 40px; margin: 0; padding: 26px 0 0; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; background: none; text-align: left; }
+.ab-weiter-t { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; }
+.ab-weiter-s { grid-column: 1; max-width: 60ch; font-size: 0.98rem; line-height: 1.55; color: var(--text-muted); }
+.ab-weiter .ab-cta { grid-column: 2; grid-row: 1 / span 2; margin: 0; background: none; border: 1px solid var(--border-strong); color: var(--text-main); min-height: 48px; padding: 0 18px; border-radius: var(--form); font-size: 0.96rem; }
+@media (hover: hover) { .ab-res-zurueck:hover { color: var(--text-main); } }
 
 @media (prefers-reduced-motion: reduce) {
-    .ab-stempel.is-neu, .ab-seal-ok, .abq-dbody.is-gestempelt-jetzt { animation: none; }
+    .ab-stempel.is-neu { animation: none; }
 }
 
-@media (max-width: 760px) {
-    .abq-detail .abq-dbody { margin: 0 10px; padding: 6px 14px 14px 40px; }
-    .abq-detail .abq-dbody,
-    .ab-wk-card,
-    #abWeekList:not(:has(.ab-wk)) {
-        background:
-            linear-gradient(to right, transparent 25px, var(--papier-rand) 25px, var(--papier-rand) 26px, transparent 26px),
-            var(--papier);
-    }
-    .ab-wk-card { padding: 14px 14px 14px 40px; }
-    #abWeekList:not(:has(.ab-wk)) { padding: 4px 14px 16px 40px; }
+@media (max-width: 899px) {
+    .ab-days { background: none; }
+    .ab-day { grid-template-columns: minmax(0, 1fr) auto; row-gap: 5px; padding: 14px 0 15px; }
+    .ab-day-h { grid-column: 2; }
+    .ab-day-text, .ab-day-empty { grid-column: 1 / -1; grid-row: 2; padding: 0; font-size: 1.05rem; line-height: 1.55; }
+    .ab-wk-note { padding-left: 0; }
+
+    .ab-wrap:has(> #abWeek:not([style*="none"])) { padding: 26px 10px 130px; }
+    #abWeek > :not(#abWeekList) { padding-left: 8px; padding-right: 8px; }
+    #abWeek .ab-title { font-size: 1.9rem; }
+    #abWeekList { margin-top: 22px; }
+    #abWeekList:not(:has(.ab-wk)) { padding: 20px 18px 28px; }
+    .ab-wk-card { padding: 0 18px; }
+    .ab-wk-head { flex-wrap: wrap; align-content: center; min-height: 74px; padding: 12px 34px 12px 0; }
+    .ab-wk-head .ab-wk-sub { flex: 0 0 100%; order: 3; padding: 0; }
+    .ab-wk-chev { position: absolute; right: 16px; top: 28px; }
+    .ab-wk-card .ab-wk-body { padding-bottom: 18px; }
+    .ab-wk-actions .ab-btn { flex: 1 1 0; min-width: 0; min-height: 54px; }
+    .ab-wk-actions .ab-btn-primary { flex-grow: 1.45; }
+    #abTallyHint { line-height: 1.35; }
+    #abBarSingle .ab-btn { flex: 1 1 0; min-width: 0; }
+    #abBarSingle .ab-btn-primary { flex-grow: 1.45; }
+
+    .ab-wrap:has(> #abDone:not([style*="none"])) { padding: 32px 16px 48px; }
+    .ab-result { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .ab-result-title { font-size: 1.95rem; }
+    .ab-res-zettel { justify-self: center; width: 100%; max-width: 348px; }
+    .ab-weiter { grid-template-columns: minmax(0, 1fr); }
+    .ab-weiter .ab-cta { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 12px; }
 }

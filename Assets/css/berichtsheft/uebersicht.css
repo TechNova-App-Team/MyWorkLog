@@ -527,7 +527,6 @@
    absolut lag sie ueber Kopfzeile und Datum. */
 /* Notiz vor der Unterschrift: Platz fuer den Namen in Handschrift darueber. */
 .hf-rotstift + .hf-unterschrift { margin-top: 48px; }
-.hf-schau-blatt .hf-rotstift { position: relative; max-width: none; margin: 16px 6px -10px 0; text-align: right; transform: rotate(-2deg); }
 .hf-blatt.b1 .hf-rotstift { position: relative; max-width: none; margin: 16px 6px -10px 0; text-align: right; transform: rotate(-2deg); }
 
 /* ══════════ DEIN JAHR: Stempelkarte ══════════
@@ -845,78 +844,12 @@
     .hf-blatt.b1:hover { transform: rotate(-1.3deg); }
 }
 
-/* ══════════ WOCHENSCHAU (bh-wochenschau.js) ══════════
-   Alle Wochen als Blaetter auf einer Trommel im Raum. Die Lage jedes Blatts
-   setzt das JS inline per Physik (kein CSS-Uebergang auf transform — der wuerde
-   gegen die Feder arbeiten). Hier: Buehne, Licht, Boden, Riesen-KW, Zeitstrahl.
-   Ebenen: Riesen-KW (z 0) → Buehne mit Blaettern (z 1) → Kopf/Fuss (z 2). */
+/* ══════════ ALLE WOCHEN ══════════ das Heft selbst: wochenbuch.css und doppelseite.css.
+   hfSchauAuf und .hf-schau-zu tragen auch Pass-Ansichten (pass/css, bh-wochenvorschlag.js). */
 .is-neu #hfSchauKnopf { display: none; }
 body.hf-schau-offen { overflow: hidden; }   /* 🔴 nur body selbst: eine Regel auf Nachfahren dieser Klasse liess beim Oeffnen alle ~7.500 Elemente neu rechnen (1,6 s bei CPU x4, gemessen 16.10.2026) */
-.hf-schau {
-    position: fixed;
-    inset: 0;
-    z-index: 900;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    overflow: hidden;
-    background:
-        radial-gradient(60% 46% at 50% 44%, rgba(var(--primary-rgb), 0.26), transparent 72%),
-        radial-gradient(120% 60% at 50% 110%, rgba(0, 0, 0, 0.55), transparent 60%),
-        linear-gradient(180deg, var(--buehne-1), var(--buehne-3));
-    animation: hfSchauAuf 0.45s var(--ease) both;
-}
 @keyframes hfSchauAuf { from { opacity: 0; } }
-.hf-schau[hidden] { display: none; }
-
-/* Riesen-KW hinter der Trommel, wie die Riesentypo im Intro. Ziffern steigen
-   beim Wochenwechsel einzeln auf (Richtung = Drehrichtung, is-runter). */
-.hf-schau-riesen {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    display: flex;
-    align-items: flex-start;      /* obere Haelfte steht ueber der Trommel, die untere dahinter */
-    justify-content: center;
-    padding-top: 2vh;
-    pointer-events: none;
-    font-family: var(--font-display);
-    font-variation-settings: 'opsz' 96;
-    font-weight: 800;
-    font-size: min(68vh, 54vw);
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    color: color-mix(in srgb, var(--primary) 36%, transparent);
-    overflow: hidden;
-}
-.hf-schau-riesen span {
-    --k: 0;              /* Stelle der Ziffer, setzt bh-wochenschau.js inline */
-    display: inline-block;
-    animation: hfZifferAuf 0.7s var(--spring) both;
-    animation-delay: calc(var(--k) * 60ms);
-}
-.hf-schau-riesen span.is-runter { animation-name: hfZifferAb; }
-@keyframes hfZifferAuf { from { transform: translateY(32%); opacity: 0; } }
-@keyframes hfZifferAb { from { transform: translateY(-32%); opacity: 0; } }
-
-.hf-schau-kopf {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 22px 28px 0;
-}
-.hf-schau-titel {
-    margin: 0;
-    font-family: var(--font-display);
-    font-variation-settings: 'opsz' 48;
-    font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--text-main);
-}
-.hf-schau-zu, .hf-schau-pfeil {
+.hf-schau-zu {
     display: grid;
     place-items: center;
     flex: none;
@@ -929,165 +862,9 @@ body.hf-schau-offen { overflow: hidden; }   /* 🔴 nur body selbst: eine Regel 
     cursor: pointer;
     transition: background-color 0.15s var(--ease), opacity 0.15s var(--ease), transform 0.15s var(--ease);
 }
-.hf-schau-zu:hover, .hf-schau-pfeil:hover { background: var(--bg-hover); }
-.hf-schau-zu:active, .hf-schau-pfeil:active { transform: scale(0.95); }
-.hf-schau-zu:focus-visible, .hf-schau-pfeil:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.8); outline-offset: 2px; }
-.hf-schau-pfeil:disabled { opacity: 0.3; cursor: default; }
-.hf-schau-pfeil.is-vor .icon { transform: rotate(180deg); }
-
-.hf-schau-buehne {
-    position: relative;
-    z-index: 1;
-    perspective: 1700px;
-    perspective-origin: 50% 40%;
-    transform-style: preserve-3d;
-    overflow: visible;
-    touch-action: pan-y;          /* waagerechtes Wischen gehoert uns, senkrechtes der Seite */
-    cursor: grab;
-    user-select: none;
-}
-.hf-schau-buehne:active { cursor: grabbing; }
-/* Boden: weicher Lichtfleck unter der Trommel, darin spiegeln sich die Blaetter */
-.hf-schau-boden {
-    position: absolute;
-    left: 10%;
-    right: 10%;
-    top: 72%;
-    height: 34%;
-    background: radial-gradient(50% 50% at 50% 20%, rgba(var(--primary-rgb), 0.22), transparent 70%);
-    filter: blur(10px);
-    pointer-events: none;
-}
-.hf-schau-blatt {
-    position: absolute;
-    left: 50%;
-    top: 47%;
-    width: min(440px, 76vw);
-    padding: 28px 26px 26px 60px;
-    transform-origin: 50% 50%;
-    will-change: transform;
-    backface-visibility: hidden;
-    /* Spiegelung im Boden (Chrome/Safari; Firefox zeigt sie einfach nicht) */
-    -webkit-box-reflect: below 14px linear-gradient(transparent 62%, rgba(255, 255, 255, 0.16));
-}
-.hf-schau-blatt::before {
-    content: '';
-    position: absolute;
-    left: 44px;
-    top: 0;
-    bottom: 0;
-    width: 1.5px;
-    background: var(--papier-rand);
-}
-.hf-schau-blatt[aria-hidden="false"] { cursor: pointer; }
-/* Abdunkeln nach hinten: Deckkraft setzt bh-wochenschau.js (stellen()) je Bild.
-   Ersetzt filter: brightness(), das die Trommel am Handy auf 8 fps drueckte.
-   🔴 will-change ist tragend: ohne eigene Ebene malt jede Deckkraft-Aenderung
-   das GANZE Blatt neu — beim Drehen ~13 Raster-Auftraege je Bild, alle Blaetter
-   in Geraetepixeln (DPR 2,8). Mit eigener Ebene: 0 (gemessen 16.10.2026, `handy spur`). */
-.hf-schau-dunkel {
-    position: absolute;
-    inset: 0;
-    background: #000;
-    opacity: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    will-change: opacity;
-}
-/* Gelandet auf einer freigegebenen Woche: der Stempel schlaegt auf */
-.hf-schau-blatt.is-angekommen .hf-stempel { animation: hfStempelAuf 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
-@keyframes hfStempelAuf {
-    0% { transform: rotate(-24deg) scale(1.8); opacity: 0; }
-    60% { opacity: 1; }
-    100% { transform: rotate(-8deg) scale(1); opacity: 1; }
-}
-
-.hf-schau-fuss {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "zurueck strahl vor" ". hinweis .";
-    align-items: center;
-    gap: 6px 18px;
-    width: min(980px, 100%);
-    margin: 0 auto;
-    padding: 0 28px 22px;
-}
-#hfSchauZurueck { grid-area: zurueck; }
-#hfSchauVor { grid-area: vor; }
-.hf-schau-hinweis {
-    grid-area: hinweis;
-    text-align: center;
-    font-family: var(--font-vordruck);
-    font-stretch: 112.5%;
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-}
-
-/* Zeitstrahl: ein Strich je Woche, geformt nach Zustand (dieselbe Formsprache
-   wie die Stempelkarte, verdichtet auf Hoehe und Fuellung: hoch + Akzent =
-   Stempel, mittel + voll = fertig, kurz + Umriss = Entwurf, Rot = zurueckgegeben). Ziehen springt quer durch die Ausbildung. */
-.hf-schau-strahl {
-    grid-area: strahl;
-    position: relative;
-    height: 46px;
-    padding-top: 18px;
-    cursor: pointer;
-    touch-action: none;
-}
-.hf-schau-striche { display: flex; align-items: flex-end; justify-content: space-between; gap: 2px; height: 22px; }
-.hf-strich {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 2px;
-    max-width: 9px;      /* bei wenigen Wochen keine breiten Balken */
-    height: 12px;
-    border-radius: 2px;
-    background: color-mix(in srgb, var(--text-main) 18%, transparent);
-    transition: height 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-/* Stempel = hoher, kraeftiger Strich (ein Ring wird bei 9 px Breite zur "0") */
-.hf-strich.is-stempel { height: 18px; background: color-mix(in srgb, var(--primary) 70%, var(--text-main)); }
-.hf-strich.is-haken { height: 15px; background: color-mix(in srgb, var(--text-main) 48%, transparent); }
-.hf-strich.is-entwurf { height: 12px; background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-main) 40%, transparent); }
-.hf-strich.is-rueck { height: 18px; background: var(--rot-hell); }
-.hf-strich.is-jetzt { height: 22px; }
-.hf-strich i {
-    position: absolute;
-    left: 0;
-    bottom: calc(100% + 6px);
-    font-style: normal;
-    font-family: var(--font-vordruck);
-    font-stretch: 112.5%;
-    font-size: 0.6rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-}
-.hf-schau-marke {
-    position: absolute;
-    bottom: -6px;
-    width: 2px;
-    height: 32px;
-    margin-left: -1px;
-    border-radius: 2px;
-    background: var(--text-main);
-    box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.9);
-    pointer-events: none;
-}
-
-@media (max-width: 640px) {
-    .hf-schau-kopf { padding: 16px 16px 0; }
-    .hf-schau-blatt { padding: 22px 16px 20px 46px; }
-    .hf-schau-blatt::before { left: 34px; }
-    .hf-schau-fuss { padding: 0 16px 18px; gap: 6px 10px; }
-    .hf-strich { min-width: 1px; gap: 1px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .hf-schau, .hf-schau-riesen span, .hf-schau-blatt.is-angekommen .hf-stempel { animation: none; }
-    .hf-schau-blatt { transition: opacity 0.2s linear; -webkit-box-reflect: none; }
-}
+.hf-schau-zu:hover { background: var(--bg-hover); }
+.hf-schau-zu:active { transform: scale(0.95); }
+.hf-schau-zu:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.8); outline-offset: 2px; }
 
 /* ═══ KI-ENTWÜRFE (bh-ki.js) ═══ eine Zeile je vorgeschriebener Woche,
    ruhig wie die Werkzeug-Chips daneben; Akzent nur als Randlinie. */

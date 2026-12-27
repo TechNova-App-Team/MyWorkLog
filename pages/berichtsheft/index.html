@@ -66,8 +66,9 @@
          Selektor gewinnt die spaetere Datei, und druck-responsive.css muss
          alle Regeln davor schlagen koennen. Nicht umsortieren. -->
     <link rel="stylesheet" href="/Assets/css/berichtsheft/basis.css?v=5c9ed172ad">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=fa30a9850d">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/wochenbuch.css?v=6e3e963543">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=3cb063015b">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/wochenbuch.css?v=ff52ca9ed8">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/doppelseite.css?v=63119e8fad">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/berichte.css?v=b725204ad0">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/modal-formular.css?v=511cd3e534">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/bh-text.css?v=4cb0f2fe3b">
@@ -94,7 +95,7 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/schreibtisch.css?v=017fc4d97a">
     <!-- "Gestalten": was der Nutzer selbst umstellt. Das Skript laeuft hier im Kopf, damit seine Wahl
          vor dem ersten Bild gilt; ohne Wahl aendern beide Dateien nichts. -->
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung.css?v=ad16ea4822">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung.css?v=de672cba4f">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung-blatt.css?v=306990e932">
     <script src="/Assets/js/berichtsheft/bh-gestaltung.js?v=d56d883871"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
@@ -627,7 +628,7 @@
                 <div class="hf-kopf">
                     <h2 class="hf-h2" id="hfWochenTitle"><span>Deine Wochen</span> <span class="hf-h2-zahl" id="reportCount"></span></h2>
                     <div class="hf-werkzeuge">
-                        <button type="button" class="hf-chip" id="hfSchauKnopf" data-mess="leiste_wochenschau" onclick="BHWochenschau.oeffnen()">
+                        <button type="button" class="hf-chip" id="hfSchauKnopf" data-mess="leiste_wochenschau" onclick="BHWochenbuch.oeffnen()">
                             <svg class="icon icon-sm"><use href="#i-bookopen" /></svg>
                             <span>Alle Wochen</span>
                         </button>
@@ -2318,9 +2319,9 @@ An der Teambesprechung teilgenommen" required></textarea>
     <script src="/Assets/js/berichtsheft/bh-basis.js?v=0faffc723d"></script>
     <!-- Formatierter Berichtstext (BHText): Vordrucke, PDF, Editor und Chat nutzen ihn erst zur Laufzeit -->
     <script src="/Assets/js/berichtsheft/bh-text.js?v=9708ed3a93"></script>
-    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=83b60e1531"></script>
-    <script src="/Assets/js/berichtsheft/bh-wochenschau.js?v=5fd97c8b01"></script>
-    <script src="/Assets/js/berichtsheft/bh-wochenbuch.js?v=c8e8e023bf"></script>
+    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=a63e0b96f5"></script>
+    <script src="/Assets/js/berichtsheft/bh-doppelseite.js?v=0e32ded6be"></script>
+    <script src="/Assets/js/berichtsheft/bh-wochenbuch.js?v=946194a004"></script>
     <script src="/Assets/js/berichtsheft/bh-freigabe.js?v=97fb044e7d"></script>
     <!-- B2B: Betriebs-Anbindung. supabase-config.js OHNE ?v= laden (eine der
          vier Dateien, die per Stale-While-Revalidate laufen). bh-b2b.js laedt

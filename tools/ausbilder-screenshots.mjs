@@ -130,7 +130,7 @@ if (!code || code.length < 50) { console.error('Link-Kodierung fehlgeschlagen');
 const BREIT = ['--w', '1440', '--h', '900', '--dpr', '2'];
 const HANDY = h => ['--w', '390', '--h', String(h), '--dpr', '2.5'];
 const shots = [
-    ['cockpit.webp', URL_AB, `new Promise(function(r){setTimeout(function(){r(document.querySelectorAll('#abKonto .abb-bahn').length+' Faeden, Wochen im Stapel: '+document.querySelectorAll('#abKonto .abq-row').length)},1500)})`],
+    ['cockpit.webp', URL_AB, `new Promise(function(r){setTimeout(function(){r(document.querySelectorAll('#abKonto .abb-reihe canvas').length+' Blattreihe, Wochen im Stapel: '+document.querySelectorAll('#abKonto .abq-row').length)},1500)})`],
     // Die Azubi-Sicht steht in einem eigenen Reiter (seit v10.3.0 in der Kopfleiste).
     ['azubi.webp', URL_AB, `new Promise(function(r){setTimeout(function(){var t=document.querySelector('[data-ansicht="azubis"]');if(t)t.click();window.scrollTo(0,0);setTimeout(function(){r('Reiter: '+(t?'azubis':'FEHLT')+', Karten: '+document.querySelectorAll('.abk-azubi').length)},700)},1500)})`],
     ['woche.webp', URL_AB + '#w=' + code, `new Promise(function(r){setTimeout(function(){r('Wochen: '+document.querySelectorAll('.ab-wk').length+', Titel: '+(document.getElementById('abWeekTitle')||{}).textContent)},1500)})`],

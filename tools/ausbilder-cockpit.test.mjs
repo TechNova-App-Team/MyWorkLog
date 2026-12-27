@@ -47,6 +47,7 @@ const mod = new Function(
   'function abL(de, en) { return de; }\nfunction abLocale() { return "de-DE"; }\n' +
   'function anteilsBalken() { return "<BALKEN>"; }\nfunction wochenStreifen() { return "<STREIFEN>"; }\n' +
   'function erinnerungsZeile() { return ""; }\n' +
+  'var folge = { fuer: "", platz: {}, n: 0 };\n' +
   'var kontoDaten = null; var filter = { status: "offen", azubi: "", q: "" };\n' +
   FILTER_SRC + '\n' + namen.map(hole).join('\n') +
   '\nreturn { ' + namen.join(', ') + ', setze: function (d, f) { kontoDaten = d; filter = f; } };')();
