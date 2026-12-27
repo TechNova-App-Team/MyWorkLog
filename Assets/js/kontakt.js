@@ -220,27 +220,33 @@
             return;
         }
         var t = aktThema();
-        // Honeypot: ein Bot fuellt das versteckte Feld; dann still "fertig" zeigen, nichts senden.
-        if (form.elements.website && form.elements.website.value) { fertig(adresse); return; }
+        // Verstecktes Feld gegen Bots. Manchmal fuellt es der Browser oder ein Passwort-Manager: nie „gesendet“
+        // behaupten, sondern leeren, dann klappt der zweite Versuch.
+        if (form.elements.website && form.elements.website.value) { form.elements.website.value = ''; status(fehlerText({})); return; }
 
         var daten = { art: t.id, nachricht: nachricht, antwort: adresse, seite: location.pathname, sprache: isEN ? 'en' : 'de' };
 
         var knopf = dlg.querySelector('.mwl-k-senden');
-        knopf.disabled = true;
+        // Felder sperren: was jemand waehrend des Sendens dazuschreibt, waere danach weg.
+        knopf.disabled = text.readOnly = mail.readOnly = true;
         knopf.textContent = L('Wird gesendet …', 'Sending …');
         abschicken(daten).then(function () {
             ev('kontakt_gesendet', { thema: t.id, ort: ort, mit_adresse: !!adresse });
             fertig(adresse);
         }).catch(function (err) {
             console.warn('Kontakt: Senden fehlgeschlagen', err);
-            status(err.grund === 'adresse'
+            status(fehlerText(err));
+            knopf.disabled = text.readOnly = mail.readOnly = false;
+            knopf.textContent = L('Nachricht senden', 'Send message');
+        });
+    }
+
+    function fehlerText(err) {
+        return err.grund === 'adresse'
                 ? L('Diese E-Mail-Adresse nimmt der Server nicht an. Prüf sie oder lass das Feld leer.', 'The server does not accept this email address. Check it or leave the field empty.')
                 : err.grund === 'zu_viele'
                 ? L('Heute sind schon zu viele Nachrichten eingegangen. Dein Text steht noch da. Schick ihn morgen oder schreib an support@myworklog.de.', 'Too many messages have come in today. Your text is still here. Send it tomorrow or write to support@myworklog.de.')
-                : L('Senden hat nicht geklappt. Dein Text steht noch da. Versuch es gleich nochmal oder schreib an support@myworklog.de.', 'Sending failed. Your text is still here. Try again in a moment or write to support@myworklog.de.'));
-            knopf.disabled = false;
-            knopf.textContent = L('Nachricht senden', 'Send message');
-        });
+                : L('Senden hat nicht geklappt. Dein Text steht noch da. Versuch es gleich nochmal oder schreib an support@myworklog.de.', 'Sending failed. Your text is still here. Try again in a moment or write to support@myworklog.de.');
     }
 
     function fertig(adresse) {

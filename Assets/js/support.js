@@ -349,6 +349,9 @@
         var btn = $('spSend');
         btn.classList.toggle('is-busy', on);
         btn.disabled = on;
+        // Was jemand waehrend des Sendens dazuschreibt, waere danach weg.
+        $('spText').readOnly = on;
+        if ($('spMail')) $('spMail').readOnly = on;
         btn.querySelector('.sp-send-lbl').textContent = on ? L('Wird gesendet …', 'Sending …') : L('Senden', 'Send');
     }
 
