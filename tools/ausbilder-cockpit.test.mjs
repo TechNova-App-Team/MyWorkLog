@@ -185,9 +185,7 @@ ist(hStart !== -1 && vorAbschicken.includes('if (!note)') && vorAbschicken.slice
 // Bis dahin blieb ein angemeldetes Konto ohne Betrieb auf der Infoseite stehen; anlegen ging nur
 // im Berichtsheft der Azubis, obwohl die Seite es „nach dem Anmelden hier“ versprach.
 {
-    const boot = SRC.slice(SRC.indexOf('if (b2bDa() && BHB2B.angemeldet())'), SRC.indexOf('var nutzlast;'));
-    ist(/else if \(!sttFehler && !stt\) \{ bootAnlegen\(\); \}/.test(boot), 'ohne Betrieb: Formular zum Anlegen statt Infoseite');
-    ist(/rolle === 'azubi'\) \{ bootAlsAzubi\(\); \}/.test(boot), 'Azubi-Konto bekommt einen Hinweis statt der Infoseite');
+    // Wer wann Infoseite, Formular oder Übersicht sieht: tools/ausbilder-einstieg.test.mjs.
     const anl = SRC.slice(SRC.indexOf('function bootAnlegen()'), SRC.indexOf('function bootAlsAzubi()'));
     ist(anl.includes('BHB2B.betriebGruenden(bt, name)') && anl.includes('await bootKonto()'), 'Anlegen ruft betriebGruenden und öffnet danach die Übersicht');
     ist(anl.includes("mwlEvent('b2b_betrieb_angelegt'"), 'Anlegen wird gemessen');

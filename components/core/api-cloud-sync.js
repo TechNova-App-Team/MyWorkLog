@@ -452,7 +452,9 @@
         // Seitenaufruf eine Weiterleitung ausloesen, die niemand angefordert hat.
         if (!v || !v.p || !v.t || Date.now() - v.t > 600000) return;
         if (!/^\/(en\/)?[a-z][a-z0-9-]{0,31}\/$/.test(v.p)) return;
-        location.assign(v.p);
+        // /ausbilder/ zeigt ohne Betrieb seine Infoseite. Wer von dort zum Anmelden
+        // geschickt wurde, will den Betrieb anlegen und soll nicht noch einmal klicken.
+        location.assign(v.p + (/\/ausbilder\/$/.test(v.p) ? '#einrichten' : ''));
     }
 
     // Einmal je Sitzung nach der Anmeldung: hat dieses Geraet den Schluessel

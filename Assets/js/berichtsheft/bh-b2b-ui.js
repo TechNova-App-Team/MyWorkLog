@@ -792,6 +792,7 @@
             let st = null, netzfehler = false;
             try { st = await BHB2B.status(frisch); }
             catch (e) { netzfehler = true; }
+            if (!st && BHB2B.statusLage && BHB2B.statusLage() === 'fehler') netzfehler = true;
 
             if (!st && !netzfehler) {
                 // sicher keine Mitgliedschaft — aber nur glauben, wenn wir

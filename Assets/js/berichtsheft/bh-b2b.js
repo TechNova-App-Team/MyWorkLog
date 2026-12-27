@@ -37,6 +37,10 @@
 
     let clientPromise = null;
     let statusCache = null;      // { at, wert }  — kurzlebiger Cache fuer bhb2bStatus()
+    // Was das letzte bhb2bStatus() === null bedeutet: 'ok' = sicher kein Betrieb, 'fehler' =
+    // nicht abrufbar, 'abgemeldet'. bhb2bStatus() wirft nie; wer null allein als „kein Betrieb“
+    // liest, bietet einem Ausbilder bei einer Stoerung an, seinen Betrieb neu anzulegen.
+    let statusLage = 'abgemeldet';
     const STATUS_TTL = 30000;
 
     // ── Sitzung / Client ──────────────────────────────────────────────
@@ -223,14 +227,18 @@
      * diesem Produkt zu genau einem Betrieb.
      */
     async function bhb2bStatus(frisch) {
-        if (!hatSitzung()) return null;
+        if (!hatSitzung()) { statusLage = 'abgemeldet'; return null; }
         if (!frisch && statusCache && (Date.now() - statusCache.at) < STATUS_TTL) {
+            statusLage = 'ok';
             return statusCache.wert;
         }
+        statusLage = 'fehler';
         try {
             const sb = await client();
             const u = await benutzer(sb);
-            if (!u) return null;
+            // Eine endgueltig tote Sitzung raeumt supabase-js aus dem Speicher; liegt sie
+            // noch da, ist nur das Auffrischen gescheitert (offline).
+            if (!u) { if (!hatSitzung()) statusLage = 'abgemeldet'; return null; }
             const { data, error } = await sb
                 .from('betrieb_mitglieder')
                 .select('betrieb_id, rolle, anzeige_name')
@@ -239,6 +247,7 @@
                 .limit(1);
             if (error) { console.warn('[B2B] Status:', error.message); return null; }
             const row = data && data[0];
+            statusLage = 'ok';
             if (!row) { statusCache = { at: Date.now(), wert: null }; return null; }
 
             // Den Token braucht nur der Ausbilder (er traegt ihn ins DNS ein).
@@ -1719,6 +1728,7 @@
            herausgereicht statt nebenan neu gebaut. */
         client: client,
         status: bhb2bStatus,
+        statusLage: function () { return statusLage; },
         statusVergessen: statusVergessen,
         abmelden: bhb2bAbmelden,
         betriebGruenden: bhb2bBetriebGruenden,

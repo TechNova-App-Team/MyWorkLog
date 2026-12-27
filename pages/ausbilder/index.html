@@ -18,7 +18,7 @@
     document.documentElement.className += ' js';</script>
     <link href="/Assets/fonts/bricolage-grotesque-caveat-c6faf684.css?v=ad202ff498" rel="stylesheet">
     <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
-    <script defer src="/Assets/js/ph-init.js?v=35964f18c5"></script>
+    <script defer src="/Assets/js/ph-init.js?v=d5b40bb861"></script>
     <title>Ausbilder: Berichtshefte prüfen und abzeichnen | MyWorkLog</title>
     <link rel="canonical" href="https://myworklog.de/ausbilder/">
     <link rel="alternate" hreflang="de" href="https://myworklog.de/ausbilder/">
@@ -1105,7 +1105,7 @@
     <link rel="stylesheet" href="/Assets/css/ausbilder-verwaltung.css?v=1f5617bdd5">
     <link rel="stylesheet" href="/Assets/css/ausbilder-einstieg.css?v=3804ad08ce">
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
-    <script defer src="/Assets/js/seitenwechsel.js?v=73dad496e9"></script>
+    <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
 </head>
 <body>
 
@@ -1440,14 +1440,14 @@
          Wochen seiner Azubis. supabase-config.js OHNE ?v= (SWR-Datei);
          bh-b2b.js laedt die Supabase-Bibliothek nur bei vorhandener Sitzung. -->
     <script defer src="/config/supabase-config.js"></script>
-    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=aa75c9864d"></script>
+    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=698424731a"></script>
     <script defer src="/Assets/js/ausbilder-pdf.js?v=e9663b50be"></script>
     <script defer src="/Assets/js/ausbilder-rahmenplan.js?v=101d6d11cf"></script>
     <!-- Nur die Adresse der Demo (/ausbilder/?demo), geladen wird sie erst in
          demoStarten(). Im <template> fuehrt der Browser das Skript nicht aus,
          stamp-assets setzt aber den Inhalts-Hash. -->
     <script src="/Assets/js/ausbilder-blaetter.js?v=566da82029"></script>
-    <script src="/Assets/js/ausbilder-start.js?v=c9a7463b1b"></script>
+    <script src="/Assets/js/ausbilder-start.js?v=0945caf861"></script>
     <template id="abQrSkript"><script src="/Assets/js/qrcode.min.js?v=c541ef0632"></script></template>
     <template id="abDemoSkript"><script src="/Assets/js/ausbilder-demo.js?v=90a518c3ae"></script></template>
 
@@ -5559,7 +5559,50 @@
             renderKonto();
         }
 
-        // ── Angemeldet, aber noch kein Betrieb: hier anlegen ─────────────
+        // ── Angemeldet, aber ohne eigene Übersicht ───────────────────────
+        // Die Infoseite bleibt stehen, das Formular kommt erst über #einrichten: per Knopf oder
+        // nach der Anmeldung (rueckwegEinloesen in api-cloud-sync.js hängt es an).
+        // 🔴 Beide Hälften werden gebraucht. Bis 13.11.2026 fehlte nach dem Anmelden der nächste
+        // Schritt, danach sah bis 27.12.2026 jedes angemeldete Konto ohne Betrieb (42 von 46) statt
+        // der Infoseite nur noch das nackte Formular.
+        function einrichtenLinks() {
+            document.querySelectorAll('#abIntro a[href*="cloud=login"]').forEach(function (a) {
+                a.setAttribute('href', location.pathname + '#einrichten');
+            });
+        }
+        // Für Angemeldete wartet ausbilder-start.js mit der Blattreihe, bis feststeht, dass die Seite bleibt.
+        function infoseiteBleibt() { document.dispatchEvent(new Event('ab:infoseite')); }
+        function bootOhneBetrieb(rolle) {
+            var note = $('abHeadNote').textContent;
+            function zeigen() {
+                if (kontoDaten) return;
+                if (location.hash === '#einrichten') {
+                    if (rolle === 'azubi') bootAlsAzubi(); else bootAnlegen();
+                    window.scrollTo(0, 0);
+                } else {
+                    show('abKonto', false);
+                    show('abIntro', true);
+                    $('abHeadNote').textContent = note;
+                    infoseiteBleibt();
+                }
+            }
+            einrichtenLinks();
+            window.addEventListener('hashchange', zeigen);
+            zeigen();
+        }
+        // Mitgliedschaft nicht abrufbar: nie das Formular zeigen, das Konto kann einen Betrieb haben.
+        function bootUnklar() {
+            if (location.hash === '#einrichten') history.replaceState(null, '', location.pathname + location.search);
+            einrichtenLinks();
+            window.addEventListener('hashchange', function () { if (location.hash === '#einrichten') location.reload(); });
+            $('abHeadNote').innerHTML = '<a class="ab-inl" href="' + esc(location.pathname) + '">' +
+                abL('Übersicht nicht erreichbar, neu laden', 'Overview not available, reload') + '</a>';
+            infoseiteBleibt();
+        }
+        function zurInfoseite() {
+            return '<a class="ab-inl" href="#">' + abL('Zurück zur Infoseite', 'Back to the info page') + '</a>';
+        }
+
         function bootAnlegen() {
             show('abIntro', false);
             show('abKonto', true);
@@ -5579,7 +5622,7 @@
                 '<p class="abk-anl-fehler" id="abkAnlFehler" role="alert" hidden></p>' +
                 '<button type="submit" class="ab-cta abk-anl-knopf" id="abkAnlKnopf"><span>' + abL('Betrieb anlegen', 'Create company') + '</span>' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>' +
-                '</form></section>';
+                '</form><p class="abk-anl-s">' + zurInfoseite() + '</p></section>';
             var f = $('abkAnlForm');
             setTimeout(function () { var i = $('abkAnlBetrieb'); if (i) i.focus(); }, 60);
             f.addEventListener('submit', async function (e) {
@@ -5596,6 +5639,7 @@
                 try {
                     await BHB2B.betriebGruenden(bt, name);
                     if (typeof mwlEvent === 'function') mwlEvent('b2b_betrieb_angelegt', { ort: 'ausbilder' });
+                    history.replaceState(null, '', location.pathname + location.search);
                     await bootKonto();
                 } catch (err) {
                     fehler.textContent = (err && err.message) || abL('Anlegen hat nicht geklappt. Bitte noch einmal versuchen.', 'Could not create the company. Please try again.');
@@ -5612,7 +5656,8 @@
                 '<h1 class="abk-anl-t">' + abL('Dieses Konto ist ein Azubi-Konto', 'This is an apprentice account') + '</h1>' +
                 '<p class="abk-anl-s">' + abL('Es ist als Azubi mit einem Betrieb verbunden. Für die Ausbilder-Übersicht melden Sie sich bitte mit einem eigenen Konto an.',
                     'It is connected to a company as an apprentice. For the trainer overview, please sign in with a separate account.') + '</p>' +
-                '<p><a class="ab-inl" href="/berichtsheft/">' + abL('Zum Berichtsheft', 'To the record book') + '</a></p></section>';
+                '<p><a class="ab-inl" href="/berichtsheft/">' + abL('Zum Berichtsheft', 'To the record book') + '</a></p>' +
+                '<p class="abk-anl-s">' + zurInfoseite() + '</p></section>';
         }
 
         // ── Anfrage an die Firma ─────────────────────────────────────
@@ -5862,13 +5907,13 @@
                 if (b2bDa() && BHB2B.angemeldet()) {
                     var stt = null, sttFehler = false;
                     try { stt = await BHB2B.status(); } catch (e) { sttFehler = true; /* Netzfehler → Intro */ }
-                    if (stt && stt.rolle === 'ausbilder') { await bootKonto(); }
-                    // 🔴 Bis 13.11.2026 blieb hier ohne Betrieb einfach die Infoseite stehen: Anlegen ging
-                    // NUR im Berichtsheft der Azubis (bh-b2b-ui.js), obwohl der Text hier „nach dem Anmelden
-                    // legen Sie ihn hier an“ versprach. Wer „Betrieb einrichten“ tippte, kam nach dem Login
-                    // zurück auf dieselbe Seite, ohne nächsten Schritt.
-                    else if (!sttFehler && !stt) { bootAnlegen(); }
-                    else if (stt && stt.rolle === 'azubi') { bootAlsAzubi(); }
+                    var lage = sttFehler ? 'fehler' : (BHB2B.statusLage ? BHB2B.statusLage() : 'ok');
+                    if (stt && stt.rolle === 'ausbilder') {
+                        if (location.hash === '#einrichten') history.replaceState(null, '', location.pathname + location.search);
+                        await bootKonto();
+                    }
+                    else if (stt || lage === 'ok') { bootOhneBetrieb(stt ? stt.rolle : ''); }
+                    else if (lage === 'fehler') { bootUnklar(); }
                 }
                 return;
             }
@@ -5931,6 +5976,8 @@
             return new URLSearchParams(location.search).has('demo') && !!b2bDa();
         }
         function demoStarten() {
+            // Vor dem Ersetzen von BHB2B: der Knopf im Demo-Band übernimmt diesen Link.
+            if (BHB2B.angemeldet && BHB2B.angemeldet()) einrichtenLinks();
             return new Promise(function (fertig) {
                 // Adresse aus dem <template id="abDemoSkript">: dort stempelt
                 // stamp-assets den Inhalts-Hash (in einem JS-String hier taete

@@ -298,8 +298,10 @@
     }
 
     // Wer angemeldet ist oder mit Link/Demo kommt, sieht diese Seite nur einen Augenblick, bis boot()
-    // umschaltet: dann nichts aufbauen. Bleibt der Einstieg doch stehen, kommt die Reihe nach.
+    // umschaltet: dann nichts aufbauen. Bleibt der Einstieg doch stehen (kein Betrieb am Konto, zurück
+    // vom Formular), meldet boot() das mit „ab:infoseite“; der Zeitgeber ist nur der Notnagel.
     var gleichWeg = /[?&]demo/.test(location.search) || /[#&](w|firma)=/.test(location.hash);
+    document.addEventListener('ab:infoseite', los);
     document.addEventListener('DOMContentLoaded', function () {
         try { gleichWeg = gleichWeg || !!(window.BHB2B && window.BHB2B.angemeldet()); } catch (e) { /* ohne Konto */ }
         if (gleichWeg) setTimeout(los, 3000); else los();
