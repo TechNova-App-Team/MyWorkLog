@@ -33,6 +33,10 @@
   // eu.i.posthog.com -> eu-assets.i.posthog.com (PostHogs CDN). Der api_host ist der
   // Ingestion-Endpoint; statische Dateien von dort zu ziehen ist Legacy und flakey
   // (503er). Beide Hosts stehen in der CSP. Events gehen weiterhin an den api_host.
+  // Googles Play-Store-Pruefer oeffnet mehrmals taeglich / und /DSGVO/ und laedt unsere Skripte nicht:
+  // 107 der 989 „Besucher“ in 30 Tagen und fast alle Ladefehler (gemessen 27.12.2026). PostHogs eigene
+  // Bot-Liste kennt ihn nicht. Zwilling: ECHT im analytics-proxy (fuer den Altbestand).
+  function mwlPruefer() { var a = navigator.userAgent || ''; return a === 'Google' || a.indexOf('PlayStore-Google') !== -1; }
   // Zugangs-Token stehen bei uns im #-Teil (#firma=, #w=, #p2p=, #fb=) oder in der Query
   // (?authorization_id= auf /ki-verbinden/). PostHog schickt $current_url & Co. VOLL mit —
   // bis 18.11.2026 lagen sie so in der Analytik (Audit). Eigene URLs gehen deshalb ohne
@@ -57,7 +61,7 @@
   posthog.init('phc_yU64gT44sK6HkU4EvRote7oHGLiL9UhJgL6TXu2BRhUZ', {
     api_host: 'https://eu.i.posthog.com',
     person_profiles: 'never',
-    before_send: function (ev) { try { var p = ev && ev.properties; if (p) for (var k in p) p[k] = mwlUrlSauber(p[k]); } catch (e) { /* nie blockieren */ } return ev; },
+    before_send: function (ev) { if (mwlPruefer()) return null; try { var p = ev && ev.properties; if (p) for (var k in p) p[k] = mwlUrlSauber(p[k]); } catch (e) { /* nie blockieren */ } return ev; },
     autocapture: false,
     capture_pageview: true,
     capture_pageleave: true,
@@ -127,6 +131,17 @@
         zeile: zeile || 0
       });
     }
+    // Aus einer Browser-Erweiterung (Safari maskiert deren Adresse) — nicht unser Code, nicht behebbar.
+    function erweiterung(quelle) {
+      var s = String(quelle || ''), i = s.indexOf('://');
+      return i !== -1 && /(-extension|webkit-masked-url)$/.test(s.slice(0, i));
+    }
+    // Abruf abgerissen (weitergeklickt, Funkloch): Safari ohne Stack, also „inline:0 TypeError“; belegt an
+    // der gemeinsamen Fußzeile (/DSGVO/, 26.12.2026). Mit JS-Datei im Stack wird weiter gemeldet.
+    function netzabriss(r, datei) {
+      return !!r && r.name === 'TypeError' && /^(Load failed|Failed to fetch|NetworkError when attempting)/.test(r.message || '')
+        && !/[.]js$/.test(String(datei).split('?')[0]);
+    }
     // Bei ReferenceError der fehlende NAME ("data") — ein Bezeichner aus dem Code, kein
     // Nutzertext. Ohne ihn waren sechs Folgefehler eines Chrome-90-Handys (Oktober 2026)
     // nicht auf die eine Datei zurueckzufuehren, die gefehlt hat.
@@ -139,7 +154,7 @@
     window.addEventListener('error', function (e) {
       if (!e || (e.target && e.target !== window && e.target.tagName)) return;   // Ladefehler von <img>/<script>, kein JS-Fehler
       var m = String(e.message || '');
-      if (m === 'Script error.' || m.indexOf('ResizeObserver') !== -1) return;
+      if (m === 'Script error.' || m.indexOf('ResizeObserver') !== -1 || erweiterung(e.filename)) return;
       melde('fehler', e.error, e.filename, e.lineno, fehlenderName(e.error, m));
     });
     // Ein eigenes Skript, das nicht ANKOMMT, loest kein onerror aus — das Ereignis eines
@@ -167,7 +182,7 @@
     });
     window.addEventListener('unhandledrejection', function (e) {
       var r = e && e.reason;
-      if (seitenwechsel(r)) return;
+      if (seitenwechsel(r) || erweiterung(r && r.stack)) return;
       // Erste Stack-Zeile mit Adresse: "…(https://host/pfad.js?v=1:120:7)" → Datei + Zeile.
       var st = r && r.stack ? String(r.stack) : '', i = st.indexOf('http'), datei = '', zeile = 0;
       if (i !== -1) {
@@ -175,6 +190,7 @@
         zeile = +teile[teile.length - 2] || 0;
         datei = teile.slice(0, -2).join(':');
       }
+      if (netzabriss(r, datei)) return;
       melde('promise', r, datei, zeile);
     });
   })();
@@ -326,7 +342,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
 <meta name="rating" content="general">
 <meta name="referrer" content="origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
-<meta name="generator" content="MyWorkLog v10.4.1">
+<meta name="generator" content="MyWorkLog v10.4.2">
 
 <!-- ===== CANONICAL & ALTERNATE ===== -->
 <link rel="canonical" href="https://myworklog.de/">
@@ -416,7 +432,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
       "applicationSubCategory": "Zeiterfassung",
       "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
       "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-      "softwareVersion": "10.4.1",
+      "softwareVersion": "10.4.2",
       "datePublished": "2025-01-01",
       "dateModified": "2026-12-27",
       "inLanguage": "de",
@@ -646,8 +662,8 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 <!-- Supabase JS: lazy-loaded by supabase-config.js only when session exists -->
 <!-- Supabase Integration (NACH Supabase JS) -->
 <script defer src="/Assets/js/Cloud/cloud-e2e.js?v=33735ed1cb"></script>
-<script defer src="/Assets/js/Cloud/supabase-integration.js?v=35db983c33"></script>
-<script defer src="/Assets/js/Cloud/supabase-ui.js?v=240b7e34b6"></script>
+<script defer src="/Assets/js/Cloud/supabase-integration.js?v=5548a6fbf2"></script>
+<script defer src="/Assets/js/Cloud/supabase-ui.js?v=ca9c044875"></script>
 <!-- Deine Config (ZULETZT, optional - in .gitignore für Sicherheit) -->
 <script defer src="/config/supabase-config.js"></script>
 <!-- Klasse (/klasse/): uebernimmt einen vorgemerkten Beitritt und fragt hoechstens alle 6 h nach Aenderungen -->
@@ -910,7 +926,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
             <!-- Sichtbarkeit: MWLPassMarke.einsetzen() -->
             <a class="vi-alt" id="viPass" href="/preise/#pass" hidden onclick="if(typeof mwlEvent==='function')mwlEvent('pass_werbung',{ort:'intro'},{transport:'sendBeacon'})">Ausbildungs-Pass ab 9,99 €</a>
           </div>
-          <span class="vi-ver" data-app-version translate="no">v10.4.1</span>
+          <span class="vi-ver" data-app-version translate="no">v10.4.2</span>
         </div>
       </div>
 
@@ -1073,7 +1089,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/core/dashboard-extras.js?v=ea9ed1472f"></script>
     <script defer src="/components/core/mini-calendar-week.js?v=1abbe4f4cb"></script>
     <script defer src="/components/core/mobile-nav-extras.js?v=e1259a81b1"></script>
-    <script defer src="/components/core/api-cloud-sync.js?v=ebb154dcbd"></script>
+    <script defer src="/components/core/api-cloud-sync.js?v=6350f82669"></script>
     <script defer src="/components/core/init-app.js?v=514862ebf1"></script>
     <script defer src="/components/dashboard/dashboard.js?v=b51ea3c72d"></script>
     <script defer src="/components/dashboard/dashboard-neu.js?v=bc124cd717"></script>
@@ -1103,7 +1119,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/Assets/js/kontakt.js?v=73b06d3a23"></script>
     <script defer src="/components/core/ki-assistent.js?v=fd59cdebae"></script>
 <!-- Ensure touch-mobile-optimizations is loaded as a fallback -->
-    <script defer src="/components/core/onboarding.js?v=adde152837"></script>
+    <script defer src="/components/core/onboarding.js?v=7cbe28b9c1"></script>
 
 <!-- Mobile Bottom Navigation Bar — SaaS Rework -->
 <div class="mobile-bottom-nav" id="mobileBottomNav">

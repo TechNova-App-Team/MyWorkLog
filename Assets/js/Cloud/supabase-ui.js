@@ -25,6 +25,16 @@
    Deshalb nennt die Meldung beides: den Grund UND den Weg, der sofort
    funktioniert (OAuth verschickt keine Mail und faellt nie unter das Limit).
    ══════════════════════════════════════════════════════════════════════════ */
+/* Abbruch am error.name erkennen, nicht am Text: Chrome schreibt „The operation either timed out…“,
+   Safari „This request has been cancelled by the user.“ — dort stand bis 27.12.2026 der englische
+   Browsertext im Dialog. supabase-js reicht den Namen des Browserfehlers als error.name durch. */
+function passkeyAbgebrochen(error) {
+    const n = String((error && error.name) || '');
+    const s = String((error && error.message) || '').toLowerCase();
+    return n === 'NotAllowedError' || (n === 'AbortError' && !!error.__isWebAuthnError)
+        || s.includes('notallowederror') || s.includes('operation either timed out');
+}
+
 function authFehlerText(error) {
     const roh = String((error && (error.message || error.error_description)) || '');
     const code = (error && (error.status || error.code)) || 0;
@@ -39,7 +49,7 @@ function authFehlerText(error) {
        System-Dialog ab. Das wirft ein NotAllowedError — auch dann, wenn auf dem
        Geraet gar kein passender Schluessel liegt. Die beiden Faelle sind vom
        Browser NICHT zu unterscheiden, deshalb nennt der Text beide. */
-    if (s.includes('notallowederror') || s.includes('operation either timed out')) {
+    if (passkeyAbgebrochen(error)) {
         return 'Die Passkey-Anmeldung wurde abgebrochen — oder auf diesem Gerät '
              + 'liegt noch keiner für MyWorkLog. Richte ihn einmalig in den '
              + 'Einstellungen unter Cloud ein.';

@@ -259,7 +259,11 @@ class SupabaseCloudSync {
         const { data, error } = await this.client.auth.signInWithPasskey();
         if (error) {
             console.error('[Auth] Passkey-Anmeldung fehlgeschlagen:', error.message);
-            if (typeof mwlEvent === 'function') mwlEvent('problem_anmeldung', { grund: 'passkey' });
+            // Abgebrochen oder kein Passkey auf dem Geraet: kein Defekt, eigener Zaehler
+            if (typeof mwlEvent === 'function') {
+                if (passkeyAbgebrochen(error)) mwlEvent('konto', { aktion: 'passkey_abgebrochen' });
+                else mwlEvent('problem_anmeldung', { grund: 'passkey' });
+            }
             throw error;
         }
         console.log('[Auth] Mit Passkey angemeldet');
@@ -279,7 +283,10 @@ class SupabaseCloudSync {
         const { data, error } = await this.client.auth.registerPasskey();
         if (error) {
             console.error('[Auth] Passkey anlegen fehlgeschlagen:', error.message);
-            if (typeof mwlEvent === 'function') mwlEvent('problem_anmeldung', { grund: 'passkey_anlegen' });
+            if (typeof mwlEvent === 'function') {
+                if (passkeyAbgebrochen(error)) mwlEvent('konto', { aktion: 'passkey_abgebrochen' });
+                else mwlEvent('problem_anmeldung', { grund: 'passkey_anlegen' });
+            }
             throw error;
         }
         if (typeof mwlEvent === 'function') mwlEvent('konto', { aktion: 'passkey_angelegt' });

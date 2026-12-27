@@ -360,7 +360,7 @@ var SUB_LABELS = {
     'datei_importiert': ['Datei eingespielt', 'file restored'],
     'magic_link_angefordert': ['Anmeldelink angefordert', 'sign-in link requested'],
     'link_anmeldung': ['per Link angemeldet', 'signed in via link'], 'oauth_anmeldung': ['per Google/GitHub angemeldet', 'signed in via OAuth'],
-    'passkey_anmeldung': ['per Passkey angemeldet', 'signed in with passkey'], 'passkey_angelegt': ['Passkey angelegt', 'passkey created'],
+    'passkey_anmeldung': ['per Passkey angemeldet', 'signed in with passkey'], 'passkey_angelegt': ['Passkey angelegt', 'passkey created'], 'passkey_abgebrochen': ['Passkey abgebrochen', 'passkey cancelled'],
     'abgemeldet': ['abgemeldet', 'signed out'],
     'heruntergeladen': ['Daten geholt', 'data downloaded'], 'cloud_geloescht': ['Cloud-Daten gelöscht', 'cloud data deleted'],
     'verbunden': ['verbunden', 'connected'], 'synchronisiert': ['synchronisiert', 'synced'],
@@ -464,7 +464,7 @@ function humanize(s) {
 function subLabel(base, sub) {
     var l = SUB_LABELS[base + '::' + sub] || SUB_LABELS[sub];
     if (l) return T(l[0], l[1]);
-    return /\.js(:|$)/.test(sub) ? sub : humanize(sub).toLowerCase();   // Dateinamen (auch "datei.js:120 TypeError") bleiben, wie sie sind
+    return /(\.js|^inline)(:|$)/.test(sub) ? sub : humanize(sub).toLowerCase();   // "datei.js:120 TypeError" und "inline:0 AbortError" bleiben, wie sie sind
 }
 // Reiter einer Zeile: 'views' (reine Ansicht), 'problems' (problem_*), sonst 'actions'.
 function eventGroup(name) {

@@ -732,7 +732,9 @@
             passkeyCache = null;
             await renderPasskeySection(true);
         } catch (e) {
-            passkeyMeldung(typeof authFehlerText === 'function' ? authFehlerText(e)
+            if (typeof passkeyAbgebrochen === 'function' && passkeyAbgebrochen(e)) {
+                passkeyMeldung('Einrichten abgebrochen. Es wurde kein Passkey angelegt.', 'error');
+            } else passkeyMeldung(typeof authFehlerText === 'function' ? authFehlerText(e)
                                                                 : (e && e.message) || 'Fehlgeschlagen', 'error');
         } finally {
             if (btn) { btn.disabled = false; btn.innerHTML = original; }

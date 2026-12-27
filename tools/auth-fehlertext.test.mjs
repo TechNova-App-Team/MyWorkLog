@@ -29,10 +29,10 @@ const ok = (name, b, detail = '') => {
 // Die Funktion steht auf Einrueckung 0 und endet damit an der ersten Zeile, die
 // nur aus "}" besteht — dasselbe Verfahren wie in tools/berichtsheft-laden.mjs.
 const UI = lies('Assets/js/Cloud/supabase-ui.js');
-const start = UI.indexOf('function authFehlerText(');
+const start = UI.indexOf('function passkeyAbgebrochen(');
 if (start < 0) { console.log('authFehlerText nicht gefunden — Test wertlos'); process.exit(1); }
 const rest = UI.slice(start);
-const ende = rest.indexOf('\n}\n');
+const ende = rest.indexOf('\n}\n', rest.indexOf('function authFehlerText('));
 if (ende < 0) { console.log('Funktionsende nicht gefunden — Test wertlos'); process.exit(1); }
 const authFehlerText = new Function(rest.slice(0, ende + 3) + '; return authFehlerText;')();
 

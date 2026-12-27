@@ -496,6 +496,7 @@
     [/^Keine Verbindung zum Server\. Prüfe deine Internetverbindung\.$/g,
       'No connection to the server. Check your internet connection.'],
     [/^Anmeldung fehlgeschlagen: (.+)$/g, 'Sign-in failed: $1'],
+    [/^Einrichten abgebrochen[.] Es wurde kein Passkey angelegt[.]$/g, 'Setup cancelled. No passkey was created.'],
     [/^Anmeldung fehlgeschlagen\.$/g, 'Sign-in failed.'],
     [/^(Discord|GitHub|Google)-Anmeldung fehlgeschlagen: (.+)$/g, '$1 sign-in failed: $2'],
     [/^Anmeldelink verschickt\. Öffne deine E-Mail und tippe auf den Link\.$/g,
@@ -875,8 +876,10 @@
     // Ein nachgeladener Knoten kann TIEF in einem translate="no"-Bereich haengen
     // (innerHTML einer Eintragskarte); walk() sieht nur sein eigenes Attribut.
     for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i];
-      if (!frozen(n.nodeType === 1 ? n : n.parentElement)) walk(n);
+      var n = nodes[i], typ;
+      // Firefox: Knoten aus Erweiterungen werfen schon bei .nodeType — der Rest bliebe sonst deutsch
+      try { typ = n.nodeType; } catch (e) { continue; }
+      if (!frozen(typ === 1 ? n : n.parentElement)) walk(n);
     }
     // Attribut-Aenderungen brauchen nur das Element selbst, kein Subtree-Walk —
     // sonst kostet ein title-Update auf einem Container den ganzen Baum.

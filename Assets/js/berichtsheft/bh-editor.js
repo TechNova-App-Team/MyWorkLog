@@ -268,7 +268,11 @@ function start() {
     alleAnbinden();
     new MutationObserver((ms) => {
         for (const m of ms) for (const n of m.addedNodes) {
-            if (n.nodeType !== 1) continue;
+            // Firefox: von einer Erweiterung eingesetzte Knoten werfen schon hier „Permission denied“ —
+            // der Rest der Liste bliebe dann ohne Werkzeugleiste (gemeldet 14.12.2026).
+            let art;
+            try { art = n.nodeType; } catch (e) { continue; }
+            if (art !== 1) continue;
             if (n.matches && n.matches(ZIEL)) anbinden(n); else if (n.querySelector && n.querySelector(ZIEL)) alleAnbinden(n);
         }
     }).observe(document.body, { childList: true, subtree: true });

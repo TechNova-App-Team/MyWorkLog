@@ -61,7 +61,7 @@ ok('ohne posthog: kein Absturz', !threw);
   ablehnung('AbortError', 'The user aborted a request.');
   ok('Gegenprobe: ein anderer AbortError wird weiter gemeldet', gemeldet.length === 1 && /AbortError/.test(gemeldet[0]));
   const tpl = readFileSync('index.template.html', 'utf8');
-  ok('App-Fassung filtert dieselben Ablehnungen', tpl.includes('if (seitenwechsel(r)) return;') && /pagereveal/.test(tpl));
+  ok('App-Fassung filtert dieselben Ablehnungen', tpl.includes('if (seitenwechsel(r) || ') && /pagereveal/.test(tpl));
 }
 
 // ── Die App hat ihre eigene, inline gesetzte Fassung ──
@@ -108,6 +108,14 @@ for (const [name, quelle, url] of [
   ok(`${name}: kein Token mehr in irgendeiner Eigenschaft`, !JSON.stringify(p).includes('GEHEIM'));
   ok(`${name}: Gegenprobe — es gab Token zu entfernen`, JSON.stringify({ url }).includes('GEHEIM'));
   ok(`${name}: Pfad und utm_* bleiben`, p.$session_entry_url === 'https://myworklog.de/ausbilder/?utm_source=mail' && p.$current_url.startsWith('https://myworklog.de/'));
+  // Googles Play-Store-Prüfer: 107 von 989 „Besuchern“ in 30 Tagen (27.12.2026)
+  for (const [ua, weg] of [['PlayStore-Google', true], ['Google', true],
+    ['Mozilla/5.0 (X11; Linux x86_64) Chrome/159.0.8154.58 Safari/537.36 PlayStore-Google', true],
+    ['Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_0 like Mac OS X) GSA/447.9 Mobile/15E148 Safari/604.1', false]]) {
+    Object.defineProperty(d.window.navigator, 'userAgent', { value: ua, configurable: true });
+    ok(name + ': ' + ua.slice(-22) + (weg ? ' zählt nicht' : ' zählt (Mensch in der Google-App)'),
+       (bs({ event: '$pageview', properties: {} }) === null) === weg);
+  }
   ok(`${name}: fremde URLs und Zahlen unangetastet`, p.$referrer === 'https://www.google.com/search?q=myworklog' && p.anzahl === 3);
 }
 

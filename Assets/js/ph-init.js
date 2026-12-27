@@ -103,6 +103,17 @@ window.mwlPassWerben = function () {
             zeile: zeile || 0
         });
     }
+    // Aus einer Browser-Erweiterung (Safari maskiert deren Adresse) — nicht unser Code, nicht behebbar.
+    function erweiterung(quelle) {
+        var s = String(quelle || ''), i = s.indexOf('://');
+        return i !== -1 && /(-extension|webkit-masked-url)$/.test(s.slice(0, i));
+    }
+    // Abruf abgerissen (weitergeklickt, Funkloch): Safari ohne Stack, also „inline:0 TypeError“; belegt an
+    // der gemeinsamen Fußzeile (/DSGVO/, 26.12.2026). Mit JS-Datei im Stack wird weiter gemeldet.
+    function netzabriss(r, datei) {
+        return !!r && r.name === 'TypeError' && /^(Load failed|Failed to fetch|NetworkError when attempting)/.test(r.message || '')
+            && !/[.]js$/.test(String(datei).split('?')[0]);
+    }
     function fehlenderName(err, m) {
         if (!err || err.name !== 'ReferenceError') return '';
         var w = m.split('ReferenceError: ').pop().split("Can't find variable: ").join('')
@@ -112,7 +123,7 @@ window.mwlPassWerben = function () {
     window.addEventListener('error', function (e) {
         if (!e || (e.target && e.target !== window && e.target.tagName)) return;   // Ladefehler von <img>/<script>, kein JS-Fehler
         var m = String(e.message || '');
-        if (m === 'Script error.' || m.indexOf('ResizeObserver') !== -1) return;
+        if (m === 'Script error.' || m.indexOf('ResizeObserver') !== -1 || erweiterung(e.filename)) return;
         melde('fehler', e.error, e.filename, e.lineno, fehlenderName(e.error, m));
     });
     // Hier (defer) sieht der Lauscher nur Skripte, die NACH ph-init.js scheitern.
@@ -138,7 +149,7 @@ window.mwlPassWerben = function () {
     });
     window.addEventListener('unhandledrejection', function (e) {
         var r = e && e.reason;
-        if (seitenwechsel(r)) return;
+        if (seitenwechsel(r) || erweiterung(r && r.stack)) return;
         // Erste Stack-Zeile mit Adresse: "…(https://host/pfad.js?v=1:120:7)" → Datei + Zeile.
         var st = r && r.stack ? String(r.stack) : '', i = st.indexOf('http'), datei = '', zeile = 0;
         if (i !== -1) {
@@ -146,6 +157,7 @@ window.mwlPassWerben = function () {
             zeile = +teile[teile.length - 2] || 0;
             datei = teile.slice(0, -2).join(':');
         }
+        if (netzabriss(r, datei)) return;
         melde('promise', r, datei, zeile);
     });
 })();
@@ -167,6 +179,10 @@ window.mwlPassWerben = function () {
 
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+" (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 
+    // Googles Play-Store-Pruefer oeffnet mehrmals taeglich / und /DSGVO/ und laedt unsere Skripte nicht:
+    // 107 der 989 „Besucher“ in 30 Tagen und fast alle Ladefehler (gemessen 27.12.2026). PostHogs eigene
+    // Bot-Liste kennt ihn nicht. Zwilling: ECHT im analytics-proxy (fuer den Altbestand).
+    function mwlPruefer() { var a = navigator.userAgent || ''; return a === 'Google' || a.indexOf('PlayStore-Google') !== -1; }
     // Zugangs-Token stehen bei uns im #-Teil (#firma=, #w=, #p2p=, #fb=) oder in der Query
     // (?authorization_id= auf /ki-verbinden/). PostHog schickt $current_url & Co. VOLL mit —
     // bis 18.11.2026 lagen sie so in der Analytik (Audit). Eigene URLs gehen deshalb ohne
@@ -191,7 +207,7 @@ window.mwlPassWerben = function () {
     posthog.init('phc_yU64gT44sK6HkU4EvRote7oHGLiL9UhJgL6TXu2BRhUZ', {
         api_host: 'https://eu.i.posthog.com',
         person_profiles: 'never',
-      before_send: function (ev) { try { var p = ev && ev.properties; if (p) for (var k in p) p[k] = mwlUrlSauber(p[k]); } catch (e) { /* nie blockieren */ } return ev; },
+      before_send: function (ev) { if (mwlPruefer()) return null; try { var p = ev && ev.properties; if (p) for (var k in p) p[k] = mwlUrlSauber(p[k]); } catch (e) { /* nie blockieren */ } return ev; },
         autocapture: false,
         capture_pageview: true,
         capture_pageleave: true,

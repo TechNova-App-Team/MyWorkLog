@@ -185,7 +185,8 @@ if ('serviceWorker' in navigator) {
 
             // Check for updates periodically (15 min für aktive Entwicklung)
             setInterval(() => {
-                registration.update();
+                // Lehnt ab, wenn offline oder die Registrierung ersetzt ist (InvalidStateError, 23.11.2026)
+                registration.update().catch(() => {});
             }, 900000); // Check every 15 minutes
 
             // Check for already-waiting worker from previous update

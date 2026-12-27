@@ -78,9 +78,9 @@ console.log('\n2. passkeySupported');
 // ── 3. Fehlertexte ───────────────────────────────────────────────────────────
 console.log('\n3. Fehlertexte');
 {
-    const start = UI.indexOf('function authFehlerText(');
+    const start = UI.indexOf('function passkeyAbgebrochen(');
     const rest = UI.slice(start);
-    const authFehlerText = new Function(rest.slice(0, rest.indexOf('\n}\n') + 3)
+    const authFehlerText = new Function(rest.slice(0, rest.indexOf('\n}\n', rest.indexOf('function authFehlerText(')) + 3)
                                         + '; return authFehlerText;')();
 
     // Der haeufigste Fall: der Nutzer bricht den Systemdialog ab. Der Browser
@@ -90,6 +90,14 @@ console.log('\n3. Fehlertexte');
     ok('Abbruch nennt beide Ursachen', /abgebrochen/.test(t) && /noch keiner/.test(t), t.slice(0, 70));
     ok('… und sagt, wo man ihn einrichtet', /Einstellungen/.test(t));
 
+    // Safari (4 von 6 Meldungen bis 27.12.2026) nennt den Abbruch nur im NAMEN des Fehlers,
+    // so wie supabase-js ihn durchreicht. Dort stand der englische Browsertext im Dialog.
+    const saf = authFehlerText({ __isWebAuthnError: true, name: 'NotAllowedError', message: 'This request has been cancelled by the user.' });
+    ok('Safari-Abbruch: gleicher Hinweis wie in Chrome', saf === t, saf.slice(0, 70));
+    ok('Gegenprobe: ein anderer Fehler bleibt ein Fehler',
+       /fehlgeschlagen: Boom/.test(authFehlerText({ name: 'AuthApiError', message: 'Boom' })));
+    ok('Abbruch zählt nicht als Problem (beide Wege)',
+       (INT_C.match(/if [(]passkeyAbgebrochen[(]error[)][)] mwlEvent[(]'konto'/g) || []).length === 2);
     ok('unbekannte Anmeldedaten',
        /keinem Konto/.test(authFehlerText({ message: 'webauthn_credential_not_found' })));
     ok('schon vorhanden',

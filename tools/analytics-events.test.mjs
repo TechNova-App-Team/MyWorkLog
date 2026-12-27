@@ -81,6 +81,7 @@ ok('Label mit Unterart', api.eventLabel('problem_ki::tageslimit') === 'KI nicht 
 ok('Label einer Ansicht ohne Praefix', api.eventLabel('feature_genutzt::weekview') === 'Wochenansicht');
 ok('Label Aufgaben-Aktion', api.eventLabel('feature_genutzt::aufgaben::erledigt') === 'Aufgaben: Aufgabe erledigt');
 ok('Dateiname bleibt Dateiname', api.eventLabel('problem_js_fehler::history.js') === 'Skriptfehler: history.js');
+ok('Fehler ohne Datei behält seinen Namen', api.eventLabel('problem_js_fehler::inline:0 AbortError') === 'Skriptfehler: inline:0 AbortError');
 ok('Altdaten ohne Unterart bleiben lesbar', api.eventLabel('timer_action') === 'Timer');
 
 // ── Fehlerzaehler, beide Fassungen ──
@@ -110,6 +111,18 @@ for (const [name, code] of [['App', app], ['ph-init', sa]]) {
   const r = new Error('x'); r.stack = 'Error: x\n    at f (https://myworklog.de/Assets/js/aufgaben.js?v=1:120:7)';
   const ev = new w.Event('unhandledrejection'); ev.reason = r; w.dispatchEvent(ev);
   ok(name + ': Promise-Fehler mit Datei und Zeile', got[1]?.[1]?.datei === 'aufgaben.js' && got[1]?.[1]?.zeile === 120 && got[1]?.[1]?.art === 'promise');
+  // Fremdes zählt nicht (27.12.2026): Erweiterungen und abgerissene Abrufe ohne JS-Datei
+  const lehneAb = (fehler) => { const x = new w.Event('unhandledrejection'); x.reason = fehler; w.dispatchEvent(x); };
+  const vorher = got.length;
+  w.dispatchEvent(new w.ErrorEvent('error', { message: 'x', error: new TypeError('x'), filename: 'chrome-extension://abc/inject.js', lineno: 1 }));
+  lehneAb({ name: 'Error', message: 'x', stack: 'f@webkit-masked-url://hidden/:1:1' });
+  lehneAb({ name: 'TypeError', message: 'Load failed' });
+  lehneAb({ name: 'TypeError', message: 'Failed to fetch', stack: 'TypeError: Failed to fetch at https://myworklog.de/DSGVO/:1147:9' });
+  ok(name + ': Erweiterungen und abgerissene Abrufe zählen nicht', got.length === vorher);
+  lehneAb({ name: 'TypeError', message: 'Failed to fetch', stack: 'TypeError: Failed to fetch at f (https://myworklog.de/Assets/js/klasse.js?v=1:9:7)' });
+  ok(name + ': Gegenprobe: derselbe Abriss MIT JS-Datei wird gemeldet', got.length === vorher + 1 && got[vorher][1].datei === 'klasse.js');
+  lehneAb({ name: 'TypeError', message: 'x is not a function' });
+  ok(name + ': Gegenprobe: ein TypeError ohne Datei wird weiter gemeldet', got.length === vorher + 2);
   for (let i = 0; i < 10; i++) w.dispatchEvent(new w.ErrorEvent('error', { message: 'm', error: new TypeError('m'), filename: 'a.js', lineno: i }));
   ok(name + ': hoechstens 5 je Seitenaufruf', got.length === 5);
 }
