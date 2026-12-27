@@ -516,6 +516,20 @@
             && Math.abs(new Date(r.dateFrom) - new Date(report.dateFrom)) > 7 * 864e5 && alter(r) < alter(report)) || null;
     }
 
+    // Gezaehlt, weil es sonst niemand meldet: der Azubi sieht seine Woche im Heft, der Ausbilder vermisst nichts.
+    // 'heft' laeuft bei jedem Oeffnen: je Sitzung hoechstens einmal.
+    function platzMelden(report, andere, anzahl, wann) {
+        if (wann === 'heft') try {
+            if (sessionStorage.getItem('bh_kw_doppelt')) return;
+            sessionStorage.setItem('bh_kw_doppelt', '1');
+        } catch (e) { /* gesperrt: lieber doppelt melden als gar nicht */ }
+        const kw = r => r.week + '/' + reportCalendarYear(r);
+        if (typeof mwlEvent === 'function') mwlEvent('b2b_kw_doppelt', { anzahl, wann });
+        if (typeof showToast === 'function') showToast(b2bL(
+            'KW ' + kw(report) + ' ist im Heft, geht aber noch nicht an deinen Betrieb: KW ' + kw(andere) + ' steht im selben Ausbildungsjahr. Stell es in einer der beiden Wochen richtig.',
+            'Week ' + kw(report) + ' is in your book but not sent to your company yet: week ' + kw(andere) + ' has the same training year. Correct it in one of the two weeks.'), 'warning');
+    }
+
     async function berichteHochladen() {
         if (typeof reports === 'undefined' || !Array.isArray(reports) || !reports.length) return;
         // Je Woche den Stand von JETZT, als Kopie: das Hochladen dauert, dazwischen wird gespeichert, geloescht
@@ -528,6 +542,8 @@
                 let stand;
                 while ((stand = jetzt()) && await BHB2B.berichtHoch(JSON.parse(stand)) && jetzt() !== stand) { /* noch einmal */ }
             }
+            const wartet = reports.filter(r => platzBelegt(r));
+            if (wartet.length) platzMelden(wartet[0], platzBelegt(wartet[0]), wartet.length, 'heft');
         } catch (e) { /* still, Geraet bleibt Wahrheit */ }
     }
 
@@ -604,13 +620,7 @@
             // Ohne Gegenbestaetigung geht nichts an den Betrieb (siehe zeigeBestaetigen).
             if (st && st.rolle === 'azubi' && bestaetigt() === st.betriebId) {
                 const andere = platzBelegt(report);
-                if (andere) {
-                    const kw = r => r.week + '/' + reportCalendarYear(r);
-                    if (typeof showToast === 'function') showToast(b2bL(
-                        'KW ' + kw(report) + ' ist im Heft, geht aber noch nicht an deinen Betrieb: KW ' + kw(andere) + ' steht im selben Ausbildungsjahr. Stell es in einer der beiden Wochen richtig.',
-                        'Week ' + kw(report) + ' is in your book but not sent to your company yet: week ' + kw(andere) + ' has the same training year. Correct it in one of the two weeks.'), 'warning');
-                    return;
-                }
+                if (andere) return platzMelden(report, andere, 1, 'woche');
                 await BHB2B.berichtHoch(report);
             }
         } catch (e) { /* egal */ }

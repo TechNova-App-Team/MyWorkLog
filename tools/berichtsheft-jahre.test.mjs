@@ -103,7 +103,23 @@ assert.equal(w.platzBelegt(b), a, 'die spaeter angelegte Woche wartet');
 assert.equal(w.platzBelegt(a), null, 'die zuerst angelegte geht weiter hoch');
 b.year = 1;
 assert.equal(w.platzBelegt(b), null, 'richtiges Ausbildungsjahr: beide gehen hoch');
-assert.equal((B2B.match(/platzBelegt\(/g) || []).length, 3, 'Sammel- und Einzelweg fragen beide');
+for (const weg of ['async function berichteHochladen()', 'window.b2bOnReportSaved = async function']) {
+    const teil = B2B.slice(B2B.indexOf(weg)).split(/\n    \};?\n/)[0];
+    assert.ok(teil.includes('platzBelegt(') && teil.includes('platzMelden('), weg + ': prueft den Platz und meldet es');
+}
+// Eine ausgelassene Woche darf nie still bleiben: Hinweis beim Azubi, Zaehlung bei uns (ohne Inhalte)
+const melden = /    function platzMelden\([\s\S]*?\n    \}\n/.exec(B2B);
+assert.ok(melden, 'platzMelden gefunden');
+const toasts = [], gezaehlt = [], merker = new Map();
+const melde = new Function('sessionStorage', 'mwlEvent', 'showToast', 'b2bL', 'reportCalendarYear', melden[0] + 'return platzMelden;')(
+    { getItem: k => merker.get(k) ?? null, setItem: (k, v) => merker.set(k, v) },
+    (n, p) => gezaehlt.push([n, p]), t => toasts.push(t), de => de, r => Number(r.dateFrom.slice(0, 4)));
+melde(b, a, 2, 'heft'); melde(b, a, 2, 'heft');
+assert.equal(toasts.length, 1, 'beim Oeffnen je Sitzung nur einmal');
+assert.ok(toasts[0].includes('KW 48/2025') && toasts[0].includes('KW 48/2026'), 'nennt beide Wochen mit Jahr');
+melde(b, a, 1, 'woche');
+assert.equal(toasts.length, 2, 'beim Speichern immer');
+assert.deepEqual(gezaehlt, [['b2b_kw_doppelt', { anzahl: 2, wann: 'heft' }], ['b2b_kw_doppelt', { anzahl: 1, wann: 'woche' }]], 'nur Anzahl und Ort, keine Inhalte');
 
 // ── Freigabe-Link: trifft KW + Ausbildungsjahr zwei Wochen, wird keine gestempelt ──
 const FREI = readFileSync(new URL('../Assets/js/berichtsheft/bh-freigabe.js', import.meta.url), 'utf8');

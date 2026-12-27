@@ -449,7 +449,7 @@ gruppe('Abgleich mit dem Betrieb (bh-b2b-ui.js)');
 
     // Sammelabgleich: waehrend KW 40 hochgeht, wird KW 41 gespeichert, KW 42 geloescht und KW 40 selbst geaendert
     const a = ui.indexOf('async function berichteHochladen()'), b = ui.indexOf('\n    }\n', a) + 6;
-    const hoch = [], w = { reports: [{ id: '40', t: 'alt' }, { id: '41', t: 'alt' }, { id: '42', t: 'alt' }] };
+    const hoch = [], gemeldet = [], w = { platzMelden: (r, andere, n) => gemeldet.push(r.id + '/' + andere.id + '/' + n), reports: [{ id: '40', t: 'alt' }, { id: '41', t: 'alt' }, { id: '42', t: 'alt' }] };
     const alle = new Function('w', 'BHB2B', 'with (w) { ' + platz + ui.slice(a, b) + '; return berichteHochladen; }')(w, { berichtHoch: async (r) => {
         const beim = r.t;
         if (!hoch.length) { w.reports[0].t = 'neu'; w.reports = [w.reports[0], { id: '41', t: 'neu' }]; }
@@ -471,10 +471,12 @@ gruppe('Abgleich mit dem Betrieb (bh-b2b-ui.js)');
     w.reports = [{ id: 'n', year: 2, week: 48, dateFrom: '2025-11-24', createdAt: '2026-12-27', t: 'nachgetragen' }, { id: 'e', year: 2, week: 48, dateFrom: '2026-11-23', createdAt: '2026-11-28', t: 'erste' }];
     await alle();
     ok(hoch.slice(1).join() === 'eerste', 'Alle Wochen: KW 48/2025 überschreibt KW 48/2026 beim Betrieb nicht', hoch);
+    ok(gemeldet.join() === 'n/e/1', 'Alle Wochen: die ausgelassene Woche wird gemeldet, nicht verschluckt', gemeldet);
     hoch.length = 0; hoch.push('x');
     w.reports[0].year = 1;
     await alle();
     ok(hoch.slice(1).join() === 'nnachgetragen,eerste', 'Gegenprobe: mit richtigem Ausbildungsjahr gehen beide hinaus', hoch);
+    ok(gemeldet.length === 1, 'Gegenprobe: dann keine Meldung', gemeldet);
 
     // Freigabe einspielen: der Text aendert sich waehrend der Signaturpruefung
     const c = ui.indexOf('async function freigabenEinspielen('), d = ui.indexOf('\n    }\n', c) + 6;
