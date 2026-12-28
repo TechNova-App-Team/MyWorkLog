@@ -95,17 +95,10 @@
         // Deckkraft 0 und der LCP rutscht auf den ersten JS-Repaint.
         document.body.classList.add('mwl-navigated');
         document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-        
         document.getElementById('view-' + tabId).classList.add('active');
-        const navEl = document.getElementById('nav-' + tabId);
-        if(navEl) navEl.classList.add('active');
+        document.getElementById('mainContent').scrollTop = 0;
+        if (window.mwlOrdner) mwlOrdner.markieren(tabId);
 
-        // Sync mobile bottom nav
-        document.querySelectorAll('.mob-nav-btn').forEach(btn => btn.classList.remove('active'));
-        const mobBtn = document.getElementById('mobNav-' + tabId);
-        if (mobBtn) mobBtn.classList.add('active');
-        
         // Nur noch fuer document.title — der sichtbare Seitentitel in der
         // Kopfzeile ist weg, jede Ansicht bringt ihren eigenen .view-title mit.
         // Kein querySelector('.page-title') mehr: das Element gibt es nicht,
@@ -124,18 +117,6 @@
             'urlaubsplaner': 'Urlaubsplaner',
         };
         document.title = 'MyWorkLog | ' + (titles[tabId] || tabId);
-
-        // Am Handy die Schublade SCHLIESSEN, nicht umschalten: kam der Wechsel
-        // von der unteren Leiste, dem Mehr-Menue oder Strg+K, war sie schon zu,
-        // und toggleSidebar() hat sie geoeffnet (gemessen 10/2026, headless 412 px:
-        // mobNavSwitch('performance') → Schublade offen ueber der Bilanz).
-        if (window.innerWidth < 1024) {
-            const sb = document.getElementById('sidebar');
-            if (sb) { sb.classList.remove('active'); sb.classList.remove('hidden'); }
-            const ov = document.querySelector('.sidebar-overlay');
-            if (ov) ov.classList.remove('active');
-            isSidebarOpen = false;
-        }
 
         // Die Ansicht steht schon da; ihr Skript kommt beim ersten Oeffnen nach.
         // Bis dahin bleibt sie unsichtbar (view-pending, core.css): sonst blendet

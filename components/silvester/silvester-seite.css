@@ -39,7 +39,7 @@
 
     .sv-seite-aus {
         position: fixed;
-        left: 14px; bottom: 14px;
+        left: calc(14px + var(--ord-l, 0px)); bottom: calc(14px + var(--ord-b, 0px));
         z-index: 150;
         padding: 7px 12px;
         border-radius: 8px;

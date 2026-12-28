@@ -17,15 +17,15 @@
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/aufgaben/">
     <meta name="description" content="Aufgaben und Notizen für Azubis: Heute, Geplant, Listen, Wiederholungen, Erinnerungen und Logbuch — Schnelleingabe mit „morgen“, „!!“ und „#Liste“. Notizen ohne Haken, jeden Tag im Blick. Kostenlos und offline nutzbar.">
     <meta name="keywords" content="Aufgaben, Notizen, To-do, Azubi, Tagesplan, Checkliste, Routine, Erinnerung, Berufsschule">
-    <meta name="theme-color" content="#030305">
+    <meta name="theme-color" content="#121218">
 
     <!-- Dieselben Familien wie die App. Die Seite lief bis v6.3.8 in
          'Inter' und sah damit als einzige fremd gegen den Rest aus. -->
     <link rel="stylesheet" href="/Assets/fonts/jetbrains-mono-plus-jakarta-sans-1098d261.css?v=00444d2f66">
 
-    <link rel="stylesheet" href="/Assets/css/aufgaben.css?v=69c6b21e0c">
+    <link rel="stylesheet" href="/Assets/css/aufgaben.css?v=4bb8047879">
     <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
-    <script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
+    <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
 
     <style>
         /* Tokens der App. --primary ist der Vorgabewert aus core.css; steht
@@ -35,15 +35,15 @@
            Menüs und Detailspalte liegen über scrollendem Inhalt,
            ein Alpha-Token wuerde ihn durchscheinen lassen (CLAUDE.md). */
         :root {
-            --bg-deep: #030305;
-            --bg-panel: #0d0d11;
-            --bg-input: #101015;
+            --bg-deep: #121218;
+            --bg-panel: #18181f;
+            --bg-input: #1b1b22;
             --primary: #5578a8;
             --primary-rgb: 85, 120, 168;
             --primary-dim: rgba(var(--primary-rgb), 0.12);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --text-dim: #64748b;
+            --text-dim: #7c8ba1;
             --border: rgba(255, 255, 255, 0.07);
             --border-strong: rgba(255, 255, 255, 0.12);
             --success: #10b981;
@@ -98,17 +98,29 @@
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
-    <script src="/components/weihnachten/weihnachten-seite.js?v=6564dd4071"></script>
-    <script src="/components/silvester/silvester-seite.js?v=e9baa53ff7"></script>
+    <script src="/components/weihnachten/weihnachten-seite.js?v=bb7823f54f"></script>
+    <script src="/components/silvester/silvester-seite.js?v=246ebbfb72"></script>
+    <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
+    <script>
+    /* Hell/Dunkel vor dem ersten Bild: die eigene Wahl auf dieser Seite, sonst der Modus der App. */
+    (function () {
+        try {
+            var app = (JSON.parse(localStorage.getItem('tg_pro_data') || '{}') || {}).settings || {};
+            var m = localStorage.getItem('mwl_tasks_theme') || app.themeMode;
+            if (m === 'light' || (m === 'system' && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.setAttribute('data-theme', 'light');
+        } catch (e) {}
+    })();
+    </script>
 </head>
 <body>
+<script src="/Assets/js/ordner.js?v=5693421306"></script>
 
 <div class="tk" id="tk">
 
     <div class="tk-scrim" id="tkScrim" hidden></div>
     <main class="tk-main" id="tkMain">
         <div class="tk-top" id="tkTop">
-            <a href="/" class="tk-back">
+            <a href="/" class="tk-back ord-ersetzt">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
                 <span>Zur App</span>
             </a>
@@ -521,7 +533,7 @@ fetch('/pages/footer/footer.html')
     .catch(function () {});
 </script>
 
-<script src="/Assets/js/aufgaben.js?v=1cb2f24032"></script>
+<script src="/Assets/js/aufgaben.js?v=d5b9fed782"></script>
 <script defer src="/Assets/js/speicher-aufraeumen.js?v=6065df49bf"></script>
 
 <!-- Cloudflare Web Analytics (lazy + skip Localhost) -->

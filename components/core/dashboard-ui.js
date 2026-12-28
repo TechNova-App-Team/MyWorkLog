@@ -4,7 +4,6 @@
     // ins Markup; das alles rechnet jetzt dashboard-neu.js (dnRender) selbst.
     // Hier bleibt nur, was ANDERE Ansichten aus den Daten erwarten.
     function updateUI() {
-        if (typeof updateGreetingWeather === 'function') updateGreetingWeather();
         // Einrichtungs-Karte: verschwindet mit dem ersten Eintrag, nicht erst beim Neuladen
         if (typeof checkSetupHint === 'function') checkSetupHint();
 

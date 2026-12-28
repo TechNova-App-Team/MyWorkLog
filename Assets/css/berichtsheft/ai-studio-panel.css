@@ -11,7 +11,7 @@
 /* ═══ Schwebender Knopf (oeffnet den Chat) ═══ */
 .ai-studio-fab {
     position: fixed;
-    bottom: 24px;
+    bottom: calc(24px + var(--ord-b, 0px));
     right: 24px;
     z-index: 900;
     width: 48px;

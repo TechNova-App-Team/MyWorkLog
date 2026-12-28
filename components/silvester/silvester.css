@@ -64,8 +64,6 @@ html.mwl-silvester-deko[data-theme="light"] #view-dashboard {
     --dn-line: rgba(40, 36, 90, 0.09);
     --dn-line-2: rgba(40, 36, 90, 0.16);
 }
-html.mwl-silvester-deko .sidebar,
-html.mwl-silvester-deko .sidebar.active { background: var(--bg-sidebar) !important; }
 
 html.mwl-silvester-deko,
 html.mwl-silvester-deko body,
@@ -101,8 +99,7 @@ html.mwl-silvester-deko .view-section:not(#view-dashboard) {
     html.mwl-silvester-deko:not([data-theme="light"]) .dn-hero,
     html.mwl-silvester-deko:not([data-theme="light"]) .sv-card,
     html.mwl-silvester-deko:not([data-theme="light"]) .setup-card,
-    html.mwl-silvester-deko:not([data-theme="light"]) .umf-banner,
-    html.mwl-silvester-deko:not([data-theme="light"]) .sidebar {
+    html.mwl-silvester-deko:not([data-theme="light"]) .umf-banner {
         -webkit-backdrop-filter: blur(10px) saturate(1.4);
         backdrop-filter: blur(10px) saturate(1.4);
     }
@@ -110,7 +107,7 @@ html.mwl-silvester-deko .view-section:not(#view-dashboard) {
 
 /* ─── Karte: Countdown + Rueckblick ─────────────────────────────────── */
 .sv-card { display: none; }
-/* Nach dem X nur der Schalter, rechtsbündig (links schwebt am Handy #mobileMenuToggle). */
+/* Nach dem X nur der Schalter, rechtsbündig. */
 html.mwl-silvester-klein:not(.mwl-silvester-karte) .sv-card { display: flex; justify-content: flex-end; margin: 0 0 0.5rem; }
 html.mwl-silvester-karte .sv-card {
     display: block;
@@ -216,12 +213,6 @@ html.mwl-silvester-karte .sv-card {
 }
 
 /* ─── Schmal ────────────────────────────────────────────────────────── */
-@media (max-width: 1023px) {
-    /* #mobileMenuToggle schwebt oben links ueber der Karte, wie bei .wn-card (gemessen 384 px). */
-    html.mwl-silvester-karte .sv-card { margin-top: 56px; }
-    html.mwl-silvester-karte .sv-card ~ .setup-card { margin-top: 0; }
-    html.mwl-silvester-karte .sv-card ~ .dn-notes { padding-top: 0; }
-}
 @media (max-width: 559px) {
     .sv-kopf {
         grid-template-columns: auto minmax(0, 1fr) auto;

@@ -26,7 +26,7 @@ const ok = (n, c) => { c ? (pass++, console.log('  ok    ' + n)) : (fail++, cons
 const eq = (n, a, b) => ok(n + '  (' + a + ' = ' + b + ')', a === b);
 
 const ALERTS  = readFileSync('components/core/alerts-toasts.js', 'utf8');
-const NAV     = readFileSync('components/core/mobile-nav-extras.js', 'utf8');
+const NAV     = readFileSync('components/core/hinweise-start.js', 'utf8');
 const CLOUD   = readFileSync('Assets/js/Cloud/supabase-integration.js', 'utf8');
 const CLOUDUI = readFileSync('components/core/api-cloud-sync.js', 'utf8');
 const SUPAUI  = readFileSync('Assets/js/Cloud/supabase-ui.js', 'utf8');

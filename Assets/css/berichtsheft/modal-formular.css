@@ -432,7 +432,7 @@
 /* --- TOAST --- */
 .toast {
     position: fixed;
-    top: 20px;
+    top: calc(20px + var(--ord-t, 0px));
     right: 20px;
     max-width: calc(100vw - 40px);
     z-index: 9999;
@@ -493,8 +493,8 @@
     /* Unsichtbar (opacity 0) lag die Anzeige über dem Schalter „Deko aus“ unten links und schluckte jeden Klick. */
     pointer-events: none;
     position: fixed;
-    bottom: 20px;
-    left: 20px;
+    bottom: calc(20px + var(--ord-b, 0px));
+    left: calc(20px + var(--ord-l, 0px));
     z-index: 100;
     padding: 8px 14px;
     border-radius: var(--radius-sm);

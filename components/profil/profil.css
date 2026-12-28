@@ -1,0 +1,262 @@
+/* ═══ PROFIL-MENUE ═══ */
+/* ── Profil-Menü ────────────────────────────────────────────────
+   Kein Konto-Menü: diese App hat keine Konten. Der Kopf zeigt
+   deshalb, was wirklich existiert — das lokale Profil dieses Geräts.
+   Erscheinungsbild und Sprache sind zwei gleich gebaute
+   Segment-Regler; die Sprache war vorher ein unterstrichener Link
+   ganz unten und sah aus wie eine Fußnote. */
+.profile-popover:focus { outline: none; }
+.profile-popover {
+    --pp-rule:      rgba(255,255,255,0.07);
+    --pp-rule-soft: rgba(255,255,255,0.045);
+    --pp-inset:     rgba(255,255,255,0.03);
+
+    /* PC: neben dem Bild unten im Ruecken. Handy: ueber den Reitern, volle Breite. */
+    position: fixed;
+    bottom: calc(var(--ord-b, 0px) + 10px);
+    left: calc(var(--ord-l, 0px) + 10px);
+    width: min(276px, calc(100vw - 20px));
+    /* Zwei Ebenen statt eines festen Dunkelwerts: --bg-glass hat Alpha,
+       sonst liest man das Dashboard durch das Menü. Damit ist die
+       Fläche deckend — und `backdrop-filter` wäre ab hier eine
+       GPU-Bremse ohne sichtbaren Effekt, deshalb ist er weg. */
+    background: linear-gradient(var(--bg-glass), var(--bg-glass)), var(--bg-deep);
+    border: 1px solid var(--pp-rule);
+    border-radius: 16px;
+    padding: 6px;
+    z-index: 999;
+    box-shadow: 0 -16px 44px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.04);
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.2s;
+}
+[data-theme="light"] .profile-popover {
+    --pp-rule:      rgba(7,16,35,0.10);
+    --pp-rule-soft: rgba(7,16,35,0.06);
+    --pp-inset:     rgba(7,16,35,0.035);
+    box-shadow: 0 -16px 44px rgba(7,16,35,0.14), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.profile-popover.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    visibility: visible;
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media not all and (min-width: 900px) {
+    @media not all and (min-width: 700px) and (hover: hover) and (pointer: fine) {
+        .profile-popover { right: 10px; width: auto; }
+        .profile-popover-item { min-height: 44px; font-size: 0.9rem; }
+        .profile-popover-item-shortcut { display: none; }
+        .pp-seg-btn { min-height: 38px; font-size: 0.8rem; }
+    }
+}
+
+/* ── Kopf ── */
+.profile-popover-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 10px;
+    border-bottom: 1px solid var(--pp-rule-soft);
+    margin-bottom: 5px;
+}
+.profile-popover-avatar {
+    position: relative;
+    width: 34px; height: 34px;
+    border-radius: 11px;
+    /* Nur die Akzentfarbe — das feste Pink (236,72,153) hier war die
+       einzige Stelle im Menü, die nicht mit dem Theme mitgeht. */
+    background: linear-gradient(140deg, rgba(var(--primary-rgb),0.28), rgba(var(--primary-rgb),0.10));
+    border: 1px solid rgba(var(--primary-rgb),0.22);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.74rem; font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+/* Der Netz-Punkt sitzt am Avatar wie in der Fußzeile darunter — vorher
+   stand er als „● Online" unter dem Namen und las sich wie eine
+   Chat-Präsenz, die es hier nicht gibt. */
+.profile-popover-avatar::after {
+    content: '';
+    position: absolute;
+    right: -2px; bottom: -2px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--avatar-dot-color, #22c55e);
+    border: 2px solid var(--bg-deep);
+}
+.profile-popover-user { min-width: 0; flex: 1; }
+.profile-popover-name {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.profile-popover-status {
+    font-size: 0.63rem;
+    color: var(--text-muted);
+    opacity: 0.75;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+}
+
+/* ── Aktionen ── */
+.profile-popover-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+.profile-popover-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 9px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    text-decoration: none;
+}
+.profile-popover-item:hover { background: var(--hover-fill); color: var(--text-main); }
+.profile-popover-item:active { transform: scale(0.985); }
+.profile-popover-item:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(var(--primary-rgb),0.55);
+    color: var(--text-main);
+}
+.profile-popover-item-icon {
+    width: 16px; height: 16px;
+    line-height: 0;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+}
+.profile-popover-item:hover .profile-popover-item-icon { color: var(--primary); }
+.profile-popover-item-label { flex: 1; white-space: nowrap; }
+.pp-upd-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.14);
+    border: 1px solid rgba(var(--primary-rgb), 0.35);
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+.pp-upd-badge[hidden] { display: none; }
+/* Vorher opacity .35 — die Tastenkombination war praktisch unsichtbar
+   und damit als Hinweis wertlos. */
+.profile-popover-item-shortcut {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    opacity: 0.75;
+    font-family: var(--font-mono);
+    background: var(--pp-inset);
+    border: 1px solid var(--pp-rule-soft);
+    padding: 1px 5px;
+    border-radius: 5px;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+}
+.profile-popover-divider {
+    height: 1px;
+    margin: 6px 6px;
+    background: var(--pp-rule-soft);
+}
+
+/* ── Segment-Regler: Erscheinungsbild UND Sprache, gleich gebaut ──
+   Zwei Regler mit derselben Grammatik sind zusammen leichter zu lernen
+   als ein Regler plus ein Link. */
+.pp-field { padding: 3px 3px 5px; }
+.pp-field-label {
+    display: block;
+    padding: 0 6px 5px;
+    font-size: 0.57rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.65;
+}
+.pp-seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 3px;
+    padding: 3px;
+    background: var(--pp-inset);
+    border: 1px solid var(--pp-rule-soft);
+    border-radius: 10px;
+}
+/* Reine Textsegmente: mit Icon blieben von "Dunkel" bei 54 px Segment-
+   breite noch "Du…" uebrig. Ohne Icon sind Erscheinungsbild und Sprache
+   exakt gleich gebaut — zwei Regler mit einer Grammatik. */
+.pp-seg-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 6px 4px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.pp-seg-btn span { overflow: hidden; text-overflow: ellipsis; }
+.pp-seg-btn:hover { background: var(--hover-fill); color: var(--text-main); }
+.pp-seg-btn:focus-visible {
+    outline: none;
+    border-color: rgba(var(--primary-rgb),0.55);
+    color: var(--text-main);
+}
+.pp-seg-btn.is-on {
+    background: rgba(var(--primary-rgb),0.14);
+    border-color: rgba(var(--primary-rgb),0.28);
+    color: var(--primary);
+}
+[data-theme="light"] .pp-seg-btn.is-on {
+    background: rgba(var(--primary-rgb),0.11);
+    border-color: rgba(var(--primary-rgb),0.24);
+}
+/* Die aktive Sprache ist keine Schaltfläche mehr — ein Klick darauf
+   würde die Seite neu laden, auf der man schon steht. */
+.pp-seg-btn[aria-current="true"] { cursor: default; }
+.pp-seg-btn[aria-current="true"]:hover { background: rgba(var(--primary-rgb),0.14); color: var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-popover, .profile-popover-item, .pp-seg-btn, .profile-popover-item-icon { transition: none; }
+    .profile-popover-item:active { transform: none; }
+}
+
+/* Version der App, dahinter die des Service Workers */
+.profile-version { padding: 7px 10px 4px; font: 500 0.68rem var(--font-mono); color: var(--text-muted); }
+/* SW-Version-Badge: zeigt an ob der aktive Service Worker == App-Version */
+.sw-version-badge {
+    font-family: var(--font-mono);
+    font-weight: 600;
+}
+.sw-version-badge:not(:empty) { margin-left: 5px; }
+.sw-version-badge.sw-ok { color: var(--success); }
+.sw-version-badge.sw-pending { color: var(--holiday); }
+.sw-version-badge.sw-unknown { color: var(--text-muted); opacity: 0.7; }

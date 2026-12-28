@@ -75,7 +75,7 @@
     "ich_bin_ausbilder": "I am a trainer"
   },
   "viPass": {
-    "ausbildungspass_ab_999": "Training pass from €9.99"
+    "ausbildungspass_ab_999": "Apprenticeship Pass from €9.99"
   },
   "viHint": {
     "scrollen": "Scroll"
@@ -95,46 +95,6 @@
     "schliessen": "Close",
     "suche_schliessen": "Close search"
   },
-  "sidebar": {
-    "myworklog": "MyWorkLog",
-    "ctrl_k": "Ctrl K",
-    "nfcchip": "NFC tag",
-    "zum_dashboard": "Go to dashboard",
-    "suche_ctrlk": "Search (Ctrl+K)",
-    "suche_k": "Search (⌘K)",
-    "myworklog_logo": "MyWorkLog Logo",
-    "berichtsheft_ihkkonforme_ausbildungsnach": "Report Book — IHK-compliant training records",
-    "darf_der_chef_das_azubirechtechecker": "Is the boss allowed to? — Trainee Rights Checker",
-    "it_professional_hub_technikdeepdives": "IT Professional Hub — technical deep dives",
-    "graphify": "Graphify",
-    "repoanalyse": "Repo Analysis",
-    "analytics": "Analytics",
-    "impressum": "Legal notice",
-    "dsgvo": "DSGVO",
-    "was_ist_myworklog": "What is MyWorkLog?"
-  },
-  "sidebarCloudText": {
-    "cloud": "Cloud"
-  },
-  "sidebarCloudSub": {
-    "laedt": "Loading…"
-  },
-  "navPass": {
-    "ausbildungspass": "Training pass",
-    "ausbildungspass_2": "Training pass"
-  },
-  "navSchool": {
-    "berufsschule": "Vocational school"
-  },
-  "navIhk": {
-    "ihk": "IHK"
-  },
-  "sidebarAvatar": {
-    "sk": "SK"
-  },
-  "sidebarNetLabel": {
-    "myworklog": "© MyWorkLog"
-  },
   "popoverAvatar": {
     "sk": "SK"
   },
@@ -152,6 +112,7 @@
     "apptour_starten": "Start app tour",
     "app_aktualisieren": "Update app",
     "appupdate_erzwingen_und_neu_laden": "Force app update and reload",
+    "serviceworkerversion": "Service worker version",
     "profil_einstellungen": "Profile & settings"
   },
   "ppThemeLabel": {
@@ -171,9 +132,6 @@
   },
   "ppUpdateBadge": {
     "neu": "New"
-  },
-  "userGreeting": {
-    "willkommen": "Welcome"
   },
   "hwTitle": {
     "geisterstunde_im_stundenzettel": "Witching hour on the timesheet."
@@ -236,7 +194,7 @@
     "uebernehmen": "Import"
   },
   "passBanner": {
-    "ausbildungspass_fuers_berichtsheft": "Training pass for your record book",
+    "ausbildungspass_fuers_berichtsheft": "Apprenticeship Pass for your record book",
     "mehrere_wochen_auf_einmal_schreiben": "Write several weeks at once, dictate, run the exam check and get twice as much AI per day. Pay once from €9.99, no subscription.",
     "pass_ansehen": "See the pass",
     "spaeter": "Later"
@@ -1815,43 +1773,6 @@
   "impApplyBtn": {
     "eintraege_uebernehmen": "Import entries"
   },
-  "mobNavDashboard": {
-    "dashboard": "Dashboard",
-    "dashboard_2": "Dashboard"
-  },
-  "mobNavPerformance": {
-    "bilanz": "Summary",
-    "bilanz_2": "Summary"
-  },
-  "mobNavInner": {
-    "bericht": "Report",
-    "berichtsheft": "Report book"
-  },
-  "mobNavHistory": {
-    "verlauf": "History",
-    "verlauf_2": "History"
-  },
-  "mobNavMore": {
-    "mehr": "More",
-    "mehr_2": "More"
-  },
-  "mobMoreSheet": {
-    "alle_seiten": "All pages",
-    "jahresansicht": "Year view",
-    "ziele": "Goals",
-    "berufsschule": "Vocational school",
-    "ihk": "IHK",
-    "monatsansicht": "Month view",
-    "wochenansicht": "Week view",
-    "cloud_upload": "Cloud Upload",
-    "cloud_download": "Cloud Download",
-    "nfcchip": "NFC tag",
-    "einstellungen": "Settings",
-    "suche": "Search",
-    "sidebar": "Sidebar",
-    "ausblenden": "Hide",
-    "schliessen": "Close"
-  },
   "nfcTitle": {
     "nfcchip": "NFC tag"
   },
@@ -1859,7 +1780,7 @@
     "chip_mit_android_einrichten": "Set up your tag on Android",
     "dieser_browser_kann_keine_nfcchips": "This browser can’t write to NFC tags. You’ll need an Android phone with NFC for setup.",
     "schalte_nfc_ein_und_oeffne": "Turn on NFC and open myworklog.de in Chrome.",
-    "waehle_im_menue_nfcchip_tippe": "Select “NFC tag” in the menu, tap “Program chip” and hold the tag against your phone."
+    "waehle_unter_mehr_den_nfcchip": "Open “More”, choose “NFC tag”, tap “Program tag” and hold the tag against your phone."
   },
   "nfcIOSHint": {
     "auf_dem_iphone_kannst_du": "On iPhone, you can read NFC tags with the Shortcuts app."
@@ -1996,26 +1917,6 @@
   "impPasteArea": {
     "zeilen_aus_excel_markieren_kopieren": "Select rows in Excel, copy them (Ctrl+C) and paste here (Ctrl+V)"
   },
-  "sidebarCollapseBtn": {
-    "sidebar_einklappen_ctrlb": "Collapse sidebar (Ctrl+B)"
-  },
-  "sidebarCloudChip": {
-    "klick_daten_in_die_cloud": "Click: upload data to the cloud"
-  },
-  "sidebarCloudMore": {
-    "modus_wechseln_upload_download": "Switch mode: upload ↔ download",
-    "uploaddownload_umschalten": "Toggle upload/download"
-  },
-  "sidebarFooter": {
-    "profil_einstellungen": "Profile & Settings",
-    "serviceworkerversion": "Service worker version"
-  },
-  "sidebarExpandFloat": {
-    "sidebar_ausklappen_ctrlb": "Expand sidebar (Ctrl+B)"
-  },
-  "mainContent": {
-    "hilfe": "Help"
-  },
   "hwClose": {
     "ausblenden": "Hide",
     "ausblenden_2": "Hide"
@@ -2062,14 +1963,8 @@
     "einstellungen": "Settings",
     "einstellungen_2": "Settings"
   },
-  "mobNavHandle": {
-    "navigation_ausblenden": "Hide navigation"
-  },
   "viRail": {
     "kapitel": "Chapters"
-  },
-  "mobileMenuToggle": {
-    "menue_oeffnen": "Open menu"
   },
   "hwLaterne": {
     "fledermaeuse_rauslassen": "Let the bats out"
@@ -2219,9 +2114,6 @@
   "weatherModal": {
     "wetter": "Weather"
   },
-  "mobNavRestoreBtn": {
-    "navigation_anzeigen": "Show navigation"
-  },
   "nfcModal": {
     "schliessen": "Close"
   },
@@ -2250,7 +2142,7 @@
           "applicationSubCategory": "Time tracking",
           "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
           "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-          "softwareVersion": "10.4.6",
+          "softwareVersion": "10.5.0",
           "datePublished": "2025-01-01",
           "dateModified": "2026-12-28",
           "inLanguage": "en",

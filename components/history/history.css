@@ -908,7 +908,8 @@
 
     .hl-toolbar { gap: 8px; padding: 8px 0 6px; }
     .hl-tools { width: 100%; }
-    .hl-search { flex: 1; width: auto; }
+    /* min-width: 0, sonst haelt das Eingabefeld seine Eigenbreite und schiebt die Knoepfe 74 px ueber den Rand (384 px). */
+    .hl-search { flex: 1; width: auto; min-width: 0; }
     .hl-search__kbd { display: none; }
     .hl-thead { display: none; }
 

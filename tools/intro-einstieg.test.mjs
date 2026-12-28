@@ -5,7 +5,7 @@
 // Zeiterfassung. Jetzt ist der Hauptknopf ein ECHTER Link auf /berichtsheft/:
 //  1. Nur ein <a href="/berichtsheft/"> schreibt i18n-build (localizeLinks) auf
 //     /en/berichtsheft/ um. Ein onclick mit location.href bliebe auf Englisch beim
-//     deutschen Heft (genau das tat der mobile „Bericht"-Knopf bis 20.12.2026).
+//     deutschen Heft (genau das tat der mobile „Bericht"-Knopf bis 20.12.2026; heute gilt es fuer den Reiter „Heft“).
 //  2. viZumHeft misst per sendBeacon (die Seite entlaedt sofort) und setzt
 //     pro_intro_seen, damit der Rueckweg aufs Dashboard fuehrt statt ins Intro.
 //  3. Die Zeiterfassung bleibt erreichbar (finishIntro), ebenso der Rundgang.
@@ -125,22 +125,18 @@ klick(R.w, R.doc.querySelector('#viHeroFoot .vi-btn-text'));
 pruefe(aktionen(R.ereignisse).includes('rundgang'), 'Rundgang-Link startet den Rundgang');
 pruefe(R.w.localStorage.getItem('pro_intro_seen') === null, 'Rundgang markiert das Intro NICHT als gesehen');
 
-// Mobiler „Bericht"-Knopf: Ziel folgt der Seitensprache. Den Handler aus dem Markup mit
-// Attrappen fuer window/document/localStorage ausfuehren (jsdom navigiert nicht).
-const mob = S.doc.querySelector('#mobNavInner [data-nav-heft]');
-pruefe(!!mob, 'mobiler Bericht-Knopf traegt data-nav-heft');
-function mobZiel(lang) {
-  const ziel = { location: { href: '' } };
-  const gemerkt = {};
-  new Function('window', 'document', 'localStorage', mob.getAttribute('onclick'))(ziel, { documentElement: { lang } }, { setItem: (k, v) => { gemerkt[k] = v; } });
-  return { href: ziel.location.href, gemerkt };
+// Reiter „Heft“ in der Navigation: ein echter Link, das Ziel folgt der Seitensprache.
+function heftReiter(lang) {
+  const d = new JSDOM('<!DOCTYPE html><html lang="' + lang + '"><body></body></html>', { url: 'http://localhost/', runScripts: 'dangerously' });
+  const s = d.window.document.createElement('script');
+  s.setAttribute('data-app', ''); s.textContent = lies('Assets/js/ordner.js');
+  d.window.document.body.prepend(s);
+  const el = d.window.document.querySelector('.ord-reiter[data-reiter="heft"]'), r = el && el.tagName + ' ' + el.getAttribute('href');
+  d.window.close();
+  return r;
 }
-if (mob) {
-  const de = mobZiel('de'), en = mobZiel('en');
-  pruefe(de.href === '/berichtsheft/', 'mobiler Bericht-Knopf DE -> /berichtsheft/ (ist ' + de.href + ')');
-  pruefe(en.href === '/en/berichtsheft/', 'mobiler Bericht-Knopf EN -> /en/berichtsheft/ (ist ' + en.href + ')');
-  pruefe(de.gemerkt.sidebar_keep_closed === 'true', 'mobiler Bericht-Knopf behaelt sidebar_keep_closed');
-}
+pruefe(heftReiter('de') === 'A /berichtsheft/', 'Reiter Heft DE -> /berichtsheft/ (ist ' + heftReiter('de') + ')');
+pruefe(heftReiter('en') === 'A /en/berichtsheft/', 'Reiter Heft EN -> /en/berichtsheft/ (ist ' + heftReiter('en') + ')');
 
 // ── Englische Ausgabe (nur wenn gebaut: npm run i18n:build) ──────────────────
 const EN = path.join(ROOT, 'pages/en/index.html');

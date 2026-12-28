@@ -36,15 +36,17 @@
     .wn-welt.is-da { opacity: 1; }
     .wn-welt[hidden], html:not(.mwl-weihnachten-deko) .wn-welt { display: none; }
     .wn-welt canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .wn-kante { position: fixed; left: 0; bottom: 0; width: 100%; z-index: 140; pointer-events: none; display: block; opacity: 0; transition: opacity 900ms ease; }
+    .wn-kante { position: fixed; left: 0; bottom: var(--ord-b, 0px); width: 100%; z-index: 100; pointer-events: none; display: block; opacity: 0; transition: opacity 900ms ease; }
     .wn-kante.is-da { opacity: 1; }
+    .wn-kante.is-nav { z-index: 101; }
+    html.is-keyboard-open .wn-kante.is-nav { display: none; }
     .wn-kante[hidden], html:not(.mwl-weihnachten-deko) .wn-kante { display: none; }
     /* Kein Schleier mehr ueber der Szene (gab es fuer die helle gemalte Winternacht bis 22.11.2026): der
        Schnee ist fein, Ueberschriften bleiben lesbar. */
 
     .wn-seite-aus {
         position: fixed;
-        left: 14px; bottom: 14px;
+        left: calc(14px + var(--ord-l, 0px)); bottom: calc(14px + var(--ord-b, 0px));
         z-index: 150;
         padding: 7px 12px;
         border-radius: 8px;

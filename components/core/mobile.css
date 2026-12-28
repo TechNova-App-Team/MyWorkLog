@@ -1,0 +1,211 @@
+        /* --- MOBILE RESPONSIVENESS --- */
+        /* ============ RESPONSIVE DESIGN - MOBILE FIRST ============ */
+        
+        /* ===== TABLET (768px - 1024px) ===== */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .modal-box {
+                width: 90vw !important;
+                max-width: 600px !important;
+                max-height: 90vh !important;
+            }
+
+        }
+
+        /* ===== MOBILE (< 768px) ===== */
+        @media (max-width: 767px) {
+            /* ===== LAYOUT ===== */
+            body {
+                font-size: 14px;
+            }
+            
+            /* ===== TYPOGRAPHY ===== */
+            
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.25rem; }
+            h3 { font-size: 1.1rem; }
+            h4 { font-size: 0.95rem; }
+            
+            small { font-size: 0.75rem; }
+            
+            /* ===== DASHBOARD GRID ===== */
+            .kpi-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+                margin-bottom: 1rem;
+            }
+
+            /* ===== SCHOOL / BERUFSSCHULE RESPONSIVE ===== */
+
+            #schoolGradesInputGrid {
+                grid-template-columns: 1fr !important;
+            }
+
+            #schoolGradesInputGrid > div {
+                grid-column: 1 / -1 !important;
+            }
+
+            #schoolGradesInputGrid button {
+                width: 100% !important;
+            }
+
+            #schoolGradesList {
+                grid-template-columns: 1fr !important;
+            }
+
+            .glass-input,
+            .glass-select {
+                width: 100%;
+                font-size: 16px !important;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr !important;
+                gap: 0.75rem !important;
+            }
+
+            /* ===== INPUT WRAPPER (FORM) =====
+               Die Ein-Spalten-Regel ist entfallen: .input-wrapper ist seit
+               dem Zusammenlegen von Formular und Timer kein Grid mehr,
+               grid-template-columns lief hier ins Leere. */
+
+            .glass-input,
+            .glass-select {
+                width: 100%;
+                padding: 14px 12px;
+                font-size: 16px;
+                border-radius: 10px;
+                min-height: 48px;
+            }
+            
+            .input-wrapper input[type="date"],
+            .input-wrapper input[type="time"],
+            .input-wrapper input[type="number"],
+            .input-wrapper input[type="text"],
+            .input-wrapper select {
+                font-size: 16px !important;
+            }
+            
+            .timer-box {
+                grid-column: 1;
+            }
+            
+            /* ===== MODALS ===== */
+            .modal {
+                padding: 1rem;
+            }
+            
+            .modal-box {
+                width: 100vw !important;
+                max-width: calc(100vw - 2rem) !important;
+                height: auto;
+                max-height: 90vh !important;
+                border-radius: 16px 16px 0 0;
+                overflow-y: auto !important;
+            }
+            
+            .modal-box {
+                animation: slideUp 0.3s ease !important;
+            }
+            
+            @keyframes slideUp {
+                from { transform: translateY(100%); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+            
+            @media (max-width: 480px) {
+                .modal {
+                    padding: 0.5rem;
+                    align-items: flex-end;
+                }
+                
+                .modal-box {
+                    max-width: calc(100vw - 1rem) !important;
+                    border-radius: 16px 16px 0 0;
+                    padding: 20px !important;
+                }
+                
+                #privacyModal .modal-box {
+                    padding: 16px !important;
+                }
+                
+                #privacyModal h2 {
+                    font-size: 1.3rem !important;
+                }
+                
+                #privacyModal ul {
+                    font-size: 0.85rem !important;
+                }
+            }
+            
+            /* Einstellungen: eigene Handy-Ansicht in components/settings/settings.css. */
+
+            /* ===== BUTTONS ===== */
+            .btn {
+                padding: 12px 16px;
+                min-height: 44px;
+                font-size: 0.9rem;
+                border-radius: 10px;
+                touch-action: manipulation;
+            }
+            
+            .btn-icon-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            /* ===== SCROLLABLE CONTAINERS ===== */
+            .modal-box::-webkit-scrollbar {
+                width: 6px;
+            }
+            
+            /* ===== PREVENT ZOOM ON INPUT ===== */
+            input[type="text"],
+            input[type="date"],
+            input[type="time"],
+            input[type="number"],
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+            
+        }   /* Ende @media (max-width: 767px). Bis v8.1.8 stand diese Klammer 150 Zeilen zu frueh (nach slideUp) — alles dazwischen (.btn, .card, Eingabefelder 16px) galt auch am Desktop. */
+        
+        /* ===== LANDSCAPE MOBILE (< 768px & landscape) ===== */
+        @media (max-height: 600px) and (min-width: 600px) {
+            .modal-box {
+                max-height: 95vh;
+            }
+        }
+        
+        /* ===== SMALL PHONES (< 360px) ===== */
+        @media (max-width: 359px) {
+            .kpi-grid {
+                gap: 0.5rem;
+            }
+
+            .btn {
+                padding: 10px 12px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Hintergrund-Orbs am Handy ohne Filter und ohne Dauerbewegung. Drei
+           fixe Flaechen mit blur(80px), die 22–30 s lang ewig wandern, liegen
+           lagen hinter der alten Glas-Leiste unten (backdrop-filter) — der Blur dort musste
+           dann JEDES Bild neu rechnen, und bei jedem Ansichtswechsel rastert das
+           Handy alles darueber neu. Das war das Flimmern beim Start und Wechseln
+           (gemeldet 11.10.2026). Die Orbs sind radiale Verlaeufe, der Filter
+           machte sie nur weicher; als stehendes Licht sehen sie fast gleich aus.
+           Gleiches Prinzip wie die Wetteransicht (v8.2.4, CLAUDE.md). */
+        @media (max-width: 1023px) {
+            .ambient-orb,
+            [data-theme="light"] .ambient-orb {
+                filter: none;
+                will-change: auto;
+                animation: orbFadeIn 0.6s ease forwards;
+            }
+        }

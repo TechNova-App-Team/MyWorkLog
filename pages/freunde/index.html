@@ -44,7 +44,7 @@
     <meta property="og:image" content="https://myworklog.de/Grafiken/og-image.png">
     <meta name="theme-color" content="#111116">
     <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-caveat-08a29b60.css?v=3ecc5de099">
-    <link rel="stylesheet" href="/Assets/css/freunde.css?v=4047309d2b">
+    <link rel="stylesheet" href="/Assets/css/freunde.css?v=1133c44fe8">
     <!-- laedt die Supabase-Bibliothek nur, wenn eine Sitzung im Speicher liegt -->
     <script src="/config/supabase-config.js"></script>
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
@@ -54,10 +54,13 @@
     <script defer src="/Assets/js/qrcode.min.js?v=c541ef0632"></script>
     <script defer src="/Assets/js/mwl-pass.js?v=09ab15d8f9"></script>
     <script defer src="/Assets/js/freunde.js?v=60124d4466"></script>
+    <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
 </head>
 <body class="fr">
+<script>/* Wer eingeladen wurde, kennt die App noch nicht: ohne Navigation */ if (/[?&]c=/.test(location.search)) document.documentElement.setAttribute('data-ohne-ordner', '');</script>
+<script src="/Assets/js/ordner.js?v=5693421306"></script>
 
-<header class="fr-top">
+<header class="fr-top ord-ersetzt">
     <a class="fr-marke" href="/" translate="no">
         <svg viewBox="2 2 60 60" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32"/><circle cx="16.1" cy="16.1" r="6.6"/></svg>
         <span>MyWorkLog</span>

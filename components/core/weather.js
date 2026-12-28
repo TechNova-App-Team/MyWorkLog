@@ -139,7 +139,6 @@
                 weatherData = vorhersage || parsed.data;
                 weatherLastFetch = parsed.timestamp;
                 updateWeatherUI();
-                updateGreetingWeather();
             }
             if (age < WEATHER_CACHE_DURATION) return;
         }
@@ -160,7 +159,6 @@
                 weatherLastFetch = Date.now();
                 _weatherRetryNr = 0;
                 updateWeatherUI();
-                updateGreetingWeather();
             } else {
                 _weatherRetry();
             }
@@ -194,7 +192,6 @@
                     }));
                     weatherLastFetch = Date.now();
                     updateWeatherUI();
-                    updateGreetingWeather();
                     console.log('✅ Wetter aktualisiert');
                 }
             }
@@ -240,7 +237,6 @@
                     }));
                     weatherLastFetch = Date.now();
                     updateWeatherUI();
-                    updateGreetingWeather();
                     startWeatherAutoRefresh(); // Auto-Refresh für GPS-Standort
                     showCustomMessage('✅ Wetter aktiviert', `Standort: ${cityName}`, 'success');
                 }
@@ -271,7 +267,6 @@
                                 localStorage.setItem('myworklog_weather', JSON.stringify({ data: weatherData, timestamp: Date.now() }));
                                 weatherLastFetch = Date.now();
                                 updateWeatherUI();
-                                updateGreetingWeather();
                                 startWeatherAutoRefresh(); // Auto-Refresh für GPS-Fallback
                                 showCustomMessage('✅ Wetter aktiviert', `Standort: ${cityName}`, 'success');
                             }
@@ -652,7 +647,6 @@
                         localStorage.setItem('myworklog_weather', JSON.stringify({ data: weatherData, timestamp: Date.now() }));
                         weatherLastFetch = Date.now();
                         updateWeatherUI();
-                        updateGreetingWeather();
                     }
                 }
                 setTimeout(() => btnRefresh.classList.remove('is-spinning'), 600);
@@ -734,7 +728,6 @@
                 localStorage.setItem('myworklog_weather', JSON.stringify({ data: weatherData, timestamp: Date.now() }));
                 weatherLastFetch = Date.now();
                 updateWeatherUI();
-                updateGreetingWeather();
                 startWeatherAutoRefresh();
             }
         } catch (e) {
@@ -977,51 +970,6 @@
     }
     function updateWeatherUINoLocation()  { renderWeatherWidget(); }
     function weatherShowCityInput()       { openWeatherModal(); /* widget empty-state has the input */ }
-
-    function updateGreetingWeather() {
-        const greetEl = document.getElementById('userGreeting');
-        if (!greetEl) return;
-
-        const greetHour = new Date().getHours();
-        let greetText;
-        if (greetHour < 6) { greetText = 'Gute Nacht'; }
-        else if (greetHour < 10) { greetText = 'Guten Morgen'; }
-        else if (greetHour < 13) { greetText = 'Guten Vormittag'; }
-        else if (greetHour < 17) { greetText = 'Guten Nachmittag'; }
-        else if (greetHour < 21) { greetText = 'Guten Abend'; }
-        else { greetText = 'Gute Nacht'; }
-
-        // Ohne eingetragenen Namen kein "…, User" (mwlAnzeigeName, app-startup.js)
-        const greetName = (typeof mwlAnzeigeName === 'function') ? mwlAnzeigeName() : (data.settings.name || '');
-
-        let weatherIcon = '🌡️';
-        let weatherTemp = '';
-        
-        if (weatherData && weatherData.current) {
-            const isNight = greetHour < 6 || greetHour >= 21;
-            const weather = getWeatherIcon(weatherData.current.weather_code, isNight);
-            weatherIcon = weather.icon;
-            weatherTemp = Math.round(weatherData.current.temperature_2m) + '°';
-        } else {
-            // Fallback to time-based emoji if no weather data
-            if (greetHour < 6) { weatherIcon = '🌙'; }
-            else if (greetHour < 10) { weatherIcon = '☀️'; }
-            else if (greetHour < 13) { weatherIcon = '🌤️'; }
-            else if (greetHour < 17) { weatherIcon = '⛅'; }
-            else if (greetHour < 21) { weatherIcon = '🌅'; }
-            else { weatherIcon = '🌙'; }
-        }
-
-        greetEl.innerHTML = `
-            <span class="greeting-enhanced">
-                <span class="weather-trigger" onclick="openWeatherModal()" title="Wetter anzeigen">
-                    <span class="weather-icon">${mwlIconFromEmoji(weatherIcon, 26)}</span>
-                    ${weatherTemp ? `<span class="weather-temp">${weatherTemp}</span>` : ''}
-                </span>
-                ${greetText}${greetName ? ', ' + esc(greetName) : ''}
-            </span>
-        `;
-    }
 
     function openWeatherModal() {
         const modal = document.getElementById('weatherModal');

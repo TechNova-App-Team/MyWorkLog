@@ -140,6 +140,9 @@ const definiert = new Set([...alleCss.matchAll(/^\s*(--[\w-]+)\s*:/gm)].map((m) 
 // Die ersten drei setzt der Theme-Sync am Seitenende zur Laufzeit auf documentElement,
 // die letzten zwei bh-gestaltung-ui.js (Zoom neben dem Blatt, Farbe je Farbknopf).
 const zurLaufzeit = new Set(['--primary', '--primary-rgb', '--primary-dim', '--g-zoom', '--f']);
+// Die Navigation bringt ihre Masse selbst mit; einmal nachsehen, dass sie dort wirklich stehen.
+const ordnerCss = readFileSync(new URL('Assets/css/ordner.css', WURZEL), 'utf8');
+if (HTML.includes('/Assets/css/ordner.css')) for (const m of ordnerCss.matchAll(/(--ord-[ltb]):/g)) zurLaufzeit.add(m[1]);
 const undefiniert = [...benutzt].filter((t) => !definiert.has(t) && !zurLaufzeit.has(t));
 ok(undefiniert.length === 0,
     `alle ${benutzt.size} benutzten Tokens sind definiert`,

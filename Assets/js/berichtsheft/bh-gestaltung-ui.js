@@ -496,15 +496,17 @@
         if (!orte || chatOffen()) return;
         const ziel = orte.map(s => document.querySelector(s)).find(t => t && t.getClientRects().length);
         if (!ziel) return;
+        const oben = window.mwlOrdner ? mwlOrdner.rand().oben : 0;
         const r = ziel.getBoundingClientRect(), hoehe = breit() ? window.innerHeight : window.innerHeight - blatt.offsetHeight;
-        if (r.top >= 0 && (r.bottom <= hoehe || r.top < hoehe * 0.35)) return;
-        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 20), behavior: ruhig() ? 'auto' : 'smooth' });
+        if (r.top >= oben && (r.bottom <= hoehe || r.top < hoehe * 0.35)) return;
+        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 20 - oben), behavior: ruhig() ? 'auto' : 'smooth' });
     }
 
     function platz(an) {
         const h = document.documentElement, wrap = document.querySelector('.page-wrap');
         const vor = wrap.getBoundingClientRect(), anteil = window.scrollY / Math.max(1, vor.height);
-        h.style.setProperty('--g-zoom', ((h.clientWidth - BLATT_BREITE) / h.clientWidth).toFixed(4));
+        const breite = h.clientWidth - (window.mwlOrdner ? mwlOrdner.rand().links : 0);
+        h.style.setProperty('--g-zoom', ((breite - BLATT_BREITE) / breite).toFixed(4));
         h.classList.toggle('g-offen', an);
         if (!an) h.style.removeProperty('--g-zoom');
         if (!breit()) return;

@@ -52,9 +52,10 @@ ok(!!tage && dsText.includes(`ersten ${tage} Tagen nach dem Anlegen`), 'DSGVO: A
 // Seit 28.12.2026 im Berichtsheft statt in der Seitenleiste der App: dort hat ihn niemand gefunden
 const schein = ab(lies('pages/berichtsheft/index.html'), 'class="hf-schein"', '</a>');
 ok(schein.includes('href="/freunde/"') && !schein.includes('data-bs-kauf') && !schein.includes('hidden'), 'Berichtsheft: Schein mit Link, immer sichtbar, kein Kauf-Link');
-const leiste = lies('components/sidebar/sidebar.html');
-ok(leiste.includes('id="nav-') && !leiste.includes('/freunde/'), 'Seitenleiste: kein doppelter Eintrag');
-ok(lies('components/core/navbar-sidebar.js').includes("{ id: 'freunde',"), 'Schnellsuche kennt den Eintrag');
+const ordner = lies('Assets/js/ordner.js');
+ok(ordner.includes("url: '/berichtsheft/'") && !ordner.includes("url: '/freunde/'"), 'Navigation: kein doppelter Eintrag');
+ok(ordner.includes("'/freunde/': 'heft'"), 'Navigation: die Seite liegt unter dem Reiter „Heft“');
+ok(lies('components/core/schnellsuche.js').includes("{ id: 'freunde',"), 'Schnellsuche kennt den Eintrag');
 const siegel = ab(lies('Assets/js/berichtsheft/bh-siegel.js'), 'bs-frei', '</p>');
 ok(siegel.includes('/freunde/') && siegel.includes('/en/freunde/') && !siegel.includes('data-bs-kauf'), 'Sperr-Blatt: Link in beiden Sprachen, kein Kauf-Link');
 ok(preise.includes('href="/freunde/"') && preise.includes('7 Tage'), 'Preisseite: Frage mit Link');

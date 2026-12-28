@@ -16,7 +16,7 @@
         content="Berichtsheft mit KI schreiben, kostenlos: Der Generator macht aus Stichpunkten deinen Wochen- oder Tagesbericht, als PDF auf dem IHK-Vordruck. Ohne Anmeldung.">
     <meta name="keywords"
         content="Berichtsheft Generator, IHK-konformes Berichtsheft, digitales Berichtsheft, Berichtsheft erstellen, Berichtsheft App, lokale KI Berichtsheft, Ausbildungsnachweis, IHK Berichtsheft, Auszubildende Berichtsheft, online Berichtsheft, Fachinformatiker Berichtsheft, Berichtsheft offline">
-    <script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
+    <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
     <script defer src="/Assets/js/mwl-codec.js?v=2ddb0a0bc0"></script>
     <script defer src="/Assets/js/mwl-sign.js?v=64ca22415c"></script>
     <link
@@ -70,9 +70,9 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/wochenbuch.css?v=ff52ca9ed8">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/doppelseite.css?v=63119e8fad">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/berichte.css?v=b725204ad0">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/modal-formular.css?v=00e149db2d">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/modal-formular.css?v=da031497cf">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/bh-text.css?v=4cb0f2fe3b">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-panel.css?v=84d77d4f6b">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-panel.css?v=7ebd765f57">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-vorschau.css?v=2a5e12ce18">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/foto-import.css?v=6d593ff0f0">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/pdf-dialog.css?v=6ad94d92df">
@@ -85,7 +85,7 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/b2b.css?v=babe088c09">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ihk-import.css?v=c026ac1991">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/siegel.css?v=a161f7a2e3">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/druck-responsive.css?v=c63225cd7b">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/druck-responsive.css?v=2bb9e1df37">
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/pass-aktion.css?v=d9dfa33bd8">
     <script defer src="/Assets/js/pass-aktion.js?v=6d53ed66b9"></script>
@@ -96,16 +96,18 @@
     <!-- "Gestalten": was der Nutzer selbst umstellt. Das Skript laeuft hier im Kopf, damit seine Wahl
          vor dem ersten Bild gilt; ohne Wahl aendern beide Dateien nichts. -->
     <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung.css?v=245bc69ad2">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung-blatt.css?v=306990e932">
-    <script src="/Assets/js/berichtsheft/bh-gestaltung.js?v=2880981130"></script>
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung-blatt.css?v=d8e99f03bc">
+    <script src="/Assets/js/berichtsheft/bh-gestaltung.js?v=5cb23d4bb7"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
-    <script defer src="/Assets/js/kontakt.js?v=7e9cfbcbce"></script>
-    <script src="/components/weihnachten/weihnachten-seite.js?v=6564dd4071"></script>
-    <script src="/components/silvester/silvester-seite.js?v=e9baa53ff7"></script>
+    <script defer src="/Assets/js/kontakt.js?v=343c12b12a"></script>
+    <script src="/components/weihnachten/weihnachten-seite.js?v=bb7823f54f"></script>
+    <script src="/components/silvester/silvester-seite.js?v=246ebbfb72"></script>
+    <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
 </head>
 
 <body>
+<script src="/Assets/js/ordner.js?v=5693421306"></script>
     <!-- ===== SVG ICON SPRITE ===== -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
         <symbol id="i-camera" viewBox="0 0 24 24">
@@ -519,7 +521,7 @@
                         <use href="#i-moon" />
                     </svg>
                 </button>
-                <a href="/" class="btn-back">
+                <a href="/" class="btn-back ord-ersetzt">
                     <svg class="icon">
                         <use href="#i-back" />
                     </svg>
@@ -2345,7 +2347,7 @@ An der Teambesprechung teilgenommen" required></textarea>
     <script src="/Assets/js/berichtsheft/bh-basis.js?v=4176885c0b"></script>
     <!-- Formatierter Berichtstext (BHText): Vordrucke, PDF, Editor und Chat nutzen ihn erst zur Laufzeit -->
     <script src="/Assets/js/berichtsheft/bh-text.js?v=9708ed3a93"></script>
-    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=f858c56c73"></script>
+    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=06ad9cba65"></script>
     <script src="/Assets/js/berichtsheft/bh-doppelseite.js?v=0e32ded6be"></script>
     <script src="/Assets/js/berichtsheft/bh-wochenbuch.js?v=946194a004"></script>
     <script src="/Assets/js/berichtsheft/bh-freigabe.js?v=c1a0862ad4"></script>
@@ -2361,7 +2363,7 @@ An der Teambesprechung teilgenommen" required></textarea>
     <script src="/Assets/js/berichtsheft/bh-pdf-modal.js?v=f81c0338f4"></script>
     <script src="/Assets/js/berichtsheft/bh-pdf-export.js?v=c79aa6c189"></script>
     <script src="/Assets/js/berichtsheft/bh-zeiterfassung.js?v=af08d9ec40"></script>
-    <script src="/Assets/js/berichtsheft/bh-ui-helfer.js?v=eb01c2a18c"></script>
+    <script src="/Assets/js/berichtsheft/bh-ui-helfer.js?v=5a0c8b5c64"></script>
     <script src="/Assets/js/berichtsheft/bh-tagesmodus.js?v=edaea9db3b"></script>
     <script src="/Assets/js/berichtsheft/bh-editor.js?v=8a8a74799d"></script>
     <script src="/Assets/js/berichtsheft/bh-ihk-import.js?v=51f7619266"></script>
@@ -2388,7 +2390,7 @@ An der Teambesprechung teilgenommen" required></textarea>
     <script src="/Assets/js/berichtsheft/ais-licht.js?v=35df867224"></script>
     <script src="/Assets/js/berichtsheft/ais-verlauf.js?v=a318977cd4"></script>
     <script src="/Assets/js/berichtsheft/bh-status.js?v=1dd43f6bf4"></script>
-    <script src="/Assets/js/berichtsheft/bh-gestaltung-ui.js?v=a3b17314a6"></script>
+    <script src="/Assets/js/berichtsheft/bh-gestaltung-ui.js?v=999bb6d5de"></script>
     <script defer src="/Assets/js/berichtsheft/bh-app.js?v=20660504e4"></script>
     <script>
         // Secret access: 5x rapid click on title → Schatten-Berichtsheft

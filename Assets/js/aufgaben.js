@@ -1671,9 +1671,6 @@
 
 
     /* ─── Theme ────────────────────────────────────────────────────── */
-    function initTheme() {
-        document.documentElement.setAttribute('data-theme', localStorage.getItem(SK.theme) || 'dark');
-    }
     function flipTheme() {
         var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
@@ -1688,7 +1685,6 @@
     ['tkLists', 'tkList', 'tkTitle', 'tkFList', 'tkFSubs', 'tkTarget', 'tkTargetLabel', 'tkAddHints'].forEach(function (id) {
         $(id).setAttribute('translate', 'no');
     });
-    initTheme();
     load();
     if (ui.view && ui.view !== 'list') view = ui.view;
     if (ui.view === 'list' && listById(ui.list)) { view = 'list'; viewList = ui.list; }

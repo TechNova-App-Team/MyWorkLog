@@ -1,74 +1,18 @@
 /* ============================================================
-   LAYOUT OVERRIDE — Sidebar + Main Gap + Scroll Fix
-   Loaded LAST → !important overrides everything
+   GRUNDGERUEST DER APP
+   Laedt spaet, die !important schlagen aeltere Regeln in core.css.
    ============================================================ */
 
-/* ── SIDEBAR: compact, scrollable ── */
-.sidebar {
-    width: 220px !important;
-    height: 100vh !important;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-    z-index: 200 !important;
-    background: #030305 !important;
-}
-[data-theme="light"] .sidebar {
-    background: #f8f9fb !important;
-}
-
-/* ── SIDEBAR SCROLL WRAPPER: must shrink ── */
-.sidebar-scroll-wrapper {
-    flex: 1 1 0% !important;
-    min-height: 0 !important;
-    overflow: hidden !important;
-    display: flex !important;
-    flex-direction: column !important;
-}
-
-/* ── SIDEBAR SCROLL: the actual scrollable area ── */
-.sidebar-scroll {
-    flex: 1 1 0% !important;
-    min-height: 0 !important;
-    overflow-y: scroll !important;
-    overflow-x: hidden !important;
-    overscroll-behavior: contain !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-}
-
-/* Webkit scrollbar — hidden */
-.sidebar-scroll::-webkit-scrollbar {
-    width: 0 !important;
-    display: none !important;
-}
-
-/* Kill any other sidebar scrollbar overrides */
-.sidebar::-webkit-scrollbar {
-    width: 0 !important;
-    display: none !important;
-}
-
-/* ── MAIN CONTENT: tight against sidebar ── */
+/* Der Inhalt ist das Blatt zwischen Kopf, Ruecken und Reitern. Es scrollt selbst, deshalb stimmen
+   position: sticky und scrollIntoView in allen Ansichten ohne Zuschlag. --ord-*: Assets/css/ordner.css */
 .main {
-    margin-left: 220px !important;
-    width: calc(100% - 220px) !important;
-    padding: 0.5rem 1rem !important;
-    height: 100vh !important;
+    margin: var(--ord-t, 0px) 0 0 var(--ord-l, 0px) !important;
+    width: calc(100% - var(--ord-l, 0px)) !important;
+    height: calc(100vh - var(--ord-t, 0px) - var(--ord-b, 0px)) !important;
+    height: calc(100dvh - var(--ord-t, 0px) - var(--ord-b, 0px)) !important;
+    padding: 1.25rem 1.5rem !important;
     overflow-y: auto !important;
-}
-.main.full-width {
-    margin-left: 0 !important;
-    width: 100% !important;
-}
-
-/* ── HEADER: less vertical waste, reserved height prevents late-content CLS ── */
-.header {
-    margin-bottom: 0.75rem !important;
-    min-height: 80px !important;
+    transition: none !important;
 }
 
 /* ── BODY: no overflow, flex layout ── */
@@ -78,73 +22,8 @@ body {
     display: flex !important;
 }
 
-/* ── MOBILE (<768px): sidebar off-screen, main full ── */
 @media (max-width: 767px) {
-    .sidebar {
-        width: 260px !important;
-        transform: translateX(-100%) !important;
-    }
-    .sidebar.active {
-        transform: translateX(0) !important;
-        background: #030305 !important;
-        z-index: 200 !important;
-        box-shadow: 4px 0 30px rgba(0,0,0,0.7) !important;
-    }
-    .main {
-        margin-left: 0 !important;
-        width: 100% !important;
-        padding: 0.5rem !important;
-        padding-bottom: 75px !important;
-    }
-}
-
-/* ── TABLET (768-1023px) ── */
-@media (min-width: 768px) and (max-width: 1023px) {
-    .sidebar {
-        width: 220px !important;
-    }
-    .main {
-        margin-left: 220px !important;
-        width: calc(100% - 220px) !important;
-        padding: 0.5rem 1rem !important;
-    }
-}
-
-/* ── CLS FIX: pre-apply sidebar-collapsed state before JS runs ── */
-@media (min-width: 1024px) {
-    html[data-sb-pre-col] .sidebar {
-        width: 64px !important;
-        min-width: 64px;
-        overflow: visible;
-    }
-    html[data-sb-pre-col] .main {
-        margin-left: 64px !important;
-        width: calc(100% - 64px) !important;
-    }
-}
-
-/* ── CLS FIX: remove main transition — prevents animated margin shifts registering as CLS ── */
-.main {
-    transition: none !important;
-}
-
-/* ── CLS FIX: pre-apply full-width for <1024px — matches what init-app.js does on DOMContentLoaded ── */
-html[data-pre-fw] .sidebar {
-    display: none !important;
-}
-html[data-pre-fw] .main {
-    margin-left: 0 !important;
-    width: 100% !important;
-}
-
-/* ── CLS FIX: date-badge reserved dimensions to prevent layout shift ── */
-.date-badge {
-    min-width: 190px;
-    min-height: 38px;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    .main { padding: 0.75rem 0.75rem 1.5rem !important; }
 }
 
 /* ── A11Y FIX: Skip-link — pure-CSS visibility on focus (no JS needed, Lighthouse-friendly) ── */
@@ -192,3 +71,10 @@ html[data-pre-fw] .main {
     display: none;
     position: fixed;
 }
+
+/* ── Import-Fenster und Tagesblatt bekommen ihre Gestaltung erst nachgeladen
+       (media="print"-Links). Bis dahin standen sie roh auf der Seite und drueckten
+       das Dashboard zusammen, in der App beim Zurueckgehen von einer eigenen Seite
+       zu sehen (28.12.2026). :where wiegt nichts, ihre eigenen Regeln gewinnen. ── */
+:where(#importWizard) { display: none; }
+:where(#entryDetailSheet) { position: fixed; visibility: hidden; }

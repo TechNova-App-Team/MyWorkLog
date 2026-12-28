@@ -1,7 +1,7 @@
 // ═══ KONTAKT MODULE ═══
 // Ein Dialog "Schreib dem Entwickler", der auf der Seite aufgeht, auf der man
 // gerade haengt — statt Umweg ueber /support/. Anlass (12.11.2026): Kontakt war
-// nur ueber Footer und Sidebar erreichbar, und das Formular auf /support/ fragte
+// nur ueber Footer und Navigation erreichbar, und das Formular auf /support/ fragte
 // keine Antwortadresse ab — eine Beschwerde kam an, beantworten ging nicht.
 //
 // Einbinden: <script defer src="/Assets/js/kontakt.js"> und an jeden Ausloeser

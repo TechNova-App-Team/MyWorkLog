@@ -11,7 +11,7 @@
 /* Maintenance-Gate: prueft /config/maintenance.json, leitet bei active:true auf /maintenance/ um. */
 (function(){if(/^\/maintenance/.test(location.pathname))return;document.documentElement.style.visibility='hidden';var r=false;function re(){if(!r){r=true;document.documentElement.style.visibility='';}}fetch('/config/maintenance.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():null;}).then(function(c){if(c && c.active===true){location.replace('/maintenance/');}else{re();}}).catch(re);setTimeout(re,1200);})();
 </script>
-  <meta name="theme-color" content="#131428">
+  <meta name="theme-color" content="#121218">
   <meta name="description" content="Impressum von MyWorkLog: Anbieter, Anschrift und Kontakt nach § 5 DDG, Kontaktstelle nach dem Digital Services Act, Haftung und Urheberrecht.">
   <title>Impressum · MyWorkLog</title>
   <link rel="canonical" href="https://myworklog.de/Impressum/">
@@ -21,16 +21,18 @@
 
   <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-6f1d4439.css?v=1cbe970af1">
 
-  <link rel="stylesheet" href="/Assets/css/impressum.css?v=28089ea9ff">
+  <link rel="stylesheet" href="/Assets/css/impressum.css?v=a03c623160">
   <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
   <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
-  <script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
+  <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
   <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
   <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
+  <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
 </head>
 <body>
+<script src="/Assets/js/ordner.js?v=5693421306"></script>
 
-<header class="im-top">
+<header class="im-top ord-ersetzt">
   <a class="im-marke" href="/" translate="no">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     <span>MyWorkLog</span>

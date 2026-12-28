@@ -21,7 +21,7 @@
     --tk-knopf: color-mix(in srgb, var(--primary) 68%, black);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    min-height: 100dvh;
+    min-height: calc(100dvh - var(--ord-t, 0px) - var(--ord-b, 0px));
 }
 .tk [hidden] { display: none; }
 .tk :is(button,input,select):focus-visible { outline: 2px solid var(--tk-tinte); outline-offset: 2px; }
@@ -104,8 +104,8 @@
 
 .tk-detail {
     position: sticky;
-    top: 0;
-    height: 100dvh;
+    top: var(--ord-t, 0px);
+    height: calc(100dvh - var(--ord-t, 0px) - var(--ord-b, 0px));
     width: 0;
     overflow: hidden;
     background: var(--bg-panel);
@@ -921,7 +921,7 @@ input[type="date"].tk-in, input[type="time"].tk-in { color-scheme: dark; }
 .tk-ov {
     position: fixed;
     inset: 0;
-    z-index: 60;
+    z-index: 150;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -947,8 +947,8 @@ input[type="date"].tk-in, input[type="time"].tk-in { color-scheme: dark; }
 .tk-toast {
     position: fixed;
     left: 50%;
-    bottom: 22px;
-    z-index: 70;
+    bottom: calc(22px + var(--ord-b, 0px));
+    z-index: 151;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -978,10 +978,11 @@ input[type="date"].tk-in, input[type="time"].tk-in { color-scheme: dark; }
 @starting-style { .tk-toast { opacity: 0; transform: translate(-50%, 10px); } }
 
 /* ─── Scrim, Schublade, Sheet ──────────────────────────────────────── */
+/* Alles ab 148: ueber der Navigation (ordner.css, bis 102). */
 .tk-scrim {
     position: fixed;
     inset: 0;
-    z-index: 40;
+    z-index: 148;
     background: rgba(0, 0, 0, 0.45);
 }
 .tk-scrim[hidden] { display: none; }
@@ -1046,7 +1047,7 @@ input[type="date"].tk-in, input[type="time"].tk-in { color-scheme: dark; }
         right: 0;
         height: 100dvh;
         width: min(380px, 92vw);
-        z-index: 50;
+        z-index: 149;
         overflow-y: auto;
         transform: translateX(100%);
         transition: transform 240ms var(--ease-drawer);
@@ -1090,7 +1091,7 @@ input[type="date"].tk-in, input[type="time"].tk-in { color-scheme: dark; }
         transform: translateX(-50%);
     }
     .tk-icons { grid-template-columns: repeat(6, 1fr); }
-    .tk-toast { bottom: 16px; }
+    .tk-toast { bottom: calc(16px + var(--ord-b, 0px)); }
 }
 
 /* ─── Bewegungsarm ─────────────────────────────────────────────────── */

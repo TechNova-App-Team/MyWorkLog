@@ -703,11 +703,12 @@
     }
     /* … und das Verdeckte ganz aus dem Zeichnen nehmen — verzoegert um die
        Einblendzeit, damit es nicht vor dem Fenster wegblitzt. Das Fenster haengt
-       direkt am <body>, diese vier sind seine Geschwister. */
+       direkt am <body>; #ordner selbst hat keinen Kasten (display: contents), deshalb seine Teile. */
     /* Animation statt `transition: visibility 0s 0.35s`: die Verzoegerung per
        transition griff beim Wechsel ueber :has() nicht (gemessen: nach 100 ms
        schon hidden — kurzes Schwarz hinter dem einblendenden Fenster). */
-    body:has(> #weatherModal.active) > :is(#sidebar, #ambientOrbs, #mainContent, #mobileBottomNav) {
+    body:has(> #weatherModal.active) > :is(#ambientOrbs, #mainContent),
+    body:has(> #weatherModal.active) :is(.ord-ruecken, .ord-kante, .ord-streifen) {
         animation: wlVerdeckt 0s linear 0.35s forwards;
     }
 

@@ -34,14 +34,6 @@
 .dn-drawer { --dn-line: rgba(255, 255, 255, 0.075); --dn-line-2: rgba(255, 255, 255, 0.13); --dn-panel-2: rgba(255, 255, 255, 0.035); --dn-soft: rgba(var(--primary-rgb), 0.13); --dn-acc-line: rgba(var(--primary-rgb), 0.5); --dn-out: cubic-bezier(.23, 1, .32, 1); --dn-drawer: cubic-bezier(.32, .72, 0, 1); }
 [data-theme="light"] .dn-drawer { --dn-line: rgba(7, 16, 35, 0.08); --dn-line-2: rgba(7, 16, 35, 0.15); --dn-panel-2: rgba(7, 16, 35, 0.035); --dn-soft: rgba(var(--primary-rgb), 0.1); }
 
-/* Die globale Kopfzeile traegt Begruessung und Datum. Auf dem Dashboard steht
-   beides im eigenen Kopf, doppelt waere es nur laut.
-   Bewusst andersherum formuliert ("sichtbar nur, wenn eine ANDERE Ansicht offen
-   ist"): der Browser malt die Kopfzeile schon, waehrend er #view-dashboard noch
-   gar nicht gelesen hat — mit `:has(#view-dashboard.active) → none` stand sie am
-   Handy beim Start ~1 s lang da und verschwand dann (gemessen 11.10.2026, CPU x4). */
-.main:not(:has(> .view-section.active:not(#view-dashboard))) > .header { display: none; }
-
 /* Das statische Markup ist nur ein Geruest (Begruessung "schön, dass du da bist",
    leere Karten, zweispaltig). Am Handy stand es bis zum ersten dnRender() sichtbar
    da und sprang dann in vier Stufen um — Kopf, Einrichtungskarte, Raster, Werte.
@@ -76,10 +68,6 @@
    nach unten. Der Pass weicht jedem anderen und rückt nach, sobald der weg ist. Per CSS, weil
    KI-, Tester- und Umfrage-Banner je ein eigenes Skript zu eigenen Zeitpunkten schalten. */
 .dn-notes:has(> .umf-banner:not(#passBanner):not([style*="none"])) > #passBanner { display: none !important; }
-/* Bis 1023 px liegt das Menü-Symbol oben links (20 + 40 px) und verdeckte das Symbol jedes Hinweises. */
-@media (max-width: 1023px) {
-    .dn-notes:has(> .umf-banner:not([style*="none"])) { padding-top: 52px; }
-}
 
 /* ── Kopfleiste ── */
 /* Sitzt im Kopf LINKS neben den zwei Anzeigen. Unterkante auf der gemeinsamen
@@ -587,7 +575,7 @@ button.dn-card:focus-visible { outline: 2px solid var(--dn-acc-line); outline-of
 
 /* ── Schublade (Eintrag) ──
    Haengt zur Laufzeit am <body> VOR den Dialogen: in .main (Stapelkontext,
-   z-index 1) laege sie hinter der Seitenleiste. Gleiche Stufe wie .modal (200),
+   z-index 1) laege sie hinter der Navigation. Gleiche Stufe wie .modal (200),
    die Dialoge stehen im DOM danach und liegen damit darueber. */
 .dn-drawer { position: fixed; inset: 0; z-index: 200; }
 .dn-drawer[hidden] { display: none; }
@@ -619,7 +607,6 @@ button.dn-card:focus-visible { outline: 2px solid var(--dn-acc-line); outline-of
 .dn-drawer .timer-btn { flex: 1; justify-content: center; }
 .dn-drawer .timer-box__help { display: none; }
 body.dn-locked { overflow: hidden; }
-body.dn-locked .mobile-bottom-nav, body.dn-locked .mob-nav-handle { transform: translateY(140%); transition: transform .3s var(--dn-out); }
 
 /* Theme-Wechsel aus dem Kopf: Farben gleiten statt zu springen (nur fuer den Moment). */
 .dn-theme-anim, .dn-theme-anim * { transition: background-color .35s ease, border-color .35s ease, color .35s ease, fill .35s ease, stroke .35s ease !important; }
@@ -712,10 +699,7 @@ body.dn-locked .mobile-bottom-nav, body.dn-locked .mob-nav-handle { transform: t
     .dn-status .dn-btn { flex: 1 1 0; justify-content: center; }
     .dn-goal { gap: 12px; padding: 10px 12px; }
 }
-/* Schmales Handy: die Leiste steht rechts neben dem schwebenden #mobileMenuToggle
-   (fixed 12..52 px) und reserviert keinen Platz. Gemessen 18.10.2026 bei 384 px
-   (S25 des Nutzers): Leiste 362 px, frei neben dem Knopf ~314 — sie lag 48 px unter
-   ihm und verdeckte die Serien-Flamme, mit echtem Wetter ("12°") noch ~25 px.
+/* Schmales Handy: gemessen 18.10.2026 bei 384 px (S25 des Nutzers) war die Leiste 362 px breit.
    Knoepfe 32 statt 36, kein Abstand, Chips enger, Wetter-Einstieg ohne Standort
    nur als Symbol (Beschriftung steht in title/aria-label). */
 @container dn (max-width: 440px) {

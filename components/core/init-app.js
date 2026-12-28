@@ -2,9 +2,6 @@
 
     // --- INIT ---
     document.addEventListener('DOMContentLoaded', () => {
-        // Release the CLS pre-apply lock on #mainContent — CSS classes are now in their final state
-        try { var _clsMP = document.getElementById('cls-main-pos'); if (_clsMP) _clsMP.remove(); } catch(e) {}
-
         // Offline beim Start ist KEIN Grund umzuleiten — die App ist per Service-Worker
         // gecacht und voll offline nutzbar. Der Netzwerk-Status-Indikator zeigt Offline an.
         const _loadedData = loadPersistedData();
@@ -65,27 +62,6 @@
              delete data.settings.ihk.exam;
         }
 
-        if (window.innerWidth < 1024) {
-             isSidebarOpen = false;
-             document.getElementById('sidebar').classList.add('hidden');
-             document.getElementById('mainContent').classList.add('full-width');
-        }
-        // Remove pre-apply attr — CSS class now takes over
-        document.documentElement.removeAttribute('data-pre-fw');
-
-        // Respect explicit request to keep sidebar closed when navigating from other pages
-        try {
-            const keepClosed = localStorage.getItem('sidebar_keep_closed');
-            if (keepClosed === 'true') {
-                isSidebarOpen = false;
-                const sb = document.getElementById('sidebar');
-                const main = document.getElementById('mainContent');
-                if (sb) sb.classList.add('hidden');
-                if (main) main.classList.add('full-width');
-                localStorage.removeItem('sidebar_keep_closed');
-            }
-        } catch (e) { /* ignore storage errors */ }
-
         applyTheme(data.settings.theme);
         if (!data.settings.themeMode) data.settings.themeMode = 'dark';
         setThemeMode(data.settings.themeMode);
@@ -96,12 +72,6 @@
         updateUI();
         // Datensicherungs-Hinweis: ausgeblendet, wenn der User ihn weggeklickt hat
         try { if (typeof applyDataNoticeVisibility === 'function') applyDataNoticeVisibility(); } catch(e) {}
-        // Re-enable sidebar collapse transition after initial layout settles
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-            const m = document.getElementById('mainContent');
-            if (m) m.style.transition = 'margin-left 0.3s ease-in-out';
-        }));
-
         // Jahreswechsel-Prüfung: Resturlaub automatisch übertragen
         try { checkAndPerformYearRollover(); } catch(e) { console.warn('yearRollover error', e); }
 
@@ -130,11 +100,6 @@
         window.addEventListener('storage', (e) => { if (e.key === 'tg_timer_log') timerAusAnderemFenster(); });
         renderTimerLogBar(); 
 
-        function _updateDate() {
-            document.getElementById('currentDate').textContent = new Date().toLocaleDateString(mwlLocale(), {weekday:'long', day:'2-digit', month:'long'});
-        }
-        _updateDate();
-        setInterval(_updateDate, 1000);
         document.getElementById('inpDate').value = new Date().toLocaleDateString('sv');   // valueAsDate nimmt UTC: nach Mitternacht stand hier gestern
 
         renderLists(); 
@@ -163,8 +128,7 @@
         }
 
         // Run post-load initializations that previously ran at parse time
-        try { renderSidebarNav(); } catch(e) { console.warn('renderSidebarNav failed', e); }
-        try { updateSidebarAvatar(); } catch(e) { console.warn('updateSidebarAvatar failed', e); }
+        if (window.mwlOrdner) mwlOrdner.stand();
         if (typeof hideLoadingSpinner === 'function') hideLoadingSpinner();
 
         // Warn user if accessing via localhost/127.0.0.1 on mobile devices (helps avoid mobile PWA 404 issue)
@@ -174,6 +138,9 @@
         try { if (typeof checkNFCUrlParam === 'function') checkNFCUrlParam(); } catch(e) { console.warn('NFC init failed', e); }
 
         try { if (typeof appShortcutPruefen === 'function') appShortcutPruefen(); } catch(e) { console.warn('App-Shortcut failed', e); }
+
+        // /#ordner=<id>: von einer eigenen Seite aus angetippte Ansicht oder Einstellung oeffnen
+        if (window.mwlOrdner) mwlOrdner.ankommen();
 
         // Auto-Recovery-Status an den User melden (loadPersistedData hat evtl. eingegriffen)
         try {
@@ -201,11 +168,6 @@
             setTimeout(() => {
                 modal.style.display = 'none';
             }, 300);
-        }
-        // Sidebar-Bug-Fix: Stelle sicher, dass die Sidebar nach Modal-Schließen sichtbar ist
-        const sidebar = document.getElementById('sidebar');
-        if (sidebar && sidebar.classList.contains('hidden')) {
-            sidebar.classList.remove('hidden');
         }
         localStorage.setItem('privacy_acknowledged', 'true');
     }

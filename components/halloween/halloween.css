@@ -302,14 +302,6 @@ html.mwl-halloween[data-theme="light"] .hw-fm { filter: none; }
     .hw-lead.is-neu { animation: none; }
 }
 
-/* Unter 1024 px schwebt #mobileMenuToggle oben links ueber der Laterne
-   (gemessen 384 px: Knopf 16..56, Karte ab 8) — wie .setup-card in
-   dashboard.css Platz lassen; die Einrichtungskarte darunter braucht ihn dann nicht. */
-@media (max-width: 1023px) {
-    html.mwl-halloween-karte .hw-card { margin-top: 56px; }
-    html.mwl-halloween-karte .hw-card ~ .setup-card { margin-top: 0; }
-}
-
 /* ═══════════════════════════════════════════════════════════════════════
    GEISTERHAUS — die ganze App (seit v9.4.10)
    ═══════════════════════════════════════════════════════════════════════ */
@@ -390,8 +382,8 @@ html.mwl-halloween:not([data-theme="light"]) body {
     background-image:
         radial-gradient(circle 11px at calc(100% - 144px) 90px, rgba(150, 130, 100, 0.22) 90%, transparent 100%),
         radial-gradient(circle 7px at calc(100% - 120px) 110px, rgba(150, 130, 100, 0.18) 90%, transparent 100%),
-        radial-gradient(circle 38px at calc(100% - 132px) 98px, var(--hw-mond) 70%, rgba(var(--hw-mond-rgb), 0.85) 96%, transparent 100%),
-        radial-gradient(circle 190px at calc(100% - 132px) 98px, rgba(var(--hw-mond-rgb), 0.10), transparent 70%),
+        radial-gradient(circle 38px at calc(100% - 132px) calc(98px + var(--ord-t, 0px)), var(--hw-mond) 70%, rgba(var(--hw-mond-rgb), 0.85) 96%, transparent 100%),
+        radial-gradient(circle 190px at calc(100% - 132px) calc(98px + var(--ord-t, 0px)), rgba(var(--hw-mond-rgb), 0.10), transparent 70%),
         radial-gradient(ellipse 60vmax 50vmax at 8% 0%, rgba(var(--primary-rgb), var(--ambient-a1)), transparent 70%),
         radial-gradient(ellipse 45vmax 40vmax at 100% 45%, rgba(var(--ambient-warm), var(--ambient-a2)), transparent 70%),
         radial-gradient(ellipse 45vmax 35vmax at 45% 105%, rgba(var(--ambient-cool), var(--ambient-a3)), transparent 70%);
@@ -432,14 +424,14 @@ html.mwl-halloween:not([data-theme="light"]) body {
 /* Spinnennetz oben rechts; eine Spinne seilt sich ab und klettert wieder hoch */
 .hw-netz {
     position: absolute;
-    top: 0; right: 0;
+    top: var(--ord-t, 0px); right: 0;
     width: 150px; height: 150px;
     color: var(--hw-netz);
 }
 .hw-netz svg { width: 100%; height: 100%; display: block; }
 .hw-abseil {
     position: absolute;
-    top: 0; right: 46px;
+    top: var(--ord-t, 0px); right: 46px;
     width: 16px; height: 210px;
     color: var(--hw-spinne);
     transform-origin: 50% 0;

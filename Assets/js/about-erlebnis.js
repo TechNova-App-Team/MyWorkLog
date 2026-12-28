@@ -39,7 +39,7 @@
         var laptop = bu.querySelector('img[data-rolle="laptop"]');
         var bilder = {
             laptop: laptop && laptop.getAttribute('src'),
-            handy: (film ? film.getAttribute('data-frames') : '/Grafiken/about/film-1/') + 'f01.webp',
+            handy: (film ? film.getAttribute('data-frames') : '/Grafiken/about/film-2/') + 'f01.webp',
             blaetter: Array.prototype.map.call(bu.querySelectorAll('img[data-rolle="blatt"]'), function (i) { return i.getAttribute('data-src'); })
         };
         import(href).then(function (m) { return m.start(bu, { q: Q, bilder: bilder }); })

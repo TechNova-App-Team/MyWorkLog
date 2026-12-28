@@ -162,9 +162,8 @@ function toggleTheme() {
 }
 
 function restoreTheme() {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === 'light') {
-        document.documentElement.setAttribute('data-theme', 'light');
+    // Den Modus selbst setzt bh-gestaltung.js schon im <head>.
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
         document.getElementById('themeToggle').innerHTML = '<svg class="icon"><use href="#i-sun"/></svg>';
     }
 }

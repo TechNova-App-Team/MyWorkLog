@@ -31,7 +31,7 @@
 // existiert.
 
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -39,6 +39,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const URL_APP = 'http://localhost:5001/';
 const OUT = join(ROOT, 'Grafiken', 'about');
+const ZEIT = join(HERE, 'about-screenshots.zeit.js');   // stellt die Uhr der Seite, auch fuer wechseln- und intro-aufnahmen
 const SEED = join(HERE, 'about-screenshots.seed.json');
 
 // ── Beispieldaten ────────────────────────────────────────────────────────
@@ -47,8 +48,14 @@ const hours = [0, 8.75, 8.75, 8.75, 8.75, 4.5, 0];
 // Fester Zufall, damit zwei Laeufe dasselbe Bild ergeben.
 const rnd = (() => { let s = 42; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; })();
 
+// Aufgenommen wird, als waere der letzte gewoehnliche Freitag, 14:20 Uhr: die Woche ist voll und die Begruessung
+// passt. Am 28.12.2026 (Montag, 23 Uhr) standen sonst „Gute Nacht“ und „0,0 / 39,5 h“ auf der Vorstellungsseite.
+// Ab 15 Uhr kommen stuendlich Hinweise (hinweise-start.js), die laegen im Bild.
+// Dezember bis Neujahr, Halloween und der 12.09. fallen aus, da traegt die App Schmuck und Rabatthinweise.
+const besonders = (d) => { const m = d.getMonth() + 1, t = d.getDate(); return m === 12 || (m === 1 && t < 7) || (m === 10 && t > 29) || (m === 11 && t < 4) || (m === 9 && (t === 12 || t === 13)); };
 const heute = new Date(); heute.setHours(0, 0, 0, 0);
-const ende = new Date(heute); while (ende.getDay() !== 5) ende.setDate(ende.getDate() - 1);   // letzter Freitag
+while (heute.getDay() !== 5 || besonders(heute)) heute.setDate(heute.getDate() - 1);
+const ende = new Date(heute);
 const start = new Date(ende); start.setDate(start.getDate() - 7 * 18 + 4);                        // 18 Wochen davor, ein Montag
 const urlaubStart = new Date(ende); urlaubStart.setDate(urlaubStart.getDate() - 7 * 5 - 4);        // eine Woche, fuenf Wochen zurueck
 const urlaub = new Set([0, 1, 2, 3, 4].map((i) => { const d = new Date(urlaubStart); d.setDate(d.getDate() + i); return iso(d); }));
@@ -165,6 +172,9 @@ const seed = {
     ['mwl_silvester_ruhe_' + (heute.getMonth() === 0 ? heute.getFullYear() : heute.getFullYear() + 1)]: '1',
     ['mwl_halloween_ruhe_' + heute.getFullYear()]: '1',
 };
+writeFileSync(ZEIT, `(() => { const D = Date, ab = ${new Date(heute).setHours(14, 20, 0, 0)} - D.now();
+class F extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + ab); } static now() { return D.now() + ab; } }
+globalThis.Date = F; })();`);
 writeFileSync(SEED, JSON.stringify(seed));
 console.log(`Seed: ${entries.length} Eintraege (${iso(start)} – ${iso(ende)}), Saldo ${entries.reduce((a, x) => a + x.diff, 0).toFixed(2)} h, ${reports.length} Berichtsheft-Wochen`);
 if (process.argv.includes('--nur-seed')) process.exit(0);
@@ -172,14 +182,14 @@ if (process.argv.includes('--nur-seed')) process.exit(0);
 // ── Aufnahmen ────────────────────────────────────────────────────────────
 mkdirSync(OUT, { recursive: true });
 // .wn-seite-aus/.sv-seite-aus: der Deko-Schalter bleibt auch bei Deko aus stehen ("Deko an").
-const CLEAN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();document.querySelectorAll('.toast,.smart-notification,.wn-seite-aus,.sv-seite-aus').forEach(e=>e.remove());";
+const CLEAN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();document.querySelectorAll('.toast,.smart-notification,.wn-seite-aus,.sv-seite-aus,#passBanner,.pass-aktion,.bh-frist').forEach(e=>e.remove());";   // Rabatt und Fristen sind im Bild laengst abgelaufen, wenn es jemand sieht
 const shots = [
     ['dashboard.webp', ['--w', '1440', '--h', '900'], `(function(){${CLEAN}return 'ok'})()`],
     ['recovery.webp', ['--w', '1440', '--h', '900'], `(function(){${CLEAN}openRecoveryModal();return new Promise(r=>setTimeout(()=>r('modal='+document.getElementById('recoveryModal').classList.contains('active')),600))})()`],
     ['handy.webp', ['--w', '390', '--h', '844'], `(function(){${CLEAN}return 'ok'})()`],
     // Berichtsheft: seit dem Heft-Design (v8.1.12) ist der Seitenanfang selbst die
     // Buehne mit dem Heft — kein Wegscrollen und kein b2bCard-Entfernen mehr noetig.
-    ['berichtsheft.webp', ['--w', '1440', '--h', '900'], `(function(){return new Promise(r=>setTimeout(function(){window.scrollTo(0,0);r('ok')},600))})()`, 'http://localhost:5001/berichtsheft/'],
+    ['berichtsheft.webp', ['--w', '1440', '--h', '900'], `(function(){${CLEAN}return new Promise(r=>setTimeout(function(){window.scrollTo(0,0);r('ok')},600))})()`, 'http://localhost:5001/berichtsheft/'],
     // Ein Fall statt der Uebersicht: zeigt Antwort, Paragraphen und Tipp — das,
     // was der Checker liefert. Ueberstunden passt zur Zeiterfassung daneben.
     ['rechte-checker.webp', ['--w', '1440', '--h', '900'], `(function(){${CLEAN}window.scrollTo(0,0);return 'ok'})()`, 'http://localhost:5001/rechte-checker/ueberstunden/'],
@@ -188,10 +198,10 @@ const nur = process.argv.flatMap((a, i, l) => (a === '--nur' ? [l[i + 1]] : []))
 const unbekannt = nur.filter((n) => !shots.some((s) => s[0] === n));
 if (unbekannt.length) { console.error('Unbekannt: ' + unbekannt.join(', ') + ' — es gibt ' + shots.map((s) => s[0]).join(', ')); process.exit(1); }
 let fehler = 0;
-for (const [datei, masse, js, url] of shots.filter((s) => !nur.length || nur.includes(s[0]))) {
-    const r = spawnSync(process.execPath, [join(HERE, 'screenshot.mjs'), url || URL_APP, join(OUT, datei), ...masse, '--dpr', '2', '--quality', '88', '--seed', SEED, '--wait', '3500', '--js', js], { cwd: ROOT, encoding: 'utf8' });
-    process.stdout.write(r.stdout); process.stderr.write(r.stderr);
-    if (r.status !== 0) fehler++;
-}
+// Alle gleichzeitig: jede Aufnahme hat ihren eigenen Browser und wartet fast nur.
+await Promise.all(shots.filter((s) => !nur.length || nur.includes(s[0])).map(([datei, masse, js, url]) => new Promise((fertig) => {
+    const p = spawn(process.execPath, [join(HERE, 'screenshot.mjs'), url || URL_APP, join(OUT, datei), ...masse, '--dpr', '2', '--quality', '88', '--seed', SEED, '--pre', ZEIT, '--wait', '3500', '--js', js], { cwd: ROOT, stdio: 'inherit' });
+    p.on('close', (code) => { if (code !== 0) fehler++; fertig(); });
+})));
 console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : 'Aufnahmen unter Grafiken/about/ — danach bumpen, damit die ?v= wechseln.');
 process.exit(fehler ? 1 : 0);

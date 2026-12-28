@@ -16,7 +16,8 @@
         cur: null, want: null, tipCur: null, tipWant: null, raf: 0, last: 0,
         targetEls: [], markEls: [], phase: 'idle' };
 
-    function _isMobile() { return window.innerWidth < 1024; }
+    // Dieselbe Grenze wie die Navigation: Reiter unten heisst Sprechblase als Blatt darueber.
+    function _isMobile() { return window.mwlOrdner ? !mwlOrdner.links() : window.innerWidth < 900; }
     function _tourEN() { return document.documentElement.lang === 'en'; }
     function _tourT(de, en) { return _tourEN() ? en : de; }
     function _tourReduced() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
@@ -120,23 +121,17 @@
           de: ['Exportieren', 'Deine Einträge als CSV (für Excel) oder JSON. Daneben liegt der Papierkorb mit gelöschten Einträgen.'],
           en: ['Export', 'Your entries as CSV (for Excel) or JSON. Next to it is the trash with deleted entries.'] },
 
-        { icon: 'menu', tab: 'dashboard', target: '#sidebar', mobileTarget: '#mobileMenuToggle',
-          de: ['Das Menü', 'Hier erreichst du alle Bereiche, die Einstellungen, Import, Export, Backup und Werkzeuge wie das Berichtsheft.'],
-          en: ['The menu', 'This takes you to every area, the settings, import, export, backup and tools such as the report book.'],
-          mobileText: ['Das Menü', 'Oben links öffnest du das Menü: alle Bereiche, Einstellungen, Import, Export, Backup und das Berichtsheft.',
-                       'The menu', 'The top left opens the menu: every area, settings, import, export, backup and the report book.'],
-          marks: [['#sidebarNavList', 'Alle Bereiche', 'All areas']] },
+        { icon: 'menu', tab: 'dashboard', target: '.ord-ruecken',
+          de: ['Die Reiter', 'Links wechselst du zwischen Berichtsheft, Zeiten, Planen und Schule. Was dazugehört, steht oben. Darunter liegen Meldungen, Cloud und dein Profil.'],
+          en: ['The tabs', 'On the left you switch between report book, hours, planning and school. What belongs to each is at the top. Below are alerts, cloud and your profile.'],
+          mobileText: ['Die Reiter', 'Unten wechselst du zwischen Berichtsheft, Zeiten, Planen und Schule. Was dazugehört, steht oben.',
+                       'The tabs', 'At the bottom you switch between report book, hours, planning and school. What belongs to each is at the top.'],
+          marks: [['#ordMehr', 'Einstellungen, Import, Backup', 'Settings, import, backup']] },
 
         { icon: 'partyPopper', tab: 'dashboard', target: null,
-          de: ['Du bist startklar', 'Fang mit „Eintrag schreiben“ auf dem Dashboard an. Die Tour findest du jederzeit wieder im Menü.'],
-          en: ['You are all set', 'Start with “Write entry” on the dashboard. You can restart the tour from the menu at any time.'] }
+          de: ['Du bist startklar', 'Fang mit „Eintrag schreiben“ auf dem Dashboard an. Die Tour findest du jederzeit wieder unter „Mehr“.'],
+          en: ['You are all set', 'Start with “Write entry” on the dashboard. You can restart the tour under “More” at any time.'] }
     ];
-
-    const TOUR_AREA = {
-        dashboard: ['Dashboard', 'Dashboard'], performance: ['Bilanz', 'Summary'],
-        yearview: ['Jahresübersicht', 'Year overview'], ihk: ['IHK', 'Chamber'],
-        goals: ['Ziele', 'Goals'], history: ['Verlauf', 'History']
-    };
 
     function _stepTitle(s) {
         if (_isMobile() && s.mobileText) return _tourEN() ? s.mobileText[2] : s.mobileText[0];
@@ -170,27 +165,15 @@
         return (Array.isArray(t) ? t : [t]).map(_q).filter(_visible);
     }
 
-    // Menuepunkt, ueber den man in den Bereich kommt. Am Handy liegen Jahr und Ziele
-    // im Mehr-Blatt; ihre mobNav-Ids sind unsichtbare Platzhalter.
+    // Der Reiter oder Eintrag, ueber den man in den Bereich kommt (Assets/js/ordner.js)
     function _navFor(tab) {
-        if (_isMobile()) {
-            const b = document.getElementById('mobNav-' + tab);
-            if (_visible(b)) return b;
-            const more = document.getElementById('mobNav-more');
-            return _visible(more) ? more : null;
-        }
-        const sb = document.getElementById('sidebar');
-        if (!sb || sb.classList.contains('hidden')) return null;
-        const el = _q('#sidebar .nav-item[data-nav-id="' + tab + '"]');
+        const el = window.mwlOrdner ? mwlOrdner.weg(tab) : null;
         return _visible(el) ? el : null;
     }
 
     function _areaName(tab) {
-        const nav = _q('#sidebar .nav-item[data-nav-id="' + tab + '"] .nav-label');
-        const t = nav && nav.textContent.trim();
-        if (t) return t;
-        const a = TOUR_AREA[tab];
-        return a ? (_tourEN() ? a[1] : a[0]) : '';
+        const z = window.mwlOrdner && mwlOrdner.ZIELE[tab];
+        return z ? z.name : '';
     }
 
     function _unionRect(els) {
@@ -286,9 +269,8 @@
         const vw = window.innerWidth, vh = window.innerHeight;
         if (_isMobile()) {
             tip.classList.add('is-sheet');
-            const nav = document.getElementById('mobNav-more');
-            const bar = nav ? nav.parentElement : null;
-            const navTop = (bar && _visible(bar)) ? bar.getBoundingClientRect().top : vh;
+            const bar = window.mwlOrdner ? mwlOrdner.ruecken() : null;
+            const navTop = _visible(bar) ? bar.getBoundingClientRect().top : vh;
             tip.style.transform = 'translate(0px,' + Math.round(navTop - tip.offsetHeight - 10) + 'px)';
             return;
         }
@@ -426,11 +408,6 @@
         let step = steps[onboardingStep];
         const isMob = _isMobile();
 
-        if (step.target === '#sidebar' && isMob) {
-            const sb = document.getElementById('sidebar');
-            if (sb) sb.classList.remove('active');
-        }
-
         // 1) Bereichswechsel sichtbar machen: Spot auf den Menuepunkt, antippen, wechseln.
         const needSwitch = step.tab && _activeTab() !== step.tab;
         const nav = needSwitch ? _navFor(step.tab) : null;
@@ -451,8 +428,7 @@
             if (nr !== _tourRenderNr) return;
         }
         if (needSwitch) {
-            if (isMob && typeof mobNavSwitch === 'function') mobNavSwitch(step.tab);
-            else if (typeof switchTab === 'function') switchTab(step.tab);
+            if (typeof switchTab === 'function') switchTab(step.tab);
         }
 
         // 2) Ziel abwarten; fehlt es bei einem optionalen Schritt, in Laufrichtung weiter.
@@ -481,8 +457,6 @@
         onboardingStep = 0;
         _tourDir = 1;
         onboardingActive = true;
-        const sidebar = document.querySelector('.sidebar');
-        if (sidebar && _isMobile()) sidebar.classList.remove('active');
         document.addEventListener('keydown', tourKeyHandler);
         document.addEventListener('touchstart', tourTouchStartHandler, { passive: true });
         document.addEventListener('touchend', tourTouchEndHandler);
@@ -561,10 +535,6 @@
         if (L) {
             L.classList.remove('is-on');
             setTimeout(() => L.remove(), _tourReduced() ? 0 : 220);
-        }
-        if (window.innerWidth < 1024) {
-            const sb = document.querySelector('.sidebar');
-            if (sb) sb.classList.remove('active');
         }
         if (typeof switchTab === 'function' && _activeTab() !== 'dashboard') switchTab('dashboard');
         if (finished) {

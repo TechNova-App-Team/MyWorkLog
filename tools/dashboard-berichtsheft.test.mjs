@@ -4,10 +4,12 @@ import { JSDOM } from 'jsdom';
 import { funktion } from './berichtsheft-laden.mjs';
 
 const lies = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').split('\r\n').join('\n');
-const dom = new JSDOM(['components/dashboard/dashboard.html', 'components/sidebar/sidebar.html', 'index.template.html'].map(lies).join(''), {
+const dom = new JSDOM(['components/dashboard/dashboard.html', 'index.template.html'].map(lies).join(''), {
     url: 'https://test.invalid/', runScripts: 'outside-only', pretendToBeVisual: true
 });
 const w = dom.window, doc = w.document, speicher = w.localStorage;
+let ordnerHeft = 0;   // die Kaestchen am Reiter „Heft“ zeichnet Assets/js/ordner.js, das Dashboard stoesst es nur an
+w.mwlOrdner = { heft() { ordnerHeft++; }, werte() {} };
 const $ = s => doc.querySelector(s);
 let anzahl = 0;
 function gleich(ist, soll, grund) { assert.deepEqual(ist, soll, grund); anzahl++; }
@@ -95,16 +97,13 @@ function zeige(liste, zustand) {
     gleich(link.dataset.zustand, zustand);
     return $('#dnHeftStand').textContent;
 }
-const zahlen = () => Array.from(doc.querySelectorAll('.dn-heftzahl'), z => z.textContent);
 w.data.entries = Array.from({length:5}, (_,i) => ({date:'2026-12-' + (14+i),id:stichtag+i}));
 gleich(zeige([], 'neu'), 'Erster Wochenbericht');
 zeige([null], 'unbekannt');
 zeige([{dateFrom:'2026-12-14'}], 'unbekannt');
 zeige([jetzt], 'fertig');
-gleich(zahlen(), []);
 gleich(link.pathname, '/berichtsheft/');
 zeige([alt], 'leer');
-gleich(zahlen(), ['2','2']);
 const tag = {...jetzt,status:'incomplete', mode:'daily',dailyActivities:{monday:'a',tuesday:'b',wednesday:'c',thursday:' ',saturday:'x'}};
 gleich(zeige([tag], 'entwurf'), '3 von 5 Tagen dieser Woche geschrieben');
 tag.dailyActivities.friday = 'd';
@@ -118,8 +117,6 @@ zeige([{week:51,status:'signed'}], 'fertig');
 const zurueck = {...alt,approval:{state:'rejected',note:'Geheim'}};
 gleich(zeige([zurueck,tag], 'rueckgabe'), 'KW 48 zur Überarbeitung zurückgegeben, dazu 2 weitere Wochen nicht angelegt');
 gleich(zeige([zurueck,{...zurueck,dateFrom:'2026-12-07'}], 'rueckgabe'), 'KW 50 zur Überarbeitung zurückgegeben, dazu 1 weitere Woche nicht angelegt');
-gleich(zahlen(), ['1','1']);
-gleich($('#dnHeftMobil').title, '1 Woche nicht angelegt');
 zeige([alt,tag], 'entwurf');
 gleich(zeige([alt,jetzt], 'luecke'), '2 Wochen nicht angelegt, die älteste ist KW 49');
 doc.documentElement.lang = 'en';
@@ -128,7 +125,6 @@ gleich(link.pathname, '/en/berichtsheft/');
 layout.hidden = ['heft'];
 api.dnApplyLayout();
 gleich(karte.hidden, true);
-gleich(zahlen(), ['2','2']);
 layout.hidden = [];
 api.dnApplyLayout();
 gleich(karte.hidden, false);
@@ -156,13 +152,13 @@ gleich(karte.querySelectorAll('.dn-menu__it').length, 3);
 speicher.berichtsheft_reports = '{';
 w.dispatchEvent(new w.StorageEvent('storage', {key:'berichtsheft_reports'}));
 gleich(link.dataset.zustand, 'unbekannt');
-gleich(zahlen(), []);
 speicher.berichtsheft_reports = JSON.stringify([alt]);
 w.dispatchEvent(new w.Event('pageshow'));
-gleich(zahlen(), ['2','2']);
+gleich(link.dataset.zustand, 'leer');
 speicher.berichtsheft_reports = '[]';
 doc.dispatchEvent(new w.Event('visibilitychange'));
-gleich(zahlen(), []);
+gleich(link.dataset.zustand, 'neu');
+gleich(ordnerHeft > 10, true, 'Reiter wird mitgezogen');
 gleich([netz,schreiben,saves], [0,0,0]);
 w.fetch();
 speicher.setItem('probe','1');

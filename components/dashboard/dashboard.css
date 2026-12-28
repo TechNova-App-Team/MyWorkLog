@@ -267,13 +267,6 @@
             .setup-steps { grid-template-columns: 1fr; }
             .setup-card { padding: 1rem 1.1rem; }
         }
-        /* Unter 1024 px schwebt #mobileMenuToggle oben links (Handy fixed 12/16,
-           Tablet absolut 20/20, je 40 px) und reserviert keinen Platz. Die Karte
-           steht als erstes Element im Dashboard — ihr Titel lag genau unter dem
-           Knopf (gemessen im Emulator, 384 px: Knopf 16..56, Karte ab 8). */
-        @media (max-width: 1023px) {
-            .setup-card { margin-top: 56px; }
-        }
         .setup-step {
             display: flex;
             align-items: center;
@@ -1079,38 +1072,6 @@
         }
         .mood-btn:active { transform: scale(0.96); }
 
-        /* ─── GREETING ───────────────────────────────────────────────── */
-        .greeting-enhanced {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* ─── WEATHER WIDGET ─────────────────────────────────────────── */
-        .weather-trigger {
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 8px;
-            background: var(--bg-inset);
-            border: 1px solid var(--border-subtle);
-            transition: all var(--dur-fast) var(--ease-out);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .weather-trigger:hover {
-            background: var(--hover-fill);
-            border-color: var(--hover-border);
-        }
-        .weather-icon { font-size: 1.35rem; line-height: 1; }
-        .weather-temp {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-main);
-            font-family: var(--font-mono);
-        }
-        /* (Legacy weather-modal/header/details/forecast styles removed.
-           New living-weather experience now lives entirely in weather-live.css.) */
         @keyframes spin { to { transform: rotate(360deg); } }
 
         /* ─── MINI CALENDAR ──────────────────────────────────────────── */

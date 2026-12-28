@@ -157,7 +157,7 @@ a { color: inherit; }
 .fr-gut { grid-area: gut; min-width: 0; }
 .fr-teilen { grid-area: teilen; min-width: 0; }
 .fr-platz { grid-area: karte; }
-@media (min-width: 961px) { #frPlatz { position: sticky; top: 48px; } }
+@media (min-width: 961px) { #frPlatz { position: sticky; top: calc(48px + var(--ord-t, 0px)); } }
 .fr-buehne.is-gast { grid-template-areas: "kopf karte"; grid-template-rows: auto; align-items: center; }
 .fr-buehne.ohne-karte { grid-template-columns: minmax(0, 620px); grid-template-areas: "kopf"; }
 .hat-gast #frPlatz::before, #frGast:has(+ #frWerber:not([hidden])) .fr-platz::before { display: none; }

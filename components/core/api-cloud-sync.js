@@ -656,7 +656,7 @@
        jedem Auth-Ereignis. Vorher rief updateCloudSyncUI() diese Funktion bei
        jedem Ereignis, das Supabase feuert: beim Laden, beim Token-Refresh, beim
        Zurueckwechseln auf den Reiter, und beim Start gleich dreimal (Flush,
-       INITIAL_SESSION, Poller in mobile-nav-extras.js). Gemessen am 10.09.2026
+       INITIAL_SESSION, Poller in hinweise-start.js). Gemessen am 10.09.2026
        im Auth-Log des Projekts: 670 Abrufe von /auth/v1/passkeys an EINEM Tag,
        drei bis fuenf je Ereignis — fast alle fuer einen Abschnitt, der im
        geschlossenen Einstellungs-Dialog stand und also niemanden erreichte.
@@ -876,6 +876,7 @@
             console.warn('[Upload] Button oder cloudSync nicht verfügbar');
             return;
         }
+        if (!_wolkeNehmen()) return;
 
         const originalHTML = uploadBtn.innerHTML;
         uploadBtn.disabled = true;
@@ -891,8 +892,17 @@
             console.error('[Upload] Fehler:', error);
             cloudBtnError(uploadBtn, originalHTML);
         } finally {
+            _wolkeFrei();
             lockSettingsClose(false);
         }
+    }
+
+    // `data` im Speicher ist nach dem Herunterladen noch der alte Stand. Ein save() vor dem Neuladen (laufender
+    // Tracker, ein schneller Klick) schriebe ihn ueber den eben geholten.
+    function _neuLadenNachDownload(ms) {
+        window.save = function () {};
+        document.body.inert = true;   // was jetzt noch eingegeben wuerde, waere nach dem Neuladen weg
+        setTimeout(() => location.reload(), ms);
     }
 
     async function handleCloudDownload() {
@@ -901,6 +911,7 @@
             console.warn('[Download] Button oder cloudSync nicht verfügbar');
             return;
         }
+        if (!_wolkeNehmen()) return;
 
         const originalHTML = downloadBtn.innerHTML;
         downloadBtn.disabled = true;
@@ -909,11 +920,13 @@
 
         try {
             console.log('[Download] Starte Download...');
-            await window.cloudSync.downloadFromCloud();
+            const r = await window.cloudSync.downloadFromCloud();
+            if (!r || !r.itemsLoaded) { downloadBtn.innerHTML = originalHTML; downloadBtn.disabled = false; lockSettingsClose(false); _cloudLeer(); return; }
             cloudBtnSuccess(downloadBtn, originalHTML);
             // Lock bleibt bis Reload — sonst kann User in den 2.4s schließen + saveSettings() würde frischen Cloud-State überschreiben
-            setTimeout(() => location.reload(), 2400);
+            _neuLadenNachDownload(1200);
         } catch (error) {
+            _wolkeFrei();
             if (e2ePausiert(error)) { downloadBtn.innerHTML = originalHTML; downloadBtn.disabled = false; lockSettingsClose(false); return; }
             console.error('[Download] Fehler:', error);
             cloudBtnError(downloadBtn, originalHTML);
@@ -928,64 +941,42 @@
 
     // ─── QUICK CLOUD SYNC SHORTCUT ──────────────────────────────────
     // Self-contained 1-Click Upload — funktioniert ohne offene Settings.
-    // Aufrufer: Sidebar-Chip, Mobile-More-Sheet, Post-Save Reminder-Toast.
+    // Aufrufer: Wolke in der Navigation, Post-Save Reminder-Toast.
     function _formatRelativeTime(iso) {
-        if (!iso) return 'nie';
+        if (!iso) return _cloudT('nie', 'never');
         const diff = Date.now() - new Date(iso).getTime();
-        if (diff < 0 || isNaN(diff)) return 'nie';
+        if (diff < 0 || isNaN(diff)) return _cloudT('nie', 'never');
         const m = Math.floor(diff / 60000);
-        if (m < 1) return 'gerade eben';
-        if (m < 60) return 'vor ' + m + ' min';
+        if (m < 1) return _cloudT('gerade eben', 'just now');
+        if (m < 60) return _cloudT('vor ' + m + ' min', m + ' min ago');
         const h = Math.floor(m / 60);
-        if (h < 24) return 'vor ' + h + 'h';
+        if (h < 24) return _cloudT('vor ' + h + 'h', h + 'h ago');
         const d = Math.floor(h / 24);
-        return 'vor ' + d + 'd';
+        return _cloudT('vor ' + d + 'd', d + 'd ago');
     }
 
+    // Die Wolke in der Navigation (Assets/js/ordner.js). Waehrend gesichert oder geholt wird, bleibt ihr Zustand stehen.
+    const _cloudEN = document.documentElement.lang === 'en';
+    const _cloudT = (de, en) => (_cloudEN ? en : de);
+    let _wolkeBelegt = false;
+    function _wolke(lage, kurz, lang) { if (window.mwlOrdner) mwlOrdner.cloud(lage, kurz, lang); }
+    // Eine Sperre fuer alle vier Knoepfe (Navigation und Einstellungen): hoch und herunter gleichzeitig mischt zwei Staende.
+    function _wolkeNehmen() {
+        if (!_wolkeBelegt) return (_wolkeBelegt = true);
+        if (typeof showToast === 'function') showToast(_cloudT('Die Cloud ist noch beschäftigt', 'The cloud is still busy'), '', 'info');
+        return false;
+    }
+    // Zeigt das Ergebnis kurz an und kehrt dann zum Ruhezustand zurueck.
+    function _wolkeFrei(nach) { setTimeout(() => { _wolkeBelegt = false; updateCloudSyncChip(); }, nach || 0); }
+
     function updateCloudSyncChip() {
-        const chip = document.getElementById('sidebarCloudChip');
-        if (!chip) return;
-        if (chip.classList.contains('is-syncing') || chip.classList.contains('is-success') || chip.classList.contains('is-error')) {
-            return; // Mid-action, lass die Animation laufen
-        }
-        const wrap = document.getElementById('sidebarCloudWrap');
-        const icon = document.getElementById('sidebarCloudIcon');
-        const text = document.getElementById('sidebarCloudText');
-        const sub = document.getElementById('sidebarCloudSub');
+        if (_wolkeBelegt) return;
         const loggedIn = !!(window.cloudSync && typeof window.cloudSync.isLoggedIn === 'function' && window.cloudSync.isLoggedIn());
-        // Mode aus localStorage (Default upload). Wrap-Class für Pfeil-Rotation.
-        const mode = (function(){ try { return localStorage.getItem('mwl_cloud_chip_mode') === 'download' ? 'download' : 'upload'; } catch(e) { return 'upload'; } })();
-        if (wrap) wrap.classList.toggle('mode-download', mode === 'download');
-
-        // Icon spiegelt immer den Modus (auch wenn nicht eingeloggt).
-        // Pfeil in eigener <g class="sync-arrow"> — bei is-syncing animiert nur
-        // der Pfeil (rauf/runter), die Wolke bleibt fix (siehe sidebar.css).
-        const ICON_UP = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.5A4 4 0 0 0 18 7h-1.3a8 8 0 1 0-13.7 7.3"/><g class="sync-arrow"><polyline points="8 13 12 9 16 13"/><line x1="12" y1="9" x2="12" y2="21"/></g></svg>';
-        const ICON_DOWN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.5A4 4 0 0 0 18 7h-1.3a8 8 0 1 0-13.7 7.3"/><g class="sync-arrow"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="9" x2="12" y2="21"/></g></svg>';
-        if (icon) icon.innerHTML = mode === 'download' ? ICON_DOWN : ICON_UP;
-
-        chip.classList.remove('is-offline');
-
-        if (!loggedIn) {
-            chip.classList.add('is-offline');
-            if (text) text.textContent = 'Cloud Sync';
-            if (sub) sub.textContent = 'Login';
-            chip.title = 'Klick: Bei Cloud anmelden';
-            return;
-        }
-
-        if (mode === 'download') {
-            if (text) text.textContent = 'Wiederherstellen';
-            if (sub) sub.textContent = 'aus Cloud';
-            chip.title = 'Klick: Daten aus der Cloud wiederherstellen (überschreibt lokale Daten)';
-            return;
-        }
-
-        // Upload-Mode (Default)
+        if (!loggedIn) { _wolke('aus', '', _cloudT('Bei der Cloud anmelden', 'Sign in to the cloud')); return; }
         const last = localStorage.getItem('mwl_last_export');
-        if (text) text.textContent = 'Sync';
-        if (sub) sub.textContent = _formatRelativeTime(last);
-        chip.title = last ? ('Klick: Jetzt syncen — letzter Upload ' + _formatRelativeTime(last)) : 'Klick: Erstes Mal in die Cloud hochladen';
+        const wann = _formatRelativeTime(last);
+        _wolke('an', wann, last ? _cloudT('In die Cloud hochladen, zuletzt ', 'Upload to the cloud, last upload ') + wann
+                                : _cloudT('Zum ersten Mal in die Cloud hochladen', 'Upload to the cloud for the first time'));
     }
 
     // ─── Helper: Settings öffnen + Cloud-Tab aktivieren ────────────
@@ -999,11 +990,7 @@
         }
     }
 
-    async function quickCloudSync(triggerEl) {
-        const chip = document.getElementById('sidebarCloudChip');
-        const sub = document.getElementById('sidebarCloudSub');
-        const text = document.getElementById('sidebarCloudText');
-
+    async function quickCloudSync() {
         // Kein cloudSync = Supabase-SDK wurde nie geladen = User hat keine Session
         // → genau wie "nicht eingeloggt" behandeln und zum Cloud-Tab führen.
         if (!window.cloudSync || (typeof window.cloudSync.isLoggedIn === 'function' && !window.cloudSync.isLoggedIn())) {
@@ -1011,59 +998,32 @@
             return;
         }
 
-        if (chip) {
-            chip.classList.remove('is-success', 'is-error', 'is-offline');
-            chip.classList.add('is-syncing');
-        }
-        if (text) text.textContent = 'Lädt hoch';
-        if (sub) sub.textContent = '…';
-
+        if (!_wolkeNehmen()) return;
+        _wolke('laeuft', _cloudT('läuft', 'uploading'), _cloudT('Wird in die Cloud hochgeladen', 'Uploading to the cloud'));
         try {
             await window.cloudSync.uploadToCloud();
-
-            if (chip) {
-                chip.classList.remove('is-syncing');
-                chip.classList.add('is-success');
-            }
-            if (text) text.textContent = 'Synct';
-            if (sub) sub.textContent = 'gerade eben';
-
-            // Auch andere Trigger (Mobile-Tile) kurz markieren
-            if (triggerEl && triggerEl !== chip) {
-                const orig = triggerEl.innerHTML;
-                if (triggerEl.tagName === 'BUTTON') {
-                    triggerEl.disabled = true;
-                    triggerEl.style.opacity = '0.8';
-                }
-                setTimeout(() => {
-                    if (triggerEl.tagName === 'BUTTON') {
-                        triggerEl.disabled = false;
-                        triggerEl.style.opacity = '';
-                    }
-                }, 1800);
-            }
-
-            // Reminder ausblenden, da gerade gesynct
+            const text = _cloudT('In die Cloud hochgeladen', 'Uploaded to the cloud');
+            _wolke('gut', _formatRelativeTime(new Date().toISOString()), text);
+            // Am Handy liegt die Wolke im Fach „Mehr“, und das ist beim Antippen schon zu.
+            if (typeof showToast === 'function') showToast(text, '', 'success');
             dismissCloudSyncPrompt(true);
-
-            setTimeout(() => {
-                if (chip) chip.classList.remove('is-success');
-                updateCloudSyncChip();
-            }, 2200);
+            _wolkeFrei(2200);
         } catch (error) {
-            if (e2ePausiert(error)) { if (chip) chip.classList.remove('is-syncing'); updateCloudSyncChip(); return; }
+            if (e2ePausiert(error)) { _wolkeFrei(); return; }
             console.error('[QuickCloudSync] Fehler:', error);
-            if (chip) {
-                chip.classList.remove('is-syncing');
-                chip.classList.add('is-error');
-            }
-            if (text) text.textContent = 'Fehler';
-            if (sub) sub.textContent = 'erneut?';
-            setTimeout(() => {
-                if (chip) chip.classList.remove('is-error');
-                updateCloudSyncChip();
-            }, 2500);
+            _cloudFehler(_cloudT('Nicht hochgeladen', 'Not uploaded'));
         }
+    }
+
+    function _cloudLeer() {
+        _cloudFehler(_cloudT('Nicht heruntergeladen', 'Not downloaded'), _cloudT('In der Cloud liegen noch keine Daten. Auf diesem Gerät bleibt alles, wie es ist.', 'There is no data in the cloud yet. Nothing changes on this device.'));
+    }
+    function _cloudFehler(titel, warum) {
+        const text = warum || (navigator.onLine ? _cloudT('Die Cloud hat nicht geantwortet. Versuch es gleich noch einmal.', 'The cloud did not respond. Try again in a moment.')
+                                      : _cloudT('Du bist offline. Deine Daten liegen weiter auf diesem Gerät.', 'You are offline. Your data is still on this device.'));
+        _wolke('fehler', _cloudT('Fehler', 'Error'), titel);
+        if (typeof showToast === 'function') showToast(titel, text, 'error');
+        _wolkeFrei(4000);
     }
 
     // ─── CLOUD-RESTORE CONFIRM MODAL (modern, dark, SaaS-Vibe) ─────
@@ -1259,19 +1219,19 @@
                                 <line x1="12" y1="9" x2="12" y2="21"/>
                             </svg>
                         </div>
-                        <h3 class="cc-title" id="ccTitle">Aus Cloud wiederherstellen</h3>
-                        <p class="cc-desc">Die Daten in der Cloud werden auf dieses Gerät geladen — als neuer aktueller Stand.</p>
+                        <h3 class="cc-title" id="ccTitle">${_cloudT('Aus der Cloud herunterladen?', 'Download from the cloud?')}</h3>
+                        <p class="cc-desc">${_cloudT('Die Daten in der Cloud werden auf dieses Gerät geladen und ersetzen den Stand hier.', 'The data in the cloud is loaded onto this device and replaces what is here now.')}</p>
                         <div class="cc-warning">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 9v4"/><path d="M12 17h.01"/>
                                 <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
                             </svg>
-                            <div class="cc-warning-text"><strong>Lokale Änderungen gehen verloren</strong>, wenn sie nicht vorher hochgeladen wurden.</div>
+                            <div class="cc-warning-text">${_cloudT('<strong>Lokale Änderungen gehen verloren</strong>, wenn sie nicht vorher hochgeladen wurden.', '<strong>Local changes are lost</strong> unless you uploaded them first.')}</div>
                         </div>
                     </div>
                     <div class="cc-footer">
-                        <button type="button" class="cc-btn cc-btn-ghost" data-cc-action="cancel">Abbrechen</button>
-                        <button type="button" class="cc-btn cc-btn-primary" data-cc-action="confirm">Wiederherstellen</button>
+                        <button type="button" class="cc-btn cc-btn-ghost" data-cc-action="cancel">${_cloudT('Abbrechen', 'Cancel')}</button>
+                        <button type="button" class="cc-btn cc-btn-primary" data-cc-action="confirm">${_cloudT('Herunterladen', 'Download')}</button>
                     </div>
                 </div>
             `;
@@ -1283,106 +1243,56 @@
                 if (resolved) return;
                 resolved = true;
                 backdrop.classList.remove('show');
-                document.removeEventListener('keydown', onKey);
+                document.removeEventListener('keydown', onKey, true);
                 setTimeout(() => { try { backdrop.remove(); } catch(e) {} }, 240);
                 resolve(result);
             }
+            // Enter loest nur den Knopf aus, auf dem der Fokus steht. Bis v10.4.6 bestaetigte es immer, auch auf
+            // „Abbrechen“, und ersetzte damit die Daten auf dem Geraet.
             function onKey(e) {
-                if (e.key === 'Escape') close(false);
-                else if (e.key === 'Enter') close(true);
+                if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false); return; }
+                if (e.key !== 'Tab') return;
+                e.preventDefault();
+                const knoepfe = [...backdrop.querySelectorAll('.cc-btn')];
+                knoepfe[(knoepfe.indexOf(document.activeElement) + 1) % knoepfe.length].focus();
             }
             backdrop.addEventListener('click', e => {
                 if (e.target === backdrop) close(false);
                 const action = e.target.closest('[data-cc-action]');
                 if (action) close(action.dataset.ccAction === 'confirm');
             });
-            document.addEventListener('keydown', onKey);
-            // Fokus auf primären Button für Tastatur-User
-            setTimeout(() => {
-                const btn = backdrop.querySelector('.cc-btn-primary');
-                if (btn) btn.focus();
-            }, 80);
+            document.addEventListener('keydown', onKey, true);
+            // „Abbrechen“ zuerst: ein zweites oder gehaltenes Enter darf nichts ueberschreiben.
+            backdrop.querySelector('.cc-btn-ghost').focus();
         });
     }
 
     // ─── QUICK CLOUD DOWNLOAD ──────────────────────────────────────
     // Mirror von quickCloudSync, aber zieht Daten AUS der Cloud.
-    // Trigger: Chevron-Menu im Sidebar-Chip + Mobile-More-Sheet-Tile.
+    // Wolke mit Pfeil nach unten im Ordnerruecken, am Handy im Fach „Mehr“ (nur angemeldet sichtbar).
     // Triggert nach Erfolg full-reload (genauso wie handleCloudDownload in Settings).
     async function quickCloudDownload() {
-        const chip = document.getElementById('sidebarCloudChip');
-        const sub = document.getElementById('sidebarCloudSub');
-        const text = document.getElementById('sidebarCloudText');
-
         // Kein cloudSync = nie eingeloggt = direkt zu Settings/Cloud-Tab
         if (!window.cloudSync || (typeof window.cloudSync.isLoggedIn === 'function' && !window.cloudSync.isLoggedIn())) {
             openSettingsCloudTab();
             return;
         }
 
-        // Sicherheitsabfrage — eigenes modernes Modal
+        // Schon vor der Rueckfrage sperren: sonst liefe ein Hochladen daneben her oder die Frage stuende doppelt da.
+        if (!_wolkeNehmen()) return;
         const ok = await showCloudRestoreConfirm();
-        if (!ok) return;
+        if (!ok) { _wolkeFrei(); return; }
 
-        if (chip) {
-            chip.classList.remove('is-success', 'is-error', 'is-offline');
-            chip.classList.add('is-syncing');
-        }
-        if (text) text.textContent = 'Lädt runter';
-        if (sub) sub.textContent = '…';
-
+        _wolke('laeuft', _cloudT('läuft', 'loading'), _cloudT('Wird aus der Cloud heruntergeladen', 'Downloading from the cloud'));
         try {
-            await window.cloudSync.downloadFromCloud();
-
-            if (chip) {
-                chip.classList.remove('is-syncing');
-                chip.classList.add('is-success');
-            }
-            if (text) text.textContent = 'Wiederhergestellt';
-            if (sub) sub.textContent = 'Lade neu…';
-
-            // Voller Reload damit alle Komponenten neu rendern (gleiche Strategie wie Settings-Download)
-            setTimeout(() => location.reload(), 1200);
+            const r = await window.cloudSync.downloadFromCloud();
+            if (!r || !r.itemsLoaded) { _cloudLeer(); return; }
+            _wolke('gut', '', _cloudT('Heruntergeladen, lädt neu', 'Downloaded, reloading'));
+            _neuLadenNachDownload(1200);
         } catch (error) {
-            if (e2ePausiert(error)) { if (chip) chip.classList.remove('is-syncing'); updateCloudSyncChip(); return; }
+            if (e2ePausiert(error)) { _wolkeFrei(); return; }
             console.error('[QuickCloudDownload] Fehler:', error);
-            if (chip) {
-                chip.classList.remove('is-syncing');
-                chip.classList.add('is-error');
-            }
-            if (text) text.textContent = 'Fehler';
-            if (sub) sub.textContent = 'erneut?';
-            setTimeout(() => {
-                if (chip) chip.classList.remove('is-error');
-                updateCloudSyncChip();
-            }, 2500);
-        }
-    }
-
-    // ─── CHIP-MODE-TOGGLE (Upload ↔ Download) ──────────────────────
-    // Pfeil-Button switcht den Modus, Chip-Hauptklick führt aktuellen Modus aus.
-    // Modus wird in localStorage gemerkt, damit User-Präferenz Reload überlebt.
-    // Rendering läuft komplett über updateCloudSyncChip() — single source of truth.
-    const CLOUD_CHIP_MODE_KEY = 'mwl_cloud_chip_mode';
-
-    function getCloudChipMode() {
-        try { return localStorage.getItem(CLOUD_CHIP_MODE_KEY) === 'download' ? 'download' : 'upload'; }
-        catch (e) { return 'upload'; }
-    }
-
-    function toggleCloudChipMode(ev) {
-        if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-        const next = getCloudChipMode() === 'upload' ? 'download' : 'upload';
-        try { localStorage.setItem(CLOUD_CHIP_MODE_KEY, next); } catch (e) {}
-        updateCloudSyncChip();
-    }
-
-    // Dispatcher: Chip-Klick führt aktuellen Modus aus
-    function cloudChipAction() {
-        if (getCloudChipMode() === 'download') {
-            quickCloudDownload();
-        } else {
-            quickCloudSync(document.getElementById('sidebarCloudChip'));
+            _cloudFehler(_cloudT('Nicht heruntergeladen', 'Not downloaded'));
         }
     }
 
@@ -1428,8 +1338,8 @@
         toast.id = 'cloudSyncPromptToast';
         toast.innerHTML = `
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-            <div class="cloud-sync-prompt-text">In die Cloud sichern?<small>${last ? 'Letzter Upload ' + _formatRelativeTime(last) : 'Noch nie hochgeladen'}</small></div>
-            <button class="cloud-sync-prompt-btn" id="cloudSyncPromptGo">Syncen</button>
+            <div class="cloud-sync-prompt-text">${_cloudT('In die Cloud hochladen?', 'Upload to the cloud?')}<small>${last ? _cloudT('Zuletzt ', 'Last upload ') + _formatRelativeTime(last) : _cloudT('Noch nie hochgeladen', 'Never uploaded')}</small></div>
+            <button class="cloud-sync-prompt-btn" id="cloudSyncPromptGo">${_cloudT('Hochladen', 'Upload')}</button>
             <button class="cloud-sync-prompt-close" id="cloudSyncPromptClose" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
         `;
         document.body.appendChild(toast);
@@ -1519,6 +1429,4 @@
     window.updateCloudSyncChip = updateCloudSyncChip;
     window.showCloudSyncPrompt = showCloudSyncPrompt;
     window.dismissCloudSyncPrompt = dismissCloudSyncPrompt;
-    window.toggleCloudChipMode = toggleCloudChipMode;
-    window.cloudChipAction = cloudChipAction;
     window.openSettingsCloudTab = openSettingsCloudTab;

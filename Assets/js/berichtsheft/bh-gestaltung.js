@@ -258,7 +258,12 @@
     lesen();
     // Hell/Dunkel merkt sich bh-ui-helfer.js (restoreTheme) und setzt es erst nach dem Laden:
     // wer hell eingestellt hat, sah bei jedem Aufruf kurz die dunkle Seite.
-    try { if (localStorage.getItem('berichtsheft_theme') === 'light') root.setAttribute('data-theme', 'light'); } catch (e) { /* Privatmodus */ }
+    // Wer hier nie selbst umgeschaltet hat, bekommt den Modus der App: beide teilen sich seit v10.5 die Navigation.
+    try {
+        const app = () => ((JSON.parse(localStorage.getItem('tg_pro_data') || '{}') || {}).settings || {}).themeMode;
+        const wahl = localStorage.getItem('berichtsheft_theme') || app();
+        if (wahl === 'light' || (wahl === 'system' && matchMedia('(prefers-color-scheme: light)').matches)) root.setAttribute('data-theme', 'light');
+    } catch (e) { /* Privatmodus */ }
     anlegen();
     window.addEventListener('storage', (e) => {
         if (e.key !== KEY) return;

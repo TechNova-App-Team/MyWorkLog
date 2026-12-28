@@ -154,6 +154,7 @@ function saveToStorage(papierkorb) {
     }
     letzterStand = JSON.stringify(reports);
     showAutoSave();
+    if (window.mwlOrdner) mwlOrdner.heft();   // die fuenf Kaestchen am Reiter „Heft“
     // Der Umfrage-Banner erscheint erst ab dem ersten Bericht und wird
     // sonst nur beim Laden ausgewertet — hier nachziehen, damit er nicht
     // bis zum naechsten Aufruf wartet. Name gegengeprueft:
@@ -340,11 +341,14 @@ function hfFrischZeigen(id) {
     const box = document.getElementById('hfNow');
     const stapel = document.getElementById('hfStapel');
     if (!box || !stapel) return;
+    // Die Navigation deckt oben den Kopf und am Handy unten die Reiter ab; gerechnet wird mit dem Rest.
+    const rand = window.mwlOrdner ? mwlOrdner.rand() : { oben: 0, unten: 0 };
+    const hoehe = window.innerHeight - rand.oben - rand.unten, jetzt = window.scrollY + rand.oben;
     const oben = box.getBoundingClientRect().top + window.scrollY - 16;
     const unten = stapel.getBoundingClientRect().bottom + window.scrollY + 24;
     // Passt alles, oben anfangen; sonst zählt das Blatt (Titel darf oben angeschnitten sein).
-    const ziel = Math.max(unten - oben <= window.innerHeight ? oben : unten - window.innerHeight, 0);
-    const sichtbar = unten <= window.scrollY + window.innerHeight && (unten - oben > window.innerHeight || oben >= window.scrollY);
+    const ziel = Math.max((unten - oben <= hoehe ? oben : unten - hoehe) - rand.oben, 0);
+    const sichtbar = unten <= jetzt + hoehe && (unten - oben > hoehe || oben >= jetzt);
     if (!sichtbar) window.scrollTo({ top: ziel, behavior: 'auto' });
 }
 function hfFrischWeg() { if (hfFrisch) { hfFrisch = null; renderNow(); } }

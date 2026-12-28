@@ -3,7 +3,7 @@
 // Eintraege. Gerufen von updateUI() (dashboard-ui.js, letzte Zeile) und vom
 // Sekundentakt, solange die Stempeluhr laeuft. Das Formular samt Stempeluhr
 // liegt unveraendert in #dnDrawer; dnBoot() haengt es an den <body>, weil .main
-// ein Stapelkontext ist (z-index 1) und die Schublade sonst unter der Sidebar laege.
+// ein Stapelkontext ist (z-index 1) und die Schublade sonst unter der Navigation laege.
 // Layout (Reihenfolge, Breite, Sichtbarkeit): data.settings.dashLayout.
 
 const DN = { wkOff: 0, sel: null, calY: null, calM: null, calDay: null, range: 30, ana: 'saldo', booted: false, intro: false, lastKey: '', tick: 0, edit: false, menu: null };
@@ -548,24 +548,7 @@ function dnRenderHeft() {
     // stehen in insights.js unter 'heft_karte::klick_*'.
     link.dataset.mess = 'klick_' + zustand;
     link.querySelector('span').textContent = aktion;
-    const n = stand?.luecken.length;
-    document.querySelectorAll('a.nav-item[href="./berichtsheft/"], #mobNavInner [data-nav-heft]').forEach(function (ziel) {
-        let zahl = ziel.querySelector('.dn-heftzahl');
-        if (!n) {
-            if (zahl) { zahl.remove(); ziel.removeAttribute('aria-describedby'); }
-            return;
-        }
-        if (!zahl) {
-            zahl = document.createElement('span');
-            zahl.className = 'dn-heftzahl';
-            zahl.id = ziel.tagName === 'A' ? 'dnHeftSide' : 'dnHeftMobil';
-            ziel.append(zahl);
-            ziel.setAttribute('aria-describedby', zahl.id);
-        }
-        zahl.textContent = String(n);
-        zahl.title = dnHeftFehlt(n);
-        zahl.setAttribute('aria-label', zahl.title);
-    });
+    if (window.mwlOrdner) mwlOrdner.heft();
 }
 
 function dnRender() {
@@ -685,6 +668,7 @@ function dnRenderHero(by, today) {
     dn$('dnFlexLbl').textContent = dnT('Gleitzeit', 'Flexitime');
     dn$('dnSaldoBtn').title = dnT('Saldo anpassen', 'Adjust balance');
     dn$('dnSaldoBtn').setAttribute('aria-label', dnT('Saldo anpassen', 'Adjust balance'));
+    if (window.mwlOrdner) mwlOrdner.werte({ performance: dnSigned(total) + ' h' });
     dnCount(dn$('dnFlexVal'), 'flex', total, function (v) { return dnSigned(v) + ' h'; });
     dn$('dnFlexMeta').textContent = pr.ok ? dnT('In 6 Wochen ', 'In 6 weeks ') + dnSigned(pr.value, 1) + ' h'
         : dnT('Prognose ab ' + DN_PROG_MIN + ' Tagen (' + pr.n + ' / ' + DN_PROG_MIN + ')', 'Forecast from ' + DN_PROG_MIN + ' days (' + pr.n + ' / ' + DN_PROG_MIN + ')');
@@ -1259,6 +1243,7 @@ function dnRenderVac(today) {
     const left = Math.max(0, total - taken - planned);
     const fmt = function (v) { const r = Math.round(v * 10) / 10; return dnNum(r, r % 1 ? 1 : 0); };
     const unitFor = function (v) { return hoursMode ? ' h' : (Math.round(v * 10) / 10 === 1 ? dnT(' Tag', ' day') : dnT(' Tage', ' days')); };
+    if (window.mwlOrdner) mwlOrdner.werte({ urlaubsplaner: fmt(left) + unitFor(left) });
     dn$('dnVacTitle').textContent = dnT('Urlaub', 'Leave');
     dn$('dnVacSub').textContent = dnT('Anspruch ', 'Allowance ') + y + ': ' + fmt(total) + unitFor(total) + (carried ? dnT(', davon ', ', incl. ') + fmt(carried) + unitFor(carried) + dnT(' Übertrag', ' carried over') : '');
     dn$('dnVacPlan').textContent = dnT('Planen', 'Plan');
@@ -1508,7 +1493,7 @@ function dnFillMenu() {
     let html = DN_OPTS[id] ? '<p class="dn-menu__t">' + dnT('Anzeigen', 'Show') + '</p>' + DN_OPTS[id].map(function (o) {
         return '<button type="button" role="menuitemcheckbox" class="dn-menu__it" data-dn="opt" data-id="' + id + '" data-k="' + o[0] + '" aria-checked="' + !!dnOpt(id, o[0]) + '"><span>' + dnT(o[1], o[2]) + '</span><i class="dn-sw" aria-hidden="true"></i></button>';
     }).join('') + '<hr>' : '';
-    // NFC gehoert zur Stempeluhr: in der Seitenleiste steht der Eintrag unterhalb des
+    // NFC gehoert zur Stempeluhr: im Fach „Mehr“ steht der Eintrag unterhalb des
     // sichtbaren Bereichs (gemessen 1327 px bei 900 px Fensterhoehe) und wurde nicht gefunden
     if (id === 'today' && typeof openNFCModal === 'function') html += '<button type="button" role="menuitem" class="dn-menu__it" data-dn="nfc"><span>' + dnT('NFC-Chip einrichten', 'Set up NFC chip') + '</span>' + dnSvg('nfc') + '</button>';
     if (id === 'week') html += '<button type="button" role="menuitem" class="dn-menu__it" data-dn="weekview"><span>' + dnT('Wochenansicht öffnen', 'Open week view') + '</span>' + dnSvg('arrow') + '</button>';

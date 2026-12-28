@@ -440,7 +440,7 @@ function seite(s, lang) {
     <meta property="og:url" content="${url}">
     <meta property="og:image" content="${SITE}/Grafiken/icon-512.png">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#050507">
+    <meta name="theme-color" content="#121218">
     <link rel="manifest" href="/manifest.json">
     <script type="application/ld+json" data-ld-id="faq">
 ${ldJson(faq)}
@@ -454,9 +454,11 @@ ${ldJson(artikel)}
     <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css">
     <link rel="stylesheet" href="/Assets/css/rechte-checker.css">
     <link rel="stylesheet" href="/Assets/css/rechte-fall.css">
+    <link rel="stylesheet" href="/Assets/css/ordner.css">
     <script defer src="/Assets/js/ph-init.js"></script>
 ${d.email ? '    <script defer src="/Assets/js/rechte-checker/brief.js"></script>\n' : ''}${lang === 'en' ? '    <script type="application/json" id="i18nLinkMap">' + LINKMAP + '</script>\n' : ''}</head>
 <body class="fall-seite" data-fall="${s.id}">
+<script src="/Assets/js/ordner.js"></script>
     <div class="ambient"></div>
     <div class="shell fall-shell rf-shell">
         <div class="rc-kopfzeile">

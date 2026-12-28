@@ -4,7 +4,7 @@
 // Siegel, Glanz, Goldring um Avatar und Menueknopf) war dem Nutzer „schrecklich,
 // zu aufdringlich" (31.10.2026). Nicht wieder aufhuebschen.
 //
-// Steht neben dem Namen im Profil-Menue und in Einstellungen → Profil — nirgends sonst. Nicht unten im Sidebar-Fuss: dort
+// Steht neben dem Namen im Profil-Menue und in Einstellungen → Profil — nirgends sonst. Nicht unten im Ordnerruecken: dort
 // lief die Versionszeile („v9.4.8 · SW v9.4.8“) in das Etikett, und der Fuss war dem
 // Nutzer „viel zu voll“ (31.10.2026). Oben neben „MyWorkLog“ ist auch kein Platz
 // (Kopfzeile 220 px).
@@ -43,8 +43,6 @@ window.MWLPassMarke = (function () {
     const HINWEIS_WEG = 'mwl_pass_hinweis_weg';
     function werbung() {
         const werben = typeof window.mwlPassWerben === 'function' && window.mwlPassWerben();
-        const nav = document.getElementById('nav-pass');
-        if (nav) nav.style.display = werben ? '' : 'none';
         const intro = document.getElementById('viPass');
         if (intro) intro.hidden = !werben;
         const banner = document.getElementById('passBanner');

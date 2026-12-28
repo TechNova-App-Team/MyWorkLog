@@ -471,13 +471,13 @@
            ═══════════════════════════════════════════════════════════════ */
         .tt-toasts {
             position: fixed;
-            top: 20px;
+            top: calc(14px + var(--ord-t, 6px));
             right: 20px;
             z-index: 10001;
             display: flex;
             flex-direction: column;
             gap: 10px;
-            max-height: calc(100dvh - 40px);
+            max-height: calc(100dvh - 28px - var(--ord-t, 12px) - var(--ord-b, 0px));
             overflow: hidden;
             pointer-events: none;
         }
@@ -588,7 +588,7 @@
             .tt-toast, .tt-toast.is-out { transition-duration: 0.01ms !important; }
         }
         @media (max-width: 480px) {
-            .tt-toasts { top: 12px; right: 12px; left: 12px; }
+            .tt-toasts { top: calc(10px + var(--ord-t, 2px)); right: 12px; left: 12px; }
             .tt-toast { width: 100%; }
         }
 

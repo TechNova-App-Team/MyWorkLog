@@ -22,7 +22,8 @@
     // waere unsichtbar dahinter, Eingaben unmoeglich, die Seite wirkt eingefroren.
     // Deshalb Intro ueberspringen — und 'pro_intro_seen' bewusst NICHT setzen, damit es
     // beim naechsten normalen Aufruf ganz normal kommt.
-    if(/[#&]p2p=/.test(location.hash||'')){ return; }
+    // #ordner=<id>: kam ueber die Navigation von einer eigenen Seite und will genau dorthin.
+    if(/[#&](p2p|ordner)=/.test(location.hash||'')){ return; }
     // Dasselbe fuer den Direktlink in den Import-Assistenten (/?import=tabelle von /wechseln/).
     if(/[?&]import=tabelle(?:&|$)/.test(location.search)){ return; }
     // Und fuer den Anmeldedialog (/?cloud=login von /freunde/ und /kaufen/): er laege unsichtbar unter dem Intro.
@@ -424,7 +425,7 @@
         // Glas. Erste Fassung (dicker Silberrahmen, Insel mitten im App-Kopf)
         // fand der Nutzer "naja".
         handy:function(ch){
-          var g=new THREE.Group(), f=film('/Grafiken/intro/handy.mp4?v=70cfcc2dbe');
+          var g=new THREE.Group(), f=film('/Grafiken/intro/handy.mp4?v=db3aa1cd1f');
           // Masse eines heutigen Handys: 0,26 Rand rundum, Bildschirmecken =
           // Gehaeuseecken minus Rand, damit die Linien parallel laufen.
           var W2=7.5, H2=15.6, D2=0.66, R2=1.3, RAND=0.26, Z=D2/2;

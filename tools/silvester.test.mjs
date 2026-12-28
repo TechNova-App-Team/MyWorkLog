@@ -34,11 +34,11 @@ function fixedDateClass(iso) {
 }
 
 console.log('\n1. Torwaechter im <head>');
-const gStart = TEMPLATE.indexOf('<script>(function(){\n  // 1. Sidebar collapse pre-apply');
+const gStart = TEMPLATE.indexOf('<script>(function(){\n  // Saison-Klassen vor dem ersten Zeichnen');
 const gEnd = TEMPLATE.indexOf('})();</script>', gStart);
 ok('Pre-Apply-Skript gefunden', gStart > 0 && gEnd > gStart);
 const GATE = TEMPLATE.slice(gStart + '<script>'.length, gEnd + '})();'.length);
-ok('Schritt 9 steht im Pre-Apply', GATE.includes('mwl-silvester-karte'));
+ok('Silvester steht im Skript vor dem ersten Zeichnen', GATE.includes('mwl-silvester-karte'));
 function gate(now, ls = {}) {
     const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', { url: 'http://localhost/', runScripts: 'outside-only' });
     const w = dom.window;

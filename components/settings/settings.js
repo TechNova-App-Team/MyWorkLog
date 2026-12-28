@@ -159,8 +159,7 @@
         // Jobs aus dem Job-Manager einlesen + Formular-Auswahl aktualisieren
         try { if (typeof collectJobManager === 'function') collectJobManager(); } catch(e) { console.warn('collectJobManager error', e); }
         try { if (typeof populateJobSelect === 'function') populateJobSelect(); } catch(e) {}
-        // Update sidebar avatar with new name
-        try { updateSidebarAvatar(); } catch(e) {}
+        try { updateAvatar(); } catch(e) {}
         // Shortcuts setting
         const confShortcutsEl = document.getElementById('confShortcuts');
         if (confShortcutsEl) data.settings.shortcutsEnabled = !!confShortcutsEl.checked;

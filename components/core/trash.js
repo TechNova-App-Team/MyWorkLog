@@ -323,8 +323,8 @@
         const toast = document.createElement('div');
         toast.style.cssText = `
             position: fixed;
-            bottom: 24px;
-            left: 50%;
+            bottom: calc(24px + var(--ord-b, 0px));
+            left: calc(50% + var(--ord-l, 0px) / 2);
             transform: translateX(-50%);
             background: rgba(var(--bg-sidebar-rgb, 15, 15, 20), 0.95);
             backdrop-filter: blur(20px);

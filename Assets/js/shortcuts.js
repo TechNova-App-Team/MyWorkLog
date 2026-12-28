@@ -7,7 +7,7 @@
 // Default ist AUS — nur ein explizites `true` schaltet Kürzel ein.
 // Jeder globale Handler im Projekt MUSS das hier abfragen:
 //   ShortcutManager (hier) · S/P/E + Ctrl+Enter (app-startup.js)
-//   Ctrl+K (navbar-sidebar.js) · Ctrl+B (sidebar.js) · Ctrl+Shift+K (extra.js)
+//   Ctrl+K (schnellsuche.js) · Ctrl+Shift+K (extra.js)
 // `data` ist ein globales `let` aus state-config.js (nicht auf window),
 // deshalb try/catch: vor dessen Initialisierung wirft schon der Zugriff (TDZ).
 // ─────────────────────────────────────────────────────────────
@@ -100,13 +100,13 @@ const defaultShortcuts = {
         action: 'switchTab',
         args: ['settings']
     },
-    'nav.toggle-sidebar': {
-        name: 'Sidebar umschalten',
+    'nav.mehr': {
+        name: 'Mehr öffnen',
         category: 'Navigation',
         keys: ['alt', 's'],
-        action: 'toggleSidebar'
+        action: 'ordnerMehr'
     },
-    
+
     // DATA MANAGEMENT
     'data.save': {
         name: 'Speichern',
@@ -257,8 +257,8 @@ class ShortcutManager {
         const feedback = document.createElement('div');
         feedback.style.cssText = `
             position: fixed;
-            bottom: 30px;
-            left: 50%;
+            bottom: calc(30px + var(--ord-b, 0px));
+            left: calc(50% + var(--ord-l, 0px) / 2);
             transform: translateX(-50%);
             display: flex;
             align-items: center;

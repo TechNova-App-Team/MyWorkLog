@@ -28,7 +28,7 @@
         // Winterfarben hängen an .mwl-weihnachten-seite und bleiben dann aus.
         const css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = '/components/weihnachten/weihnachten-seite.css?v=7beb3bb006';
+        css.href = '/components/weihnachten/weihnachten-seite.css?v=b4c3b3e5b6';
         document.head.appendChild(css);
 
         let szeneGeladen = false;
@@ -37,7 +37,7 @@
             if (szeneGeladen) return;
             szeneGeladen = true;
             const s = document.createElement('script');
-            s.src = '/components/weihnachten/weihnachten-szene.js?v=b25639dfc7';
+            s.src = '/components/weihnachten/weihnachten-szene.js?v=e0ce88ed00';
             s.onload = function () {
                 if (window.WeihnachtsSzene && root.classList.contains('mwl-weihnachten-deko')) window.WeihnachtsSzene.start();
             };

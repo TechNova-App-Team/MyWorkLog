@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ═══ DIE AUFNAHMEN AUF /wechseln/ NEU MACHEN ═══
 //
-// Fuenf Bilder unter /Grafiken/wechseln/: der Weg in den Import (Seitenleiste,
+// Fuenf Bilder unter /Grafiken/wechseln/: der Weg in den Import (Fach „Mehr“,
 // Menue „Daten uebernehmen") und der Import-Assistent in
 // seinen drei Schritten (Zeilen einfuegen, Spalten zuordnen, Vorschau mit
 // Saldo). Seed wie /about/ (tools/about-screenshots.mjs), 1440 x 900, 2x,
@@ -17,7 +17,7 @@
 // mwlImportPaste, mwlImportBuildPreview), nicht per Klick-Attrappe.
 
 import { mkdirSync, existsSync, readFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -26,6 +26,7 @@ const ROOT = join(HERE, '..');
 const URL_APP = 'http://localhost:5001/';
 const OUT = join(ROOT, 'Grafiken', 'wechseln');
 const SEED = join(HERE, 'about-screenshots.seed.json');
+const ZEIT = join(HERE, 'about-screenshots.zeit.js');
 
 const seedLauf = spawnSync(process.execPath, [join(HERE, 'about-screenshots.mjs'), '--nur-seed'], { cwd: ROOT, encoding: 'utf8' });
 process.stdout.write(seedLauf.stdout); process.stderr.write(seedLauf.stderr);
@@ -53,7 +54,7 @@ for (let d = new Date(start); d < erster; d.setDate(d.getDate() + 1)) {
 for (const t of tage.slice(0, 2)) zeilen.push([de(new Date(t + 'T00:00:00')), '07:30', '16:45', '30', 'Arbeit', 'Kundenanrufe, Tickets'].join('\t'));
 const TABELLE = zeilen.join('\n');
 
-const CLEAN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();document.querySelectorAll('.toast,.smart-notification').forEach(function(e){e.remove();});";
+const CLEAN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();document.querySelectorAll('.toast,.smart-notification,#passBanner').forEach(function(e){e.remove();});";
 const warte = (body) => `(function(){return new Promise(function(done){setTimeout(function(){${CLEAN}${body}},900);})})()`;
 const EINFUEGEN = `openImportWizard();document.getElementById('impPasteArea').value=${JSON.stringify(TABELLE)};`;
 
@@ -62,10 +63,10 @@ const EINFUEGEN = `openImportWizard();document.getElementById('impPasteArea').va
 // die Brennpunkt-Regeln der Seite (.flow[data-step] … transform-origin, Ring) —
 // nach jeder Neuaufnahme vergleichen.
 const MISS = "function miss(el){var r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;return 'Mitte '+((r.left+r.width/2)/W*100).toFixed(1)+'% / '+((r.top+r.height/2)/H*100).toFixed(1)+'%, Groesse '+(r.width/W*100).toFixed(1)+'% x '+(r.height/H*100).toFixed(1)+'%';}";
-const IMPORT_EINTRAG = "document.querySelector('.nav-item[onclick=\"showBackupMenu()\"]')";
+const IMPORT_EINTRAG = "document.querySelector('.ord-fach [data-ziel=import]')";
 
 const shots = [
-    ['seitenleiste.webp', warte(`${MISS}var n=${IMPORT_EINTRAG};n.scrollIntoView({block:'center'});setTimeout(function(){done('Import-Eintrag: '+miss(n));},500);`)],
+    ['mehr.webp', warte(`${MISS}mwlOrdner.fach();var n=${IMPORT_EINTRAG};setTimeout(function(){done('Import-Eintrag: '+miss(n));},500);`)],
     ['menue.webp', warte(`${MISS}showBackupMenu();setTimeout(function(){var b=[].find.call(document.querySelectorAll('button'),function(x){return /Excel oder CSV/.test(x.textContent);});done('Excel-Knopf: '+miss(b));},600);`)],
     ['einfuegen.webp', warte(`${MISS}${EINFUEGEN}var t=document.getElementById('impPasteArea');t.scrollTop=0;setTimeout(function(){done('Einfuegefeld: '+miss(t));},500);`)],
     ['spalten.webp', warte(`${MISS}${EINFUEGEN}mwlImportPaste();setTimeout(function(){done('Zuordnung: '+miss(document.getElementById('impMapRows'))+' · '+_mwlImport.body.length+' Zeilen');},500);`)],
@@ -74,10 +75,10 @@ const shots = [
 
 mkdirSync(OUT, { recursive: true });
 let fehler = 0;
-for (const [datei, js] of shots) {
-    const r = spawnSync(process.execPath, [join(HERE, 'screenshot.mjs'), URL_APP, join(OUT, datei), '--w', '1440', '--h', '900', '--dpr', '2', '--quality', '88', '--seed', SEED, '--wait', '3500', '--js', js], { cwd: ROOT, encoding: 'utf8' });
-    process.stdout.write(r.stdout); process.stderr.write(r.stderr);
-    if (r.status !== 0) fehler++;
-}
+// Alle gleichzeitig: jede Aufnahme hat ihren eigenen Browser und wartet fast nur.
+await Promise.all(shots.map(([datei, js]) => new Promise((fertig) => {
+    const p = spawn(process.execPath, [join(HERE, 'screenshot.mjs'), URL_APP, join(OUT, datei), '--w', '1440', '--h', '900', '--dpr', '2', '--quality', '88', '--seed', SEED, '--pre', ZEIT, '--wait', '3500', '--js', js], { cwd: ROOT, stdio: 'inherit' });
+    p.on('close', (code) => { if (code !== 0) fehler++; fertig(); });
+})));
 console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : 'Fuenf Aufnahmen unter Grafiken/wechseln/ — danach bumpen, damit die ?v= wechseln.');
 process.exit(fehler ? 1 : 0);

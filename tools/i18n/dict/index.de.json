@@ -95,46 +95,6 @@
     "schliessen": "Schließen",
     "suche_schliessen": "Suche schließen"
   },
-  "sidebar": {
-    "myworklog": "MyWorkLog",
-    "ctrl_k": "Ctrl K",
-    "nfcchip": "NFC-Chip",
-    "zum_dashboard": "Zum Dashboard",
-    "suche_ctrlk": "Suche (Ctrl+K)",
-    "suche_k": "Suche (⌘K)",
-    "myworklog_logo": "MyWorkLog Logo",
-    "berichtsheft_ihkkonforme_ausbildungsnach": "Berichtsheft — IHK-konforme Ausbildungsnachweise",
-    "darf_der_chef_das_azubirechtechecker": "Darf der Chef das? — Azubi-Rechte-Checker",
-    "it_professional_hub_technikdeepdives": "IT Professional Hub — Technik-Deep-Dives",
-    "graphify": "Graphify",
-    "repoanalyse": "Repo-Analyse",
-    "analytics": "Analytics",
-    "impressum": "Impressum",
-    "dsgvo": "DSGVO",
-    "was_ist_myworklog": "Was ist MyWorkLog?"
-  },
-  "sidebarCloudText": {
-    "cloud": "Cloud"
-  },
-  "sidebarCloudSub": {
-    "laedt": "Lädt…"
-  },
-  "navPass": {
-    "ausbildungspass": "Ausbildungs-Pass",
-    "ausbildungspass_2": "Ausbildungs-Pass"
-  },
-  "navSchool": {
-    "berufsschule": "Berufsschule"
-  },
-  "navIhk": {
-    "ihk": "IHK"
-  },
-  "sidebarAvatar": {
-    "sk": "SK"
-  },
-  "sidebarNetLabel": {
-    "myworklog": "© MyWorkLog"
-  },
   "popoverAvatar": {
     "sk": "SK"
   },
@@ -152,6 +112,7 @@
     "apptour_starten": "App-Tour starten",
     "app_aktualisieren": "App aktualisieren",
     "appupdate_erzwingen_und_neu_laden": "App-Update erzwingen und neu laden",
+    "serviceworkerversion": "Service-Worker-Version",
     "profil_einstellungen": "Profil & Einstellungen"
   },
   "ppThemeLabel": {
@@ -171,9 +132,6 @@
   },
   "ppUpdateBadge": {
     "neu": "Neu"
-  },
-  "userGreeting": {
-    "willkommen": "Willkommen"
   },
   "hwTitle": {
     "geisterstunde_im_stundenzettel": "Geisterstunde im Stundenzettel."
@@ -1815,43 +1773,6 @@
   "impApplyBtn": {
     "eintraege_uebernehmen": "Einträge übernehmen"
   },
-  "mobNavDashboard": {
-    "dashboard": "Dashboard",
-    "dashboard_2": "Dashboard"
-  },
-  "mobNavPerformance": {
-    "bilanz": "Bilanz",
-    "bilanz_2": "Bilanz"
-  },
-  "mobNavInner": {
-    "bericht": "Bericht",
-    "berichtsheft": "Berichtsheft"
-  },
-  "mobNavHistory": {
-    "verlauf": "Verlauf",
-    "verlauf_2": "Verlauf"
-  },
-  "mobNavMore": {
-    "mehr": "Mehr",
-    "mehr_2": "Mehr"
-  },
-  "mobMoreSheet": {
-    "alle_seiten": "Alle Seiten",
-    "jahresansicht": "Jahresansicht",
-    "ziele": "Ziele",
-    "berufsschule": "Berufsschule",
-    "ihk": "IHK",
-    "monatsansicht": "Monatsansicht",
-    "wochenansicht": "Wochenansicht",
-    "cloud_upload": "Cloud Upload",
-    "cloud_download": "Cloud Download",
-    "nfcchip": "NFC-Chip",
-    "einstellungen": "Einstellungen",
-    "suche": "Suche",
-    "sidebar": "Sidebar",
-    "ausblenden": "Ausblenden",
-    "schliessen": "Schließen"
-  },
   "nfcTitle": {
     "nfcchip": "NFC-Chip"
   },
@@ -1859,7 +1780,7 @@
     "chip_mit_android_einrichten": "Chip mit Android einrichten",
     "dieser_browser_kann_keine_nfcchips": "Dieser Browser kann keine NFC-Chips beschreiben. Zum Einrichten brauchst du ein Android-Handy mit NFC.",
     "schalte_nfc_ein_und_oeffne": "Schalte NFC ein und öffne myworklog.de in Chrome.",
-    "waehle_im_menue_nfcchip_tippe": "Wähle im Menü „NFC-Chip“, tippe auf „Chip programmieren“ und halte den Chip ans Handy."
+    "waehle_unter_mehr_den_nfcchip": "Wähle unter „Mehr“ den „NFC-Chip“, tippe auf „Chip programmieren“ und halte den Chip ans Handy."
   },
   "nfcIOSHint": {
     "auf_dem_iphone_kannst_du": "Auf dem iPhone kannst du NFC-Tags mit der App „Kurzbefehle“ lesen."
@@ -1996,26 +1917,6 @@
   "impPasteArea": {
     "zeilen_aus_excel_markieren_kopieren": "Zeilen aus Excel markieren, kopieren (Strg+C) und hier einfügen (Strg+V)"
   },
-  "sidebarCollapseBtn": {
-    "sidebar_einklappen_ctrlb": "Sidebar einklappen (Ctrl+B)"
-  },
-  "sidebarCloudChip": {
-    "klick_daten_in_die_cloud": "Klick: Daten in die Cloud hochladen"
-  },
-  "sidebarCloudMore": {
-    "modus_wechseln_upload_download": "Modus wechseln: Upload ↔ Download",
-    "uploaddownload_umschalten": "Upload/Download umschalten"
-  },
-  "sidebarFooter": {
-    "profil_einstellungen": "Profil & Einstellungen",
-    "serviceworkerversion": "Service-Worker-Version"
-  },
-  "sidebarExpandFloat": {
-    "sidebar_ausklappen_ctrlb": "Sidebar ausklappen (Ctrl+B)"
-  },
-  "mainContent": {
-    "hilfe": "Hilfe"
-  },
   "hwClose": {
     "ausblenden": "Ausblenden",
     "ausblenden_2": "Ausblenden"
@@ -2062,14 +1963,8 @@
     "einstellungen": "Einstellungen",
     "einstellungen_2": "Einstellungen"
   },
-  "mobNavHandle": {
-    "navigation_ausblenden": "Navigation ausblenden"
-  },
   "viRail": {
     "kapitel": "Kapitel"
-  },
-  "mobileMenuToggle": {
-    "menue_oeffnen": "Menü öffnen"
   },
   "hwLaterne": {
     "fledermaeuse_rauslassen": "Fledermäuse rauslassen"
@@ -2218,9 +2113,6 @@
   },
   "weatherModal": {
     "wetter": "Wetter"
-  },
-  "mobNavRestoreBtn": {
-    "navigation_anzeigen": "Navigation anzeigen"
   },
   "nfcModal": {
     "schliessen": "Schließen"

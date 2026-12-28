@@ -30,11 +30,11 @@ function fixedDateClass(iso) {
 }
 
 console.log('\n1. Torwaechter im <head>');
-const gStart = TEMPLATE.indexOf('<script>(function(){\n  // 1. Sidebar collapse pre-apply');
+const gStart = TEMPLATE.indexOf('<script>(function(){\n  // Saison-Klassen vor dem ersten Zeichnen');
 const gEnd = TEMPLATE.indexOf('})();</script>', gStart);
 ok('Pre-Apply-Skript gefunden', gStart > 0 && gEnd > gStart);
 const GATE = TEMPLATE.slice(gStart + '<script>'.length, gEnd + '})();'.length);
-ok('Schritt 8 steht im Pre-Apply', GATE.includes('mwl-weihnachten-karte'));
+ok('Weihnachten steht im Skript vor dem ersten Zeichnen', GATE.includes('mwl-weihnachten-karte'));
 
 function gate({ now, ls = {} }) {
     const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', { url: 'http://localhost/', runScripts: 'outside-only' });
@@ -169,7 +169,7 @@ ok('Szene: Deko-Schleife faengt Fehler', SZENE.includes("catch (e) { console.war
 ok('Szene: steht in verdeckten Tabs', SZENE.includes('document.hidden') && SZENE.includes('visibilitychange'));
 ok('Szene: Bewegung aus bei reduzierter Bewegung', SZENE.includes('prefers-reduced-motion') && SZENE.includes('RUHIG'));
 ok('Szene: malt erst im Leerlauf', SZENE.includes('requestIdleCallback'));
-ok('Schneekante haengt am Handy in der Navigation', SZENE.includes("getElementById('mobNavInner')") && /\.wn-kante\.is-nav \{[^}]*bottom: 100%/.test(CSS));
+ok('Schneekante liegt ueber den Reitern am Handy, unter dem Ordnerruecken', /\.wn-kante \{[^}]*bottom: var\(--ord-b, 0px\)/.test(CSS) && /\.wn-kante\.is-nav \{ z-index: 101; \}/.test(CSS) && SZENE.includes('document.body.appendChild(st.kante)'));
 ok('Schneekante nie im Druck, faengt keine Klicks', /@media print[^}]*\.wn-kante/.test(CSS) && /\.wn-kante \{[^}]*pointer-events: none/.test(CSS));
 ok('Keine Eisblumen mehr (verworfen 22.11.2026)', !SZENE.includes('maleFrost'));
 ok('Gegenprobe: die Szene malt ueberhaupt eine Kante', SZENE.includes('function maleKante'));

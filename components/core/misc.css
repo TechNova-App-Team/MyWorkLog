@@ -9,8 +9,8 @@
         /* ===== NETWORK STATUS INDICATOR ===== */
         .net-status {
             position: fixed;
-            bottom: 10px;
-            left: 8px;
+            bottom: calc(10px + var(--ord-b, 0px));
+            left: calc(8px + var(--ord-l, 0px));
             z-index: 1500;
             display: none;
             flex-direction: column;
@@ -100,7 +100,6 @@
         .net-quality-fill { height: 100%; border-radius: 2px; transition: width 0.5s ease, background 0.3s; }
 
         @media (max-width: 600px) {
-            .net-status { bottom: 6px; left: 6px; }
             .net-status-panel { width: 250px; }
             #toastContainer { right: 10px; left: 10px; top: 12px; }
             #toastContainer .tt-toast { min-width: unset; max-width: unset; }
@@ -110,8 +109,8 @@
         .break-warning-banner {
             display: none;
             position: fixed;
-            bottom: 70px;
-            left: 50%;
+            bottom: calc(24px + var(--ord-b, 0px));
+            left: calc(50% + var(--ord-l, 0px) / 2);
             transform: translateX(-50%);
             background: linear-gradient(135deg, rgba(245,158,11,0.95) 0%, rgba(239,68,68,0.95) 100%);
             color: #fff;
@@ -135,11 +134,6 @@
         @keyframes breakPulse {
             0%, 100% { box-shadow: 0 8px 32px rgba(239,68,68,0.3); }
             50% { box-shadow: 0 8px 40px rgba(239,68,68,0.5); }
-        }
-        @media (min-width: 768px) {
-            .break-warning-banner {
-                bottom: 30px;
-            }
         }
 
         /* --- LOESCH-BESTAETIGUNG + RUECKGAENGIG (utils.js, showModernDeleteConfirm) ---
@@ -287,7 +281,7 @@
         .dc-undo {
             position: fixed;
             left: 50%;
-            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(24px + var(--ord-b, env(safe-area-inset-bottom, 0px)));
             z-index: 5000;
             display: flex;
             align-items: center;
@@ -324,10 +318,6 @@
         }
         .dc-undo__btn:hover { background: var(--hover-fill-strong); }
         .dc-undo__btn:active { transform: scale(0.97); }
-        @media (max-width: 767px) {
-            /* Ueber der Mobil-Navigation, nicht dahinter. */
-            .dc-undo { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
-        }
 
         @media (prefers-reduced-motion: reduce) {
             .dc-panel, .dc-undo { transition-property: opacity; }
@@ -431,4 +421,63 @@
         @media (prefers-reduced-motion: reduce) {
             .tour-spot.is-land::after, .tour-tap.is-go::before, .tour-tip__where.is-going { animation: none; }
             .tour-mark { translate: none; }
+        }
+
+        /* ── POST-SAVE CLOUD REMINDER TOAST ── */
+        .cloud-sync-prompt {
+            position: fixed;
+            bottom: calc(20px + var(--ord-b, 0px));
+            right: 20px;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px 10px 12px;
+            background: linear-gradient(165deg, rgba(22,22,30,0.98), rgba(12,12,18,0.99));
+            border: 1px solid rgba(var(--primary-rgb), 0.25);
+            border-radius: 12px;
+            box-shadow: 0 12px 40px -8px rgba(0,0,0,0.6), 0 0 0 1px rgba(var(--primary-rgb),0.08);
+            transform: translateY(140%);
+            opacity: 0;
+            transition: transform 0.32s cubic-bezier(0.16,1,0.3,1), opacity 0.22s;
+            max-width: 320px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            font-family: var(--font-main);
+        }
+        .cloud-sync-prompt.show { transform: translateY(0); opacity: 1; }
+        .cloud-sync-prompt svg { color: var(--primary); flex-shrink: 0; }
+        .cloud-sync-prompt-text { flex: 1; line-height: 1.3; font-weight: 500; }
+        .cloud-sync-prompt-text small { display: block; font-size: 0.66rem; color: var(--text-muted); margin-top: 1px; }
+        .cloud-sync-prompt-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 6px 11px;
+            border-radius: 7px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-main);
+            transition: filter 0.15s;
+        }
+        .cloud-sync-prompt-btn:hover { filter: brightness(1.12); }
+        .cloud-sync-prompt-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 2px 4px;
+            line-height: 1;
+            opacity: 0.6;
+            transition: opacity 0.15s;
+        }
+        .cloud-sync-prompt-close:hover { opacity: 1; }
+        @media (max-width: 540px) {
+            .cloud-sync-prompt { left: 12px; right: 12px; bottom: calc(12px + var(--ord-b, 0px)); max-width: none; }
+        }
+        [data-theme="light"] .cloud-sync-prompt {
+            background: linear-gradient(165deg, rgba(255,255,255,0.99), rgba(248,249,251,0.99));
+            border-color: rgba(var(--primary-rgb), 0.25);
         }

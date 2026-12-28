@@ -335,9 +335,9 @@
         .pwa-install-banner {
             display: none;
             position: fixed;
-            left: 16px;
+            left: calc(16px + var(--ord-l, 0px));
             right: 16px;
-            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(16px + var(--ord-b, env(safe-area-inset-bottom, 0px)));
             z-index: 99998;
             max-width: 440px;
             margin: 0 auto;
@@ -375,12 +375,11 @@
             .pwa-install-btn:not(.pwa-install-btn-primary):hover { background: var(--bg-surface-hover); }
         }
         /* Handy: ueber der Navigationsleiste (mobile-nav.css, 80 px), nicht darauf */
-        @media (max-width: 767px) { .pwa-install-banner { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }
         @media (prefers-reduced-motion: reduce) { .pwa-install-banner { transform: none; transition: opacity 0.2s ease; } }
     </style>
 
     <!-- ═══ EINSTELLUNGEN — Neubau 25.10.2026 ═══
-         Seitenleiste + Seiten statt sieben Reiter in einer Zeile. Die Seiten-Ids
+         Eigene Leiste links + Seiten statt sieben Reiter in einer Zeile. Die Seiten-Ids
          (settings-tab-<name>) und die Reiter-Namen bleiben: api-cloud-sync.js und
          ki-assistent.js haengen sich per Wrapper an switchSettingsTab('cloud'),
          das Dashboard ruft switchSettingsTab('work'). Neu dazu: appearance,
@@ -701,14 +700,6 @@
                                     var effective = initials(name, custom);
                                     avatarEl.textContent = effective;
 
-                                    // Spiegle direkt in Sidebar (#sidebarAvatar) und Popover (#popoverAvatar)
-                                    var sbAvatar = document.getElementById('sidebarAvatar');
-                                    var popAvatar = document.getElementById('popoverAvatar');
-                                    var displayInit = (effective && effective !== '?') ? effective : (name ? initials(name, '') : 'U');
-                                    if (displayInit === '?') displayInit = 'U';
-                                    if (sbAvatar) sbAvatar.textContent = displayInit;
-                                    if (popAvatar) popAvatar.textContent = displayInit;
-
                                     var jobOpt = jobSelect ? jobSelect.options[jobSelect.selectedIndex] : null;
                                     if (eigen){
                                         jobEl.textContent = eigen;
@@ -739,7 +730,7 @@
                                 if (nameInput) {
                                     nameInput.addEventListener('input', function(){
                                         sync();
-                                        if (typeof updateSidebarAvatar === 'function') updateSidebarAvatar();
+                                        if (typeof updateAvatar === 'function') updateAvatar();
                                     });
                                 }
                                 if (initialsInput) {
@@ -750,7 +741,7 @@
                                         if (st) st.avatarInitials = val;
                                         sync();
                                         if (typeof save === 'function') save();
-                                        if (typeof updateSidebarAvatar === 'function') updateSidebarAvatar();
+                                        if (typeof updateAvatar === 'function') updateAvatar();
                                     });
                                 }
                                 if (avatarEl && initialsInput) {
@@ -775,19 +766,12 @@
                                 }
                                 if (bundSelect) bundSelect.addEventListener('change', sync);
 
-                                function applyAllAvatars(){
+                                // Kuerzel nach dem Speichern ueberall nachziehen: hier und in der Navigation (Assets/js/ordner.js)
+                                window.updateAvatar = function(){
                                     var st = appSettings();
-                                    var custom = (st && st.avatarInitials) ? String(st.avatarInitials).trim().toUpperCase() : '';
-                                    var name = (st && st.name) ? String(st.name).trim() : '';
-                                    var t = initials(name, custom);
-                                    if (t === '?') t = 'U';
-                                    var sbAvatar = document.getElementById('sidebarAvatar');
-                                    var popAvatar = document.getElementById('popoverAvatar');
-                                    if (sbAvatar) sbAvatar.textContent = t;
-                                    if (popAvatar) popAvatar.textContent = t;
-                                    if (avatarEl) avatarEl.textContent = initials(name, custom);
-                                }
-                                window.updateSidebarAvatar = applyAllAvatars;
+                                    if (avatarEl) avatarEl.textContent = initials(st && st.name ? String(st.name).trim() : '', st && st.avatarInitials ? String(st.avatarInitials).trim().toUpperCase() : '');
+                                    if (window.mwlOrdner) mwlOrdner.stand();
+                                };
 
                                 // openSettings() writes values via .value = — kein Input-Event. Bei Modal-Open re-syncen.
                                 var modal = document.getElementById('settingsModal');
@@ -804,7 +788,7 @@
                                     obs.observe(modal, { attributes:true, attributeFilter:['class'] });
                                 }
                                 sync();
-                                applyAllAvatars();
+                                updateAvatar();
                             });
                         }
                         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

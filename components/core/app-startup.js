@@ -292,8 +292,7 @@
         if (!name) { if (inp) inp.focus(); return; }
         data.settings.name = name;
         save();
-        try { if (typeof updateSidebarAvatar === 'function') updateSidebarAvatar(); } catch (e) {}
-        try { if (typeof updateGreetingWeather === 'function') updateGreetingWeather(); } catch (e) {}
+        try { if (typeof updateAvatar === 'function') updateAvatar(); } catch (e) {}
         checkSetupHint();
     }
 

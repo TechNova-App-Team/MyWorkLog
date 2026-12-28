@@ -18,11 +18,11 @@
    Systemschrift. Kopf jeder Seite laedt /Assets/fonts/bricolage-grotesque-geist-*.css.
    Keine Grossbuchstaben-Etiketten (Markenregel seit v8.1.8). */
 :root {
-    --bg-deep: #030305;
-    --bg-grund: #08090d;   /* Seitengrund; --bg-deep bleibt fuer eingelassene Felder */
-    --bg-card: #0d0e12;
-    --bg-card-solid: #101014;
-    --bg-elevated: #17181e;
+    --bg-deep: #0b0b10;
+    --bg-grund: #121218;   /* Seitengrund, dieselbe Farbe wie das Blatt der App (core.css --bg-deep); --bg-deep bleibt fuer eingelassene Felder */
+    --bg-card: #17181e;
+    --bg-card-solid: #1a1b21;
+    --bg-elevated: #202128;
     --primary: #5578a8;
     --primary-rgb: 85, 120, 168;
     --success: #34d399;
@@ -75,7 +75,7 @@ strong { color: var(--text); font-weight: 600; }
    Geblieben ist ein einzelner, sehr flacher Lichtschein hinter dem
    Kopfbereich. Statisch, also keine Bewegung, die man wegblenden muesste. */
 /* Grund seit 28.11.2026 wie /preise/ und /impressum/ (Wunsch des Nutzers: nicht ganz
-   schwarz, „man soll sehen, dass da einer existiert“): #08090d, zwei Lichtscheine im
+   schwarz, „man soll sehen, dass da einer existiert“): seit v10.5 #121218 wie das Blatt der Navigation, zwei Lichtscheine im
    Akzent und feine Heftlinien oben, die nach unten auslaufen. Werte aus preise.css. */
 .ambient {
     position: fixed; inset: 0;

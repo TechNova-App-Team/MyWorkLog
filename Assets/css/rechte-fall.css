@@ -163,7 +163,7 @@
     margin-bottom: 96px;
 }
 .rf-inhalt { max-width: 66ch; }
-.rf-seite { position: sticky; top: 28px; display: grid; gap: 14px; }
+.rf-seite { position: sticky; top: calc(28px + var(--ord-t, 0px)); display: grid; gap: 14px; }
 .rf-block { margin-bottom: 56px; }
 .rf-block:last-child { margin-bottom: 0; }
 .rf-h2 {

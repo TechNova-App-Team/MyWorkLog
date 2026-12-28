@@ -40,6 +40,8 @@
     html.g-offen .ai-studio-fab { display: none; }
 }
 @media (max-width: 899px) {
+    /* Das Werkzeug liegt ueber den Reitern der Navigation, deren Platz entfaellt so lange. */
+    html.mit-ordner.g-offen { --ord-b: 0px; }
     html.g-offen body { padding-bottom: 56dvh; }
     html.g-offen .aic { bottom: 56dvh; }
     html.g-offen .ai-studio-fab { display: none; }

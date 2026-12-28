@@ -20,7 +20,7 @@ document.documentElement.className += ' js';</script>
     <link rel="alternate" hreflang="en" href="https://myworklog.de/en/about/">
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/about/">
     <meta name="keywords" content="Azubi Zeiterfassung, Berichtsheft digital, Gleitzeitkonto App, Ausbildung Arbeitszeitnachweis, Überstundenrechner Azubi, IHK Berichtsheft, Stundenkonto, Ausbildungsnachweis, Zeiterfassung Auszubildende, Arbeitszeit App kostenlos">
-    <script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
+    <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
     <link href="/Assets/fonts/bricolage-grotesque-geist-c01377dd.css?v=8f683a9f48" rel="stylesheet">
     <!-- Zweite Schriftdatei nur fuer Caveat (Handschrift auf dem Heftblatt der Demo);
          Geist/Bricolage darin zeigen auf dieselben woff2 und laden nicht doppelt. -->
@@ -29,7 +29,7 @@ document.documentElement.className += ' js';</script>
     <!-- about-erlebnis.js liest das ?v= dieses Links fuer den import() der
          3D-Buehne — so stempelt stamp-assets auch das dynamisch geladene Modul. -->
     <link rel="modulepreload" href="/Assets/js/about-buehne.js?v=ec279535a7">
-    <script defer src="/Assets/js/about-erlebnis.js?v=e48cdf6c06"></script>
+    <script defer src="/Assets/js/about-erlebnis.js?v=044874efea"></script>
     <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
     <!-- Bewusst OHNE defer: das Inline-Skript vor </body> ist ein klassisches
          Skript und laeuft, sobald der Parser es erreicht — also VOR jedem
@@ -850,8 +850,8 @@ document.documentElement.className += ' js';</script>
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
-    <script src="/components/weihnachten/weihnachten-seite.js?v=6564dd4071"></script>
-    <script src="/components/silvester/silvester-seite.js?v=e9baa53ff7"></script>
+    <script src="/components/weihnachten/weihnachten-seite.js?v=bb7823f54f"></script>
+    <script src="/components/silvester/silvester-seite.js?v=246ebbfb72"></script>
 </head>
 <body>
 
@@ -912,10 +912,10 @@ document.documentElement.className += ' js';</script>
         <canvas class="bu-cv" aria-hidden="true"></canvas>
         <div class="bu-flachbild">
             <figure class="bu-screen">
-                <img data-rolle="laptop" src="/Grafiken/about/dashboard.webp?v=d4254ad2cc" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Dashboard von MyWorkLog am Rechner: Begrüßung, Wochenstunden und Gleitzeit, darunter der Verlauf der Woche, Heute, Urlaub und Kalender">
+                <img data-rolle="laptop" src="/Grafiken/about/dashboard.webp?v=bc60e59de5" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Dashboard von MyWorkLog am Rechner: Begrüßung, Wochenstunden und Gleitzeit, darunter der Verlauf der Woche, Heute, Urlaub und Kalender">
             </figure>
             <figure class="bu-phone">
-                <img data-rolle="handy" src="/Grafiken/about/handy.webp?v=1530a7faa5" width="780" height="1688" loading="lazy" decoding="async" alt="Dashboard von MyWorkLog am Handy: Begrüßung, Wochenstunden und Gleitzeit nebeneinander, darunter die Woche, unten die Leiste mit Dashboard, Bilanz, Bericht, Verlauf und Mehr">
+                <img data-rolle="handy" src="/Grafiken/about/handy.webp?v=85ac2e7196" width="780" height="1688" loading="lazy" decoding="async" alt="Dashboard von MyWorkLog am Handy: Begrüßung, Wochenstunden und Gleitzeit nebeneinander, darunter die Woche, unten die Leiste mit Dashboard, Bilanz, Bericht, Verlauf und Mehr">
             </figure>
         </div>
         <img hidden alt="" data-rolle="blatt" data-src="/Grafiken/intro/blatt-klassisch.webp?v=367037d911">
@@ -925,7 +925,7 @@ document.documentElement.className += ' js';</script>
         <div class="bu-foot shell">
             <div class="bu-badge">
                 <span class="bu-badge-dot"></span>
-                <span>Version <span data-version translate="no">10.4.6</span> — Live</span>
+                <span>Version <span data-version translate="no">10.5.0</span> — Live</span>
             </div>
             <h1 class="bu-title">Zeiterfassung &amp; Berichtsheft für Auszubildende.</h1>
             <div class="bu-row">
@@ -947,7 +947,7 @@ document.documentElement.className += ' js';</script>
      Ueberblenden laeuft; Ueberblenden gab Doppelbilder). data-von = erstes Bild eines Kapitels (1-basiert, wie die Dateinamen):
      Stand 1–14, Woche 15–26, Heute 27–41, Urlaub 42–56, Kalender 57–68.
      .fi-phone hat dieselben Masse wie das 3D-Handy am Ende der Buehne. -->
-<section class="fi" id="film" data-frames="/Grafiken/about/film-1/" data-count="68">
+<section class="fi" id="film" data-frames="/Grafiken/about/film-2/" data-count="68">
     <div class="fi-stick">
         <div class="fi-kopf">
             <span class="section-eyebrow">Ein Blick in die App</span>
@@ -1131,13 +1131,13 @@ document.documentElement.className += ' js';</script>
         <div class="stage stage-duo">
             <figure class="screen" data-reveal style="--i:0">
                 <div class="screen-in">
-                    <img src="/Grafiken/about/berichtsheft.webp?v=cb41e6facd" width="2880" height="1800" loading="lazy" decoding="async" alt="Berichtsheft von MyWorkLog: die laufende Woche als Heftblatt mit Tagen, daneben Serie, Fortschritt der Ausbildung, Lücken und Wochen, die auf Unterschrift warten">
+                    <img src="/Grafiken/about/berichtsheft.webp?v=57d3eccba7" width="2880" height="1800" loading="lazy" decoding="async" alt="Berichtsheft von MyWorkLog: die laufende Woche als Heftblatt mit Tagen, daneben Serie, Fortschritt der Ausbildung, Lücken und Wochen, die auf Unterschrift warten">
                 </div>
                 <figcaption class="stage-cap"><b>Berichtsheft.</b> <span>Jede Woche mit Stand und Stunden, das Jahr als Übersicht, der Ausbildungsnachweis als PDF im Vordruck deiner Kammer.</span></figcaption>
             </figure>
             <figure class="screen" data-reveal style="--i:1">
                 <div class="screen-in">
-                    <img src="/Grafiken/about/rechte-checker.webp?v=39a9468bcb" width="2880" height="1800" loading="lazy" decoding="async" alt="Rechte-Checker von MyWorkLog, Fall Überstunden: die Frage „Muss ich länger bleiben?“, daneben die Kurzantwort „Kommt drauf an“ mit Tipp und den Paragraphen aus Jugendarbeitsschutz- und Arbeitszeitgesetz, darunter die ganze Antwort">
+                    <img src="/Grafiken/about/rechte-checker.webp?v=ec0217e8ca" width="2880" height="1800" loading="lazy" decoding="async" alt="Rechte-Checker von MyWorkLog, Fall Überstunden: die Frage „Muss ich länger bleiben?“, daneben die Kurzantwort „Kommt drauf an“ mit Tipp und den Paragraphen aus Jugendarbeitsschutz- und Arbeitszeitgesetz, darunter die ganze Antwort">
                 </div>
                 <figcaption class="stage-cap"><b>Rechte-Checker.</b> <span>Über hundert Fälle aus dem Azubi-Alltag, jeder mit kurzer Antwort, Paragraph und fertiger E-Mail-Vorlage.</span></figcaption>
             </figure>
@@ -1600,8 +1600,8 @@ document.documentElement.className += ' js';</script>
                     </div>
                 </div>
                 <dl class="maker-facts">
-                    <div><dt>Releases</dt><dd id="makerReleases" data-release-count translate="no">447</dd></div>
-                    <div><dt>aktuelle Version</dt><dd data-version translate="no">10.4.6</dd></div>
+                    <div><dt>Releases</dt><dd id="makerReleases" data-release-count translate="no">448</dd></div>
+                    <div><dt>aktuelle Version</dt><dd data-version translate="no">10.5.0</dd></div>
                     <div><dt>Personen im Team</dt><dd translate="no">1</dd></div>
                 </dl>
             </div>

@@ -47,8 +47,9 @@ class CDP {
   on(method, h) { if (!this.handlers.has(method)) this.handlers.set(method, []); this.handlers.get(method).push(h); }
 }
 
+let naechsterPort = 9400 + Math.floor(Math.random() * 60);
 async function browser(w, h, dpr, url, nachLaden) {
-  const port = 9400 + Math.floor(Math.random() * 80);
+  const port = naechsterPort++;   // vier Browser gleichzeitig: gewuerfelt traefen sich zwei
   const profil = mkdtempSync(join(tmpdir(), 'mwl-shot-'));
   const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profil}`,
     `--window-size=${w},${h}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions',
@@ -63,14 +64,9 @@ async function browser(w, h, dpr, url, nachLaden) {
   const src = 'try{' + Object.entries(SEED).map(([k, v]) =>
     `localStorage.setItem(${JSON.stringify(k)}, ${JSON.stringify(typeof v === 'string' ? v : JSON.stringify(v))});`).join('') + '}catch(e){}';
   await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: src });
-  // Die Uhr der Seite steht auf dem letzten Freitag des Seeds, 17:30. Der Seed
-  // endet dort (about-screenshots.mjs); an einem Montag aufgenommen zeigte der
-  // Film sonst eine leere Woche "0,0 / 39,5 h" (gemessen 19.10.2026). Die Zeit
-  // laeuft ab da normal weiter, nur der Ausgangspunkt ist verschoben.
-  const fr = new Date(); fr.setHours(17, 30, 0, 0); while (fr.getDay() !== 5) fr.setDate(fr.getDate() - 1);
-  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{const D=Date,off=${fr.getTime()}-D.now();
-    class F extends D{constructor(...a){a.length?super(...a):super(D.now()+off);}static now(){return D.now()+off;}}
-    globalThis.Date=F;})();` });
+  // Die Uhr der Seite stellt about-screenshots.mjs auf einen gewoehnlichen Freitagnachmittag. An einem Montag
+  // aufgenommen zeigte der Film sonst eine leere Woche "0,0 / 39,5 h" (gemessen 19.10.2026).
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: readFileSync(join(HERE, 'about-screenshots.zeit.js'), 'utf8') });
   const geladen = new Promise(r => cdp.on('Page.loadEventFired', r));
   await cdp.send('Page.navigate', { url });
   await geladen; await sleep(3500);
@@ -87,31 +83,35 @@ async function browser(w, h, dpr, url, nachLaden) {
 }
 
 // Weg mit allem, was beim ersten Besuch ueber der Seite liegt
-// Der schwebende Menueknopf liegt am Handy ueber dem Seitenkopf — im Film
-// verdeckte er die Ueberschrift der obersten Karte ("URL" von "Urlaub uebrig").
 // Der Hinweis "Deine Daten liegen nur auf diesem Geraet" (.data-note-page) steht
 // unter den Karten; der Film wendete bis 18.10.2026 genau dort — als Schluss-
 // bild eines Intros die falsche Botschaft (Nutzer, 19.10.2026).
-const AUFRAEUMEN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();var mt=document.getElementById('mobileMenuToggle');if(mt)mt.style.display='none';document.querySelectorAll('.toast,.smart-notification,.data-note-page').forEach(e=>e.remove());";
+const AUFRAEUMEN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();document.querySelectorAll('.toast,.smart-notification,.data-note-page,#passBanner,.pass-aktion').forEach(e=>e.remove());";
 
 async function film(name, w, h, dpr, url, vorbereiten, sekunden) {
-  const b = await browser(w, h, dpr, url, vorbereiten);
   const tmp = mkdtempSync(join(tmpdir(), 'mwl-film-'));
-  const n = Math.round(sekunden * 30);
+  const n = Math.round(sekunden * 30), TEILE = 4;
   try {
-    for (let i = 0; i < n; i++) {
-      await b.js(`window.__f(${i / n})`);
-      await sleep(40);
-      const { data } = await b.cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92 });
-      writeFileSync(join(tmp, `f${String(i).padStart(4, '0')}.jpg`), Buffer.from(data, 'base64'));
-    }
+    // __f(t) haengt nur an t, also teilen sich vier Browser die Bilder (allein: ueber drei Minuten).
+    await Promise.all(Array.from({ length: TEILE }, async (_, teil) => {
+      await sleep(teil * 700);
+      const b = await browser(w, h, dpr, url, vorbereiten);
+      try {
+        for (let i = Math.floor(n * teil / TEILE); i < Math.floor(n * (teil + 1) / TEILE); i++) {
+          await b.js(`window.__f(${i / n})`);
+          await sleep(40);
+          const { data } = await b.cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92 });
+          writeFileSync(join(tmp, `f${String(i).padStart(4, '0')}.jpg`), Buffer.from(data, 'base64'));
+        }
+      } finally { await b.zu(); }
+    }));
     const ziel = join(OUT, name + '.mp4');
     const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', join(tmp, 'f%04d.jpg'),
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
       '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-an', ziel], { encoding: 'utf8' });
     if (ff.status !== 0) throw new Error('ffmpeg: ' + ff.stderr);
     console.log(`${ziel}  ${n} Bilder`);
-  } finally { await b.zu(); rmSync(tmp, { recursive: true, force: true }); }
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 
 // Ein Blatt: PDF-Dialog oeffnen, Vorlage waehlen, die Vorschau allein auf die

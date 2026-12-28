@@ -1354,8 +1354,9 @@
             // Platz messen und ggf. nach oben klappen. Die mobile Bottom-Nav liegt
             // über dem Inhalt — ihre Höhe zählt nicht als freier Platz.
             const r = picker.getBoundingClientRect();
-            const nav = document.querySelector('.mobile-bottom-nav, .mobile-bottom-nav-inner');
-            const navH = (nav && getComputedStyle(nav).display !== 'none') ? nav.getBoundingClientRect().height + 8 : 0;
+            // In einem Dialog liegt die Leiste darunter und nimmt keinen Platz weg.
+            const nav = window.mwlOrdner && !mwlOrdner.links() && !picker.closest('.modal, .dn-drawer') ? mwlOrdner.ruecken() : null;
+            const navH = nav ? nav.getBoundingClientRect().height : 0;
             const spaceBelow = window.innerHeight - r.bottom - navH - 12;
             const spaceAbove = r.top - 12;
             const need = Math.min(panel.scrollHeight + 12, 320);

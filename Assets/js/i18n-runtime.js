@@ -175,10 +175,9 @@
     'Buchen': 'Book',
     'Datum': 'Date',
 
-    // ─── Sidebar- und Command-Palette-Labels ───
-    // Die Sidebar wird aus data.settings.nav gerendert, die Labels liegen also
-    // in den NUTZERDATEN und nicht im HTML — die statische Pipeline kann sie
-    // gar nicht sehen. Deshalb hier.
+    // ─── Schnellsuche und Seitentitel ───
+    // Entstehen erst im Browser (schnellsuche.js, tab-navigation.js), die
+    // statische Pipeline sieht sie nicht. Die Navigation uebersetzt sich selbst (ordner.js).
     'Verlauf': 'History',
     'Bilanz': 'Summary',
     'Jahresansicht': 'Year view',
@@ -186,6 +185,7 @@
     'Monatvergleich': 'Month comparison',
     'Neu': 'New',
     'Anleitung / Tour': 'Guide / tour',
+    'Keine Treffer gefunden': 'No results',
     'NFC-Chip einrichten': 'Set up NFC chip',
     'Aufgaben Manager': 'Task manager',
     'Rechte-Checker': 'Rights checker',
@@ -294,9 +294,7 @@
     'Jahresübersicht & Insights': 'Year overview & insights',
     'Monats-Vergleich & Detailanalyse': 'Month comparison & detail analysis',
     'Wochenansicht': 'Week view',
-    // Sidebar-Label + Command-Palette + Seitentitel. Steht in
-    // data.settings.nav bzw. wird von tab-navigation.js erzeugt — die
-    // statische Pipeline sieht davon nichts.
+    // Schnellsuche + Seitentitel, siehe oben.
     'Urlaubsplaner': 'Vacation planner',
     'AI-Bot Assistent': 'AI bot assistant',
     'Aufgaben': 'Tasks',
@@ -316,7 +314,7 @@
     'IHK-Berichtsheft endet 2026': 'IHK report book ends in 2026',
     'Für Ausbilder': 'For trainers',
     'Produkt': 'Product',
-    'Ausbildungs-Pass': 'Training pass',
+    'Ausbildungs-Pass': 'Apprenticeship Pass',
     'Mehrere Wochen auf einmal schreiben, diktieren, Prüfungs-Check und doppelt so viel KI am Tag. Einmal zahlen ab 9,99 €, kein Abo.': 'Write several weeks at once, dictate, run the exam check and get twice as much AI per day. Pay once from €9.99, no subscription.',
     'Pass ansehen': 'See the pass',
     'Ressourcen': 'Resources',
@@ -584,15 +582,6 @@
     [/Konsistenz-Score/g, 'Consistency score'],
     [/Deine produktivste Woche/g, 'Your most productive week'],
     [/Jahresende Prognose/g, 'Year-end forecast'],
-    // Begruessung im Dashboard-Kopf (weather.js updateGreetingWeather).
-    // Muss eine Regel sein, kein MAP-Eintrag: der Nutzername haengt im selben
-    // Textknoten ("Guten Abend, Sven") und darf natuerlich nicht angefasst werden.
-    [/\bGuten Morgen\b/g, 'Good morning'],
-    [/\bGuten Vormittag\b/g, 'Good morning'],
-    [/\bGuten Nachmittag\b/g, 'Good afternoon'],
-    [/\bGuten Abend\b/g, 'Good evening'],
-    [/\bGute Nacht\b/g, 'Good night'],
-    [/\bWetter anzeigen\b/g, 'Show weather'],
     // Eintragstypen NUR verankert ersetzen — hinter dem Typ-Emoji oder als
     // Segment zwischen Trennzeichen. Freistehend waeren sie zu gefaehrlich
     // (siehe Kommentar bei den geloeschten WORD_RULES).
@@ -782,6 +771,9 @@
     var ruled = applyRules(key);
     return ruled === key ? null : ruled;
   }
+
+  // Fuer die Schnellsuche: auf /en/ muss „Week view“ zum deutschen Eintrag fuehren.
+  window.mwlEn = function (s) { return translate(s) || s; };
 
   function translateTextNode(node) {
     var v = node.nodeValue;

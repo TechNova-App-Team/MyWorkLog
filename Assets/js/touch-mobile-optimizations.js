@@ -37,36 +37,6 @@
         (document.head || document.documentElement).appendChild(s);
     }
 
-    // ── Tastatur offen? → .is-keyboard-open an <html> ──────────────────────
-    // Leser: mobile-nav.css blendet die untere Leiste aus, solange die
-    // Bildschirm-Tastatur steht. visualViewport kennt die Tastatur, innerHeight nicht.
-    function setupKeyboardClass(root) {
-        var vv = window.visualViewport;
-        var raf = 0;
-        var open = null;
-        function apply() {
-            raf = 0;
-            // Erst lesen, dann schreiben — und nur bei einem Wechsel. Jede
-            // Aenderung am <html> macht den ganzen Baum (~10.000 Elemente)
-            // schmutzig, und dieser Handler laeuft bei jedem visualViewport-Scroll.
-            var innerH = window.innerHeight;
-            var kb = vv ? Math.max(0, Math.round(innerH - vv.height - vv.offsetTop)) : 0;
-            var now = kb > 120;
-            if (now !== open) {
-                open = now;
-                root.classList.toggle('is-keyboard-open', now);
-            }
-        }
-        function schedule() { if (!raf) raf = requestAnimationFrame(apply); }
-        apply();
-        window.addEventListener('resize', schedule, { passive: true });
-        window.addEventListener('orientationchange', schedule, { passive: true });
-        if (vv) {
-            vv.addEventListener('resize', schedule, { passive: true });
-            vv.addEventListener('scroll', schedule, { passive: true });
-        }
-    }
-
     // ── Delegiertes Druck-Feedback ─────────────────────────────────────────
     // Ein Satz Listener am document deckt ALLE (auch dynamisch eingefügte)
     // Tappables ab. Wird über pointer/touch-cancel, scroll und blur garantiert
@@ -74,7 +44,7 @@
     // `button` deckt jeden Knopf ab; eigene Klassen stehen hier nur fuer
     // Nicht-Knoepfe (Links, divs).
     function setupPressFeedback() {
-        var SEL = 'button, .btn, [role="button"], a.back-btn, .nav-item';
+        var SEL = 'button, .btn, [role="button"], a.back-btn';
         var current = null;
         function press(e) {
             var el = e.target && e.target.closest ? e.target.closest(SEL) : null;
@@ -125,7 +95,6 @@
         // Lesung kostet dann nichts. Erst eine Klasse am <html> oder ein neues
         // <style> davor erzwingt einen kompletten Style-Durchlauf (gemessen
         // 2 x 12 ms Desktop, vor dem ersten Paint).
-        setupKeyboardClass(root);
 
         injectBaseCSS();
         if (isTouch) {

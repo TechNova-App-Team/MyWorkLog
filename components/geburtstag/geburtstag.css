@@ -40,21 +40,9 @@ html.mwl-geburtstag[data-theme="light"] {
 }
 
 /* ─── Marken ────────────────────────────────────────────────────────── */
-/* Das Logo traegt stroke="var(--primary)" als Attribut; eine CSS-Eigenschaft
-   schlaegt jedes Praesentationsattribut. Die Ringe haben KEIN fill-Attribut
-   (erben none vom <svg>) — nur der Drehpunkt hat eins, deshalb circle[fill]. */
-html.mwl-geburtstag .brand-logo svg path,
-html.mwl-geburtstag .brand-logo svg circle { stroke: var(--gb-gold); }
-html.mwl-geburtstag .brand-logo svg circle[fill] { fill: var(--gb-gold); }
-html.mwl-geburtstag .brand-logo:hover svg { filter: drop-shadow(0 0 8px var(--gb-gold)); }
-
-html.mwl-geburtstag .brand {
-    background-image: linear-gradient(135deg, #fff 0%, var(--gb-gold) 55%, var(--gb-gold-hell) 100%);
-}
-html.mwl-geburtstag[data-theme="light"] .brand {
-    background-image: linear-gradient(135deg, var(--text-main) 0%, var(--gb-gold-tief) 100%);
-}
-html.mwl-geburtstag .brand:focus-visible { outline-color: var(--gb-gold); }
+/* Das Zeichen oben im Ordnerruecken (Assets/js/ordner.js) traegt seine Farbe als Attribut; CSS schlaegt das. */
+html.mwl-geburtstag .ord-marke svg path { stroke: var(--gb-gold); }
+html.mwl-geburtstag .ord-marke svg circle { fill: var(--gb-gold); }
 
 html.mwl-geburtstag .vi-logo { text-shadow: 0 0 80px rgba(var(--gb-gold-rgb), 0.38); }
 html.mwl-geburtstag .vi-caret { color: var(--gb-gold); }
@@ -346,11 +334,4 @@ html.mwl-geburtstag[data-theme="light"] .gb-btn--primary { color: #fff; }
         0%   { stroke-dashoffset: 0; opacity: 0.7; }
         100% { stroke-dashoffset: 0; opacity: 0; }
     }
-}
-
-/* Unter 1024 px schwebt #mobileMenuToggle oben links ueber der Kerze (wie bei
-   .setup-card in dashboard.css, gemessen 31.10.2026 an der Halloween-Karte). */
-@media (max-width: 1023px) {
-    html.mwl-geburtstag-karte .gb-card { margin-top: 56px; }
-    html.mwl-geburtstag-karte .gb-card ~ .setup-card { margin-top: 0; }
 }

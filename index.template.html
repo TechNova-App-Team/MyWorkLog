@@ -229,42 +229,8 @@
 })();
 </script>
 <script>(function(){
-  // 1. Sidebar collapse pre-apply
-  try{if(localStorage.getItem('sidebar_collapsed')==='true'&&window.innerWidth>=1024){document.documentElement.setAttribute('data-sb-pre-col','');}}catch(e){}
-  // 3. Nav section collapsed pre-apply
-  try{
-    // Neue Nutzer (keine Eintraege, nie eine Gruppe angefasst) starten mit
-    // eingeklapptem "Hilfe & Rechtliches" (Graphify, Repo-Analyse, Impressum …):
-    // 1638 px Seitenleiste auf 980 px Platz (gemessen bei 1270 px Fensterhoehe).
-    // "Tools" bleibt bewusst offen — dort stehen Einstellungen, Tour und Backup,
-    // genau das, was man am Anfang braucht. Einmal geschrieben, gilt danach nur
-    // noch, was der Nutzer selbst klickt.
-    if(localStorage.getItem('sidebar_sections')===null){
-      var td=null;try{td=JSON.parse(localStorage.getItem('tg_pro_data')||'null');}catch(e){}
-      if(!(td&&Array.isArray(td.entries)&&td.entries.length)){
-        localStorage.setItem('sidebar_sections',JSON.stringify({legal:false}));
-      }
-    }
-    var ss=JSON.parse(localStorage.getItem('sidebar_sections')||'{}');
-    var cg=Object.keys(ss).filter(function(k){return ss[k]===false;});
-    if(cg.length){
-      var sR=cg.map(function(k){return 'html[data-sb-pre-sec] .nav-section-group[data-group="'+k+'"]{max-height:0!important;opacity:0!important;transition:none!important}'}).join('');
-      var sS=document.createElement('style');sS.id='cls-nav-sec';sS.textContent=sR;document.head.appendChild(sS);
-      document.documentElement.setAttribute('data-sb-pre-sec','');
-    }
-  }catch(e){}
-  // 4. Pre-apply full-width for mobile/tablet (<1024px) — prevents margin-left shift when init-app.js adds full-width class
-  try{if(window.innerWidth<1024){document.documentElement.setAttribute('data-pre-fw','');}}catch(e){}
-  // 5. Lock sidebar+mainContent position before any CSS loads — eliminates CLS from flex-flow reflow
-  try{
-    var _sbC2=localStorage.getItem('sidebar_collapsed')==='true';
-    var _sbW=_sbC2?64:220;
-    var _ml2=window.innerWidth>=1024?_sbW:0;
-    var _css='.sidebar{position:fixed!important;top:0;left:0;height:100%!important;width:'+_sbW+'px!important;z-index:100!important}';
-    if(_ml2>0){_css+='#mainContent{margin-left:'+_ml2+'px!important;width:calc(100% - '+_ml2+'px)!important}';}
-    var _mS3=document.createElement('style');_mS3.id='cls-main-pos';_mS3.textContent=_css;document.head.appendChild(_mS3);
-  }catch(e){}
-  // 6. Geburtstag (12.09. 0 Uhr bis 13.09. 13 Uhr, jedes Jahr): Marken gold + Kerzenkarte. VOR dem
+  // Saison-Klassen vor dem ersten Zeichnen (die Tests in tools/ finden das Skript ueber diese Zeile)
+  // 1. Geburtstag (12.09. 0 Uhr bis 13.09. 13 Uhr, jedes Jahr): Marken gold + Kerzenkarte. VOR dem
   //    ersten Zeichnen, sonst blitzt das Logo blau auf und die Karte schiebt das Dashboard.
   //    Test an anderen Tagen: localStorage.mwl_geburtstag_test = '1'. Details: components/geburtstag/
   try{
@@ -272,7 +238,7 @@
     if(gbTag){document.documentElement.classList.add('mwl-geburtstag');
       if(localStorage.getItem('mwl_geburtstag_'+gbD.getFullYear())!=='weg')document.documentElement.classList.add('mwl-geburtstag-karte');}
   }catch(e){}
-  // 7. Halloween (31.10. 0 Uhr bis 02.11. 7 Uhr, Wunsch des Nutzers 01.11.2026: bis Montagmorgen): Marken kuerbisorange + Laternen-Karte, aus
+  // 2. Halloween (31.10. 0 Uhr bis 02.11. 7 Uhr, Wunsch des Nutzers 01.11.2026: bis Montagmorgen): Marken kuerbisorange + Laternen-Karte, aus
   //    demselben Grund VOR dem ersten Zeichnen. Test: localStorage.mwl_halloween_test = '1'.
   //    Details: components/halloween/
   try{
@@ -280,7 +246,7 @@
     if(hwTag){document.documentElement.classList.add('mwl-halloween');
       if(localStorage.getItem('mwl_halloween_'+hwD.getFullYear())!=='weg')document.documentElement.classList.add('mwl-halloween-karte');}
   }catch(e){}
-  // 8. Weihnachten (01.12. 0 Uhr bis 27.12. 7 Uhr): Grusszeile + Schnee und Schneekante, aus demselben
+  // 3. Weihnachten (01.12. 0 Uhr bis 27.12. 7 Uhr): Grusszeile + Schnee und Schneekante, aus demselben
   //    Grund VOR dem ersten Zeichnen. Test: localStorage.mwl_weihnachten_test = '1'. Details: components/weihnachten/
   try{
     var wnD=new Date(),wnTag=(wnD.getMonth()===11&&(wnD.getDate()<27||(wnD.getDate()===27&&wnD.getHours()<7)))||localStorage.getItem('mwl_weihnachten_test')==='1';
@@ -288,7 +254,7 @@
       if(localStorage.getItem('mwl_weihnachten_'+wnD.getFullYear())!=='weg')document.documentElement.classList.add('mwl-weihnachten-karte');
       if(localStorage.getItem('mwl_weihnachten_ruhe_'+wnD.getFullYear())!=='1')document.documentElement.classList.add('mwl-weihnachten-deko');}
   }catch(e){}
-  // 9. Silvester (30.12. 0 Uhr bis 02.01. 7 Uhr): Countdown + Feuerwerk hinter der App, VOR dem ersten Zeichnen.
+  // 4. Silvester (30.12. 0 Uhr bis 02.01. 7 Uhr): Countdown + Feuerwerk hinter der App, VOR dem ersten Zeichnen.
   //    Schluessel tragen das NEUE Jahr. Test: localStorage.mwl_silvester_test = '1' oder 'finale'. Details: components/silvester/
   try{
     var svD=new Date(),svM=svD.getMonth(),svT=svD.getDate(),svX=localStorage.getItem('mwl_silvester_test');
@@ -342,7 +308,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
 <meta name="rating" content="general">
 <meta name="referrer" content="origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
-<meta name="generator" content="MyWorkLog v10.4.6">
+<meta name="generator" content="MyWorkLog v10.5.0">
 
 <!-- ===== CANONICAL & ALTERNATE ===== -->
 <link rel="canonical" href="https://myworklog.de/">
@@ -432,7 +398,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
       "applicationSubCategory": "Zeiterfassung",
       "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
       "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-      "softwareVersion": "10.4.6",
+      "softwareVersion": "10.5.0",
       "datePublished": "2025-01-01",
       "dateModified": "2026-12-28",
       "inLanguage": "de",
@@ -617,8 +583,8 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
 
 <!-- Local Scripts (defer für korrektes Laden) -->
 <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
-<script defer src="/Assets/js/shortcuts.js?v=2e9b63b427"></script>
-<script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
+<script defer src="/Assets/js/shortcuts.js?v=225515324a"></script>
+<script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
 <!-- External CDN Scripts (nur was beim Start wirklich gebraucht wird) -->
 <!-- Three.js, SimplePeer, jsPDF, html2canvas: lazy-loaded on demand -->
 <!-- Cloudflare Web Analytics (Lazy: 2s nach load → Lighthouse sieht die deprecated APIs nicht) -->
@@ -674,22 +640,24 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 
     <!-- ═══ Component CSS (externalized) ═══ -->
     <!-- Critical — block render until loaded -->
-    <link rel="stylesheet" href="/components/core/core.css?v=ffd164896d">
-    <link rel="stylesheet" href="/components/core/alerts.css?v=b8c139902a">
-    <link rel="stylesheet" href="/components/dashboard/dashboard.css?v=2b85a69512">
-    <link rel="stylesheet" href="/components/dashboard/weather-live.css?v=9a0f54a818">
-    <link rel="stylesheet" href="/components/dashboard/dashboard-neu.css?v=53f2fa7aba">
+    <link rel="stylesheet" href="/components/core/core.css?v=f965480404">
+    <link rel="stylesheet" href="/components/core/alerts.css?v=e8079993ce">
+    <link rel="stylesheet" href="/components/dashboard/dashboard.css?v=545269b0f1">
+    <link rel="stylesheet" href="/components/dashboard/weather-live.css?v=d9b34622ea">
+    <link rel="stylesheet" href="/components/dashboard/dashboard-neu.css?v=db2eebbbec">
     <link rel="stylesheet" href="/components/modals/modals.css?v=97fa0f5f5d">
     <link rel="stylesheet" href="/components/umfrage/umfrage.css?v=cc17946a25">
-    <link rel="stylesheet" href="/components/sidebar/sidebar.css?v=21c0b0b78f">
+    <link rel="stylesheet" href="/components/core/schnellsuche.css?v=1b6dfe53f4">
+    <link rel="stylesheet" href="/components/profil/profil.css?v=7c0d651d32">
     <link rel="stylesheet" href="/Assets/css/mwl-pass-marke.css?v=fa333df9da">
-    <link rel="stylesheet" href="/components/core/misc.css?v=ba70232063">
-    <link rel="stylesheet" href="/components/mobile-nav/mobile-nav.css?v=1209b1b2fe">
-    <link rel="stylesheet" href="/components/core/layout-fix.css?v=390fcef03d">
-    <link rel="stylesheet" href="/components/geburtstag/geburtstag.css?v=939b92ab2a">
-    <link rel="stylesheet" href="/components/halloween/halloween.css?v=ee371f2fdf">
-    <link rel="stylesheet" href="/components/weihnachten/weihnachten.css?v=c593a9f86d">
-    <link rel="stylesheet" href="/components/silvester/silvester.css?v=db263383a5">
+    <link rel="stylesheet" href="/components/core/misc.css?v=48939a3146">
+    <link rel="stylesheet" href="/components/core/mobile.css?v=b9917243e6">
+    <link rel="stylesheet" href="/components/core/layout-fix.css?v=a5d837866c">
+    <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
+    <link rel="stylesheet" href="/components/geburtstag/geburtstag.css?v=cb4c765a07">
+    <link rel="stylesheet" href="/components/halloween/halloween.css?v=9230155c61">
+    <link rel="stylesheet" href="/components/weihnachten/weihnachten.css?v=5689611d1e">
+    <link rel="stylesheet" href="/components/silvester/silvester.css?v=5d2fe408d4">
     <!-- Non-critical — async load (view-specific, not needed for first paint) -->
     <link rel="stylesheet" href="/components/performance/performance.css?v=a221f30df8" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="/components/performance/performance.css?v=a221f30df8"></noscript>
@@ -707,8 +675,8 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <noscript><link rel="stylesheet" href="/components/monthcompare/monthcompare.css?v=f915627b52"></noscript>
     <link rel="stylesheet" href="/components/yearview/yearview.css?v=1f2e90ff52" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="/components/yearview/yearview.css?v=1f2e90ff52"></noscript>
-    <link rel="stylesheet" href="/components/history/history.css?v=f7eb01f13e" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="/components/history/history.css?v=f7eb01f13e"></noscript>
+    <link rel="stylesheet" href="/components/history/history.css?v=eff0b924e0" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/components/history/history.css?v=eff0b924e0"></noscript>
     <link rel="stylesheet" href="/components/nfc/nfc.css?v=4adcd24c02" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="/components/nfc/nfc.css?v=4adcd24c02"></noscript>
     <style>.nfc-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;z-index:9998;transition:opacity 0.25s ease}.nfc-overlay.active{opacity:1;pointer-events:all}</style>
@@ -888,7 +856,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
             <h2 class="vi-h">Druckreif im Vordruck deiner Kammer.</h2>
             <p class="vi-p">DIHK-Muster, die Neufassung aus Köln und Frankfurt, der Bogen der IHK München. Eine Woche, ein Blatt, als PDF.</p>
           </section>
-          <section class="vi-ch" data-station="tablet" data-src="/Grafiken/wechseln/vorschau.webp?v=5abce323a4">
+          <section class="vi-ch" data-station="tablet" data-src="/Grafiken/wechseln/vorschau.webp?v=7ce88bd05a">
             <span class="vi-eyebrow">Umzug</span>
             <h2 class="vi-h">Deine alten Zeiten kommen mit.</h2>
             <p class="vi-p">Aus Excel, CSV oder per Einfügen. Die Vorschau zeigt Zeile für Zeile, was übernommen wird und wie sich dein Saldo ändert.</p>
@@ -898,7 +866,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
             <h2 class="vi-h">Offline, und in deiner Hosentasche.</h2>
             <p class="vi-p">Installierbar wie eine App, läuft ohne Netz. Kein Konto nötig: deine Daten bleiben auf deinem Gerät, bis du selbst Cloud-Sync oder Geräte-Sync einschaltest.</p>
           </section>
-          <section class="vi-ch" data-station="schloss" data-src="/Grafiken/about/recovery.webp?v=aa15b1304f">
+          <section class="vi-ch" data-station="schloss" data-src="/Grafiken/about/recovery.webp?v=bdce719997">
             <span class="vi-eyebrow">Sicherheit</span>
             <h2 class="vi-h">Nichts geht verloren.</h2>
             <p class="vi-p">Automatische Sicherungen mit Zeitstempel, mit einem Klick wiederhergestellt oder ergänzt. Dazu verschlüsselter Export und Cloud-Sync, wenn du willst.</p>
@@ -926,7 +894,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
             <!-- Sichtbarkeit: MWLPassMarke.einsetzen() -->
             <a class="vi-alt" id="viPass" href="/preise/#pass" hidden onclick="if(typeof mwlEvent==='function')mwlEvent('pass_werbung',{ort:'intro'},{transport:'sendBeacon'})">Ausbildungs-Pass ab 9,99 €</a>
           </div>
-          <span class="vi-ver" data-app-version translate="no">v10.4.6</span>
+          <span class="vi-ver" data-app-version translate="no">v10.5.0</span>
         </div>
       </div>
 
@@ -950,11 +918,9 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 
     <link rel="stylesheet" href="/components/landing/landing.css?v=a9588806ee">
 
-    <script defer src="/components/landing/landing.js?v=079e048363"></script>
+    <script defer src="/components/landing/landing.js?v=3c7a072beb"></script>
 </div>
 
-
-    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
     <!-- Einladung "MyWorkLog als App": onboarding.js, CSS in modals.html -->
     <div class="pwa-install-banner" id="pwaInstallBanner" role="region" aria-label="MyWorkLog als App">
@@ -988,12 +954,21 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
         </div>
     </div>
 
-    <!-- @include components/sidebar/sidebar.html -->
+    <!-- Navigation. Ohne defer: das Skript baut Ruecken und Kopf, bevor #mainContent gezeichnet wird. -->
+    <script src="/Assets/js/ordner.js?v=5693421306" data-app></script>
+    <noscript><nav>
+        <a href="/berichtsheft/">Berichtsheft</a>
+        <a href="/rechte-checker/">Rechte-Checker</a>
+        <a href="/aufgaben/">Aufgaben</a>
+        <a href="/it-landing/">IT Hub</a>
+        <a href="/support/">Support</a>
+        <a href="/about/">Was ist MyWorkLog?</a>
+        <a href="/repo-report/">Repo-Analyse</a>
+        <a href="/Impressum/">Impressum</a>
+        <a href="/DSGVO/">Datenschutz</a>
+    </nav></noscript>
 
-    <!-- Sidebar floating expand button (shown when sidebar is collapsed on desktop) -->
-    <button class="sidebar-expand-float" id="sidebarExpandFloat" onclick="toggleSidebarCollapse()" title="Sidebar ausklappen (Ctrl+B)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M13 9l3 3-3 3"/></svg>
-    </button>
+    <!-- @include components/profil/profil.html -->
 
     <!-- Ambient Background Orbs -->
     <div class="ambient-orbs" id="ambientOrbs" aria-hidden="true">
@@ -1003,25 +978,6 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     </div>
 
     <main class="main" id="mainContent">
-        <!-- Lucide "menu" — unveraenderter Originalpfad. Vorher stand hier das
-             Zeichen ☰: ein Systemfont-Glyph (die Schrift des Knopfes erbt nicht,
-             gerendert wurde es in Arial), also auf jedem Geraet anders breit und
-             anders dick als jedes andere Icon der App. -->
-        <button type="button" id="mobileMenuToggle" onclick="toggleSidebar()" aria-label="Menü öffnen">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-        </button>
-        
-        <header class="header">
-            <div>
-                <div class="greeting" id="userGreeting">Willkommen</div>
-            </div>
-            <div class="header-actions">
-                <div class="date-badge" id="currentDate"></div>
-                <button class="help-slim" title="Hilfe" onclick="openQuickHelp('global')">?</button>
-            </div>
-<script>(function(){var d=new Date();var wd=d.toLocaleDateString((window.mwlLocale?window.mwlLocale():document.documentElement.lang==='en'?'en-GB':'de-DE'),{weekday:'short'}).replace('.','').toUpperCase();var dm=d.toLocaleDateString((window.mwlLocale?window.mwlLocale():document.documentElement.lang==='en'?'en-GB':'de-DE'),{day:'numeric',month:'short'}).replace('.','').trim();document.getElementById('currentDate').innerHTML='<span class="date-badge__day">'+wd+'</span><span class="date-badge__sep">/</span><span class="date-badge__date">'+dm+'</span>';})();</script>
-        </header>
-
         <!-- @include components/dashboard/dashboard.html -->
 
         <!-- @include components/performance/performance.html -->
@@ -1058,41 +1014,41 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <!-- Core Module (aufgeteilt in logische Dateien) -->
     <!-- Icons zuerst: mwlIcon() wird von vielen Render-Funktionen benutzt. -->
     <script defer src="/components/core/icons.js?v=472019c0e9"></script>
-    <script defer src="/components/core/state-config.js?v=b425d2823a"></script>
-    <script defer src="/components/core/modal-dialogs.js?v=93e64a5cc1"></script>
+    <script defer src="/components/core/state-config.js?v=0bb4fb28d4"></script>
+    <script defer src="/components/core/modal-dialogs.js?v=6b5b2350dc"></script>
     <script defer src="/components/core/utils.js?v=be806b8bc6"></script>
     <script defer src="/components/jobs/jobs.js?v=4743048a82"></script>
     <script defer src="/components/core/storage-save.js?v=7790dd0a5e"></script>
     <script defer src="/components/core/entry-edit.js?v=d2d5c9852f"></script>
-    <script defer src="/components/core/trash.js?v=edb52f95ca"></script>
-    <script defer src="/components/core/tab-navigation.js?v=e495c047a9"></script>
+    <script defer src="/components/core/trash.js?v=6945ca74ec"></script>
+    <script defer src="/components/core/tab-navigation.js?v=4ddc91e6c3"></script>
     <script defer src="/components/core/timer.js?v=d88ce5dba4"></script>
     <script defer src="/components/core/vacation-holidays.js?v=5b12da00b7"></script>
     <script defer src="/components/core/weather-szene.js?v=4fbc530319"></script>
-    <script defer src="/components/core/weather.js?v=aa8eeafbf7"></script>
-    <script defer src="/components/core/dashboard-ui.js?v=0961135717"></script>
+    <script defer src="/components/core/weather.js?v=3ceaf81117"></script>
+    <script defer src="/components/core/dashboard-ui.js?v=78e66f8339"></script>
     <script defer src="/components/core/charts.js?v=a2b3ace32e"></script>
     <script defer src="/components/core/history-export.js?v=18c895ed5c"></script>
     <script defer src="/components/core/export-advanced.js?v=73c9d9ed99"></script>
     <script defer src="/components/core/emoji-picker.js?v=8dbc1dbf46"></script>
-    <script defer src="/components/core/custom-types-fields.js?v=7f438e2064"></script>
+    <script defer src="/components/core/custom-types-fields.js?v=89b97c5139"></script>
     <script defer src="/components/core/encrypted-backup.js?v=bbd30205bc"></script>
-    <script defer src="/components/core/settings-panel.js?v=b656fc5e9b"></script>
+    <script defer src="/components/core/settings-panel.js?v=ebc82ab345"></script>
     <script defer src="/components/core/data-notice.js?v=d8a730143e"></script>
     <script defer src="/components/core/theme-colors.js?v=642451c59c"></script>
     <script defer src="/components/core/p2p-sync.js?v=8a9da9749e"></script>
     <script defer src="/components/core/school-rules.js?v=27502dcfdf"></script>
-    <script defer src="/components/core/onboarding-tour.js?v=518b18992a"></script>
-    <script defer src="/components/core/alerts-toasts.js?v=73593b2c32"></script>
-    <script defer src="/components/core/app-startup.js?v=c713682115"></script>
-    <script defer src="/components/core/navbar-sidebar.js?v=16eddde613"></script>
+    <script defer src="/components/core/onboarding-tour.js?v=5cfb330e1a"></script>
+    <script defer src="/components/core/alerts-toasts.js?v=69c6d55e62"></script>
+    <script defer src="/components/core/app-startup.js?v=d4ddddb3e1"></script>
+    <script defer src="/components/core/schnellsuche.js?v=3d6088b5d9"></script>
     <script defer src="/components/core/dashboard-extras.js?v=ea9ed1472f"></script>
     <script defer src="/components/core/mini-calendar-week.js?v=1abbe4f4cb"></script>
-    <script defer src="/components/core/mobile-nav-extras.js?v=e1259a81b1"></script>
-    <script defer src="/components/core/api-cloud-sync.js?v=6350f82669"></script>
-    <script defer src="/components/core/init-app.js?v=514862ebf1"></script>
+    <script defer src="/components/core/hinweise-start.js?v=5096bad379"></script>
+    <script defer src="/components/core/api-cloud-sync.js?v=1603f21552"></script>
+    <script defer src="/components/core/init-app.js?v=d0e6f33edf"></script>
     <script defer src="/components/dashboard/dashboard.js?v=b51ea3c72d"></script>
-    <script defer src="/components/dashboard/dashboard-neu.js?v=bc124cd717"></script>
+    <script defer src="/components/dashboard/dashboard-neu.js?v=6abe19744c"></script>
     <script defer src="/components/ihk/ihk.js?v=a30afe9d38"></script>
     <script defer src="/components/school/school.js?v=2832108f98"></script>
     <script defer src="/components/goals/goals.js?v=b2bf750ecf"></script>
@@ -1102,155 +1058,24 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/core/play-tester.js?v=60d4c4434e"></script>
     <script defer src="/components/geburtstag/geburtstag.js?v=17357dea01"></script>
     <script defer src="/components/halloween/halloween.js?v=af586c7bd7"></script>
-    <script defer src="/components/weihnachten/weihnachten-szene.js?v=b25639dfc7"></script>
+    <script defer src="/components/weihnachten/weihnachten-szene.js?v=e0ce88ed00"></script>
     <script defer src="/components/weihnachten/weihnachten.js?v=64df39825c"></script>
     <script defer src="/components/silvester/silvester-szene.js?v=1d606426c3"></script>
     <script defer src="/components/silvester/silvester.js?v=55fd971115"></script>
     <script defer src="/components/bbig-scanner/bbig-scanner.js?v=2d0e84dc0b"></script>
-    <script defer src="/components/settings/settings.js?v=d68032a1b3"></script>
-    <script defer src="/components/sidebar/sidebar.js?v=754d60fe6c"></script>
+    <script defer src="/components/settings/settings.js?v=6d021a17c9"></script>
+    <script defer src="/components/profil/profil.js?v=3be94347e9"></script>
     <script defer src="/Assets/js/mwl-pass.js?v=09ab15d8f9"></script>
     <script defer src="/Assets/js/pass-aktion.js?v=6d53ed66b9"></script>
-    <script defer src="/Assets/js/mwl-pass-marke.js?v=1976312ed0"></script>
-    <script defer src="/components/import/import.js?v=92717419d2"></script>
+    <script defer src="/Assets/js/mwl-pass-marke.js?v=07b20f01b7"></script>
+    <script defer src="/components/import/import.js?v=f69363f5aa"></script>
     <!-- KI-Briefkasten: Krypto, Datenschicht, Oberflaeche (Reihenfolge zwingend) -->
     <script defer src="/Assets/js/ki-krypto.js?v=77835acc8e"></script>
     <script defer src="/Assets/js/ki-app-briefkasten.js?v=a5a994662d"></script>
-    <script defer src="/Assets/js/kontakt.js?v=7e9cfbcbce"></script>
+    <script defer src="/Assets/js/kontakt.js?v=343c12b12a"></script>
     <script defer src="/components/core/ki-assistent.js?v=fd59cdebae"></script>
 <!-- Ensure touch-mobile-optimizations is loaded as a fallback -->
-    <script defer src="/components/core/onboarding.js?v=7cbe28b9c1"></script>
-
-<!-- Mobile Bottom Navigation Bar — SaaS Rework -->
-<div class="mobile-bottom-nav" id="mobileBottomNav">
-    <!-- Handle to hide nav (tap or swipe down) -->
-    <div class="mob-nav-handle" id="mobNavHandle" onclick="mobNavToggleHide()" title="Navigation ausblenden">
-        <div class="mob-nav-handle-pill"></div>
-    </div>
-
-    <div class="mobile-bottom-nav-inner" id="mobNavInner">
-        <!-- Sliding active pill indicator -->
-        <div class="mob-nav-indicator" id="mobNavIndicator"></div>
-
-        <button class="mob-nav-btn active" onclick="mobNavSwitch('dashboard')" id="mobNav-dashboard" aria-label="Dashboard">
-            <span class="mob-nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-            </span>
-            <span class="mob-nav-label">Dashboard</span>
-        </button>
-
-        <button class="mob-nav-btn" onclick="mobNavSwitch('performance')" id="mobNav-performance" aria-label="Bilanz">
-            <span class="mob-nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M6 20V12"/><path d="M10 20V7"/><path d="M14 20V4"/><path d="M18 20V10"/></svg>
-            </span>
-            <span class="mob-nav-label">Bilanz</span>
-        </button>
-
-        <button class="mob-nav-btn" data-nav-heft onclick="(function(){ try{ localStorage.setItem('sidebar_keep_closed','true'); }catch(e){} window.location.href=(document.documentElement.lang==='en'?'/en':'')+'/berichtsheft/'; })()" aria-label="Berichtsheft">
-            <span class="mob-nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h-1.5a2 2 0 00-4 0H8a2 2 0 00-2 2v14a2 2 0 002 2h8a2 2 0 002-2V6a2 2 0 00-2-2z"/><line x1="10" y1="9" x2="14" y2="9"/><line x1="10" y1="13" x2="14" y2="13"/></svg>
-            </span>
-            <span class="mob-nav-label">Bericht</span>
-        </button>
-
-        <button class="mob-nav-btn" onclick="mobNavSwitch('history')" id="mobNav-history" aria-label="Verlauf">
-            <span class="mob-nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
-            </span>
-            <span class="mob-nav-label">Verlauf</span>
-        </button>
-
-        <button class="mob-nav-btn" onclick="mobNavShowMore()" id="mobNav-more" aria-label="Mehr">
-            <span class="mob-nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-            </span>
-            <span class="mob-nav-label">Mehr</span>
-        </button>
-    </div>
-
-    <!-- Hidden sync stubs — keep IDs for switchTab() / mobNavSwitch() JS compatibility -->
-    <button class="mob-nav-btn mob-nav-hidden-sync" id="mobNav-yearview" aria-hidden="true" tabindex="-1"></button>
-    <button class="mob-nav-btn mob-nav-hidden-sync" id="mobNav-goals" aria-hidden="true" tabindex="-1"></button>
-    <button class="mob-nav-btn mob-nav-hidden-sync" id="mobNav-school" aria-hidden="true" tabindex="-1"></button>
-    <button class="mob-nav-btn mob-nav-hidden-sync" id="mobNav-ihk" aria-hidden="true" tabindex="-1"></button>
-    <button class="mob-nav-btn mob-nav-hidden-sync" id="mobNav-monthcompare" aria-hidden="true" tabindex="-1"></button>
-    <button class="mob-nav-btn mob-nav-hidden-sync" id="mobNav-weekview" aria-hidden="true" tabindex="-1"></button>
-</div>
-
-<!-- More Sheet Backdrop -->
-<div class="mob-more-overlay" id="mobMoreOverlay" onclick="mobNavHideMore()"></div>
-
-<!-- More Bottom Sheet -->
-<div class="mob-more-sheet" id="mobMoreSheet">
-    <div class="mob-more-sheet-handle"></div>
-    <div class="mob-more-header">
-        <span class="mob-more-title">Alle Seiten</span>
-        <button class="mob-more-close" onclick="mobNavHideMore()" aria-label="Schließen">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-    </div>
-    <div class="mob-more-grid">
-        <button class="mob-more-item" onclick="mobNavSwitch('yearview'); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16"/><path d="M10 3v4"/><path d="M14 3v4"/></svg></span>
-            <span class="mob-more-label">Jahresansicht</span>
-        </button>
-        <button class="mob-more-item" onclick="mobNavSwitch('goals'); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="M12 5v2"/><path d="M12 17v2"/><path d="M5 12h2"/><path d="M17 12h2"/></svg></span>
-            <span class="mob-more-label">Ziele</span>
-        </button>
-        <button class="mob-more-item" onclick="mobNavSwitch('school'); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M4 9v7a8 8 0 0016 0V9"/></svg></span>
-            <span class="mob-more-label">Berufsschule</span>
-        </button>
-        <button class="mob-more-item" onclick="mobNavSwitch('ihk'); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 9.74-7 11-3.5-1.26-7-6-7-11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-            <span class="mob-more-label">IHK</span>
-        </button>
-        <button class="mob-more-item" onclick="mobNavSwitch('monthcompare'); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 5v4"/><path d="M15 5v4"/></svg></span>
-            <span class="mob-more-label">Monatsansicht</span>
-        </button>
-        <button class="mob-more-item" onclick="mobNavSwitch('weekview'); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 5v4"/><path d="M16 5v4"/></svg></span>
-            <span class="mob-more-label">Wochenansicht</span>
-        </button>
-        <button class="mob-more-item" onclick="if(typeof quickCloudSync==='function'){quickCloudSync(this); mobNavHideMore();}">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.5A4 4 0 0 0 18 7h-1.3a8 8 0 1 0-13.7 7.3"/><polyline points="8 13 12 9 16 13"/><line x1="12" y1="9" x2="12" y2="21"/></svg></span>
-            <span class="mob-more-label">Cloud Upload</span>
-        </button>
-        <button class="mob-more-item" onclick="if(typeof quickCloudDownload==='function'){quickCloudDownload(); mobNavHideMore();}">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.5A4 4 0 0 0 18 7h-1.3a8 8 0 1 0-13.7 7.3"/><polyline points="8 17 12 21 16 17"/><line x1="12" y1="9" x2="12" y2="21"/></svg></span>
-            <span class="mob-more-label">Cloud Download</span>
-        </button>
-        <!-- NFC gehoert ans Handy: hier MUSS der Einstieg stehen. Die Schnellsuche
-             (Strg+K) allein reichte nicht — die findet am Handy niemand (11.10.2026). -->
-        <button class="mob-more-item" onclick="openNFCModal(); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 0 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span>
-            <span class="mob-more-label">NFC-Chip</span>
-        </button>
-        <button class="mob-more-item" onclick="openSettings(); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span>
-            <span class="mob-more-label">Einstellungen</span>
-        </button>
-        <button class="mob-more-item" onclick="openCmdPalette(); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-            <span class="mob-more-label">Suche</span>
-        </button>
-        <button class="mob-more-item" onclick="toggleSidebar(); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></span>
-            <span class="mob-more-label">Sidebar</span>
-        </button>
-        <button class="mob-more-item mob-more-item-hide" onclick="mobNavHideNav(); mobNavHideMore();">
-            <span class="mob-more-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></span>
-            <span class="mob-more-label">Ausblenden</span>
-        </button>
-    </div>
-</div>
-
-<!-- Floating restore button (shown when nav is hidden) -->
-<button class="mob-nav-restore" id="mobNavRestoreBtn" onclick="mobNavShowNav()" aria-label="Navigation anzeigen">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>
-</button>
+    <script defer src="/components/core/onboarding.js?v=5ea29a31f6"></script>
 
 <!-- ═══ NFC MODAL ═══ -->
 <div id="nfcModal" class="nfc-overlay" onclick="if(event.target===this)closeNFCModal()">
@@ -1289,7 +1114,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
       <p>Dieser Browser kann keine NFC-Chips beschreiben. Zum Einrichten brauchst du ein Android-Handy mit NFC.</p>
       <ol>
         <li>Schalte NFC ein und öffne myworklog.de in Chrome.</li>
-        <li>Wähle im Menü „NFC-Chip“, tippe auf „Chip programmieren“ und halte den Chip ans Handy.</li>
+        <li>Wähle unter „Mehr“ den „NFC-Chip“, tippe auf „Chip programmieren“ und halte den Chip ans Handy.</li>
       </ol>
       <p id="nfcIOSHint" hidden>Auf dem iPhone kannst du NFC-Tags mit der App „Kurzbefehle“ lesen.</p>
     </div>

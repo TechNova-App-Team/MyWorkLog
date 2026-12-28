@@ -31,7 +31,7 @@
     // gesamte App-Initialisierung wirft — Symptom war: App lädt Daten nicht, Hard-Reload
     // hilft nicht, nur Cloud-Reload/Neuanlage. Rückgabe: geparstes Objekt oder null (→ Default).
     // Grundgerüst VOR dem ersten Leser auffüllen. Es gibt zwei Startroutinen am DOMContentLoaded:
-    // initializeApp() (app-startup.js, über mobile-nav-extras.js registriert) läuft ZUERST und ruft
+    // initializeApp() (app-startup.js, über hinweise-start.js registriert) läuft ZUERST und ruft
     // schon recalculateVacationUsed(); das Auffüllen in init-app.js kam erst danach. Fehlte
     // settings.vacation (Import, alte Sicherung, KI-/Fremddaten), warf vacation-holidays.js
     // „reading 'usedManual'“ und die App zeigte nur die Fehlerseite (gefunden 09.11.2026 im Emulator).
@@ -87,7 +87,6 @@
 
     let timer = { id:null, start:0, paused:0, running:false, log:[], breakTime: 0 };
     let editId = null;
-    let isSidebarOpen = true;
     let selectedYearForView = new Date().getFullYear(); // Jahr für Jahresansicht
 
     let customModalCallback = null;

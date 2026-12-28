@@ -18,7 +18,6 @@
     'use strict';
 
     const RUHIG = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const HANDY = typeof matchMedia === 'function' ? matchMedia('(max-width: 767px)') : null;
     let st = null;
 
     function zufall(seed) {
@@ -111,7 +110,7 @@
         c.restore();
     }
 
-    // Wo liegt die Kante gerade? Am Handy wandert sie mit der Navigation.
+    // Wo liegt die Kante gerade? Am Handy steht sie ueber den Reitern.
     function kanteOben() {
         if (!st.kanteAufNav) return st.H;
         const r = st.kante.getBoundingClientRect();
@@ -167,14 +166,13 @@
         st.raf = requestAnimationFrame(schritt);
     }
 
-    // Am Handy auf die Navigation, sonst fest an den Rand
+    // Am Handy liegt der Schnee auf den Reitern, sonst unten am Blatt. Das Abstandsmass (--ord-b) setzt ordner.css;
+    // im Ordnerruecken selbst wuerde er abgeschnitten (overflow: hidden).
     function kanteEinhaengen() {
-        const nav = document.getElementById('mobNavInner');
-        const aufNav = !!(HANDY && HANDY.matches && nav);
-        st.kanteAufNav = aufNav;
-        const ziel = aufNav ? nav : document.body;
-        if (st.kante.parentNode !== ziel) ziel.appendChild(st.kante);
-        st.kante.classList.toggle('is-nav', aufNav);
+        const ord = window.mwlOrdner;
+        st.kanteAufNav = !!ord && !ord.links();
+        if (st.kante.parentNode !== document.body) document.body.appendChild(st.kante);
+        st.kante.classList.toggle('is-nav', st.kanteAufNav);
     }
 
     function neuMalen() {
@@ -187,7 +185,7 @@
         if (key === st.key) return;
         const breiteNeu = W !== st.W;
         st.key = key; st.W = W; st.H = H; st.dunkel = dunkel;
-        // Am Desktop liegt die Kante unter der Seitenleiste (z 140 < 200), deckt die Versionszeile also nicht zu.
+        // Am PC liegt die Kante unter dem Ordnerruecken (z 100 < 102), deckt Alerts, Cloud und Profil also nicht zu.
         const hoch = st.kanteAufNav ? 14 : 24;
         st.profil = profilBauen(W, hoch);
         maleKante(st.kante, W, hoch + 6, Math.min(2, window.devicePixelRatio || 1), dunkel, st.profil);

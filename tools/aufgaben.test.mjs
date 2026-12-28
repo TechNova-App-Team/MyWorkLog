@@ -300,7 +300,9 @@ console.log('\n9 · Statische Proben');
     // Undefinierte Tokens.
     const src = CSS + HTML;
     const used = new Set([...src.matchAll(/var\(\s*(--[\w-]+)/g)].map(m => m[1]));
-    const defd = new Set([...src.matchAll(/^\s*(--[\w-]+)\s*:/gm)].map(m => m[1]));
+    // --ord-l/-t/-b kommen aus der gemeinsamen Navigation, die die Seite mitlaedt
+    const ordner = HTML.includes('/Assets/css/ordner.css') ? readFileSync(new URL('../Assets/css/ordner.css', import.meta.url), 'utf8') : '';
+    const defd = new Set([...(src + ordner.replace(/; (--ord-)/g, ';\n$1')).matchAll(/^\s*(--[\w-]+)\s*:/gm)].map(m => m[1]));
     const undef = [...used].filter(x => !defd.has(x));
     ok('alle Tokens definiert (' + used.size + ')', undef.length === 0, undef.join(', '));
 

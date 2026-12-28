@@ -11,7 +11,7 @@
             style.textContent = `
                 #appToastContainer {
                     position: fixed;
-                    top: 16px;
+                    top: calc(14px + var(--ord-t, 2px));
                     right: 16px;
                     display: flex;
                     flex-direction: column;
@@ -96,7 +96,7 @@
                 @media (max-width: 540px) {
                     #appToastContainer {
                         top: auto;
-                        bottom: 80px;
+                        bottom: calc(12px + var(--ord-b, 68px));
                         right: 12px;
                         left: 12px;
                         max-width: none;
@@ -180,7 +180,7 @@
         bindCustomModalKeys();
     }
 
-    // Escape bricht ab, Enter bestaetigt — das konnte `confirm()` von Haus aus,
+    // Escape bricht ab, Enter bestaetigt (steht der Fokus auf „Abbrechen“, bricht es ab) — das konnte `confirm()` von Haus aus,
     // und ohne diese zwei Tasten fuehlt sich der eigene Dialog wie ein Rueckschritt
     // an. In der Capture-Phase, damit die Tastenkuerzel der App nicht zusaetzlich
     // feuern, solange die Rueckfrage offen steht.
@@ -191,7 +191,11 @@
             const inputEl = document.getElementById('customMessageInput');
             if (inputEl && inputEl.style.display !== 'none' && e.target === inputEl) return;  // das Feld regelt sich selbst
             if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeCustomModal(false); }
-            else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); closeCustomModal(true); }
+            else if (e.key === 'Enter') {
+                e.preventDefault(); e.stopPropagation();
+                // Gehaltenes Enter hat den Dialog geoeffnet, es darf ihn nicht gleich beantworten.
+                if (!e.repeat) closeCustomModal(document.activeElement !== document.getElementById('customMessageBtnCancel'));
+            }
         };
         document.addEventListener('keydown', customModalKeyHandler, true);
     }
@@ -298,8 +302,8 @@
             style.textContent = `
                 #successToastEl {
                     position: fixed;
-                    bottom: 88px;
-                    left: 50%;
+                    bottom: calc(24px + var(--ord-b, 0px));
+                    left: calc(50% + var(--ord-l, 0px) / 2);
                     transform: translateX(-50%) translateY(20px);
                     display: flex;
                     align-items: center;
@@ -358,7 +362,7 @@
                 }
                 @media (max-width: 600px) {
                     #successToastEl {
-                        bottom: 76px;
+                        bottom: calc(12px + var(--ord-b, 0px));
                         font-size: 0.88rem;
                         padding: 11px 16px 18px 14px;
                         border-radius: 12px;

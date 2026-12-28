@@ -127,7 +127,7 @@
     }
 
     .ai-studio-fab {
-        bottom: 8px;
+        bottom: calc(8px + var(--ord-b, 0px));
         right: 8px;
         width: 40px;
         height: 40px;
@@ -221,7 +221,7 @@
     }
 
     .ai-studio-fab {
-        bottom: 10px;
+        bottom: calc(10px + var(--ord-b, 0px));
         right: 10px;
         width: 42px;
         height: 42px;
@@ -309,7 +309,7 @@
     }
 
     .ai-studio-fab {
-        bottom: 12px;
+        bottom: calc(12px + var(--ord-b, 0px));
         right: 12px;
         width: 44px;
         height: 44px;

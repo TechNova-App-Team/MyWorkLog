@@ -3,7 +3,7 @@
             if (!window.initializeTouchOptimizations) {
                 var s = document.createElement('script');
                 // ?v= = derselbe Hash wie das <script> im HTML, also derselbe Cache-Eintrag
-                s.src = '/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00';
+                s.src = '/Assets/js/touch-mobile-optimizations.js?v=292b360bbb';
                 s.defer = true;
                 s.onload = function(){ if (window.initializeTouchOptimizations) window.initializeTouchOptimizations(); };
                 document.head.appendChild(s);
@@ -391,7 +391,7 @@ function detectLocalhostAndWarn() {
         if ((host === '127.0.0.1' || host === 'localhost') && !localStorage.getItem('dismissedLocalhostWarning')) {
             const banner = document.createElement('div');
             banner.id = 'localhostWarningBanner';
-            banner.style.cssText = 'position:fixed; top:12px; left:12px; right:12px; z-index:9999; background:linear-gradient(90deg,#f59e0b,var(--primary)); color:#fff; padding:12px 14px; border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,0.35); font-weight:700; display:flex; align-items:center; gap:12px;';
+            banner.style.cssText = 'position:fixed; top:calc(12px + var(--ord-t, 0px)); left:calc(12px + var(--ord-l, 0px)); right:12px; z-index:9999; background:linear-gradient(90deg,#f59e0b,var(--primary)); color:#fff; padding:12px 14px; border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,0.35); font-weight:700; display:flex; align-items:center; gap:12px;';
             banner.innerHTML = `
                 <div style="flex:1; font-size:0.95rem;">Hinweis: Du greifst diese Seite über <code>${host}</code> auf. Für die Installation auf Mobilgeräten verwende die LAN‑IP deines Rechners (z.B. <code>http://192.168.1.25:5500</code>), sonst kann die App nach der Installation 404 anzeigen.</div>
                 <div style="display:flex; gap:8px;">

@@ -15,21 +15,21 @@
     </script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#0a0a12">
+    <meta name="theme-color" content="#121218">
     <title>MyWorkLog | Datenschutz</title>
     <meta name="description" content="Datenschutz bei MyWorkLog: Daten bleiben im Browser, Cloud-Abgleich über Supabase (EU) nur auf Wunsch, cookielose Web-Analyse, keine Werbung. Ihre Rechte nach DSGVO.">
     <link rel="canonical" href="https://myworklog.de/DSGVO/">
     <link rel="alternate" hreflang="de" href="https://myworklog.de/DSGVO/">
     <link rel="alternate" hreflang="en" href="https://myworklog.de/en/DSGVO/">
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/DSGVO/">
-    <script defer src="/Assets/js/touch-mobile-optimizations.js?v=b0d9b92a00"></script>
+    <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
     <link rel="stylesheet" href="/Assets/css/dsgvo-icons.css?v=9038f85680">
     <link rel="stylesheet" href="/Assets/fonts/geist-e2e2f2cf.css?v=0f81469db0">
     <style>
         :root {
             --bg-deep: #030305;
-            --bg-1: #0a0a12;
-            --bg-2: #111118;
+            --bg-1: #121218;
+            --bg-2: #18181f;
             --primary: #5578a8;
             --primary-rgb: 85, 120, 168;
             --text-main: #f1f3f6;
@@ -112,8 +112,8 @@
         .toc {
             align-self: start;
             position: sticky;
-            top: 24px;
-            max-height: calc(100dvh - 48px);
+            top: calc(24px + var(--ord-t, 0px));
+            max-height: calc(100dvh - 48px - var(--ord-t, 0px) - var(--ord-b, 0px));
             overflow: auto;
             scrollbar-width: thin;
             border-left: 1px solid var(--border-strong);
@@ -185,7 +185,7 @@
             .dokument { display: block; padding-block: 0 64px; }
             .toc {
                 display: flex;
-                top: 0;
+                top: var(--ord-t, 0px);
                 z-index: 1;
                 margin: 0 -5vw 32px;
                 padding-inline: 5vw;
@@ -226,9 +226,11 @@
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
+    <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
 </head>
 
 <body>
+<script src="/Assets/js/ordner.js?v=5693421306"></script>
     <!-- Load SVG Sprite -->
     <script>
         (async () => {
@@ -248,7 +250,7 @@
         })();
     </script>
 
-    <nav class="navbar">
+    <nav class="navbar ord-ersetzt">
         <span class="navbar-title">
             <svg class="dsgvo-icon" aria-hidden="true">
                 <use xlink:href="#icon-lock" />
@@ -1148,7 +1150,8 @@
 
         // Lange Kapitel erreichen nie einen festen sichtbaren Anteil.
         function markiereKapitel() {
-            const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= 100);
+            const kopf = window.mwlOrdner ? mwlOrdner.rand().oben : 0;
+            const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= 100 + kopf);
             const link = tocLinks[Math.max(index, 0)];
             if (link === aktuell) return;
             aktuell?.removeAttribute('aria-current');

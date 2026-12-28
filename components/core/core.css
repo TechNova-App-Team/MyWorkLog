@@ -1,9 +1,8 @@
         /* --- CORE VARIABLES --- */
         :root {
-            --bg-deep: #030305;
+            --bg-deep: #121218;
             --bg-glass: rgba(22, 22, 26, 0.65);
             --bg-sidebar: rgba(10, 10, 12, 0.95);
-            --sidebar-width: 220px;
             --primary: #5578a8;
             --primary-rgb: 85, 120, 168;
             --primary-dim: rgba(var(--primary-rgb), 0.1);
@@ -142,7 +141,6 @@
         .nfc-platform-pill,
         .export-opt-icon,
         .toggle-row-icon,
-        .weather-icon,
         .weather-forecast-day-icon,
         .school-inline-result__icon,
         .mc-panel-icon,
@@ -155,7 +153,6 @@
            wirkungslos geworden, das SVG bringt seine Groesse selbst mit. */
         .export-opt-icon,
         .toggle-row-icon,
-        .weather-icon,
         .weather-forecast-day-icon,
         .mc-panel-icon,
         .mc-config-icon {
@@ -537,10 +534,7 @@
         /* =============================================================
 
         /* --- MAIN CONTENT & VIEWS --- */
-        .main {
-            flex: 1;
-            transition: margin-left 0.3s ease-in-out;
-        }
+        .main { flex: 1; }
 
         .view-section { display: none; }
         .view-section.active { display: block; }
@@ -682,7 +676,7 @@
         /* --- PRINT STYLESHEET --- */
         @media print {
             /* Hide UI elements nicht nötig beim Drucken */
-            .sidebar, .nav-item, .btn, .search-box, input[type="button"], button { display: none !important; }
+            .btn, .search-box, input[type="button"], button { display: none !important; }
             
             /* Optimale Seitenformat */
             body {
@@ -697,11 +691,6 @@
                 margin-left: 0;
                 padding: 0;
                 max-height: 100%;
-            }
-
-            .main.full-width {
-                margin-left: 0;
-                width: 100%;
             }
 
             /* Karten für Druck optimieren */
@@ -791,59 +780,6 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.2);
         }
 
-        /* --- HEADER --- */
-        .header { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: flex-end; 
-            margin-bottom: 1rem; 
-            position: relative; /* Für den Mobile Button */
-        }
-        .greeting { font-family: var(--font-display); font-size: 1.3rem; color: var(--text-main); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 0.5rem; }
-        /* Rechte Kopfzeilen-Gruppe: Datum + Hilfe-Trigger. Der Hilfe-Knopf sass
-           frueher neben dem Seitentitel — den gibt es nicht mehr, die
-           kontextsensitive Hilfe (openQuickHelp('global')) aber schon. */
-        .header-actions { display: flex; align-items: center; gap: 10px; }
-        .date-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            background: rgba(255,255,255,0.03);
-            padding: 6px 12px;
-            border-radius: 6px;
-            border: 1px solid rgba(255,255,255,0.07);
-        }
-        .date-badge__day {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            font-weight: 500;
-            color: rgba(255,255,255,0.28);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-        .date-badge__sep {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            color: rgba(255,255,255,0.12);
-            line-height: 1;
-            user-select: none;
-        }
-        .date-badge__date {
-            font-family: var(--font-main);
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: rgba(255,255,255,0.62);
-            letter-spacing: 0.005em;
-        }
-        [data-theme="light"] .date-badge {
-            background: rgba(0,0,0,0.03);
-            border-color: rgba(0,0,0,0.07);
-        }
-        [data-theme="light"] .date-badge__day { color: rgba(0,0,0,0.28); }
-        [data-theme="light"] .date-badge__sep { color: rgba(0,0,0,0.15); }
-        [data-theme="light"] .date-badge__date { color: rgba(0,0,0,0.55); }
-
         /* --- SEITENKOPF DER ANSICHTEN ---
            Eine Anatomie fuer Jahres-, Monats-, Wochenansicht, Urlaubsplaner und
            Verlauf: Titel + Unterzeile links, optionale Aktionen rechts. Steht
@@ -901,81 +837,6 @@
                 color: var(--text-main);
             }
         }
-        /* ── MOBILE-MENUE-KNOPF ──────────────────────────────────────────
-           Sichtbar nur unter 1024 px; die Platzierung steht in mobile-nav.css
-           (laedt NACH dieser Datei und schlaegt sie deshalb — dort stehen nur
-           position/top/left/z-index, damit die Gestaltung genau hier bleibt).
-
-           Material bewusst identisch zu .sidebar-expand-float (sidebar.css):
-           beides sind frei ueber dem Inhalt schwebende Chrome-Knoepfe. Vorher
-           war dies das einzige Element der App, das als volle --primary-Flaeche
-           ueber dem Inhalt lag — ein gesaettigter Block mit einem Systemfont-
-           Glyph darin. Jetzt dieselbe Rezeptur wie die Geschwister: neutrale
-           Flaeche, Haarlinien-Rahmen, Akzent erst bei Beruehrung.
-
-           Radius 10 px statt der sonst ueblichen 8: die Familie haelt rund
-           0,27 x Kantenlaenge (28/8 px beim Float-Knopf, 30/8 px im Sidebar-
-           Kopf). 40 x 0,27 = 10. Mit 8 px wirkt das groessere Quadrat sichtbar
-           eckiger als seine kleinen Geschwister, obwohl die Zahl dieselbe ist.
-
-           Kein backdrop-filter (anders als beim Float-Knopf): die Flaeche liegt
-           bei 0,95 Alpha, vom Blur ist nichts zu sehen — er wuerde nur bei jeder
-           Invalidierung mitrechnen. Siehe Gotcha "backdrop-filter auf deckendem
-           Overlay = unsichtbare GPU-Bremse". */
-        #mobileMenuToggle {
-            display: none;               /* mobile-nav.css schaltet auf grid */
-            place-items: center;
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            z-index: 101;
-            width: 40px;
-            height: 40px;
-            padding: 0;
-            border-radius: 10px;
-            background: var(--bg-sidebar);
-            color: var(--text-main);
-            border: 1px solid rgba(255,255,255,0.10);
-            box-shadow: 0 2px 12px rgba(0,0,0,0.5),
-                        inset 0 0 0 1px rgba(255,255,255,0.04);
-            cursor: pointer;
-            transition: color 0.18s ease,
-                        border-color 0.18s ease,
-                        box-shadow 0.18s ease,
-                        transform 0.12s ease;
-        }
-        #mobileMenuToggle svg { display: block; }
-        [data-theme="light"] #mobileMenuToggle {
-            border-color: rgba(7,16,35,0.10);
-            box-shadow: 0 2px 12px rgba(7,16,35,0.10),
-                        inset 0 0 0 1px rgba(255,255,255,0.6);
-        }
-        /* Hover nur, wo es wirklich einen Zeiger gibt — am Touchgeraet bleibt
-           der Zustand nach dem Tippen sonst am Knopf kleben. */
-        @media (hover: hover) and (pointer: fine) {
-            #mobileMenuToggle:hover {
-                color: var(--primary);
-                border-color: var(--hover-border);
-                box-shadow: 0 2px 16px rgba(var(--primary-rgb), 0.2),
-                            inset 0 0 0 1px rgba(255,255,255,0.06);
-            }
-        }
-        #mobileMenuToggle:focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 2px;
-        }
-        /* Bewegung gehoert in :active, nie in :hover — und am Handy ist das
-           ohnehin die einzige Rueckmeldung, die der Nutzer je zu sehen bekommt. */
-        #mobileMenuToggle:active {
-            transform: scale(0.94);
-            color: var(--primary);
-            border-color: var(--hover-border);
-        }
-        @media (prefers-reduced-motion: reduce) {
-            #mobileMenuToggle { transition: none; }
-            #mobileMenuToggle:active { transform: none; }
-        }
-
         /* --- TYP-ICONS (Eintragstypen: Arbeit, Berufsschule, Urlaub …) ---
            Markup kommt aus getTypeIconHTML()/getTypeIconTile() in custom-types-fields.js.
            Die Farbe liefert der Typ selbst als --type-rgb — dieselbe Codierung wie

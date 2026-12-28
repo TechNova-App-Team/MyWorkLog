@@ -31,7 +31,7 @@
     ALERT_TOGGLES.forEach(t => { alertSettings[t.key] = true; });
 
     // Der eine Torwaechter. Ohne Kategorie: fragt nur den Hauptschalter.
-    // Wird auch aus mobile-nav-extras.js gerufen (laedt spaeter, sieht die
+    // Wird auch aus hinweise-start.js gerufen (laedt spaeter, sieht die
     // Funktion also); der Test haelt beide Seiten zusammen.
     function mwlAlertsOn(category) {
         if (alertSettings.master === false) return false;
@@ -526,17 +526,7 @@
     }
     
     function updateAlertBadge() {
-        const badge = document.getElementById('alertBadge');
-        const unreadCount = alertsHistory.filter(a => !a.isRead).length;
-        
-        if (!badge) return;
-        // 🔴 Inline `style.display` schlaegt jede Klassenregel — die Sichtbarkeit
-        // MUSS deshalb weiter ueber style.display laufen (CLAUDE.md). Die
-        // Dauerpulsation ist raus: ein Abzeichen, das ohne Unterlass blinkt,
-        // ist genau die Sorte Unruhe, die diese Ansicht loswerden soll.
-        badge.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
-        badge.style.display = unreadCount > 0 ? 'flex' : 'none';
-        badge.style.animation = 'none';
+        if (window.mwlOrdner) mwlOrdner.meldungen(alertsHistory.filter(a => !a.isRead).length);
     }
     
     // 🔴 EINE Stelle, an der eine Protokollzeile entsteht. Vorher stand

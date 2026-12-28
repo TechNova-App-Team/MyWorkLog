@@ -9,9 +9,9 @@
    Laedt KEIN core.css: eigener Reset, eigener :root. */
 
 :root {
-    --bg-grund: #08090d;
-    --bg-card: #0d0e12;
-    --bg-elevated: #17181e;
+    --bg-grund: #121218;
+    --bg-card: #17181e;
+    --bg-elevated: #202128;
     --primary: #5578a8;
     --primary-rgb: 85, 120, 168;
     --text-main: #f8fafc;
@@ -57,7 +57,7 @@ body {
     overflow-x: clip;
 }
 /* Grund seit 28.11.2026 nicht mehr ganz schwarz (Wunsch des Nutzers: „man soll sehen,
-   dass da einer existiert“): #08090d statt #030305, zwei Lichtscheine im Akzent und
+   dass da einer existiert“): seit v10.5 #121218 wie das Blatt der Navigation, zwei Lichtscheine im Akzent und
    feine Heftlinien oben, die nach unten auslaufen. Fest, ohne Zeiger, hinter dem Inhalt. */
 body::before {
     content: '';

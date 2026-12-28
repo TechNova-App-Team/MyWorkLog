@@ -892,7 +892,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // ── Direktlink /?import=tabelle ─────────────────────────────────────────
 // Kommt vom Knopf auf /wechseln/. Ohne den Link landet ein Umsteiger im
-// leeren Dashboard und muss den Assistenten selbst finden (Seitenleiste →
+// leeren Dashboard und muss den Assistenten selbst finden (Mehr →
 // Import → dritter Eintrag). landing.js ueberspringt das Intro bei diesem
 // Parameter, sonst laege der Assistent unsichtbar hinter dessen z-index.
 document.addEventListener('DOMContentLoaded', function () {
