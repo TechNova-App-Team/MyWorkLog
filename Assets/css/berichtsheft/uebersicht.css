@@ -948,3 +948,88 @@ body.hf-schau-offen { overflow: hidden; }   /* 🔴 nur body selbst: eine Regel 
    (bhStillSpeichern, bh-bericht.js). Bleibt es offen (Rückfrage „doppelte Woche“
    abgebrochen), fällt die Klasse weg und das Formular erscheint. */
 body.bh-still #reportModal { visibility: hidden; }
+
+/* ══════════ FREUNDE EINLADEN ══════════ ein Abreiss-Schein: links der Satz, rechts hinter der
+   Perforation der Abriss. Schmal (Handy, halbe Breite unter „Gestalten“) liegt der Abriss unten.
+   Der Schatten sitzt als drop-shadow am ganzen Schein, weil die Maske der Haelften einen box-shadow abschnitte. */
+.hf-freunde { container-type: inline-size; margin: 0 0 12px; }
+.hf-schein {
+    display: flex;
+    color: var(--papier-tinte);
+    text-decoration: none;
+    filter: drop-shadow(0 18px 22px rgba(5, 4, 10, 0.34));
+}
+.hf-schein > span {
+    --kerbe: 7px;
+    background: var(--papier);
+}
+.hf-schein-haupt {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 18px 28px 20px 62px;
+    border-radius: 6px 0 0 6px;
+    -webkit-mask: radial-gradient(circle var(--kerbe) at 100% 0, transparent 97%, black) , radial-gradient(circle var(--kerbe) at 100% 100%, transparent 97%, black);
+    mask: radial-gradient(circle var(--kerbe) at 100% 0, transparent 97%, black), radial-gradient(circle var(--kerbe) at 100% 100%, transparent 97%, black);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+/* roter Randstrich wie auf dem Blatt darueber, an derselben Stelle */
+.hf-schein-haupt::before { content: ''; position: absolute; left: 46px; top: 0; bottom: 0; width: 1.5px; background: var(--papier-rand); }
+.hf-schein-t { display: block; font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
+.hf-schein-s { display: block; max-width: 62ch; margin-top: 3px; font-size: 0.88rem; line-height: 1.5; color: rgba(var(--papier-tinte-rgb), 0.68); text-wrap: pretty; }
+.hf-schein-abriss {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 22px 14px 24px;
+    border-left: 2px dashed rgba(var(--papier-tinte-rgb), 0.26);
+    border-radius: 0 6px 6px 0;
+    transform-origin: 0 100%;
+    transition: transform 0.32s var(--spring);
+    -webkit-mask: radial-gradient(circle var(--kerbe) at 0 0, transparent 97%, black), radial-gradient(circle var(--kerbe) at 0 100%, transparent 97%, black);
+    mask: radial-gradient(circle var(--kerbe) at 0 0, transparent 97%, black), radial-gradient(circle var(--kerbe) at 0 100%, transparent 97%, black);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+.hf-schein-hand { font-family: var(--font-hand); font-size: 1.7rem; font-weight: 600; line-height: 1; color: var(--kuli); white-space: nowrap; }
+.hf-schein-k {
+    display: grid;
+    place-items: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: var(--pille, 999px);
+    background: var(--papier-tinte);
+    color: var(--papier);
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+/* Der Abriss loest sich ein Stueck, die Perforation haelt ihn unten */
+@media (hover: hover) and (pointer: fine) { .hf-schein:hover .hf-schein-abriss { transform: rotate(1.6deg) translateX(3px); } }
+.hf-schein:active .hf-schein-abriss { transform: rotate(2.4deg) translateX(4px); }
+.hf-schein:focus-visible { outline: 3px solid rgba(var(--primary-rgb), 0.7); outline-offset: 4px; border-radius: 6px; }
+@container (max-width: 760px) {
+    .hf-schein { flex-direction: column; }
+    .hf-schein-haupt {
+        padding: 16px 18px 18px 48px;
+        border-radius: 6px 6px 0 0;
+        -webkit-mask-image: radial-gradient(circle var(--kerbe) at 0 100%, transparent 97%, black), radial-gradient(circle var(--kerbe) at 100% 100%, transparent 97%, black);
+        mask-image: radial-gradient(circle var(--kerbe) at 0 100%, transparent 97%, black), radial-gradient(circle var(--kerbe) at 100% 100%, transparent 97%, black);
+    }
+    .hf-schein-haupt::before { left: 34px; }
+    .hf-schein-abriss {
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 16px 14px 18px;
+        border-left: 0;
+        border-top: 2px dashed rgba(var(--papier-tinte-rgb), 0.26);
+        border-radius: 0 0 6px 6px;
+        transform-origin: 0 0;
+        -webkit-mask-image: radial-gradient(circle var(--kerbe) at 0 0, transparent 97%, black), radial-gradient(circle var(--kerbe) at 100% 0, transparent 97%, black);
+        mask-image: radial-gradient(circle var(--kerbe) at 0 0, transparent 97%, black), radial-gradient(circle var(--kerbe) at 100% 0, transparent 97%, black);
+    }
+    .hf-schein-hand { font-size: 1.55rem; }
+}
+[data-theme="light"] .hf-schein { filter: drop-shadow(0 14px 18px rgba(40, 34, 74, 0.18)); }
+@media (prefers-reduced-motion: reduce) { .hf-schein .hf-schein-abriss { transform: none; transition: none; } }

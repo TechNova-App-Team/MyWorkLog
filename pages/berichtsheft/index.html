@@ -66,7 +66,7 @@
          Selektor gewinnt die spaetere Datei, und druck-responsive.css muss
          alle Regeln davor schlagen koennen. Nicht umsortieren. -->
     <link rel="stylesheet" href="/Assets/css/berichtsheft/basis.css?v=5c9ed172ad">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=360303d8fa">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=f561c460b2">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/wochenbuch.css?v=ff52ca9ed8">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/doppelseite.css?v=63119e8fad">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/berichte.css?v=b725204ad0">
@@ -85,7 +85,7 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/b2b.css?v=babe088c09">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ihk-import.css?v=c026ac1991">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/siegel.css?v=a161f7a2e3">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/druck-responsive.css?v=bd40f0ac98">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/druck-responsive.css?v=c63225cd7b">
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/pass-aktion.css?v=d9dfa33bd8">
     <script defer src="/Assets/js/pass-aktion.js?v=6d53ed66b9"></script>
@@ -95,9 +95,9 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/schreibtisch.css?v=017fc4d97a">
     <!-- "Gestalten": was der Nutzer selbst umstellt. Das Skript laeuft hier im Kopf, damit seine Wahl
          vor dem ersten Bild gilt; ohne Wahl aendern beide Dateien nichts. -->
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung.css?v=de672cba4f">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung.css?v=245bc69ad2">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung-blatt.css?v=306990e932">
-    <script src="/Assets/js/berichtsheft/bh-gestaltung.js?v=d56d883871"></script>
+    <script src="/Assets/js/berichtsheft/bh-gestaltung.js?v=2880981130"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
     <script defer src="/Assets/js/kontakt.js?v=7e9cfbcbce"></script>
@@ -593,6 +593,25 @@
                     <div class="hf-ki" id="kiPilleBh" role="status" hidden></div>
                 </div>
                 <div class="hf-stapel" id="hfStapel"></div>
+            </section>
+
+            <!-- ===== FREUNDE EINLADEN =====
+                 Der Einstieg zu /freunde/ (seit 28.12.2026 hier statt in der Seitenleiste der App, dort fand ihn
+                 niemand). Ein Abreiss-Schein, der ganze Schein ist der Link. Bewusst ohne Zahlen vom Konto: der
+                 Einladungscode entsteht laut Datenschutzerklaerung erst beim Oeffnen von /freunde/, diese Seite
+                 darf also nicht danach fragen. Auch in der Play-App und mit Pass sichtbar: hier gibt es Tage
+                 geschenkt, nichts zu kaufen. Verschieben und ausblenden: „Gestalten“ (Block „freunde“). -->
+            <section class="hf-freunde" aria-labelledby="hfFreundeT">
+                <a class="hf-schein" href="/freunde/" data-mess="freunde">
+                    <span class="hf-schein-haupt">
+                        <strong class="hf-schein-t" id="hfFreundeT">Freunde einladen</strong>
+                        <span class="hf-schein-s" id="hfFreundeS">Öffnet jemand Neues MyWorkLog über deinen Link an zwei Tagen, bekommt ihr beide 7 Tage den Ausbildungs-Pass.</span>
+                    </span>
+                    <span class="hf-schein-abriss">
+                        <span class="hf-schein-hand" id="hfFreundeH">7 + 7 Tage Pass</span>
+                        <span class="hf-schein-k" id="hfFreundeK">Link holen</span>
+                    </span>
+                </a>
             </section>
 
             <!-- ===== DEIN JAHR: Stempelkarte =====
@@ -2349,7 +2368,7 @@ An der Teambesprechung teilgenommen" required></textarea>
     <!-- Pruefungs-Check (Ausbildungs-Pass, Vorschau): Sperre, Kern, Ansicht -->
     <!-- Pass: nur Lader + Siegel liegen hier. Pruefungs-Check, Mehrere Wochen, Diktieren und
          Pass-Karte kommen nach der Freischaltung vom ai-proxy (mwl-pass.js, pass/ ist gitignored). -->
-    <script src="/Assets/js/mwl-pass.js?v=e71d8d3501" data-laden></script>
+    <script src="/Assets/js/mwl-pass.js?v=09ab15d8f9" data-laden></script>
     <script src="/Assets/js/berichtsheft/bh-siegel.js?v=80d202c389"></script>
     <script src="/Assets/js/berichtsheft/bh-start.js?v=de43486695"></script>
     <!-- KI-Briefkasten: Krypto + Datenschicht teilt die Seite mit der App -->
@@ -2369,7 +2388,7 @@ An der Teambesprechung teilgenommen" required></textarea>
     <script src="/Assets/js/berichtsheft/ais-licht.js?v=35df867224"></script>
     <script src="/Assets/js/berichtsheft/ais-verlauf.js?v=a318977cd4"></script>
     <script src="/Assets/js/berichtsheft/bh-status.js?v=1dd43f6bf4"></script>
-    <script src="/Assets/js/berichtsheft/bh-gestaltung-ui.js?v=98897984ff"></script>
+    <script src="/Assets/js/berichtsheft/bh-gestaltung-ui.js?v=a3b17314a6"></script>
     <script defer src="/Assets/js/berichtsheft/bh-app.js?v=20660504e4"></script>
     <script>
         // Secret access: 5x rapid click on title → Schatten-Berichtsheft

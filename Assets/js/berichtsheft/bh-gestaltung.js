@@ -43,6 +43,7 @@
     const BLOECKE = [
         { id: 'buehne', wo: '.hf-buehne' },
         { id: 'zahlen', wo: '.hf-kaestchen' },
+        { id: 'freunde', wo: '.hf-freunde' },
         { id: 'jahr', wo: '.hf-jahr' },
         { id: 'wochen', wo: '.hf-wochen', fest: true },
         { id: 'beispiele', wo: '.hf-bsp' },
@@ -61,10 +62,10 @@
         { id: 'schulheft', werte: { schrift: 'hand', lineatur: 'kariert', papierschrift: 'hand', liste: 'karten', buehne: 'links', entwurf: 'blatt' } },
         { id: 'nacht', werte: { tisch: 'schlicht', papier: 'nacht', form: 'weich', lineatur: 'blanko', lichtkraft: 1.3, entwurf: 'blatt' } },
         { id: 'fokus', werte: { breite: 'schmal', buehne: 'ohne', liste: 'kompakt', feld: 'unten', licht: false, stil: false, vorwissen: false },
-            bloecke: plan('buehne', 'zahlen:aus', 'wochen', 'jahr:aus', 'beispiele:aus', 'schatten:aus', 'fakten:aus') },
+            bloecke: plan('buehne', 'zahlen:aus', 'freunde:aus', 'wochen', 'jahr:aus', 'beispiele:aus', 'schatten:aus', 'fakten:aus') },
         { id: 'akte', werte: { schrift: 'buch', form: 'kantig', papier: 'grau', papierschrift: 'maschine', entwurf: 'blatt', lichtkraft: 0.6 } },
         { id: 'werkstatt', werte: { tisch: 'matte', schrift: 'maschine', form: 'kantig', lineatur: 'punkte', breite: 'breit', buehne: 'ohne', liste: 'kompakt', tempo: 0.4 },
-            bloecke: plan('zahlen', 'buehne:halb', 'jahr:halb', 'wochen', 'beispiele:halb', 'schatten:halb', 'fakten:aus') }
+            bloecke: plan('zahlen', 'freunde', 'buehne:halb', 'jahr:halb', 'wochen', 'beispiele:halb', 'schatten:halb', 'fakten:aus') }
     ];
     const PERSOENLICH = ['farbe', 'groesse', 'gruss'];
 
@@ -89,11 +90,12 @@
             da.add(b.id);
             aus.push({ id: b.id, an: b.fest ? true : x.an !== false, halb: x.halb === true });
         });
-        // Ein spaeter dazugekommener Block steht hinter seinem Vorgaenger aus der Vorgabe.
+        // Ein spaeter dazugekommener Block steht hinter seinem Vorgaenger aus der Vorgabe und ist an oder aus
+        // wie dieser: wer „Fokus“ gespeichert hat, soll nicht ploetzlich einen neuen Teil sehen.
         BLOECKE.forEach((b, i) => {
             if (da.has(b.id)) return;
             const vor = i ? aus.findIndex(x => x.id === BLOECKE[i - 1].id) : -1;
-            aus.splice(vor + 1, 0, { id: b.id, an: true, halb: false });
+            aus.splice(vor + 1, 0, { id: b.id, an: b.fest || vor < 0 || aus[vor].an, halb: false });
         });
         return aus;
     }

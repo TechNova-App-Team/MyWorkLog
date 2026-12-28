@@ -8,14 +8,17 @@
     const $ = (id) => document.getElementById(id);
     const EN = document.documentElement.lang === 'en';
     const L = (de, en) => EN ? en : de;
-    const BASIS = 'https://myworklog.de/freunde/?c=';
+    // Der Teiltext ist englisch, also auch die Seite dahinter. Der Code gilt auf beiden.
+    const BASIS = L('https://myworklog.de/freunde/?c=', 'https://myworklog.de/en/freunde/?c=');
     const FELDER = 4;
+    const EXTRA = '+ 2 extra';
     const GESEHEN = 'mwl_freund_stempel';   // so viele Stempel lagen beim letzten Besuch auf der Karte
     const ANMELDEN = L('/', '/en/') + '?cloud=login&back=freunde';
     const HEFT = L('/berichtsheft/', '/en/berichtsheft/');
     const ev = (aktion) => { if (typeof mwlEvent === 'function') mwlEvent('freund', { aktion }); };
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
     const freund = () => (window.MWLPass && MWLPass.freund) || null;
+    const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const angemeldet = () => !!(window.MWLPass && MWLPass.angemeldet());
 
     const tageT = (n) => n === 1 ? L('1 Tag', '1 day') : n + L(' Tage', ' days');
@@ -46,8 +49,8 @@
     // 7, und welcher Stempel wie viel wert war, sagt der Server nicht. In dem Fall keine Zahl auf den
     // Stempeln und kein „+ 2 extra“. Vier Stempel zusammen sind trotzdem immer 30 Tage.
     function karteZeichnen(da, wartet, jemals) {
-        const unklar = jemals > da && jemals >= FELDER;
-        const plus = (i) => i === FELDER - 1 && !unklar ? L('+ 2 extra', '+ 2 extra') : '';
+        const unklar = da > 0 && jemals > da && jemals >= FELDER;
+        const plus = (i) => i === FELDER - 1 && !unklar ? EXTRA : '';
         let alt = da;
         try { alt = Number(localStorage.getItem(GESEHEN) || 0); localStorage.setItem(GESEHEN, String(da)); } catch (e) {}
         let h = '';
@@ -91,7 +94,7 @@
                 n <= o.felder ? L('geschafft', 'done') : n === 1 ? L('Konto anlegen', 'create account') : L('wieder öffnen', 'open again'))).join('');
         }
         $('frGast').hidden = false;
-        $('frRegelnWerber').hidden = !o.werber;
+        $('frRegelnWerber').hidden = $('frGrenzen').hidden = !o.werber;
         // Steht oben schon eine Ueberschrift, ist „7 Tage Pass fuer euch beide“ der zweite Abschnitt
         document.body.classList.add('hat-gast');
         $('frTitel').setAttribute('aria-level', '2');
@@ -101,7 +104,7 @@
     }
     function gastWeg() {
         $('frGast').hidden = true;
-        $('frRegelnWerber').hidden = false;
+        $('frRegelnWerber').hidden = $('frGrenzen').hidden = false;
         $('frWerber').hidden = false;
         document.body.classList.remove('hat-gast');
         $('frTitel').removeAttribute('aria-level');
@@ -129,6 +132,10 @@
         $('frLinkBlock').hidden = true;
         $('frGut').hidden = true;
         $('frStand').hidden = true;
+        $('frCode').hidden = false;
+        gezeigt = '';
+        hinweis('');
+        wenden(false);
         karteLeer();
         if (!code) { gastWeg(); return; }
         gast({
@@ -142,17 +149,24 @@
         });
     }
     function karteLeer() {
-        $('frFelder').innerHTML = Array.from({ length: FELDER }, (_, i) => feld('leer', '7', L('Tage', 'days'), L('frei', 'open'), i === FELDER - 1 ? L('+ 2 extra', '+ 2 extra') : '')).join('');
+        $('frFelder').innerHTML = Array.from({ length: FELDER }, (_, i) => feld('leer', '7', L('Tage', 'days'), L('frei', 'open'), i === FELDER - 1 ? EXTRA : '')).join('');
         $('frSummeL').textContent = L('Der erste Stempel bringt', 'The first stamp gets you');
         $('frSumme').textContent = passT(7);
     }
     function stoerung(grund, code) {
-        const nochmal = [{ t: L('Noch einmal versuchen', 'Try again'), tun: () => laden() }];
+        // Der Knopf wird mit dem Kopf neu gebaut: ohne Fokus auf dem Titel faellt die Tastatur an den Seitenanfang,
+        // und wer vorlesen laesst, erfaehrt nicht, ob der Versuch geklappt hat
+        const wieder = async (e) => {
+            e.currentTarget.disabled = true;
+            await neuLaden();
+            ($('frGast').hidden ? $('frTitel') : $('frGastTitel')).focus({ preventScroll: true });
+        };
+        const nochmal = [{ t: L('Noch einmal versuchen', 'Try again'), tun: wieder }];
         if (grund === 'mail') return gast({
             titel: L('Bestätige zuerst deine E-Mail-Adresse', 'Confirm your email address first'),
             text: L('Der Link steht in der Mail, die du beim Anlegen des Kontos bekommen hast. Schau auch im Spam-Ordner nach.', 'The link is in the email you got when you created your account. Check your spam folder too.') +
-                (code ? L(' Deine Einladung bleibt so lange gemerkt.', ' Your invite is kept until then.') : ''),
-            knoepfe: [{ t: L('Ich habe bestätigt', 'I have confirmed'), tun: () => laden() }], werber: false });
+                (code ? L(' Für deine Einladung zählt es nur in den ersten 3 Tagen nach dem Anlegen.', ' For your invite to count, do it within 3 days of signing up.') : ''),
+            knoepfe: [{ t: L('Ich habe bestätigt', 'I have confirmed'), tun: wieder }], werber: false });
         if (grund === 'netz') return gast({
             titel: L('Keine Verbindung', 'No connection'),
             text: L('Deine Karte liegt auf dem Server. Prüf dein Internet und versuch es noch einmal.', 'Your card is stored on the server. Check your internet and try again.'), knoepfe: nochmal, werber: false });
@@ -170,7 +184,7 @@
         ul.textContent = '';
         if (!liste.length && !bonus) { $('frGut').hidden = true; return; }
         const summe = s.guthaben_tage || liste.reduce((n, g) => n + g.tage, 0);
-        const ersteSelbst = s.eingeladen && s.eingeladen.zustand === 'fertig' && liste.length === 1 && !s.praemien_30 && !bonus;
+        const ersteSelbst = s.eingeladen && s.eingeladen.zustand === 'fertig' && liste.length === 1 && liste[0].grund === 'eingeladen' && !bonus;
         $('frGutTitel').textContent = !liste.length ? L('Dein Pass läuft bis ', 'Your Pass runs until ') + datum(pass || bonus)
             : ersteSelbst ? L('Geschafft, 7 Tage Pass gehören dir', 'Done, 7 days of Pass are yours')
             : L('Du hast ' + passT(summe) + ' gut', 'You have ' + passT(summe) + ' saved up');
@@ -181,6 +195,7 @@
             : L('Ab dem Start laufen die Tage am Stück. Verfallen können sie nicht, also starte sie, wenn du sie brauchst.', 'Once started, the days run in one go. They never expire, so start them when you need them.');
         liste.slice(0, 5).forEach((g, i) => {
             const li = document.createElement('li');
+            li.className = 'is-schein';
             const t = document.createElement('span');
             t.className = 'fr-gut-t';
             const b = document.createElement('b'); b.textContent = passT(g.tage);
@@ -194,7 +209,10 @@
                 k.textContent = bonus ? L('Anhängen', 'Add') : L('Jetzt starten', 'Start now');
                 k.setAttribute('aria-label', k.textContent + ': ' + passT(g.tage));
                 k.addEventListener('click', () => starten(g.id, k));
-                li.appendChild(k);
+                const ab = document.createElement('span');
+                ab.className = 'fr-gut-ab';
+                ab.appendChild(k);
+                li.appendChild(ab);
             }
             ul.appendChild(li);
         });
@@ -221,17 +239,24 @@
         alle.forEach((b) => { b.disabled = true; });
         const vorher = knopf.textContent;
         knopf.textContent = L('Startet …', 'Starting …');
+        const schein = knopf.closest('li');
+        schein.classList.add('is-reisst');
         $('frGutMeldung').textContent = '';
         const r = await freund().aktivieren(id).catch(() => ({ ok: false, grund: 'netz' }));
         if (r.ok) {
-            await laden();
+            await neuLaden();
             // Das Ende steht schon im Block (Titel oder Text), hier nur die Bestaetigung
             $('frGutMeldung').textContent = vorher === L('Anhängen', 'Add') ? L('Angehängt.', 'Added.') : L('Gestartet.', 'Started.');
             $('frGutTitel').focus({ preventScroll: true });
             return;
         }
-        if (r.grund === 'pass' || r.grund === 'weg') await laden();
-        else { knopf.textContent = vorher; alle.forEach((b) => { b.disabled = false; }); }
+        if (r.grund === 'anmelden') {
+            await neuLaden();
+            hinweis(L('Du bist nicht mehr angemeldet. Deine Tage sind noch da, melde dich einfach wieder an.', 'You are no longer signed in. Your days are still there, just sign in again.'));
+            return;
+        }
+        if (r.grund === 'pass' || r.grund === 'weg') await neuLaden();
+        else { knopf.textContent = vorher; schein.classList.remove('is-reisst'); alle.forEach((b) => { b.disabled = false; }); knopf.focus({ preventScroll: true }); }
         $('frGutMeldung').textContent = r.grund === 'pass' ? L('Gerade läuft schon ein Pass. Die Tage bleiben gespeichert.', 'A Pass is already running. The days stay saved.')
             : r.grund === 'weg' ? L('Diese Tage sind schon gestartet.', 'These days have already been started.')
             : r.grund === 'netz' ? L('Keine Verbindung. Die Tage sind noch da, versuch es gleich noch einmal.', 'No connection. The days are still there, try again in a moment.')
@@ -246,6 +271,7 @@
         if (!code) return;
         link = BASIS + encodeURIComponent(code);
         $('frLink').textContent = link.replace('https://', '');
+        $('frQrCode').textContent = code;
         $('frKopieren').disabled = $('frQr').disabled = false;
         $('frWhatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(teilText() + ' ' + link);
         $('frWhatsapp').removeAttribute('aria-disabled');
@@ -261,6 +287,19 @@
         new QRCode(el, { text: link, width: 512, height: 512, colorDark: s.getPropertyValue('--qr-dunkel').trim(), colorLight: s.getPropertyValue('--qr-hell').trim(), correctLevel: QRCode.CorrectLevel.M });
         el.removeAttribute('title');
         return true;
+    }
+    // Die Karte dreht sich um, hinten liegt der QR-Code. Die abgewandte Seite ist fuer Tastatur und Vorlesen weg.
+    let wendeZeit = 0;
+    function wenden(auf) {
+        clearTimeout(wendeZeit);
+        const hinten = $('frQrFeld'), vorn = $('frKarte');
+        if (auf) hinten.hidden = false;
+        // Zurueck: die Rueckseite muss bis zum Ende der Drehung stehen bleiben (0,75 s in freunde.css)
+        else wendeZeit = setTimeout(() => { hinten.hidden = true; }, 750);
+        $('frWende').classList.toggle('is-gewendet', auf);
+        vorn.setAttribute('aria-hidden', String(auf));
+        $('frQr').setAttribute('aria-expanded', String(auf));
+        $('frQrT').textContent = auf ? L('Stempel zeigen', 'Show stamps') : L('QR-Code zeigen', 'Show QR code');
     }
     async function kopieren(text) {
         try { await navigator.clipboard.writeText(text); return true; }
@@ -279,21 +318,23 @@
         $('frKopieren').addEventListener('click', async () => {
             const ok = await kopieren(link);
             if (ok) ev('kopiert');
+            $('frKopieren').classList.toggle('is-kopiert', ok);
             $('frKopierenT').textContent = ok ? L('Kopiert', 'Copied') : L('Link kopieren', 'Copy link');
             $('frMeldung').textContent = ok ? '' : L('Kopieren ist hier gesperrt. Halt den Link oben gedrückt und kopier ihn von Hand.', 'Copying is blocked here. Press and hold the link above and copy it by hand.');
             clearTimeout(kopierZeit);
-            kopierZeit = setTimeout(() => { $('frKopierenT').textContent = L('Link kopieren', 'Copy link'); }, 2200);
+            kopierZeit = setTimeout(() => { $('frKopieren').classList.remove('is-kopiert'); $('frKopierenT').textContent = L('Link kopieren', 'Copy link'); }, 2200);
         });
         $('frWhatsapp').addEventListener('click', (e) => { if (!link) { e.preventDefault(); return; } ev('whatsapp'); });
         $('frTeilenK').addEventListener('click', async () => {
             try { await navigator.share({ title: 'MyWorkLog', text: teilText(), url: link }); ev('geteilt'); } catch (e) { /* abgebrochen */ }
         });
         $('frQr').addEventListener('click', () => {
-            const auf = $('frQrFeld').hidden;
+            const auf = !$('frWende').classList.contains('is-gewendet');
             if (auf && !qrZeichnen()) { $('frMeldung').textContent = L('Der QR-Code lädt gerade nicht. Schick den Link stattdessen.', 'The QR code is not loading right now. Send the link instead.'); return; }
-            $('frQrFeld').hidden = !auf;
-            $('frQr').setAttribute('aria-expanded', String(auf));
-            $('frQrT').textContent = auf ? L('QR-Code schließen', 'Hide QR code') : L('QR-Code zeigen', 'Show QR code');
+            $('frMeldung').textContent = '';
+            wenden(auf);
+            // Am Handy liegt die Karte ueber den Knoepfen und kann schon halb aus dem Bild sein
+            if ($('frPlatz').scrollIntoView) $('frPlatz').scrollIntoView({ block: 'nearest', behavior: ruhig() ? 'auto' : 'smooth' });
             if (auf) ev('qr');
         });
     }
@@ -301,8 +342,10 @@
     // ── Stand vom Server ─────────────────────────────────────────────
     let gezeigt = '';   // Zustand der eigenen Einladung, wie er gerade auf der Seite steht
     const kurz = (e) => e ? e.zustand + (e.tage || '') : '';
-    function standZeichnen(s, grund, zuFrueh) {
+    // tagLage: 'frueh' = neuer Tag, aber noch keine 6 Stunden seit der Annahme; 'offen' = heute liess sich nicht zaehlen
+    function standZeichnen(s, grund, tagLage) {
         gezeigt = kurz(s.eingeladen);
+        $('frGutMeldung').textContent = '';
         $('frAnmelden').hidden = true;
         $('frLinkBlock').hidden = false;
         linkSetzen(s.code);
@@ -328,7 +371,8 @@
             gast({
                 titel: beide ? L('Beide Tage geschafft', 'Both days done') : L('Der erste Tag ist geschafft', 'The first day is done'),
                 text: beide ? L('Deine 7 Tage Pass werden gerade gutgeschrieben. Schau später noch einmal rein.', 'Your 7 days of Pass are being added. Check back later.')
-                    : zuFrueh ? L('Schau heute später noch einmal rein, mit demselben Konto. Dann bekommt ihr beide 7 Tage den Ausbildungs-Pass.', 'Come back later today with the same account. Then you both get 7 days of the Training Pass.')
+                    : tagLage === 'offen' ? L('Öffne MyWorkLog an einem zweiten Tag mit demselben Konto. Dann bekommt ihr beide 7 Tage den Ausbildungs-Pass.', 'Open MyWorkLog on a second day with the same account. Then you both get 7 days of the Training Pass.')
+                    : tagLage === 'frueh' ? L('Schau heute später noch einmal rein, mit demselben Konto. Dann bekommt ihr beide 7 Tage den Ausbildungs-Pass.', 'Come back later today with the same account. Then you both get 7 days of the Training Pass.')
                     : L('Schau morgen wieder rein, mit demselben Konto. Dann bekommt ihr beide 7 Tage den Ausbildungs-Pass.', 'Come back tomorrow with the same account. Then you both get 7 days of the Training Pass.'),
                 klein: !beide && e.frist ? L('Der zweite Tag zählt bis ' + datum(e.frist, true) + '.', 'The second day counts until ' + datum(e.frist, true) + '.') : '',
                 knoepfe: [{ t: L('Zum Berichtsheft', 'Open the report book'), href: HEFT }],
@@ -345,6 +389,12 @@
         if (!laeuft) laeuft = ladenEinmal().finally(() => { laeuft = null; });
         return laeuft;
     }
+    // Hat sich seit dem Start des laufenden Durchgangs etwas geaendert (Code eingegeben, Tage gestartet),
+    // kennt der es nicht: erst ausreden lassen, dann noch einmal fragen
+    async function neuLaden() {
+        if (laeuft) await laeuft.catch(() => {});
+        return laden();
+    }
     async function ladenEinmal() {
         const f = freund();
         const code = f ? f.gemerkterCode() || '' : '';
@@ -352,7 +402,7 @@
         if (!angemeldet()) return alsGast(code);
         $('frSeite').setAttribute('aria-busy', 'true');
         try {
-            let grund = '', antwort = null;   // antwort = letzte Auskunft ueber die eigene Einladung
+            let grund = '', antwort = null, tagLage = '';   // antwort = letzte Auskunft ueber die eigene Einladung
             if (code) {
                 const r = await f.annehmen(code).catch(() => ({ ok: false, grund: 'netz' }));
                 if (r.ok) antwort = r;   // Code vergessen und Messpunkte zaehlen macht mwl-pass.js
@@ -364,6 +414,7 @@
             // Am zweiten Tag gleich zaehlen, statt „Schau morgen wieder rein“ zu zeigen und 2 s spaeter umzuspringen
             if (s.ok && !antwort && s.eingeladen && s.eingeladen.zustand === 'wartet') {
                 antwort = await f.tag().catch(() => null);
+                if (!antwort || !antwort.ok) tagLage = 'offen';
                 if (antwort && antwort.ok && kurz(antwort) !== kurz(s.eingeladen)) s = await f.stand().catch(() => ({ ok: false, grund: 'netz' }));
             }
             if (!s.ok) return s.grund === 'anmelden' ? alsGast('') : stoerung(s.grund, code);
@@ -371,7 +422,8 @@
             // die Einladung laeuft aber: der Stand ist die richtige Antwort, keine Absage.
             if (s.eingeladen && s.eingeladen.zustand === 'wartet') grund = '';
             // gezaehlt false = ein neuer Tag ist da, die 6 Stunden seit der Annahme aber noch nicht um
-            standZeichnen(s, grund, !!(antwort && antwort.ok && antwort.gezaehlt === false));
+            if (antwort && antwort.ok && antwort.gezaehlt === false) tagLage = 'frueh';
+            standZeichnen(s, grund, tagLage);
         } finally { $('frSeite').removeAttribute('aria-busy'); }
     }
 
@@ -393,8 +445,21 @@
         return client;
     }
 
+    const SPEICHER = () => L('Dein Browser speichert auf dieser Seite nichts. Öffne den Link in einem normalen Fenster, sonst geht die Einladung verloren.', 'Your browser does not store anything on this page. Open the link in a normal window, otherwise the invite is lost.');
+    const konto = () => (window.MWLPass && MWLPass.kontoId ? MWLPass.kontoId() : '');
+    let kontoBeimLaden = '';
+    // In einem anderen Tab ab- oder umgemeldet, oder mit „Zurueck“ aus dem Speicher des Browsers geholt:
+    // hier stuenden sonst weiter Link und Karte des alten Kontos
+    function kontoPruefen() {
+        if (konto() !== kontoBeimLaden) { location.reload(); return true; }
+        return false;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         const f = freund();
+        kontoBeimLaden = konto();
+        window.addEventListener('storage', kontoPruefen);
+        window.addEventListener('pageshow', (e) => { if (e.persisted && !kontoPruefen()) laden(); });
         if (window.MWLPass) MWLPass.tokenQuelle = async () => {
             if (!angemeldet()) return '';
             const sb = await sbClient();
@@ -406,9 +471,10 @@
         const roh = new URLSearchParams(location.search).get('c');
         if (roh !== null) {
             const c = codeAus(roh);
-            if (c && f) f.codeMerken(c);
-            // Ohne ?c= in der Adresse: sonst teilt jemand aus der Adresszeile den fremden Link weiter
-            history.replaceState(null, '', location.pathname);
+            // Ohne ?c= in der Adresse: sonst teilt jemand aus der Adresszeile den fremden Link weiter. Sperrt der
+            // Browser den Speicher, ist die Adresse der einzige Ort, an dem der Code noch steht: dann bleibt sie.
+            if (!c || (f && f.codeMerken(c))) history.replaceState(null, '', location.pathname);
+            else { $('frCode').open = true; $('frCodeFeld').value = c; $('frCodeMeldung').textContent = SPEICHER(); }
             if (!c) { $('frCode').open = true; $('frCodeMeldung').textContent = L('Der Link ist unvollständig. Gib den Code hier von Hand ein.', 'The link is incomplete. Enter the code here by hand.'); }
         }
         $('frAnmeldenA').href = ANMELDEN;
@@ -422,10 +488,12 @@
             const c = codeAus($('frCodeFeld').value);
             if (!c || !freund()) { $('frCodeMeldung').textContent = L('Der Code hat acht Zeichen, zum Beispiel K7QPM2XD.', 'The code has eight characters, for example K7QPM2XD.'); $('frCodeFeld').focus(); return; }
             $('frCodeMeldung').textContent = '';
-            freund().codeMerken(c);
-            await laden();
+            if (!freund().codeMerken(c)) { $('frCodeMeldung').textContent = SPEICHER(); return; }
+            $('frCodeK').disabled = true;
+            await neuLaden();
+            $('frCodeK').disabled = false;
             // Hat die Antwort oben etwas geaendert, muss man es auch sehen
-            window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            window.scrollTo({ top: 0, behavior: ruhig() ? 'auto' : 'smooth' });
         });
 
         // Zaehlt mwl-pass.js im Hintergrund den heutigen Tag, aendert sich hier vielleicht etwas

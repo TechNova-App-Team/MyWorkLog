@@ -49,8 +49,11 @@ const tage = (lies('Assets/js/mwl-pass.js').match(/KONTO_TAGE = (\d+)/) || [])[1
 ok(!!tage && dsText.includes(`ersten ${tage} Tagen nach dem Anlegen`), 'DSGVO: Altersgrenze der Nachfrage = KONTO_TAGE (' + tage + ')');
 
 // Einstiege: ueberall da, und nirgends als Kauf-Link (die Play-App blendet nur Kauf-Hinweise aus)
-const leiste = ab(lies('components/sidebar/sidebar.html'), 'id="nav-freunde"', '</a>');
-ok(leiste.length > 0 && !leiste.includes('display:none'), 'Seitenleiste: Eintrag immer sichtbar');
+// Seit 28.12.2026 im Berichtsheft statt in der Seitenleiste der App: dort hat ihn niemand gefunden
+const schein = ab(lies('pages/berichtsheft/index.html'), 'class="hf-schein"', '</a>');
+ok(schein.includes('href="/freunde/"') && !schein.includes('data-bs-kauf') && !schein.includes('hidden'), 'Berichtsheft: Schein mit Link, immer sichtbar, kein Kauf-Link');
+const leiste = lies('components/sidebar/sidebar.html');
+ok(leiste.includes('id="nav-') && !leiste.includes('/freunde/'), 'Seitenleiste: kein doppelter Eintrag');
 ok(lies('components/core/navbar-sidebar.js').includes("{ id: 'freunde',"), 'Schnellsuche kennt den Eintrag');
 const siegel = ab(lies('Assets/js/berichtsheft/bh-siegel.js'), 'bs-frei', '</p>');
 ok(siegel.includes('/freunde/') && siegel.includes('/en/freunde/') && !siegel.includes('data-bs-kauf'), 'Sperr-Blatt: Link in beiden Sprachen, kein Kauf-Link');

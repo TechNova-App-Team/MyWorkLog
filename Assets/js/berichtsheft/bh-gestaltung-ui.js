@@ -29,6 +29,7 @@
     const TEILE = {
         buehne: ['Diese Woche', 'This week'],
         zahlen: ['Kennzahlen', 'Key figures'],
+        freunde: ['Freunde einladen', 'Invite friends'],
         jahr: ['Dein Jahr', 'Your year'],
         wochen: ['Deine Wochen', 'Your weeks'],
         beispiele: ['Beispielwochen', 'Sample weeks'],

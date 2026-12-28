@@ -1,31 +1,41 @@
 /* ═══ FREUNDE (/freunde/) ═══
-   Eine Idee traegt die Seite: die Stempelkarte. Sie ist das einzige Papier, alles andere ruhige
-   Flaeche wie /preise/ (dunkel) und /kaufen/ (hell). Kein core.css (dessen body sperrt das Scrollen),
-   eigener kleiner :root. Papier- und Stempelwerte wie in Assets/css/preise.css: dort aendern heisst
-   hier mitziehen. Einzige Bewegung: ein frisch dazugekommener Stempel schlaegt auf (.is-neu). */
+   Gehoert seit 28.12.2026 zum Berichtsheft: dieselbe Tischplatte, derselbe Blattstapel, dieselbe Riesentypo.
+   Oben liegt die Stempelkarte; „QR-Code zeigen“ dreht sie um. Kein core.css (dessen body sperrt das Scrollen)
+   und kein basis.css (zieht das ganze Berichtsheft nach), sondern ein eigener kleiner :root. Werte wie in
+   Assets/css/berichtsheft/basis.css und schreibtisch.css: dort aendern heisst hier mitziehen.
+   Formregel von dort: Bedienelemente rund, Behaelter 16px, Eingaben 10px, Papier 5-6px.
+   Bewegung nur als Antwort: Stempel schlaegt auf (.is-neu), Karte dreht sich (.is-gewendet). */
 
 :root {
-    --bg-grund: #08090d;
-    --bg-elevated: #14161c;
+    --buehne-1: #111116;
+    --buehne-2: #121217;
+    --buehne-3: #15141a;
+    --licht: rgba(220, 226, 255, 0.075);
+    --schein: 0.1;
+    --koernung: 0.4;
+    --bg-glas: rgba(27, 27, 33, 0.72);
     --primary: #5578a8;
     --primary-rgb: 85, 120, 168;
-    --text-main: #f8fafc;
-    --text-2: #a3afc0;
-    --text-3: #8b98ad;
+    --akzent-text: color-mix(in srgb, var(--primary) 58%, #ffffff);
+    --text-main: #eeedf5;
+    --text-2: #b8b7c2;
+    --text-3: #908f9b;
     --linie: rgba(255, 255, 255, 0.08);
-    --linie-2: rgba(255, 255, 255, 0.18);
-    --heftlinie: rgba(255, 255, 255, 0.045);
-    --schein: 0.2;
-    --haupt: #ecebf4;
+    --linie-2: rgba(255, 255, 255, 0.17);
+    --riesen: 0.055;
+    --haupt: #eeedf5;
     --haupt-text: #15131d;
     --haupt-hover: #ffffff;
     --papier: #ecebf4;
+    --papier-2: #c9c8d0;
+    --papier-3: #b5b4bd;
     --papier-tinte: #15131d;
     --papier-tinte-2: rgba(21, 19, 29, 0.62);
     --papier-linie: rgba(21, 19, 29, 0.16);
     --papier-ring: rgba(21, 19, 29, 0.34);
     --papier-rand: rgba(214, 86, 86, 0.5);
     --papier-schatten: 0 1px 0 rgba(5, 4, 10, 0.1), 0 28px 60px -26px rgba(5, 4, 10, 0.75);
+    --schein-schatten: rgba(5, 4, 10, 0.4);
     --kuli: color-mix(in srgb, var(--primary) 74%, #16235e);
     --rotstift: #b93a30;
     --qr-dunkel: #15131d;
@@ -35,22 +45,30 @@
     --font-vordruck: 'Martian Mono', ui-monospace, monospace;
     --font-hand: 'Caveat', 'Segoe Script', cursive;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --spring: cubic-bezier(0.32, 0.72, 0, 1);
 }
 [data-theme="light"] {
-    --bg-grund: #eef0f4;
-    --bg-elevated: #ffffff;
-    --text-main: #0f1115;
-    --text-2: #4b515c;
-    --text-3: #5f6672;
-    --linie: rgba(15, 17, 21, 0.1);
-    --linie-2: rgba(15, 17, 21, 0.2);
-    --heftlinie: rgba(15, 17, 21, 0.035);
-    --schein: 0.1;
-    --haupt: #0f1115;
+    --buehne-1: #c6cdee;
+    --buehne-2: #d9d6f1;
+    --buehne-3: #ecdfee;
+    --licht: rgba(255, 255, 255, 0.5);
+    --koernung: 0;
+    --bg-glas: rgba(255, 255, 255, 0.55);
+    --akzent-text: color-mix(in srgb, var(--primary) 78%, #15131d);
+    --text-main: #15131d;
+    --text-2: rgba(21, 19, 29, 0.76);
+    --text-3: rgba(21, 19, 29, 0.68);
+    --linie: rgba(21, 19, 29, 0.12);
+    --linie-2: rgba(21, 19, 29, 0.24);
+    --riesen: 0.07;
+    --haupt: #15131d;
     --haupt-text: #ffffff;
-    --haupt-hover: #2a2e36;
-    --papier: #fffefb;
-    --papier-schatten: 0 0 0 1px rgba(15, 17, 21, 0.06), 0 22px 44px -28px rgba(15, 17, 21, 0.4);
+    --haupt-hover: #2c2938;
+    --papier: #fcfbff;
+    --papier-2: #f1eff8;
+    --papier-3: #e6e3f0;
+    --papier-schatten: 0 1px 0 rgba(40, 34, 74, 0.06), 0 26px 50px -26px rgba(40, 34, 74, 0.45);
+    --schein-schatten: rgba(40, 34, 74, 0.2);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -60,7 +78,7 @@ button, input { font-family: inherit; }
 body.fr {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(64rem 36rem at 82% -12rem, rgba(var(--primary-rgb), var(--schein)), transparent 72%), var(--bg-grund);
+    background: var(--buehne-2);
     color: var(--text-main);
     font-family: var(--font-main);
     font-size: 16px;
@@ -68,52 +86,97 @@ body.fr {
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
 }
+/* Die Tischplatte als eigene feste Ebene: background-attachment: fixed malt am Handy bei jedem Scrollbild neu */
+body.fr::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(44vmax 34vmax at 76% 22%, var(--licht), transparent 70%),
+        radial-gradient(80vmax 46vmax at 28% -12%, rgba(var(--primary-rgb), var(--schein)), transparent 62%),
+        linear-gradient(180deg, var(--buehne-1), var(--buehne-2) 55%, var(--buehne-3));
+}
+body.fr::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: var(--koernung);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 /* Das Kauf-Band der gemeinsamen Fusszeile widerspricht dieser Seite: hier gibt es den Pass geschenkt */
 body.fr .footer-pass { display: none; }
 a { color: inherit; }
 
 /* ── Kopf der Seite ───────────────────────────────────────────── */
-.fr-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1120px; margin: 0 auto; padding: 24px 28px; }
-.fr-marke { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
-.fr-marke svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.fr-top-link { color: var(--text-2); font-size: 0.92rem; text-decoration: none; transition: color 0.15s ease; }
-.fr-top-link:hover { color: var(--text-main); }
-.fr-marke:focus-visible, .fr-top-link:focus-visible, .fr-links a:focus-visible, .fr-code summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 4px; }
+.fr-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1188px; margin: 0 auto; padding: 24px 28px; }
+.fr-marke { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+.fr-marke svg { width: 22px; height: 22px; }
+.fr-marke path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.fr-marke circle { fill: currentColor; }
+.fr-top-link { padding: 9px 16px; border: 1px solid var(--linie); border-radius: 999px; color: var(--text-2); font-size: 0.86rem; font-weight: 500; text-decoration: none; transition: color 0.15s ease, border-color 0.15s ease; }
+.fr-top-link:hover { border-color: var(--linie-2); color: var(--text-main); }
+.fr-marke:focus-visible, .fr-links a:focus-visible, .fr-code summary:focus-visible { outline: 2px solid var(--akzent-text); outline-offset: 4px; border-radius: 4px; }
+.fr-top-link:focus-visible { outline: 2px solid var(--akzent-text); outline-offset: 3px; }
 
-.fr-seite { max-width: 1120px; margin: 0 auto; padding: 0 28px 96px; }
+.fr-seite { max-width: 1188px; margin: 0 auto; padding: 0 28px 96px; }
 
 /* ── Buehne: links reden und handeln, rechts die Karte ───────────
    Eigene Bereiche statt zweier Spalten-Kaesten: am Handy muss die Karte zwischen Text und
    Knoepfen liegen, am Rechner neben beidem. */
 .fr-buehne {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
     grid-template-areas: "kopf karte" "gut karte" "teilen karte" ". karte";
     grid-template-rows: auto auto auto 1fr;
-    column-gap: 72px;
-    padding: 56px 0 72px;
+    column-gap: 80px;
+    padding: 56px 0 104px;
+    isolation: isolate;
+}
+/* Wie „KW 53“ hinter dem Stapel im Berichtsheft: sieben Tage fuer dich, sieben fuer die andere Person.
+   Haengt am Stapel: am Abschnitt schwebte sie bei vielen Gutschriften weit weg von der Karte. */
+.fr-platz::before {
+    content: '7+7';
+    position: absolute;
+    right: -0.03em;
+    top: calc(100% - 0.12em);
+    z-index: -1;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 96;
+    font-size: clamp(9rem, 5rem + 13vw, 18rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+    opacity: var(--riesen);
+    pointer-events: none;
 }
 .fr-kopf { grid-area: kopf; min-width: 0; }
 .fr-gut { grid-area: gut; min-width: 0; }
 .fr-teilen { grid-area: teilen; min-width: 0; }
-.fr-karte { grid-area: karte; align-self: start; }
-@media (min-width: 961px) { #frKarte { position: sticky; top: 32px; } }
+.fr-platz { grid-area: karte; }
+@media (min-width: 961px) { #frPlatz { position: sticky; top: 48px; } }
 .fr-buehne.is-gast { grid-template-areas: "kopf karte"; grid-template-rows: auto; align-items: center; }
 .fr-buehne.ohne-karte { grid-template-columns: minmax(0, 620px); grid-template-areas: "kopf"; }
+.hat-gast #frPlatz::before, #frGast:has(+ #frWerber:not([hidden])) .fr-platz::before { display: none; }
 
-.fr-titel { margin: 0; max-width: 13ch; font-family: var(--font-display); font-variation-settings: 'opsz' 96; font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; word-spacing: 0.05em; text-wrap: balance; outline: none; }
+.fr-titel { margin: 0; max-width: 13ch; font-family: var(--font-display); font-variation-settings: 'opsz' 96; font-size: clamp(2.5rem, 1.5rem + 3vw, 4.1rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; outline: none; }
 .fr-buehne.ohne-karte .fr-titel { max-width: 18ch; }
-.fr-lede { margin: 20px 0 0; max-width: 48ch; color: var(--text-2); font-size: 1.06rem; text-wrap: pretty; }
+.fr-lede { margin: 20px 0 0; max-width: 46ch; color: var(--text-2); font-size: 1.06rem; line-height: 1.6; text-wrap: pretty; }
 .fr-klein { margin: 16px 0 0; max-width: 52ch; color: var(--text-3); font-size: 0.88rem; text-wrap: pretty; }
-.fr-hinweis { margin: 20px 0 0; max-width: 52ch; padding: 12px 16px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--bg-elevated); font-size: 0.94rem; text-wrap: pretty; }
+.fr-hinweis { margin: 24px 0 0; max-width: 54ch; padding: 14px 18px; border: 1px solid var(--linie-2); border-radius: 16px; background: var(--bg-glas); font-size: 0.94rem; text-wrap: pretty; }
 
 /* Steht oben eine Einladung, ist der eigene Teil darunter der zweite Abschnitt, nicht der zweite Titel */
-.hat-gast #frWerber { padding-top: 56px; border-top: 1px solid var(--linie); }
-.hat-gast #frTitel { max-width: none; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+.hat-gast #frWerber { padding-top: 64px; border-top: 1px solid var(--linie); }
+.hat-gast #frTitel { max-width: none; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); line-height: 1.1; letter-spacing: -0.03em; }
 .hat-gast #frLede { margin-top: 12px; font-size: 1rem; }
 
 /* ── Knoepfe ──────────────────────────────────────────────────── */
-.fr-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.fr-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#frLinkBlock { max-width: 540px; }
+#frLinkBlock .fr-knoepfe .fr-knopf { flex: 1 1 auto; padding: 0 14px; font-size: 0.89rem; }
 .is-gast .fr-knoepfe { margin-top: 28px; }
 .fr-knopf {
     display: inline-flex;
@@ -123,68 +186,112 @@ a { color: inherit; }
     min-height: 44px;
     padding: 0 18px;
     border: 1px solid var(--linie-2);
-    border-radius: 10px;
+    border-radius: 999px;
     background: transparent;
     color: var(--text-main);
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     font-weight: 500;
     line-height: 1.2;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s var(--ease-out), opacity 0.15s ease;
 }
 .fr-knopf svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.fr-knopf.is-haupt { border-color: var(--haupt); background: var(--haupt); color: var(--haupt-text); }
+.fr-knopf.is-haupt { border-color: var(--haupt); background: var(--haupt); color: var(--haupt-text); font-weight: 600; }
 .fr-knopf:active { transform: scale(0.97); }
-.fr-knopf:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.fr-knopf:focus-visible { outline: 2px solid var(--akzent-text); outline-offset: 3px; }
 .fr-knopf:disabled, .fr-knopf[aria-disabled="true"] { opacity: 0.5; cursor: default; transform: none; }
 @media (hover: hover) and (pointer: fine) {
     .fr-knopf:hover:not(:disabled) { border-color: var(--text-3); }
     .fr-knopf.is-haupt:hover:not(:disabled) { border-color: var(--haupt-hover); background: var(--haupt-hover); }
 }
-/* „Kopiert“ ist kuerzer als „Link kopieren“: ohne feste Breite ruecken die Nachbarn */
-#frKopierenT { min-width: 6.4em; text-align: left; }
 
 /* ── Teilen ───────────────────────────────────────────────────── */
-.fr-teilen { margin-top: 32px; }
-.fr-karte-stand { margin: 0 0 20px; max-width: 52ch; color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
-.fr-link-l { margin: 0 0 4px; color: var(--text-3); font-size: 0.86rem; }
-.fr-link { margin: 0; font-size: 1.12rem; font-weight: 500; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
-.fr-link + .fr-knoepfe { margin-top: 16px; }
+.fr-teilen { margin-top: 36px; }
+.fr-karte-stand { margin: 20px 0 0; max-width: 52ch; color: var(--text-2); font-size: 0.92rem; text-wrap: pretty; }
+.fr-link-l { margin: 0 0 8px; color: var(--text-3); font-size: 0.86rem; }
+/* Link und Kopieren sind eine Sache, also ein Feld */
+.fr-linkfeld { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 22px; border: 1px solid var(--linie-2); border-radius: 999px; background: var(--bg-glas); }
+.fr-link { flex: 1; min-width: 0; margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.fr-linkfeld .fr-knopf { flex: none; }
+/* „Kopiert“ ist kuerzer als „Link kopieren“: ohne feste Breite springt das Feld */
+#frKopierenT { min-width: 6.6em; text-align: left; }
+[lang="en"] #frKopierenT { min-width: 4.6em; }
+.fr-i-haken { display: none; }
+.is-kopiert .fr-i-haken { display: block; stroke-width: 2.4; stroke-dasharray: 24; animation: frHaken 0.28s var(--ease-out) both; }
+.is-kopiert .fr-i-kopie { display: none; }
+@keyframes frHaken { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 .fr-meldung { margin: 12px 0 0; max-width: 52ch; color: var(--text-2); font-size: 0.88rem; }
 .fr-meldung:empty { display: none; }
-.fr-qr { display: flex; align-items: center; gap: 20px; margin-top: 20px; }
-.fr-qr-bild { flex: none; width: 188px; height: 188px; padding: 14px; border-radius: 10px; background: var(--qr-hell); }
-[data-theme="light"] .fr-qr-bild { box-shadow: 0 0 0 1px var(--linie); }
-/* qrcode.min.js legt Canvas UND Bild an und blendet eins davon inline aus */
-.fr-qr-bild canvas, .fr-qr-bild img { width: 160px; height: 160px; image-rendering: pixelated; }
-.fr-qr p { margin: 0; max-width: 26ch; color: var(--text-2); font-size: 0.92rem; }
 
-/* ── Gutschriften ─────────────────────────────────────────────── */
-.fr-gut { margin-top: 28px; padding: 20px; border: 1px solid var(--linie-2); border-radius: 14px; background: var(--bg-elevated); }
-.fr-gut-titel { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; outline: none; text-wrap: balance; }
-.fr-gut-text { margin: 6px 0 0; color: var(--text-2); font-size: 0.92rem; text-wrap: pretty; }
-.fr-gut-liste { margin: 16px 0 0; padding: 0; list-style: none; }
+/* ── Gutschriften: jede ist ein Abreiss-Schein wie der im Berichtsheft (.hf-schein, uebersicht.css) ── */
+.fr-gut { margin-top: 36px; }
+.fr-gut-titel { margin: 0; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; outline: none; text-wrap: balance; }
+.fr-gut-text { margin: 6px 0 0; max-width: 54ch; color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
+.fr-gut-liste { display: grid; gap: 10px; max-width: 540px; margin: 18px 0 0; padding: 0; list-style: none; }
 .fr-gut-liste:empty { display: none; }
-.fr-gut-liste li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--linie); }
-.fr-gut-liste li:last-child { padding-bottom: 0; }
+.fr-gut-liste li.is-schein { --kerbe: 6px; display: flex; color: var(--papier-tinte); filter: drop-shadow(0 12px 14px var(--schein-schatten)); }
+.fr-gut-t, .fr-gut-ab { background: var(--papier); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.fr-gut-t {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 20px 12px 24px;
+    border-radius: 5px 0 0 5px;
+    -webkit-mask-image: radial-gradient(circle var(--kerbe) at 100% 0, transparent 97%, black), radial-gradient(circle var(--kerbe) at 100% 100%, transparent 97%, black);
+    mask-image: radial-gradient(circle var(--kerbe) at 100% 0, transparent 97%, black), radial-gradient(circle var(--kerbe) at 100% 100%, transparent 97%, black);
+}
+/* Laeuft ein gekaufter Pass, gibt es nichts abzureissen */
+.fr-gut-t:last-child { border-radius: 5px; -webkit-mask-image: none; mask-image: none; }
+.fr-gut-t b { display: block; font-family: var(--font-hand); font-size: 1.6rem; font-weight: 600; line-height: 1.1; color: var(--kuli); }
+.fr-gut-t small { color: var(--papier-tinte-2); font-size: 0.82rem; }
+.fr-gut-ab {
+    display: grid;
+    place-items: center;
+    padding: 0 16px 0 18px;
+    border-left: 2px dashed var(--papier-ring);
+    border-radius: 0 5px 5px 0;
+    transform-origin: 0 100%;
+    transition: transform 0.3s var(--spring);
+    -webkit-mask-image: radial-gradient(circle var(--kerbe) at 0 0, transparent 97%, black), radial-gradient(circle var(--kerbe) at 0 100%, transparent 97%, black);
+    mask-image: radial-gradient(circle var(--kerbe) at 0 0, transparent 97%, black), radial-gradient(circle var(--kerbe) at 0 100%, transparent 97%, black);
+}
+/* gleiche Schriftstaerke, damit die Kerben untereinander sitzen */
+.fr-gut-ab .fr-knopf { font-weight: 600; border-color: var(--papier-ring); color: var(--papier-tinte); }
+.fr-gut-ab .fr-knopf.is-haupt { border-color: var(--papier-tinte); background: var(--papier-tinte); color: var(--papier); }
+.fr-gut-ab .fr-knopf:focus-visible { outline-color: var(--kuli); outline-offset: 2px; }
+/* „Startet …“: der Abriss loest sich */
+.is-reisst .fr-gut-ab { transform: rotate(5deg) translate(8px, 2px); }
+@media (hover: hover) and (pointer: fine) {
+    .fr-gut-ab .fr-knopf.is-haupt:hover:not(:disabled) { border-color: var(--papier-tinte); background: var(--papier-tinte); }
+    .is-schein:not(.is-reisst) .fr-gut-ab:has(.fr-knopf:hover:not(:disabled)) { transform: rotate(1.6deg) translateX(2px); }
+}
 .fr-gut-liste li.is-rest { color: var(--text-3); font-size: 0.88rem; }
-.fr-gut-liste .fr-knopf { flex: none; white-space: nowrap; }
-.fr-gut-t b { display: block; font-weight: 500; font-variant-numeric: tabular-nums; }
-.fr-gut-t small { color: var(--text-3); font-size: 0.84rem; }
+.fr-gut-liste li.is-weiter { margin-top: 6px; }
 
-/* ── Die Karte ────────────────────────────────────────────────── */
+/* ── Der Stapel mit der Karte ─────────────────────────────────── */
+.fr-platz { position: relative; align-self: start; width: 100%; perspective: 1500px; animation: frLanden 0.9s var(--spring) both; }
+/* nur Bewegung, keine Deckkraft: eine Einblendung ab opacity 0 kostet den Inhalt das erste Bild */
+@keyframes frLanden { from { translate: 0 -22px; } }
+.fr-blatt { position: absolute; inset: 0; border-radius: 5px; background: var(--papier-2); box-shadow: var(--papier-schatten); transform: rotate(3.6deg) translate(14px, 26px); }
+.fr-blatt.is-hinten { background: var(--papier-3); transform: rotate(-4.6deg) translate(-12px, 12px); }
+.fr-wende { display: grid; transform: rotate(-1.3deg); transform-style: preserve-3d; transition: transform 0.75s var(--spring); }
+.fr-wende.is-gewendet { transform: rotate(1deg) rotateY(180deg); }
 .fr-karte {
     position: relative;
-    padding: 24px 28px 24px 56px;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 28px 24px 60px;
     border-radius: 5px;
     background: var(--papier);
     color: var(--papier-tinte);
     box-shadow: var(--papier-schatten);
 }
-.fr-karte::before { content: ''; position: absolute; left: 36px; top: 0; bottom: 0; width: 1.5px; background: var(--papier-rand); }
+.fr-platz > .fr-karte { transform: rotate(-1.3deg); }
+.fr-wende > .fr-karte { grid-area: 1 / 1; min-width: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.fr-karte::before { content: ''; position: absolute; left: 42px; top: 0; bottom: 0; width: 1.5px; background: var(--papier-rand); }
 .fr-karte-kopf { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--papier-linie); color: var(--papier-tinte-2); font-family: var(--font-vordruck); font-size: 0.68rem; font-weight: 400; }
-.fr-felder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 40px 0 32px; list-style: none; }
+.fr-felder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: auto 0; padding: 42px 0 32px; list-style: none; }
 .fr-karte.is-zwei .fr-felder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fr-feld { position: relative; display: grid; justify-items: center; gap: 12px; min-width: 0; }
 .fr-ring { position: relative; display: grid; align-content: center; justify-items: center; width: 80px; height: 80px; border: 1.5px dashed var(--papier-ring); border-radius: 50%; color: var(--papier-tinte-2); }
@@ -205,7 +312,7 @@ a { color: inherit; }
 .fr-feld:nth-child(2) { --schief: 6deg; }
 .fr-feld:nth-child(3) { --schief: -4deg; }
 .fr-feld:nth-child(4) { --schief: 11deg; }
-.fr-feld.is-neu .fr-ring { animation: frStempel 0.42s var(--ease-out) calc(0.25s + var(--nr, 0) * 0.16s) both; }
+.fr-feld.is-neu .fr-ring { animation: frStempel 0.42s var(--ease-out) calc(0.55s + var(--nr, 0) * 0.16s) both; }
 @keyframes frStempel {
     from { opacity: 0; transform: rotate(calc(var(--schief, -9deg) - 14deg)) scale(1.6); }
     to { opacity: 1; transform: rotate(var(--schief, -9deg)) scale(1); }
@@ -215,20 +322,44 @@ a { color: inherit; }
 .fr-summe { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0; padding-top: 12px; border-top: 1px solid var(--papier-linie); color: var(--papier-tinte-2); font-size: 0.88rem; }
 .fr-summe b { font-family: var(--font-hand); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--kuli); white-space: nowrap; }
 
-/* ── Regeln ───────────────────────────────────────────────────── */
-.fr-regeln { padding-top: 56px; border-top: 1px solid var(--linie); }
-.fr-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.8rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
-.fr-schritte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 28px 0 0; padding: 0; list-style: none; }
-.fr-schritte h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 600; }
+/* Rueckseite: der Randstrich scheint von vorn durch, also rechts */
+.fr-karte.is-rueck { padding: 24px 60px 24px 28px; transform: rotateY(180deg); }
+.fr-karte.is-rueck::before { left: auto; right: 42px; opacity: 0.55; }
+.fr-qr { display: flex; align-items: center; gap: 24px; margin: auto 0; padding-top: 16px; }
+.fr-qr-bild { flex: none; width: 212px; height: 212px; padding: 12px; border-radius: 6px; background: var(--qr-hell); box-shadow: 0 0 0 1px var(--papier-linie); }
+/* qrcode.min.js legt Canvas UND Bild an und blendet eins davon inline aus */
+.fr-qr-bild canvas, .fr-qr-bild img { width: 100%; height: 100%; image-rendering: pixelated; }
+.fr-qr p { margin: 0; color: var(--papier-tinte-2); font-size: 0.92rem; text-wrap: pretty; }
+
+/* ── Der Weg zum Stempel ──────────────────────────────────────── */
+.fr-regeln { padding: 56px 0 72px; border-top: 1px solid var(--linie); }
+.fr-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.8rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; }
+/* Mit Kuli nummeriert, weil die Reihenfolge zaehlt; der Strich fuehrt zum naechsten Schritt */
+.fr-schritte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 28px 0 0; padding: 0; list-style: none; counter-reset: schritt; }
+.fr-schritte li { position: relative; counter-increment: schritt; }
+.fr-schritte li::before { content: counter(schritt) '.'; display: block; width: 1.2em; margin-bottom: 6px; font-family: var(--font-hand); font-size: 2.6rem; font-weight: 600; line-height: 1; color: var(--akzent-text); }
+.fr-schritte li:not(:last-child)::after { content: ''; position: absolute; top: 24px; left: 48px; right: -28px; border-top: 1.5px dashed var(--linie-2); }
+.fr-schritte h3 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 600; }
 .fr-schritte p { margin: 0; color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
-.fr-absatz { margin: 28px 0 0; max-width: 68ch; color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
-.fr-absatz.is-nah { margin-top: 12px; }
-.fr-regeln-teil { margin-bottom: 48px; }
-.fr-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 20px 0 0; font-size: 0.92rem; }
+
+.fr-unten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; padding-top: 56px; border-top: 1px solid var(--linie); }
+.fr-fakten { margin: 20px 0 0; }
+.fr-fakten > div + div { margin-top: 16px; }
+.fr-fakten dt { font-weight: 600; }
+.fr-fakten dd { margin: 2px 0 0; max-width: 52ch; color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
+.fr-haken { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.fr-haken li { position: relative; padding-left: 32px; }
+/* derselbe Kuli-Haken wie auf den Wochen im Berichtsheft */
+.fr-haken li::before { content: ''; position: absolute; left: 5px; top: 0.22em; width: 8px; height: 14px; border: solid var(--akzent-text); border-width: 0 2px 2px 0; transform: rotate(40deg); }
+/* Eingeladene sehen die Grenzen nicht, dann gehoert der Pass-Liste die ganze Breite */
+#frGrenzen[hidden] + section { grid-column: 1 / -1; }
+@media (min-width: 700px) { #frGrenzen[hidden] + section .fr-haken { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; } }
+.fr-absatz { margin: 20px 0 0; max-width: 52ch; color: var(--text-2); font-size: 0.94rem; text-wrap: pretty; }
+.fr-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; font-size: 0.92rem; }
 .fr-links a { text-decoration-color: var(--linie-2); text-underline-offset: 4px; transition: text-decoration-color 0.15s ease; }
 .fr-links a:hover { text-decoration-color: currentColor; }
 
-.fr-code { margin-top: 32px; max-width: 420px; }
+.fr-code { max-width: 440px; margin-top: 48px; }
 .fr-code summary { display: flex; gap: 8px; width: fit-content; min-height: 32px; color: var(--text-2); font-size: 0.94rem; cursor: pointer; list-style: none; }
 .fr-code summary::-webkit-details-marker { display: none; }
 .fr-code summary::before { content: '+'; color: var(--text-3); transition: transform 0.18s var(--ease-out); }
@@ -237,38 +368,53 @@ a { color: inherit; }
 .fr-code form { margin-top: 16px; }
 .fr-code label { display: block; margin-bottom: 8px; color: var(--text-2); font-size: 0.88rem; }
 .fr-code-zeile { display: flex; gap: 8px; }
-.fr-code input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--bg-elevated); color: var(--text-main); font-size: 1rem; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; text-transform: uppercase; }
-.fr-code input:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.fr-code input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--bg-glas); color: var(--text-main); font-size: 1rem; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; text-transform: uppercase; }
+.fr-code input:focus-visible { outline: 2px solid var(--akzent-text); outline-offset: 1px; }
 
 /* ── Schmal ───────────────────────────────────────────────────── */
+@media (max-width: 1100px) { .fr-buehne { column-gap: 56px; } }
 @media (max-width: 960px) {
-    .fr-buehne, .fr-buehne.is-gast, .fr-buehne.ohne-karte { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 24px 0 56px; }
+    .fr-buehne, .fr-buehne.is-gast, .fr-buehne.ohne-karte { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 24px 0 72px; }
     .fr-buehne { grid-template-areas: "kopf" "gut" "karte" "teilen"; }
     .fr-buehne.is-gast { grid-template-areas: "kopf" "karte"; }
+    .fr-platz::before { display: none; }
     .fr-titel { max-width: 16ch; }
-    .fr-karte { width: 100%; max-width: 500px; margin-top: 32px; }
-    .fr-schritte { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 56ch; }
+    .fr-platz { max-width: 500px; margin: 44px 0 20px; }
+    .fr-schritte { grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 56ch; }
+    .fr-schritte li { padding-left: 52px; }
+    .fr-schritte li::before { position: absolute; left: 0; top: -6px; }
+    .fr-schritte li:not(:last-child)::after { top: 40px; right: auto; bottom: -14px; left: 15px; border-top: 0; border-left: 1.5px dashed var(--linie-2); }
+    .fr-unten { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 }
 @media (max-width: 560px) {
     .fr-top { padding: 16px; }
     .fr-seite { padding: 0 16px 64px; }
     .fr-lede { margin-top: 16px; font-size: 1rem; }
-    .fr-karte { margin-top: 28px; padding: 18px 16px 18px 32px; }
-    .fr-karte::before { left: 18px; }
+    .fr-platz { margin-top: 36px; }
+    .fr-karte { padding: 18px 16px 18px 40px; }
+    .fr-karte::before { left: 26px; }
     .fr-felder { gap: 6px; padding: 36px 0 24px; }
-    .fr-ring { width: 64px; height: 64px; }
+    .fr-ring { width: 62px; height: 62px; }
     .fr-ring b { font-size: 1.4rem; }
     .fr-feld-t { font-size: 0.75rem; }
-    .fr-teilen { margin-top: 28px; }
-    .fr-knoepfe .fr-knopf, #frAnmeldenA { flex: 1 1 100%; }
+    /* Drei Karten schraeg am Handy: weniger Ausschlag, sonst ragen die Ecken aus dem Bild */
+    .fr-blatt { transform: rotate(2.4deg) translate(3px, 18px); }
+    .fr-blatt.is-hinten { transform: rotate(-2.8deg) translate(-3px, 9px); }
+    .fr-karte.is-rueck { padding: 18px 36px 18px 16px; }
+    .fr-karte.is-rueck::before { right: 22px; }
+    .fr-qr { gap: 14px; padding-top: 12px; }
+    .fr-qr-bild { width: 172px; height: 172px; padding: 10px; }
+    .fr-qr p { font-size: 0.82rem; line-height: 1.4; }
+    .fr-teilen { margin-top: 32px; }
+    .fr-linkfeld { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 8px 8px; border-radius: 28px; text-align: center; }
+    .fr-linkfeld #frKopierenT { min-width: 0; }
+    #frLinkBlock .fr-knoepfe .fr-knopf, .fr-knoepfe .fr-knopf, #frAnmeldenA { flex: 1 1 100%; }
     #frAnmeldenA { display: flex; }
-    #frQr, #frTeilenK { flex: 1 1 40%; padding: 0 10px; }
-    #frKopierenT { min-width: 0; text-align: center; }
-    .fr-qr { flex-direction: column; align-items: flex-start; }
-    .fr-qr p { max-width: none; }
-    .fr-regeln { padding-top: 40px; }
+    #frLinkBlock .fr-knoepfe #frQr, #frLinkBlock .fr-knoepfe #frTeilenK { flex: 1 1 40%; padding: 0 10px; }
+    .fr-regeln { padding: 40px 0 48px; }
+    .fr-unten { padding-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .fr-feld.is-neu .fr-ring { animation: none; }
-    .fr-knopf { transition: none; }
+    .fr-platz, .fr-feld.is-neu .fr-ring, .is-kopiert .fr-i-haken { animation: none; }
+    .fr-knopf, .fr-wende, .fr-gut-ab { transition: none; }
 }

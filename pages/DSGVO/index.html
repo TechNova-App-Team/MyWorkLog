@@ -806,7 +806,7 @@
             <h4 id="dsFreundeH">l) Freunde einladen (Supabase)</h4>
             <p id="dsFreundeP">Mit einem Konto können Sie andere über einen persönlichen Link einladen. Das ist freiwillig. MyWorkLog verschickt dabei selbst keine Nachrichten, den Link teilen nur Sie. Speicherort ist Supabase, AWS eu-west-1 (Irland).</p>
             <ul>
-                <li id="dsFreundeL1">Zu Ihrem Konto speichern wir einen zufälligen Einladungscode und den Zeitpunkt, zu dem er angelegt wurde. Er entsteht erst, wenn Sie die Seite „Freunde einladen“ angemeldet öffnen.</li>
+                <li id="dsFreundeL1">Zu Ihrem Konto speichern wir einen zufälligen Einladungscode und den Zeitpunkt, zu dem er angelegt wurde. Er entsteht, wenn Sie die Seite „Freunde einladen“ angemeldet öffnen oder wenn die App Sie nach einer abgeschlossenen Einladung auf Ihre Pass-Tage hinweist.</li>
                 <li id="dsFreundeL2">Nimmt jemand eine Einladung an, speichern wir, welches Konto welches eingeladen hat, den Zeitpunkt der Annahme, die zwei Kalendertage, an denen das eingeladene Konto MyWorkLog geöffnet hat, den Zeitpunkt des Abschlusses und ob es dafür Pass-Tage gab. Weitere Nutzungstage speichern wir dafür nicht.</li>
                 <li id="dsFreundeL3">Zu jeder Gutschrift speichern wir das Konto, die Zahl der Tage, den Anlass, die zugehörige Einladung, den Zeitpunkt und nach dem Aktivieren Beginn und Ende.</li>
                 <li id="dsFreundeL4">Bei der Annahme prüfen wir, wie alt das Konto ist, ob die E-Mail-Adresse bestätigt ist und ob es zu dieser Adresse schon ein anderes Konto gibt. Außerdem speichern wir zur Einladung einen Prüfwert der Adresse, der mit einem geheimen Schlüssel berechnet wird. Die Adresse lässt sich daraus nicht ablesen. Wir erkennen daran nur, ob dieselbe Adresse schon einmal eingeladen wurde.</li>
@@ -878,7 +878,7 @@
                 <li id="dsKiLs">Für die Cloud-KI liegt im Local Storage außerdem eine zufällige Gerätekennung, mit der
                     der Server das Tageskontingent zuordnet (siehe Abschnitt 4 — Cloud-KI). Sie enthält keine
                     personenbezogenen Angaben.</li>
-                <li id="dsFreundeLs">Für „Freunde einladen“ liegen im Local Storage nach dem Öffnen eines Einladungslinks der Einladungscode und danach der Stand Ihrer Einladung (siehe Abschnitt 4 — Freunde einladen).</li>
+                <li id="dsFreundeLs">Für „Freunde einladen“ liegen im Local Storage der Einladungscode aus einem Link und Angaben zum Stand (siehe Abschnitt 4 — Freunde einladen).</li>
                 <li><strong>Session Storage:</strong> Temporäre Speicherung für die laufende Sitzung (wird beim
                     Schließen des Tabs gelöscht).</li>
                 <li><strong>Service Worker / Cache Storage:</strong> Offline-Fähigkeit und schnelleres Laden (PWA).</li>

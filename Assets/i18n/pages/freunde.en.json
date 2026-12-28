@@ -22,6 +22,10 @@
   "frSummeL": {
     "zusammen": "Total"
   },
+  "frQrFeld": {
+    "dein_link_als_qrcode": "Your link as a QR code",
+    "halt_das_handy_hin_und": "Hold out your phone and let them scan the code with their camera, for example during the break."
+  },
   "frAnmeldenA": {
     "anmelden_und_link_holen": "Sign in and get your link"
   },
@@ -43,9 +47,6 @@
   "frTeilenK": {
     "anders_teilen": "Share another way"
   },
-  "frQrFeld": {
-    "halt_das_handy_hin_und": "Hold out your phone and let them scan the code with their camera, for example during the break."
-  },
   "frRegelnT": {
     "so_kommt_ein_stempel_auf": "How a stamp gets on the card"
   },
@@ -55,12 +56,30 @@
     "zwei_tage": "Two days",
     "sie_oeffnet_myworklog_angemeldet_an": "They open MyWorkLog signed in on two different days, within 14 days.",
     "beide_starten": "You both start",
-    "ihr_bekommt_je_7_tage": "You each get 7 days added and start them whenever you like, as long as no other Pass is running. They never expire.",
-    "in_30_tagen_zaehlen_vier": "Four stamps count for you within 30 days. The fourth adds two extra days, at most once every 30 days. Once the card is full, only the person you invite gets their 7 days. No names are shown anywhere: you only see how many made it."
+    "ihr_bekommt_je_7_tage": "You each get 7 days added and start them whenever you like, as long as no other Pass is running. They never expire."
+  },
+  "frGrenzenT": {
+    "so_viel_passt_auf_eine": "What fits on one card"
+  },
+  "frGrenzen": {
+    "vier_stempel_in_30_tagen": "Four stamps in 30 days",
+    "so_viele_zaehlen_fuer_dich": "That is how many count for you. The fourth adds two extra days, at most once every 30 days.",
+    "danach_ist_die_karte_voll": "After that the card is full",
+    "wer_dann_noch_ueber_deinen": "Anyone who still joins through your link gets their 7 days, you just do not.",
+    "namen_stehen_nirgends": "No names anywhere",
+    "du_siehst_nur_wie_viele": "You only see how many people made it. We do not tell the other person who invited them."
+  },
+  "frPassT": {
+    "das_steckt_im_pass": "What the Pass includes"
+  },
+  "frPassListe": {
+    "mehrere_wochen_auf_einmal_schreiben": "Write several weeks at once",
+    "diktieren_statt_tippen": "Dictate instead of typing",
+    "pruefungscheck_vor_der_abgabe": "Run the check before you hand it in",
+    "doppelt_so_viel_ki_am": "Twice as much AI per day"
   },
   "frSeite": {
-    "das_steckt_im_pass": "What the Pass includes",
-    "mehrere_wochen_auf_einmal_schreiben": "Write several weeks at once, dictate instead of typing, run the check before you hand it in, and get twice as much AI per day. After the 7 days it ends on its own, and your report book stays free.",
+    "nach_den_7_tagen_endet": "After the 7 days it ends by itself, and your report book stays free.",
     "teilnahmebedingungen": "Terms"
   },
   "frPreise": {
@@ -70,7 +89,9 @@
     "du_hast_einen_code_bekommen": "Did you get a code?"
   },
   "frCodeForm": {
-    "einladungscode_8_zeichen": "Invite code, 8 characters",
+    "einladungscode_8_zeichen": "Invite code, 8 characters"
+  },
+  "frCodeK": {
     "einloesen": "Redeem"
   },
   "frQrBild": {

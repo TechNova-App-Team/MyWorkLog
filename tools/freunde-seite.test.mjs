@@ -3,7 +3,7 @@
 // Die Attrappe antwortet wie supabase/migrations-ausbilder/003_freunde.sql.
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-const { JSDOM } = createRequire(import.meta.url)('jsdom');
+const { JSDOM, VirtualConsole } = createRequire(import.meta.url)('jsdom');
 
 const lies = (p) => readFileSync(p, 'utf8').split('\r\n').join('\n');
 let gut = 0, schlecht = 0;
@@ -19,23 +19,28 @@ const nur = (n) => iso(n).slice(0, 10);
 const leute = (fertig, wartet = 0) => [
     ...Array.from({ length: fertig }, () => ({ zustand: 'fertig', tage: 2, seit: nur(-5), praemie: true })),
     ...Array.from({ length: wartet }, () => ({ zustand: 'wartet', tage: 1, seit: nur(-1), praemie: false }))];
+const alsGeworbener = (l) => l.map((g) => ({ ...g, grund: 'eingeladen' }));
 const gs = (...t) => t.map((tage, i) => ({ id: 'b' + i, tage, grund: 'geworben', erhalten_am: iso(-i - 1) }));
 const st = (o) => ({ ok: true, code: 'K7QPM2XD', freunde: [], praemien_30: 0, praemien_max: 4, gutschriften: [], guthaben_tage: 0, bonus_bis: null, pass_bis: null, eingeladen: null, ...o });
 const wartet = { zustand: 'wartet', tage: 1, frist: '2027-01-07T22:59:59+00:00' };
 
-async function seite({ lang = 'de', an = true, url = '', gemerkt = '', stand, annehmen, tag, aktivieren, share = false, werben = true } = {}) {
+async function seite({ lang = 'de', an = true, url = '', gemerkt = '', stand, annehmen, tag, aktivieren, share = false, werben = true, speicher = true } = {}) {
+    // jsdom kann nicht neu laden und meldet den Versuch nur: genau das zaehlen wir
+    const vc = new VirtualConsole(), geladen = [];
+    vc.on('jsdomError', (e) => { if (/navigation/i.test(e.message)) geladen.push(1); else console.log('  jsdom: ' + e.message); });
+    let konto = 'konto-1';
     const dom = new JSDOM(HTML.replace(/<script[\s\S]*?<\/script>/g, '').replace('<html lang="de"', '<html lang="' + lang + '"'), {
-        url: 'https://myworklog.de' + (lang === 'en' ? '/en' : '') + '/freunde/' + url, runScripts: 'outside-only', pretendToBeVisual: true });
+        url: 'https://myworklog.de' + (lang === 'en' ? '/en' : '') + '/freunde/' + url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
     const w = dom.window, rufe = [], ereignisse = [], kopiert = [];
     const folge = (v) => { const l = Array.isArray(v) ? v.slice() : [v]; return () => (l.length > 1 ? l.shift() : l[0]); };
     const staende = folge(stand);
     let code = gemerkt;
     const ruf = (name, f) => async (...a) => { rufe.push(name); const r = f(...a); if (r instanceof Error) throw r; return r; };
     const sauber = (s) => { const m = /[?&]c=([^&#]+)/.exec(String(s)); const c = (m ? m[1] : String(s)).replace(/[^A-Za-z0-9]/g, '').toUpperCase(); return /^[A-HJKMNP-Z2-9]{8}$/.test(c) ? c : ''; };
-    w.MWLPass = { angemeldet: () => an, freund: {
-        stand: ruf('stand', staende), tag: ruf('tag', () => tag || { ok: true, gezaehlt: true, ...wartet }), aktivieren: ruf('aktivieren', () => aktivieren),
+    w.MWLPass = { angemeldet: () => an, kontoId: () => (an ? konto : ''), freund: {
+        stand: ruf('stand', staende), tag: ruf('tag', () => tag !== undefined ? tag : { ok: true, gezaehlt: true, ...wartet }), aktivieren: ruf('aktivieren', () => aktivieren),
         annehmen: ruf('annehmen', () => { if (annehmen.ok || !['mail', 'netz'].includes(annehmen.grund)) code = ''; return annehmen; }),
-        codeSauber: sauber, codeMerken: (c) => { code = sauber(c); return code; }, gemerkterCode: () => code, codeVergessen: () => { code = ''; } } };
+        codeSauber: sauber, codeMerken: (c) => { code = speicher ? sauber(c) : ''; return code; }, gemerkterCode: () => code, codeVergessen: () => { code = ''; } } };
     w.mwlEvent = (n, p) => ereignisse.push(n + ':' + Object.entries(p).map((e) => e.join('=')).join(','));
     w.mwlPassWerben = () => werben;
     w.matchMedia = () => ({ matches: true });
@@ -49,7 +54,7 @@ async function seite({ lang = 'de', an = true, url = '', gemerkt = '', stand, an
     await ruhe();
     const $ = (id) => w.document.getElementById(id);
     const da = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) if (e.hidden) return false; return !!el; };
-    return { w, $, da, rufe, ereignisse, kopiert, ruhe, code: () => code, t: (id) => $(id).textContent,
+    return { w, $, da, geladen, wechsel: (id) => { konto = id; w.dispatchEvent(new w.StorageEvent('storage', { key: 'sb-auth' })); }, rufe, ereignisse, kopiert, ruhe, code: () => code, t: (id) => $(id).textContent,
         felder: (id = 'frFelder') => [...$(id).children].map((li) => li.className.replace(/fr-feld|is-neu/g, '').trim().replace('is-', '') + ':' + (li.querySelector('b') ? li.querySelector('b').textContent : 'haken')).join(' '),
         extra: () => w.document.querySelectorAll('#frFelder .fr-extra').length,
         knoepfe: (id) => [...$(id).querySelectorAll('.fr-knopf')].map((k) => k.textContent) };
@@ -85,7 +90,7 @@ s = await seite({ url: '?c=H4WNR8TB', annehmen: { ok: false, grund: 'schon' }, s
 ok(!s.da(s.$('frHinweis')) && s.t('frGastTitel') === 'Der erste Tag ist geschafft', 'schon + laufende Einladung: Stand statt Absage');
 
 // ── Der zweite Tag ─────────────────────────────────────────────────
-s = await seite({ stand: [st({ eingeladen: wartet }), st({ eingeladen: { zustand: 'fertig', tage: 2 }, gutschriften: gs(7), guthaben_tage: 7 })], tag: { ok: true, gezaehlt: true, zustand: 'fertig', tage: 2 } });
+s = await seite({ stand: [st({ eingeladen: wartet }), st({ eingeladen: { zustand: 'fertig', tage: 2 }, gutschriften: alsGeworbener(gs(7)), guthaben_tage: 7 })], tag: { ok: true, gezaehlt: true, zustand: 'fertig', tage: 2 } });
 ok(s.rufe.join() === 'stand,tag,stand' && /^Geschafft, 7 Tage/.test(s.t('frGutTitel')) && !s.da(s.$('frGast')), 'zweiter Tag: wird sofort gezaehlt, Gutschrift da');
 s = await seite({ stand: st({ eingeladen: wartet }), tag: { ok: true, gezaehlt: false, ...wartet } });
 ok(/heute später/.test(s.t('frGastText')) && !/morgen/.test(s.t('frGastText')), 'neuer Tag, noch keine 6 Stunden: heute spaeter');
@@ -101,6 +106,7 @@ const KARTE = [
     [4, 1, 4, 'da:7 da:7 da:7 da:9', '30 Tage Pass', 0],
     [2, 0, 3, 'da:7 da:7 leer:7 leer:7', '14 Tage Pass', 1],              // einer herausgefallen, nie ein 9er
     [3, 0, 4, 'da:haken da:haken da:haken leer:7', '30 Tage Pass', 0],    // der 9er liegt noch im Fenster
+    [0, 0, 5, 'leer:7 leer:7 leer:7 leer:7', '7 Tage Pass', 1],           // alles herausgefallen: wieder eine neue Karte
     [4, 0, 7, 'da:haken da:haken da:haken da:haken', '30 Tage Pass', 0]];
 for (const [n, w, jemals, felder, summe, extra] of KARTE) {
     s = await seite({ stand: st({ freunde: leute(jemals, w), praemien_30: n }) });
@@ -151,6 +157,39 @@ s.$('frTeilenK').click(); await s.ruhe();
 ok(s.da(s.$('frTeilenK')) && s.ereignisse.join() === 'freund:aktion=seite,freund:aktion=kopiert,freund:aktion=qr,freund:aktion=geteilt', 'Messpunkte: nur die Aktion (' + s.ereignisse.join() + ')');
 s = await seite({ stand: st(), werben: false });
 ok(!s.da(s.$('frTeilenK')) && !s.da(s.$('frPreise')), 'in der App: kein Weg zur Preisseite; ohne share kein Knopf');
+
+// ── Was am 28.12.2026 gefunden wurde ───────────────────────────────
+const spaeter = (v, ms) => new Promise((f) => setTimeout(() => f(v), ms));
+s = await seite({ stand: [spaeter(st(), 60), st({ eingeladen: wartet })], annehmen: { ok: true, gezaehlt: true, ...wartet } });
+s.$('frCodeFeld').value = 'H4WNR8TB';
+s.$('frCodeForm').dispatchEvent(new s.w.Event('submit', { cancelable: true, bubbles: true }));
+await spaeter(0, 120);
+ok(s.rufe.join() === 'stand,annehmen,stand' && s.t('frGastTitel') === 'Der erste Tag ist geschafft', 'Code eingeloest, waehrend die Seite noch laedt: geht nicht verloren (' + s.rufe.join() + ')');
+s = await seite({ stand: st({ eingeladen: { zustand: 'fertig', tage: 2 }, gutschriften: gs(7), guthaben_tage: 7 }) });
+ok(s.t('frGutTitel') === 'Du hast 7 Tage Pass gut', 'eigene Einladung laengst fertig, neue Tage fuers Einladen: kein „Geschafft“');
+s = await seite({ stand: st() });
+s.wechsel('konto-1');
+ok(s.geladen.length === 0, 'Sitzung nur aufgefrischt: kein Neuladen');
+s.wechsel('konto-2');
+ok(s.geladen.length === 1, 'anderes Konto in einem anderen Tab: Seite laedt neu');
+s = await seite({ an: false, url: '?c=H4WNR8TB', speicher: false });
+ok(s.w.location.search === '?c=H4WNR8TB' && s.$('frCodeFeld').value === 'H4WNR8TB' && /speichert auf dieser Seite nichts/.test(s.t('frCodeMeldung')), 'Speicher gesperrt: Code bleibt in der Adresse, und es wird gesagt');
+s = await seite({ stand: { ok: false, grund: 'netz' } });
+s.$('frGastKnoepfe').querySelector('button').click(); await s.ruhe();
+ok(s.w.document.activeElement === s.$('frGastTitel') && s.rufe.length === 2, 'zweiter Versuch scheitert auch: Fokus auf der Meldung');
+s = await seite({ stand: st({ eingeladen: wartet }), tag: { ok: false, grund: 'netz' } });
+ok(/an einem zweiten Tag/.test(s.t('frGastText')) && !/morgen/.test(s.t('frGastText')), 'heute liess sich nicht zaehlen: kein „Schau morgen wieder rein“');
+s = await seite({ stand: st({ gutschriften: gs(7), guthaben_tage: 7 }), aktivieren: { ok: false, grund: 'netz' } });
+s.$('frGutListe').querySelector('button').click(); await s.ruhe();
+ok(s.w.document.activeElement === s.$('frGutListe').querySelector('button') && !s.w.document.querySelector('.is-reisst'), 'Starten misslingt: Fokus zurueck, Schein wieder ganz');
+s = await seite({ stand: st() });
+s.$('frQr').click(); s.$('frQr').click();
+ok(s.$('frKarte').getAttribute('aria-hidden') === 'false' && s.t('frQrT') === 'QR-Code zeigen' && s.$('frQr').getAttribute('aria-expanded') === 'false', 'QR-Code zurueckgedreht');
+await spaeter(0, 800);
+ok(!s.da(s.$('frQrFeld')), 'Rueckseite ist nach der Drehung weg');
+s = await seite({ stand: st(), lang: 'en' });
+s.$('frKopieren').click(); await s.ruhe();
+ok(s.kopiert[0] === 'https://myworklog.de/en/freunde/?c=K7QPM2XD', 'EN: Link fuehrt auf die englische Seite');
 
 // ── Englisch ───────────────────────────────────────────────────────
 const deutsch = /[äöüßÄÖÜ]|\b(Tage?|und|dein|Karte|ist|noch|bis)\b/;

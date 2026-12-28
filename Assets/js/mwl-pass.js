@@ -441,7 +441,7 @@ window.MWLPass = (function () {
         if (!(s.guthaben_tage > 0) || frei()) return;
         const en = document.documentElement.lang === 'en';
         const titel = en ? '7 days of Pass are yours' : '7 Tage Pass gehören dir';
-        if (window.MWLPassMarke) window.showToast(titel, en ? 'Start them under “Invite friends”.' : 'Starten kannst du sie unter „Freunde einladen“.', 'success', null, 9000);
+        if (window.MWLPassMarke) window.showToast(titel, en ? 'Start them in the report book under “Invite friends”.' : 'Starten kannst du sie im Berichtsheft unter „Freunde einladen“.', 'success', null, 9000);
         else window.showToast(titel, 'success', { label: en ? 'View' : 'Ansehen', onClick: () => { location.href = en ? '/en/freunde/' : '/freunde/'; } });
     }
     function freundMelden(was, r, aktion) {
@@ -541,7 +541,7 @@ window.MWLPass = (function () {
     window.addEventListener('load', () => { setTimeout(stillErneuern, 1200); setTimeout(freundStart, 2000); });
 
     return {
-        frei, vomKonto, einloesen, sperren, laden, oeffnen, lokal, kasse, kaufAbholen, kontoFreischalten, angemeldet, passBis, nurBonus,
+        frei, vomKonto, einloesen, sperren, laden, oeffnen, lokal, kasse, kaufAbholen, kontoFreischalten, angemeldet, kontoId, passBis, nurBonus,
         probeAktiv, probeGenutzt, probeStarten, probeBeenden,
         freund: { stand: freundStand, annehmen: freundAnnehmen, aktivieren: freundAktivieren, tag: freundTag, codeSauber, codeMerken, gemerkterCode, codeVergessen },
         set tokenQuelle(f) { tokenQuelle = typeof f === 'function' ? f : null; },

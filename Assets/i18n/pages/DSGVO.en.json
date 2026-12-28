@@ -400,7 +400,7 @@
     "mit_einem_konto_koennen_sie": "With an account you can invite others through a personal link. This is voluntary. MyWorkLog itself sends no messages for this; only you share the link. Storage location is Supabase, AWS eu-west-1 (Ireland)."
   },
   "dsFreundeL1": {
-    "zu_ihrem_konto_speichern_wir": "For your account we store a random invitation code and the time it was created. It is only created when you open the “Invite friends” page while signed in."
+    "zu_ihrem_konto_speichern_wir": "For your account we store a random invitation code and the time it was created. It is created when you open the “Invite friends” page while signed in, or when the app tells you about your Pass days after a completed invitation."
   },
   "dsFreundeL2": {
     "nimmt_jemand_eine_einladung_an": "When someone accepts an invitation, we store which account invited which, the time of acceptance, the two calendar days on which the invited account opened MyWorkLog, the time of completion and whether pass days were granted for it. We do not store any further days of use for this."
@@ -479,7 +479,7 @@
     "fuer_die_cloudki_liegt_im": "For the cloud AI, local storage also holds a random device identifier that the server uses to assign the daily quota (see section 4 — Cloud AI). It contains no personal data."
   },
   "dsFreundeLs": {
-    "fuer_freunde_einladen_liegen_im": "For “Invite friends”, local storage holds the invitation code after you open an invitation link and then the state of your invitation (see section 4 — Invite friends)."
+    "fuer_freunde_einladen_liegen_im": "For “Invite friends”, local storage holds the invitation code from a link and details about the current state (see section 4 — Invite friends)."
   },
   "s7": {
     "myworklog_kann_links_zu_externen": "MyWorkLog may contain links to external websites. We are not responsible for their data protection practices:",
