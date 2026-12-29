@@ -381,6 +381,10 @@ try {
     const freigabenDa = await tr(`freigaben?bericht_id=eq.${berichtId}&select=id`);
     ok((freigabenDa.body || []).length === 2,
         'Die Freigaben ueberleben den Grabstein (Nachweiskette des Ausbilders)');
+    const meld20 = () => tr(`bericht_ereignisse?betrieb_id=eq.${betriebId}&kw=eq.20&select=art,war_freigegeben`);
+    const weich = (await meld20()).body || [];
+    ok(weich.length === 1 && weich[0].art === 'geloescht', 'Soft-Delete erzeugt genau eine Meldung');
+    ok(weich[0]?.war_freigegeben === true, 'die geloeschte Woche wird als "war abgezeichnet" gemeldet');
 
     // Neu angelegt heisst wieder sichtbar — der Upsert muss den Grabstein loesen.
     await az(`berichte?id=eq.${berichtId}`, {
@@ -389,6 +393,13 @@ try {
     const wieder = await tr(`berichte?betrieb_id=eq.${betriebId}&geloescht_at=is.null&select=id`);
     ok((wieder.body || []).some(b => b.id === berichtId),
         'geloescht_at zuruecksetzen macht die Woche wieder sichtbar');
+    ok(((await meld20()).body || []).length === 0, 'Wiederherstellen raeumt die Meldung weg');
+
+    // Zweimal hintereinander: es bleibt bei einer Zeile je Woche.
+    for (const wert of [new Date().toISOString(), null, new Date().toISOString()]) {
+        await az(`berichte?id=eq.${berichtId}`, { method: 'PATCH', body: JSON.stringify({ geloescht_at: wert }) });
+    }
+    ok(((await meld20()).body || []).length === 1, 'mehrfaches Loeschen haeuft keine Zeilen an');
 
     // Ohne Freigaben faellt die Zeile ganz weg — der zweite Loeschweg.
     const frei = await az('berichte', {
@@ -410,19 +421,15 @@ try {
     // Loeschungen weiter oben von allein da ist.
     const ereig = await tr(`bericht_ereignisse?betrieb_id=eq.${betriebId}&select=id,art,kw,war_freigegeben&order=erstellt_at`);
     const arten = (ereig.body || []).map(e => e.art);
-    ok(arten.includes('geloescht'), 'Soft-Delete erzeugt eine Meldung');
-    ok(arten.includes('wiederhergestellt'), 'Wiederherstellen erzeugt eine Meldung');
+    ok(!arten.includes('wiederhergestellt'), 'keine Zeile fuer Wiederhergestelltes');
     ok(arten.includes('endgueltig_geloescht'), 'Hard-Delete erzeugt eine Meldung');
-    const warFrei = (ereig.body || []).find(e => e.art === 'geloescht');
-    ok(warFrei && warFrei.war_freigegeben === true,
-        'die geloeschte Woche wird als "war abgezeichnet" gemeldet');
     const hartMeldung = (ereig.body || []).find(e => e.art === 'endgueltig_geloescht');
     ok(hartMeldung && hartMeldung.kw === 21 && hartMeldung.war_freigegeben === false,
         'die Meldung traegt die KW der Woche, die es nicht mehr gibt');
 
     // Der Azubi sieht seine eigenen Meldungen, kann sie aber nicht anfassen.
     const azSieht = await az(`bericht_ereignisse?select=id`);
-    ok((azSieht.body || []).length >= 3, 'Azubi sieht die Meldungen ueber seine eigenen Wochen');
+    ok((azSieht.body || []).length >= 2, 'Azubi sieht die Meldungen ueber seine eigenen Wochen');
     const azErfindet = await az('bericht_ereignisse', {
         method: 'POST', body: JSON.stringify({
             betrieb_id: betriebId, azubi_id: azId, art: 'wiederhergestellt',
