@@ -112,6 +112,11 @@ ok('Varianten nicht abgeschnitten (kein Ende auf „-")', varianten.every(v => !
   ok('jeder Satz handelt von einer mündlichen Prüfungsform', alle.every(f => R(f.replace(/\.json$/, '')).every(s => /Fachgespr|Gesprächssimulation|Gesprächsphase|Kundengespräch|Beratungsgespräch/.test(s))));
   ok('Bankkaufleute: Gesprächssimulation wird erkannt', R('bankkflausbv').some(s => s.includes('Gesprächssimulation')));
   ok('mündliche Ergänzungsprüfung zählt nicht', alle.every(f => R(f.replace(/\.json$/, '')).every(s => !/Ergänzungsprüfung/.test(s))));
+  // 30.12.2026: Kopfdaten des XML standen im ersten Satz, und „1. " galt als Satzende. Der Rest der Aufzählung fehlte dann
+  const saetze = alle.flatMap(f => R(f.replace(/\.json$/, '')));
+  ok('kein XML-Kopf im Satz', saetze.length > 300 && !saetze.some(s => /builddate|doknr|<|>/.test(s)));
+  ok('kein Satz bricht nach einer Aufzählungsnummer ab', !saetze.some(s => /(?:^|\s)\d\.$/.test(s)));
+  ok('Büromanagement: Aufzählung ganz, mit Report und Lösungsweg', R('b_romkfausbv_2025').some(s => s.includes('Report') && s.includes('Lösungsweg')));
 }
 
 console.log(`\n${pass} ok, ${fail} fehlgeschlagen`);

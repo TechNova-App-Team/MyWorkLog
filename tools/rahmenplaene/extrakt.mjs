@@ -6,6 +6,8 @@ import fs from 'node:fs';
 const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&#160;': ' ', '&nbsp;': ' ' };
 export function text(x) {
   return String(x || '')
+    // Redaktionskommentare enthalten selbst Tags ("[Element: <Split/>]"): das Tag-Muster unten endete am ersten > und liess den Rest stehen
+    .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<SUP[^>]*>[\s\S]*?<\/SUP>/g, '')
     .replace(/<FnR[^>]*\/>/g, '')
     // Silbentrennung am Zeilenumbruch: "Ausbil-<BR/>dungsplan" → "Ausbildungsplan", aber "Arbeits-<BR/>und" bleibt
@@ -200,19 +202,25 @@ export function fachgespraechSaetze(norms) {
   for (const n of norms) {
     const enbez = text((n.match(/<enbez>([\s\S]*?)<\/enbez>/) || [])[1] || '');
     if (!/^§/.test(enbez) || !MUENDLICH.test(n)) continue;
-    const t = text(n.replace(/<enbez>[\s\S]*?<\/enbez>/, '').replace(/<titel>[\s\S]*?<\/titel>/, ''));
-    for (const satz of t.split(/(?<=[.;])\s+(?=(?:\(\d+\)\s*)?[A-ZÄÖÜ0-9])/)) {
+    // Erst ab <textdaten>: davor stehen Kopfdaten und Ueberschrift. Der Schnitt an "<norm" laesst ausserdem die
+    // Attribute stehen ("builddate=… doknr=…" stand bis 30.12.2026 bei 7 Berufen im Text).
+    const t = text(n.slice(Math.max(0, n.indexOf('<textdaten>'))));
+    // Nach "1." ist kein Satz zu Ende: die Aufzaehlung zerfiel sonst in Bruchstuecke (34 Berufe, u. a. Buero)
+    for (const satz of t.split(/(?<=[.;])(?<!(?:^|[\s(])\d{1,2}\.)\s+(?=(?:\(\d+\)\s*)?[A-ZÄÖÜ0-9])/)) {
       const s = satz.replace(/^\(\d+\)\s*/, '').replace(/^\d+\.\s*/, '').trim();
       if (!MUENDLICH.test(s) || /Ergänzungsprüfung/.test(s) || s.length < 30) continue;
+      // Die blosse Liste der Pruefungsbereiche sagt nichts ueber das Gespraech und kostet einen Platz
+      if (/Prüfungsbereichen? statt|folgenden Prüfungsbereichen/.test(s)) continue;
       // Lange Sätze: Ausschnitt UM das Wort, nicht die ersten 340 Zeichen — sonst fiel
       // „Fachgespräch" beim Änderungsschneider hinter den Schnitt
       const i = s.search(MUENDLICH);
-      const k = s.length <= 340 ? s
+      const aufzaehlung = /\s1\.\s/.test(s) && /\s2\.\s/.test(s);
+      const k = s.length <= (aufzaehlung ? 900 : 340) ? s
         : (i > 150 ? '…' + s.slice(i - 150, i + 190) : s.slice(0, 340)) + '…';
       // Gleicher Satz, nur umgestellt (je Fachrichtung anders formuliert): gleiche Wortmenge = Doppel
       const wm = (x) => x.toLowerCase().replace(/[^a-zäöüß0-9 ]+/g, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
       if (!out.some(x => wm(x) === wm(k))) out.push(k);
-      if (out.length >= 6) return out;
+      if (out.length >= 8) return out;      // 6 schnitt beim Einzelhandel die Dauer ab
     }
   }
   return out;

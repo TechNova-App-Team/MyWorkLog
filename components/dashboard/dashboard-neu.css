@@ -61,6 +61,10 @@
 /* Die Spaltenregel dazu steht am Dateiende: sie muss NACH den Grundregeln
    .dn-mod[data-size] kommen, sonst gewinnen die (gleiche Spezifitaet). */
 .dn { container-type: inline-size; container-name: dn; display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px; }
+/* Die Klasse dn-i setzt erst das Skript. Bis dahin ist ein leeres <svg> 300x150 px gross
+   und schob das (noch unsichtbare) Blatt auf: waagerechter Balken beim Laden, am Handy
+   385 px (30.12.2026 gemessen). :where wiegt nichts, die Groessen unten gewinnen. */
+:where(.dn, .dn-drawer) :where(svg[data-dn-i]) { width: 18px; height: 18px; flex: none; }
 .dn svg.dn-i, .dn-drawer svg.dn-i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .dn-notes:empty { display: none; }
 .dn-notes > .umf-banner { margin-bottom: 14px; }
