@@ -428,7 +428,7 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
                                 <span>Urlaub</span>
                             </button>
-                            <button type="button" class="settings-tab st-nav-item" data-tab="school" data-such="berufsschule schule schultage turnus block blockunterricht klasse school class" onclick="switchSettingsTab('school')">
+                            <button type="button" class="settings-tab st-nav-item" data-tab="school" data-such="berufsschule schule schultage turnus school" onclick="switchSettingsTab('school')">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                                 <span>Berufsschule</span>
                             </button>
@@ -1335,13 +1335,6 @@
                             <div id="biweeklyRulesList" class="st-regeln"></div>
                         </div>
 
-                        <!-- Bloecke kommen nur ueber eine Klasse (/klasse/) herein; ohne diese
-                             Liste waeren sie wirksam, aber nirgends zu sehen. -->
-                        <div class="st-group">
-                            <h4 class="st-group-title">Blockunterricht und Klasse</h4>
-                            <div id="schoolKlasseInfo" class="st-regeln"></div>
-                        </div>
-
                         <div class="st-group">
                             <h4 class="st-group-title">Tag prüfen</h4>
                             <div class="school-check-row">
@@ -1977,7 +1970,6 @@
                     <label><input type="checkbox" id="alertExportReminder" checked onchange="saveAlertSettings()"><span>Sicherung fehlt seit 7 Tagen</span></label>
                 </div>
                 <div class="alert-setting-row">
-                    <label><input type="checkbox" id="alertKlasse" checked onchange="saveAlertSettings()"><span>Mitteilungen meiner Klasse</span></label>
                 </div>
                 <div class="alert-setting-row">
                     <label><input type="checkbox" id="alertAusbilder" checked onchange="saveAlertSettings()"><span>Erinnerungen meines Ausbilders</span></label>

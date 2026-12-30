@@ -23,7 +23,6 @@
         { key: 'dailyReminders', id: 'alertDailyReminders' },
         { key: 'milestones',     id: 'alertMilestones' },
         { key: 'exportReminder', id: 'alertExportReminder' },
-        { key: 'klasse',         id: 'alertKlasse' },
         { key: 'ausbilder',      id: 'alertAusbilder' }
     ];
 
@@ -651,8 +650,8 @@
         }
     }
 
-    // Meldung von aussen einreihen (Klasse: klasse-profil.js, Ausbilder-
-    // Erinnerung: api-cloud-sync.js). Der Torwaechter sitzt HIER, damit kein
+    // Meldung von aussen einreihen (Ausbilder-Erinnerung:
+    // api-cloud-sync.js). Der Torwaechter sitzt HIER, damit kein
     // Aufrufer ihn vergessen kann; `key` dedupliziert ueber lastAlertCheck
     // (dieselbe Tatsache meldet sich einmal). Nur Kategorien aus ALERT_TOGGLES.
     function mwlMeldung(kategorie, o) {
@@ -669,10 +668,8 @@
     }
     // Je Kategorie ein Einstieg mit eigenem Guard: tools/alerts-schalter.test.mjs
     // verlangt, dass jeder Schalter woertlich abgefragt wird.
-    function mwlKlassenMeldung(o) { return mwlAlertsOn('klasse') && mwlMeldung('klasse', o); }
     function mwlAusbilderMeldung(o) { return mwlAlertsOn('ausbilder') && mwlMeldung('ausbilder', o); }
     window.mwlAusbilderMeldung = mwlAusbilderMeldung;
-    window.mwlKlassenMeldung = mwlKlassenMeldung;
 
     // Ein Klick-Empfaenger fuer die ganze Liste statt eines onclick je Zeile:
     // die Zeilen werden bei jedem Rendern neu gebaut, einzelne Handler waeren

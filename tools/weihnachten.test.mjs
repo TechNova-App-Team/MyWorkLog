@@ -138,7 +138,7 @@ console.log('\n3c. Eigenstaendige Seiten');
     const hat = (n) => readFileSync('pages/' + n + '/index.html', 'utf8').includes('/components/weihnachten/weihnachten-seite.js');
     for (const n of ['berichtsheft', 'aufgaben', 'rechte-checker', 'preise', 'support', 'about', 'it-landing', 'vertrags-manager', 'ki-dashboard', 'ki-verbinden', 'vergleich', 'wechseln', 'ihk-berichtsheft', 'berichtsheft-vorlage'])
         ok('mit Deko: ' + n, hat(n));
-    for (const n of ['Impressum', 'DSGVO', 'agb', 'widerrufen', 'kaufen', 'schatten-berichtsheft', 'ausbilder', 'klasse', 'lernen', 'traum', 'maintenance', 'offline'])
+    for (const n of ['Impressum', 'DSGVO', 'agb', 'widerrufen', 'kaufen', 'schatten-berichtsheft', 'ausbilder', 'lernen', 'traum', 'maintenance', 'offline'])
         ok('ohne Deko: ' + n, !hat(n));
     const seite = (now, ls = {}) => {
         const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', { url: 'http://localhost/', runScripts: 'outside-only' });

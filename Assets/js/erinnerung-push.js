@@ -8,10 +8,9 @@
 // die Wunschzeit und — falls beim Einschalten angemeldet — das Konto, damit Ausbilder-
 // Erinnerungen das Geraet finden. Kein Name, kein Inhalt.
 //
-// 🔴 Der VAPID-Schluessel ist DERSELBE wie in klasse-profil.js (ein Paar fuer alle Pushs).
-// Ein Browser hat genau EIN Abo je Service Worker — Klasse und Erinnerung teilen es sich.
-// Deshalb meldet keiner der beiden das Browser-Abo ab, solange der andere es noch braucht
-// (klasse-profil.js pushAus fragt MWLErinnerung.istAn(), hier umgekehrt mwl_klasse.push).
+// 🔴 Den VAPID-Schluessel nie neu erzeugen: alle bestehenden Abos waeren ungueltig.
+// Der private Teil liegt in der Datenbank (klassen_push_schluessel_lesen, der Name stammt
+// von der frueheren Klassen-Funktion).
 //
 // iPhone: Web-Push nur fuer zum Home-Bildschirm hinzugefuegte Seiten (iOS 16.4+);
 // moeglich() ist dort im normalen Safari-Tab falsch, die Oberflaeche sagt das.
@@ -81,7 +80,7 @@
         let reg = await sw.getRegistration('/');
         if (!reg) {
             // Frisches Geraet, App nie geoeffnet: denselben Worker anmelden wie die App
-            // (Muster aus klasse-profil.js) — mit der Version als ?v=, sonst fehlt die Cache-Generation.
+            // — mit der Version als ?v=, sonst fehlt die Cache-Generation.
             let v = 'dev';
             try { v = (await (await root.fetch('/config/version.json', { cache: 'no-store' })).json()).version || v; } catch (e) { /* bleibt dev */ }
             reg = await sw.register('/service-worker.js?v=' + v, { scope: '/' });
@@ -135,9 +134,7 @@
             const abo = reg && await reg.pushManager.getSubscription();
             const ep = (abo && abo.endpoint) || (z && z.endpoint);
             if (ep) await rpc('erinnerung_push_aus', { p_endpoint: ep }).catch(function () {});
-            // Das Browser-Abo nur aufgeben, wenn die Klasse es nicht mehr braucht.
-            let klasse = null; try { klasse = JSON.parse(root.localStorage.getItem('mwl_klasse') || 'null'); } catch (e) { /* egal */ }
-            if (abo && !(klasse && klasse.push)) await abo.unsubscribe();
+            if (abo) await abo.unsubscribe();
         } catch (e) { /* offline: der Server raeumt tote Abos beim naechsten Versand */ }
         if (typeof root.mwlEvent === 'function') root.mwlEvent('erinnerung_push', { aktion: 'aus' });
         return true;

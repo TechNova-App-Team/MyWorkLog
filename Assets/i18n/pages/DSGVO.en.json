@@ -222,38 +222,12 @@
   "dsKiL4": {
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(f) GDPR: the legitimate interest in providing the requested text generation and protecting the shared quota from abuse."
   },
-  "dsKlH": {
-    "e_klassencode_und_mitteilungen_der": "e) Class code and teacher messages (Supabase, push services)"
-  },
-  "dsKlP": {
-    "eine_lehrkraft_kann_fuer_ihre": "A teacher can create a profile for their class, which trainees join with a code or QR code. Both are voluntary."
-  },
-  "dsKlL1": {
-    "lehrkraft_fuer_das_cockpit_braucht": "Teacher: the cockpit requires an account (email address). Stored are the class profile (class name, school, occupation, contact person, school days, blocks, subjects, timetable, exam dates) and the messages, at most 30 per class. Location: Supabase, AWS eu-west-1 (Ireland)."
-  },
-  "dsKlL2": {
-    "azubi_der_beitritt_braucht_kein": "Trainee: joining requires no account. Only a check value is stored, derived from a random identifier of your device and the class code (SHA-256). It reveals neither your name nor your device; the teacher only sees the number of joined devices."
-  },
-  "dsKlL3": {
-    "die_app_fragt_beim_oeffnen": "When it opens, and at most every ten minutes, the app asks with the class code whether there are changes or messages. Nothing about you is transmitted."
-  },
-  "dsKlL4": {
-    "mitteilungen_aufs_handy_nur_wenn": "Messages to your phone (only if you turn this on and allow notifications): stored are the push address your browser creates for this, two associated keys, the language and the class. Delivery uses your browser’s push service, for Chrome and Android Firebase Cloud Messaging (Google). The content is end-to-end encrypted in transit (RFC 8291); the push service only learns the time and size."
-  },
-  "dsKlL5": {
-    "abschalten_jederzeit_in_der_app": "You can turn this off at any time in the app under vocational school or on the class page; the push address is then deleted. The server deletes addresses that have become invalid on the next send. If the teacher deletes the class, profile, messages, join check values and push addresses are removed immediately."
-  },
-  "dsKlUntis": {
-    "stundenplan_aus_webuntis_klassencockpit_": "Timetable from WebUntis (class cockpit, only if you paste a link): WebUntis does not allow fetching directly from the browser. The calendar link is therefore passed on to WebUntis through a MyWorkLog Cloudflare Worker and the response is returned unchanged. The worker stores neither the link nor the timetable. Only your browser keeps the link itself; the database only receives the timetable derived from it, when the teacher saves the class profile."
-  },
-  "dsKlL6": {
-    "rechtsgrundlage_fuer_azubis_art_6": "Legal basis: for trainees Art. 6(1)(a) GDPR (joining or turning on notifications), for the teacher Art. 6(1)(b) GDPR (providing the cockpit)."
-  },
   "dsMcpH": {
-    "f_kiassistent_verbinden_claude_chatgpt": "f) Connecting an AI assistant (Claude, ChatGPT and others)"
+    "f_kiassistent_verbinden_claude_chatgpt": "f) KI-Assistent verbinden (Claude, ChatGPT und andere)",
+    "e_kiassistent_verbinden_claude_chatgpt": "e) Connecting an AI assistant (Claude, ChatGPT and others)"
   },
   "dsMcpP": {
-    "sie_koennen_einen_kiassistenten_ihrer": "You can connect an AI assistant of your choice to MyWorkLog. On your instruction it then records hours, writes and changes report book weeks, manages tasks, operates the time clock, joins a class and changes settings. This is voluntary and only possible with an account."
+    "sie_koennen_einen_kiassistenten_ihrer": "You can connect an AI assistant of your choice to MyWorkLog. On your instruction it then records hours, writes and changes report book weeks, manages tasks, operates the time clock and changes settings. This is voluntary and only possible with an account."
   },
   "dsMcpL1": {
     "anmeldung_der_assistent_meldet_sich": "Sign-in: the assistant signs in with your MyWorkLog account via Supabase (OAuth) after you have agreed on the “Connect AI” page. You can disconnect it at any time in the settings under Cloud."
@@ -262,7 +236,7 @@
     "auftraege_des_assistenten_liegen_verschl": "The assistant's requests are stored encrypted in your mailbox at Supabase (AWS eu-west-1, Ireland). Only your device with your recovery code can open them; the app carries them out and then deletes them. Requests that are not collected are deleted after 30 days."
   },
   "dsMcpL3": {
-    "lesbare_kopie_nur_wenn_sie": "Readable copy (only if you switch on “Allow reading”): so that the assistant can see what is already recorded, the app stores a copy at Supabase that is NOT end-to-end encrypted: settings, time entries, report book weeks including their text, tasks and notes, the class you joined, the state of the time clock and a log of the requests carried out. Your cloud backup and the shadow report book are not included. Only your account and the assistant connected to it can read it. Switching it off deletes the copy immediately."
+    "lesbare_kopie_nur_wenn_sie": "Readable copy (only if you switch on “Allow reading”): so that the assistant can see what is already recorded, the app stores a copy at Supabase that is NOT end-to-end encrypted: settings, time entries, report book weeks including their text, tasks and notes, the state of the time clock and a log of the requests carried out. Your cloud backup and the shadow report book are not included. Only your account and the assistant connected to it can read it. Switching it off deletes the copy immediately."
   },
   "dsMcpL4": {
     "was_der_assistent_liest_verarbeitet": "What the assistant reads is processed by its provider under its own terms (e.g. Anthropic, OpenAI). MyWorkLog has no influence on this."
@@ -277,7 +251,8 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(a) GDPR (your consent when connecting, when switching on “Allow reading”, or for each extended right in the shadow report book)."
   },
   "dsSprH": {
-    "g_spracheingabe_ueber_das_mikrofon": "g) Voice input via the microphone"
+    "g_spracheingabe_ueber_das_mikrofon": "g) Spracheingabe über das Mikrofon",
+    "f_spracheingabe_ueber_das_mikrofon": "f) Voice input via the microphone"
   },
   "dsSprP": {
     "auf_dem_dashboard_und_im": "On the dashboard and in the record book you can speak text instead of typing it. This only happens when you tap the microphone; your browser asks for permission to use the microphone first."
@@ -295,7 +270,8 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(a) GDPR (your consent by tapping the microphone and granting permission in the browser). You can withdraw microphone permission at any time in your browser settings."
   },
   "dsStripeH": {
-    "h_kauf_des_ausbildungspasses_stripe": "h) Buying the training pass (Stripe, PayPal)"
+    "h_kauf_des_ausbildungspasses_stripe": "h) Kauf des Ausbildungs-Passes (Stripe, PayPal)",
+    "g_kauf_des_ausbildungspasses_stripe": "g) Buying the training pass (Stripe, PayPal)"
   },
   "dsStripeP": {
     "wenn_sie_den_ausbildungspass_kaufen": "When you buy the training pass, our payment provider Stripe processes the payment: Stripe Payments Europe, Limited, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Ireland. You enter your payment details directly with Stripe; MyWorkLog does not see them."
@@ -331,7 +307,8 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(b) GDPR (contract with the company) and, for the apprentices’ data, Art. 6(1)(f) GDPR (legitimate interest of the company and of MyWorkLog in assigning paid passes and informing about their whereabouts)."
   },
   "dsWrH": {
-    "i_vertrag_online_widerrufen": "i) Withdrawing from a contract online"
+    "i_vertrag_online_widerrufen": "i) Vertrag online widerrufen",
+    "h_vertrag_online_widerrufen": "h) Withdrawing from a contract online"
   },
   "dsWrP": {
     "ueber_die_seite_vertrag_widerrufen": "On the page “Withdraw from contract” you can withdraw from a contract without signing in. We process the details you enter there: name, details of the contract, email address and, if you give one, the reason, together with the time of receipt."
@@ -346,7 +323,8 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(c) GDPR (obligation to provide a withdrawal function and acknowledgement of receipt under § 356a BGB). We keep the declaration as proof until the limitation period expires and delete it automatically after four years."
   },
   "dsErH": {
-    "j_berichtshefterinnerung_aufs_handy_supa": "j) Report book reminder on your phone (Supabase, push services)"
+    "j_berichtshefterinnerung_aufs_handy_supa": "j) Berichtsheft-Erinnerung aufs Handy (Supabase, Push-Dienste)",
+    "i_berichtshefterinnerung_aufs_handy_supa": "i) Report book reminder on your phone (Supabase, push services)"
   },
   "dsErP": {
     "im_berichtsheft_und_in_der": "In the report book and in the app you can turn on a weekly reminder on a day and at a time of your choice. This is voluntary and works without an account."
@@ -367,7 +345,8 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(a) GDPR (turning on the reminder and allowing notifications)."
   },
   "dsBtH": {
-    "k_verbindung_mit_dem_ausbildungsbetrieb": "k) Connection to the training company (Supabase)"
+    "k_verbindung_mit_dem_ausbildungsbetrieb": "k) Verbindung mit dem Ausbildungsbetrieb (Supabase)",
+    "j_verbindung_mit_dem_ausbildungsbetrieb": "j) Connection to the training company (Supabase)"
   },
   "dsBtP": {
     "azubis_koennen_ihr_berichtsheft_mit": "Apprentices can connect their report book to their training company using an invitation code. This is voluntary and only possible with an account. Data is stored at Supabase, AWS eu-west-1 (Ireland)."
@@ -394,7 +373,8 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(b) GDPR (providing the requested connection) and, for the training progress, Art. 6(1)(f) GDPR (legitimate interest of the company in planning and documenting training according to the training framework plan)."
   },
   "dsFreundeH": {
-    "l_freunde_einladen_supabase": "l) Invite friends (Supabase)"
+    "l_freunde_einladen_supabase": "l) Freunde einladen (Supabase)",
+    "k_freunde_einladen_supabase": "k) Invite friends (Supabase)"
   },
   "dsFreundeP": {
     "mit_einem_konto_koennen_sie": "With an account you can invite others through a personal link. This is voluntary. MyWorkLog itself sends no messages for this; only you share the link. Storage location is Supabase, AWS eu-west-1 (Ireland)."

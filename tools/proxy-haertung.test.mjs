@@ -1,10 +1,10 @@
-// Sperren aus dem Sicherheits-Audit 2026-09-24 an ai-proxy und untis-proxy.
+// Sperren aus dem Sicherheits-Audit 2026-09-24 an ai-proxy.
 // Laedt die echten Worker (gitignored, von Hand deployed) mit einer fetch-Attrappe.
 // Aufruf: node tools/proxy-haertung.test.mjs
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const DATEIEN = ['workers/ai-proxy/worker.js', 'workers/untis-proxy/worker.js'];
+const DATEIEN = ['workers/ai-proxy/worker.js'];
 if (DATEIEN.some(f => !fs.existsSync(f))) {
   if (process.env.CI) { console.log('  --   uebersprungen: workers/ ist gitignored.'); process.exit(2); }
   console.error('✗ Worker-Datei fehlt: ' + DATEIEN.filter(f => !fs.existsSync(f)).join(', '));
@@ -27,7 +27,6 @@ const log = console.log; const still = () => { console.log = () => {}; console.w
 const laut = () => { console.log = log; };
 
 const ai    = (await import(pathToFileURL(DATEIEN[0]).href)).default;
-const untis = (await import(pathToFileURL(DATEIEN[1]).href)).default;
 const ENV = { OPENROUTER_API_KEY: 'test' };
 const anfrage = (origin, body) => new Request('https://ai-proxy.myworklog.de/', {
   method: 'POST', headers: origin ? { Origin: origin } : {}, body,
@@ -54,17 +53,6 @@ laut(); ist(r.status === 413 && upstream.length === 0, 'Body ueber 128 KB → 41
 
 const quelle = fs.readFileSync(DATEIEN[0], 'utf8');
 ist(!/rawBody\.substring/.test(quelle) && !/bodyText\.substring/.test(quelle), 'kein Nutzertext im Log');
-
-console.log('\n▶ untis-proxy');
-const ical = u => new Request('https://untis-proxy.myworklog.workers.dev/?url=' + encodeURIComponent(u));
-upstream = [];
-for (const u of ['https://evilwebuntis.com/ical', 'https://webuntis.com.evil.example/ical', 'http://nessa.webuntis.com/ical']) {
-  r = await untis.fetch(ical(u));
-  ist(r.status === 403, 'abgelehnt: ' + u);
-}
-ist(upstream.length === 0, 'abgelehnte URLs werden nicht abgerufen');
-r = await untis.fetch(ical('https://nessa.webuntis.com/WebUntis/Ical.do?school=x'));
-ist(r.status === 200 && upstream.length === 1, 'Gegenprobe: echte Subdomain wird abgerufen');
 
 console.log(`\n${ok} OK, ${fehler} FAIL`);
 process.exit(fehler ? 1 : 0);

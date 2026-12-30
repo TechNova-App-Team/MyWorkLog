@@ -376,36 +376,6 @@
         });
     }
 
-    // Klasse: derselbe Ablauf wie der Knopf auf /klasse/ (klasse.js) —
-    // laden, planen, beitreten, vormerken; anwenden macht appAbgleich() wie
-    // nach jedem Beitritt. Asynchron (Netz), deshalb nicht in ausfuehren().
-    async function klasseAuftrag(d, z) {
-        const K = window.MWLKlasse;
-        if (!K) { prot('Klasse', 'NICHT ausgeführt: Klassen-Modul nicht geladen'); return; }
-        if (d.aktion === 'austreten') {
-            const alt = K.zustand();
-            if (!alt) { prot('Klasse', 'kein Austritt nötig — in keiner Klasse'); return; }
-            K.austreten();
-            z.klasse = L('die Klasse verlassen', 'left the class');
-            prot('Klasse', 'ausgetreten aus ' + (alt.name || alt.code));
-            return;
-        }
-        const code = K.codeNorm(d.code);
-        if (!code) { prot('Klasse', 'NICHT beigetreten: Code ' + d.code + ' ist ungültig'); return; }
-        let p;
-        try { p = await K.laden(code); } catch (e) { prot('Klasse', 'NICHT beigetreten: Server nicht erreichbar, nächstes Öffnen versucht es wieder'); throw e; }
-        if (!p) { prot('Klasse', 'NICHT beigetreten: Code ' + K.codeFmt(code) + ' gehört zu keiner Klasse'); return; }
-        const alt = K.zustand(), mitglied = !!(alt && alt.code === p.code);
-        if (p.geschlossen && !mitglied) { prot('Klasse', 'NICHT beigetreten: ' + p.name + ' nimmt gerade keine neuen Mitglieder auf'); return; }
-        const plan = K.planen(data.settings, p);
-        const auswahl = plan.filter(it => !it.gleich && (!d.bereiche || d.bereiche.includes(it.id))).map(it => it.id);
-        if (!mitglied) await K.beitreten(p.code);
-        K.vormerken(p, auswahl);
-        await K.appAbgleich(true);
-        z.klasse = L('die Klasse „' + p.name + '“ eingerichtet', 'set up the class “' + p.name + '”');
-        prot('Klasse', (mitglied ? 'aktualisiert: ' : 'beigetreten: ') + p.name + (auswahl.length ? ' (übernommen: ' + auswahl.join(', ') + ')' : ' (nichts zu übernehmen)'));
-    }
-
     // Export-Link aus zeiten_export: /#export=csv:VON:BIS
     function exportAusAnker() {
         const m = /^#export=(csv|json)(?::(\d{4}-\d{2}-\d{2})?:(\d{4}-\d{2}-\d{2})?)?$/.exec(location.hash);
@@ -541,7 +511,7 @@
         return { undo, z };
     }
     // Arten, die die App selbst ausfuehrt (Berichtsheft-Arten macht bh-ki.js)
-    const APP_ARTEN = ['zeit', 'zeit_aendern', 'zeit_loeschen', 'einstellungen', 'daten', 'timer', 'aufgaben', 'meldungen', 'klasse'];
+    const APP_ARTEN = ['zeit', 'zeit_aendern', 'zeit_loeschen', 'einstellungen', 'daten', 'timer', 'aufgaben', 'meldungen'];
     const BH_ARTEN = ['bericht', 'bericht_aendern', 'bericht_loeschen'];
 
     function einstellungenAnwenden(p, z) {
@@ -607,18 +577,10 @@
     async function kiaAusfuehren() {
         const alle = MWLKiApp.alle.filter(a => !a.fehler && a.daten && APP_ARTEN.includes(a.daten.art));
         if (!alle.length || typeof mwlBuildPreview !== 'function' || typeof data === 'undefined') return;
-        const auftraege = alle.filter(a => a.daten.art !== 'klasse');
-        const { undo, z } = ausfuehren(auftraege);
-        // Klasse zuletzt: appAbgleich() speichert selbst und rechnet auf den
-        // eben gesetzten Einstellungen weiter.
-        const klasseFertig = [];
-        for (const a of alle.filter(x => x.daten.art === 'klasse')) {
-            try { await klasseAuftrag(a.daten, z); klasseFertig.push(a); }
-            catch (e) { console.warn('[KI-Assistent] Klasse:', e && e.message); }   // Netzfehler: Auftrag bleibt liegen
-        }
+        const { undo, z } = ausfuehren(alle);
         nachAenderung();
         // Erst nach dem Speichern aus dem Briefkasten nehmen.
-        for (const a of auftraege.concat(klasseFertig)) { try { await MWLKiApp.loeschen(a.id); } catch (e) { /* naechstes Mal wieder — Dubletten faengt der Import */ } }
+        for (const a of alle) { try { await MWLKiApp.loeschen(a.id); } catch (e) { /* naechstes Mal wieder — Dubletten faengt der Import */ } }
         rueckgaengig = undo.length ? undo : null;
         zuletzt = z;
         if (typeof mwlEvent === 'function') mwlEvent('ki_ausgefuehrt', { neu: z.neu, geaendert: z.geaendert, geloescht: z.geloescht, einstellungen: z.einstellungen.length });
@@ -700,27 +662,13 @@
                 beschreibung: t.description || '', eigener: typeof isDefaultType === 'function' ? !isDefaultType(t.id) : false,
             })),
             app_daten: appDaten(),
-            klasse: klasseKopie(),
             live_tracker: trackerKopie(),
             aufgaben: aufgabenKopie(),
-            meldungen: Object.assign(Object.fromEntries(['master', 'saldoPositive', 'saldoNegative', 'shiftMax', 'vacationLow', 'weeklyOvertime', 'dailyReminders', 'milestones', 'exportReminder', 'klasse'].map(k => [k, true])), lsLesen(MELDUNG_KEY, {})),
+            meldungen: Object.assign(Object.fromEntries(['master', 'saldoPositive', 'saldoNegative', 'shiftMax', 'vacationLow', 'weeklyOvertime', 'dailyReminders', 'milestones', 'exportReminder'].map(k => [k, true])), lsLesen(MELDUNG_KEY, {})),
             protokoll: MWLKiApp.protokoll(),
         };
     }
 
-    // Klasse ohne Geraete-Merker und Push-Endpunkt (die gehen den Agenten nichts an).
-    function klasseKopie() {
-        const z = window.MWLKlasse ? MWLKlasse.zustand() : lsLesen('mwl_klasse', null);
-        if (!z || !z.code) return null;
-        const p = z.profil || {};
-        return {
-            name: z.name || p.name || '', code: z.code, beigetreten: z.beigetreten ? iso(new Date(z.beigetreten)) : '',
-            nicht_mehr_vorhanden: !!z.weg, schultage: p.schultage || [], rhythmus: p.rhythmus || [], bloecke: p.bloecke || [],
-            faecher: p.faecher || [], bundesland: p.bundesland || '', pruefungen: p.pruefungen || null,
-            stundenplan: p.stundenplan || null,
-            mitteilungen: (p.mitteilungen || []).slice(0, 10).map(m => ({ text: String(m.text || '').slice(0, 300), am: m.created_at || m.am || '' })),
-        };
-    }
     function trackerKopie() {
         if (typeof timer === 'undefined') return null;
         const log = timer.log || [], erster = log.find(l => l.action === 'start');
@@ -812,8 +760,8 @@
             const an = MWLKiApp.lesenAn();
             teil += '<label class="kia-schalter"><input type="checkbox" ' + (an ? 'checked ' : '') + 'onchange="kiaLesen(this.checked)">' +
                 '<span><b>' + L('Lesen erlauben', 'Allow reading') + '</b>' +
-                L('Dein Assistent sieht deine Einstellungen, Zeiteinträge, Berichtsheft-Wochen mit Text, Aufgaben und Klasse und weiß so, was fehlt. Dafür liegt eine lesbare Kopie davon auf dem Server — getrennt von deinem verschlüsselten Backup, ohne Schatten-Berichtsheft. Ausschalten löscht sie.',
-                  'Your assistant sees your settings, time entries, report book weeks with their text, tasks and class and so knows what is missing. For this a readable copy is kept on the server — separate from your encrypted backup, without the shadow report book. Switching off deletes it.') + '</span></label>';
+                L('Dein Assistent sieht deine Einstellungen, Zeiteinträge, Berichtsheft-Wochen mit Text, und Aufgaben und weiß so, was fehlt. Dafür liegt eine lesbare Kopie davon auf dem Server — getrennt von deinem verschlüsselten Backup, ohne Schatten-Berichtsheft. Ausschalten löscht sie.',
+                  'Your assistant sees your settings, time entries, report book weeks with their text, and tasks and so knows what is missing. For this a readable copy is kept on the server — separate from your encrypted backup, without the shadow report book. Switching off deletes it.') + '</span></label>';
             if (status === 'fremd') {
                 teil += '<p class="kia-note">' + L('Dein Wiederherstellungs-Code hat sich geändert. Beim Kopieren wird der Briefkasten neu eingerichtet; liegende Aufträge werden dabei gelöscht.',
                     'Your recovery code has changed. Copying sets the mailbox up again; waiting requests are deleted.') + '</p>';
@@ -891,7 +839,6 @@
         if (z.einstellungen.length) t.push(L('Einstellungen angepasst (', 'adjusted settings (') + z.einstellungen.join(', ') + ')');
         if (z.aufgaben) t.push(z.aufgaben === 1 ? L('eine Aufgabe bearbeitet', 'edited one task') : L(z.aufgaben + ' Aufgaben bearbeitet', 'edited ' + z.aufgaben + ' tasks'));
         if (z.timer) t.push(z.timer);
-        if (z.klasse) t.push(z.klasse);
         return t;
     }
 
@@ -1013,7 +960,7 @@
     // Aenderungen anderer Tabs (Aufgaben, Klasse, Berichtsheft, Meldungen) in
     // die Kopie — sonst liest der Agent dort den Stand vom letzten save().
     window.addEventListener('storage', e => {
-        if (e.key && /^(mwl_tasks_(cats|states|notes)|mwl_klasse|berichtsheft_reports|timetracker_alert_settings_v2|mwl_ki_protokoll)$/.test(e.key)) kiaSpiegelBald();
+        if (e.key && /^(mwl_tasks_(cats|states|notes)|berichtsheft_reports|timetracker_alert_settings_v2|mwl_ki_protokoll)$/.test(e.key)) kiaSpiegelBald();
     });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) kiaPruefen(); });
 
@@ -1039,5 +986,5 @@
     window.kiaLesenNein = kiaLesenNein;
     window.kiaPruefen = kiaPruefen;
     // fuer tools/ki-app.test.mjs
-    window.__kia = { kiaBaue, ausfuehren, kiaSpiegel, standardPause, nutzerNotiz, infoTeile, appDaten, klasseAuftrag, exportAusAnker };
+    window.__kia = { kiaBaue, ausfuehren, kiaSpiegel, standardPause, nutzerNotiz, infoTeile, appDaten, exportAusAnker };
 })();
