@@ -1,6 +1,6 @@
 // ═══ SILVESTER SZENE MODULE ═══
 // Feuerwerk HINTER der ganzen App, 30.12. 0 Uhr bis 02.01. 7 Uhr. Wunsch des Nutzers 22.11.2026: „steigert
-// sich“ — tagsüber selten eine ferne Rakete, abends dichter, um 0 Uhr ein Finale über eine Viertelstunde,
+// sich“ — tagsüber ab und zu eine Rakete, abends dichter, um 0 Uhr ein Finale über eine Viertelstunde,
 // danach klingt es aus. Die Dichte hängt nur an der Uhrzeit (rate()), nicht an Zufall pro Gerät: zwei Leute
 // um 23:58 sehen denselben Takt.
 //
@@ -34,13 +34,15 @@
         if (test === '1' && !imFenster(d)) return new Date(d.getFullYear(), 11, 31, d.getHours(), d.getMinutes(), d.getSeconds());
         return d;
     }
-    // Raketen je Minute
+    // Raketen je Minute. 30.12.2026 auf Wunsch des Nutzers („leicht hoch bis SEHR hoch“) angehoben, vorher
+    // 0,4 am 30.12., 0,6 bis 14 am 31.12. und 70 um Mitternacht.
+    const FINALE = 80;                                        // ab hier Szene vor der App und Salven (0:00–0:30)
     function rate(d) {
         const m = d.getMonth(), t = d.getDate(), h = d.getHours() + d.getMinutes() / 60;
-        if (m === 11 && t === 30) return 0.4;
-        if (m === 11 && t === 31) return h < 12 ? 0.6 : h < 18 ? 1.2 : h < 21 ? 3 : h < 23 ? 5 : h < 23 + 50 / 60 ? 8 : 14;
-        if (m === 0 && t === 1) return h < 0.25 ? 70 : h < 0.5 ? 40 : h < 1 ? 16 : h < 2 ? 8 : h < 4 ? 4 : h < 12 ? 0.8 : 0.6;
-        if (m === 0 && t === 2) return 0.3;
+        if (m === 11 && t === 30) return 2;
+        if (m === 11 && t === 31) return h < 12 ? 3 : h < 18 ? 5 : h < 21 ? 10 : h < 23 ? 18 : h < 23 + 50 / 60 ? 30 : 50;
+        if (m === 0 && t === 1) return h < 0.25 ? 170 : h < 0.5 ? 100 : h < 1 ? 45 : h < 2 ? 20 : h < 4 ? 10 : h < 12 ? 3 : 2;
+        if (m === 0 && t === 2) return 1;
         return 3;
     }
 
@@ -120,6 +122,9 @@
         const R = (150 + Math.random() * 150) * s * (st.handy ? 0.7 : 1);
         let n = Math.round((art === 'weide' ? 120 : art === 'ring' ? 46 : 170) * s * (st.handy ? 0.6 : 1));
         if (st.teile.length > st.max) n = Math.round(n * 0.4);
+        // Kommt das Gerät nicht nach (Rechenzeit oder Bildabstand), bekommt jede Rakete weniger Sterne statt zu ruckeln.
+        // Gemessen im Finale, Handygröße, Prozessor 4-fach gebremst: ohne das 12 ms je Bild, einzelne Bilder 19 ms.
+        if (st.rechnen > 7 || st.abstand > 0.028) n = Math.round(n * 0.5);
         const neigung = Math.random() * Math.PI;
         for (let i = 0; i < n; i++) {
             let w, v;
@@ -253,17 +258,20 @@
         const dt = st.letzte ? Math.min(0.05, (t - st.letzte) / 1000) : 0.016;
         st.letzte = t;
         const jetztMs = Date.now();
-        // Finale (ab 30 Raketen/min, 0:00–0:30): das Feuerwerk kommt VOR die App. Dahinter blieb es bei vollem
+        // Finale (0:00–0:30): das Feuerwerk kommt VOR die App. Dahinter blieb es bei vollem
         // Dashboard eine Randerscheinung (Bild headless 1400 px, 22.11.2026). Nur dunkles Theme, siehe CSS.
-        const vorne = rate(jetzt()) >= 30;
+        const vorne = rate(jetzt()) >= FINALE;
         if (vorne !== st.vorne) { st.vorne = vorne; st.root.classList.toggle('is-vorne', vorne); }
         if (jetztMs >= st.naechste) {
             rakete();
             // Im Finale kommen Raketen oft als Salve
-            if (rate(jetzt()) >= 30 && Math.random() < 0.35) { rakete(); if (Math.random() < 0.5) rakete(); }
+            if (vorne && Math.random() < 0.35) { rakete(); if (Math.random() < 0.5) rakete(); }
             naechsteRakete(jetztMs);
         }
+        const vorher = performance.now();
         try { schritt(dt); } catch (e) { console.warn('[SilvesterSzene]', e); st.laeuft = false; return; }
+        st.rechnen = st.rechnen * 0.95 + (performance.now() - vorher) * 0.05;
+        st.abstand = st.abstand * 0.95 + dt * 0.05;
         // Nach dem letzten Stern noch eine Sekunde ausblenden lassen, dann leeren und schlafen
         st.nach = etwasInDerLuft() ? 1 : st.nach - dt;
         if (st.nach > 0) st.raf = requestAnimationFrame(takt);
@@ -305,7 +313,7 @@
             root.innerHTML = '<canvas></canvas>';
             document.body.insertBefore(root, document.body.firstChild);
             st = { root: root, cv: root.firstChild, raketen: [], teile: [], funken: [], blitze: [], nach: 0, zeit: 0,
-                raf: 0, uhr: 0, laeuft: false, letzte: 0, naechste: 0 };
+                raf: 0, uhr: 0, laeuft: false, letzte: 0, naechste: 0, rechnen: 0, abstand: 0.016 };
             let u = 0;
             window.addEventListener('resize', function () { clearTimeout(u); u = setTimeout(function () { if (st.laeuft) groesse(); }, 220); });
             new MutationObserver(function () { if (st.laeuft) groesse(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

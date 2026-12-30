@@ -33,7 +33,7 @@
             if (szeneGeladen) return;
             szeneGeladen = true;
             const s = document.createElement('script');
-            s.src = '/components/silvester/silvester-szene.js?v=4ae9b35ae0';
+            s.src = '/components/silvester/silvester-szene.js?v=8fdd7d72a7';
             s.onload = function () {
                 if (window.SilvesterSzene && root.classList.contains('mwl-silvester-deko')) window.SilvesterSzene.start();
             };

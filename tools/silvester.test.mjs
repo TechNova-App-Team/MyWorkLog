@@ -171,6 +171,15 @@ console.log('\n5. Dichte');
     ok('klingt danach ab: ' + danach.join(' > '), danach.every((v, i) => i === 0 || v < danach[i - 1]));
 }
 
+// Nur 0:00 bis 0:30 liegt die Szene VOR der App. Die Schwelle hing frueher an 30 je Minute, das gilt jetzt schon ab 23 Uhr
+{
+    const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', { url: 'http://localhost/', runScripts: 'outside-only' });
+    dom.window.eval(SZENE);
+    const FINALE = Number((SZENE.match(/const FINALE = (\d+);/) || [])[1]);
+    const vorn = (iso) => dom.window.SilvesterSzene.rate(new Date(iso)) >= FINALE;
+    ok('vor der App nur von 0:00 bis 0:30', FINALE > 0 && !vorn('2026-12-31T23:59:00') && vorn('2027-01-01T00:00:00') && vorn('2027-01-01T00:29:00') && !vorn('2027-01-01T00:31:00'));
+}
+
 // 30.12.2026: „sehr oft nur links“. Zufall haeufte sich, und rechts im Berichtsheft lag das Papier davor.
 console.log('\n5b. Wo es platzt');
 {
