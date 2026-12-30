@@ -53,12 +53,61 @@
 
     function zufallAus(a) { return a[Math.floor(Math.random() * a.length)]; }
 
+    // Wo steigt die nächste? Reiner Zufall legte bei wenigen Raketen oft mehrere hintereinander auf dieselbe
+    // Seite (Nutzer 30.12.2026: „sehr oft nur links“). Der Goldene Schnitt springt jedes Mal weit weg und
+    // verteilt trotzdem gleichmäßig. Gemerkt je Tab, weil jeder Seitenaufruf mit genau einer Rakete anfängt.
+    const PLATZ = 'mwl_silvester_platz';
+    let platz = null;
+    function naechsterPlatz() {
+        if (platz === null) {
+            let alt = NaN;
+            try { alt = parseFloat(sessionStorage.getItem(PLATZ)); } catch (e) { }
+            platz = alt >= 0 && alt < 1 ? alt : Math.random();
+        }
+        platz = (platz + 0.618034) % 1;
+        try { sessionStorage.setItem(PLATZ, platz.toFixed(4)); } catch (e) { }
+        return Math.min(1, Math.max(0, platz + (Math.random() - 0.5) * 0.08));
+    }
+    // Wie viel Himmel sieht man an diesem Punkt? 1 = frei, 0,3 = hinter einer Glaskarte, 0 = hinter Papier
+    function himmel(x, y) {
+        if (x < 0 || y < 0 || x >= st.W || y >= st.H) return 0;
+        let frei = 1;
+        for (let e = document.elementFromPoint(x, y); e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+            if (/^(IMG|VIDEO|CANVAS|IFRAME)$/.test(e.tagName)) return 0;
+            const stil = getComputedStyle(e), farbe = stil.backgroundColor, bild = stil.backgroundImage;
+            // rgba(…, a) oder die neue Schreibweise color(… / a), die color-mix() liefert
+            const a = /(?:^rgba\(.*,|\/)\s*([\d.]+)\)$/.exec(farbe);
+            frei *= 1 - (a ? parseFloat(a[1]) : farbe === 'transparent' || !farbe ? 0 : 1);
+            // Verlauf ohne durchsichtige Stelle deckt wie eine Farbe (Papierblatt im Berichtsheft)
+            if (/gradient/.test(bild) && !/rgba|transparent|\/|var\(/.test(bild)) return 0;
+            if (frei < 0.02) return 0;
+        }
+        return frei;
+    }
+    // Ziel der Rakete. Im Berichtsheft liegt rechts der Papierstapel: dort platzt sie jetzt darüber statt dahinter.
+    // Im Finale liegt die Szene vor der App (is-vorne), da ist überall Himmel.
+    function ziel(z) {
+        const W = st.W, H = st.H, r = Math.min(W, H) * 0.1;
+        let bestes = null;
+        for (let p = 0; p < 3; p++) {
+            const x = W * (0.08 + naechsterPlatz() * 0.84);
+            for (let i = 0; i < 6; i++) {
+                const y = H * (0.1 + Math.random() * 0.32) + (1 - z) * H * 0.12;
+                if (st.vorne) return { x: x, y: y };
+                let sicht = 1;
+                try { sicht = (himmel(x, y) * 2 + himmel(x - r, y) + himmel(x + r, y) + himmel(x, y - r) + himmel(x, y + r)) / 6; } catch (e) { }
+                if (!bestes || sicht > bestes.sicht) bestes = { x: x, y: y, sicht: sicht };
+            }
+            if (bestes.sicht >= 0.2) break;
+        }
+        return bestes;
+    }
+
     function rakete() {
-        const W = st.W, H = st.H;
+        const H = st.H;
         const z = Math.pow(Math.random(), 0.8);                // 0 = fern, 1 = nah
         const s = 0.42 + 0.58 * z;
-        const x = W * (0.08 + Math.random() * 0.84);
-        const zielY = H * (0.1 + Math.random() * 0.32) + (1 - z) * H * 0.12;
+        const wo = ziel(z), x = wo.x, zielY = wo.y;
         const g = 230 * s;
         const vy = -Math.sqrt(2 * g * (H + 10 - zielY));
         st.raketen.push({ x: x, y: H + 10, vx: (Math.random() - 0.5) * 30 * s, vy: vy, g: g, s: s, z: z,
@@ -286,7 +335,7 @@
         st.root.hidden = true;
     }
 
-    // _stand: fuer Tests und Bildpruefung (headless), zaehlt nur
-    window.SilvesterSzene = { start: start, stop: stop, jetzt: jetzt, rate: rate,
+    // _stand und _ziel: fuer Tests und Bildpruefung (headless)
+    window.SilvesterSzene = { start: start, stop: stop, jetzt: jetzt, rate: rate, _ziel: function (z) { return st && st.W ? ziel(z) : null; },
         _stand: function () { return st ? { raketen: st.raketen.length, teile: st.teile.length, funken: st.funken.length, laeuft: st.laeuft, W: st.W, H: st.H } : null; } };
 })();

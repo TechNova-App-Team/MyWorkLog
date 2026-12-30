@@ -171,6 +171,35 @@ console.log('\n5. Dichte');
     ok('klingt danach ab: ' + danach.join(' > '), danach.every((v, i) => i === 0 || v < danach[i - 1]));
 }
 
+// 30.12.2026: „sehr oft nur links“. Zufall haeufte sich, und rechts im Berichtsheft lag das Papier davor.
+console.log('\n5b. Wo es platzt');
+{
+    const buehne = (ls, deckt) => {
+        const dom = new JSDOM('<!doctype html><html><head></head><body><div id="papier" style="background-color:rgb(240,240,240)"></div><div id="glas" style="background-color:rgba(13,13,30,0.7)"></div></body></html>',
+            { url: 'http://localhost/', runScripts: 'outside-only', pretendToBeVisual: true });
+        const w = dom.window, d = w.document;
+        Object.defineProperty(w, 'innerWidth', { value: 1000 }); Object.defineProperty(w, 'innerHeight', { value: 1000 });
+        w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: () => () => ({ addColorStop() {} }), set: () => true });
+        d.elementFromPoint = (x, y) => deckt(x, y) ? d.getElementById(deckt(x, y)) : d.body;
+        if (ls) w.sessionStorage.setItem('mwl_silvester_platz', ls);
+        w.requestIdleCallback = (f) => f();
+        w.eval(SZENE); w.SilvesterSzene.start();
+        return w;
+    };
+    const serie = (P) => { let n = 1, max = 1; for (let i = 1; i < P.length; i++) { n = (P[i].x < 500) === (P[i - 1].x < 500) ? n + 1 : 1; max = Math.max(max, n); } return max; };
+    const w = buehne('', () => null), P = Array.from({ length: 60 }, () => w.SilvesterSzene._ziel(0.5));
+    const drittel = [0, 1, 2].map((k) => P.filter((p) => Math.min(2, Math.floor(p.x / 1000 * 3)) === k).length);
+    ok('60 Raketen: jedes Drittel kommt dran (' + drittel.join('/') + ')', drittel.every((n) => n >= 14));
+    ok('hoechstens drei hintereinander auf einer Seite (' + serie(P) + ')', serie(P) <= 3);
+    const erste = buehne('0.1', () => null).SilvesterSzene._ziel(0.5).x;
+    ok('naechste Seite macht woanders weiter: nach 0,1 kommt etwa 0,72 (' + Math.round(erste) + ')', erste > 600 && erste < 760);
+    // Papier rechts ab 250 px Hoehe, sonst Glas
+    const heft = buehne('', (x, y) => x > 550 && y > 250 ? 'papier' : 'glas'), Q = Array.from({ length: 60 }, () => heft.SilvesterSzene._ziel(1));
+    const rechts = Q.filter((p) => p.x > 550);
+    ok('Papier rechts: es platzt darueber (' + rechts.filter((p) => p.y <= 250).length + ' von ' + rechts.length + ')', rechts.length >= 15 && rechts.filter((p) => p.y <= 250).length / rechts.length > 0.85);
+    ok('Gegenprobe: links hinter Glas bleibt die ganze Hoehe erlaubt', Q.some((p) => p.x < 550 && p.y > 300));
+}
+
 console.log('\n6. Seiten, CSS, Szene');
 {
     const seiten = readdirSync('pages').filter((n) => existsSync('pages/' + n + '/index.html'));
