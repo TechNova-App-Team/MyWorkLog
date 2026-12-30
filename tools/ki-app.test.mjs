@@ -320,30 +320,6 @@ ok(A.kiaSpiegel().meldungen.dailyReminders === false && A.kiaSpiegel().meldungen
 r.undo.forEach(f => f());
 ok(app.localStorage.getItem('timetracker_alert_settings_v2') === null, 'Rueckgaengig stellt die Meldungen zurueck');
 
-console.log('2f. Klasse');
-const kl = { beigetreten: 0, vorgemerkt: null, abgleich: 0, z: null };
-app.MWLKlasse = {
-    codeNorm: c => /^[A-HJKMNP-Z2-9]{8}$/.test(String(c).replace(/-/g, '')) ? String(c).replace(/-/g, '') : null,
-    codeFmt: c => c.slice(0, 4) + '-' + c.slice(4),
-    laden: async c => c === 'TESTKX22' ? { code: c, name: 'FISI 25a', version: 3, schultage: [3], faecher: ['LF5'] } : null,
-    zustand: () => kl.z,
-    planen: () => [{ id: 'schultage', gleich: false }, { id: 'faecher', gleich: false }, { id: 'bundesland', gleich: true }],
-    beitreten: async () => { kl.beigetreten++; },
-    vormerken: (p, auswahl) => { kl.vorgemerkt = auswahl; kl.z = { code: p.code, name: p.name, profil: p, beigetreten: Date.parse('2026-10-24T10:00:00') }; },
-    appAbgleich: async () => { kl.abgleich++; },
-    austreten: () => { kl.z = null; },
-};
-let kz = { einstellungen: [] };
-await A.klasseAuftrag({ aktion: 'beitreten', code: 'ZZZZZZ22' }, kz);
-ok(kl.beigetreten === 0 && /gehört zu keiner Klasse/.test(app.__a('MWLKiApp.protokoll()[0].text')), 'unbekannter Code: kein Beitritt, Grund im Protokoll');
-await A.klasseAuftrag({ aktion: 'beitreten', code: 'TESTKX22', bereiche: ['faecher', 'bundesland'] }, kz);
-ok(kl.beigetreten === 1 && JSON.stringify(kl.vorgemerkt) === '["faecher"]' && kl.abgleich === 1, 'Beitritt wie auf /klasse/: nur gewaehlte, abweichende Bereiche, dann Abgleich');
-ok(A.kiaSpiegel().klasse.name === 'FISI 25a' && A.kiaSpiegel().klasse.faecher[0] === 'LF5' && !('push' in A.kiaSpiegel().klasse), 'Lese-Kopie zeigt die Klasse ohne Geraete-Daten');
-await A.klasseAuftrag({ aktion: 'beitreten', code: 'TESTKX22' }, kz);
-ok(kl.beigetreten === 1, 'schon Mitglied: kein zweiter Beitritt, nur aktualisieren');
-await A.klasseAuftrag({ aktion: 'austreten' }, kz);
-ok(kl.z === null && A.kiaSpiegel().klasse === null && /ausgetreten aus FISI 25a/.test(app.__a('MWLKiApp.protokoll()[0].text')), 'Austreten');
-
 console.log('3. Lese-Kopie');
 const sp = A.kiaSpiegel();
 ok(sp.einstellungen.sollstunden.montag === 8 && sp.einstellungen.sollstunden.sonntag === 0, 'Sollstunden je Wochentag benannt');

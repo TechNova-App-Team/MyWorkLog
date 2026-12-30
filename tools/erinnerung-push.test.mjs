@@ -52,8 +52,6 @@ const en = await bedienfeld({ push: true, lang: 'en', recht: 'granted', abo: 'e'
 ist(en.textContent.includes('Every Friday at 13:00') && en.textContent.includes('Turn off'), 'englisch');
 
 console.log('\n▶ Verdrahtung');
-const vapid = s => (s.match(/const VAPID = '([^']+)'/) || [])[1];
-ist(vapid(MOD) && vapid(MOD) === vapid(lies('Assets/js/klasse-profil.js')), 'derselbe VAPID-Schluessel wie die Klasse');
 ist(/<script defer src="\/Assets\/js\/erinnerung-push\.js\?v=[0-9a-f]+"><\/script>/.test(lies('index.template.html')), 'App laedt das Modul (gestempelt)');
 ist(/<script src="\/Assets\/js\/erinnerung-push\.js\?v=[0-9a-f]+"><\/script>/.test(lies('pages/berichtsheft/index.html')), 'Berichtsheft laedt das Modul (gestempelt)');
 ist(lies('components/modals/modals.html').includes('id="alertPushBox"') && lies('components/core/alerts-toasts.js').includes("MWLErinnerung.zeichne(document.getElementById('alertPushBox'))"),
@@ -64,9 +62,6 @@ const SW = lies('service-worker.js');
 // Kommentare raus: der Kommentar ueber dem Code zitiert die alte Zeile `|| list[0]`.
 const klick = SW.slice(SW.indexOf("addEventListener('notificationclick'")).split('\n').filter(z => !z.trim().startsWith('//')).join('\n');
 ist(!klick.includes('|| list[0]') && klick.includes('pathname === pfad'), 'Benachrichtigung oeffnet ihr Ziel, nicht irgendein Fenster');
-ist(SW.includes("klasse ? self.clients.matchAll"), 'Klassen-Abgleich nur bei Klassen-Pushs');
-ist(lies('Assets/js/klasse-profil.js').includes('root.MWLErinnerung.istAn()') && MOD.includes('klasse && klasse.push'),
-    'Klasse und Erinnerung melden das geteilte Browser-Abo nicht gegenseitig ab');
 const FN = lies('supabase/functions/erinnerung-push/index.ts');
 const faellig = FN.slice(FN.indexOf("body.aktion === 'faellig' || body.aktion === 'test'"));
 ist(faellig.indexOf('.update({ gesendet_am') > 0 && faellig.indexOf('.update({ gesendet_am') < faellig.indexOf('await senden('),

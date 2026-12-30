@@ -209,3 +209,9 @@
 #    am Edge laeuft vor dieser Datei. Wer eine Datei unter einer Clean URL
 #    braucht, legt sie nach /Assets/ - das wird direkt ausgeliefert.
 # ========================================================
+
+# /klasse/ (Klassen-Funktion) gibt es seit 30.12.2026 nicht mehr.
+/klasse        /      301
+/klasse/*      /      301
+/en/klasse     /en/   301
+/en/klasse/*   /en/   301

@@ -70,7 +70,7 @@ const TEXTE = {
         titel: ['Woche vorschlagen', 'Suggest the week'],
         satz: ['Dein Kalender weiß, was diese Woche war.', 'Your calendar knows what happened this week.'],
         punkte: [['Termine aus Outlook oder Google, als Datei eingelesen', 'Events from Outlook or Google, imported as a file'],
-                 ['Zusammen mit Zeiterfassung und Stundenplan, Tag für Tag', 'Together with time tracking and timetable, day by day'],
+                 ['Zusammen mit deiner Zeiterfassung, Tag für Tag', 'Together with your time tracking, day by day'],
                  ['Du hakst ab, der Assistent schreibt daraus die Woche', 'You tick, the assistant writes the week from it']],
     },
 };

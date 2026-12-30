@@ -601,10 +601,7 @@ self.addEventListener('message', event => {
 // PUSH NOTIFICATIONS
 // ─────────────────────────────────────────────
 
-// Absender: Klassen-Mitteilungen (Edge Function klassen-push, seit v8.5.9, tag 'klasse-…')
-// und Berichtsheft-/Ausbilder-Erinnerungen (erinnerung-push, seit v9.7.1, tag 'mwl-…').
-// Nur bei Klassen-Mitteilungen bekommt eine offene App zusaetzlich eine Nachricht und holt
-// die Mitteilung sofort in ihre Glocke (klasse-profil.js).
+// Absender: Berichtsheft-/Ausbilder-Erinnerungen (Edge Function erinnerung-push, tag 'mwl-…').
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data?.json() ?? {}; } catch { data = { body: event.data?.text() }; }
@@ -616,19 +613,16 @@ self.addEventListener('push', event => {
     const u = new URL(String(data.url || '/'), self.location.origin);
     if (u.origin === self.location.origin) ziel = u.pathname + u.search + u.hash;
   } catch (e) { /* ziel bleibt '/' */ }
-  const klasse = typeof data.tag === 'string' && data.tag.startsWith('klasse-');
 
-  event.waitUntil(Promise.all([
+  event.waitUntil(
     self.registration.showNotification(data.title ?? 'MyWorkLog', {
       body:  data.body ?? '',
       icon:  '/Grafiken/icon-192.png',
       badge: '/Grafiken/badge-96.png',   // nur Maske: weisses Zeichen auf transparent (Statusleiste)
       tag:   data.tag ?? 'myworklog',
       data:  { url: ziel },
-    }),
-    klasse ? self.clients.matchAll({ type: 'window', includeUncontrolled: true })
-      .then(list => list.forEach(c => c.postMessage({ typ: 'klasse-mitteilung' }))) : null,
-  ]));
+    })
+  );
 });
 
 self.addEventListener('notificationclick', event => {
@@ -636,8 +630,7 @@ self.addEventListener('notificationclick', event => {
   const ziel = event.notification.data?.url || '/';
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-      // Ein Fenster, das schon auf dem Ziel-Pfad steht, nach vorn holen (bei Klassen-
-      // Mitteilungen hat die Nachricht oben es schon abgeglichen); sonst das Ziel oeffnen.
+      // Ein Fenster, das schon auf dem Ziel-Pfad steht, nach vorn holen; sonst das Ziel oeffnen.
       // Bis v9.7.0 holte der Klick IRGENDEIN Fenster nach vorn (`|| list[0]`) — mit
       // Erinnerungen, deren Ziel /berichtsheft/ ist, landete man damit im Dashboard.
       const pfad = new URL(ziel, self.location.origin).pathname;

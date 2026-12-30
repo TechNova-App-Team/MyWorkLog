@@ -704,29 +704,15 @@
             </ul>
             <p>Weitere Informationen: <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener">OpenRouter Privacy Policy</a></p>
 
-            <!-- Klassen (/klasse/, seit v8.4) und Push (seit v8.5.9): fehlte bis 15.10.2026 ganz.
-                 Jede <li> nur Text, kein <strong> darin — gemischte Knoten verliert die i18n-Pipeline. -->
-            <h4 id="dsKlH">e) Klassen-Code und Mitteilungen der Lehrkraft (Supabase, Push-Dienste)</h4>
-            <p id="dsKlP">Eine Lehrkraft kann für ihre Klasse ein Profil anlegen, dem Azubis per Code oder QR-Code beitreten. Beides ist freiwillig.</p>
-            <ul>
-                <li id="dsKlL1">Lehrkraft: Für das Cockpit braucht es ein Konto (E-Mail-Adresse). Gespeichert werden das Klassenprofil (Name der Klasse, Schule, Beruf, Ansprechperson, Schultage, Blöcke, Fächer, Stundenplan, Prüfungstermine) und die Mitteilungen, höchstens 30 je Klasse. Speicherort: Supabase, AWS eu-west-1 (Irland).</li>
-                <li id="dsKlL2">Azubi: Der Beitritt braucht kein Konto. Gespeichert wird nur ein Prüfwert, der aus einer zufälligen Kennung Ihres Geräts und dem Klassen-Code gebildet wird (SHA-256). Daraus ist weder Ihr Name noch Ihr Gerät erkennbar; die Lehrkraft sieht nur die Zahl der beigetretenen Geräte.</li>
-                <li id="dsKlL3">Die App fragt beim Öffnen und höchstens alle zehn Minuten mit dem Klassen-Code ab, ob es Änderungen oder Mitteilungen gibt. Dabei wird nichts über Sie übertragen.</li>
-                <li id="dsKlL4">Mitteilungen aufs Handy (nur wenn Sie das einschalten und Benachrichtigungen erlauben): Gespeichert werden die Push-Adresse, die Ihr Browser dafür erzeugt, zwei zugehörige Schlüssel, die Sprache und die Klasse. Zugestellt wird über den Push-Dienst Ihres Browsers, bei Chrome und Android über Firebase Cloud Messaging (Google). Der Inhalt ist auf dem Weg Ende-zu-Ende verschlüsselt (RFC 8291); der Push-Dienst erfährt nur Zeitpunkt und Größe.</li>
-                <li id="dsKlL5">Abschalten jederzeit in der App unter Berufsschule oder auf der Klassenseite; dabei wird die Push-Adresse gelöscht. Ungültig gewordene Adressen löscht der Server beim nächsten Versand selbst. Löscht die Lehrkraft die Klasse, sind Profil, Mitteilungen, Beitritts-Prüfwerte und Push-Adressen sofort entfernt.</li>
-                <li id="dsKlUntis">Stundenplan aus WebUntis (Klassen-Cockpit, nur wenn Sie einen Link einfügen): WebUntis erlaubt den Abruf direkt aus dem Browser nicht. Der Kalender-Link wird deshalb über einen Cloudflare Worker von MyWorkLog an WebUntis weitergereicht und die Antwort unverändert zurückgegeben. Der Worker speichert weder Link noch Stundenplan. Den Link selbst behält nur Ihr Browser; in die Datenbank gelangt allein der daraus abgeleitete Stundenplan, wenn die Lehrkraft das Klassenprofil speichert.</li>
-                <li id="dsKlL6">Rechtsgrundlage: für Azubis Art. 6 Abs. 1 lit. a DSGVO (Beitritt bzw. Einschalten der Benachrichtigungen), für die Lehrkraft Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung des Cockpits).</li>
-            </ul>
-
             <!-- KI-Assistent (mcp.myworklog.de, seit v8.8.0): fehlte bis 24.10.2026 ganz.
                  Die lesbare Kopie ist die EINE Ausnahme von der Ende-zu-Ende-Verschluesselung — das muss hier stehen.
                  Jede <li> nur Text, kein <strong> darin (i18n). -->
-            <h4 id="dsMcpH">f) KI-Assistent verbinden (Claude, ChatGPT und andere)</h4>
-            <p id="dsMcpP">Sie können einen KI-Assistenten Ihrer Wahl mit MyWorkLog verbinden. Er trägt dann auf Ihre Ansage Zeiten ein, schreibt und ändert Berichtsheft-Wochen, verwaltet Aufgaben, bedient die Stempeluhr, tritt einer Klasse bei und ändert Einstellungen. Das ist freiwillig und nur mit Konto möglich.</p>
+            <h4 id="dsMcpH">e) KI-Assistent verbinden (Claude, ChatGPT und andere)</h4>
+            <p id="dsMcpP">Sie können einen KI-Assistenten Ihrer Wahl mit MyWorkLog verbinden. Er trägt dann auf Ihre Ansage Zeiten ein, schreibt und ändert Berichtsheft-Wochen, verwaltet Aufgaben, bedient die Stempeluhr und ändert Einstellungen. Das ist freiwillig und nur mit Konto möglich.</p>
             <ul>
                 <li id="dsMcpL1">Anmeldung: Der Assistent meldet sich über Supabase (OAuth) mit Ihrem MyWorkLog-Konto an, nachdem Sie auf der Seite „KI verbinden“ zugestimmt haben. Die Verbindung trennen Sie jederzeit in den Einstellungen unter Cloud.</li>
                 <li id="dsMcpL2">Aufträge des Assistenten liegen verschlüsselt in Ihrem Briefkasten bei Supabase (AWS eu-west-1, Irland). Öffnen kann sie nur Ihr Gerät mit Ihrem Wiederherstellungs-Code; die App führt sie aus und löscht sie danach. Nicht abgeholte Aufträge löschen sich nach 30 Tagen.</li>
-                <li id="dsMcpL3">Lesbare Kopie (nur wenn Sie „Lesen erlauben“ einschalten): Damit der Assistent sieht, was schon eingetragen ist, legt die App eine NICHT Ende-zu-Ende-verschlüsselte Kopie bei Supabase ab: Einstellungen, Zeiteinträge, Berichtsheft-Wochen mit Text, Aufgaben und Notizen, die beigetretene Klasse, den Stand der Stempeluhr und ein Protokoll der ausgeführten Aufträge. Ihr Cloud-Backup und das Schatten-Berichtsheft sind darin nicht enthalten. Lesen kann sie nur Ihr Konto und der damit verbundene Assistent. Ausschalten löscht die Kopie sofort.</li>
+                <li id="dsMcpL3">Lesbare Kopie (nur wenn Sie „Lesen erlauben“ einschalten): Damit der Assistent sieht, was schon eingetragen ist, legt die App eine NICHT Ende-zu-Ende-verschlüsselte Kopie bei Supabase ab: Einstellungen, Zeiteinträge, Berichtsheft-Wochen mit Text, Aufgaben und Notizen, den Stand der Stempeluhr und ein Protokoll der ausgeführten Aufträge. Ihr Cloud-Backup und das Schatten-Berichtsheft sind darin nicht enthalten. Lesen kann sie nur Ihr Konto und der damit verbundene Assistent. Ausschalten löscht die Kopie sofort.</li>
                 <li id="dsMcpL4">Was der Assistent liest, verarbeitet dessen Anbieter nach seinen eigenen Bedingungen (z. B. Anthropic, OpenAI). Darauf hat MyWorkLog keinen Einfluss.</li>
                 <li id="dsMcpL5">Der Server mcp.myworklog.de (Cloudflare Worker) reicht Anfragen nur weiter und speichert keine Inhalte.</li>
                 <li id="dsMcpL7">Schatten-Berichtsheft: Ohne weitere Freigabe kann der Assistent dort nur Einträge und Kategorien anlegen. Erlauben Sie ihm im Tresor ausdrücklich das Lesen, legt Ihr Gerät eine Lesekopie Ihrer Einträge bei Supabase ab (Text, Datum, Kategorie, Schwere, Status, Zeugen nur auf Wunsch, keine Anhänge). Sie ist für den Server mcp.myworklog.de verschlüsselt, der sie öffnet, wenn Ihr Assistent danach fragt. Die Kopie gilt höchstens 30 Tage und wird mit dem Fristende, beim Entziehen des Rechts oder beim Abschalten des Briefkastens gelöscht. Aufträge zum Ändern oder Löschen führt nur Ihr Tresor aus; gelöschte Einträge bleiben 30 Tage auf Ihrem Gerät wiederherstellbar.</li>
@@ -736,11 +722,11 @@
             <!-- Spracheingabe: Dashboard (startVoiceInput, dashboard.js) gab es schon ohne Hinweis
                  hier; seit 31.10.2026 zusaetzlich Diktieren im Berichtsheft (mwl-diktat.js).
                  Jede <li> nur Text, kein <strong> darin (i18n). -->
-            <h4 id="dsSprH">g) Spracheingabe über das Mikrofon</h4>
+            <h4 id="dsSprH">f) Spracheingabe über das Mikrofon</h4>
             <p id="dsSprP">Auf dem Dashboard und im Berichtsheft können Sie Text einsprechen statt tippen. Das geschieht nur, wenn Sie das Mikrofon antippen; Ihr Browser fragt vorher nach der Erlaubnis für das Mikrofon.</p>
             <ul>
                 <li id="dsSprL1">Die Spracherkennung übernimmt Ihr Browser, nicht MyWorkLog. In Google Chrome und in der Android-App wird die Aufnahme dafür an Google LLC (USA) übertragen und dort in Text umgewandelt. Andere Browser nutzen ihren eigenen Dienst, Safari etwa den von Apple, Edge den von Microsoft.</li>
-                <li id="dsSprL2">MyWorkLog erhält keine Aufnahme, nur den erkannten Text. Auf dem Dashboard wird er auf Ihrem Gerät in einen Zeiteintrag übersetzt. Im Berichtsheft steht er danach im jeweiligen Feld und geht erst an die Cloud-KI, wenn Sie die Nachricht an den Assistenten senden (siehe e).</li>
+                <li id="dsSprL2">MyWorkLog erhält keine Aufnahme, nur den erkannten Text. Auf dem Dashboard wird er auf Ihrem Gerät in einen Zeiteintrag übersetzt. Im Berichtsheft steht er danach im jeweiligen Feld und geht erst an die Cloud-KI, wenn Sie die Nachricht an den Assistenten senden (siehe d).</li>
                 <li id="dsSprL3">Im Berichtsheft weist ein Hinweis vor dem ersten Einsprechen auf die Übertragung an den Dienst des Browsers hin.</li>
                 <li id="dsSprL4">Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung durch Antippen des Mikrofons und die Erlaubnis im Browser). Sie können die Mikrofon-Erlaubnis jederzeit in den Einstellungen Ihres Browsers entziehen.</li>
             </ul>
@@ -749,7 +735,7 @@
             <!-- Pass-Kauf: Kasse + Webhook im ai-proxy, Freischaltung + Kaufbuch in Supabase
                  (pass_freischaltungen, pass_kaeufe). Jede <li> nur Text (i18n). Muss zu den
                  Feldern passen, die handlePassKauf an Stripe schickt. -->
-            <h4 id="dsStripeH">h) Kauf des Ausbildungs-Passes (Stripe, PayPal)</h4>
+            <h4 id="dsStripeH">g) Kauf des Ausbildungs-Passes (Stripe, PayPal)</h4>
             <p id="dsStripeP">Wenn Sie den Ausbildungs-Pass kaufen, wickelt unser Zahlungsdienstleister Stripe die Zahlung ab: Stripe Payments Europe, Limited, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland. Ihre Zahlungsdaten geben Sie direkt bei Stripe ein; MyWorkLog sieht sie nicht.</p>
             <ul>
                 <li id="dsStripeL1">An Stripe übermitteln wir die Kennung Ihres MyWorkLog-Kontos, die E-Mail-Adresse des Kontos (für Quittung und Rechnung) sowie die gewählte Laufzeit und den Preis.</li>
@@ -769,7 +755,7 @@
 
             <!-- Online-Widerruf (§ 356a BGB): ai-proxy /widerruf → Supabase public.widerrufe (loescht nach
                  4 Jahren selbst), IP nur als Tages-Hash in widerruf_zaehler fuer 2 Tage. -->
-            <h4 id="dsWrH">i) Vertrag online widerrufen</h4>
+            <h4 id="dsWrH">h) Vertrag online widerrufen</h4>
             <p id="dsWrP">Über die Seite „Vertrag widerrufen“ können Sie einen Vertrag ohne Anmeldung widerrufen. Dabei verarbeiten wir die Angaben, die Sie dort eintragen: Name, Angaben zum Vertrag, E-Mail-Adresse und, falls Sie ihn nennen, den Grund, dazu den Zeitpunkt des Eingangs.</p>
             <ul>
                 <li id="dsWrL1">Die Erklärung wird in unserer Datenbank bei Supabase gespeichert (siehe a) und Ihnen als Eingangsbestätigung per E-Mail über Zoho Mail zugeschickt, mit einer Kopie an uns.</li>
@@ -779,7 +765,7 @@
 
             <!-- Berichtsheft-Erinnerung aufs Handy (Web-Push, seit v9.7.1): Tabelle erinnerung_push,
                  Edge Function erinnerung-push, stuendlicher pg_cron-Job. Jede <li> nur Text (i18n). -->
-            <h4 id="dsErH">j) Berichtsheft-Erinnerung aufs Handy (Supabase, Push-Dienste)</h4>
+            <h4 id="dsErH">i) Berichtsheft-Erinnerung aufs Handy (Supabase, Push-Dienste)</h4>
             <p id="dsErP">Im Berichtsheft und in der App können Sie eine wöchentliche Erinnerung an einem selbst gewählten Tag und zu einer selbst gewählten Uhrzeit einschalten. Das ist freiwillig und funktioniert ohne Konto.</p>
             <ul>
                 <li id="dsErL1">Gespeichert werden die Push-Adresse, die Ihr Browser dafür erzeugt, zwei zugehörige Schlüssel, die Sprache, der gewählte Wochentag und die Uhrzeit sowie der Tag der letzten Erinnerung. Speicherort: Supabase, AWS eu-west-1 (Irland).</li>
@@ -791,7 +777,7 @@
 
             <!-- Betrieb verbinden (seit v6.6.0): betriebe, betrieb_mitglieder, berichte, freigaben, bericht_ereignisse,
                  b2b_erinnerungen, b2b_ausbildungsstand. Löschwege: bh-b2b.js + konto_loeschen(). Jede <li> nur Text (i18n). -->
-            <h4 id="dsBtH">k) Verbindung mit dem Ausbildungsbetrieb (Supabase)</h4>
+            <h4 id="dsBtH">j) Verbindung mit dem Ausbildungsbetrieb (Supabase)</h4>
             <p id="dsBtP">Azubis können ihr Berichtsheft mit einem Einladungscode mit ihrem Ausbildungsbetrieb verbinden. Das ist freiwillig und nur mit Konto möglich. Speicherort ist Supabase, AWS eu-west-1 (Irland).</p>
             <ul>
                 <li id="dsBtL1">Solange die Verbindung besteht, überträgt die App die Wochen des Berichtshefts (Zeitraum, Text, Status, Vermerk über KI-Unterstützung) auf den Server. Diese Fassung ist nicht Ende-zu-Ende-verschlüsselt, weil die Ausbilder sie lesen und abzeichnen. Zugriff haben der Azubi selbst und die Ausbilder dieses Betriebs.</li>
@@ -805,7 +791,7 @@
 
             <!-- Freunde einladen (seit 25.12.2026): private.freund_codes, freund_einladungen, pass_bonus. Kontolöschung:
                  Code und Gutschriften gehen mit, in freund_einladungen wird die Kennung leer. Jede <li> nur Text (i18n). -->
-            <h4 id="dsFreundeH">l) Freunde einladen (Supabase)</h4>
+            <h4 id="dsFreundeH">k) Freunde einladen (Supabase)</h4>
             <p id="dsFreundeP">Mit einem Konto können Sie andere über einen persönlichen Link einladen. Das ist freiwillig. MyWorkLog verschickt dabei selbst keine Nachrichten, den Link teilen nur Sie. Speicherort ist Supabase, AWS eu-west-1 (Irland).</p>
             <ul>
                 <li id="dsFreundeL1">Zu Ihrem Konto speichern wir einen zufälligen Einladungscode und den Zeitpunkt, zu dem er angelegt wurde. Er entsteht, wenn Sie die Seite „Freunde einladen“ angemeldet öffnen oder wenn die App Sie nach einer abgeschlossenen Einladung auf Ihre Pass-Tage hinweist.</li>

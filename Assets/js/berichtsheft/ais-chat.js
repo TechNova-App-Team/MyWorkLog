@@ -904,7 +904,7 @@ function profilZeichnen() {
         esc(Lx('Einstellungen', 'Settings') + (teile.length ? ': ' + teile.join(', ') : '')) + '"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>' +
         '<span class="aic-profil-kurz">' + esc(teile.length ? teile.join(', ') : Lx('Einstellungen', 'Settings')) + '</span></button>' +
         (vorgabe ? '<button type="button" class="aic-profil-teil" onclick="AISChat.einstellungen()" title="' + titel + '"><span class="aic-profil-kurz">' + esc(vorgabe) + '</span></button>' : '') +
-        // Woche aus Kalender + Zeiterfassung + Stundenplan (Pass; ohne Pass das Siegel-Blatt)
+        // Woche aus Kalender + Zeiterfassung (Pass; ohne Pass das Siegel-Blatt)
         '<button type="button" class="aic-profil-knopf" onclick="MWLPass.oeffnen(&quot;wochenvorschlag&quot;)">' +
         Lx('Woche vorschlagen', 'Suggest week') + '</button>' +
         '<button type="button" class="aic-profil-knopf' + (vorwissenText() ? ' is-an' : '') + '" onclick="AISChat.vorwissen()">' +

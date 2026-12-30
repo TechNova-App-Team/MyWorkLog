@@ -292,7 +292,6 @@ var EVENT_LABELS = {
     'problem_route':          ['Route nicht berechnet', 'Route not calculated'],
     'problem_suche_ohne_treffer': ['Suche ohne Treffer', 'Search without results'],
     'problem_vorlage':        ['Vorlage-PDF gescheitert', 'Template PDF failed'],
-    'klasse_push':            ['Klassen-Mitteilungen aufs Handy geschaltet', 'Class messages to phone toggled']
 };
 // Unterart (Property 'aktion'/'grund', vom Worker als '<event>::<unterart>' angehaengt).
 // Erst '<event>::<unterart>', dann die Unterart allein; sonst wird der Schluessel lesbar gemacht.
