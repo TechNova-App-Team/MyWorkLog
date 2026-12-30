@@ -2,7 +2,7 @@
 // Standalone-Seite /analytics/ (DE) und /en/analytics/ (EN). Kein utils.js,
 // keine Module — alles, was die Seite braucht, steht hier.
 // Datenquelle ist EIN Abruf am eigenen Worker (PostHog + Cloudflare), dazu der
-// leichte ?feed-Endpunkt fuer "Gerade eben".
+// leichte ?feed-Endpunkt für die letzten Aufrufe.
 // Texte aus JS laufen ueber T(de, en) statt ueber i18n-runtime: die Runtime
 // kennt nur feste Saetze, hier stehen fast ueberall Zahlen drin.
 
@@ -15,7 +15,7 @@ let currentRange = 7;
 
 var view = {
     data: null,
-    metrics: ['visitors', 'pageviews'],   // Kacheln sind Schalter, mehrere gleichzeitig (wie Search Console)
+    metrics: ['visitors'],
     tabs: { pages: 'top', sources: 'referrers', geo: 'countries', tech: 'devices', events: 'actions' },
     expanded: {}
 };
@@ -509,6 +509,7 @@ function pagesBucketLabel(label) {
 function setDelta(id, cur, prev, lowerIsBetter) {
     var el = document.getElementById(id);
     if (!el) return;
+    el.removeAttribute('title');
     cur = Number(cur) || 0; prev = Number(prev) || 0;
     if (!prev) { el.className = 'metric-delta'; el.textContent = ''; return; }
     var pct = (cur - prev) / prev * 100;
@@ -520,7 +521,8 @@ function setDelta(id, cur, prev, lowerIsBetter) {
     }
     var good = lowerIsBetter ? pct < 0 : pct > 0;
     el.className = 'metric-delta ' + (good ? 'is-good' : 'is-bad');
-    el.innerHTML = (pct > 0 ? ICONS.up : ICONS.down) + '<span>' + fmtInt(Math.abs(rounded)) + ' %</span>';
+    el.innerHTML = (pct > 0 ? ICONS.up : ICONS.down) + '<span class="sr-only">' +
+        (pct > 0 ? T('Plus ', 'Up ') : T('Minus ', 'Down ')) + '</span><span>' + fmtInt(Math.abs(rounded)) + ' %</span>';
     el.title = T('Vorzeitraum: ', 'Previous period: ') + (id === 'dBounce' || id === 'gscDCtr' ? fmtPct(prev, 1) : id === 'dDuration' ? fmtDuration(prev) : id === 'gscDPos' ? fmtDec(prev, 1) : fmtInt(prev));
 }
 
@@ -539,24 +541,21 @@ function renderMetrics(sum) {
 }
 
 // ─── Hauptdiagramm ───────────────────────────────────────────
-// Farben aus der geprueften Palette (dataviz-Pruefer, 08.11.2026, alle Paare, hell + dunkel):
-// drei Farbtoene + ein neutrales Grau, das zusaetzlich gestrichelt ist. Ein vierter Farbton
-// (Gelb/Violett/Magenta) fiel neben Orange bzw. Blau durch. Die Farbe haengt an der
-// KENNZAHL, nie an ihrer Position — Abwaehlen faerbt die anderen nicht um.
+// Feste Zuordnung, damit Abwählen die anderen Linien nicht umfärbt.
 var SERIE = {
     visitors: 'var(--serie-1)', pageviews: 'var(--serie-2)', sessions: 'var(--serie-3)',
     klicks: 'var(--serie-1)', impressionen: 'var(--serie-2)', ctr: 'var(--serie-3)', position: 'var(--serie-4)'
 };
 var METRIC_ORDER = ['visitors', 'pageviews', 'sessions'];
 
-// Kachel an/aus; die letzte bleibt an (ein Diagramm ohne Linie sagt nichts)
+// Die letzte Kennzahl bleibt aktiv, sonst wäre der Verlauf leer.
 function umschalten(liste, key) {
     var i = liste.indexOf(key);
     if (i === -1) liste.push(key);
     else if (liste.length > 1) liste.splice(i, 1);
     return liste;
 }
-function kachelnSetzen(selektor, attr, aktiv) {
+function kennzahlenSetzen(selektor, attr, aktiv) {
     document.querySelectorAll(selektor).forEach(function (b) {
         var on = aktiv.indexOf(b.getAttribute(attr)) !== -1;
         b.classList.toggle('is-active', on);
@@ -574,9 +573,9 @@ var METRIC_NAMES = {
 function niceStep(raw) {
     if (raw <= 1) return 1;
     var exp = Math.pow(10, Math.floor(Math.log10(raw)));
-    var steps = [1, 2, 5, 10];
+    var steps = [1, 2, 2.5, 3, 4, 5, 6, 8, 10];
     for (var i = 0; i < steps.length; i++) {
-        if (steps[i] * exp >= raw) return steps[i] * exp;
+        if (steps[i] * exp >= raw) return Math.ceil(steps[i] * exp);
     }
     return 10 * exp;
 }
@@ -632,9 +631,11 @@ function renderMainChart() {
     var hourly = isHourly(series);
     var foot = document.getElementById('chartFoot');
     if (foot) {
-        var span = { 1: T('den 24 Stunden', 'the 24 hours'), 365: T('dem Jahr', 'the year') }[currentRange] ||
-                (EN ? 'the ' + currentRange + ' days' : 'den ' + currentRange + ' Tagen');
-        var text = T('Pfeile vergleichen mit ', 'Arrows compare with ') + span + T(' davor.', ' before.');
+        var text = hourly ? T('Werte pro Stunde.', 'Hourly figures.') : T('Werte pro Tag.', 'Daily figures.');
+        if (document.querySelector('#overview .metric-delta:not(:empty)')) {
+            var zeit = currentRange === 1 ? T('24 Stunden', '24 hours') : currentRange + T(' Tagen', ' days');
+            text += T(' Die Pfeile vergleichen mit den ' + zeit + ' davor.', ' Arrows compare with the previous ' + zeit + '.');
+        }
         // Beginnt die Reihe spuerbar nach dem Zeitraumbeginn, lag davor keine
         // Erfassung — das sagen, statt die Luecke stumm zu lassen.
         if (series.length && !hourly) {
@@ -645,12 +646,13 @@ function renderMainChart() {
                     first.toLocaleDateString(mwlLocale(), { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
             }
         }
-        if (view.metrics.length > 1) text += ' ' + T('Jede Linie hat ihren eigenen Maßstab, die Werte stehen beim Darüberfahren.', 'Each line has its own scale, values show on hover.');
-        foot.textContent = text;
+        if (view.metrics.length > 1) text += ' ' + T('Jede Linie hat ihren eigenen Maßstab.', 'Each line uses its own scale.');
+        foot.textContent = series.length ? text : '';
     }
 
     var linien = METRIC_ORDER.filter(function (k) { return view.metrics.indexOf(k) !== -1; }).map(function (k) {
         return { name: T(METRIC_NAMES[k][0], METRIC_NAMES[k][1]), farbe: SERIE[k], ganz: true, fmt: fmtInt, achse: fmtNum,
+            muster: k === 'sessions' && view.metrics.length > 1 ? ' is-gepunktet' : '',
             vals: series.map(function (s) { return Number(s[k]) || 0; }) };
     });
     zeichneVerlauf(el, series, linien, { hourly: hourly });
@@ -661,7 +663,7 @@ function renderMainChart() {
 // Deshalb gibt es Achsenzahlen nur bei EINER Linie; bei mehreren waere jede Zahl an der
 // Achse fuer alle anderen Linien falsch (zwei Y-Achsen sind die Luege, die das vermeidet).
 // Die echten Werte stehen im Tooltip, mit Farbmarke.
-// linien: [{ name, vals, farbe: 'var(--serie-1)', fmt(v), achse(v), umgekehrt, gestrichelt }]
+// linien: [{ name, vals, farbe: 'var(--serie-1)', fmt(v), achse(v), umgekehrt, muster }]
 //   vals[i] === null → Luecke (z. B. Position an einem Tag ohne Impressionen)
 //   umgekehrt → kleiner ist besser, liegt oben (Suchposition 1 = ganz oben)
 // Teile werden per Klasse im eigenen Diagramm gesucht, nicht per id; der Verlauf bekommt
@@ -671,7 +673,9 @@ function zeichneVerlauf(el, series, linien, opts) {
     opts = opts || {};
     var hourly = !!opts.hourly;
     var W = el.clientWidth, H = el.clientHeight;
-    if (!series.length || !linien.length || W < 50) {
+    // Ohne messbare Breite würde der erste SVG-Entwurf den Platzhalter verdrängen.
+    if (W < 50) return;
+    if (!series.length || !linien.length) {
         el.innerHTML = '<div class="chart-empty">' + T('Keine Daten im Zeitraum.', 'No data in this period.') + '</div>';
         return;
     }
@@ -679,7 +683,7 @@ function zeichneVerlauf(el, series, linien, opts) {
     var cs = getComputedStyle(el);
     var padT = parseFloat(cs.paddingTop) || 0, padB = parseFloat(cs.paddingBottom) || 0, padR = parseFloat(cs.paddingRight) || 0;
     W -= padR; H -= padT + padB;
-    var L = einzeln ? 48 : 14, R = 8, TOP = 6, B = 26;
+    var L = einzeln ? (W < 480 ? 36 : 48) : 6, R = 6, TOP = 6, B = 30;
     var iw = Math.max(10, W - L - R), ih = Math.max(10, H - TOP - B);
     var n = series.length;
     var x = function (i) { return L + (n === 1 ? iw / 2 : i * iw / (n - 1)); };
@@ -704,9 +708,9 @@ function zeichneVerlauf(el, series, linien, opts) {
 
     var gid = 'vg' + (++_verlaufNr);
     var out = '';
-    if (einzeln && !linien[0].gestrichelt) {
+    if (einzeln && !linien[0].muster) {
         out += '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="' + linien[0].farbe + '" stop-opacity="0.26"/>' +
+            '<stop offset="0%" stop-color="' + linien[0].farbe + '" stop-opacity="0.33"/>' +
             '<stop offset="100%" stop-color="' + linien[0].farbe + '" stop-opacity="0"/></linearGradient></defs>';
     }
 
@@ -746,11 +750,31 @@ function zeichneVerlauf(el, series, linien, opts) {
             letzter = i;
         });
         if (!d) return;
-        if (einzeln && !l.gestrichelt && n > 1 && d.indexOf('M', 1) === -1) {
+        if (einzeln && !l.muster && n > 1 && d.indexOf('M', 1) === -1) {
             out += '<path class="area" style="fill:url(#' + gid + ')" d="' + d + 'L' + x(letzter).toFixed(1) + ' ' + (TOP + ih) + 'L' + x(erster).toFixed(1) + ' ' + (TOP + ih) + 'Z"/>';
         }
-        if (n > 1) out += '<path class="line' + (l.gestrichelt ? ' is-gestrichelt' : '') + '" style="stroke:' + l.farbe + '" d="' + d + '"/>';
+        if (n > 1) out += '<path class="line' + l.muster + '" style="stroke:' + l.farbe + '" d="' + d + '"/>';
+        if (einzeln && n > 1 && n <= 12) {
+            l.vals.forEach(function (v, i) {
+                if (v === null || !isFinite(v)) return;
+                var cy = l.y(v);
+                out += '<circle class="sample" cx="' + x(i) + '" cy="' + cy + '" r="3.5" style="fill:' + l.farbe + '"/>';
+                var label = l.fmt(v);
+                if (iw / (n - 1) < Math.max(32, label.length * 9 + 12)) return;
+                var anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
+                out += '<text class="sample-label" text-anchor="' + anchor + '" x="' + x(i) + '" y="' + (cy - 12) + '">' + esc(label) + '</text>';
+            });
+        }
     });
+    if (einzeln && n > 12 && linien[0].ganz) {
+        var kurve = linien[0], spitze = Math.max.apply(null, kurve.vals);
+        if (spitze > 0) {
+            var px = x(kurve.vals.indexOf(spitze)), py = kurve.y(spitze);
+            var ausrichtung = px < 48 ? 'start' : px > W - 48 ? 'end' : 'middle';
+            out += '<g class="peak"><circle class="sample" cx="' + px + '" cy="' + py + '" r="4.5" style="fill:' + kurve.farbe + '"/>' +
+                '<text class="sample-label" text-anchor="' + ausrichtung + '" x="' + px + '" y="' + (py - 12) + '">' + esc(kurve.fmt(spitze)) + '</text></g>';
+        }
+    }
     out += '<line class="cross" y1="' + TOP + '" y2="' + (TOP + ih) + '" x1="-10" x2="-10" visibility="hidden"/>';
     linien.forEach(function (l, k) {
         var v0 = l.vals[0];
@@ -760,29 +784,37 @@ function zeichneVerlauf(el, series, linien, opts) {
 
     var titel = linien.map(function (l) { return l.name; }).join(', ');
     el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' +
-        esc(titel) + '">' + out + '</svg><div class="chart-tip"></div>';
+        esc(titel) + '">' + out + '</svg><div class="chart-tip"></div>' +
+        '<input type="range" class="sr-only chart-index" aria-label="' + esc(titel) + '" min="0" max="' + (n - 1) + '" value="0">';
 
     var svg = el.querySelector('svg'), cross = el.querySelector('.cross'), tip = el.querySelector('.chart-tip');
-    var dots = el.querySelectorAll('.dot');
+    var dots = el.querySelectorAll('.dot'), index = el.querySelector('.chart-index');
     function at(clientX) {
         var r = svg.getBoundingClientRect();
         var px = (clientX - r.left) * (W / r.width);
         var i = n === 1 ? 0 : Math.round((px - L) / iw * (n - 1));
-        i = Math.max(0, Math.min(n - 1, i));
+        showPoint(Math.max(0, Math.min(n - 1, i)));
+    }
+    function showPoint(i) {
         var cx = x(i);
         cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('visibility', 'visible');
-        var zeilen = '';
+        var zeilen = '', datum = pointLabel(series[i].ts, true, hourly), werte = [datum];
         linien.forEach(function (l, k) {
             var v = l.vals[i], dot = dots[k];
+            var wert = v === null || !isFinite(v) ? '—' : l.fmt(v);
+            werte.push(l.name + ' ' + wert);
             if (v === null || !isFinite(v)) { dot.setAttribute('visibility', 'hidden'); }
             else { dot.setAttribute('cx', cx); dot.setAttribute('cy', l.y(v)); dot.setAttribute('visibility', 'visible'); }
-            zeilen += '<span class="tip-zeile"><i class="tip-marke' + (l.gestrichelt ? ' is-gestrichelt' : '') + '" style="background:' + l.farbe + '"></i>' +
-                '<span class="tip-name">' + esc(l.name) + '</span><b>' + esc(v === null || !isFinite(v) ? '—' : l.fmt(v)) + '</b></span>';
+            zeilen += '<span class="tip-zeile"><i class="tip-marke' + l.muster + '" style="background:' + l.farbe + '"></i>' +
+                '<span class="tip-name">' + esc(l.name) + '</span><b>' + esc(wert) + '</b></span>';
         });
-        tip.innerHTML = '<span class="tip-datum">' + esc(pointLabel(series[i].ts, true, hourly)) + '</span>' + zeilen;
-        var left = cx / W * r.width;
+        tip.innerHTML = '<span class="tip-datum">' + esc(datum) + '</span>' + zeilen;
+        index.value = i;
+        index.setAttribute('aria-valuetext', werte.join(', '));
+        var width = svg.getBoundingClientRect().width;
+        var left = cx / W * width;
         var half = tip.offsetWidth / 2;
-        tip.style.left = Math.max(half, Math.min(r.width - half, left)) + 'px';
+        tip.style.left = Math.max(half, Math.min(width - half, left)) + 'px';
         tip.classList.add('is-on');
     }
     function off() {
@@ -790,9 +822,19 @@ function zeichneVerlauf(el, series, linien, opts) {
         if (n > 1) dots.forEach(function (d) { d.setAttribute('visibility', 'hidden'); });
         tip.classList.remove('is-on');
     }
+    index.addEventListener('focus', function () { showPoint(Number(index.value)); });
+    index.addEventListener('input', function () { showPoint(Number(index.value)); });
+    index.addEventListener('blur', off);
+    index.addEventListener('keydown', function (e) { if (e.key === 'Escape') off(); });
     svg.addEventListener('pointermove', function (e) { at(e.clientX); });
-    svg.addEventListener('pointerdown', function (e) { at(e.clientX); });
-    svg.addEventListener('pointerleave', off);
+    svg.addEventListener('pointerdown', function (e) {
+        at(e.clientX);
+        if (e.pointerType === 'touch') document.addEventListener('pointerdown', off, { once: true, capture: true });
+    });
+    svg.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'touch') off();
+    });
+    svg.addEventListener('pointercancel', off);
 }
 
 // Rasterschritt auch fuer Bruchteile (Klickrate 0,031): 1-2-5 je Zehnerpotenz.
@@ -806,7 +848,7 @@ function feinerSchritt(raw) {
 
 function setMetric(key) {
     umschalten(view.metrics, key);
-    kachelnSetzen('.metric[data-metric]', 'data-metric', view.metrics);
+    kennzahlenSetzen('.metric[data-metric]', 'data-metric', view.metrics);
     renderMainChart();
 }
 
@@ -998,6 +1040,7 @@ function renderHeatmap(activity) {
     var el = document.getElementById('heatmap');
     if (!el) return;
     var note = document.getElementById('heatNote');
+    if (note) note.hidden = true;
     var peakEl = document.getElementById('heatPeak');
     var grid = [];
     for (var d0 = 0; d0 < 7; d0++) { grid.push(new Array(24).fill(0)); }
@@ -1244,7 +1287,11 @@ function renderCloudflare(cf) {
     var days = document.getElementById('cfDays');
     var set = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
     if (!cf || !cf.available || !cf.totals) {
-        ['cfRequests', 'cfBytes', 'cfCache', 'cfThreats'].forEach(function (id) { set(id, '—'); });
+        set('cfWindow', '');
+        ['cfRequests', 'cfBytes', 'cfCache', 'cfThreats'].forEach(function (id) {
+            set(id, '—');
+            set(id + 'Sub', '');
+        });
         if (days) days.innerHTML = '<p class="list-empty">' + T('Keine Edge-Daten verfügbar.', 'No edge data available.') + '</p>';
         return;
     }
@@ -1410,7 +1457,7 @@ function _attachMapZoom(el) {
     svg.addEventListener('wheel', function (e) {
         // Erst ab einer Zoomstufe > 1 oder mit Strg das Rad abfangen — sonst
         // bleibt beim Scrollen durch die Seite der Zeiger an der Karte haengen.
-        if (st.k <= 1.001 && !e.ctrlKey && e.deltaY > 0) return;
+        if (st.k <= 1.001 && !e.ctrlKey) return;
         e.preventDefault();
         zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18);
     }, { passive: false });
@@ -1486,8 +1533,9 @@ function _bindMapTooltip(el) {
     }
     function move(e) {
         var r = stage.getBoundingClientRect();
-        tip.style.left = (e.clientX - r.left) + 'px';
-        tip.style.top = (e.clientY - r.top) + 'px';
+        var rand = tip.offsetWidth / 2 + 3;
+        tip.style.left = Math.max(rand, Math.min(r.width - rand, e.clientX - r.left)) + 'px';
+        tip.style.top = Math.max(tip.offsetHeight + 14, e.clientY - r.top) + 'px';
     }
     el.addEventListener('pointerover', function (e) {
         var n = e.target.closest && e.target.closest('.map-shape, .map-city');
@@ -1589,7 +1637,21 @@ function renderMapLegend(max) {
 }
 
 // ─── Status ──────────────────────────────────────────────────
+// Suchdaten und Aufrufe kommen unabhängig. Ein fehlgeschlagener Abruf darf die
+// anderen Abschnitte weder sperren noch Zahlen aus dem vorigen Zeitraum zeigen.
+function berichtStatus(suche, status) {
+    var selector = suche ? '#suche, #sucheListen' : '.band:not(#suche, #sucheListen)';
+    document.querySelectorAll(selector).forEach(function (abschnitt) {
+        abschnitt.hidden = status === 'fehler';
+        if (status === 'wechsel') abschnitt.setAttribute('aria-busy', 'true');
+        else abschnitt.removeAttribute('aria-busy');
+        var link = document.querySelector('.section-nav a[href="#' + abschnitt.id + '"]');
+        if (link) link.hidden = abschnitt.hidden;
+    });
+}
+
 function setLiveStatus(status) {
+    if (status === 'error' && !view.data) berichtStatus(false, 'fehler');
     var dot = document.getElementById('liveDot'), label = document.getElementById('liveLabel');
     var map = {
         connecting: ['is-connecting', T('Lädt…', 'Loading…')],
@@ -1683,10 +1745,12 @@ function renderAll(d) {
 
 async function loadAll() {
     if (_analyticsLoading) return;   // kein ueberlappender 30-Abfragen-Burst (verschaerft die Drosselung)
+    var requestedRange = currentRange;
     _analyticsLoading = true;
     clearAnalyticsRetry();
     var btn = document.getElementById('refreshBtn');
     if (btn) btn.disabled = true;
+    document.getElementById('retryBtn').disabled = true;
     setLiveStatus('connecting');
     document.body.classList.add('is-loading');
 
@@ -1711,6 +1775,7 @@ async function loadAll() {
             throw new Error('HTTP ' + res.status + ': ' + String(errMsg).slice(0, 300));
         }
         var d = await res.json();
+        if (requestedRange !== currentRange) return;
         if (d.error) throw new Error(d.error);
         if (d._errors) console.warn('Analytics: Teil-Abfragen fehlgeschlagen:', d._errors);
 
@@ -1728,28 +1793,33 @@ async function loadAll() {
                     return;
                 }
             }
-            // nicht gedrosselt + leer = echt (noch) keine Daten → normal rendern
+            if (!stale) hideNotice();
         } else {
             saveAnalyticsCache(d);
             hideNotice();
         }
 
+        berichtStatus(false, 'bereit');
         renderAll(d);
         var lu = document.getElementById('lastUpdated');
-        if (lu) lu.textContent = T('Stand ', 'Updated ') + new Date().toLocaleTimeString(mwlLocale(), { hour: '2-digit', minute: '2-digit' }) + (EN ? '' : ' Uhr');
+        if (lu) lu.textContent = T('Stand ', 'Updated ') + new Date(stale ? cache.ts : Date.now()).toLocaleTimeString(mwlLocale(), { hour: '2-digit', minute: '2-digit' }) + (EN ? '' : ' Uhr');
         setLiveStatus(stale ? 'stale' : 'live');
     } catch (err) {
+        if (requestedRange !== currentRange) return;
         console.error('Analytics Error:', err);
         clearAnalyticsRetry();
         setLiveStatus('error');
         showNotice(T('Statistik-Server nicht erreichbar', 'Statistics server not reachable'),
-            T('Die Verbindung konnte nicht hergestellt werden. Internetverbindung prüfen und neu laden.',
-              'The connection could not be established. Check your internet connection and reload.'),
+            T('Prüfe deine Internetverbindung und lade die Statistik neu.',
+              'Check your connection and refresh the statistics.'),
             err.message || String(err));
     } finally {
         _analyticsLoading = false;
         if (btn) btn.disabled = false;
+        document.getElementById('retryBtn').disabled = false;
         document.body.classList.remove('is-loading');
+        // Mehrere schnelle Wechsel zusammenfassen. Die alte Antwort darf nie im Cache des neuen Zeitraums landen.
+        if (requestedRange !== currentRange) loadAll();
     }
 }
 
@@ -1764,13 +1834,21 @@ var GSC_ORDER = ['klicks', 'impressionen', 'ctr', 'position'];
 function gscListenWert() { return gsc.metrics.indexOf('klicks') === -1 && gsc.metrics.indexOf('impressionen') !== -1 ? 'impressionen' : 'klicks'; }
 
 async function loadGsc() {
+    var requestedRange = currentRange;
+    var ctrl = new AbortController();
+    var timeout = setTimeout(function () { ctrl.abort(); }, 30000);
     try {
-        var res = await fetch(CF_PROXY + '/gsc?range=' + currentRange, { cache: 'no-store' });
+        var res = await fetch(CF_PROXY + '/gsc?range=' + currentRange, { cache: 'no-store', signal: ctrl.signal });
         var d = await res.json().catch(function () { return { error: 'HTTP ' + res.status }; });
-        gsc.data = d;
+        if (requestedRange !== currentRange) return;
+        gsc.data = res.ok ? d : { error: 'HTTP ' + res.status };
     } catch (e) {
+        if (requestedRange !== currentRange) return;
         gsc.data = { verbunden: true, error: e.message || String(e) };
+    } finally {
+        clearTimeout(timeout);
     }
+    berichtStatus(true, 'bereit');
     renderGsc();
 }
 
@@ -1800,6 +1878,8 @@ function gscReihe(d) {
 function renderGsc() {
     var d = gsc.data;
     var fehler = gscFehlerText(d);
+    document.getElementById('suche').classList.toggle('is-unavailable', !!fehler);
+    document.getElementById('sucheListen').hidden = !!fehler;
     var s = (d && d.summe) || {}, v = (d && d.vorher) || {};
     var hat = !!(d && d.summe);
     document.getElementById('gscKlicks').textContent = hat ? fmtNum(s.klicks) : '—';
@@ -1830,14 +1910,15 @@ function renderGsc() {
         var ACHSE = { klicks: fmtNum, impressionen: fmtNum, ctr: function (v) { return fmtPct(v, v && v < 0.1 ? 1 : 0); }, position: function (v) { return fmtDec(v, 1); } };
         var linien = GSC_ORDER.filter(function (k) { return gsc.metrics.indexOf(k) !== -1; }).map(function (k) {
             return { name: T(GSC_NAMEN[k][0], GSC_NAMEN[k][1]), farbe: SERIE[k], fmt: FMT[k], achse: ACHSE[k],
-                ganz: k === 'klicks' || k === 'impressionen', umgekehrt: k === 'position', gestrichelt: k === 'position',
+                ganz: k === 'klicks' || k === 'impressionen', umgekehrt: k === 'position',
+                muster: k === 'position' ? ' is-gestrichelt' : k === 'ctr' && gsc.metrics.length > 1 ? ' is-gepunktet' : '',
                 vals: reihe.map(function (p) { return k === 'ctr' || k === 'position' ? mitImpr(p, k) : (Number(p[k]) || 0); }) };
         });
         zeichneVerlauf(el, reihe, linien, { hourly: false });
         var letzter = reihe.length ? reihe[reihe.length - 1].ts : '';
         foot.textContent = (d.hinweis === 'tage7'
             ? T('Google kennt keine Stundenwerte, gezeigt sind die letzten 7 Tage. ', 'Google has no hourly data, showing the last 7 days. ')
-            : T('Pfeile vergleichen mit dem gleich langen Zeitraum davor. ', 'Arrows compare with the same length of time before. ')) +
+            : T('Änderung zum gleich langen Zeitraum davor. ', 'Change from the previous period of the same length. ')) +
             (letzter ? T('Google meldet mit 2 bis 3 Tagen Verzug, zuletzt für den ', 'Google reports with a 2 to 3 day delay, latest: ') + fmtTag(letzter, true) + '.' : '') +
             (gsc.metrics.length > 1 ? ' ' + T('Jede Linie hat ihren eigenen Maßstab.', 'Each line has its own scale.') : '') +
             (gsc.metrics.indexOf('position') !== -1 ? ' ' + T('Die Position ist umgedreht, Platz 1 liegt oben.', 'Position is inverted, rank 1 is on top.') : '');
@@ -1860,12 +1941,18 @@ function fmtTag(iso, lang) {
 
 function setGscMetric(key) {
     umschalten(gsc.metrics, key);
-    kachelnSetzen('.metric[data-gsc]', 'data-gsc', gsc.metrics);
+    kennzahlenSetzen('.metric[data-gsc]', 'data-gsc', gsc.metrics);
     renderGsc();
 }
 
 function setTimeRange(days) {
+    if (days === currentRange) return;
     currentRange = days;
+    view.data = null;
+    gsc.data = null;
+    hideNotice();
+    berichtStatus(false, 'wechsel');
+    berichtStatus(true, 'wechsel');
     document.querySelectorAll('.range-btn').forEach(function (b) {
         var on = parseInt(b.dataset.range, 10) === days;
         b.classList.toggle('is-active', on);
@@ -1876,7 +1963,7 @@ function setTimeRange(days) {
     loadGsc();
 }
 
-// ─── Gerade eben (Live-Feed) ─────────────────────────────────
+// ─── Letzte Aufrufe ──────────────────────────────────────────
 // Eigener leichter Endpunkt (?feed), unabhaengig vom grossen Abruf. Pollt alle
 // 20 s und pausiert im Hintergrund-Tab (spart Worker-Kontingent).
 var _liveFeedSeen = {};
@@ -1901,10 +1988,13 @@ function renderLiveFeed(events) {
     var ul = document.getElementById('liveFeed');
     if (!ul) return;
     if (!events || !events.length) {
-        if (_liveFeedFirstLoad) ul.innerHTML = '<li class="empty">' + T('Noch keine Aufrufe.', 'No page views yet.') + '</li>';
+        document.getElementById('livePreview').textContent = '';
+        ul.innerHTML = '<li class="empty">' + T('Noch keine Aufrufe.', 'No page views yet.') + '</li>';
         return;
     }
     var shown = events.slice(0, 10);
+    var pfad = shown[0].path === '/' ? T('Startseite', 'Home page') : shown[0].path;
+    document.getElementById('livePreview').innerHTML = '<span>' + esc(pfad) + '</span><span>' + esc(fmtRelTime(shown[0].ts)) + '</span>';
     ul.innerHTML = shown.map(function (e) {
         var isNew = !_liveFeedFirstLoad && !_liveFeedSeen[e.ts + '|' + e.path];
         var dev = DEVICE_LABELS[e.device];
@@ -1929,6 +2019,11 @@ function setLiveFeedStatus(ok) {
     var el = document.getElementById('liveFeedStatus');
     if (!el) return;
     el.classList.toggle('is-stale', !ok);
+    if (!ok) {
+        document.getElementById('livePreview').textContent = '';
+        if (_liveFeedFirstLoad) document.getElementById('liveFeed').innerHTML = '<li class="empty">' +
+            T('Die letzten Aufrufe konnten nicht geladen werden.', 'Recent page views could not be loaded.') + '</li>';
+    }
     var label = el.querySelector('.lf-status-text');
     if (label) label.textContent = ok ? T('Live', 'Live') : T('Nicht erreichbar', 'No connection');
 }
@@ -1942,10 +2037,10 @@ async function loadLiveFeed() {
         if (d && Array.isArray(d.events)) {
             setLiveFeedStatus(true);
             renderLiveFeed(d.events);
-        } else if (d && d.summary) {
+        } else {
             // Ein Worker ohne ?feed liefert die volle Analyse zurueck. Dann NICHT
             // alle 20 s den schweren Endpunkt haemmern — Feed still abschalten.
-            if (_liveFeedTimer) { clearInterval(_liveFeedTimer); _liveFeedTimer = null; }
+            if (d && d.summary && _liveFeedTimer) { clearInterval(_liveFeedTimer); _liveFeedTimer = null; }
             setLiveFeedStatus(false);
         }
     } catch (e) {
@@ -1986,24 +2081,27 @@ function bindFloatTip() {
 
 // ─── Bereichsnavigation ──────────────────────────────────────
 function bindSectionNav() {
-    var links = [].slice.call(document.querySelectorAll('.section-nav a'));
-    if (!('IntersectionObserver' in window) || !links.length) return;
-    var current = null;
-    var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-            if (!en.isIntersecting) return;
-            current = en.target.id;
-            links.forEach(function (a) {
-                var on = a.getAttribute('href') === '#' + current;
-                a.classList.toggle('is-current', on);
-                if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-            });
-        });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    links.forEach(function (a) {
-        var s = document.querySelector(a.getAttribute('href'));
-        if (s) io.observe(s);
+    var menu = document.querySelector('.contents');
+    var live = document.getElementById('liveReport');
+    function oeffneZiel() {
+        var ziel = document.getElementById(location.hash.slice(1));
+        if (ziel && live.contains(ziel)) live.open = true;
+    }
+    menu.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        menu.querySelector('summary').focus();
     });
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest('.section-nav a');
+        if (link && link.hash === '#liveReport') live.open = true;
+        if (link || !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener('focusout', function (e) {
+        if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+    });
+    window.addEventListener('hashchange', oeffneZiel);
+    oeffneZiel();
 }
 
 // ─── Start ───────────────────────────────────────────────────
@@ -2014,7 +2112,12 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.range-btn').forEach(function (b) {
         b.addEventListener('click', function () { setTimeRange(parseInt(b.dataset.range, 10)); });
     });
-    document.getElementById('refreshBtn').addEventListener('click', function () { loadAll(); });
+    document.querySelectorAll('#refreshBtn, #retryBtn').forEach(function (b) {
+        b.addEventListener('click', function () {
+            loadAll();
+            loadGsc();
+        });
+    });
     document.querySelectorAll('.metric[data-metric]').forEach(function (b) {
         b.addEventListener('click', function () { setMetric(b.dataset.metric); });
     });
@@ -2030,7 +2133,7 @@ document.addEventListener('DOMContentLoaded', function () {
             seg.querySelectorAll('button').forEach(function (x) {
                 var on = x === b;
                 x.classList.toggle('is-active', on);
-                x.setAttribute('aria-selected', on ? 'true' : 'false');
+                x.setAttribute('aria-pressed', on ? 'true' : 'false');
             });
             if (RENDER_TAB[group]) RENDER_TAB[group]();
         });
@@ -2053,8 +2156,6 @@ document.addEventListener('DOMContentLoaded', function () {
     [['mainChart', renderMainChart], ['gscChart', function () { if (gsc.data) renderGsc(); }]].forEach(function (p) {
         var chart = document.getElementById(p[0]);
         if (!chart || !('ResizeObserver' in window)) return;
-        // Breite UND Hoehe: das Hauptdiagramm waechst mit „Gerade eben“ daneben, und die SVG
-        // (preserveAspectRatio none) wuerde sonst samt Schrift verzerrt gestreckt.
         var raf = 0, lastW = 0, lastH = 0;
         new ResizeObserver(function () {
             if (chart.clientWidth === lastW && chart.clientHeight === lastH) return;

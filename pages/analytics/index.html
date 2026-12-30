@@ -25,7 +25,7 @@
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
     <!-- Pfad bewusst "insights", nicht "analytics": EasyPrivacy & Co. filtern
          /analytics/analytics.js nach Namensmuster weg, die Seite stand dann leer. -->
-    <link rel="stylesheet" href="/Assets/css/insights/insights.css?v=84f54567ad">
+    <link rel="stylesheet" href="/Assets/css/insights/insights.css?v=af7cf35e83">
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
@@ -34,51 +34,51 @@
 
 <a class="skip-link" href="#main"><span>Zum Inhalt springen</span></a>
 
-<header class="topbar">
-    <div class="topbar-row">
-        <a href="/" class="brand" aria-label="Zurück zur App">
-            <svg class="brand-mark" viewBox="2 2 60 60" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="currentColor"/></svg>
+<main id="main" class="wrap" tabindex="-1">
+    <div class="utility">
+        <a href="/" class="back" aria-label="Zurück zur App">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
             <span>MyWorkLog</span>
         </a>
-        <span class="crumb-sep" aria-hidden="true">/</span>
-        <span class="crumb">Analytics</span>
-
         <div class="status" id="liveBadge" role="status">
             <span class="status-dot" id="liveDot"></span>
             <span id="liveLabel">Verbinde…</span>
+            <span id="lastUpdated"></span>
         </div>
-        <div class="topbar-tools">
-            <div class="range" id="rangeSelect" role="group" aria-label="Zeitraum">
-                <button type="button" class="range-btn" data-range="1"><span>24 h</span></button>
-                <button type="button" class="range-btn is-active" data-range="7" aria-pressed="true"><span>7 Tage</span></button>
-                <button type="button" class="range-btn" data-range="30"><span>30 Tage</span></button>
-                <button type="button" class="range-btn" data-range="90"><span>90 Tage</span></button>
-                <button type="button" class="range-btn" data-range="365"><span>1 Jahr</span></button>
-            </div>
-            <button type="button" class="icon-btn" id="refreshBtn" aria-label="Aktualisieren" title="Aktualisieren">
-                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-            </button>
-        </div>
+        <button type="button" class="icon-btn" id="refreshBtn" aria-label="Aktualisieren" title="Aktualisieren">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        </button>
     </div>
-    <nav class="section-nav" aria-label="Bereiche">
-        <a href="#overview" class="is-current"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>Übersicht</span></a>
-        <a href="#suche"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Google-Suche</span></a>
-        <a href="#content"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Seiten &amp; Quellen</span></a>
-        <a href="#geo"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Herkunft</span></a>
-        <a href="#tech"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>Technik</span></a>
-        <a href="#usage"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Nutzung</span></a>
-        <a href="#product"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span>Funktionen</span></a>
-        <a href="#infra"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>Infrastruktur</span></a>
-    </nav>
-</header>
-
-<main id="main" class="wrap">
 
     <header class="page-head">
         <h1>Besucherstatistik</h1>
-        <span class="domain"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>myworklog.de</span></span>
-        <p class="updated" id="lastUpdated">Noch nicht geladen</p>
-        <p class="lede"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Ohne Cookies und Personenprofile. Die Statistik wird in der EU gehostet und enthält keine Arbeitszeiten.</span></p>
+        <div class="report-tools">
+            <div class="range" id="rangeSelect" role="group" aria-label="Zeitraum">
+                <button type="button" class="range-btn" data-range="1" aria-pressed="false"><span>24 h</span></button>
+                <button type="button" class="range-btn is-active" data-range="7" aria-pressed="true"><span>7 Tage</span></button>
+                <button type="button" class="range-btn" data-range="30" aria-pressed="false"><span>30 Tage</span></button>
+                <button type="button" class="range-btn" data-range="90" aria-pressed="false"><span>90 Tage</span></button>
+                <button type="button" class="range-btn" data-range="365" aria-pressed="false"><span>1 Jahr</span></button>
+            </div>
+            <details class="contents">
+                <summary title="Zum Abschnitt" aria-label="Zum Abschnitt">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg>
+                    <svg class="ui-icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <nav class="section-nav" aria-label="Abschnitte">
+                    <a href="#overview">Besucherstatistik</a>
+                    <a href="#liveReport">Letzte Aufrufe</a>
+                    <a href="#content">Seiten und Quellen</a>
+                    <a href="#geo">Herkunft</a>
+                    <a href="#devices">Geräte</a>
+                    <a href="#suche">Google-Suche</a>
+                    <a href="#usage">Nutzungszeiten</a>
+                    <a href="#product">Funktionen in der App</a>
+                    <a href="#tech">Ladezeit</a>
+                    <a href="#infra">Cloudflare</a>
+                </nav>
+            </details>
+        </div>
     </header>
 
     <!-- Drosselung / Netzfehler. Titel und Text setzt insights.js je nach Fall. -->
@@ -86,8 +86,9 @@
         <svg class="notice-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <div>
             <h2 class="notice-title" id="noticeTitle">Statistik-Server nicht erreichbar</h2>
-            <p class="notice-text" id="noticeText">Die Verbindung konnte nicht hergestellt werden. Internetverbindung prüfen und neu laden.</p>
+            <p class="notice-text" id="noticeText">Prüfe deine Internetverbindung und lade die Statistik neu.</p>
             <p class="notice-detail" id="noticeDetail" hidden></p>
+            <button type="button" class="retry" id="retryBtn">Erneut versuchen</button>
         </div>
     </div>
 
@@ -96,27 +97,25 @@
     <div class="notice is-error" id="scriptBlockedNotice" role="alert" hidden>
         <svg class="notice-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
         <div>
-            <h2 class="notice-title">Statistik-Skript vom Adblocker blockiert</h2>
-            <p class="notice-text">Ein Browser-Adblocker (uBlock Origin, AdGuard, Brave Shields) filtert das Skript dieser Seite weg. Deshalb bleiben alle Werte leer.</p>
-            <p class="notice-detail">Blocker für myworklog.de deaktivieren oder die Seite in einem privaten Fenster öffnen.</p>
+            <h2 class="notice-title">Die Statistik konnte nicht starten</h2>
+            <p class="notice-text">Ein Werbeblocker könnte das Skript der Statistik blockieren.</p>
+            <p class="notice-detail">Lade die Seite neu oder öffne sie in einem privaten Fenster.</p>
         </div>
     </div>
     <span id="labelBlocked" hidden>Blockiert</span>
 
-    <!-- ═══ UEBERSICHT ═══ -->
-    <section id="overview" class="band band-hero" aria-labelledby="hOverview">
-        <h2 id="hOverview" class="sr-only">Übersicht</h2>
-        <article class="panel panel-hero">
-            <!-- Nur die drei Groessen mit Zeitreihe sind schaltbar (mehrere gleichzeitig, wie in
-                 der Search Console). Absprungrate und Dauer liefert der Proxy nur als Summe —
-                 eine Kachel dafuer haette keine Linie, die sie ein- oder ausschalten koennte. -->
+    <section id="overview" class="band" aria-labelledby="hOverview">
+        <h2 id="hOverview" class="sr-only">Besucherstatistik</h2>
+        <article class="panel trend">
+            <!-- Für Absprungrate und Dauer liefert der Proxy keine Zeitreihen.
+                 Deshalb lassen sich nur die ersten drei Kennzahlen auswählen. -->
             <div class="metrics" role="group" aria-label="Kennzahlen im Diagramm">
                 <button type="button" class="metric is-active" aria-pressed="true" data-metric="visitors" data-serie="1">
                     <span class="metric-label">Besucher</span>
                     <span class="metric-value" id="kVisitors">—</span>
                     <span class="metric-delta" id="dVisitors"></span>
                 </button>
-                <button type="button" class="metric is-active" aria-pressed="true" data-metric="pageviews" data-serie="2">
+                <button type="button" class="metric" aria-pressed="false" data-metric="pageviews" data-serie="2">
                     <span class="metric-label">Seitenaufrufe</span>
                     <span class="metric-value" id="kPageviews">—</span>
                     <span class="metric-delta" id="dPageviews"></span>
@@ -127,10 +126,6 @@
                     <span class="metric-delta" id="dSessions"></span>
                 </button>
             </div>
-            <div class="chart" id="mainChart" aria-label="Verlauf der gewählten Kennzahl">
-                <div class="skeleton skeleton-chart"></div>
-            </div>
-            <p class="chart-foot" id="chartFoot"></p>
             <div class="session-summary">
                 <div class="session-stat">
                     <span class="metric-label">Absprungrate</span>
@@ -143,27 +138,107 @@
                     <span class="metric-delta" id="dDuration"></span>
                 </div>
             </div>
+            <div class="plot">
+                <div class="chart" id="mainChart" aria-label="Verlauf der gewählten Kennzahl">
+                    <div class="skeleton skeleton-chart"></div>
+                </div>
+                <p class="chart-foot" id="chartFoot"></p>
+            </div>
+        </article>
+    </section>
+
+    <details class="recent" id="liveReport">
+        <summary>
+            <span class="live-state is-stale" id="liveFeedStatus"><span class="status-dot"></span><span class="lf-status-text">Verbinde…</span></span>
+            <span id="hLive">Letzte Aufrufe</span>
+            <span id="livePreview" class="live-preview"></span>
+            <svg class="ui-icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p class="panel-sub">Aufrufe und Ladezeiten werden alle 20 Sekunden aktualisiert.</p>
+        <ul class="feed" id="liveFeed" aria-labelledby="hLive">
+            <li class="empty">Warte auf Aktivität…</li>
+        </ul>
+    </details>
+
+    <section id="content" class="band band-2" aria-label="Seiten und Quellen">
+        <article class="panel" id="pageReport">
+            <div class="panel-head">
+                <h2>Seiten</h2>
+                <div class="seg" role="group" aria-label="Seitenansicht" data-group="pages">
+                    <button type="button" class="is-active" aria-pressed="true" data-tab="top"><span>Meistbesucht</span></button>
+                    <button type="button" aria-pressed="false" data-tab="entry"><span>Einstieg</span></button>
+                    <button type="button" aria-pressed="false" data-tab="exit"><span>Ausstieg</span></button>
+                </div>
+            </div>
+            <div class="list-head"><span id="pagesColLabel">Pfad</span><span id="pagesColValue">Besucher</span></div>
+            <div class="list" id="pagesList"><div class="skeleton skeleton-list"></div></div>
         </article>
 
-        <aside class="panel panel-live" aria-labelledby="hLive">
+        <article class="panel" id="sourceReport">
             <div class="panel-head">
-                <h2 id="hLive">Letzte Aufrufe</h2>
-                <span class="live-state is-stale" id="liveFeedStatus"><span class="status-dot"></span><span class="lf-status-text">Verbinde…</span></span>
+                <h2>Quellen</h2>
+                <div class="seg" role="group" aria-label="Quellenansicht" data-group="sources">
+                    <button type="button" class="is-active" aria-pressed="true" data-tab="referrers"><span>Verweise</span></button>
+                    <button type="button" aria-pressed="false" data-tab="channels"><span>Kanäle</span></button>
+                    <button type="button" aria-pressed="false" data-tab="utm"><span>Kampagnen</span></button>
+                </div>
             </div>
-            <p class="panel-sub">Ladezeiten und Aufrufe alle 20 Sekunden aktualisiert.</p>
-            <ul class="feed" id="liveFeed" aria-live="polite" tabindex="0" aria-labelledby="hLive">
-                <li class="empty">Warte auf Aktivität…</li>
-            </ul>
-        </aside>
+            <div class="list-head"><span id="sourcesColLabel">Quelle</span><span id="sourcesColValue">Besucher</span></div>
+            <div class="list" id="sourcesList"><div class="skeleton skeleton-list"></div></div>
+        </article>
+    </section>
+
+    <!-- ═══ HERKUNFT ═══ -->
+    <section id="geo" class="band" aria-label="Herkunft">
+        <article class="panel panel-geo">
+            <div class="panel-head">
+                <h2>Herkunft</h2>
+                <!-- EIN Regler fuer Karte UND Liste: "Bundeslaender" schaltet die
+                     Deutschlandkarte, die beiden anderen die Weltkarte. -->
+                <div class="seg" role="group" aria-label="Herkunftsansicht" data-group="geo">
+                    <button type="button" class="is-active" aria-pressed="true" data-tab="countries"><span>Länder</span></button>
+                    <button type="button" aria-pressed="false" data-tab="regions"><span>Bundesländer</span></button>
+                    <button type="button" aria-pressed="false" data-tab="cities"><span>Städte</span></button>
+                </div>
+            </div>
+            <div class="geo-body">
+                <div class="map-stage" id="mapStage">
+                    <div class="map-view is-active" id="mapWorld"></div>
+                    <div class="map-view" id="mapDE"></div>
+                    <div class="map-tip" id="mapTooltip" role="tooltip"></div>
+                    <div class="map-legend" id="mapLegend"></div>
+                </div>
+                <div class="geo-side">
+                    <div class="list-head"><span id="geoColLabel">Land</span><span>Besucher</span></div>
+                    <div class="list" id="geoList"><div class="skeleton skeleton-list"></div></div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section id="devices" class="band" aria-label="Geräte">
+        <article class="panel">
+            <div class="panel-head">
+                <h2>Geräte</h2>
+                <div class="seg" role="group" aria-label="Geräteansicht" data-group="tech">
+                    <button type="button" class="is-active" aria-pressed="true" data-tab="devices"><span>Typ</span></button>
+                    <button type="button" aria-pressed="false" data-tab="browsers"><span>Browser</span></button>
+                    <button type="button" aria-pressed="false" data-tab="os"><span>System</span></button>
+                    <button type="button" aria-pressed="false" data-tab="screens"><span>Auflösung</span></button>
+                    <button type="button" aria-pressed="false" data-tab="langs"><span>Sprache</span></button>
+                </div>
+            </div>
+            <div class="list-head"><span id="techColLabel">Gerät</span><span>Besucher</span></div>
+            <div class="list" id="techList"><div class="skeleton skeleton-list"></div></div>
+        </article>
     </section>
 
     <!-- ═══ GOOGLE-SUCHE ═══ -->
-    <!-- Search Console ueber den Analytics-Proxy (/gsc). Kacheln sind Schalter wie in der
-         Search Console; jede Linie hat ihren eigenen Massstab, Achsenzahlen nur bei EINER Linie
-         (zeichneVerlauf). Die Listen folgen Klicks bzw. Impressionen. -->
+    <!-- Die Linien der Search Console haben eigene Maßstäbe. Nur bei einer einzelnen
+         Linie sind die Zahlen an der Achse eindeutig (zeichneVerlauf). -->
     <section id="suche" class="band" aria-labelledby="hSuche">
-        <article class="panel panel-hero">
-            <div class="panel-head panel-head-hero">
+        <article class="panel trend">
+            <div class="panel-head trend-head">
                 <h2 id="hSuche">Google-Suche</h2>
                 <span class="panel-meta" id="gscMeta">Search Console</span>
             </div>
@@ -189,10 +264,12 @@
                     <span class="metric-delta" id="gscDPos"></span>
                 </button>
             </div>
-            <div class="chart" id="gscChart" aria-label="Verlauf der Google-Suche">
-                <div class="skeleton skeleton-chart"></div>
+            <div class="plot">
+                <div class="chart" id="gscChart" aria-label="Verlauf der Google-Suche">
+                    <div class="skeleton skeleton-chart"></div>
+                </div>
+                <p class="chart-foot" id="gscFoot"></p>
             </div>
-            <p class="chart-foot" id="gscFoot"></p>
         </article>
     </section>
     <section id="sucheListen" class="band band-2" aria-label="Suchanfragen und Seiten in der Google-Suche">
@@ -205,89 +282,6 @@
             <div class="panel-head"><h2>Seiten in der Suche</h2></div>
             <div class="list-head"><span id="gscSeitenLabel">Pfad</span><span class="gsc-wert-label">Klicks</span></div>
             <div class="list" id="gscSeiten"><div class="skeleton skeleton-list"></div></div>
-        </article>
-    </section>
-
-    <!-- ═══ SEITEN & QUELLEN ═══ -->
-    <section id="content" class="band band-2" aria-label="Seiten und Quellen">
-        <article class="panel">
-            <div class="panel-head">
-                <h2>Seiten</h2>
-                <div class="seg" role="tablist" aria-label="Seitenansicht" data-group="pages">
-                    <button type="button" role="tab" class="is-active" aria-selected="true" data-tab="top"><span>Meistbesucht</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="entry"><span>Einstieg</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="exit"><span>Ausstieg</span></button>
-                </div>
-            </div>
-            <div class="list-head"><span id="pagesColLabel">Pfad</span><span id="pagesColValue">Besucher</span></div>
-            <div class="list" id="pagesList"><div class="skeleton skeleton-list"></div></div>
-        </article>
-
-        <article class="panel">
-            <div class="panel-head">
-                <h2>Quellen</h2>
-                <div class="seg" role="tablist" aria-label="Quellenansicht" data-group="sources">
-                    <button type="button" role="tab" class="is-active" aria-selected="true" data-tab="referrers"><span>Verweise</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="channels"><span>Kanäle</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="utm"><span>Kampagnen</span></button>
-                </div>
-            </div>
-            <div class="list-head"><span id="sourcesColLabel">Quelle</span><span id="sourcesColValue">Besucher</span></div>
-            <div class="list" id="sourcesList"><div class="skeleton skeleton-list"></div></div>
-        </article>
-    </section>
-
-    <!-- ═══ HERKUNFT ═══ -->
-    <section id="geo" class="band" aria-label="Herkunft">
-        <article class="panel panel-geo">
-            <div class="panel-head">
-                <h2>Herkunft</h2>
-                <!-- EIN Regler fuer Karte UND Liste: "Bundeslaender" schaltet die
-                     Deutschlandkarte, die beiden anderen die Weltkarte. -->
-                <div class="seg" role="tablist" aria-label="Herkunftsansicht" data-group="geo">
-                    <button type="button" role="tab" class="is-active" aria-selected="true" data-tab="countries"><span>Länder</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="regions"><span>Bundesländer</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="cities"><span>Städte</span></button>
-                </div>
-            </div>
-            <div class="geo-body">
-                <div class="map-stage" id="mapStage">
-                    <div class="map-view is-active" id="mapWorld"></div>
-                    <div class="map-view" id="mapDE"></div>
-                    <div class="map-tip" id="mapTooltip" role="tooltip"></div>
-                    <div class="map-legend" id="mapLegend"></div>
-                </div>
-                <div class="geo-side">
-                    <div class="list-head"><span id="geoColLabel">Land</span><span>Besucher</span></div>
-                    <div class="list" id="geoList"><div class="skeleton skeleton-list"></div></div>
-                </div>
-            </div>
-        </article>
-    </section>
-
-    <!-- ═══ TECHNIK ═══ -->
-    <section id="tech" class="band band-2" aria-label="Technik">
-        <article class="panel">
-            <div class="panel-head">
-                <h2>Geräte</h2>
-                <div class="seg" role="tablist" aria-label="Geräteansicht" data-group="tech">
-                    <button type="button" role="tab" class="is-active" aria-selected="true" data-tab="devices"><span>Typ</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="browsers"><span>Browser</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="os"><span>System</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="screens"><span>Auflösung</span></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="langs"><span>Sprache</span></button>
-                </div>
-            </div>
-            <div class="list-head"><span id="techColLabel">Gerät</span><span>Besucher</span></div>
-            <div class="list" id="techList"><div class="skeleton skeleton-list"></div></div>
-        </article>
-
-        <article class="panel">
-            <div class="panel-head">
-                <h2>Ladezeit</h2>
-            </div>
-            <p class="panel-sub">Largest Contentful Paint je Sitzung: wie lange es dauert, bis der größte Inhalt der Seite steht. Grenzen nach Google.</p>
-            <div class="vitals" id="vitals"><div class="skeleton skeleton-list"></div></div>
         </article>
     </section>
 
@@ -320,7 +314,7 @@
                     <h3>Engagement</h3>
                     <p class="engage-value"><span id="kpiEngagement">—</span></p>
                     <p class="engage-sub" id="kpiEngagementSub"></p>
-                    <p class="engage-how">Hälfte aus „bleibt länger als eine Seite", Hälfte aus Seiten je Sitzung (5 zählen voll). Gemessen wird Verhalten, keine Zufriedenheit.</p>
+                    <p class="engage-how">Der Anteil der Sitzungen mit mehreren Seiten und die Seitenzahl pro Sitzung zählen je zur Hälfte. Ab fünf Seiten gibt es dafür die volle Punktzahl. Der Wert misst keine Zufriedenheit.</p>
                 </div>
             </div>
         </article>
@@ -331,18 +325,28 @@
         <article class="panel">
             <div class="panel-head">
                 <h2>Funktionen in der App</h2>
-                <div class="seg" role="tablist" aria-label="Funktionsansicht" data-group="events">
-                    <button type="button" role="tab" aria-selected="false" data-tab="views"><span>Ansichten</span> <small class="seg-count" data-count="views"></small></button>
-                    <button type="button" role="tab" class="is-active" aria-selected="true" data-tab="actions"><span>Aktionen</span> <small class="seg-count" data-count="actions"></small></button>
-                    <button type="button" role="tab" aria-selected="false" data-tab="problems"><span>Probleme</span> <small class="seg-count seg-count--warn" data-count="problems"></small></button>
+                <div class="seg" role="group" aria-label="Funktionsansicht" data-group="events">
+                    <button type="button" aria-pressed="false" data-tab="views"><span>Ansichten</span> <small class="seg-count" data-count="views"></small></button>
+                    <button type="button" class="is-active" aria-pressed="true" data-tab="actions"><span>Aktionen</span> <small class="seg-count" data-count="actions"></small></button>
+                    <button type="button" aria-pressed="false" data-tab="problems"><span>Probleme</span> <small class="seg-count seg-count--warn" data-count="problems"></small></button>
                 </div>
             </div>
-            <p class="panel-sub"><span>Was geöffnet, was getan und wo es gehakt hat. Gezählt wird nur, dass etwas passiert ist, nie was darin steht.</span> <span class="panel-meta" id="eventsMeta"></span></p>
+            <p class="panel-sub"><span>Wir zählen, wie oft jemand eine Funktion nutzt oder ein Fehler auftritt. Inhalte bleiben privat.</span> <span class="panel-meta" id="eventsMeta"></span></p>
             <div class="list-head"><span>Ereignis</span><span>Anzahl</span></div>
             <div class="list list-cols" id="eventsList"><div class="skeleton skeleton-list"></div></div>
             <!-- Nur im Reiter Probleme: behobene Fehler, vorher/nachher. Inhalt rendert insights.js
                  aus Assets/js/insights/behoben.js; hier steht bewusst kein Text (EN kommt aus T()). -->
             <div class="fixes" id="fixesBox" hidden></div>
+        </article>
+    </section>
+
+    <section id="tech" class="band" aria-label="Technik">
+        <article class="panel">
+            <div class="panel-head">
+                <h2>Ladezeit</h2>
+            </div>
+            <p class="panel-sub">Der Largest Contentful Paint (LCP) misst, wie lange es dauert, bis der größte Inhalt der Seite sichtbar ist. Die Grenzwerte stammen von Google.</p>
+            <div class="vitals" id="vitals"><div class="skeleton skeleton-list"></div></div>
         </article>
     </section>
 
@@ -353,7 +357,7 @@
                 <h2>Auslieferung über Cloudflare</h2>
                 <span class="panel-meta" id="cfWindow">Letzte 7 Tage</span>
             </div>
-            <p class="panel-sub">Alle Anfragen an den Server, auch von Bots und Scannern. Deshalb deutlich mehr als die Seitenaufrufe oben.</p>
+            <p class="panel-sub">Cloudflare zählt auch Anfragen von Bots und Scannern mit. Eine Seite kann mehrere Anfragen auslösen.</p>
             <div class="stats" id="cfStats">
                 <div class="stat"><span class="stat-label">Anfragen</span><span class="stat-value" id="cfRequests">—</span><span class="stat-sub" id="cfRequestsSub"></span></div>
                 <div class="stat"><span class="stat-label">Datenmenge</span><span class="stat-value" id="cfBytes">—</span><span class="stat-sub" id="cfBytesSub"></span></div>
@@ -365,7 +369,10 @@
     </section>
 
     <div class="source-row">
-        <p class="source-note">Daten von PostHog (EU) und Cloudflare. Bekannte Bots werden aus Browser- und Systemlisten gefiltert.</p>
+        <div class="source-note">
+            <p>Diese Statistik enthält keine Arbeitszeiten. Sie kommt ohne Cookies und persönliche Profile aus.</p>
+            <p>Die Daten stammen von PostHog (EU), Google Search Console und Cloudflare. Die Listen für Browser und Betriebssysteme lassen bekannte Bots aus.</p>
+        </div>
         <!-- Das Bild ist eine Kopie von brand.posthog.com/badges/posthog-badge-dark.svg (11.12.2026),
              NICHT von dort laden: sonst geht die IP jedes Besuchers an einen Fremdserver
              (Regel seit 04.11.2026). Dateiname ohne "posthog", Adblocker matchen den Pfad.
@@ -379,7 +386,7 @@
 <script src="/Assets/js/insights/geo-maps.js?v=da867fe46b"></script>
 <script src="/Assets/js/insights/engagement.js?v=3fda343fe4"></script>
 <script src="/Assets/js/insights/behoben.js?v=e45e9abcd9"></script>
-<script src="/Assets/js/insights/insights.js?v=c64fc5b319"></script>
+<script src="/Assets/js/insights/insights.js?v=434e70bd8f"></script>
 
 <script>
 /* Adblock-Guard — MUSS inline bleiben (externe Datei waere selbst blockierbar).

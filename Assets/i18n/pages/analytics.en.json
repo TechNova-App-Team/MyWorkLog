@@ -1,18 +1,27 @@
 {
   "app": {
-    "zum_inhalt_springen": "Skip to content",
+    "zum_inhalt_springen": "Skip to content"
+  },
+  "main": {
     "myworklog": "MyWorkLog",
-    "analytics": "Analytics",
-    "uebersicht": "Overview",
+    "besucherstatistik": "Visitor statistics",
+    "besucherstatistik_2": "Visitor statistics",
+    "letzte_aufrufe": "Recent page views",
+    "seiten_und_quellen": "Pages and sources",
+    "herkunft": "Locations",
+    "geraete": "Devices",
     "googlesuche": "Google Search",
-    "seiten_quellen": "Pages & sources",
-    "herkunft": "Origin",
-    "technik": "Technology",
-    "nutzung": "Usage",
-    "funktionen": "Features",
-    "infrastruktur": "Infrastructure",
-    "zurueck_zur_app": "Back to app",
-    "bereiche": "Sections"
+    "nutzungszeiten": "Usage times",
+    "funktionen_in_der_app": "Features in the app",
+    "ladezeit": "Load time",
+    "cloudflare": "Cloudflare",
+    "diese_statistik_enthaelt_keine_arbeitsze": "These statistics exclude working hours. We use no cookies or personal profiles.",
+    "die_daten_stammen_von_posthog": "Data comes from PostHog (EU), Google Search Console and Cloudflare. The browser and operating system lists exclude known bots.",
+    "zum_abschnitt": "Jump to section",
+    "zurueck_zur_app": "Back to the app",
+    "zum_abschnitt_2": "Jump to section",
+    "abschnitte": "Sections",
+    "built_with_posthog": "Built with PostHog"
   },
   "liveLabel": {
     "verbinde": "Connecting…"
@@ -25,50 +34,97 @@
     "1_jahr": "1 year",
     "zeitraum": "Period"
   },
-  "main": {
-    "besucherstatistik": "Visitor statistics",
-    "myworklogde": "myworklog.de",
-    "ohne_cookies_und_personenprofile_die": "No cookies or personal profiles. Statistics are hosted in the EU and never include working hours.",
-    "daten_von_posthog_eu_und": "Data from PostHog (EU) and Cloudflare. Known bots are filtered from the browser and system lists.",
-    "built_with_posthog": "Built with PostHog"
-  },
-  "lastUpdated": {
-    "noch_nicht_geladen": "Not loaded yet"
-  },
   "noticeTitle": {
     "statistikserver_nicht_erreichbar": "Statistics server not reachable"
   },
   "noticeText": {
-    "die_verbindung_konnte_nicht_hergestellt": "The connection could not be established. Check your internet connection and reload."
+    "pruefe_deine_internetverbindung_und_lade": "Check your connection and refresh the statistics."
+  },
+  "retryBtn": {
+    "erneut_versuchen": "Try again"
   },
   "scriptBlockedNotice": {
-    "statistikskript_vom_adblocker_blockiert": "Statistics script blocked by an ad blocker",
-    "ein_browseradblocker_ublock_origin_adgua": "A browser ad blocker (uBlock Origin, AdGuard, Brave Shields) is filtering out this page's script. That is why all values stay empty.",
-    "blocker_fuer_myworklogde_deaktivieren_od": "Disable the blocker for myworklog.de or open the page in a private window."
+    "die_statistik_konnte_nicht_starten": "The statistics couldn’t load",
+    "ein_werbeblocker_koennte_das_skript": "An ad blocker may be blocking the statistics script.",
+    "lade_die_seite_neu_oder": "Reload the page or open it in a private window."
   },
   "labelBlocked": {
     "blockiert": "Blocked"
   },
   "hOverview": {
-    "uebersicht": "Overview"
+    "besucherstatistik": "Visitor statistics"
   },
   "overview": {
     "besucher": "Visitors",
     "seitenaufrufe": "Page views",
     "sitzungen": "Sessions",
     "absprungrate": "Bounce rate",
-    "sitzungsdauer": "Avg. session",
-    "ladezeiten_und_aufrufe_alle_20": "Load times and page views refresh every 20 seconds.",
+    "sitzungsdauer": "Avg. session length",
     "kennzahlen_im_diagramm": "Metrics in the chart"
-  },
-  "hLive": {
-    "letzte_aufrufe": "Recent page views"
   },
   "liveFeedStatus": {
     "verbinde": "Connecting…"
   },
+  "hLive": {
+    "letzte_aufrufe": "Recent page views"
+  },
+  "liveReport": {
+    "aufrufe_und_ladezeiten_werden_alle": "Page views and load times refresh every 20 seconds."
+  },
   "liveFeed": {
     "warte_auf_aktivitaet": "Waiting for activity…"
+  },
+  "pageReport": {
+    "seiten": "Pages",
+    "meistbesucht": "Top",
+    "einstieg": "Entry",
+    "ausstieg": "Exit",
+    "seitenansicht": "Page view"
+  },
+  "pagesColLabel": {
+    "pfad": "Path"
+  },
+  "pagesColValue": {
+    "besucher": "Visitors"
+  },
+  "sourceReport": {
+    "quellen": "Sources",
+    "verweise": "Referrers",
+    "kanaele": "Channels",
+    "kampagnen": "Campaigns",
+    "quellenansicht": "Source view"
+  },
+  "sourcesColLabel": {
+    "quelle": "Source"
+  },
+  "sourcesColValue": {
+    "besucher": "Visitors"
+  },
+  "geo": {
+    "herkunft": "Locations",
+    "laender": "Countries",
+    "bundeslaender": "German states",
+    "staedte": "Cities",
+    "besucher": "Visitors",
+    "herkunft_2": "Locations",
+    "herkunftsansicht": "Origin view"
+  },
+  "geoColLabel": {
+    "land": "Country"
+  },
+  "devices": {
+    "geraete": "Devices",
+    "typ": "Type",
+    "browser": "Browser",
+    "system": "System",
+    "aufloesung": "Resolution",
+    "sprache": "Language",
+    "besucher": "Visitors",
+    "geraete_2": "Devices",
+    "geraeteansicht": "Device view"
+  },
+  "techColLabel": {
+    "geraet": "Device"
   },
   "hSuche": {
     "googlesuche": "Google Search"
@@ -96,59 +152,6 @@
   "gscSeitenLabel": {
     "pfad": "Path"
   },
-  "content": {
-    "seiten": "Pages",
-    "meistbesucht": "Top",
-    "einstieg": "Entry",
-    "ausstieg": "Exit",
-    "quellen": "Sources",
-    "verweise": "Referrers",
-    "kanaele": "Channels",
-    "kampagnen": "Campaigns",
-    "seiten_und_quellen": "Pages and sources",
-    "seitenansicht": "Page view",
-    "quellenansicht": "Source view"
-  },
-  "pagesColLabel": {
-    "pfad": "Path"
-  },
-  "pagesColValue": {
-    "besucher": "Visitors"
-  },
-  "sourcesColLabel": {
-    "quelle": "Source"
-  },
-  "sourcesColValue": {
-    "besucher": "Visitors"
-  },
-  "geo": {
-    "herkunft": "Origin",
-    "laender": "Countries",
-    "bundeslaender": "German states",
-    "staedte": "Cities",
-    "besucher": "Visitors",
-    "herkunft_2": "Origin",
-    "herkunftsansicht": "Origin view"
-  },
-  "geoColLabel": {
-    "land": "Country"
-  },
-  "tech": {
-    "geraete": "Devices",
-    "typ": "Type",
-    "browser": "Browser",
-    "system": "System",
-    "aufloesung": "Resolution",
-    "sprache": "Language",
-    "besucher": "Visitors",
-    "ladezeit": "Load time",
-    "largest_contentful_paint_je_sitzung": "Largest Contentful Paint per session: how long it takes until the largest content on the page is in place. Thresholds as defined by Google.",
-    "technik": "Technology",
-    "geraeteansicht": "Device view"
-  },
-  "techColLabel": {
-    "geraet": "Device"
-  },
   "usage": {
     "nutzungszeiten": "Usage times",
     "seitenaufrufe_je_wochentag_und_stunde": "Page views per weekday and hour, in your local time.",
@@ -156,7 +159,7 @@
     "verweildauer": "Time on site",
     "seiten_pro_sitzung": "Pages per session",
     "engagement": "Engagement",
-    "haelfte_aus_bleibt_laenger_als": "Half from \"stays for more than one page\", half from pages per session (5 count in full). It measures behaviour, not satisfaction.",
+    "der_anteil_der_sitzungen_mit": "The share of sessions with multiple pages and the number of pages per session each count for half. Five pages or more earn full points for page count. The score doesn’t measure satisfaction.",
     "nutzung": "Usage"
   },
   "product": {
@@ -164,15 +167,20 @@
     "ansichten": "Views",
     "aktionen": "Actions",
     "probleme": "Problems",
-    "was_geoeffnet_was_getan_und": "What was opened, what was done and where things went wrong. Only the fact that something happened is counted, never what it contained.",
+    "wir_zaehlen_wie_oft_jemand": "We count how often people use a feature or encounter an error. Content stays private.",
     "ereignis": "Event",
     "anzahl": "Count",
     "funktionen": "Features",
     "funktionsansicht": "Feature view"
   },
+  "tech": {
+    "ladezeit": "Load time",
+    "der_largest_contentful_paint_lcp": "Largest Contentful Paint (LCP) measures how long it takes for the largest piece of content on a page to appear. The thresholds come from Google.",
+    "technik": "Technology"
+  },
   "infra": {
     "auslieferung_ueber_cloudflare": "Delivery via Cloudflare",
-    "alle_anfragen_an_den_server": "All requests to the server, including bots and scanners. That is why there are far more than the page views above.",
+    "cloudflare_zaehlt_auch_anfragen_von": "Cloudflare also counts requests from bots and scanners. One page can trigger several requests.",
     "infrastruktur": "Infrastructure"
   },
   "cfWindow": {
@@ -191,9 +199,12 @@
   "mainChart": {
     "verlauf_der_gewaehlten_kennzahl": "Trend of the selected metric"
   },
+  "content": {
+    "seiten_und_quellen": "Pages and sources"
+  },
   "gscChart": {
     "verlauf_der_googlesuche": "Google Search over time"
   },
   "__title": "MyWorkLog | Analytics",
-  "__metaDescription": "Public visitor statistics for myworklog.de: visitors, page views, origin, devices and load times. Collected without cookies and without person profiles, hosted in the EU."
+  "__metaDescription": "Public visitor statistics for myworklog.de, including page views, traffic sources, devices and load times. Hosted in the EU without cookies or personal profiles."
 }
