@@ -15,7 +15,7 @@
         'ueberstunden': {
             title: '"You\'re working overtime today!"',
             desc: 'Your boss demands that you stay longer than your training contract states.',
-            verdictShort: 'Only within narrow limits — and never for free!',
+            verdictShort: 'Only within narrow limits, and never for free!',
             verdictDetail: 'For trainees who are **minors** the limit is strict: at most 8 hours a day and 40 hours a week (§ 8 JArbSchG). Overtime beyond that is practically ruled out. For trainees **of legal age** the Working Hours Act applies: 8 hours a day, up to 10 hours only if it averages out to 8 hours over six calendar months or 24 weeks (§ 3 ArbZG). Whether you have to stay longer at all depends on your training contract and any collective agreement. In every case, each minute beyond the agreed training time must be **specially paid or compensated with time off** (§ 17 (7) BBiG).',
             laws: [
                 { title: '§ 8 JArbSchG – Duration of working hours', text: 'Young people may not be employed for more than 8 hours per day and no more than 40 hours per week.' },
@@ -26,7 +26,7 @@
                 'Record every overtime hour in writing with date, time and reason.',
                 'Politely point out the legal rule to your trainer.',
                 'If overtime is demanded regularly: contact the IHK/HWK (chamber) or your union.',
-                'Overtime must be either paid or compensated with time off — never "for free".'
+                'Overtime must be either paid or compensated with time off, never "for free".'
             ],
             email: {
                 subject: 'Query regarding working hours / overtime',
@@ -47,8 +47,8 @@ Kind regards
         'wochenende': {
             title: '"You\'re coming in Saturday too!"',
             desc: 'You are supposed to work on the weekend even though it is not in your contract.',
-            verdictShort: 'It depends — the industry is decisive!',
-            verdictDetail: 'For minors: Saturdays and Sundays are generally off (§§ 16–17 JArbSchG). Exceptions apply only in certain industries (hospitality, hospitals, agriculture, etc.). For adults, the Working Hours Act applies — Sunday and public-holiday work is generally prohibited (§ 9 ArbZG), with industry-specific exceptions.',
+            verdictShort: 'It depends: the industry is decisive!',
+            verdictDetail: 'For minors: Saturdays and Sundays are generally off (§§ 16–17 JArbSchG). Exceptions apply only in certain industries (hospitality, hospitals, agriculture, etc.). For adults, the Working Hours Act applies. Sunday and public-holiday work is generally prohibited (§ 9 ArbZG), with industry-specific exceptions.',
             laws: [
                 { title: '§ 16 JArbSchG – Saturday rest', text: 'Young people may not be employed on Saturdays. Employing young people on Saturdays is only permitted in certain industries (e.g. hospitals, restaurants, retail outlets, bakeries, etc.).' },
                 { title: '§ 17 JArbSchG – Sunday rest', text: 'Young people may not be employed on Sundays. Employment on Sundays is permitted only in a narrower range of areas than on Saturdays, e.g. hospitals, agriculture, restaurants and the showground trade, sport and the emergency medical service, but not in retail outlets, bakeries or hairdressers.' },
@@ -87,7 +87,7 @@ Kind regards
             ],
             tips: [
                 'You are allowed to leave your workplace during the break.',
-                'Breaks do not count as working time — they are unpaid, but you are also not obliged to do anything.',
+                'Breaks do not count as working time. They are unpaid, but you are also not obliged to do anything.',
                 'Document it if breaks are regularly cancelled.',
                 'Speak to the trainer first, then, if needed, the works council.'
             ],
@@ -107,15 +107,15 @@ Kind regards
         },
         'nachtarbeit': {
             title: '"You\'re taking the late shift!"',
-            desc: 'You are supposed to work in the evening or at night — is that even allowed for a trainee?',
+            desc: 'You are supposed to work in the evening or at night. Is that even allowed for a trainee?',
             verdictShort: 'No! Night work is prohibited for minors!',
-            verdictDetail: 'Trainees who are minors may only be employed between 6:00 and 20:00 (§ 14 JArbSchG). Exceptions apply to a few industries (for young people over 16: bakeries from 5:00, from age 17 from 4:00, restaurants until 22:00, shift operations until 23:00). Trainees of legal age are subject to the ArbZG — night work is possible here, but with special protective rules.',
+            verdictDetail: 'Trainees who are minors may only be employed between 6:00 and 20:00 (§ 14 JArbSchG). Exceptions apply to a few industries (for young people over 16: bakeries from 5:00, from age 17 from 4:00, restaurants until 22:00, shift operations until 23:00). Trainees of legal age are subject to the ArbZG: night work is possible here, but with special protective rules.',
             laws: [
                 { title: '§ 14 JArbSchG – Night rest', text: 'Young people may only be employed between 6:00 and 20:00. By way of exception, young people over 16 may be employed in the hospitality trade until 22:00, in multi-shift operations until 23:00, and in agriculture from 5:00 or until 21:00.' },
                 { title: '§ 6 ArbZG – Night and shift work', text: 'The daily working time of night workers may not exceed 8 hours. Night workers are entitled to regular occupational-health check-ups.' }
             ],
             tips: [
-                'Check whether you are a minor or of legal age — the rules differ greatly.',
+                'Check whether you are a minor or of legal age: the rules differ greatly.',
                 'Bakery trainees aged 16+ may work from 5:00, hospitality trainees aged 16+ until 22:00.',
                 'For regular night shifts: you are entitled to an occupational-health check-up.',
                 'Night work must be regulated in the training contract or collective agreement.'
@@ -139,7 +139,7 @@ Kind regards
         'putzen': {
             title: '"Go sweep the hall!"',
             desc: 'You are told to clean, tidy up or do tasks that have nothing to do with your training.',
-            verdictShort: 'Only in moderation — not as a permanent task!',
+            verdictShort: 'Only in moderation, not as a permanent task!',
             verdictDetail: 'Trainees may only be assigned tasks that serve the purpose of the training (§ 14 BBiG). Occasionally tidying up your own workstation is fine. Regularly cleaning the entire company, which has nothing to do with the training, is an impermissible non-training activity. The trainer is obliged to carry out the training according to the training framework plan.',
             laws: [
                 { title: '§ 14 (1) no. 1 BBiG – Duties of the training company', text: 'Training companies must ensure that trainees are taught the vocational competence required to achieve the training goal. They must carry out the vocational training in the form required by its purpose, in a planned way, structured in time and by subject matter, so that the training goal can be achieved within the intended training period.' },
@@ -148,7 +148,7 @@ Kind regards
             tips: [
                 'Keeping your own workstation clean: completely normal and allowed.',
                 'Regularly sweeping the hall, cleaning toilets, making coffee: non-training and not okay.',
-                'Compare the tasks with your training framework plan — is cleaning in there?',
+                'Compare the tasks with your training framework plan: is cleaning in there?',
                 'Document repeated non-training activities with date and duration.'
             ],
             email: {
@@ -167,14 +167,14 @@ Kind regards
         },
         'privatbesorgungen': {
             title: '"Go grab me a coffee!"',
-            desc: 'You are told to run private errands for the boss — shopping, fetching coffee, washing the car.',
+            desc: 'You are told to run private errands for the boss: shopping, fetching coffee, washing the car.',
             verdictShort: 'No! Private errands are off-limits!',
-            verdictDetail: 'Private errands for the trainer have absolutely nothing to do with the training and are clearly non-training activities. You are not a personal assistant. The training company is obliged to teach you the knowledge and skills needed to achieve the training goal — and washing the boss\'s car is definitely not one of them.',
+            verdictDetail: 'Private errands for the trainer have absolutely nothing to do with the training and are clearly non-training activities. You are not a personal assistant. The training company is obliged to teach you the knowledge and skills needed to achieve the training goal, and washing the boss\'s car is definitely not one of them.',
             laws: [
                 { title: '§ 14 (3) BBiG – Tasks assigned to trainees', text: 'Trainees may only be assigned tasks that serve the purpose of the training and are appropriate to their physical strength.' }
             ],
             tips: [
-                'Private errands for the boss are always impermissible — no matter how nicely he asks.',
+                'Private errands for the boss are always impermissible, no matter how nicely he asks.',
                 'Even "just quickly" making coffee is not part of your training (unless you are training as a cook/in hospitality).',
                 'Politely decline and refer to the purpose of the training.',
                 'If the pressure becomes too great: report it to the IHK/HWK as a training deficiency.'
@@ -204,7 +204,7 @@ Kind regards
             ],
             tips: [
                 'Compare your current tasks with the training framework plan for your occupation.',
-                'Keep your report booklet conscientiously — monotonous entries are noticed by the IHK.',
+                'Keep your report booklet conscientiously: monotonous entries are noticed by the IHK.',
                 'Ask for a meeting with the trainer and show the framework plan.',
                 'If nothing changes: contact the responsible IHK/HWK. They can inspect the company.'
             ],
@@ -236,9 +236,9 @@ Kind regards
             ],
             tips: [
                 'Always get the holiday approval in writing.',
-                'Once approved, holiday is virtually a contract — the boss can only withdraw it unilaterally in absolute emergencies.',
+                'Once approved, holiday is virtually a contract: the boss can only withdraw it unilaterally in absolute emergencies.',
                 'If cancellation causes you costs (travel etc.), the employer must reimburse them.',
-                'Vocational-school holidays should be usable for leave — raise it in good time.'
+                'Vocational-school holidays should be usable for leave, so raise it in good time.'
             ],
             email: {
                 subject: 'Withdrawal of approved holiday',
@@ -257,7 +257,7 @@ Kind regards
         'urlaub-bestimmen': {
             title: '"You take holiday when I say!"',
             desc: 'The boss determines the entire holiday timing alone and ignores your wishes.',
-            verdictShort: 'Partly — your wishes count!',
+            verdictShort: 'Partly: your wishes count!',
             verdictDetail: 'The employer must take your holiday wishes into account (§ 7 BUrlG) but may refuse for urgent operational reasons. Company holidays (e.g. Christmas) are permissible but may not use up all of your holiday. At least part must be freely plannable.',
             laws: [
                 { title: '§ 7 BUrlG – Timing, transfer', text: 'When scheduling holiday, the employee\'s holiday wishes must be taken into account, unless urgent operational reasons or the holiday wishes of other employees, who deserve priority on social grounds, conflict with them.' }
@@ -286,7 +286,7 @@ Kind regards
             title: '"You use your holiday for the exam!"',
             desc: 'The boss says you have to use holiday for the exam and exam preparation.',
             verdictShort: 'No! Release from work is mandatory!',
-            verdictDetail: 'You do **not** have to take vacation for exams: your company must release you with pay to take part in exams (§ 15 (1) BBiG, § 19 BBiG). This applies to the intermediate and the final exam. In addition, you are off **on the working day immediately before the written final exam** — for all trainees, whatever their age. That extra day exists only before the written final exam, not before every exam.',
+            verdictDetail: 'You do **not** have to take vacation for exams: your company must release you with pay to take part in exams (§ 15 (1) BBiG, § 19 BBiG). This applies to the intermediate and the final exam. In addition, you are off **on the working day immediately before the written final exam**. This applies to all trainees, whatever their age. That extra day exists only before the written final exam, not before every exam.',
             laws: [
                 { title: '§ 15 (1) BBiG – Release from work', text: 'Trainers must release trainees to take part in exams and in training measures outside the training site, and on the working day immediately preceding the written final exam.' },
                 { title: '§ 19 (1) no. 1 BBiG – Pay', text: 'Pay continues for the time of release under § 15.' }
@@ -318,8 +318,8 @@ Kind regards
         'nach-schule-betrieb': {
             title: '"After school you come in to work!"',
             desc: 'You are supposed to work at the company after a full day of vocational school.',
-            verdictShort: 'On one long school day per week: no — whatever your age!',
-            verdictDetail: 'Since the 2020 BBiG reform this applies to **all** trainees: after a vocational school day with **more than five lessons** (of at least 45 minutes each) you may not be put to work in the company — **once a week** (§ 15 (1) BBiG). That day counts with your average daily training time. If you have a second long school day in the same week, the company may employ you afterwards; lesson time including breaks and necessary travel between school and company is then credited. Nobody may employ you before lessons that start before 9 a.m.',
+            verdictShort: 'On one long school day per week: no, whatever your age!',
+            verdictDetail: 'Since the 2020 BBiG reform this applies to **all** trainees: after a vocational school day with **more than five lessons** (of at least 45 minutes each) you may not be put to work in the company, **once a week** (§ 15 (1) BBiG). That day counts with your average daily training time. If you have a second long school day in the same week, the company may employ you afterwards; lesson time including breaks and necessary travel between school and company is then credited. Nobody may employ you before lessons that start before 9 a.m.',
             laws: [
                 { title: '§ 15 (1) BBiG – Release', text: 'Trainees may not be employed before vocational school lessons beginning before 9 a.m., nor on one school day per week with more than five lessons of at least 45 minutes each.' },
                 { title: '§ 15 (2) BBiG – Crediting', text: 'Vocational school time including breaks and necessary travel time is credited; the long school day counts with the average daily training time.' },
@@ -327,7 +327,7 @@ Kind regards
             ],
             tips: [
                 'One long school day (more than 5 lessons) per week = off afterwards, also for adults.',
-                'Record school times and travel in your training record — that documents the credit.',
+                'Record school times and travel in your training record: that documents the credit.',
                 'With block teaching (at least 25 hours on 5 days) you are released for the whole week; additional in-company training events of up to 2 hours a week are, however, permitted.',
                 'Nobody may call you into work before lessons that start before 9 a.m.'
             ],
@@ -354,7 +354,7 @@ Kind regards
                 { title: '§ 15 (2) BBiG – Crediting', text: 'The following are credited towards the training time: vocational-school lesson time including breaks and the necessary travel time between school and training site; school days with more than five lessons with the average daily training time and school weeks with block teaching with the average weekly training time.' }
             ],
             tips: [
-                'This rule has applied to ALL trainees since 2020 – minors and adults.',
+                'This rule has applied to ALL trainees since 2020: minors and adults.',
                 'Breaks and the way between school and company are credited too.',
                 'If your company handles it differently, inform the IHK/HWK.',
                 'Enter your school times correctly in your training record.'
@@ -377,16 +377,16 @@ Kind regards
         // ──────── PAY ────────
         'verguetung-niedrig': {
             title: '"More money? Be glad you\'re learning!"',
-            desc: 'Your training allowance is suspiciously low — is there a limit?',
+            desc: 'Your training allowance is suspiciously low. Is there a limit?',
             verdictShort: 'There is a minimum training allowance!',
-            verdictDetail: 'Since 2020 there has been a **statutory minimum training allowance** (§ 17 (2) BBiG). It depends on the year your training **started**: for a 2026 start it is at least **€724** in the 1st year, €854 in the 2nd, €977 in the 3rd and €1,014 in the 4th year. For a 2025 start: €682 / 805 / 921 / 955. For a 2027 start: €764 / 902 / 1,031 / 1,070. Exception: if your company is bound by a collective agreement, its pay applies — even if it is lower (§ 17 (3) BBiG). Without such a binding, pay is as a rule no longer appropriate if it is more than 20% below the sector agreement (§ 17 (4) BBiG). It is due no later than the last working day of the month (§ 18 (2) BBiG).',
+            verdictDetail: 'Since 2020 there has been a **statutory minimum training allowance** (§ 17 (2) BBiG). It depends on the year your training **started**: for a 2026 start it is at least **€724** in the 1st year, €854 in the 2nd, €977 in the 3rd and €1,014 in the 4th year. For a 2025 start: €682 / 805 / 921 / 955. For a 2027 start: €764 / 902 / 1,031 / 1,070. Exception: if your company is bound by a collective agreement, its pay applies, even if it is lower (§ 17 (3) BBiG). Without such a binding, pay is as a rule no longer appropriate if it is more than 20% below the sector agreement (§ 17 (4) BBiG). It is due no later than the last working day of the month (§ 18 (2) BBiG).',
             laws: [
                 { title: '§ 17 BBiG – Right to remuneration', text: 'Training companies must grant trainees appropriate remuneration. It increases as the vocational training progresses, at least annually. It is not appropriate if it falls below the statutory monthly minimum remuneration (para. 2).' },
                 { title: '§ 18 (2) BBiG – Due date', text: 'Training companies must pay the allowance for the current calendar month no later than the last working day of the month.' }
             ],
             tips: [
                 'What counts is the year your training started, not the current calendar year.',
-                'Check whether a collective agreement applies to your company — it takes precedence.',
+                'Check whether a collective agreement applies to your company: it takes precedence.',
                 'Without a collective agreement: as a rule at most 20% below the sector rate.',
                 'Payment must reach your account by the last working day of the month.'
             ],
@@ -417,7 +417,7 @@ Kind regards
             tips: [
                 'Tools, specialist books, software, work clothing: all the trainer\'s duty.',
                 'Textbooks for vocational school are often the trainee\'s responsibility (depends on the federal state).',
-                'Keep all receipts if you have paid for something up front — demand reimbursement!',
+                'Keep all receipts if you have paid for something up front, and demand reimbursement!',
                 'Prescribed safety clothing must always be provided by the company.'
             ],
             email: {
@@ -467,7 +467,7 @@ Kind regards
         // ──────── TERMINATION ────────
         'kuendigung-drohung': {
             title: '"One more time and you\'re out!"',
-            desc: 'The boss threatens you with dismissal — what rules apply?',
+            desc: 'The boss threatens you with dismissal. What rules apply?',
             verdictShort: 'Only possible under strict conditions!',
             verdictDetail: 'After the probationary period, your training relationship can only be terminated without notice for good cause (§ 22 BBiG). "Good cause" means a serious breach of duty (e.g. theft, repeated unexcused absence). A warning is usually required beforehand. Ordinary termination by the company is not possible after the probationary period!',
             laws: [
@@ -476,7 +476,7 @@ Kind regards
                 { title: '§ 22 (2) no. 2 BBiG – Termination by the trainee', text: 'Trainees may terminate with 4 weeks\' notice if they wish to give up the training or be trained for a different occupation.' }
             ],
             tips: [
-                'During the probationary period (1–4 months), termination without reason is possible — by both sides.',
+                'During the probationary period (1–4 months), termination without reason is possible, by both sides.',
                 'After the probationary period: a "good cause" AND a prior warning are needed (for breaches of duty).',
                 'Termination must always be in writing (email is not enough); after the probationary period it must also state the reason (§ 22 (3) BBiG).',
                 'If your IHK/HWK has no arbitration committee, you must file a claim with the labour court within 3 weeks of receiving the notice (§ 4 KSchG). If it has one, you must call it first; the claim then follows within 2 weeks of its ruling (§ 111 (2) ArbGG).'
@@ -515,7 +515,7 @@ Kind regards
 
 I have received the warning dated [date] and hereby submit a rebuttal statement, which I ask to be added to my personnel file.
 
-[Describe the facts from your point of view here — factual and specific]
+[Describe the facts from your point of view here: factual and specific]
 
 I reject the accusations raised in the warning [in full / in part]. [Insert reasons]
 
@@ -528,14 +528,14 @@ Kind regards
         'aufhebungsvertrag': {
             title: '"Just sign here…"',
             desc: 'You are presented with a termination agreement to end the training relationship.',
-            verdictShort: 'STOP — never sign on the spot!',
+            verdictShort: 'STOP: never sign on the spot!',
             verdictDetail: 'A termination agreement ends your training relationship by mutual consent. BUT: you are not obliged to sign! Warning: a termination agreement can lead to a blocking period at the employment agency (up to 12 weeks with no unemployment benefit). You lose your protection against dismissal. Always get advice first!',
             laws: [
                 { title: '§ 22 (2) BBiG – Termination after the probationary period', text: 'After the probationary period, the training relationship can only be terminated 1. for good cause without notice, 2. by the trainee with four weeks\' notice if they wish to give up the training or be trained for a different occupation.' },
                 { title: '§ 159 SGB III – Blocking period', text: 'If the employee terminated the employment relationship and thereby intentionally or through gross negligence caused unemployment (e.g. through a termination agreement) without good cause, the entitlement to unemployment benefit is suspended for a blocking period; it is normally twelve weeks (§ 159 (1) and (3) SGB III).' }
             ],
             tips: [
-                'NEVER sign on the spot — take time to consider. There is no statutory right of withdrawal: once you have signed, you are generally bound.',
+                'NEVER sign on the spot. Take time to consider. There is no statutory right of withdrawal: once you have signed, you are generally bound.',
                 'Have the agreement checked by an expert (union, IHK, lawyer).',
                 'A termination agreement can trigger a blocking period for unemployment benefit!',
                 'Ask yourself: do I want this? You do not have to sign if you want to stay.',
@@ -570,9 +570,9 @@ Kind regards
             tips: [
                 'Keep a bullying diary: date, time, what happened, who was present.',
                 'Find allies: a person of trust, the works council, the youth and trainee representation (JAV).',
-                'Contact the IHK/HWK — they have training advisors for exactly such cases.',
+                'Contact the IHK/HWK: they have training advisors for exactly such cases.',
                 'You can also turn directly to a bullying advice centre.',
-                'Your health comes first — in an emergency: see a doctor and describe the situation.'
+                'Your health comes first. In an emergency: see a doctor and describe the situation.'
             ],
             email: {
                 subject: 'Report of incidents at the workplace',
@@ -596,7 +596,7 @@ Kind regards
         'diskriminierung': {
             title: '"Women can\'t do that!"',
             desc: 'You are being discriminated against because of gender, origin, religion or other characteristics.',
-            verdictShort: 'Absolutely prohibited — the AGG protects you!',
+            verdictShort: 'Absolutely prohibited: the AGG protects you!',
             verdictDetail: 'The General Equal Treatment Act (AGG) protects you from discrimination on grounds of race/origin, gender, religion, disability, age or sexual identity. This applies to your entire working life. The employer must actively counteract it. In the event of violations you have a right to complain and possibly claims for damages.',
             laws: [
                 { title: '§ 1 AGG – Aim of the Act', text: 'The aim of the Act is to prevent or eliminate discrimination on grounds of race or ethnic origin, gender, religion or belief, disability, age or sexual identity.' },
@@ -605,7 +605,7 @@ Kind regards
             ],
             tips: [
                 'Document discriminatory statements immediately (witnesses, date, exact wording).',
-                'Use your right to complain under § 13 AGG — every company must have a complaints body.',
+                'Use your right to complain under § 13 AGG: every company must have a complaints body.',
                 'Claims for damages and compensation must be asserted in writing within 2 months (§ 15 (4) AGG); a lawsuit must then follow within 3 months (§ 61b ArbGG)!',
                 'The Federal Anti-Discrimination Agency advises free of charge: antidiskriminierungsstelle.de'
             ],
@@ -657,19 +657,19 @@ Kind regards
 
         // ──────── WORKING HOURS — further scenarios ────────
         'ruhezeit-zwischen-schichten': {
-            title: '"Back at 6 tomorrow morning — you were here until 10pm yesterday."',
+            title: '"Back at 6 tomorrow morning. You were here until 10pm yesterday."',
             desc: 'There are fewer than 11 hours between the end of work and the next start of work.',
             verdictShort: 'No, uninterrupted rest is mandatory!',
-            verdictDetail: 'Between two working days there must be an uninterrupted rest period of at least 12 hours (young people, § 13 JArbSchG) or 11 hours (adults, § 5 ArbZG). This also applies if overtime was worked the previous day. Violations are an administrative offence (§ 22 (1) no. 3 ArbZG, for young people § 58 (1) no. 10 JArbSchG) — the company faces a fine.',
+            verdictDetail: 'Between two working days there must be an uninterrupted rest period of at least 12 hours (young people, § 13 JArbSchG) or 11 hours (adults, § 5 ArbZG). This also applies if overtime was worked the previous day. Violations are an administrative offence (§ 22 (1) no. 3 ArbZG, for young people § 58 (1) no. 10 JArbSchG): the company faces a fine.',
             laws: [
                 { title: '§ 13 JArbSchG – Daily rest period', text: 'After the end of the daily working time, young people may not be employed before an uninterrupted rest period of at least 12 hours has elapsed.' },
                 { title: '§ 5 ArbZG – Rest period', text: 'After the end of the daily working time, employees must have an uninterrupted rest period of at least eleven hours.' }
             ],
             tips: [
                 'Do the maths: end yesterday + 11 (or 12) hours = earliest start today.',
-                'For repeated violations: inform the supervisory authority (trade inspectorate) — they monitor this.',
-                'Note the start and end of each shift — your own records are important evidence in court.',
-                'Adults only: in a few industries (hospitals, restaurants, transport operations, broadcasting, agriculture) the rest period may be shortened by up to one hour to 10 h — only with compensation (§ 5 (2) ArbZG). There is no such option for young people.'
+                'For repeated violations: inform the supervisory authority (trade inspectorate), which monitors this.',
+                'Note the start and end of each shift: your own records are important evidence in court.',
+                'Adults only: in a few industries (hospitals, restaurants, transport operations, broadcasting, agriculture) the rest period may be shortened by up to one hour to 10 h, but only with compensation (§ 5 (2) ArbZG). There is no such option for young people.'
             ],
             email: {
                 subject: 'Compliance with the minimum rest period between shifts',
@@ -687,7 +687,7 @@ Kind regards
             title: '"We\'re taking those two hours off you again."',
             desc: 'Hours worked are removed from the working-time account after the fact, or the time-clock data is "corrected".',
             verdictShort: 'No, that is clearly unlawful!',
-            verdictDetail: 'The employer must introduce a system for recording the working time actually worked — the ECJ made this clear in 2019 (C-55/18), and the German Federal Labour Court derived it in 2022 from § 3 (2) no. 1 ArbSchG (1 ABR 22/21). The Working Hours Act itself expressly requires only the recording of time beyond 8 hours (§ 16 (2) ArbZG). Deleting, doctoring or manipulating the records after the fact is unlawful and may constitute withholding of wages (§ 266a StGB in the case of social-security contributions).',
+            verdictDetail: 'The employer must introduce a system for recording the working time actually worked. The ECJ made this clear in 2019 (C-55/18), and the German Federal Labour Court derived it in 2022 from § 3 (2) no. 1 ArbSchG (1 ABR 22/21). The Working Hours Act itself expressly requires only the recording of time beyond 8 hours (§ 16 (2) ArbZG). Deleting, doctoring or manipulating the records after the fact is unlawful and may constitute withholding of wages (§ 266a StGB in the case of social-security contributions).',
             laws: [
                 { title: '§ 16 ArbZG – Notice, working-time records', text: 'The employer is obliged to record working time exceeding the daily working time of eight hours. The records must be kept for at least two years.' },
                 { title: 'Federal Labour Court 13.09.2022 – 1 ABR 22/21', text: 'Under § 3 (2) no. 1 ArbSchG the employer is obliged to introduce a system with which the working time worked by employees can be recorded.' },
@@ -697,7 +697,7 @@ Kind regards
                 'ALWAYS keep your own time account (photo of the time slip, your own app, a notebook).',
                 'On the next pay statement, request a written overview of all hours worked.',
                 'Secure evidence: geo-tags, email timestamps, colleagues as witnesses.',
-                'Withholding social-security contributions is a criminal offence (§ 266a StGB) — a report is possible.'
+                'Withholding social-security contributions is a criminal offence (§ 266a StGB), so a report is possible.'
             ],
             email: {
                 subject: 'Correction of the working-time account',
@@ -705,7 +705,7 @@ Kind regards
 
 reviewing my working-time account / pay statement, I noticed that on [date] [X hours] were not recorded or were deducted after the fact. According to my own records, I worked from [time] to [time] on that day.
 
-Under the case law of the Federal Labour Court (BAG 13.09.2022 – 1 ABR 22/21) the employer must record working time, and under § 17 (7) BBiG additional hours must be remunerated or compensated.
+Under the case law of the Federal Labour Court (BAG 13.09.2022, 1 ABR 22/21) the employer must record working time, and under § 17 (7) BBiG additional hours must be remunerated or compensated.
 
 I kindly ask you to correct this and provide a written overview of my working-time account.
 
@@ -714,10 +714,10 @@ Kind regards
             }
         },
         'bereitschaftsdienst': {
-            title: '"You just have to be reachable — that doesn\'t count."',
+            title: '"You just have to be reachable. That doesn\'t count."',
             desc: 'On-call duty, standby duty or constant availability is not counted as working time.',
             verdictShort: 'It depends: standby duty = working time, on-call only partly.',
-            verdictDetail: 'Standby duty (present at the workplace, ready to work immediately): counts fully as working time (ECJ C-303/98, Federal Labour Court). On-call duty (at home, with a response time): generally does NOT count as working time — but only if you can largely organise your free time freely. If you must be on site within a few minutes (in Matzak: eight minutes) and can hardly organise your free time as a result, on-call can also become working time (ECJ C-518/15 Matzak). For minors, standby counts fully towards the 8-hour daily limit, and the ban on night work applies to it as well.',
+            verdictDetail: 'Standby duty (present at the workplace, ready to work immediately): counts fully as working time (ECJ C-303/98, Federal Labour Court). On-call duty (at home, with a response time): generally does NOT count as working time, but only if you can largely organise your free time freely. If you must be on site within a few minutes (in Matzak: eight minutes) and can hardly organise your free time as a result, on-call can also become working time (ECJ C-518/15 Matzak). For minors, standby counts fully towards the 8-hour daily limit, and the ban on night work applies to it as well.',
             laws: [
                 { title: '§ 2 (1) ArbZG – Definitions', text: 'Working time within the meaning of this Act is the time from the start to the end of work, excluding rest breaks.' },
                 { title: 'ECJ C-518/15 (Matzak)', text: 'Standby time that a worker spends at home and during which they must obey the employer\'s instructions within eight minutes, which considerably restricts their ability to pursue other activities, is to be regarded as working time.' }
@@ -755,7 +755,7 @@ Kind regards
                 'Direct journey from home to the customer/construction site: working time where there is no fixed place of work (ECJ Tyco); otherwise it depends on the individual case and the collective agreement.',
                 'Picking up tools at the company → the working day starts there, not at the customer.',
                 'Note departure and arrival per site.',
-                'The training contract may contain a flat-rate rule — but it may not fall below the Federal Labour Court standard.'
+                'The training contract may contain a flat-rate rule, but it may not fall below the Federal Labour Court standard.'
             ],
             email: {
                 subject: 'Remuneration of travel time to external sites',
@@ -763,7 +763,7 @@ Kind regards
 
 on [date/period] I was assigned to jobs at [customer / construction site / branch]. The travel time of [X hours in total] was not recorded as working time.
 
-Under Federal Labour Court case law (17.10.2018 – 5 AZR 553/17), journeys to changing workplaces are to be regarded as working time and are subject to remuneration.
+Under Federal Labour Court case law (17.10.2018, 5 AZR 553/17), journeys to changing workplaces are to be regarded as working time and are subject to remuneration.
 
 I kindly ask you to credit the travel time to my working-time account retroactively.
 
@@ -776,8 +776,8 @@ Kind regards
         'weisung-rechtswidrig': {
             title: '"I don\'t care if it\'s against the rules, you\'re doing it now!"',
             desc: 'Your trainer gives you an instruction that violates laws, safety rules or public morals.',
-            verdictShort: 'Unlawful instructions you may — must — refuse!',
-            verdictDetail: 'The employer\'s right to give instructions ends where laws or public morals are violated (§ 106 GewO). You are not obliged to follow unlawful instructions — and you can even refuse them without being dismissed for it (§ 22 BBiG: no "good cause"). You even make yourself liable if, for example, you evade taxes or ignore safety rules.',
+            verdictShort: 'You do not have to follow unlawful instructions!',
+            verdictDetail: 'The employer\'s right to give instructions ends where laws or public morals are violated (§ 106 GewO). You are not obliged to follow unlawful instructions, and you can even refuse them without being dismissed for it (§ 22 BBiG: no "good cause"). You even make yourself liable if, for example, you evade taxes or ignore safety rules.',
             laws: [
                 { title: '§ 106 GewO – Right to give instructions', text: 'The employer may determine the content, place and time of the work performance at their reasonable discretion in more detail, insofar as these working conditions are not laid down by the employment contract, a works agreement, an applicable collective agreement or statutory provisions.' },
                 { title: '§ 14 (3) BBiG – Tasks assigned to trainees', text: 'Trainees may only be assigned tasks that serve the purpose of the training and are appropriate to their physical strength.' },
@@ -785,7 +785,7 @@ Kind regards
             ],
             tips: [
                 'When in doubt, ask politely: "Is this really intended? I\'m unsure."',
-                'Note the instruction verbatim + date/time/witnesses — important for securing evidence.',
+                'Note the instruction verbatim + date/time/witnesses. This is important for securing evidence.',
                 'For clearly criminally relevant tasks (fraud, theft, manipulation): consistently refuse.',
                 'Have the instruction put in writing: it is evidence, but it does not protect you from criminal liability of your own.'
             ],
@@ -797,7 +797,7 @@ on [date] I was instructed to [specific activity]. In my assessment, this instru
 
 Under § 106 GewO, the employer\'s right to give instructions may not violate statutory provisions. § 14 BBiG requires that training-appropriate tasks be assigned.
 
-I kindly ask for clarification — happy to discuss in person — and for written confirmation should the instruction be maintained.
+I kindly ask for clarification (happy to discuss in person) and for written confirmation should the instruction be maintained.
 
 Kind regards
 [Your name]`
@@ -806,14 +806,14 @@ Kind regards
         'akkordarbeit': {
             title: '"You\'re working piece-rate now, or no bonus."',
             desc: 'You are supposed to do piece-work or performance-based work under time pressure.',
-            verdictShort: 'Prohibited for minors — for adults only with protection!',
+            verdictShort: 'Prohibited for minors, for adults only with protection!',
             verdictDetail: 'Young people (under 18) may NOT be employed on piece-work or other work where higher earnings can be achieved through an increased work pace (§ 23 JArbSchG). Work where the pace is set or forced not merely occasionally (e.g. assembly line) is also prohibited. A trainee may work in a group with adult piece-workers only exceptionally, insofar as this is necessary for the training goal (§ 23 (2) no. 1 JArbSchG). For adults, piece-work is permitted, but health hazards must be excluded (§ 3 ArbSchG).',
             laws: [
                 { title: '§ 23 JArbSchG – Piece-work, pace-dependent work', text: 'Young people may not be employed on piece-work or other work where a higher wage can be achieved through an increased work pace. They may also not be employed in a work group with adult piece-workers (exception under para. 2: insofar as necessary to reach the training goal) or on work where their pace is prescribed, set or otherwise forced not merely occasionally.' },
                 { title: '§ 3 ArbSchG – Basic duties', text: 'The employer is obliged to take the necessary occupational-safety measures.' }
             ],
             tips: [
-                'Under 18: piece-work is absolutely off-limits — simply refusing is lawful.',
+                'Under 18: piece-work is absolutely off-limits: simply refusing is lawful.',
                 'Quota targets and speed-based bonuses also count as piece-work-like.',
                 'For adults: the pace must not come at the expense of your health.',
                 'Under pressure → inform the trade inspectorate / IHK; they monitor this actively.'
@@ -836,16 +836,16 @@ Kind regards
         // ──────── VACATION — further scenarios ────────
         'urlaubsdauer': {
             title: '"You only get 20 days\' holiday, you don\'t need more."',
-            desc: 'You wonder how many days\' holiday you are legally entitled to — and whether 20 days is lawful.',
+            desc: 'You wonder how many days\' holiday you are legally entitled to, and whether 20 days is lawful.',
             verdictShort: 'Minimum entitlement by age (young people: 25–30 working days)',
-            verdictDetail: 'Young people have a staggered minimum holiday (§ 19 JArbSchG): under 16 = 30 working days, under 17 = 27 working days, under 18 = 25 working days. Adults: at least 24 working days for a 6-day week / 20 working days for a 5-day week (§ 3 BUrlG). Collective or employment agreements may provide MORE — never less. The reference date for age: 1 January of the calendar year.',
+            verdictDetail: 'Young people have a staggered minimum holiday (§ 19 JArbSchG): under 16 = 30 working days, under 17 = 27 working days, under 18 = 25 working days. Adults: at least 24 working days for a 6-day week / 20 working days for a 5-day week (§ 3 BUrlG). Collective or employment agreements may provide MORE, never less. The reference date for age: 1 January of the calendar year.',
             laws: [
                 { title: '§ 19 JArbSchG – Holiday', text: 'Holiday amounts to at least 30 working days per year if the young person is not yet 16 at the start of the calendar year; 27 working days if not yet 17; 25 working days if not yet 18.' },
                 { title: '§ 3 BUrlG – Duration of holiday', text: 'Holiday amounts to at least 24 working days per year.' }
             ],
             tips: [
                 'Working days = Mon–Sat. For a 5-day week: 24 working days = 20 working days.',
-                'Age at the start of the year decides — anyone still 17 in January has 25 days for the whole year.',
+                'Age at the start of the year decides: anyone still 17 in January has 25 days for the whole year.',
                 'Extra holiday from a collective agreement/contract = binding, not unilaterally reducible.',
                 'If you start in the middle of the year, your entitlement in the first year can be pro rata (§ 5 BUrlG).'
             ],
@@ -867,20 +867,20 @@ Kind regards
         },
         'krankheit-im-urlaub': {
             title: '"Tough luck, your holiday days are gone."',
-            desc: 'You fall ill during your holiday — the company deducts the days from your holiday account anyway.',
+            desc: 'You fall ill during your holiday, and the company deducts the days from your holiday account anyway.',
             verdictShort: 'No! Sick days do not count as holiday!',
-            verdictDetail: 'If an employee/trainee becomes unable to work due to illness during their holiday, the days of incapacity proven by a medical certificate are NOT credited against the annual holiday (§ 9 BUrlG). You only have to: 1) report sick immediately (even from holiday), 2) submit a certificate of incapacity for work — even if issued abroad. The holiday days are then owed to you again later.',
+            verdictDetail: 'If an employee/trainee becomes unable to work due to illness during their holiday, the days of incapacity proven by a medical certificate are NOT credited against the annual holiday (§ 9 BUrlG). You only have to: 1) report sick immediately (even from holiday), 2) submit a certificate of incapacity for work, even if issued abroad. The holiday days are then owed to you again later.',
             laws: [
                 { title: '§ 9 BUrlG – Illness during the holiday', text: 'If an employee falls ill during their holiday, the days of incapacity for work proven by a medical certificate are not credited against the annual holiday.' }
             ],
             tips: [
-                'Get a certificate of incapacity for work from the doctor immediately — even abroad (translation optional but helpful).',
+                'Get a certificate of incapacity for work from the doctor immediately, even abroad (translation optional but helpful).',
                 'Send the sick note to the employer immediately (an email with the certificate is enough).',
                 'You do NOT have to return early from your holiday.',
-                'Holiday days are credited back for the sick days — apply for them again.'
+                'Holiday days are credited back for the sick days: apply for them again.'
             ],
             email: {
-                subject: 'Illness during holiday — non-crediting',
+                subject: 'Illness during holiday: non-crediting',
                 body: `Dear [name of trainer],
 
 I was on holiday from [date] to [date]. During this time I was unable to work due to illness from [date] to [date]; the certificate of incapacity for work is attached.
@@ -894,7 +894,7 @@ Kind regards
         'urlaub-zusammenhaengend': {
             title: '"You take a week off at most!"',
             desc: 'The company only allows individual holiday days or short periods, but no longer continuous holiday.',
-            verdictShort: 'In principle continuous — and if it has to be split, one block of at least 12 working days!',
+            verdictShort: 'In principle continuous, and if it has to be split, one block of at least 12 working days!',
             verdictDetail: 'Holiday is to be granted continuously, unless urgent operational or personal reasons justify splitting it (§ 7 (2) BUrlG). If splitting is necessary and you are entitled to more than 12 working days, at least one part must comprise 12 consecutive working days. For young people § 7 BUrlG applies accordingly (§ 19 (4) JArbSchG); in addition, holiday should be placed in the vocational-school holidays (§ 19 (3) JArbSchG).',
             laws: [
                 { title: '§ 7 (2) BUrlG – Splitting the holiday', text: 'Holiday is to be granted continuously, unless urgent operational reasons or reasons relating to the person of the employee make splitting the holiday necessary. If the holiday cannot be granted continuously for these reasons and the employee is entitled to more than twelve working days\' holiday, one of the holiday parts must comprise at least twelve consecutive working days.' },
@@ -925,8 +925,8 @@ Kind regards
         'berufsschule-fahrtkosten': {
             title: '"You pay for the journey to vocational school yourself."',
             desc: 'You have to travel to vocational school, inter-company courses or exams at your own expense.',
-            verdictShort: 'Vocational school travel is usually your cost — inter-company courses are paid by the company.',
-            verdictDetail: 'According to case law, the company generally does **not** have to pay travel and accommodation costs for **vocational school** — not even for block teaching away from home (Federal Labour Court, 26 Sep 2002 – 6 AZR 486/00). It is different if the company sends you to a school other than the responsible one, if a **collective agreement** provides for reimbursement (e.g. in the public sector), or if your federal state pays subsidies (many states support travel and accommodation for block teaching). **Inter-company courses** and training measures outside the company, on the other hand, are part of in-company training — the company bears their costs.',
+            verdictShort: 'Vocational school travel is usually your cost, while inter-company courses are paid by the company.',
+            verdictDetail: 'According to case law, the company generally does **not** have to pay travel and accommodation costs for **vocational school**, not even for block teaching away from home (Federal Labour Court, 26 Sep 2002, 6 AZR 486/00). It is different if the company sends you to a school other than the responsible one, if a **collective agreement** provides for reimbursement (e.g. in the public sector), or if your federal state pays subsidies (many states support travel and accommodation for block teaching). **Inter-company courses** and training measures outside the company, on the other hand, are part of in-company training: the company bears their costs.',
             laws: [
                 { title: 'BAG 26 Sep 2002 – 6 AZR 486/00', text: 'The trainer bears the costs of in-company training, but not the costs arising from attending vocational school.' },
                 { title: '§ 14 (1) no. 3 BBiG – Training materials', text: 'Trainers must provide trainees free of charge with the materials required for the training and for taking the exams.' },
@@ -934,7 +934,7 @@ Kind regards
             ],
             tips: [
                 'Ask the school authority or district about travel or accommodation subsidies for vocational students.',
-                'Check your collective agreement — it often contains a reimbursement rule.',
+                'Check your collective agreement: it often contains a reimbursement rule.',
                 'Inter-company courses: collect receipts and submit them to the company.',
                 'If you no longer live with your parents, check vocational training allowance (BAB) at the employment agency.'
             ],
@@ -954,9 +954,9 @@ Kind regards
         },
         'pruefungswiederholung': {
             title: '"Failed? Tough, you\'re out."',
-            desc: 'You did not pass an exam — the company wants to end the training relationship immediately.',
-            verdictShort: 'You have a right to a retake — the contract extends on request!',
-            verdictDetail: 'Anyone who does not pass the final exam can retake it twice (§ 37 (1) BBiG). At your request, the training relationship extends until the next retake exam, by a maximum of 1 year (§ 21 (3) BBiG). The company may not "throw you out" — the extension is your right. The allowance continues.',
+            desc: 'You did not pass an exam, and the company wants to end the training relationship immediately.',
+            verdictShort: 'You have a right to a retake: the contract extends on request!',
+            verdictDetail: 'Anyone who does not pass the final exam can retake it twice (§ 37 (1) BBiG). At your request, the training relationship extends until the next retake exam, by a maximum of 1 year (§ 21 (3) BBiG). The company may not "throw you out": the extension is your right. The allowance continues.',
             laws: [
                 { title: '§ 21 (3) BBiG – Termination', text: 'If the trainee does not pass the final exam, the training relationship extends at their request until the next possible retake exam, by a maximum of one year.' },
                 { title: '§ 37 (1) BBiG – Final exam', text: 'The final exam may be retaken twice.' }
@@ -964,8 +964,8 @@ Kind regards
             tips: [
                 'Submit the extension request IN WRITING and BEFORE the regular end of training.',
                 'During the extension: the full training allowance continues.',
-                'Compulsory vocational schooling also remains — you may attend retake classes.',
-                'Advice from the IHK/HWK is free — registration for the retake also runs through them.'
+                'Compulsory vocational schooling also remains: you may attend retake classes.',
+                'Advice from the IHK/HWK is free, and registration for the retake also runs through them.'
             ],
             email: {
                 subject: 'Extension of the training relationship under § 21 (3) BBiG',
@@ -987,17 +987,17 @@ Kind regards
             title: '"€550 a month is fine for a trainee."',
             desc: 'You receive less than the statutory minimum training allowance.',
             verdictShort: 'Below the minimum? Then your pay is too low!',
-            verdictDetail: 'The **minimum training allowance** (§ 17 (2) BBiG) depends on the year your training **started** and rises with each training year by fixed surcharges (+18%, +35%, +40%). 2025 start: €682 / 805 / 921 / 955. 2026 start: **€724 / 854 / 977 / 1,014**. 2027 start: €764 / 902 / 1,031 / 1,070 (published by the federal ministry in the Federal Law Gazette). A company bound by a collective agreement may pay the agreed rate even if it is lower (§ 17 (3) BBiG). For a company without such a binding, pay that is more than 20% below the sector rate is as a rule not appropriate (§ 17 (4) BBiG). Paid too little? You can claim the difference — watch out for cut-off periods in your contract.',
+            verdictDetail: 'The **minimum training allowance** (§ 17 (2) BBiG) depends on the year your training **started** and rises with each training year by fixed surcharges (+18%, +35%, +40%). 2025 start: €682 / 805 / 921 / 955. 2026 start: **€724 / 854 / 977 / 1,014**. 2027 start: €764 / 902 / 1,031 / 1,070 (published by the federal ministry in the Federal Law Gazette). A company bound by a collective agreement may pay the agreed rate even if it is lower (§ 17 (3) BBiG). For a company without such a binding, pay that is more than 20% below the sector rate is as a rule not appropriate (§ 17 (4) BBiG). Paid too little? You can claim the difference. Watch out for cut-off periods in your contract.',
             laws: [
                 { title: '§ 17 (1) BBiG – Appropriate pay', text: 'Trainers must grant trainees appropriate pay. It rises as the training progresses, at least annually.' },
                 { title: '§ 17 (2) BBiG – Minimum pay', text: 'Pay is not appropriate if it falls below the statutory monthly minimum pay. The amount of the minimum pay is updated as of 1 January each year and published in the Federal Law Gazette.' },
                 { title: '§ 17 (3) BBiG – Collective agreement', text: 'Pay under a collective agreement binding the trainer is also appropriate, even if it is below the minimum.' }
             ],
             tips: [
-                'Check the start date in your contract — it sets your minimum for the whole training.',
+                'Check the start date in your contract: it sets your minimum for the whole training.',
                 'Ask whether a collective agreement applies: if so, its rate counts, otherwise the minimum or the 80% rule.',
                 'Received too little? Claim it in writing and watch the cut-off periods in your contract.',
-                'The IHK/HWK checks pay when registering the contract — ask them.'
+                'The IHK/HWK checks pay when registering the contract. Ask them.'
             ],
             email: {
                 subject: 'Adjustment of the training allowance to the minimum rates',
@@ -1014,7 +1014,7 @@ Kind regards
         'jaehrliche-steigerung': {
             title: '"In your second year you earn the same as in your first."',
             desc: 'Your pay is not increased when you move into the next training year.',
-            verdictShort: 'An increase is mandatory — at least annually!',
+            verdictShort: 'An increase is mandatory, at least annually!',
             verdictDetail: 'Training pay must **rise at least once a year** as the training progresses (§ 17 (1) BBiG). That is not a favour but an obligation. The amount is set by an applicable collective agreement; otherwise at least the statutory minimum of your start year applies with its fixed surcharges (+18% in the 2nd, +35% in the 3rd, +40% in the 4th year compared with the 1st, § 17 (2) BBiG). Pay that stays the same across the training years is unlawful.',
             laws: [
                 { title: '§ 17 (1) BBiG – Remuneration', text: 'The allowance rises as the vocational training progresses, at least annually.' }
@@ -1023,7 +1023,7 @@ Kind regards
                 'When moving into the new training year, actively ask when the increase is coming.',
                 'The increase applies from the day of transition (e.g. the anniversary of the training start).',
                 'If not adjusted: back payment of the difference is possible (3-year limitation period).',
-                'Check the collective agreement — the increases are often fixed.'
+                'Check the collective agreement: the increases are often fixed.'
             ],
             email: {
                 subject: 'Adjustment of the allowance in the new training year',
@@ -1043,13 +1043,13 @@ Kind regards
             title: '"We\'re not paying those few hours of overtime."',
             desc: 'You have worked overtime but are supposed to get neither money nor time off in lieu.',
             verdictShort: 'Overtime must be paid or compensated with time off!',
-            verdictDetail: 'Employment beyond the agreed training time must be specially remunerated or compensated with corresponding time off (§ 17 (7) BBiG). A flat-rate settlement in the training contract ("all overtime settled with the allowance") is IMPERMISSIBLE — such clauses are void. There is also no such thing as "goodwill" overtime.',
+            verdictDetail: 'Employment beyond the agreed training time must be specially remunerated or compensated with corresponding time off (§ 17 (7) BBiG). A flat-rate settlement in the training contract ("all overtime settled with the allowance") is IMPERMISSIBLE: such clauses are void. There is also no such thing as "goodwill" overtime.',
             laws: [
                 { title: '§ 17 (7) BBiG – Overtime remuneration', text: 'Employment beyond the agreed regular daily training time must be specially remunerated or compensated with corresponding time off.' }
             ],
             tips: [
-                'Flat-rate clauses in the training contract are ineffective — you can still make a claim.',
-                'Money OR time off in lieu — not both at once. The law does not say expressly who chooses; agree it with the company.',
+                'Flat-rate clauses in the training contract are ineffective, so you can still make a claim.',
+                'Money OR time off in lieu, not both at once. The law does not say expressly who chooses; agree it with the company.',
                 'Precise recording of the overtime is worth gold (date, occasion, duration).',
                 'Amount: hourly value = monthly allowance / agreed monthly hours, plus any premium.'
             ],
@@ -1072,17 +1072,17 @@ Kind regards
         'kuendigung-probezeit': {
             title: '"During the probationary period you can be sacked any time."',
             desc: 'You are still in the probationary period and the boss threatens dismissal at any time.',
-            verdictShort: 'True — but the probationary period is limited to 1–4 months!',
-            verdictDetail: 'During the probationary period, the training relationship can be terminated by both sides at any time without notice and without giving reasons (§ 22 (1) BBiG). BUT: the probationary period must be between 1 and 4 months (§ 20 BBiG) — longer is impermissible. Once the probationary period is over, the company can only terminate for good cause. A dismissal that discriminates against you on a protected ground (e.g. origin, sex, religion) can be ineffective even during the probationary period; for dismissals the AGG\'s values work through the general rules (§ 2 (4) AGG). Even during probation, notice must be given **in writing** — via WhatsApp or email it is invalid (§ 22 (3) BBiG).',
+            verdictShort: 'True, but the probationary period is limited to 1–4 months!',
+            verdictDetail: 'During the probationary period, the training relationship can be terminated by both sides at any time without notice and without giving reasons (§ 22 (1) BBiG). BUT: the probationary period must be between 1 and 4 months (§ 20 BBiG); longer is impermissible. Once the probationary period is over, the company can only terminate for good cause. A dismissal that discriminates against you on a protected ground (e.g. origin, sex, religion) can be ineffective even during the probationary period; for dismissals the AGG\'s values work through the general rules (§ 2 (4) AGG). Even during probation, notice must be given **in writing**. Via WhatsApp or email it is invalid (§ 22 (3) BBiG).',
             laws: [
                 { title: '§ 20 BBiG – Probationary period', text: 'The training relationship begins with the probationary period. It must be at least one month and no more than four months.' },
                 { title: '§ 22 (1) BBiG – Termination during the probationary period', text: 'During the probationary period, the training relationship can be terminated at any time without notice.' }
             ],
             tips: [
                 'Note the end of the probationary period (4 months after the start of the contract = at the latest).',
-                'Termination must be IN WRITING — verbal is ineffective (§ 22 (3) BBiG, § 623 BGB).',
+                'Termination must be IN WRITING: verbal is ineffective (§ 22 (3) BBiG, § 623 BGB).',
                 'In case of discrimination: the termination can be ineffective (claim at the labour court, if applicable after the conciliation committee); compensation under § 15 AGG may also be possible.',
-                'If there is a works council, it must be heard before every termination — otherwise the termination is invalid (§ 102 (1) BetrVG).'
+                'If there is a works council, it must be heard before every termination. Otherwise the termination is invalid (§ 102 (1) BetrVG).'
             ],
             email: {
                 subject: 'Clarification of the end of the probationary period',
@@ -1108,12 +1108,12 @@ Kind regards
             ],
             tips: [
                 'Check the termination letter: in writing? reason stated? date?',
-                '2-week deadline since learning of the cause — otherwise the termination is ineffective.',
+                '2-week deadline since learning of the cause, otherwise the termination is ineffective.',
                 'If your chamber has a conciliation committee, call it first (§ 111 (2) ArbGG): the 3-week period of § 4 KSchG does not apply to that, and after the ruling a 2-week deadline for suing applies. If there is no committee, you must sue at the labour court within 3 weeks of receiving the termination (§§ 4, 13 KSchG). Get advice immediately.',
-                'The IHK conciliation committee before a lawsuit — often mandatory, helps reach agreement.'
+                'The IHK conciliation committee before a lawsuit: often mandatory, helps reach agreement.'
             ],
             email: {
-                subject: 'Receipt of the termination — queries',
+                subject: 'Receipt of the termination: queries',
                 body: `Dear [name of trainer],
 
 on [date] I received your termination for good cause.
@@ -1131,8 +1131,8 @@ Kind regards
         },
         'schlichtungsausschuss-ihk': {
             title: '"Sue if you like, you don\'t stand a chance."',
-            desc: 'You want to challenge a dismissal, pay or another dispute — the company brushes it off.',
-            verdictShort: 'The IHK/HWK have conciliation committees — free and before any lawsuit!',
+            desc: 'You want to challenge a dismissal, pay or another dispute, and the company brushes it off.',
+            verdictShort: 'The IHK/HWK have conciliation committees: free and before any lawsuit!',
             verdictDetail: 'If your chamber has an **arbitration committee** for training disputes, you must go there before suing at the labour court (§ 111 (2) ArbGG). The procedure is free of charge and usually faster than a lawsuit. The committee\'s ruling only becomes effective if **both sides accept it within one week**; it can then be enforced. If it is not accepted, you can sue at the labour court within **two weeks** of the ruling.',
             laws: [
                 { title: '§ 111 (2) ArbGG – Conciliation committee', text: 'If the committee\'s ruling is not accepted by both parties within one week, a claim may be brought before the competent labour court within two weeks of the ruling. In all cases the hearing before the committee must have preceded the lawsuit.' }
@@ -1165,23 +1165,23 @@ Kind regards
         // ──────── BULLYING — further scenarios ────────
         'sexuelle-belaestigung': {
             title: '"Don\'t make such a fuss, it was just a joke."',
-            desc: 'You are being sexually harassed — through touching, suggestive comments or assaults.',
-            verdictShort: 'Sexual harassment is prohibited — and the employer must act!',
-            verdictDetail: 'Sexual harassment at the workplace is a form of discrimination (§ 3 (4) AGG) and expressly prohibited. This includes: unwanted touching, sexually charged remarks, showing pornographic content, unwanted advances — even if meant as a "joke". The employer MUST take protective measures (§ 12 AGG): warning, transfer, dismissal of the perpetrator. You have the right to complain, to damages, to compensation for pain and suffering, and to refuse to work (§ 14 AGG).',
+            desc: 'You are being sexually harassed: through touching, suggestive comments or assaults.',
+            verdictShort: 'Sexual harassment is prohibited, and the employer must act!',
+            verdictDetail: 'Sexual harassment at the workplace is a form of discrimination (§ 3 (4) AGG) and expressly prohibited. This includes: unwanted touching, sexually charged remarks, showing pornographic content, unwanted advances, even if meant as a "joke". The employer MUST take protective measures (§ 12 AGG): warning, transfer, dismissal of the perpetrator. You have the right to complain, to damages, to compensation for pain and suffering, and to refuse to work (§ 14 AGG).',
             laws: [
-                { title: '§ 3 (4) AGG – Definition of sexual harassment', text: 'Sexual harassment is discrimination where unwanted conduct of a sexual nature — including unwanted sexual acts and requests for them, sexually determined physical contact, remarks of a sexual nature, and the unwanted showing and visible display of pornographic images — has the purpose or effect of violating the dignity of the person concerned.' },
+                { title: '§ 3 (4) AGG – Definition of sexual harassment', text: 'Sexual harassment is discrimination where unwanted conduct of a sexual nature (including unwanted sexual acts and requests for them, sexually determined physical contact, remarks of a sexual nature, and the unwanted showing and visible display of pornographic images) has the purpose or effect of violating the dignity of the person concerned.' },
                 { title: '§ 12 AGG – Measures by the employer', text: 'The employer is obliged to take the necessary measures to protect against discrimination. In the event of violations, they must take the measures appropriate in the individual case (warning, reassignment, transfer or dismissal of the person responsible).' },
                 { title: '§ 14 AGG – Right to refuse to work', text: 'If the employer takes no measures, or obviously unsuitable measures, to stop harassment or sexual harassment at the workplace, the affected employees are entitled to stop their work without loss of pay, insofar as this is necessary for their protection.' },
                 { title: '§ 15 AGG – Damages and compensation', text: 'For non-pecuniary damage, the employee may claim appropriate compensation in money.' }
             ],
             tips: [
                 'Create evidence: date, place, exact wording, witnesses, possibly photo/audio (caution: secret recordings of third parties are problematic).',
-                'Complain to the employer, JAV, works council — the employer MUST act (§ 13 AGG).',
+                'Complain to the employer, JAV, works council: the employer MUST act (§ 13 AGG).',
                 'Points of contact: the Federal Anti-Discrimination Agency (antidiskriminierungsstelle.de), the women\'s helpline (08000 116 016).',
                 'In case of an assault: call the police IMMEDIATELY (110). A criminal complaint is possible (§§ 184i, 177 StGB).'
             ],
             email: {
-                subject: 'Complaint under § 13 AGG — sexual harassment',
+                subject: 'Complaint under § 13 AGG: sexual harassment',
                 body: `Dear [management / HR management],
 
 I hereby lodge a complaint under § 13 AGG regarding sexual harassment at the workplace by [name of the person].
@@ -1203,7 +1203,7 @@ Kind regards
         'schutzkleidung': {
             title: '"You can buy your own safety shoes."',
             desc: 'The company requires PPE (personal protective equipment) but does not want to provide it.',
-            verdictShort: 'PPE must be provided by the company free of charge — ALWAYS!',
+            verdictShort: 'PPE must be provided by the company free of charge. ALWAYS!',
             verdictDetail: 'Personal protective equipment (safety shoes, helmet, gloves, safety goggles, hearing protection, respiratory protection, protective clothing) must be provided by the employer free of charge (§ 3 (3) ArbSchG, § 2 PSA-BV). For trainees, additionally under § 14 (1) no. 3 BBiG (training materials). Any contribution by the trainee is IMPERMISSIBLE. Employment without PPE is an administrative offence, and in the event of an accident the company is liable.',
             laws: [
                 { title: '§ 3 (3) ArbSchG – Costs of occupational safety', text: 'The employer may not impose the costs of measures under this Act on the employees.' },
@@ -1211,7 +1211,7 @@ Kind regards
                 { title: '§ 2 PSA-BV – PPE Use Ordinance', text: 'The employer must provide personal protective equipment that, among other things, meets the requirements.' }
             ],
             tips: [
-                'PPE = ANY protective equipment — whether expensive (safety shoes) or cheap (gloves).',
+                'PPE = ANY protective equipment, whether expensive (safety shoes) or cheap (gloves).',
                 'Cleaning and replacement due to wear are also paid by the company.',
                 'If refused: complain to the safety officer, the works council, the employers\' liability insurance association.',
                 'Working without PPE: with an immediate serious danger you may leave the workplace (§ 9 (3) ArbSchG); otherwise get advice first.'
@@ -1222,7 +1222,7 @@ Kind regards
 
 for my work at [workplace / machine], [PPE type] is absolutely required. This has not yet been provided to me.
 
-Under § 3 (3) ArbSchG and § 14 (1) no. 3 BBiG, PPE must be provided free of charge by the company. I kindly ask you to provide it by [date] — otherwise I cannot perform the work for safety reasons.
+Under § 3 (3) ArbSchG and § 14 (1) no. 3 BBiG, PPE must be provided free of charge by the company. I kindly ask you to provide it by [date]. Otherwise I cannot perform the work for safety reasons.
 
 Kind regards
 [Your name]`
@@ -1241,7 +1241,7 @@ Kind regards
                 'List of prohibited substances/activities: TRGS 905 (Hazardous Substances Ordinance).',
                 'Competent supervision means: a person right beside you, not "in the building".',
                 'Noise, vibration, radiation → specific limit values in ordinances.',
-                'The employment ban exists — the trainee cannot waive it.'
+                'The employment ban exists, and the trainee cannot waive it.'
             ],
             email: {
                 subject: 'Work with hazardous substances / dangerous work',
@@ -1258,19 +1258,19 @@ Kind regards
             }
         },
         'arbeitsunfall': {
-            title: '"Slap a plaster on it, carry on — no big deal."',
-            desc: 'You injured yourself at the workplace — the company does not want to report it as an accident.',
+            title: '"Slap a plaster on it, carry on, no big deal."',
+            desc: 'You injured yourself at the workplace, but the company does not want to report it as an accident.',
             verdictShort: 'Every workplace accident with > 3 days\' incapacity MUST be reported!',
-            verdictDetail: 'A workplace accident (including a commuting accident) must be reported by the employer to the employers\' liability insurance association (BG) within 3 days if it leads to more than 3 days of incapacity for work (§ 193 SGB VII). For any need for treatment, go to the "Durchgangsarzt" (D-Arzt, a specially authorised doctor) — not the family doctor. A first-aid-book entry ALWAYS (even for minor injuries, kept for 5 years). Waiving or concealing makes the employer liable.',
+            verdictDetail: 'A workplace accident (including a commuting accident) must be reported by the employer to the employers\' liability insurance association (BG) within 3 days if it leads to more than 3 days of incapacity for work (§ 193 SGB VII). For any need for treatment, go to the "Durchgangsarzt" (D-Arzt, a specially authorised doctor), not the family doctor. A first-aid-book entry ALWAYS (even for minor injuries, kept for 5 years). Waiving or concealing makes the employer liable.',
             laws: [
                 { title: '§ 193 SGB VII – Accident report', text: 'Employers must report to the accident insurance institution accidents of insured persons in their companies where insured persons are killed or so injured that they become unable to work for more than three days. The report must be made within three days after the employer learns of the accident.' },
                 { title: '§ 12 ArbSchG – Instruction', text: 'The employer must give employees sufficient and appropriate instruction on safety and health protection at work during their working time.' }
             ],
             tips: [
-                'A first-aid book is mandatory — have EVERY incident recorded (even a cut on the finger).',
+                'A first-aid book is mandatory: have EVERY incident recorded (even a cut on the finger).',
                 'For injuries beyond a plaster: see the D-Arzt (list at BG.de).',
                 'The BG pays for treatment + injury benefit regardless of fault.',
-                'No report by the employer? You can report it to the BG yourself — free of charge.'
+                'No report by the employer? You can report it to the BG yourself, free of charge.'
             ],
             email: {
                 subject: 'Report of the workplace accident of [date]',
@@ -1290,14 +1290,14 @@ Kind regards
         'sicherheitsbelehrung': {
             title: '"An induction? Just do what the others do."',
             desc: 'You are deployed on machines / in hazardous areas without having received a safety briefing.',
-            verdictShort: 'Instruction is mandatory — before the activity, regularly!',
+            verdictShort: 'Instruction is mandatory: before the activity and regularly!',
             verdictDetail: 'The employer must instruct all employees about safety and health protection before starting the activity and afterwards at least annually (§ 12 ArbSchG, § 4 DGUV V 1). For young people additionally: before first employment and at least every six months (§ 29 JArbSchG). Content: specific hazards, protective measures, emergency rules. Documentation is mandatory (signature). Without instruction, you may refuse dangerous work.',
             laws: [
                 { title: '§ 12 ArbSchG – Instruction', text: 'The employer must instruct employees adequately and appropriately about safety and health protection at work during their working time. The instruction must take place before the activity begins upon hiring, upon changes in the area of responsibility, or upon the introduction of new work equipment or new technology.' },
                 { title: '§ 29 JArbSchG – Instruction on accident and health hazards', text: 'The employer must instruct young people, before starting employment and upon significant changes to working conditions, about the accident and health hazards to which they are exposed and about the facilities and measures to avert those hazards. They must give special instruction before first employing them on machines or at dangerous workplaces and when handling dangerous substances. The instructions must be repeated at appropriate intervals, but at least every six months.' }
             ],
             tips: [
-                'Ask for the instruction IN WRITING — date, content, signature.',
+                'Ask for the instruction IN WRITING: date, content, signature.',
                 'If there is no instruction at dangerous places: refuse the activity → no breach of duty.',
                 'Every six months for young people, annually for adults.',
                 'Also have occupational-health provision (G examinations) clarified.'
@@ -1319,8 +1319,8 @@ Kind regards
         'arbeitsmedizinische-untersuchung': {
             title: '"A medical examination? You don\'t need that."',
             desc: 'You are a young person and are supposed to work without a first examination having taken place.',
-            verdictShort: 'The first examination is mandatory — no certificate, no employment!',
-            verdictDetail: 'Young people may only be employed if they have been medically examined before starting employment (first examination, § 32 JArbSchG). After one year of employment: a follow-up examination (§ 33). The examinations are free of charge (certificate reimbursement via the federal state). The employer MUST have the certificate — otherwise there is an employment ban. Violations are an administrative offence (§ 58 JArbSchG).',
+            verdictShort: 'The first examination is mandatory: no certificate, no employment!',
+            verdictDetail: 'Young people may only be employed if they have been medically examined before starting employment (first examination, § 32 JArbSchG). After one year of employment: a follow-up examination (§ 33). The examinations are free of charge (certificate reimbursement via the federal state). The employer MUST have the certificate, otherwise there is an employment ban. Violations are an administrative offence (§ 58 JArbSchG).',
             laws: [
                 { title: '§ 32 (1) JArbSchG – First examination', text: 'A young person entering working life may only be employed if they have been examined by a doctor within the last fourteen months (first examination) and the employer holds a certificate issued by that doctor.' },
                 { title: '§ 33 JArbSchG – First follow-up examination', text: 'One year after the start of the first employment, the employer must obtain a certificate from a doctor that the young person has had a follow-up examination; it may not be more than three months old. After 14 months the young person may not continue to be employed as long as the certificate has not been submitted (para. 3).' }
@@ -1328,7 +1328,7 @@ Kind regards
             tips: [
                 'The examination is free of charge at the family doctor or the company doctor.',
                 'Keep the certificate (the yellow-pink-green slip) safe.',
-                'Follow-up examination after 1 year — keep an eye on the date yourself.',
+                'Follow-up examination after 1 year: keep an eye on the date yourself.',
                 'Without a certificate, you are not lawfully allowed to work.'
             ],
             email: {
@@ -1346,8 +1346,8 @@ Kind regards
         'psychische-belastung': {
             title: '"Stop whining, that\'s part of the job."',
             desc: 'You suffer from ongoing psychological pressure, bullying, stress or are at your limit.',
-            verdictShort: 'Psychological strain is a hazard — the employer has a duty to act!',
-            verdictDetail: 'The employer must carry out a risk assessment that expressly also covers psychological strain (§ 5 (3) no. 6 ArbSchG). The duty of care (§ 618 BGB) also applies to mental health. Where there is ongoing stress, bullying, excessive demands or fear, they must take measures. If you fall ill because of it, normal sick leave with continued pay applies — you do not have to tell the company the diagnosis.',
+            verdictShort: 'Psychological strain is a hazard, and the employer has a duty to act!',
+            verdictDetail: 'The employer must carry out a risk assessment that expressly also covers psychological strain (§ 5 (3) no. 6 ArbSchG). The duty of care (§ 618 BGB) also applies to mental health. Where there is ongoing stress, bullying, excessive demands or fear, they must take measures. If you fall ill because of it, normal sick leave with continued pay applies. You do not have to tell the company the diagnosis.',
             laws: [
                 { title: '§ 5 (3) no. 6 ArbSchG – Risk assessment', text: 'A hazard may arise in particular from psychological strain at work.' },
                 { title: '§ 618 BGB – Duty of care', text: 'The person entitled to the services must set up and maintain rooms, equipment or apparatus that they have to provide for the performance of the services, and regulate services performed under their direction, so that the obligated person is protected against dangers to life and health as far as the nature of the service allows.' }
@@ -1355,14 +1355,14 @@ Kind regards
             tips: [
                 'A family-doctor appointment → a sick note (certificate of incapacity) protects you under employment law; the diagnosis is not on the copy for the company.',
                 'The telephone counselling service is free 24/7: 0800 111 0 111 or 0800 111 0 222.',
-                'Involve the JAV / works council / a person of trust — they can relieve the pressure.',
-                'Changing training company is possible (§ 22 BBiG, possibly with a termination agreement) — get advice first.'
+                'Involve the JAV / works council / a person of trust: they can relieve the pressure.',
+                'Changing training company is possible (§ 22 BBiG, possibly with a termination agreement), but get advice first.'
             ],
             email: {
                 subject: 'Note on increased psychological strain at the workplace',
                 body: `Dear [name of trainer],
 
-I would like to point out a significant situation of psychological strain that has affected me at the workplace since [period]: [brief description — excessive demands / conflicts / pressure].
+I would like to point out a significant situation of psychological strain that has affected me at the workplace since [period]: [brief description: excessive demands / conflicts / pressure].
 
 Under § 5 (3) no. 6 ArbSchG, the assessment of psychological strain is part of the risk assessment. I kindly ask for a confidential conversation and, if necessary, an adjustment of the working conditions.
 
@@ -1385,7 +1385,7 @@ Kind regards
             tips: [
                 'The training framework plan for your occupation is available free of charge from the IHK/HWK.',
                 'If there is no plan: request it in writing + set a deadline (e.g. 4 weeks).',
-                'Keep your report booklet consistently according to the training-framework-plan structures — it documents gaps.',
+                'Keep your report booklet consistently according to the training-framework-plan structures: it documents gaps.',
                 'For permanently missing content: involve the IHK training advisor.'
             ],
             email: {
@@ -1404,7 +1404,7 @@ Kind regards
             title: '"The boss isn\'t here, ask someone else."',
             desc: 'The registered trainer is permanently absent and no one else takes care of things.',
             verdictShort: 'The trainer must be personally + professionally + pedagogically qualified and present!',
-            verdictDetail: 'Anyone who trains must be **personally and professionally suitable** (§ 28 BBiG); professional suitability includes vocational and work-related teaching skills, usually proven by the trainer aptitude exam (AEVO, § 30 BBiG). The company must carry out the training itself or expressly appoint a trainer (§ 14 (1) no. 2 BBiG) — one who is practically never there does not meet that. The IHK/HWK monitors suitability (§ 32 BBiG) and can object to shortcomings; in serious cases the responsible state authority can prohibit training (§ 33 BBiG).',
+            verdictDetail: 'Anyone who trains must be **personally and professionally suitable** (§ 28 BBiG); professional suitability includes vocational and work-related teaching skills, usually proven by the trainer aptitude exam (AEVO, § 30 BBiG). The company must carry out the training itself or expressly appoint a trainer (§ 14 (1) no. 2 BBiG). One who is practically never there does not meet that. The IHK/HWK monitors suitability (§ 32 BBiG) and can object to shortcomings; in serious cases the responsible state authority can prohibit training (§ 33 BBiG).',
             laws: [
                 { title: '§ 28 (1), § 29 BBiG – Personal suitability', text: 'Only a person who is personally suitable may hire trainees. Only a person who is personally and professionally suitable may train trainees. Personally unsuitable is in particular anyone who may not employ children and young people or who has repeatedly or seriously violated the BBiG.' },
                 { title: '§ 30 BBiG – Professional suitability', text: 'Professionally suitable is anyone who possesses the vocational and the occupational and work-pedagogical skills, knowledge and abilities required for teaching the training content.' },
@@ -1413,7 +1413,7 @@ Kind regards
             tips: [
                 'Record the dates + hours during which no trainer was available.',
                 'In place of the trainer: has the company named a "training instructor"? If not, there is a clear gap.',
-                'Involve the IHK training advisor — they check the suitability.',
+                'Involve the IHK training advisor: they check the suitability.',
                 'In case of a permanent deficit: a change of training company may be possible.'
             ],
             email: {
@@ -1433,14 +1433,14 @@ Kind regards
         'ausbildungszeit-verkuerzung': {
             title: '"Shorten it? Can\'t, a contract is a contract."',
             desc: 'You would like to shorten your training because of good performance or prior education.',
-            verdictShort: 'Shortening is possible — with an application + the chamber\'s approval!',
+            verdictShort: 'Shortening is possible, with an application + the chamber\'s approval!',
             verdictDetail: 'The training period can be shortened by the competent body (IHK/HWK) on a joint application by the trainee and company if the training goal is expected to be achieved in the shortened time (§ 8 (1) BBiG). Grounds for crediting: A-levels/technical A-levels, relevant prior education, good performance. Rule of thumb: up to 12 months\' shortening is common. An extension when needed is also possible (§ 8 (2)). When in doubt: check early admission to the exam (§ 45 (1) BBiG).',
             laws: [
                 { title: '§ 8 (1) BBiG – Shortening', text: 'On a joint application by the trainee and the training company, the competent body must shorten the training period if the training goal is expected to be achieved in the shortened time.' },
                 { title: '§ 45 (1) BBiG – Early admission to the exam', text: 'Trainees may be admitted to the final exam before the end of their training period if their performance justifies it.' }
             ],
             tips: [
-                'Submit the application jointly with the company — if needed, ask the IHK to mediate.',
+                'Submit the application jointly with the company. If needed, ask the IHK to mediate.',
                 'A-levels: usually 12 months\' shortening, technical college entrance qualification 6 months (varies by occupation).',
                 'With top grades at vocational school: an early exam is possible (§ 45 BBiG).',
                 'Even if the company refuses: the trainee can apply for an early exam unilaterally.'
@@ -1465,8 +1465,8 @@ Kind regards
         // ──────── CO-DETERMINATION ────────
         'jav-betriebsrat-zugang': {
             title: '"You visit the JAV in your free time."',
-            desc: 'You want to speak to the youth and trainee representation (JAV) or the works council — but supposedly not during working hours.',
-            verdictShort: 'You may visit the works council/JAV DURING working hours — without loss of pay!',
+            desc: 'You want to speak to the youth and trainee representation (JAV) or the works council, but supposedly not during working hours.',
+            verdictShort: 'You may visit the works council/JAV DURING working hours, without loss of pay!',
             verdictDetail: 'Every employee (including a trainee) may visit the works council / the JAV during working hours without loss of pay (§ 39 (3) BetrVG). Concerns can be: a complaint, advice, a conflict with the employer. Consultation hours are to be organised at the company. JAV members themselves are released for their duties (§ 65 BetrVG in conjunction with § 37 BetrVG).',
             laws: [
                 { title: '§ 39 (1) BetrVG – Works council consultation hours', text: 'The works council may set up consultation hours during working time.' },
@@ -1474,13 +1474,13 @@ Kind regards
                 { title: '§ 65 (1) BetrVG – Conduct of business of the JAV', text: 'Among others, §§ 37, 40 and 41 BetrVG apply to the JAV accordingly.' }
             ],
             tips: [
-                'Note the works-council/JAV consultation appointment — as proof of the recorded working time.',
+                'Note the works-council/JAV consultation appointment, as proof of the recorded working time.',
                 'JAV meetings / training are also paid release time (§ 65 in conjunction with § 37 BetrVG).',
                 'A concern can also be pursued urgently outside the consultation hour (§ 39 (3)).',
                 'No works council? You have the right to initiate an election (§ 17 (3) BetrVG).'
             ],
             email: {
-                subject: 'JAV / works-council consultation hour — release',
+                subject: 'JAV / works-council consultation hour: release',
                 body: `Dear [name of trainer],
 
 on [date] I will make use of the works council\'s / JAV\'s consultation hour (approx. [time from – to]).
@@ -1495,7 +1495,7 @@ Kind regards
             title: '"Elections? We don\'t need those, we\'re too small."',
             desc: 'No JAV is elected at the company even though there are trainees and younger employees.',
             verdictShort: 'A JAV election is mandatory from 5 eligible young people/trainees!',
-            verdictDetail: 'A **youth and trainee representation (JAV)** is elected if the company has at least 5 employees under 18 **or** trainees of any age (§ 60 BetrVG). **Requirement:** there is a works council. Employees under 18 and all trainees may vote; employees under 25 and — since 2021 — **all trainees regardless of age** may stand for election (§ 61 BetrVG). The term of office is 2 years.',
+            verdictDetail: 'A **youth and trainee representation (JAV)** is elected if the company has at least 5 employees under 18 **or** trainees of any age (§ 60 BetrVG). **Requirement:** there is a works council. Employees under 18 and all trainees may vote; employees under 25 and, since 2021, **all trainees regardless of age** may stand for election (§ 61 BetrVG). The term of office is 2 years.',
             laws: [
                 { title: '§ 60 BetrVG – Establishment and task', text: 'In companies with usually at least five employees who have not yet reached the age of 18 or who are employed for their vocational training, youth and trainee representations are elected.' },
                 { title: '§ 61 BetrVG – Voting entitlement and eligibility', text: 'Entitled to vote are all employees of the company named in § 60 (1). Eligible to stand are all employees who have not yet reached the age of 25 or who are employed for their vocational training.' },
@@ -1504,7 +1504,7 @@ Kind regards
             tips: [
                 'No works council + > 5 trainees: first initiate a works-council election (§ 17 BetrVG), then the JAV.',
                 'An election initiative can come from THREE eligible trainees.',
-                'Term of office 2 years — regular elections take place every two years from 1 October to 30 November (§ 64 (1) BetrVG).',
+                'Term of office 2 years. Regular elections take place every two years from 1 October to 30 November (§ 64 (1) BetrVG).',
                 'The JAV has strong participation rights on take-over, training and complaints.'
             ],
             email: {
@@ -1522,8 +1522,8 @@ Kind regards
         'datenschutz-ueberwachung': {
             title: '"We monitor all PCs, that\'s normal."',
             desc: 'The company secretly monitors PC activity, emails, cameras or location.',
-            verdictShort: 'Covert monitoring is prohibited — the works council must agree!',
-            verdictDetail: 'The use of technical devices for monitoring conduct or performance (cameras, keyloggers, GPS, email analysis) requires the works council\'s consent (§ 87 (1) no. 6 BetrVG). Processing employees\' data is only permitted insofar as it is necessary and with information (§ 26 BDSG). Covert monitoring is usually unlawful. Evidence from it may be inadmissible in court (as with a covert keylogger: Federal Labour Court 27.07.2017 – 2 AZR 681/16), but a ban on using it does not apply in every case; compensation for pain and suffering is possible.',
+            verdictShort: 'Covert monitoring is usually unlawful. The works council has a say in any monitoring technology.',
+            verdictDetail: 'The use of technical devices for monitoring conduct or performance (cameras, keyloggers, GPS, email analysis) requires the works council\'s consent (§ 87 (1) no. 6 BetrVG). Processing employees\' data is only permitted insofar as it is necessary and with information (§ 26 BDSG). Covert monitoring is usually unlawful. Evidence from it may be inadmissible in court (as with a covert keylogger: Federal Labour Court 27.07.2017, 2 AZR 681/16), but a ban on using it does not apply in every case; compensation for pain and suffering is possible.',
             laws: [
                 { title: '§ 26 BDSG – Processing of employee data', text: 'Personal data of employees may be processed for the purposes of the employment relationship if this is necessary for carrying out the employment relationship.' },
                 { title: '§ 87 (1) no. 6 BetrVG – Co-determination on monitoring', text: 'The works council has a right of co-determination over the introduction and use of technical devices intended to monitor the conduct or performance of employees.' },
@@ -1531,7 +1531,7 @@ Kind regards
             ],
             tips: [
                 'Ask: which data is collected? Where is it stored? Who has access?',
-                'Call the company data protection officer — free of charge for employees.',
+                'Call the company data protection officer: it is free of charge for employees.',
                 'In case of violations: inform your federal state\'s data protection supervisory authority (free of charge).',
                 'Covert monitoring → compensation may be possible; the amount depends on the individual case.'
             ],
@@ -1565,7 +1565,7 @@ Kind regards
             ],
             tips: [
                 'Check your training contract: it states how many days a week are agreed.',
-                'Under 18: a sixth working day is not allowed — say so politely but clearly.',
+                'Under 18: a sixth working day is not allowed. Say so politely but clearly.',
                 'From 18: get written confirmation of when you can take the extra day off.',
                 'Record every extra day with its hours in your time sheet.'
             ],
@@ -1584,9 +1584,9 @@ Kind regards
             }
         },
         'feiertagsarbeit': {
-            title: '"We\'re open on the public holiday — you\'re in."',
+            title: '"We\'re open on the public holiday, you\'re in."',
             desc: 'The company opens on a statutory public holiday and you are supposed to work.',
-            verdictShort: 'Off as a rule — only certain industries may, and then you get a replacement day.',
+            verdictShort: 'Off as a rule. Only certain industries may, and then you get a replacement day.',
             verdictDetail: 'Work on statutory public holidays is **generally prohibited** (§ 9 ArbZG). Exceptions exist only for certain activities, e.g. in hospitality, hospitals, transport or emergency services (§ 10 ArbZG). Anyone who works on a public holiday falling on a working day gets a **replacement rest day** within eight weeks (§ 11 ArbZG). **Minors** are specially protected: they may never work on 25 December, 1 January, Easter Sunday and 1 May, nor after 2 p.m. on 24 and 31 December; on other holidays only in the permitted industries and with a replacement day off in the same or the following week (§ 18 JArbSchG).',
             laws: [
                 { title: '§ 9 ArbZG – Sunday and holiday rest', text: 'Employees may not be employed on Sundays and statutory public holidays from midnight to midnight.' },
@@ -1594,10 +1594,10 @@ Kind regards
                 { title: '§ 18 JArbSchG – Holiday rest', text: 'Young people may not be employed on 24 and 31 December after 2 p.m. or on public holidays; never on 25 December, 1 January, Easter Sunday and 1 May.' }
             ],
             tips: [
-                'Ask which exception your company falls under — not every shop may open.',
+                'Ask which exception your company falls under: not every shop may open.',
                 'Get the replacement rest day confirmed with a date right away.',
                 'Check the collective agreement or training contract for holiday bonuses.',
-                'Under 18: 25 Dec, 1 Jan, Easter Sunday and 1 May are always off — no exceptions.'
+                'Under 18: 25 Dec, 1 Jan, Easter Sunday and 1 May are always off, no exceptions.'
             ],
             email: {
                 subject: 'Work on the public holiday [date]',
@@ -1614,8 +1614,8 @@ Kind regards
         'vor-der-berufsschule': {
             title: '"Pop into work before school."',
             desc: 'Lessons start at 8 a.m., but you are supposed to do something at work first.',
-            verdictShort: 'No — nobody may employ you before lessons that start before 9 a.m.',
-            verdictDetail: 'Since 2020 it has been in the Vocational Training Act for **all** trainees: if vocational school lessons start **before 9 a.m.**, the company may **not** employ you beforehand at all — not even "just briefly" (§ 15 (1) BBiG). Before that, this applied only to minors. If lessons start at 9 a.m. or later, work beforehand is possible in principle, but the time must be realistic: the way to school then counts towards your hours (§ 15 (2) BBiG), and you must not arrive late because of it.',
+            verdictShort: 'No. Nobody may employ you before lessons that start before 9 a.m.',
+            verdictDetail: 'Since 2020 it has been in the Vocational Training Act for **all** trainees: if vocational school lessons start **before 9 a.m.**, the company may **not** employ you beforehand at all, not even "just briefly" (§ 15 (1) BBiG). Before that, this applied only to minors. If lessons start at 9 a.m. or later, work beforehand is possible in principle, but the time must be realistic: the way to school then counts towards your hours (§ 15 (2) BBiG), and you must not arrive late because of it.',
             laws: [
                 { title: '§ 15 (1) BBiG – Release', text: 'Trainers may not employ trainees before vocational school lessons that begin before 9 a.m.' },
                 { title: '§ 15 (2) BBiG – Crediting', text: 'Vocational school time including breaks and necessary travel time is credited to the training time.' },
@@ -1624,7 +1624,7 @@ Kind regards
             tips: [
                 'Check your timetable: start before 9 a.m. = no work beforehand.',
                 'The rule also applies if you are 18 or older.',
-                'Do not arrive late at school because work held you up — that falls back on you.',
+                'Do not arrive late at school because work held you up: that falls back on you.',
                 'If it keeps happening, contact the IHK/HWK training advisers.'
             ],
             email: {
@@ -1640,19 +1640,19 @@ Kind regards
             }
         },
         'umkleidezeit': {
-            title: '"Changing clothes is your own time — before and after."',
+            title: '"Changing clothes is your own time, before and after."',
             desc: 'You have to put on work clothes at the company, but the time does not count.',
             verdictShort: 'If you must change at work, changing is working time.',
-            verdictDetail: 'The Federal Labour Court distinguishes: if the company prescribes **specific clothing** and you must **put it on at work** (hygiene, protective clothing, conspicuous uniforms you cannot or should not put on at home), then changing, including the way to the changing room, **counts as working time** and must be paid. If you may put the clothes on at home and wear them inconspicuously on the way, changing is your own business. Collective agreements may have their own rules. For trainees, this time counts as training time — and therefore also towards the maximum limits.',
+            verdictDetail: 'The Federal Labour Court distinguishes: if the company prescribes **specific clothing** and you must **put it on at work** (hygiene, protective clothing, conspicuous uniforms you cannot or should not put on at home), then changing, including the way to the changing room, **counts as working time** and must be paid. If you may put the clothes on at home and wear them inconspicuously on the way, changing is your own business. Collective agreements may have their own rules. For trainees, this time counts as training time, and therefore also towards the maximum limits.',
             laws: [
                 { title: '§ 611a BGB – Employment contract', text: 'The employer is obliged to pay the agreed remuneration (para. 2). According to case law, this also includes changing for the employer\'s benefit when clothing must be put on at work.' },
                 { title: 'BAG 19 Sep 2012 – 5 AZR 678/11', text: 'Changing times and the internal walks to change are paid working time if changing must take place at work.' }
             ],
             tips: [
-                'Ask whether you may put the clothes on at home — everything depends on that.',
+                'Ask whether you may put the clothes on at home: everything depends on that.',
                 'Note how long changing and the walk to the changing room really take.',
                 'The company must provide protective and hygiene clothing (see "protective clothing").',
-                'Check the collective agreement — it often sets a flat changing time.'
+                'Check the collective agreement: it often sets a flat changing time.'
             ],
             email: {
                 subject: 'Counting changing times',
@@ -1660,7 +1660,7 @@ Kind regards
 
 I have to put on the prescribed work clothing at the company. This takes about [X minutes] before and after work, including the way to the changing room.
 
-According to Federal Labour Court case law (BAG 19 Sep 2012 – 5 AZR 678/11), such changing times are working time. I would ask that they be counted in my training time in future.
+According to Federal Labour Court case law (BAG 19 Sep 2012, 5 AZR 678/11), such changing times are working time. I would ask that they be counted in my training time in future.
 
 Kind regards
 [Your name]`
@@ -1668,8 +1668,8 @@ Kind regards
         },
         'homeoffice-azubi': {
             title: '"Work from home today, but don\'t keep asking."',
-            desc: 'You are supposed to work from home — without tasks, without a contact person.',
-            verdictShort: 'Mobile training is allowed — leaving you alone is not.',
+            desc: 'You are supposed to work from home, without tasks, without a contact person.',
+            verdictShort: 'Mobile training is allowed. Leaving you alone is not.',
             verdictDetail: 'You have **no right to work from home**, and the company may not simply send you home if your contract does not provide for it. **Mobile training** is permitted, however, if it serves the training goal and you are actually trained there: with tasks from the training plan, a reachable trainer and feedback (§ 14 (1) no. 1 BBiG; on availability during normal company hours and monitoring of progress, § 28 (2) sentence 2 no. 3 BBiG). The company must provide the necessary hardware and software **free of charge** (§ 14 (1) no. 3 BBiG). The Working Hours Act, breaks and maximum limits apply at home just the same.',
             laws: [
                 { title: '§ 14 (1) no. 1 BBiG – Duty to train', text: 'Training companies must ensure that trainees are taught the vocational competence required to achieve the training goal and must carry out the training in a planned way, structured in time and by subject matter.' },
@@ -1677,7 +1677,7 @@ Kind regards
             ],
             tips: [
                 'Ask for fixed tasks and a fixed time when your trainer can be reached.',
-                'The company provides the laptop, software and access — you do not have to buy anything.',
+                'The company provides the laptop, software and access, so you do not have to buy anything.',
                 'Record in your training log what you learned while working from home.',
                 'Breaks and end of work apply at the kitchen table too.'
             ],
@@ -1697,14 +1697,14 @@ Kind regards
             title: '"We don\'t record hours here."',
             desc: 'There is no time recording at the company, and overtime "disappears".',
             verdictShort: 'The company must record your working time.',
-            verdictDetail: 'Since the Federal Labour Court decision of 13 Sep 2022 it has been clear: employers in Germany are **obliged to record the start and end of working time** of their employees (derived from § 3 (2) no. 1 ArbSchG, following the 2019 ECJ ruling). How exactly — time clock, app or spreadsheet — the company may decide, but "not at all" is not an option. For trainees this is doubly important: overtime must be paid or compensated (§ 17 (7) BBiG), and that only works with proof. **Regardless of that, you may always record your times yourself** — your own prompt notes are important evidence in a dispute.',
+            verdictDetail: 'Since the Federal Labour Court decision of 13 Sep 2022 it has been clear: employers in Germany are **obliged to record the start and end of working time** of their employees (derived from § 3 (2) no. 1 ArbSchG, following the 2019 ECJ ruling). How exactly (time clock, app or spreadsheet) the company may decide, but "not at all" is not an option. For trainees this is doubly important: overtime must be paid or compensated (§ 17 (7) BBiG), and that only works with proof. **Regardless of that, you may always record your times yourself**. Your own prompt notes are important evidence in a dispute.',
             laws: [
                 { title: 'BAG 13 Sep 2022 – 1 ABR 22/21', text: 'Under § 3 (2) no. 1 ArbSchG, employers are obliged to introduce a system that records the start and end of daily working time.' },
                 { title: '§ 16 (2) ArbZG – Records', text: 'Working time exceeding eight hours on working days must be recorded and kept for at least two years.' },
                 { title: '§ 17 (7) BBiG – Additional work', text: 'Employment beyond the agreed training time must be paid or compensated with time off.' }
             ],
             tips: [
-                'Write down start, end and breaks every day yourself — ideally right away.',
+                'Write down start, end and breaks every day yourself, ideally right away.',
                 'A time-tracking app with dates is better than notes on scraps of paper.',
                 'If there is a works council, ask them about time recording.',
                 'Your records also help with your training log.'
@@ -1713,7 +1713,7 @@ Kind regards
                 subject: 'Recording my working hours',
                 body: `Dear [name of trainer],
 
-I have noticed that my working hours are not currently being recorded. According to Federal Labour Court case law (BAG 13 Sep 2022 – 1 ABR 22/21), the employer is obliged to record the start and end of working time.
+I have noticed that my working hours are not currently being recorded. According to Federal Labour Court case law (BAG 13 Sep 2022, 1 ABR 22/21), the employer is obliged to record the start and end of working time.
 
 Please let me know how my hours will be recorded in future. Until then I will keep my own record, which I am happy to show you regularly.
 
@@ -1724,15 +1724,15 @@ Kind regards
         'anderer-betrieb': {
             title: '"Next week you\'re helping out at our partner company."',
             desc: 'You are supposed to work at another company that is not your training company.',
-            verdictShort: 'Only if it is part of your training — you may not be lent out as a temp.',
-            verdictDetail: 'Your training takes place at the **training site** named in your contract. Training periods at another company are possible if they **serve the training goal** and are agreed — e.g. in **joint training** (§ 10 (5) BBiG) or because your own company cannot teach certain content. Then someone there must actually train you, and the pay and obligations of your training contract continue. What is not allowed is "lending" you to another firm as **cheap help** so it saves on staff — that is not training (§ 14 (3) BBiG) and may also be unauthorised temporary agency work.',
+            verdictShort: 'Only if it is part of your training. You may not be lent out as a temp.',
+            verdictDetail: 'Your training takes place at the **training site** named in your contract. Training periods at another company are possible if they **serve the training goal** and are agreed, e.g. in **joint training** (§ 10 (5) BBiG) or because your own company cannot teach certain content. Then someone there must actually train you, and the pay and obligations of your training contract continue. What is not allowed is "lending" you to another firm as **cheap help** so it saves on staff. That is not training (§ 14 (3) BBiG) and may also be unauthorised temporary agency work.',
             laws: [
                 { title: '§ 10 (5) BBiG – Joint training', text: 'Several persons or companies may cooperate in a training network, provided responsibility for the individual training periods is ensured.' },
                 { title: '§ 14 (3) BBiG – Purpose of training', text: 'Trainees may only be given tasks that serve the purpose of the training.' }
             ],
             tips: [
                 'Ask which content from the training plan you are to learn there.',
-                'Get the arrangement in writing — with duration and a contact person on site.',
+                'Get the arrangement in writing, with duration and a contact person on site.',
                 'Your pay, vacation and vocational school continue unchanged.',
                 'If you are just cheap labour, contact the IHK/HWK training advisers.'
             ],
@@ -1755,14 +1755,14 @@ Kind regards
         'firmenwagen-fahren': {
             title: '"From now on you drive the deliveries."',
             desc: 'You have a driving licence and are supposed to drive the company car regularly.',
-            verdictShort: 'Occasionally yes, if it fits your occupation — not as a permanent task.',
+            verdictShort: 'Occasionally yes, if it fits your occupation, but not as a permanent task.',
             verdictDetail: 'Driving can be part of the training, e.g. when you take material to a site or to a customer. But if you become the **regular driver** for deliveries that have nothing to do with your occupation, that is an activity outside the training (§ 14 (3) BBiG). Important for you: you are not liable without limit for **damage to the company car**. Under the principles of employee liability, the company bears slight negligence alone, moderate negligence is shared, and only for gross negligence or intent do you pay most of it. For trainees, inexperience is taken into account as well. You must pay fines for your **own** traffic offences yourself. The car must be roadworthy and insured.',
             laws: [
                 { title: '§ 14 (3) BBiG – Purpose of training', text: 'Trainees may only be given tasks that serve the purpose of the training.' },
                 { title: 'BAG Grand Senate 27 Sep 1994 – GS 1/89', text: 'For work-related activities, the employee is liable according to the degree of fault; not at all for slight negligence.' }
             ],
             tips: [
-                'Ask whether and how the car is comprehensively insured — and who pays the excess.',
+                'Ask whether and how the car is comprehensively insured, and who pays the excess.',
                 'Before every trip, briefly check tyres, lights and load, and report defects in writing.',
                 'Note trips in your training log with the training link (customer, material, job).',
                 'For pure courier runs: politely point to the training plan.'
@@ -1782,8 +1782,8 @@ Kind regards
         'kassenfehlbetrag': {
             title: '"We\'ll take the till shortfall out of your pay."',
             desc: 'Money is missing when the till is cashed up, and you are supposed to cover it from your pay.',
-            verdictShort: 'Not just like that — liability requires fault and proof.',
-            verdictDetail: 'A **flat deduction** for till differences is not allowed. You are only liable if **fault** is proven against you, and even then under the principles of employee liability: not at all for slight negligence, proportionally for moderate negligence, mostly for gross negligence or intent. A **shortfall agreement** (liability without fault) is only valid if you receive appropriate shortfall pay for it and have sole access to the till — and in a training contract **flat-rate damages are void** (§ 12 (2) no. 4 BBiG). Even if a claim exists, the company may not take your pay below the attachment-exempt amount (§ 394 BGB).',
+            verdictShort: 'Not just like that: liability requires fault and proof.',
+            verdictDetail: 'A **flat deduction** for till differences is not allowed. You are only liable if **fault** is proven against you, and even then under the principles of employee liability: not at all for slight negligence, proportionally for moderate negligence, mostly for gross negligence or intent. A **shortfall agreement** (liability without fault) is only valid if you receive appropriate shortfall pay for it and have sole access to the till. And in a training contract **flat-rate damages are void** (§ 12 (2) no. 4 BBiG). Even if a claim exists, the company may not take your pay below the attachment-exempt amount (§ 394 BGB).',
             laws: [
                 { title: '§ 12 (2) BBiG – Void agreements', text: 'Agreements on contractual penalties, on excluding or limiting damage claims, and on setting damages as flat amounts are void.' },
                 { title: '§ 394 BGB – Set-off', text: 'To the extent a claim is not subject to attachment, set-off against it is not permitted.' },
@@ -1808,17 +1808,17 @@ Kind regards
             }
         },
         'schaden-bezahlen': {
-            title: '"You broke the device — you pay."',
+            title: '"You broke the device, you pay."',
             desc: 'Something broke while you were working, and the company wants compensation.',
-            verdictShort: 'For slight negligence you pay nothing — and trainees are given more leeway.',
-            verdictDetail: 'Damage at work is governed by **internal loss sharing**: for **slight negligence** (can happen to anyone) you are not liable at all. For **moderate** negligence the damage is shared according to the circumstances. Only for **gross negligence or intent** are you usually fully liable, and even then a cap is possible if your pay is grossly out of proportion to the damage. For trainees, age, experience and whether you were adequately instructed and supervised all count. You must handle tools and machines **with care** (§ 13 no. 5 BBiG) — but a flat amount for damage in the contract is void (§ 12 (2) BBiG).',
+            verdictShort: 'For slight negligence you pay nothing, and trainees are given more leeway.',
+            verdictDetail: 'Damage at work is governed by **internal loss sharing**: for **slight negligence** (can happen to anyone) you are not liable at all. For **moderate** negligence the damage is shared according to the circumstances. Only for **gross negligence or intent** are you usually fully liable, and even then a cap is possible if your pay is grossly out of proportion to the damage. For trainees, age, experience and whether you were adequately instructed and supervised all count. You must handle tools and machines **with care** (§ 13 no. 5 BBiG), but a flat amount for damage in the contract is void (§ 12 (2) BBiG).',
             laws: [
                 { title: 'BAG Grand Senate 27 Sep 1994 – GS 1/89', text: 'The limitation of liability applies to all work caused by the business and performed under the employment relationship.' },
                 { title: '§ 13 no. 5 BBiG – Duties', text: 'Trainees must treat tools, machines and other equipment with care.' },
                 { title: '§ 12 (2) no. 4 BBiG – Void', text: 'Agreements setting the amount of damages as flat sums are void.' }
             ],
             tips: [
-                'Report the damage immediately and honestly — concealing it quickly becomes gross misconduct.',
+                'Report the damage immediately and honestly: concealing it quickly becomes gross misconduct.',
                 'Write down how it happened and whether you had been instructed.',
                 'Do not sign anything accepting a payment before you have had advice.',
                 'If the company has insurance, it must use that first.'
@@ -1839,7 +1839,7 @@ Kind regards
             title: '"Phones stay in the locker during work."',
             desc: 'The company bans private phone use during working hours.',
             verdictShort: 'Yes, a ban on private use is generally allowed.',
-            verdictDetail: 'During working hours you owe work — so the company may **restrict or ban** private phone use (right to give instructions, § 106 GewO). Rules like "phones in the locker" are usually allowed too, especially for safety or data protection reasons. If there is a **works council**, it must co-determine such rules on conduct (§ 87 (1) no. 1 BetrVG). During **breaks** you may use your phone, because the break is your free time. And in real emergencies your family must be able to reach you, e.g. via the company phone. Violations can lead to a warning.',
+            verdictDetail: 'During working hours you owe work, so the company may **restrict or ban** private phone use (right to give instructions, § 106 GewO). Rules like "phones in the locker" are usually allowed too, especially for safety or data protection reasons. If there is a **works council**, it must co-determine such rules on conduct (§ 87 (1) no. 1 BetrVG). During **breaks** you may use your phone, because the break is your free time. And in real emergencies your family must be able to reach you, e.g. via the company phone. Violations can lead to a warning.',
             laws: [
                 { title: '§ 106 GewO – Right to give instructions', text: 'The employer may determine the content, place and time of work as well as order and conduct in the company at its reasonable discretion.' },
                 { title: '§ 87 (1) no. 1 BetrVG – Co-determination', text: 'The works council has a right of co-determination in matters of company order and employee conduct.' }
@@ -1855,14 +1855,14 @@ Kind regards
             title: '"Cover your tattoos, and get a haircut."',
             desc: 'The company sets rules on clothing, tattoos, piercings or hairstyle.',
             verdictShort: 'Clothing: often yes. Interfering with your appearance outside work: rarely.',
-            verdictDetail: 'The company may set rules on appearance if there is a **legitimate reason**: safety (no rings at machines), hygiene (tie hair back in the kitchen), customer contact (uniform clothing). Covering tattoos during work can be required in customer-facing roles. The more a rule interferes with your **personality rights** and affects you beyond working hours — e.g. cutting your hair or removing a tattoo — the weightier the reason must be; that is rarely permissible. Rules may not discriminate, e.g. on grounds of religion (AGG). Where there is a works council, a dress code is subject to co-determination.',
+            verdictDetail: 'The company may set rules on appearance if there is a **legitimate reason**: safety (no rings at machines), hygiene (tie hair back in the kitchen), customer contact (uniform clothing). Covering tattoos during work can be required in customer-facing roles. The more a rule interferes with your **personality rights** and affects you beyond working hours (e.g. cutting your hair or removing a tattoo), the weightier the reason must be; that is rarely permissible. Rules may not discriminate, e.g. on grounds of religion (AGG). Where there is a works council, a dress code is subject to co-determination.',
             laws: [
                 { title: '§ 106 GewO – Right to give instructions', text: 'The employer may specify the content, place and time of work at its reasonable discretion, insofar as these working conditions are not fixed by the employment contract, a works agreement, an applicable collective agreement or statute. This also applies to order and conduct in the company.' },
                 { title: 'Art. 2 (1) GG – Personality rights', text: 'Everyone has the right to the free development of their personality insofar as they do not violate the rights of others or offend against the constitutional order or the moral law.' },
                 { title: '§ 7 (1) AGG – Ban on discrimination', text: 'Employees may not be discriminated against on any of the grounds named in § 1 (race, ethnic origin, sex, religion, belief, disability, age, sexual identity).' }
             ],
             tips: [
-                'Ask for the reason behind the rule — safety and hygiene are usually justified.',
+                'Ask for the reason behind the rule: safety and hygiene are usually justified.',
                 'Prescribed uniforms must generally be provided by the company.',
                 'Long sleeves or plasters for tattoos are a common compromise.',
                 'For religious clothing (e.g. headscarf), get advice first.'
@@ -1882,23 +1882,23 @@ Kind regards
         'social-media-post': {
             title: '"Because of your post, you\'re getting a warning."',
             desc: 'You posted something privately about the company or colleagues.',
-            verdictShort: 'Opinions yes — insults, secrets and photos of others no.',
+            verdictShort: 'Opinions yes, but insults, secrets and photos of others no.',
             verdictDetail: 'As a trainee you too have **freedom of expression** (Art. 5 GG): objective criticism or a post about a tiring day is allowed. The limits are **insults** to your trainer, colleagues or customers, disclosing **business and trade secrets** (§ 13 no. 6 BBiG), photos or videos of colleagues without their consent, and pictures from areas where photography is forbidden. Such posts can justify a **warning**, and serious cases (e.g. gross insults) even termination for good cause (§ 22 (2) BBiG). "Private" groups and stories are not really private if colleagues are reading along.',
             laws: [
                 { title: 'Art. 5 (1) GG – Freedom of expression', text: 'Everyone has the right to express their opinion freely; limits include the right to personal honour.' },
                 { title: '§ 13 no. 6 BBiG – Confidentiality', text: 'Trainees must keep business and trade secrets confidential.' }
             ],
             tips: [
-                'No names, no photos of colleagues, no internal information — then you are almost always safe.',
+                'No names, no photos of colleagues, no internal information: then you are almost always safe.',
                 'Better sort out anger in a personal conversation or with the JAV/works council.',
                 'If you get a warning: adding a counter-statement to your personnel file is your right.',
-                'Delete a post that went too far and apologise — that counts in the assessment.'
+                'Delete a post that went too far and apologise: that counts in the assessment.'
             ]
         },
         'nebenjob': {
             title: '"A side job alongside your training? Forbidden!"',
             desc: 'You want to earn extra money at weekends or in the evenings.',
-            verdictShort: 'A side job is generally allowed — within limits.',
+            verdictShort: 'A side job is generally allowed, within limits.',
             verdictDetail: 'A **blanket ban** is invalid, because your free time is yours (freedom of occupation, Art. 12 GG). The company may prohibit a side job, however, if **legitimate interests** are affected: if it impairs your training (you arrive exhausted), if it is with a **competitor**, or if the **maximum working time** is exceeded. Hours with several employers are **added together** (§ 2 (1) ArbZG); for minors the 8 hours a day and 40 hours a week apply to all jobs combined. If your contract contains a **duty to notify**, you must report the side job. During vacation you may not take a job that contradicts the purpose of rest (§ 8 BUrlG).',
             laws: [
                 { title: '§ 2 (1) ArbZG – Working time', text: 'Working hours with several employers are to be added together.' },
@@ -1906,7 +1906,7 @@ Kind regards
                 { title: '§ 4 (5) JArbSchG – Several employers', text: 'If a young person is employed by several employers, working and shift times as well as working days are added together.' }
             ],
             tips: [
-                'Check whether your contract requires you to report a side job — if so, notify briefly in writing.',
+                'Check whether your contract requires you to report a side job. If so, notify briefly in writing.',
                 'Add up all hours: training + side job may not break the maximum limits.',
                 'No job with a direct competitor of your training company.',
                 'Make sure you get enough sleep before school and exams.'
@@ -1926,14 +1926,14 @@ Kind regards
         'urlaub-probezeit': {
             title: '"No vacation until after probation."',
             desc: 'You are new at the company and want to take a few days off in the first months.',
-            verdictShort: 'The full entitlement comes after 6 months — vacation before then is still possible.',
-            verdictDetail: 'You acquire your **full annual leave** after **six months** at the company (waiting period, § 4 BUrlG). During that time the company does not have to grant leave, but it **may**, and many do. This has nothing to do with probation, which is often shorter (1–4 months). Important: if you start in the middle of the year, you are entitled to a pro-rata share in the first year — one twelfth per full month if you no longer complete the waiting period that year (§ 5 BUrlG). If the training ends earlier, untaken leave is paid out.',
+            verdictShort: 'The full entitlement comes after 6 months, but vacation before then is still possible.',
+            verdictDetail: 'You acquire your **full annual leave** after **six months** at the company (waiting period, § 4 BUrlG). During that time the company does not have to grant leave, but it **may**, and many do. This has nothing to do with probation, which is often shorter (1–4 months). Important: if you start in the middle of the year, you are entitled to a pro-rata share in the first year: one twelfth per full month if you no longer complete the waiting period that year (§ 5 BUrlG). If the training ends earlier, untaken leave is paid out.',
             laws: [
                 { title: '§ 4 BUrlG – Waiting period', text: 'The full leave entitlement is first acquired after the employment relationship has existed for six months.' },
                 { title: '§ 5 (1) BUrlG – Partial leave', text: 'The employee is entitled to one twelfth of the annual leave for each full month of the employment relationship for periods of a calendar year in which no full leave entitlement is acquired because the waiting period is not met in that calendar year.' }
             ],
             tips: [
-                'Just ask — many companies grant leave in the first months.',
+                'Just ask: many companies grant leave in the first months.',
                 'Calculate your first-year entitlement pro rata (one twelfth per full month).',
                 'Under 18, a higher minimum leave applies (see "How much vacation").',
                 'Get approved leave confirmed in writing.'
@@ -1942,17 +1942,17 @@ Kind regards
         'urlaub-schulzeit': {
             title: '"Just take vacation on your school day."',
             desc: 'Vacation is to be placed during school time, or school days are counted as vacation.',
-            verdictShort: 'School days are not vacation — school remains compulsory.',
+            verdictShort: 'School days are not vacation: school remains compulsory.',
             verdictDetail: 'Vocational school is compulsory and **training time**, not vacation: you are released for school days (§ 15 BBiG), and they may not be deducted from your leave. Vacation only applies to days when you would otherwise be at work. For **minors** it is written into law: leave **should be given during the school holidays**, and for every school day you attend during your leave you get an **extra day of leave** (§ 19 (3) JArbSchG). For adults the same applies in effect: leave during school time is practically worthless, because compulsory schooling continues.',
             laws: [
                 { title: '§ 19 (3) JArbSchG – Vocational school', text: 'Leave should be given to vocational students during the school holidays. Where it is not given in the vocational-school holidays, an additional day of leave must be granted for every vocational-school day attended during the leave.' },
                 { title: '§ 15 (1) BBiG – Release', text: 'Trainers must release trainees to attend vocational school lessons.' }
             ],
             tips: [
-                'Plan your vacation during the school holidays — that is easiest for everyone.',
+                'Plan your vacation during the school holidays: that is easiest for everyone.',
                 'If school days are deducted from your leave, raise it in writing.',
                 'Under 18: for each school day during your leave you get a day back.',
-                'No company can excuse you from compulsory school — not even with leave.'
+                'No company can excuse you from compulsory school, not even with leave.'
             ],
             email: {
                 subject: 'School days counted as vacation',
@@ -1969,14 +1969,14 @@ Kind regards
         'resturlaub-verfaellt': {
             title: '"Your remaining leave expires on 31 December."',
             desc: 'You still have days of leave, and the company says they are gone at year end.',
-            verdictShort: 'Not automatically — the company must first ask you to take it and warn you.',
+            verdictShort: 'Not automatically: the company must first ask you to take it and warn you.',
             verdictDetail: 'Leave should be taken in the current year; carrying it over to **31 March** of the following year is possible if operational or personal reasons require it (§ 7 (3) BUrlG). **But:** since the case law of the ECJ and the Federal Labour Court, leave **only** expires if the company **asked you in good time and specifically** to take it and **clearly warned you** that it would otherwise expire. If it did not, your leave remains and moves into the next year. If you could not take leave because of illness, separate, longer deadlines apply.',
             laws: [
                 { title: '§ 7 (3) BUrlG – Carry-over', text: 'Leave must be granted and taken in the current calendar year. Carry-over is only permitted for urgent operational or personal reasons; it must then be taken in the first three months of the following year.' },
                 { title: 'BAG 19 Feb 2019 – 9 AZR 423/16', text: 'Leave as a rule only lapses if the employer has previously enabled the employee to take it and the employee nevertheless voluntarily did not.' }
             ],
             tips: [
-                'Request your leave in writing and in good time — then you have proof.',
+                'Request your leave in writing and in good time. Then you have proof.',
                 'If you got no warning about expiry, the leave does not expire.',
                 'Note your leave balance at the end of the year.',
                 'When your training ends, remaining leave is paid out (see "Leave at the end").'
@@ -1987,7 +1987,7 @@ Kind regards
 
 according to my records I still have [number] days of leave from [year]. I did not receive a request to take this leave together with a warning that it might expire.
 
-According to Federal Labour Court case law (BAG 19 Feb 2019 – 9 AZR 423/16), the leave remains in this case. Please confirm that the days will be carried over to my leave account.
+According to Federal Labour Court case law (BAG 19 Feb 2019, 9 AZR 423/16), the leave remains in this case. Please confirm that the days will be carried over to my leave account.
 
 Kind regards
 [Your name]`
@@ -1997,14 +1997,14 @@ Kind regards
             title: '"Forget your remaining leave at the end of the training."',
             desc: 'The training is ending, you still have leave left and are not being kept on.',
             verdictShort: 'What you can no longer take must be paid out.',
-            verdictDetail: 'If leave can no longer be taken in full or in part because the training or employment relationship **ends**, it must be **paid out** (§ 7 (4) BUrlG). Ideally you take it before the end — but if that was not possible, e.g. because of exams or because the training ends earlier when you pass, you are entitled to payment. It is calculated on the basis of your average earnings over the last 13 weeks (§ 11 BUrlG). If you are **kept on**, on the other hand, the leave carries over into the new employment.',
+            verdictDetail: 'If leave can no longer be taken in full or in part because the training or employment relationship **ends**, it must be **paid out** (§ 7 (4) BUrlG). Ideally you take it before the end. But if that was not possible, e.g. because of exams or because the training ends earlier when you pass, you are entitled to payment. It is calculated on the basis of your average earnings over the last 13 weeks (§ 11 BUrlG). If you are **kept on**, on the other hand, the leave carries over into the new employment.',
             laws: [
                 { title: '§ 7 (4) BUrlG – Payment in lieu', text: 'If leave can no longer be granted in full or in part because the employment ends, it must be paid out.' },
                 { title: '§ 11 BUrlG – Holiday pay', text: 'Holiday pay is based on the average earnings of the last thirteen weeks before the leave begins.' }
             ],
             tips: [
                 'Plan remaining leave early, but keep exam dates in mind.',
-                'If you pass the final exam early, the training ends when the result is announced (§ 21 (2) BBiG) — even before the contract end date.',
+                'If you pass the final exam early, the training ends when the result is announced (§ 21 (2) BBiG), even before the contract end date.',
                 'Check your last payslip for the leave payment.',
                 'Watch the cut-off periods in your contract: claim promptly in writing.'
             ],
@@ -2022,9 +2022,9 @@ Kind regards
         },
         'sonderurlaub': {
             title: '"You have to take vacation for the funeral."',
-            desc: 'A special occasion — a death, your own wedding, a birth — and you are told to use leave.',
-            verdictShort: 'For important personal reasons you get paid time off — as a trainee, guaranteed.',
-            verdictDetail: 'If you are **prevented from working through no fault of your own for a reason relating to you personally**, your pay must continue for a relatively short time. For trainees this is written in § 19 (1) no. 2 BBiG — and because deviations to your disadvantage are void (§ 25 BBiG), the training contract cannot exclude it (in normal employment contracts § 616 BGB can partly be excluded). Recognised occasions include the **death of close relatives**, your **own wedding**, the **birth of your own child**, a summons to court or an authority. A private house move usually does not count. How many days depends on the occasion; collective agreements often give concrete numbers (usually 1–2 days).',
+            desc: 'A special occasion (a death, your own wedding, a birth) and you are told to use leave.',
+            verdictShort: 'For important personal reasons you get paid time off; as a trainee, guaranteed.',
+            verdictDetail: 'If you are **prevented from working through no fault of your own for a reason relating to you personally**, your pay must continue for a relatively short time. For trainees this is written in § 19 (1) no. 2 BBiG, and because deviations to your disadvantage are void (§ 25 BBiG), the training contract cannot exclude it (in normal employment contracts § 616 BGB can partly be excluded). Recognised occasions include the **death of close relatives**, your **own wedding**, the **birth of your own child**, a summons to court or an authority. A private house move usually does not count. How many days depends on the occasion; collective agreements often give concrete numbers (usually 1–2 days).',
             laws: [
                 { title: '§ 19 (1) no. 2 BBiG – Continued pay', text: 'Pay continues for up to six weeks if trainees are prevented through no fault of their own, for another reason relating to them personally, from fulfilling their duties.' },
                 { title: '§ 25 BBiG – Mandatory', text: 'An agreement deviating from these provisions to the trainee\'s disadvantage is void.' },
@@ -2052,13 +2052,13 @@ Kind regards
             title: '"Doctor\'s appointments are for after work."',
             desc: 'You have a doctor\'s appointment during working hours and are told to take leave or make up the time.',
             verdictShort: 'If there is no other way, you get paid time off.',
-            verdictDetail: 'In principle you should schedule doctor\'s appointments **outside working hours** where possible. If there is **no other way** — e.g. acute symptoms, a specialist who only offers morning appointments, or a test that must take place in the morning on an empty stomach — you must be given **paid time off** for the appointment including travel (§ 19 (1) no. 2 BBiG; for employees § 616 BGB). You do not have to make up the time or take leave. **Minors** must be released without loss of pay for the examinations required under the Youth Employment Protection Act (§ 43 JArbSchG). If you are unfit for work, the normal sick note applies anyway.',
+            verdictDetail: 'In principle you should schedule doctor\'s appointments **outside working hours** where possible. If there is **no other way** (e.g. acute symptoms, a specialist who only offers morning appointments, or a test that must take place in the morning on an empty stomach), you must be given **paid time off** for the appointment including travel (§ 19 (1) no. 2 BBiG; for employees § 616 BGB). You do not have to make up the time or take leave. **Minors** must be released without loss of pay for the examinations required under the Youth Employment Protection Act (§ 43 JArbSchG). If you are unfit for work, the normal sick note applies anyway.',
             laws: [
                 { title: '§ 19 (1) no. 2 BBiG – Continued pay', text: 'Trainees must continue to be paid for up to six weeks if they are prevented, through no fault of their own and for another reason relating to them personally, from performing their duties under the training relationship.' },
                 { title: '§ 43 JArbSchG – Release', text: 'The employer must release young people for the medical examinations under this Section; there may be no loss of pay.' }
             ],
             tips: [
-                'First try for an appointment outside working hours — that strengthens your position.',
+                'First try for an appointment outside working hours: that strengthens your position.',
                 'Ask the practice for a certificate of the appointment and its duration.',
                 'Let them know in good time and enter the appointment in your time record.',
                 'Flexitime? Then the company can ask you to schedule it in your free time.'
@@ -2078,23 +2078,23 @@ Kind regards
         'bildungsurlaub': {
             title: '"Educational leave? Not for trainees."',
             desc: 'You want to attend a seminar and take educational leave for it.',
-            verdictShort: 'In most federal states yes — but the rules are a matter for each state.',
+            verdictShort: 'In most federal states yes, but the rules are a matter for each state.',
             verdictDetail: '**Educational leave** (depending on the state also called education time or educational release) is **additional paid leave** for recognised further training and does not come out of your annual leave. It is governed by **state laws**: most federal states have such a law, **Bavaria and Saxony** do not. Whether and for what trainees may take it is decided by each state; several states limit it for trainees to political education or to a few days during the training. Otherwise 5 days a year is common, often 10 days over two years. The course must be recognised in the state, and the application usually has to reach the company several weeks in advance.',
             laws: [
                 { title: 'State laws on educational release', text: 'Employees are entitled to paid release for recognised courses under the conditions of the respective state law; Bavaria and Saxony have no such law.' }
             ],
             tips: [
-                'Search for "Bildungsurlaub" plus your federal state — the trainee rules are listed there.',
+                'Search for "Bildungsurlaub" plus your federal state: the trainee rules are listed there.',
                 'Choose a course recognised for your federal state.',
                 'Apply in writing within your state\'s deadline (often 6 weeks in advance).',
-                'Educational leave is additional — your annual leave stays untouched.'
+                'Educational leave is additional: your annual leave stays untouched.'
             ]
         },
         'berichtsheft-zuhause': {
             title: '"You write your training log at home."',
-            desc: 'There is no time at work for the training record — you are supposed to keep it in your free time.',
-            verdictShort: 'No — the company must give you time for it at your workplace.',
-            verdictDetail: 'Keeping the training record (the **training log**) is your duty (§ 13 no. 7 BBiG) — but it is **training time**, not free time. The company must expressly **give you the opportunity to keep it at your workplace** and **review it regularly** (§ 14 (2) BBiG). So it may not refer you to your evenings. This matters because the training log is a requirement for admission to the final exam (§ 43 (1) no. 2 BBiG): without kept records you cannot sit the exam. Whether it is on paper or electronic is set in the training contract.',
+            desc: 'There is no time at work for the training record, so you are supposed to keep it in your free time.',
+            verdictShort: 'No. The company must give you time for it at your workplace.',
+            verdictDetail: 'Keeping the training record (the **training log**) is your duty (§ 13 no. 7 BBiG), but it is **training time**, not free time. The company must expressly **give you the opportunity to keep it at your workplace** and **review it regularly** (§ 14 (2) BBiG). So it may not refer you to your evenings. This matters because the training log is a requirement for admission to the final exam (§ 43 (1) no. 2 BBiG): without kept records you cannot sit the exam. Whether it is on paper or electronic is set in the training contract.',
             laws: [
                 { title: '§ 14 (2) BBiG – Training record', text: 'Trainers must encourage trainees to keep training records and review them regularly. Trainees must be given the opportunity to keep the record at their workplace.' },
                 { title: '§ 13 no. 7 BBiG – Duty', text: 'Trainees must keep a written or electronic training record.' },
@@ -2102,9 +2102,9 @@ Kind regards
             ],
             tips: [
                 'Suggest a fixed time each week, e.g. 30 minutes on Fridays.',
-                'Write promptly — at the end of the week you still remember what you did.',
+                'Write promptly: at the end of the week you still remember what you did.',
                 'A digital training log saves time if your company allows electronic records.',
-                'If there is no time, note that — it matters if admission becomes an issue.'
+                'If there is no time, note that. It matters if admission becomes an issue.'
             ],
             email: {
                 subject: 'Time for the training record',
@@ -2121,14 +2121,14 @@ Kind regards
         'berichtsheft-unterschrift': {
             title: '"I\'ll sign the training log sometime."',
             desc: 'Your trainer has not signed off your records for months.',
-            verdictShort: 'Reviewing is mandatory — missing records can cause admission problems.',
+            verdictShort: 'Reviewing is mandatory: missing records can cause admission problems.',
             verdictDetail: 'Your trainer must **review your training records regularly** (§ 14 (2) BBiG); in practice that means countersigning them. If they let it slide, that is **their** breach of duty, not yours. It becomes critical before the final exam: only those who have submitted the required records are admitted (§ 43 (1) no. 2 BBiG). Many chambers check the signatures. So: keep your log complete and without gaps, submit it regularly and note when you submitted it. If the signature still does not come, contact the IHK/HWK early.',
             laws: [
                 { title: '§ 14 (2) BBiG – Review', text: 'Trainers must encourage trainees to keep training records and review them regularly.' },
                 { title: '§ 43 (1) no. 2 BBiG – Admission', text: 'Anyone who has submitted the required written or electronic training record is to be admitted to the final exam.' }
             ],
             tips: [
-                'Submit the records at a fixed rhythm, e.g. monthly — and note the date.',
+                'Submit the records at a fixed rhythm, e.g. monthly, and note the date.',
                 'A digital training log with an approval link makes signing off easier for your trainer.',
                 'Signatures missing shortly before exam registration: ask the IHK/HWK immediately.',
                 'Do not rewrite anything that has already been signed off.'
@@ -2149,7 +2149,7 @@ Kind regards
             title: '"After block teaching you\'re coming in for the afternoon."',
             desc: 'You have a week of block teaching and are still expected at work.',
             verdictShort: 'In a block week of at least 25 hours you are off for the whole week.',
-            verdictDetail: 'With **block teaching** of at least **25 scheduled hours on at least five days**, the company may **not employ you** that week (§ 15 (1) BBiG) — this has applied to all trainees since 2020. Only **in-company training sessions** of up to **two hours a week** are allowed, e.g. a short lesson at the company, not normal work. The block week counts with your average weekly training time (§ 15 (2) BBiG), so you have no minus hours.',
+            verdictDetail: 'With **block teaching** of at least **25 scheduled hours on at least five days**, the company may **not employ you** that week (§ 15 (1) BBiG). This has applied to all trainees since 2020. Only **in-company training sessions** of up to **two hours a week** are allowed, e.g. a short lesson at the company, not normal work. The block week counts with your average weekly training time (§ 15 (2) BBiG), so you have no minus hours.',
             laws: [
                 { title: '§ 15 (1) BBiG – Block teaching', text: 'Trainers must release trainees in vocational-school weeks with scheduled block teaching of at least 25 hours on at least five days. In that case, additional in-company training sessions of up to two hours a week are permitted.' },
                 { title: '§ 15 (2) BBiG – Crediting', text: 'The following are credited to the trainees\' training time: vocational-school weeks under paragraph 1 sentence 2 no. 3 at the average weekly training time.' }
@@ -2174,9 +2174,9 @@ Kind regards
         },
         'berufsschule-fehlen': {
             title: '"Skipping school has consequences."',
-            desc: 'You missed vocational school without an excuse — what may the company do?',
-            verdictShort: 'Yes — vocational school is compulsory, and absences can lead to dismissal.',
-            verdictDetail: 'You are released for lessons, but you are also **obliged to attend** (§ 13 no. 2 BBiG); the company must encourage you to attend school (§ 14 (1) no. 4 BBiG) and may ask for proof of attendance. Unexcused absence is a **breach of duty**: there can be a **warning**, you lose your right to pay for the time skipped, and repeated truancy after a warning can be a **good cause for termination** (§ 22 (2) BBiG). On top of that, there are consequences under state school law. If you are ill, your sick note also covers school — but you must inform the school separately under its rules.',
+            desc: 'You missed vocational school without an excuse. What may the company do?',
+            verdictShort: 'Yes: vocational school is compulsory, and absences can lead to dismissal.',
+            verdictDetail: 'You are released for lessons, but you are also **obliged to attend** (§ 13 no. 2 BBiG); the company must encourage you to attend school (§ 14 (1) no. 4 BBiG) and may ask for proof of attendance. Unexcused absence is a **breach of duty**: there can be a **warning**, you lose your right to pay for the time skipped, and repeated truancy after a warning can be a **good cause for termination** (§ 22 (2) BBiG). On top of that, there are consequences under state school law. If you are ill, your sick note also covers school, but you must inform the school separately under its rules.',
             laws: [
                 { title: '§ 13 no. 2 BBiG – Attendance', text: 'Trainees are obliged to take part in training measures for which they are released under § 15.' },
                 { title: '§ 14 (1) no. 4 BBiG – Encouragement', text: 'Trainers must encourage trainees to attend vocational school.' },
@@ -2184,22 +2184,22 @@ Kind regards
             ],
             tips: [
                 'Ill? Report to the company AND to the school according to its rules.',
-                'If you have received a warning, take it seriously — the next one may be the last.',
+                'If you have received a warning, take it seriously: the next one may be the last.',
                 'Problems at school? Talk to a teacher, trainer or training adviser before you skip.',
                 'Late because of the bus or train: report it to the school immediately and keep proof.'
             ]
         },
         'schulbuecher-kosten': {
             title: '"You pay for school books and calculators yourself."',
-            desc: 'You need books and materials for vocational school — who pays?',
-            verdictShort: 'Materials for the company: the company pays — school books often you or the state.',
-            verdictDetail: 'The company must provide you **free of charge with all training materials** you need for **in-company training and the exams**: tools, materials, specialist literature, and for mobile training also hardware and software (§ 14 (1) no. 3 BBiG). Materials required **only by the vocational school** are, according to the prevailing view, **not** included. Whether you have to buy school books yourself is regulated by the federal states through **free learning materials** rules — in some states the school provides books free of charge or on loan, in others you pay a contribution. Many companies and collective agreements cover the costs voluntarily anyway. If you also need the same book at work or for the exam, it is a training material.',
+            desc: 'You need books and materials for vocational school. Who pays?',
+            verdictShort: 'Materials for the company: the company pays. School books often you or the state.',
+            verdictDetail: 'The company must provide you **free of charge with all training materials** you need for **in-company training and the exams**: tools, materials, specialist literature, and for mobile training also hardware and software (§ 14 (1) no. 3 BBiG). Materials required **only by the vocational school** are, according to the prevailing view, **not** included. Whether you have to buy school books yourself is regulated by the federal states through **free learning materials** rules: in some states the school provides books free of charge or on loan, in others you pay a contribution. Many companies and collective agreements cover the costs voluntarily anyway. If you also need the same book at work or for the exam, it is a training material.',
             laws: [
                 { title: '§ 14 (1) no. 3 BBiG – Training materials', text: 'Trainers must provide trainees free of charge with the training materials, in particular tools, materials and specialist literature, required for the training and for taking intermediate and final exams.' }
             ],
             tips: [
                 'Ask the school about lending or free learning materials in your state.',
-                'Ask the company — many cover school books voluntarily.',
+                'Ask the company: many cover school books voluntarily.',
                 'Exam literature and reference books you also use at work must be provided by the company.',
                 'Keep receipts: work materials you paid for yourself are tax-deductible.'
             ]
@@ -2207,17 +2207,17 @@ Kind regards
         'zwischenpruefung': {
             title: '"You don\'t need to go to the intermediate exam, it doesn\'t count."',
             desc: 'The company wants you at work on the day of the intermediate exam.',
-            verdictShort: 'Yes you do — no participation, no admission to the final exam.',
-            verdictDetail: 'Taking part in the **intermediate exam** is a requirement for **admission to the final exam** (§ 43 (1) no. 2 BBiG) — even if its result does not count towards the grade in many occupations. In the **stretched final exam** there is "Part 1" instead of the intermediate exam, and it **does count** towards the final result. You must be **released with pay** for the exam (§ 15 (1) BBiG, § 19 (1) BBiG), and the company must register you with the chamber. Keeping you from it puts your qualification at risk.',
+            verdictShort: 'Yes you do: no participation, no admission to the final exam.',
+            verdictDetail: 'Taking part in the **intermediate exam** is a requirement for **admission to the final exam** (§ 43 (1) no. 2 BBiG), even if its result does not count towards the grade in many occupations. In the **stretched final exam** there is "Part 1" instead of the intermediate exam, and it **does count** towards the final result. You must be **released with pay** for the exam (§ 15 (1) BBiG, § 19 (1) BBiG), and the company must register you with the chamber. Keeping you from it puts your qualification at risk.',
             laws: [
                 { title: '§ 43 (1) no. 2 BBiG – Admission', text: 'Anyone who has taken part in the prescribed intermediate exams is to be admitted to the final exam.' },
                 { title: '§ 15 (1) BBiG – Release', text: 'Trainers must release trainees to take part in exams and training measures that must be carried out outside the training site under public-law or contractual provisions.' }
             ],
             tips: [
                 'Pass on the exam date early and get it confirmed in writing.',
-                'Ask whether you have a stretched exam — then Part 1 counts.',
+                'Ask whether you have a stretched exam: then Part 1 counts.',
                 'Contact the chamber if you do not receive an invitation.',
-                'Exam day is training time — no leave, no minus hours.'
+                'Exam day is training time: no leave, no minus hours.'
             ],
             email: {
                 subject: 'Intermediate exam on [date]',
@@ -2234,8 +2234,8 @@ Kind regards
         'pruefungsgebuehr': {
             title: '"You pay the exam fee."',
             desc: 'The company wants you to repay the cost of the intermediate or final exam.',
-            verdictShort: 'No — the training company bears the cost of exams.',
-            verdictDetail: 'The chamber\'s **exam fees** for intermediate and final exams are borne by the **training company**; they are part of the cost of training. For you as a trainee the final exam is expressly **free of charge** (§ 37 (4) BBiG; this applies to the intermediate exam accordingly via § 48 (1) BBiG). Everything you need **for the exam** (exam materials, workpieces, tools) must also be provided free of charge (§ 14 (1) no. 3 BBiG). An agreement under which you pay for your training is **void** (§ 12 (2) no. 1 BBiG). This also applies to a **retake** as long as you are still in training. After the training relationship ends — e.g. if you retake an exam later without a contract — it may be different.',
+            verdictShort: 'No, the training company bears the cost of exams.',
+            verdictDetail: 'The chamber\'s **exam fees** for intermediate and final exams are borne by the **training company**; they are part of the cost of training. For you as a trainee the final exam is expressly **free of charge** (§ 37 (4) BBiG; this applies to the intermediate exam accordingly via § 48 (1) BBiG). Everything you need **for the exam** (exam materials, workpieces, tools) must also be provided free of charge (§ 14 (1) no. 3 BBiG). An agreement under which you pay for your training is **void** (§ 12 (2) no. 1 BBiG). This also applies to a **retake** as long as you are still in training. After the training relationship ends (e.g. if you retake an exam later without a contract), it may be different.',
             laws: [
                 { title: '§ 14 (1) no. 3 BBiG – Training materials', text: 'Trainers must provide free of charge the materials required for taking intermediate and final exams.' },
                 { title: '§ 12 (2) no. 1 BBiG – Void', text: 'An agreement obliging trainees to pay compensation for their vocational training is void.' }
@@ -2261,7 +2261,7 @@ Kind regards
         'vorzeitige-zulassung': {
             title: '"Take the exam early? Not with us."',
             desc: 'Your grades are good and you want to bring the final exam forward.',
-            verdictShort: 'Yes you can — the chamber decides admission, not the company alone.',
+            verdictShort: 'Yes you can: the chamber decides admission, not the company alone.',
             verdictDetail: 'If your **performance** justifies it, you can be admitted to the final exam **before the end of the training period** (§ 45 (1) BBiG). The company and the vocational school are **consulted**, but the chamber decides. Good grades at school and good performance at work are typical; many chambers bring it forward by up to six months. This is different from **shortening** the training period at or shortly after signing the contract, which company and trainee apply for **jointly** (§ 8 (1) BBiG). Anyone who passes early ends the training when the result is announced.',
             laws: [
                 { title: '§ 45 (1) BBiG – Early admission', text: 'Trainees may be admitted to the final exam before the end of their training period after consulting the trainer and the vocational school, if their performance justifies it.' },
@@ -2270,7 +2270,7 @@ Kind regards
             tips: [
                 'Ask your chamber about its criteria (often an average grade of 2.0 or better).',
                 'Get a statement from the vocational school early.',
-                'Watch the registration deadlines — often several months before the exam date.',
+                'Watch the registration deadlines, which are often several months before the exam date.',
                 'Plan your study time: early also means less preparation.'
             ]
         },
@@ -2278,7 +2278,7 @@ Kind regards
             title: '"Passed? Keep working for now, the contract will come later."',
             desc: 'You passed the final exam and keep working without a new contract.',
             verdictShort: 'Then you automatically have a permanent employment contract.',
-            verdictDetail: 'The training ends when the **exam result is announced** if you pass before the contractual end date (§ 21 (2) BBiG). If you **keep working** afterwards without anything else being expressly agreed, a **permanent employment relationship** arises automatically (§ 24 BBiG) — with a skilled worker\'s salary instead of training pay. A fixed-term contract presented later no longer changes that, because a fixed term must be agreed in writing before work begins. Your salary then follows the collective agreement, your agreement, or what is customary at the company for comparable skilled workers.',
+            verdictDetail: 'The training ends when the **exam result is announced** if you pass before the contractual end date (§ 21 (2) BBiG). If you **keep working** afterwards without anything else being expressly agreed, a **permanent employment relationship** arises automatically (§ 24 BBiG), with a skilled worker\'s salary instead of training pay. A fixed-term contract presented later no longer changes that, because a fixed term must be agreed in writing before work begins. Your salary then follows the collective agreement, your agreement, or what is customary at the company for comparable skilled workers.',
             laws: [
                 { title: '§ 21 (2) BBiG – End', text: 'If trainees pass the final exam before the end of the training period, the training relationship ends when the examination board announces the result.' },
                 { title: '§ 24 BBiG – Continued work', text: 'If trainees are employed after the training relationship without anything being expressly agreed, an employment relationship of indefinite duration is deemed to have been established.' },
@@ -2286,7 +2286,7 @@ Kind regards
             ],
             tips: [
                 'Note the date on which the result was announced to you.',
-                'From then on you are entitled to a skilled worker\'s salary — not training pay.',
+                'From then on you are entitled to a skilled worker\'s salary, not training pay.',
                 'Do not sign a fixed-term contract presented afterwards without checking it.',
                 'Get your continued employment confirmed in writing.'
             ],
@@ -2306,7 +2306,7 @@ Kind regards
             title: '"Your pay is coming a bit later this month."',
             desc: 'Your training pay is not in your account at the end of the month.',
             verdictShort: 'It must arrive by the last working day of the month at the latest.',
-            verdictDetail: 'Training pay for the current month must be paid **no later than the last working day of the month** (§ 18 (2) BBiG). That is a fixed statutory deadline — payment "in the middle of next month" is not allowed for trainees, not even by contract (§ 25 BBiG). If the company does not pay, it is **in default** from the following day and owes **default interest** (§§ 286, 288 BGB). If pay is repeatedly or permanently withheld, that can be a **good cause** for you to terminate the training yourself (§ 22 (2) no. 1 BBiG) — get advice before doing so.',
+            verdictDetail: 'Training pay for the current month must be paid **no later than the last working day of the month** (§ 18 (2) BBiG). That is a fixed statutory deadline: payment "in the middle of next month" is not allowed for trainees, not even by contract (§ 25 BBiG). If the company does not pay, it is **in default** from the following day and owes **default interest** (§§ 286, 288 BGB). If pay is repeatedly or permanently withheld, that can be a **good cause** for you to terminate the training yourself (§ 22 (2) no. 1 BBiG). Get advice before doing so.',
             laws: [
                 { title: '§ 18 (2) BBiG – Due date', text: 'Pay for the current calendar month is due no later than the last working day of the month.' },
                 { title: '§ 286 (2) no. 1 BGB – Default', text: 'A reminder is not required if a time determined by the calendar is set for performance.' },
@@ -2334,15 +2334,15 @@ Kind regards
             title: '"If you quit, you pay back the training costs."',
             desc: 'Your contract contains a repayment clause or contractual penalty for quitting.',
             verdictShort: 'Such clauses are void in a training contract.',
-            verdictDetail: 'The Vocational Training Act expressly prohibits trainees paying for their training. **Void** are agreements on **compensation for the vocational training**, **contractual penalties**, **excluding or limiting damage claims** and **damages as flat amounts** (§ 12 (2) BBiG). A clause "if you quit you pay €X" or "repayment of course costs" is therefore invalid — whether or not you signed it. The rest of the contract remains valid. Only for genuine, proven damage after an unjustified ending of the contract can the company claim compensation, and strict deadlines apply (§ 23 BBiG).',
+            verdictDetail: 'The Vocational Training Act expressly prohibits trainees paying for their training. **Void** are agreements on **compensation for the vocational training**, **contractual penalties**, **excluding or limiting damage claims** and **damages as flat amounts** (§ 12 (2) BBiG). A clause "if you quit you pay €X" or "repayment of course costs" is therefore invalid, whether or not you signed it. The rest of the contract remains valid. Only for genuine, proven damage after an unjustified ending of the contract can the company claim compensation, and strict deadlines apply (§ 23 BBiG).',
             laws: [
                 { title: '§ 12 (2) BBiG – Void agreements', text: 'Agreements obliging trainees to pay compensation for their training, contractual penalties, excluding or limiting damage claims and setting damages as flat amounts are void.' },
                 { title: '§ 23 BBiG – Damages', text: 'If the training relationship is ended early after probation, the trainer or trainee may claim damages if the other party is responsible for the reason for the termination. This does not apply to termination under § 22 (2) no. 2. The claim lapses if it is not asserted within three months of the end of the training relationship.' }
             ],
             tips: [
-                'Do not sign a repayment agreement — it would be void anyway.',
+                'Do not sign a repayment agreement. It would be void anyway.',
                 'If money is withheld from your last pay, reclaim it in writing.',
-                'Have the contract checked by the IHK/HWK — it only registers lawful contracts.',
+                'Have the contract checked by the IHK/HWK: it only registers lawful contracts.',
                 'Further training AFTER your apprenticeship may be governed differently.'
             ],
             email: {
@@ -2360,23 +2360,23 @@ Kind regards
         'lehrgeld': {
             title: '"You pay a fee for the training place."',
             desc: 'You are supposed to pay an apprenticeship fee, school fee or a fee for the training place.',
-            verdictShort: 'No — in dual training you pay nothing, you get paid.',
+            verdictShort: 'No. In dual training you pay nothing, you get paid.',
             verdictDetail: 'In **dual training under the BBiG or the Crafts Code** you are entitled to **appropriate pay** (§ 17 BBiG), and any agreement requiring you to pay for the training is **void** (§ 12 (2) no. 1 BBiG). "Apprenticeship fees" have not existed for decades. It is different for **school-based training** at private schools (e.g. some health or design occupations): school fees may apply there because there is no training contract with a company. So check whether your contract is a vocational training contract registered with the chamber.',
             laws: [
                 { title: '§ 12 (2) no. 1 BBiG – Void', text: 'An agreement obliging trainees to pay compensation for their vocational training is void.' },
                 { title: '§ 17 (1) BBiG – Pay', text: 'Trainers must grant trainees appropriate pay.' }
             ],
             tips: [
-                'Do not pay anything up front — reputable training companies do not charge money.',
+                'Do not pay anything up front: reputable training companies do not charge money.',
                 'Ask whether the contract will be registered with the IHK/HWK.',
                 'For school-based training: check school fee reimbursement or BAföG.',
                 'Suspect a scam? Inform the chamber or a consumer advice centre.'
             ]
         },
         'bleibeverpflichtung': {
-            title: '"After the training you stay with us for two years — it\'s in the contract."',
+            title: '"After the training you stay with us for two years. It\'s in the contract."',
             desc: 'The training contract obliges you to stay at the company after qualifying.',
-            verdictShort: 'Such a clause is void — unless agreed voluntarily in the last six months.',
+            verdictShort: 'Such a clause is void, unless agreed voluntarily in the last six months.',
             verdictDetail: 'Agreements that **restrict** your professional activity for the time **after the training** are **void** (§ 12 (1) BBiG). This includes stay-on clauses, non-compete clauses and "you may not go to a competitor". After your training you are free to choose where you work. **The only exception:** you voluntarily commit **within the last six months** of the training to enter into employment with your training company afterwards. A clause signed when the contract was concluded does not apply.',
             laws: [
                 { title: '§ 12 (1) BBiG – Void agreements', text: 'An agreement restricting trainees in their professional activity after the end of the training relationship is void. This does not apply if trainees commit within the last six months to enter into employment with the trainer afterwards.' }
@@ -2391,8 +2391,8 @@ Kind regards
         'kost-und-logis': {
             title: '"We\'ll deduct food and your room from your pay."',
             desc: 'The company provides accommodation or meals and offsets them against your pay.',
-            verdictShort: 'Allowed — but at most at official benefit-in-kind values and never more than 75% of pay.',
-            verdictDetail: 'Benefits in kind such as **accommodation** or **meals** may be offset against pay, but only at the official social-insurance **benefit-in-kind values** — not at an invented price — and **at most up to 75% of gross pay** (§ 17 (6) BBiG). So at least a quarter must always remain for you in cash. It must be agreed, usually in the training contract. If you cannot use the benefit for a legitimate reason (e.g. because you are ill at home), it is paid to you in cash (§ 19 (2) BBiG). This occurs mainly in hotels, hospitality and agriculture.',
+            verdictShort: 'Allowed, but at most at official benefit-in-kind values and never more than 75% of pay.',
+            verdictDetail: 'Benefits in kind such as **accommodation** or **meals** may be offset against pay, but only at the official social-insurance **benefit-in-kind values** (not at an invented price) and **at most up to 75% of gross pay** (§ 17 (6) BBiG). So at least a quarter must always remain for you in cash. It must be agreed, usually in the training contract. If you cannot use the benefit for a legitimate reason (e.g. because you are ill at home), it is paid to you in cash (§ 19 (2) BBiG). This occurs mainly in hotels, hospitality and agriculture.',
             laws: [
                 { title: '§ 17 (6) BBiG – Benefits in kind', text: 'Benefits in kind may be offset at the benefit-in-kind values set under SGB IV, but not beyond 75 percent of gross pay.' },
                 { title: '§ 19 (2) BBiG – Cash compensation', text: 'If trainees cannot take benefits in kind for a legitimate reason during the period of continued pay, these are to be compensated at the benefit-in-kind values.' }
@@ -2418,7 +2418,7 @@ Kind regards
         'weihnachtsgeld-azubi': {
             title: '"Only permanent staff get a Christmas bonus."',
             desc: 'Everyone at the company gets a Christmas or holiday bonus, except the trainees.',
-            verdictShort: 'There is no statutory right — but a collective agreement, contract or equal treatment can give one.',
+            verdictShort: 'There is no statutory right, but a collective agreement, contract or equal treatment can give one.',
             verdictDetail: 'There is no **statutory** Christmas or holiday bonus. A right can arise, however, from a **collective agreement** (often expressly including trainees), your **training contract**, a **works agreement** or **company practice** (the company has paid it without reservation for several years). If the company pays voluntarily, it must observe the **principle of equal treatment**: it may only exclude groups for an **objective reason**. Such a reason can lie in the purpose of the payment (e.g. rewarding company loyalty); a mere "trainees get nothing" is not always enough. **How much?** There is no statutory amount; it is set in the collective agreement or your contract and varies widely. WSI reports Christmas bonus and holiday pay together at sometimes over 120% of a monthly allowance, for example in the chemical industry, and 100% or more in the metal and electrical industry, depending on the region. Without a collective agreement it can also be nothing.',
             laws: [
                 { title: 'Principle of equal treatment (BAG)', text: 'If an employer grants voluntary benefits according to a recognisable system, it may not exclude individual employees or groups without an objective reason.' },
@@ -2435,14 +2435,14 @@ Kind regards
         'fahrtkosten-arbeit': {
             title: '"Nobody pays for your commute."',
             desc: 'You commute to work every day and wonder whether you are entitled to anything.',
-            verdictShort: 'Usually true — but you get something back through your tax return.',
-            verdictDetail: 'The way from home to work is generally **your own business**; the company does not have to pay for it unless a collective or training contract says so. Many companies voluntarily pay for a **job ticket** or a subsidy — **tax-free** for public transport (§ 3 no. 15 EStG). In your **tax return** you can claim the **commuter allowance**: since 2026 **38 cents per kilometre** of the one-way distance, from the first kilometre (§ 9 (1) no. 4 EStG). This is worthwhile above all if income tax was withheld. Trips to changing work locations or to inter-company courses are a different matter (see "Travel time to a branch").',
+            verdictShort: 'Usually true, but you get something back through your tax return.',
+            verdictDetail: 'The way from home to work is generally **your own business**; the company does not have to pay for it unless a collective or training contract says so. Many companies voluntarily pay for a **job ticket** or a subsidy, **tax-free** for public transport (§ 3 no. 15 EStG). In your **tax return** you can claim the **commuter allowance**: since 2026 **38 cents per kilometre** of the one-way distance, from the first kilometre (§ 9 (1) no. 4 EStG). This is worthwhile above all if income tax was withheld. Trips to changing work locations or to inter-company courses are a different matter (see "Travel time to a branch").',
             laws: [
                 { title: '§ 9 (1) no. 4 EStG – Commuter allowance', text: 'For trips between home and the first place of work, a commuter allowance per full kilometre of distance is to be applied for each working day (since 2026: €0.38 from the first kilometre).' },
                 { title: '§ 3 no. 15 EStG – Job ticket', text: 'Employer subsidies for public transport paid in addition to the wages already owed are tax-free.' }
             ],
             tips: [
-                'Ask about a job ticket or travel subsidy — many companies pay voluntarily.',
+                'Ask about a job ticket or travel subsidy: many companies pay voluntarily.',
                 'File a tax return: as a trainee you often get withheld income tax back in full.',
                 'Note your working days and the distance for the commuter allowance.'
             ]
@@ -2450,23 +2450,23 @@ Kind regards
         'kindergeld-bab': {
             title: '"As a trainee you don\'t get child benefit any more."',
             desc: 'You now earn money yourself and wonder about child benefit and allowances.',
-            verdictShort: 'Yes you do — during your first training there is child benefit, however much you earn.',
+            verdictShort: 'Yes you do: during your first training there is child benefit, however much you earn.',
             verdictDetail: 'For children in their **first vocational training** there is **child benefit until the 25th birthday**, **regardless of how much training pay you earn** (§ 32 (4) EStG). It is usually paid to your parents, who can pass it on to you. If, because of the training, you **no longer live with your parents** because the company is too far away, you can apply for **vocational training allowance (BAB)** at the employment agency (§§ 56 ff. SGB III); whether and how much you receive depends on your income and your parents\'. For your own flat, housing benefit may also be an option.',
             laws: [
                 { title: '§ 32 (4) EStG – Children in training', text: 'A child who has completed their 18th year is taken into account if they have not yet completed their 25th year and are being trained for an occupation. After completing a first vocational training, they are taken into account only if they are not in gainful employment.' },
                 { title: '§ 56 SGB III – Vocational training allowance', text: 'Trainees are entitled to vocational training allowance during eligible training if they belong to the eligible group and do not have the necessary funds otherwise.' }
             ],
             tips: [
-                'Your parents must report your training start to the family benefits office — attach the training contract.',
+                'Your parents must report your training start to the family benefits office. Attach the training contract.',
                 'Use the employment agency\'s BAB calculator before applying.',
-                'Apply for BAB before your training starts if possible — little is paid retroactively.',
+                'Apply for BAB before your training starts if possible: little is paid retroactively.',
                 'After your first training, stricter child benefit rules apply.'
             ]
         },
         'probezeit-weniger-geld': {
             title: '"During probation you get less money."',
             desc: 'The company wants to pay lower pay in the first months.',
-            verdictShort: 'No — the full pay applies from the first day.',
+            verdictShort: 'No, the full pay applies from the first day.',
             verdictDetail: 'Probation is part of the training, and the agreed **appropriate pay** applies **from the first day** (§ 17 BBiG). A lower "probation pay" below the minimum for your start year or below the applicable collective agreement is not allowed, and agreements to your disadvantage are **void** (§ 25 BBiG). Pay rises with the **training year**, not with the end of probation. If you received too little, you can claim the difference.',
             laws: [
                 { title: '§ 17 (1) BBiG – Pay', text: 'Trainers must grant trainees appropriate pay; it rises as the training progresses, at least annually.' },
@@ -2475,7 +2475,7 @@ Kind regards
             tips: [
                 'Compare your first payslip with the pay in your training contract.',
                 'Check that it is at least the minimum for your start year.',
-                'Claim any difference in writing — with month and amount.',
+                'Claim any difference in writing, with month and amount.',
                 'The IHK/HWK will help if the company does not give in.'
             ],
             email: {
@@ -2494,12 +2494,12 @@ Kind regards
             title: '"With us you need a sick note from day one."',
             desc: 'You are ill for a day and are supposed to get a doctor\'s note for that.',
             verdictShort: 'Yes, the company may require that.',
-            verdictDetail: 'You must report illness to the company **without delay**, i.e. on the first day, ideally before work starts — the company decides how (usually by phone). By law a **medical certificate** is only needed from the **fourth calendar day**, but the employer **may require it earlier**, even from the first day (§ 5 (1) EntgFG). Since 2023 there is the **electronic sick note (eAU)**: the doctor certifies the incapacity, and the company retrieves it from your health insurer. Your part is to see the doctor in time and inform the company. If the rule applies only to you, no special reason is required, but it must not be harassment.',
+            verdictDetail: 'You must report illness to the company **without delay**, i.e. on the first day, ideally before work starts. The company decides how (usually by phone). By law a **medical certificate** is only needed from the **fourth calendar day**, but the employer **may require it earlier**, even from the first day (§ 5 (1) EntgFG). Since 2023 there is the **electronic sick note (eAU)**: the doctor certifies the incapacity, and the company retrieves it from your health insurer. Your part is to see the doctor in time and inform the company. If the rule applies only to you, no special reason is required, but it must not be harassment.',
             laws: [
                 { title: '§ 5 (1) EntgFG – Duty to notify and prove', text: 'The employee must report incapacity for work and its expected duration without delay. If it lasts longer than three calendar days, a medical certificate must be provided; the employer may demand it earlier.' }
             ],
             tips: [
-                'Report before work starts — even if you are only going to the doctor afterwards.',
+                'Report before work starts, even if you are only going to the doctor afterwards.',
                 'Say how long you expect to be away; you do not have to give a diagnosis.',
                 'On school days, also inform the school according to its rules.',
                 'Keep the printouts of the eAU for your records.'
@@ -2508,8 +2508,8 @@ Kind regards
         'diagnose-chef': {
             title: '"What\'s wrong with you? I want to know the diagnosis."',
             desc: 'Your trainer asks what illness you have or wants to see the diagnosis.',
-            verdictShort: 'No — the diagnosis is none of the company\'s business.',
-            verdictDetail: 'You only have to tell the company **that** you are unfit for work and for **how long** you expect to be (§ 5 EntgFG). You **do not have to name the diagnosis** — which is why it does not appear on the employer\'s copy or in the eAU it retrieves. Health data are specially protected (Art. 9 GDPR). **Exceptions** are rare: e.g. contagious diseases that endanger colleagues, when a continuing illness has to be clarified for continued pay (that goes through the health insurer), or in the case of a work accident. Of course you may voluntarily tell whatever you want.',
+            verdictShort: 'No, the diagnosis is none of the company\'s business.',
+            verdictDetail: 'You only have to tell the company **that** you are unfit for work and for **how long** you expect to be (§ 5 EntgFG). You **do not have to name the diagnosis**, which is why it does not appear on the employer\'s copy or in the eAU it retrieves. Health data are specially protected (Art. 9 GDPR). **Exceptions** are rare: e.g. contagious diseases that endanger colleagues, when a continuing illness has to be clarified for continued pay (that goes through the health insurer), or in the case of a work accident. Of course you may voluntarily tell whatever you want.',
             laws: [
                 { title: '§ 5 (1) EntgFG – Notification', text: 'The employee must notify the employer without delay of the incapacity for work and its expected duration. (The Act does not provide for any duty to state the diagnosis.)' },
                 { title: 'Art. 9 (1) GDPR – Health data', text: 'Processing of health data is prohibited in principle unless an exception applies.' }
@@ -2517,22 +2517,22 @@ Kind regards
             tips: [
                 'A polite "I\'d like to keep that to myself" is enough.',
                 'With contagious illnesses: give a hint to protect colleagues, without details.',
-                'If the illness is work-related (accident, strain), say so — then other rules apply.',
+                'If the illness is work-related (accident, strain), say so, because then other rules apply.',
                 'You can report repeated probing to the JAV or works council.'
             ]
         },
         'krank-arbeiten': {
             title: '"You\'re ill? Then just work from home."',
             desc: 'You are on sick leave and are still supposed to answer emails or do tasks.',
-            verdictShort: 'No — anyone unfit for work does not have to work.',
-            verdictDetail: 'Being on sick leave means you are **unfit for work**: you **do not have to work**, not even from home, answer emails or be reachable. Your pay continues for up to six weeks (§ 3 EntgFG). The company may not pressure you to work anyway or disadvantage you for recovering. You should behave in a way that helps you get well quickly — going for a walk or shopping is allowed if it does not hinder recovery. Brief information that only you can give (e.g. where a key is) is reasonable as an exception.',
+            verdictShort: 'No. Anyone unfit for work does not have to work.',
+            verdictDetail: 'Being on sick leave means you are **unfit for work**: you **do not have to work**, not even from home, answer emails or be reachable. Your pay continues for up to six weeks (§ 3 EntgFG). The company may not pressure you to work anyway or disadvantage you for recovering. You should behave in a way that helps you get well quickly: going for a walk or shopping is allowed if it does not hinder recovery. Brief information that only you can give (e.g. where a key is) is reasonable as an exception.',
             laws: [
                 { title: '§ 3 (1) EntgFG – Continued pay', text: 'An employee prevented from working by incapacity due to illness through no fault of their own is entitled to continued pay for up to six weeks.' }
             ],
             tips: [
                 'Reply politely that you are on sick leave and state when it ends.',
                 'Switch on an out-of-office message and turn off the work phone.',
-                'Working anyway can endanger your recovery — and your insurance cover is unclear.',
+                'Working anyway can endanger your recovery, and your insurance cover is unclear.',
                 'Repeated pressure: involve the JAV, works council or IHK/HWK.'
             ],
             email: {
@@ -2551,7 +2551,7 @@ Kind regards
             title: '"Sick for work, but you\'re going to school."',
             desc: 'You are on sick leave, and the company thinks you can still go to vocational school.',
             verdictShort: 'Being unfit for work also covers vocational school.',
-            verdictDetail: 'Incapacity for work relates to your **training as a whole** — which includes vocational school. Anyone unfit for work due to illness also does **not have to go to school**. Conversely: anyone well enough for school is usually not unfit for work either. The **school\'s** own rules apply in addition: you usually have to report your absence there on the first day and provide an **excuse**, often regardless of the sick note for the company. If an exam falls during your illness, you usually need a medical certificate for the chamber to withdraw.',
+            verdictDetail: 'Incapacity for work relates to your **training as a whole**, which includes vocational school. Anyone unfit for work due to illness also does **not have to go to school**. Conversely: anyone well enough for school is usually not unfit for work either. The **school\'s** own rules apply in addition: you usually have to report your absence there on the first day and provide an **excuse**, often regardless of the sick note for the company. If an exam falls during your illness, you usually need a medical certificate for the chamber to withdraw.',
             laws: [
                 { title: 'Incapacity for work – concept (case law)', text: 'The Act does not define the term; according to case law, a person is unfit for work if they cannot perform their contractual activity because of illness. Trainees\' duties also include attending vocational school (§ 13 sentence 2 no. 2 BBiG).' },
                 { title: 'State school laws', text: 'Vocational students must excuse absences according to their school\'s rules.' }
@@ -2560,14 +2560,14 @@ Kind regards
                 'On the day you are ill, report to the company AND the school.',
                 'Ask the school what excuse it needs (form, copy of the sick note).',
                 'Ill on exam day: inform the chamber immediately and get a certificate.',
-                'Catch up on missed material with classmates — it helps with your training log.'
+                'Catch up on missed material with classmates: it helps with your training log.'
             ]
         },
         'krankheit-urlaub-abziehen': {
             title: '"We\'ll deduct your sick days from your leave."',
             desc: 'The company wants to offset days off sick against your leave account.',
-            verdictShort: 'No — illness and vacation have nothing to do with each other.',
-            verdictDetail: 'Sick days are **incapacity for work**, not vacation. Continued pay applies to them (§ 3 EntgFG), and your leave entitlement remains **untouched**. Offsetting them against leave is not allowed. This even applies if you fall ill **during** your vacation: days of incapacity proven by a medical certificate are **not** counted against your annual leave (§ 9 BUrlG). Cutting your leave because of many sick days in the year is not allowed either — the statutory minimum leave accrues even during long illness.',
+            verdictShort: 'No: illness and vacation have nothing to do with each other.',
+            verdictDetail: 'Sick days are **incapacity for work**, not vacation. Continued pay applies to them (§ 3 EntgFG), and your leave entitlement remains **untouched**. Offsetting them against leave is not allowed. This even applies if you fall ill **during** your vacation: days of incapacity proven by a medical certificate are **not** counted against your annual leave (§ 9 BUrlG). Cutting your leave because of many sick days in the year is not allowed either: the statutory minimum leave accrues even during long illness.',
             laws: [
                 { title: '§ 9 BUrlG – Illness during vacation', text: 'If an employee falls ill during vacation, the days of incapacity proven by a medical certificate are not counted against the annual leave.' },
                 { title: '§ 3 EntgFG – Continued pay', text: 'In case of incapacity due to illness through no fault of one\'s own, there is a right to continued pay for up to six weeks.' }
@@ -2575,7 +2575,7 @@ Kind regards
             tips: [
                 'Check your leave account after every illness.',
                 'Request a correction in writing, stating the days of your sick note.',
-                'Ill on vacation? Report immediately and get a sick note — otherwise the days count as leave.',
+                'Ill on vacation? Report immediately and get a sick note, otherwise the days count as leave.',
                 'Have your leave balance confirmed regularly.'
             ],
             email: {
@@ -2593,15 +2593,15 @@ Kind regards
         'selbst-kuendigen': {
             title: '"You want to quit? It\'s not that easy."',
             desc: 'You want to drop out of the training or switch to another occupation or company.',
-            verdictShort: 'You can resign — how depends on probation and the reason.',
-            verdictDetail: '**During probation** you can resign at any time **without notice and without giving reasons** (§ 22 (1) BBiG). **After that** you have two options: with **four weeks\' notice** if you **give up the training entirely** or want to train for **another occupation** (§ 22 (2) no. 2 BBiG), or **without notice for good cause**, e.g. serious breaches of duty by the company (no. 1). If you want to learn **the same occupation at another company**, that is not a reason under no. 2 — then it works through a **termination agreement** by mutual consent or a good cause. Notice must always be **in writing**, after probation stating the reasons (§ 22 (3) BBiG). If you are under 18, your parents must sign.',
+            verdictShort: 'You can resign. How depends on probation and the reason.',
+            verdictDetail: '**During probation** you can resign at any time **without notice and without giving reasons** (§ 22 (1) BBiG). **After that** you have two options: with **four weeks\' notice** if you **give up the training entirely** or want to train for **another occupation** (§ 22 (2) no. 2 BBiG), or **without notice for good cause**, e.g. serious breaches of duty by the company (no. 1). If you want to learn **the same occupation at another company**, that is not a reason under no. 2. Then it works through a **termination agreement** by mutual consent or a good cause. Notice must always be **in writing**, after probation stating the reasons (§ 22 (3) BBiG). If you are under 18, your parents must sign.',
             laws: [
                 { title: '§ 22 (1) BBiG – Probation', text: 'During probation the training relationship can be terminated at any time without notice.' },
                 { title: '§ 22 (2) BBiG – After probation', text: 'After probation, termination is only possible for good cause without notice, or by trainees with four weeks\' notice if they give up the training or want to train for another occupation.' },
                 { title: '§ 22 (3) BBiG – Form', text: 'Termination must be in writing and, in the cases of paragraph 2, state the reasons; electronic form is excluded.' }
             ],
             tips: [
-                'Talk to the IHK/HWK training advisers first — there is often a solution.',
+                'Talk to the IHK/HWK training advisers first: there is often a solution.',
                 'For a change of company in the same occupation: termination agreement and new contract, the time is credited.',
                 'Notice on paper, signed, with proof of delivery (handed over with a witness or by registered mail).',
                 'Watch out for unemployment benefit blocking periods if you leave without a follow-up.'
@@ -2628,17 +2628,17 @@ Kind regards
             }
         },
         'kuendigung-whatsapp': {
-            title: '"You\'re fired." — via WhatsApp',
+            title: '"You\'re fired." Via WhatsApp',
             desc: 'The termination arrives as a message, an email or only verbally.',
-            verdictShort: 'Invalid — a termination must be on paper and signed.',
-            verdictDetail: 'Terminating a training relationship must be done **in writing**, and **electronic form is expressly excluded** (§ 22 (3) BBiG). A termination by **WhatsApp, text, email, a photo of a letter or verbally** is therefore **invalid** — your training relationship continues, and so does your right to pay. In writing means: a paper with a **handwritten signature** (§ 126 BGB). After probation the notice must also state the **reasons**. For minors it must reach the parents. Important: keep turning up for training or offering your work, otherwise there may be a dispute about pay.',
+            verdictShort: 'Invalid: a termination must be on paper and signed.',
+            verdictDetail: 'Terminating a training relationship must be done **in writing**, and **electronic form is expressly excluded** (§ 22 (3) BBiG). A termination by **WhatsApp, text, email, a photo of a letter or verbally** is therefore **invalid**. Your training relationship continues, and so does your right to pay. In writing means: a paper with a **handwritten signature** (§ 126 BGB). After probation the notice must also state the **reasons**. For minors it must reach the parents. Important: keep turning up for training or offering your work, otherwise there may be a dispute about pay.',
             laws: [
                 { title: '§ 22 (3) BBiG – Form', text: 'Termination must be in writing; electronic form is excluded.' },
                 { title: '§ 126 (1) BGB – Written form', text: 'Where written form is required by law, the document must be signed by the issuer by hand with their name.' }
             ],
             tips: [
                 'Take a screenshot of the message, but do not reply with "okay".',
-                'Keep offering your work in writing — you are still a trainee.',
+                'Keep offering your work in writing: you are still a trainee.',
                 'If a written termination follows: watch the deadline for a lawsuit or the arbitration committee.',
                 'Get advice immediately: IHK/HWK, union or a specialist lawyer.'
             ],
@@ -2657,7 +2657,7 @@ Kind regards
         'uebernahme': {
             title: '"Being kept on? You have no right to that."',
             desc: 'The end of your training is approaching and you do not know if you will be kept on.',
-            verdictShort: 'Mostly true — except for JAV and works council members or under collective agreements.',
+            verdictShort: 'Mostly true, except for JAV and works council members or under collective agreements.',
             verdictDetail: 'There is **no general right** to be kept on: the training relationship ends when you pass the exam or at the end of the contract. **Exceptions:** if you are a member of the **JAV, the works council** or another employee representation, the company must tell you in writing **three months before the end** if it does not intend to keep you; if you request continued employment in writing in the last three months, a permanent employment relationship is deemed established (§ 78a BetrVG), unless a court decides otherwise. Many **collective agreements** (e.g. metal and electrical industry) provide for fixed-term retention. And: if you keep working after the end without an arrangement, you are permanently employed (§ 24 BBiG).',
             laws: [
                 { title: '§ 78a (2) BetrVG – Continued employment', text: 'If a trainee who is a member of the youth and trainee representation or the works council requests continued employment in writing within the last three months before the end, a permanent employment relationship is deemed established.' },
@@ -2671,48 +2671,48 @@ Kind regards
             ]
         },
         'kuendigung-wegen-krankheit': {
-            title: '"You\'re ill too often — we have to part ways."',
+            title: '"You\'re ill too often. We have to part ways."',
             desc: 'The company threatens dismissal because of frequent illness.',
-            verdictShort: 'Possible during probation — hardly afterwards.',
+            verdictShort: 'Possible during probation, hardly afterwards.',
             verdictDetail: '**During probation** the company can terminate without a reason, so also because of illness (§ 22 (1) BBiG). **After probation** the company can only terminate **for good cause** (§ 22 (2) no. 1 BBiG), and **illness is generally not a good cause**: it is not your fault. Only in extreme exceptional cases, e.g. if it is certain that the training goal can permanently no longer be reached because of the illness, can termination be considered. Long absences may, however, mean the training has to be **extended** (§ 8 (2) BBiG). Faking illness, on the other hand, is a serious breach of duty.',
             laws: [
                 { title: '§ 22 (2) no. 1 BBiG – Good cause', text: 'After probation, the training relationship can only be terminated by the trainer for good cause without notice.' },
                 { title: '§ 8 (2) BBiG – Extension', text: 'In exceptional cases, the competent body can extend the training period on the trainee\'s application if this is necessary to reach the training goal.' }
             ],
             tips: [
-                'Report every illness properly and on time — that takes away the company\'s arguments.',
+                'Report every illness properly and on time: that takes away the company\'s arguments.',
                 'For longer illness: apply to the chamber to extend your training.',
                 'Work-related illness (allergy, back)? Raise health protection.',
                 'Received notice? Get advice immediately, deadlines are running.'
             ]
         },
         'schwangerschaft': {
-            title: '"Pregnant during your training — that doesn\'t work here."',
+            title: '"Pregnant during your training. That doesn\'t work here."',
             desc: 'You are pregnant and worried about your training place.',
-            verdictShort: 'Dismissal is prohibited — and the training can be adapted.',
-            verdictDetail: 'From the start of the pregnancy until **four months after giving birth**, the company may **not dismiss you** (§ 17 MuSchG) — not even during probation if it knows about the pregnancy or is told within two weeks of the dismissal. The **Maternity Protection Act** expressly applies to trainees: there are employment bans for dangerous work, protection periods before and after birth, and paid time off for check-ups. Afterwards the training can continue **part-time** (§ 7a BBiG) or be **extended** on application (§ 8 (2) BBiG); parental leave is also possible and extends the training.',
+            verdictShort: 'Dismissal is prohibited, and the training can be adapted.',
+            verdictDetail: 'From the start of the pregnancy until **four months after giving birth**, the company may **not dismiss you** (§ 17 MuSchG), not even during probation if it knows about the pregnancy or is told within two weeks of the dismissal. The **Maternity Protection Act** expressly applies to trainees: there are employment bans for dangerous work, protection periods before and after birth, and paid time off for check-ups. Afterwards the training can continue **part-time** (§ 7a BBiG) or be **extended** on application (§ 8 (2) BBiG); parental leave is also possible and extends the training.',
             laws: [
                 { title: '§ 17 (1) MuSchG – Ban on dismissal', text: 'Dismissing a woman is not permitted during her pregnancy and until four months after giving birth if the employer knows about the pregnancy or is told within two weeks.' },
                 { title: '§ 7a BBiG – Part-time training', text: 'Vocational training can be carried out part-time; daily or weekly training time can be reduced by at most 50 percent.' }
             ],
             tips: [
-                'Tell the company about the pregnancy as soon as you feel ready — only then does the protection apply in practice.',
+                'Tell the company about the pregnancy as soon as you feel ready: only then does the protection apply in practice.',
                 'Ask for the risk assessment of your workplace to be explained.',
                 'Talk to the IHK/HWK about part-time training or an extension.',
                 'Advice is also available from pregnancy counselling services and your union.'
             ]
         },
         'insolvenz-betrieb': {
-            title: '"The company is bankrupt — what happens to you?"',
+            title: '"The company is bankrupt. What happens to you?"',
             desc: 'Your training company is insolvent or closing.',
-            verdictShort: 'Your pay is secured for three months — and the chamber helps you switch.',
-            verdictDetail: 'Insolvency does **not automatically** end your training relationship. Outstanding pay for the **three months before the insolvency event (e.g. the opening of proceedings)** is paid by the employment agency as **insolvency benefit** (§§ 165 ff. SGB III) — you must apply within **two months**. If the company closes down completely, training may become impossible; then termination for good cause is conceivable. The **IHK/HWK** helps you find a new training company, and your previous training time is **credited**. If the company is sold, you usually transfer to the new owner.',
+            verdictShort: 'Your pay is secured for three months, and the chamber helps you switch.',
+            verdictDetail: 'Insolvency does **not automatically** end your training relationship. Outstanding pay for the **three months before the insolvency event (e.g. the opening of proceedings)** is paid by the employment agency as **insolvency benefit** (§§ 165 ff. SGB III). You must apply within **two months**. If the company closes down completely, training may become impossible; then termination for good cause is conceivable. The **IHK/HWK** helps you find a new training company, and your previous training time is **credited**. If the company is sold, you usually transfer to the new owner.',
             laws: [
                 { title: '§ 165 SGB III – Insolvency benefit', text: 'Employees are entitled to insolvency benefit if they were employed in Germany and, at the time of an insolvency event, still have pay claims for the preceding three months of the employment relationship.' },
                 { title: '§ 324 (3) SGB III – Deadline', text: 'Insolvency benefit must be applied for within an exclusion period of two months after the insolvency event.' }
             ],
             tips: [
-                'Inform the IHK/HWK immediately — they know about open training places.',
+                'Inform the IHK/HWK immediately: they know about open training places.',
                 'Apply for insolvency benefit within two months.',
                 'Get an interim reference and confirmation of your training time so far.',
                 'Do not sign a termination agreement without advice.'
@@ -2721,7 +2721,7 @@ Kind regards
         'probezeit-verlaengert': {
             title: '"We\'re extending your probation by three months."',
             desc: 'Shortly before probation ends, the company wants to extend it.',
-            verdictShort: 'Four months maximum — extension only after a long interruption.',
+            verdictShort: 'Four months maximum, with extension only after a long interruption.',
             verdictDetail: 'Probation must last **at least one and at most four months** (§ 20 BBiG). A longer probation or an extension beyond four months is not allowed, and agreements to that effect are void (§ 25 BBiG). Case law recognises only one exception: if the training was **substantially interrupted** during probation (e.g. long illness, more than a third of the probation) and the contract says it is then extended, it can run longer by the length of the interruption. "We\'re not sure yet" is not enough. After probation, the company can only terminate for good cause.',
             laws: [
                 { title: '§ 20 BBiG – Probation', text: 'The training relationship begins with probation. It must be at least one month and at most four months.' },
@@ -2730,7 +2730,7 @@ Kind regards
             tips: [
                 'Work out when your probation ends according to the contract.',
                 'Do not sign an extension if there was no long interruption.',
-                'Ask what specifically should be improved — and work on it.',
+                'Ask what specifically should be improved, and work on it.',
                 'If unsure: call the IHK/HWK training advisers.'
             ],
             email: {
@@ -2746,10 +2746,10 @@ Kind regards
             }
         },
         'anschreien-beleidigung': {
-            title: '"Are you too stupid for this?" — your boss yells at you.',
+            title: '"Are you too stupid for this?" Your boss yells at you.',
             desc: 'Your trainer or colleagues yell at you, insult or humiliate you.',
-            verdictShort: 'No — nobody has to put up with insults and humiliation.',
-            verdictDetail: 'The company must ensure that you are **supported in your personal development** and **not endangered** (§ 14 (1) no. 5 BBiG). Yelling, insults, humiliating you in front of others or threats are incompatible with that — and can be an **insult under criminal law** (§ 185 StGB). You have a **right to complain** (§ 84 BetrVG), even without a works council, and may not suffer any disadvantage for it. Criticism of your work is allowed — the tone is not. If it continues, it can be a good cause to end the training or change companies; the chamber will support you.',
+            verdictShort: 'No. Nobody has to put up with insults and humiliation.',
+            verdictDetail: 'The company must ensure that you are **supported in your personal development** and **not endangered** (§ 14 (1) no. 5 BBiG). Yelling, insults, humiliating you in front of others or threats are incompatible with that, and can be an **insult under criminal law** (§ 185 StGB). You have a **right to complain** (§ 84 BetrVG), even without a works council, and may not suffer any disadvantage for it. Criticism of your work is allowed; the tone is not. If it continues, it can be a good cause to end the training or change companies; the chamber will support you.',
             laws: [
                 { title: '§ 14 (1) no. 5 BBiG – Duty of protection', text: 'Trainers must ensure that trainees are supported in their character development and are not endangered morally or physically.' },
                 { title: '§ 84 BetrVG – Right to complain', text: 'Every employee has the right to complain to the responsible bodies in the company if they feel disadvantaged, treated unfairly or otherwise impaired.' },
@@ -2759,13 +2759,13 @@ Kind regards
                 'Keep a log: date, time, exact words, witnesses.',
                 'Say calmly and clearly: "Please speak to me in a normal tone."',
                 'Talk to the JAV, works council or a person you trust.',
-                'The IHK/HWK training advisers are responsible for this too — confidentially.'
+                'The IHK/HWK training advisers are responsible for this too, in confidence.'
             ],
             email: {
                 subject: 'Tone on [date]',
                 body: `Dear [name],
 
-on [date] I was yelled at in [situation] and called [words]. I take criticism of my work seriously and want to learn from it — but I do not want to accept such a tone.
+on [date] I was yelled at in [situation] and called [words]. I take criticism of my work seriously and want to learn from it, but I do not want to accept such a tone.
 
 I would ask for a conversation about how we can work together objectively in future. [JAV / works council / person of trust] is welcome to take part.
 
@@ -2776,8 +2776,8 @@ Kind regards
         'hitze-arbeitsplatz': {
             title: '"35 degrees in the office? You\'ll have to cope."',
             desc: 'In summer it gets extremely hot at work, and nothing happens.',
-            verdictShort: 'There is no "too hot to work" day off — but action should be taken from 26 °C and must be from 30 °C.',
-            verdictDetail: 'There is no right to a **heat day off**. The **technical rule for workplaces ASR A3.5** sets thresholds, however: in work rooms the air temperature **should** not exceed **26 °C**. Above 26 °C measures **should**, above **30 °C must** be taken — e.g. blinds, ventilating in the morning, flexitime, relaxed dress rules and drinks. Above **35 °C**, a room is **not suitable as a work room** without special measures (air showers, cooling breaks, heat protection clothing). For **young people** and pregnant women a special risk assessment applies. If there is a concrete health hazard, you may stop working at that spot and must report it immediately.',
+            verdictShort: 'There is no "too hot to work" day off, but action should be taken from 26 °C and must be from 30 °C.',
+            verdictDetail: 'There is no right to a **heat day off**. The **technical rule for workplaces ASR A3.5** sets thresholds, however: in work rooms the air temperature **should** not exceed **26 °C**. Above 26 °C measures **should**, above **30 °C must** be taken, e.g. blinds, ventilating in the morning, flexitime, relaxed dress rules and drinks. Above **35 °C**, a room is **not suitable as a work room** without special measures (air showers, cooling breaks, heat protection clothing). For **young people** and pregnant women a special risk assessment applies. If there is a concrete health hazard, you may stop working at that spot and must report it immediately.',
             laws: [
                 { title: 'ASR A3.5 – Room temperature', text: 'Air temperature in work rooms should not exceed +26 °C; above +30 °C effective measures must be taken, above +35 °C the room is not suitable as a work room without technical or organisational measures.' },
                 { title: '§ 3a ArbStättV – Setting up and operating', text: 'The employer must ensure that workplaces are set up and operated so that hazards to the safety and health of employees are avoided as far as possible and remaining hazards are kept as low as possible.' }
@@ -2801,17 +2801,17 @@ Kind regards
             }
         },
         'alkohol-rauchen': {
-            title: '"Come on, a beer after work — are you in?"',
-            desc: 'Alcohol at work, after-work beers, smoking at the workplace — what applies?',
-            verdictShort: 'Clear bans apply to minors — and for everyone: do not work intoxicated.',
-            verdictDetail: 'The employer may not give **young people alcoholic drinks or tobacco** whose sale is prohibited under the Youth Protection Act (§ 31 (2) JArbSchG) — so no alcohol at all under 16, and no spirits and no cigarettes or e-cigarettes under 18. For **everyone**: you may not put yourself into a state through alcohol or drugs in which you endanger yourself or others (§ 15 DGUV Regulation 1). Many companies have a general alcohol ban. With **smoking**, the company must effectively protect non-smokers (§ 5 ArbStättV) — so you do not have to breathe in second-hand smoke. Nobody may pressure you to drink.',
+            title: '"Come on, a beer after work. Are you in?"',
+            desc: 'Alcohol at work, after-work beers, smoking at the workplace: what applies?',
+            verdictShort: 'Clear bans apply to minors, and for everyone: do not work intoxicated.',
+            verdictDetail: 'The employer may not give **young people alcoholic drinks or tobacco** whose sale is prohibited under the Youth Protection Act (§ 31 (2) JArbSchG), so no alcohol at all under 16, and no spirits and no cigarettes or e-cigarettes under 18. For **everyone**: you may not put yourself into a state through alcohol or drugs in which you endanger yourself or others (§ 15 DGUV Regulation 1). Many companies have a general alcohol ban. With **smoking**, the company must effectively protect non-smokers (§ 5 ArbStättV), so you do not have to breathe in second-hand smoke. Nobody may pressure you to drink.',
             laws: [
                 { title: '§ 31 (2) JArbSchG – Alcohol and tobacco', text: 'The employer may not give young people alcoholic drinks, tobacco products or other products named in §§ 9, 10 JuSchG whose sale to them is prohibited.' },
                 { title: '§ 15 (2) DGUV Regulation 1 – Intoxicants', text: 'Insured persons may not put themselves, through alcohol, drugs or other intoxicants, into a state in which they can endanger themselves or others.' },
                 { title: '§ 5 ArbStättV – Protection of non-smokers', text: 'The employer must take the necessary measures to effectively protect non-smoking employees in workplaces from the health hazards of smoke and vapours from tobacco and cannabis products and electronic cigarettes.' }
             ],
             tips: [
-                'A friendly "no thanks" is enough — nobody may pressure you.',
+                'A friendly "no thanks" is enough: nobody may pressure you.',
                 'Under 18: the company may not give you spirits or cigarettes.',
                 'Anyone working intoxicated at machines can quickly lose insurance cover.',
                 'Bothered by smoke at work? Raise non-smoker protection in writing.'
@@ -2820,18 +2820,18 @@ Kind regards
         'vertrag-nicht-eingetragen': {
             title: '"We don\'t need a written contract."',
             desc: 'You have started but received no training contract, or it is not registered with the chamber.',
-            verdictShort: 'Yes you do — without a written record and registration, your exam admission is at risk.',
-            verdictDetail: 'The company must set down the essential content of the training contract **in text form before training begins** and **hand it to you** or send it so that you can save and print it (for minors also to the parents) (§ 11 BBiG). This includes occupation, start and duration, training plan, daily training time, probation, pay and leave. It must also **apply without delay for registration** in the register of training relationships at the IHK/HWK (§ 36 BBiG). This is crucial for you: only those whose training relationship is **registered** are admitted to the final exam — or those who prove that the missing registration is not their fault (§ 43 (1) no. 3 BBiG).',
+            verdictShort: 'Yes you do: without a written record and registration, your exam admission is at risk.',
+            verdictDetail: 'The company must set down the essential content of the training contract **in text form before training begins** and **hand it to you** or send it so that you can save and print it (for minors also to the parents) (§ 11 BBiG). This includes occupation, start and duration, training plan, daily training time, probation, pay and leave. It must also **apply without delay for registration** in the register of training relationships at the IHK/HWK (§ 36 BBiG). This is crucial for you: only those whose training relationship is **registered** are admitted to the final exam, or those who prove that the missing registration is not their fault (§ 43 (1) no. 3 BBiG).',
             laws: [
                 { title: '§ 11 (1) BBiG – Contract record', text: 'Trainers must set down the essential content of the contract in text form without delay after concluding the training contract, at the latest before training begins.' },
                 { title: '§ 36 (1) BBiG – Registration', text: 'Trainers must apply for entry in the register of training relationships without delay after concluding the contract.' },
                 { title: '§ 43 (1) no. 3 BBiG – Admission', text: 'Anyone whose training relationship is registered, or is not registered for a reason they are not responsible for, is to be admitted to the final exam.' }
             ],
             tips: [
-                'Request the contract in writing — you are entitled to it before you start.',
+                'Request the contract in writing: you are entitled to it before you start.',
                 'Ask the IHK/HWK whether your training relationship is registered.',
                 'Keep all evidence: offer letter, payslips, school registration.',
-                'If nothing happens, inform the chamber — it can require the company to register.'
+                'If nothing happens, inform the chamber: it can require the company to register.'
             ],
             email: {
                 subject: 'Training contract and registration with the chamber',
@@ -2848,30 +2848,30 @@ Kind regards
         'teilzeitausbildung': {
             title: '"Part-time training? That doesn\'t exist."',
             desc: 'You want to train part-time because of a child, caring duties, health or a side income.',
-            verdictShort: 'It does — since 2020 possible for everyone if you and the company agree.',
-            verdictDetail: 'Since 2020, **any** vocational training can be carried out **part-time**; a special reason such as a child or caring duties is no longer required (§ 7a BBiG). The requirement is an **agreement** with the company in the training contract — you have no unilateral right. Daily or weekly training time may be reduced by **at most 50%**. The **training period is extended** accordingly, to at most **one and a half times** the normal length. **Pay** may be reduced proportionally, but not more than the training time (§ 17 (5) BBiG). Part-time can be combined with shortening under § 8 BBiG.',
+            verdictShort: 'It does: since 2020 possible for everyone if you and the company agree.',
+            verdictDetail: 'Since 2020, **any** vocational training can be carried out **part-time**; a special reason such as a child or caring duties is no longer required (§ 7a BBiG). The requirement is an **agreement** with the company in the training contract. You have no unilateral right. Daily or weekly training time may be reduced by **at most 50%**. The **training period is extended** accordingly, to at most **one and a half times** the normal length. **Pay** may be reduced proportionally, but not more than the training time (§ 17 (5) BBiG). Part-time can be combined with shortening under § 8 BBiG.',
             laws: [
                 { title: '§ 7a (1) BBiG – Part-time', text: 'Vocational training can be carried out part-time. The reduction of daily or weekly training time must be agreed in the training contract; it may not exceed 50 percent.' },
                 { title: '§ 7a (2) BBiG – Duration', text: 'The duration of part-time training is extended accordingly, but at most to one and a half times the duration set in the training regulation.' },
                 { title: '§ 17 (5) BBiG – Pay', text: 'In part-time training, pay owed under paras. 2 to 4 may be undercut. However, the pay is not appropriate if the percentage reduction in pay is greater than the percentage reduction in daily or weekly working time.' }
             ],
             tips: [
-                'Raise the wish early — ideally before signing the contract.',
+                'Raise the wish early, ideally before signing the contract.',
                 'The IHK/HWK advises on part-time models and registers them.',
                 'Check support: BAB, child supplement or housing benefit can close the gap.',
-                'School times stay the same — part-time applies to the company.'
+                'School times stay the same: part-time applies to the company.'
             ]
         },
         'ausland': {
             title: '"A placement abroad during training? Impossible."',
             desc: 'You want to do part of your training abroad, e.g. with Erasmus+.',
-            verdictShort: 'Possible — up to a quarter of the training period if it serves the training goal.',
-            verdictDetail: 'Parts of vocational training can take place **abroad** if this **serves the training goal** (§ 2 (3) BBiG). In total they should not exceed **a quarter** of the training period. The stay abroad then counts as **part of the training**: your contract continues, as do pay and insurance, and the time is credited. You have no right to it — the company must agree. It is funded e.g. through **Erasmus+**, which subsidises travel, accommodation and a language course; the chambers or the vocational school often handle the organisation.',
+            verdictShort: 'Possible: up to a quarter of the training period if it serves the training goal.',
+            verdictDetail: 'Parts of vocational training can take place **abroad** if this **serves the training goal** (§ 2 (3) BBiG). In total they should not exceed **a quarter** of the training period. The stay abroad then counts as **part of the training**: your contract continues, as do pay and insurance, and the time is credited. You have no right to it: the company must agree. It is funded e.g. through **Erasmus+**, which subsidises travel, accommodation and a language course; the chambers or the vocational school often handle the organisation.',
             laws: [
                 { title: '§ 2 (3) BBiG – Abroad', text: 'Parts of vocational training can be carried out abroad if this serves the training goal. Their total duration should not exceed a quarter of the training period set in the training regulation.' }
             ],
             tips: [
-                'Ask the IHK/HWK for mobility advisers — they help with planning and funding.',
+                'Ask the IHK/HWK for mobility advisers: they help with planning and funding.',
                 'Agree with the company which content from the training plan you will learn there.',
                 'Plan ahead: Erasmus+ applications often take several months.',
                 'Document the stay in your training log like any other training time.'
@@ -2880,29 +2880,29 @@ Kind regards
         'ausbildung-verlaengern': {
             title: '"Extend? You have to finish in the normal time."',
             desc: 'You were ill for a long time or are falling behind and want more time.',
-            verdictShort: 'On your application the chamber can extend it — the company is only consulted.',
+            verdictShort: 'On your application the chamber can extend it, and the company is only consulted.',
             verdictDetail: 'In exceptional cases the **chamber extends** the training period **on your application** if this is necessary to reach the training goal (§ 8 (2) BBiG). Typical reasons are **long illness**, pregnancy, serious shortcomings in the company\'s training, or learning difficulties. The company is **consulted** but does not have to agree. Different from this: if you fail the final exam, the training relationship is automatically extended at your **request** until the next retake, by at most one year (§ 21 (3) BBiG).',
             laws: [
                 { title: '§ 8 (2) BBiG – Extension', text: 'In exceptional cases the competent body can extend the training period on the trainee\'s application if necessary to reach the training goal. The trainers are to be heard before the decision.' },
                 { title: '§ 21 (3) BBiG – Not passed', text: 'If trainees do not pass the final exam, the training relationship is extended at their request until the next possible retake, by at most one year.' }
             ],
             tips: [
-                'You apply to the chamber — early, not just before the exam.',
+                'You apply to the chamber, early, not just before the exam.',
                 'Document the reason (sick notes, absences, school reports).',
                 'Talk to the company and the school before applying.',
-                'Failed? Request the extension in writing — it then applies automatically.'
+                'Failed? Request the extension in writing. It then applies automatically.'
             ]
         },
         'gewerkschaft': {
             title: '"Union? If you join, you can leave."',
             desc: 'You want to join a union, and the company does not like it at all.',
-            verdictShort: 'No — joining is your fundamental right, disadvantages because of it are prohibited.',
-            verdictDetail: 'The right to form a union and **to join one** is a **fundamental right** (freedom of association, Art. 9 (3) GG). Agreements that restrict or hinder this right are **void**, and measures against it are **unlawful** — this is written directly in the Basic Law and also applies between you and your company. Dismissal, a warning or worse treatment because of membership is not allowed. The company may usually **not even ask** whether you are a member. Unions usually offer trainees low fees, legal advice and legal protection.',
+            verdictShort: 'No. Joining is your fundamental right, disadvantages because of it are prohibited.',
+            verdictDetail: 'The right to form a union and **to join one** is a **fundamental right** (freedom of association, Art. 9 (3) GG). Agreements that restrict or hinder this right are **void**, and measures against it are **unlawful**. This is written directly in the Basic Law and also applies between you and your company. Dismissal, a warning or worse treatment because of membership is not allowed. The company may usually **not even ask** whether you are a member. Unions usually offer trainees low fees, legal advice and legal protection.',
             laws: [
                 { title: 'Art. 9 (3) GG – Freedom of association', text: 'The right to form associations to safeguard and improve working and economic conditions is guaranteed to everyone and to all occupations. Agreements that restrict or seek to impair this right are void; measures directed to this end are unlawful.' }
             ],
             tips: [
-                'Joining is your private business — you do not have to report it.',
+                'Joining is your private business: you do not have to report it.',
                 'Membership usually gives you free legal advice on employment law.',
                 'If you are disadvantaged: note everything and involve the union.',
                 'Many unions have their own youth and trainee groups.'
@@ -2911,7 +2911,7 @@ Kind regards
         'streik-azubi': {
             title: '"Trainees aren\'t allowed to strike."',
             desc: 'Your union calls a warning strike, and you want to join in.',
-            verdictShort: 'Yes they are — if it concerns your training conditions and the union calls for it.',
+            verdictShort: 'Yes they are, if it concerns your training conditions and the union calls for it.',
             verdictDetail: 'Trainees may take part in **strikes** if the union calls for them and the strike **also concerns their training conditions**, e.g. because training pay is being negotiated in the collective agreement. The Federal Labour Court has expressly recognised this for **short warning strikes**. During the strike there is **no pay**; union members usually receive **strike pay**. You may **not be dismissed** or warned for taking part in a lawful strike. A **"wildcat" strike** without a union call, on the other hand, is not protected, and **vocational school** remains compulsory even on strike days.',
             laws: [
                 { title: 'Art. 9 (3) GG – Freedom of association', text: 'The right to form associations to safeguard and improve working and economic conditions is guaranteed to everyone and to all occupations. (That this also covers industrial action follows from the case law of the Federal Constitutional Court.)' },
@@ -2919,7 +2919,7 @@ Kind regards
             ],
             tips: [
                 'Only join a strike your union has called.',
-                'Register at the strike office — important for strike pay and proof.',
+                'Register at the strike office, which is important for strike pay and proof.',
                 'If the strike falls on a school day, school comes first.',
                 'Exams are not strike days: do not strike on exam days.'
             ]
@@ -2927,7 +2927,7 @@ Kind regards
         'betriebsversammlung': {
             title: '"Trainees don\'t need to go to the staff meeting."',
             desc: 'There is a works meeting, and you are supposed to keep working instead.',
-            verdictShort: 'Yes they do — trainees are part of the workforce and may attend with pay.',
+            verdictShort: 'Yes they do: trainees are part of the workforce and may attend with pay.',
             verdictDetail: 'As a trainee you are an **employee within the meaning of the Works Constitution Act** and may attend **works meetings**. They usually take place **during working hours**, and the time spent attending, including extra travel time, is **paid like working time** (§ 44 BetrVG). The company may not keep you from it. If there is a **JAV**, it can also call its own **youth and trainee meeting** (§ 71 BetrVG), to which the same applies. There you can raise questions and problems about your training.',
             laws: [
                 { title: '§ 42 (1) BetrVG – Works meeting', text: 'The works meeting consists of the employees of the company; it is chaired by the chair of the works council.' },
@@ -2938,13 +2938,13 @@ Kind regards
                 'The invitation is usually on the notice board or sent by the works council.',
                 'Tell your trainer that you are attending.',
                 'Use the meeting to raise training topics.',
-                'The time counts as working time — record it in your time sheet.'
+                'The time counts as working time: record it in your time sheet.'
             ]
         },
         'heiligabend-silvester': {
             title: '"You work Christmas Eve and New Year\'s Eve like any other day."',
             desc: 'You are scheduled for 24 or 31 December and wonder whether you are entitled to the day off.',
-            verdictShort: 'They are not public holidays, so normal working days — unless contract or collective agreement says otherwise. Under 18, work ends at 2 pm.',
+            verdictShort: 'They are not public holidays, so normal working days, unless contract or collective agreement says otherwise. Under 18, work ends at 2 pm.',
             verdictDetail: '24 and 31 December are **not statutory public holidays**. Legally they are ordinary working days, and you are trained on them if the rota includes you. **You only have the day off if it is written down somewhere:** in a collective agreement, your training contract, a works agreement or through **company practice** (the company has released you unconditionally several years in a row). Many companies give these days off or halve them, but no law requires it. **Under 18** there is a hard limit: on 24 and 31 December young people **may not be employed after 2 pm**, not even with your consent (§ 18 (1) JArbSchG); work until 2 pm is allowed. **From 18** that limit does not apply; the normal rules on working time and breaks do. If the day falls on a **Sunday**, Sunday rest applies (§ 9 ArbZG, for under-18s § 17 JArbSchG), with the same sector exceptions as usual (see "You\'re coming in Saturday too!"). In 2026 both days are Thursdays, in 2027 Fridays, in 2028 Sundays. **Leave:** if you take leave on these days, it generally counts as a **full day of leave**. Only half a day is deducted if a collective agreement, contract, works agreement or practice says so. If the company closes and orders **company shutdown leave**, see "You take holiday when I say!". If it merely sends you home because things are quiet, **without ordering leave**, it bears the risk of the lost work and your pay continues (§ 615 BGB, for trainees via § 10 (2) BBiG). If you are asked to stay longer than agreed, for example for stocktaking, that must be **paid or compensated with time off** (§ 17 (7) BBiG).',
             laws: [
                 { title: '§ 18 (1) JArbSchG – Public holiday rest', text: 'On 24 and 31 December after 2 pm and on statutory public holidays, young people may not be employed.' },
@@ -2954,7 +2954,7 @@ Kind regards
             ],
             tips: [
                 'Look in your training contract, collective agreement and works agreement for "24 and 31 December" or "Christmas Eve / New Year\'s Eve".',
-                'Ask colleagues and the works council how these days were handled in past years — days off granted unconditionally over several years can become company practice.',
+                'Ask colleagues and the works council how these days were handled in past years: days off granted unconditionally over several years can become company practice.',
                 'Under 18: note when you leave on 24 and 31 December. Nobody may deploy you after 2 pm.',
                 'If you want the days off, submit your leave request early and in writing, before the rota is made.',
                 'Get it in writing whether the days count as a full or half day of leave.',
@@ -2977,10 +2977,10 @@ Kind regards
             }
         },
         'betriebsurlaub': {
-            title: '"Between the years is company holiday – you take leave then!"',
+            title: '"We close between Christmas and New Year, so you take leave then!"',
             desc: 'The company closes between Christmas and New Year and deducts the days from your holiday. Or you have no holiday left for it.',
             verdictShort: 'Allowed, but only for part of your holiday. With no days left, the company still has to pay you.',
-            verdictDetail: 'A company may **close between the years and set holiday for it**. Company shutdowns count as **urgent operational reasons** (§ 7 (1) BUrlG) if there is a real reason, for example hardly any orders or customers who are closed themselves. If there is a **works council**, it has a **say** (§ 87 (1) no. 5 BetrVG); the rule is often also found in a **collective agreement** or a works agreement. This applies to trainees just as to everyone else. **The limits:** the dates must be announced **in good time**. The law names no fixed deadline, but the shorter the notice, the harder it is to justify an "urgent" reason. The company may also fix only **part** of your annual holiday; a remainder must stay free for **your own wishes**. There is no statutory quota; in case law (BAG, 1981) company shutdowns of up to about **three fifths** of the annual holiday were not objected to. The days between Christmas and New Year are usually well below that. **Public holidays** (25 and 26 December, 1 January) are not holiday days and are not deducted; 24 and 31 December are ordinary working days unless the company gives them off (§ 3 (2) BUrlG). **If you have no holiday left** (typical in the first year of training: waiting period and partial leave, §§ 4, 5 BUrlG), the company may not prescribe holiday you do not have. Holiday "in advance" is only possible with your consent. In that case your **training pay** continues: if you stand ready and the training does not take place, the company keeps paying for up to six weeks (§ 19 (1) no. 2 a BBiG), and beyond that it bears the operating risk (§ 615 BGB). It cannot unilaterally order **unpaid leave** or **negative hours**, unless you agree voluntarily. Alternatively it must train you, for example at another site or with study tasks. **Vocational school:** school days are not holiday. Under 18, holiday should fall in the **school holidays**; if it falls in term time anyway, you get one further holiday day for every school day you attend (§ 19 (3) JArbSchG). School Christmas holidays differ by federal state; they often, but not always, cover the days between the years.',
+            verdictDetail: 'A company may **close between Christmas and New Year and set holiday for it**. Company shutdowns count as **urgent operational reasons** (§ 7 (1) BUrlG) if there is a real reason, for example hardly any orders or customers who are closed themselves. If there is a **works council**, it has a **say** (§ 87 (1) no. 5 BetrVG); the rule is often also found in a **collective agreement** or a works agreement. This applies to trainees just as to everyone else. **The limits:** the dates must be announced **in good time**. The law names no fixed deadline, but the shorter the notice, the harder it is to justify an "urgent" reason. The company may also fix only **part** of your annual holiday; a remainder must stay free for **your own wishes**. There is no statutory quota; in case law (BAG, 1981) company shutdowns of up to about **three fifths** of the annual holiday were not objected to. The days between Christmas and New Year are usually well below that. **Public holidays** (25 and 26 December, 1 January) are not holiday days and are not deducted; 24 and 31 December are ordinary working days unless the company gives them off (§ 3 (2) BUrlG). **If you have no holiday left** (typical in the first year of training: waiting period and partial leave, §§ 4, 5 BUrlG), the company may not prescribe holiday you do not have. Holiday "in advance" is only possible with your consent. In that case your **training pay** continues: if you stand ready and the training does not take place, the company keeps paying for up to six weeks (§ 19 (1) no. 2 a BBiG), and beyond that it bears the operating risk (§ 615 BGB). It cannot unilaterally order **unpaid leave** or **negative hours**, unless you agree voluntarily. Alternatively it must train you, for example at another site or with study tasks. **Vocational school:** school days are not holiday. Under 18, holiday should fall in the **school holidays**; if it falls in term time anyway, you get one further holiday day for every school day you attend (§ 19 (3) JArbSchG). School Christmas holidays differ by federal state; they often, but not always, cover the days between the years.',
             laws: [
                 { title: '§ 7 (1) BUrlG – Timing of holiday', text: 'When scheduling holiday, the employee\'s holiday wishes must be taken into account, unless urgent operational reasons or the holiday wishes of other employees, who deserve priority on social grounds, conflict with them.' },
                 { title: '§ 87 (1) no. 5 BetrVG – Co-determination on holiday', text: 'Unless there is a statutory or collective regulation, the works council has a right of co-determination in drawing up general holiday principles and the holiday schedule, and in fixing the timing of holiday for individual employees if the employer and the employees concerned do not agree.' },
@@ -3056,7 +3056,7 @@ Kind regards
         'kuendigungsschutz-azubi': {
             title: '"We can throw you out any time."',
             desc: 'Protection against dismissal during training at a glance: when may the company terminate, and when not?',
-            verdictShort: 'During probation yes — afterwards only for good cause.',
+            verdictShort: 'During probation yes, afterwards only for good cause.',
             verdictDetail: '**During probation** (one to four months, § 20 BBiG) the company can terminate **at any time, without notice and without a reason**, and so can you (§ 22 (1) BBiG). **Afterwards** the company can terminate **only for good cause** and without notice (§ 22 (2) no. 1 BBiG). Termination with a notice period is no longer open to it, and the reason must be so serious that continuing until the end of the training cannot reasonably be expected, usually after a warning. Termination must come **within two weeks** of learning of the reason (§ 22 (4) BBiG). **Always** applies: it must be **in writing**, meaning paper with a signature, and after probation it must **state the reasons** (§ 22 (3) BBiG). WhatsApp, e-mail or a spoken "you\'re out" end nothing. If you are under 18, the letter must go to **your parents** (§ 131 BGB). **Additionally protected** are, among others, pregnant trainees until four months after birth (§ 17 MuSchG), severely disabled trainees, as a rule after six months, then only with the consent of the integration office (§ 168 SGB IX), and members of the youth and trainee representation or works council (§ 15 KSchG). **Defending yourself:** if your chamber has an arbitration committee, you call it first (§ 111 (2) ArbGG); according to case law the three-week period of § 4 KSchG does not apply to that step, but you should still act quickly or risk forfeiting your claim. After its ruling you have two weeks to sue. If there is none, you must file suit at the labour court **within three weeks**. The chamber can tell you whether there is one, and if in doubt, filing within the three weeks is the safe route.',
             laws: [
                 { title: '§ 22 (1) BBiG – Probation', text: 'During probation the training relationship can be terminated at any time without observing a notice period.' },
@@ -3077,7 +3077,7 @@ Kind regards
                 'More on the individual cases in the Rights Checker: probation, immediate dismissal, illness, dismissal by WhatsApp, arbitration committee, termination agreement, quitting yourself, pregnancy and warnings.'
             ],
             email: {
-                subject: 'Your letter of [date] — questions about the termination',
+                subject: 'Your letter of [date]: questions about the termination',
                 body: `Dear [Name of trainer],
 
 On [date] I received your letter terminating my training relationship.
@@ -3120,7 +3120,7 @@ Kind regards
                 'More on the individual points in the Rights Checker under overtime, breaks, night work, weekends, rest periods, public holidays, length of leave, vocational school and medical examination.'
             ],
             email: {
-                subject: 'My schedule and the Youth Employment Protection Act — request for review',
+                subject: 'My schedule and the Youth Employment Protection Act: request for review',
                 body: `Dear [Name of trainer],
 
 I was born on [date of birth] and am therefore a young person within the meaning of the Youth Employment Protection Act (JArbSchG) until [date of 18th birthday].
@@ -3160,7 +3160,7 @@ Kind regards
                 'For almost every section there is a case of its own in the Rights Checker, for example on pay, probation, termination, reference, exams, vocational school and training plan.'
             ],
             email: {
-                subject: 'My training contract and the Vocational Training Act — request for clarification',
+                subject: 'My training contract and the Vocational Training Act: request for clarification',
                 body: `Dear [Name of trainer],
 
 While reviewing my training contract of [date] I noticed that [issue, e.g. a rule on overtime / on repayment of costs / on leave] is missing or deviates from the requirements of the Vocational Training Act (BBiG).
@@ -3200,7 +3200,7 @@ Kind regards
                 'If you want to start training afterwards: more on hours, breaks and leave under 18 is in the Rights Checker in the overview of the Youth Employment Protection Act, under side jobs and under overtime.'
             ],
             email: {
-                subject: 'My holiday job / internship — question about working hours and breaks',
+                subject: 'My holiday job / internship: question about working hours and breaks',
                 body: `Dear [Name of contact person],
 
 I am looking forward to my [holiday job / internship] from [start] to [end]. I am [age] years old and [still / no longer] in compulsory full-time schooling.
@@ -3828,40 +3828,40 @@ Kind regards
         'berufsschule-fahrtkosten': 'Travel to vocational school: who pays?',
         'arzttermin': 'Doctor’s appointment during work hours: paid as a trainee?',
         'schulbuecher-kosten': 'School books during training: who pays?',
-        'akkordarbeit': 'Piece-rate work during training – is it allowed?',
-        'kuendigung-wegen-krankheit': 'Dismissed for sickness during training – is that allowed?',
-        'berichtsheft-unterschrift': 'Who signs the training log – and when?',
-        'urlaub-schulzeit': 'Taking leave on school days – do I have to?',
+        'akkordarbeit': 'Piece-rate work during training: is it allowed?',
+        'kuendigung-wegen-krankheit': 'Dismissed for sickness during training: is that allowed?',
+        'berichtsheft-unterschrift': 'Who signs the training log: and when?',
+        'urlaub-schulzeit': 'Taking leave on school days: do I have to?',
         'blockunterricht': 'Block teaching: do I have to go to work afterwards?',
         'kassenfehlbetrag': 'Till shortfall as a trainee: do I have to pay it myself?',
-        'nebenjob': 'Side job during training – is it allowed?',
-        'probezeit-verlaengert': 'Extending probation during training – is it allowed?',
+        'nebenjob': 'Side job during training: is it allowed?',
+        'probezeit-verlaengert': 'Extending probation during training: is it allowed?',
         'fahrtkosten-arbeit': 'Commuting costs as a trainee: who pays?',
         'ausbildungskosten-zurueck': 'Quitting training: do I have to pay money back?',
         'feiertagsarbeit': 'Can trainees work on public holidays? Rules for under 18s',
         'urlaubsabgeltung': 'Payment in lieu of leave: is unused leave paid out?',
-        'lehrgeld': 'Paying a fee for your training place – is that legal?',
+        'lehrgeld': 'Paying a fee for your training place: is that legal?',
         'wochenende': 'Can trainees work on Saturdays? Weekend rules explained',
         'jav-wahlrecht': 'Trainee representation (JAV): when is a vote required?',
-        'putzen': 'Cleaning as a trainee – do I have to?',
-        'verguetung-zu-spaet': 'Training pay is late – when must it arrive?',
+        'putzen': 'Cleaning as a trainee: do I have to?',
+        'verguetung-zu-spaet': 'Training pay is late: when must it arrive?',
         'umkleidezeit': 'Is changing clothes working time? Rules for trainees',
-        'handyverbot': 'Phone ban during training – is it allowed?',
+        'handyverbot': 'Phone ban during training: is it allowed?',
         'berufsschule-fehlen': 'Skipping vocational school: what are the consequences?',
         'sicherheitsbelehrung': 'Safety briefing for trainees: when is it required?',
         'zwischenpruefung': 'Does the intermediate exam count? Do I have to sit it?',
-        'sechs-tage-woche': 'Six-day week as a trainee – is it allowed?',
+        'sechs-tage-woche': 'Six-day week as a trainee: is it allowed?',
         'selbst-kuendigen': 'Quitting training or switching company: how to resign',
         'ueberstunden': 'Overtime as a trainee: do I have to stay longer?',
         'pause': 'Breaks during training: how much break do trainees get?',
         'privatbesorgungen': 'Fetching coffee for the boss: do I have to as a trainee?',
-        'eintoenig': 'Always the same work during training – is that allowed?',
+        'eintoenig': 'Always the same work during training: is that allowed?',
         'urlaub-gestrichen': 'Approved leave cancelled: can my boss do that?',
         'urlaub-bestimmen': 'Leave during training: who decides when I take it?',
-        'nach-schule-betrieb': 'Working after vocational school – do I have to?',
+        'nach-schule-betrieb': 'Working after vocational school: do I have to?',
         'schule-nicht-angerechnet': 'Does vocational school count as working time?',
         'verguetung-niedrig': 'Training pay too low? What counts as fair?',
-        'arbeitsmaterial': 'Paying for work tools as a trainee – is that allowed?',
+        'arbeitsmaterial': 'Paying for work tools as a trainee: is that allowed?',
         'krank-kein-geld': 'Sick during training: do I still get paid?',
         'diagnose-chef': 'Do I have to tell my boss my diagnosis as a trainee?',
         'krank-arbeiten': 'On sick leave: do I have to work from home as a trainee?',
@@ -3873,20 +3873,20 @@ Kind regards
         'diskriminierung': 'Discrimination during training: what are your rights?',
         'zeugnis': 'Training reference: does the company have to issue one?',
         'ruhezeit-zwischen-schichten': 'Rest period for trainees: how long between two shifts?',
-        'arbeitszeitkonto-manipulation': 'Hours deleted from my time account – is that allowed?',
+        'arbeitszeitkonto-manipulation': 'Hours deleted from my time account: is that allowed?',
         'bereitschaftsdienst': 'On call as a trainee: does it count as working time?',
         'fahrtzeit-aussenstelle': 'Travel to the site: is it working time for trainees?',
-        'vor-der-berufsschule': 'Going to work before vocational school – do I have to?',
+        'vor-der-berufsschule': 'Going to work before vocational school: do I have to?',
         'homeoffice-azubi': 'Working from home during training: what is allowed?',
         'keine-zeiterfassung': 'No time recording at work: what applies to trainees?',
         'weisung-rechtswidrig': 'An unlawful order from my trainer: do I have to obey?',
-        'anderer-betrieb': 'Working at another company as a trainee – is it allowed?',
+        'anderer-betrieb': 'Working at another company as a trainee: is it allowed?',
         'firmenwagen-fahren': 'Driving the company car as a trainee: do I have to?',
         'schaden-bezahlen': 'Broke something as a trainee: do I have to pay?',
         'urlaubsdauer': 'Vacation entitlement for trainees: how many days by age?',
         'krankheit-im-urlaub': 'Sick on holiday: do I get my leave days back?',
         'urlaub-zusammenhaengend': 'Two weeks off in a row: are trainees entitled to it?',
-        'urlaub-probezeit': 'Taking leave during probation in training – possible?',
+        'urlaub-probezeit': 'Taking leave during probation in training: possible?',
         'resturlaub-verfaellt': 'Leftover leave as a trainee: does it expire at year end?',
         'sonderurlaub': 'Special leave for trainees: funeral, wedding, birth',
         'bildungsurlaub': 'Educational leave for trainees: am I entitled?',
@@ -3896,15 +3896,15 @@ Kind regards
         'mindestausbildungsverguetung': 'Minimum training pay in Germany: how much do you get?',
         'jaehrliche-steigerung': 'More pay in year two: does training pay have to rise?',
         'ueberstunden-verguetung': 'Overtime as a trainee: does the company have to pay?',
-        'kost-und-logis': 'Deducting food and lodging from training pay – allowed?',
+        'kost-und-logis': 'Deducting food and lodging from training pay: allowed?',
         'kindergeld-bab': 'Child benefit and BAB training allowance for trainees',
-        'probezeit-weniger-geld': 'Less pay during probation in training – allowed?',
+        'probezeit-weniger-geld': 'Less pay during probation in training: allowed?',
         'kuendigung-probezeit': 'Dismissal during probation in training: what applies?',
         'kuendigung-aus-wichtigem-grund': 'Dismissal without notice in training: when is it allowed?',
         'schlichtungsausschuss-ihk': 'Dispute during training: what does the arbitration board do?',
         'nach-pruefung-weiterarbeiten': 'Working on after the exam without a contract: what applies?',
-        'bleibeverpflichtung': 'Obliged to stay after training – is that clause valid?',
-        'kuendigung-whatsapp': 'Dismissed via WhatsApp during training – is it valid?',
+        'bleibeverpflichtung': 'Obliged to stay after training: is that clause valid?',
+        'kuendigung-whatsapp': 'Dismissed via WhatsApp during training: is it valid?',
         'uebernahme': 'Being kept on after training: am I entitled to it?',
         'schwangerschaft': 'Pregnant during training: can the company dismiss me?',
         'insolvenz-betrieb': 'Training company insolvent: what happens to trainees?',
@@ -3917,14 +3917,14 @@ Kind regards
         'psychische-belastung': 'Mental pressure during training: what can you do?',
         'hitze-arbeitsplatz': 'Heat at work: what must the company do for trainees?',
         'alkohol-rauchen': 'Alcohol and smoking during training: what is allowed?',
-        'ausbildungsplan-existenz': 'No training plan at the company – is that allowed?',
+        'ausbildungsplan-existenz': 'No training plan at the company: is that allowed?',
         'ausbilder-nie-da': 'Trainer never around: who has to supervise me?',
         'ausbildungszeit-verkuerzung': 'Shortening your training: when is it possible?',
         'vertrag-nicht-eingetragen': 'No training contract: what applies without one in writing?',
         'teilzeitausbildung': 'Part-time training: is it possible and who qualifies?',
         'ausland': 'A placement abroad during training: is it allowed?',
         'ausbildung-verlaengern': 'Extending your training: when is it possible?',
-        'jav-betriebsrat-zugang': 'Visiting the trainee council during work hours – allowed?',
+        'jav-betriebsrat-zugang': 'Visiting the trainee council during work hours: allowed?',
         'datenschutz-ueberwachung': 'Monitoring at work: what is the company allowed to do?',
         'kleiderordnung-tattoo': 'Tattoos and dress codes during training: what applies?',
         'social-media-post': 'Warning over a social media post: what can trainees post?',

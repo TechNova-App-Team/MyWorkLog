@@ -100,9 +100,9 @@ async function nfcWriteChip() {
             scanZone.classList.add('success');
         }
         btn.disabled = false;
-        nfcSetWriteStatus('success-text', 'Chip erfolgreich programmiert!');
+        nfcSetWriteStatus('success-text', 'Chip programmiert');
         localStorage.setItem(NFC_CHIP_KEY, Date.now().toString());
-        nfcAddLog('WRITE', 'Chip programmiert — ' + nfcUrl);
+        nfcAddLog('WRITE', 'Chip programmiert: ' + nfcUrl);
 
         setTimeout(() => {
             nfcShowView('nfcViewStatus');
@@ -123,13 +123,13 @@ async function nfcWriteChip() {
         const raw = (err.message || '').toLowerCase();
 
         if (raw.includes('io error') || raw.includes('null')) {
-            msg = 'Chip nicht erkannt — Handy langsam und mittig auf den Chip halten bis er vibriert';
+            msg = 'Chip nicht erkannt. Handy langsam und mittig auf den Chip halten bis er vibriert';
         } else if (raw.includes('not allowed') || err.name === 'NotAllowedError') {
-            msg = 'NFC-Berechtigung verweigert — bitte in den Browser-Einstellungen erlauben';
+            msg = 'NFC-Berechtigung verweigert, bitte in den Browser-Einstellungen erlauben';
         } else if (raw.includes('not supported') || err.name === 'NotSupportedError') {
-            msg = 'Chip-Format nicht unterstützt — nur NDEF-Chips (z.B. NTAG213/215) funktionieren';
+            msg = 'Chip-Format nicht unterstützt. Nur NDEF-Chips (z.B. NTAG213/215) funktionieren';
         } else if (raw.includes('network') || err.name === 'NetworkError') {
-            msg = 'Verbindung zum Chip verloren — nochmal versuchen und Handy ruhig halten';
+            msg = 'Verbindung zum Chip verloren. Nochmal versuchen und Handy ruhig halten';
         } else {
             msg = 'Fehler: ' + err.message;
         }
@@ -226,7 +226,7 @@ function handleNFCScan() {
     // Jemand hält das Handy zu lange dran → zweites Event innerhalb 30s ignorieren
     if (session.lastScan && (now - session.lastScan) < NFC_DEBOUNCE_MS) {
         const waitSec = Math.ceil((NFC_DEBOUNCE_MS - (now - session.lastScan)) / 1000);
-        nfcAddLog('DEBOUNCE', `Doppel-Scan ignoriert — noch ${waitSec}s warten`);
+        nfcAddLog('DEBOUNCE', `Doppel-Scan ignoriert, noch ${waitSec}s warten`);
         nfcFlash('ignored', '⏱', 'Doppel-Scan', `Bitte ${waitSec}s warten`);
         _nfcToast('⏱ Doppel-Scan', `Kurz warten (${waitSec}s). Chip zu lange gehalten?`, 'warning');
         return;
@@ -255,7 +255,7 @@ function handleNFCScan() {
             });
             _nfcToast(
                 '⚠️ Vergessener Check-Out',
-                `Am ${fmt} kein Ausstempeln gefunden — bitte manuell nachtragen!`,
+                `Am ${fmt} kein Ausstempeln gefunden. Bitte manuell nachtragen.`,
                 'warning'
             );
         }, 2200);
@@ -293,7 +293,7 @@ function _doCheckIn(now, today, session) {
 
     nfcAddLog('CHECK_IN', `Eingestempelt um ${timeStr}`);
     nfcFlash('checkin', '▶', 'Eingestempelt', timeStr);
-    _nfcToast('▶ NFC Check-In', `Timer gestartet — ${timeStr}`, 'success');
+    _nfcToast('▶ NFC Check-In', `Timer gestartet um ${timeStr}`, 'success');
 
     if ('vibrate' in navigator) navigator.vibrate([80, 40, 80]);
 }
@@ -348,7 +348,7 @@ function _doCheckOut(now, today, session) {
 
 function nfcResetChip() {
     showCustomConfirm('NFC-Konfiguration zurücksetzen?',
-        'Der Chip bleibt programmiert — die App vergisst ihn nur und fragt beim nächsten Scan neu.',
+        'Der Chip bleibt programmiert. Die App vergisst ihn nur und fragt beim nächsten Scan neu.',
         () => {
             localStorage.removeItem(NFC_CHIP_KEY);
             localStorage.removeItem(NFC_SESSION_KEY);

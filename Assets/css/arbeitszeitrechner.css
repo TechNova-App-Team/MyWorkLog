@@ -51,7 +51,7 @@ body.azr {
     margin: 0 0 10px;
     font-family: var(--font-display);
     font-size: clamp(2rem, 4.6vw, 3rem);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.05;
     letter-spacing: -0.03em;
 }
@@ -77,12 +77,9 @@ body.azr {
 }
 .azr-badge {
     flex-shrink: 0;
-    width: 32px; height: 32px;
+    width: 18px; height: 32px;
     display: grid; place-items: center;
-    border-radius: 9px;
-    color: var(--primary);
-    background: rgba(var(--primary-rgb), 0.10);
-    border: 1px solid rgba(var(--primary-rgb), 0.18);
+    color: var(--text-muted);
 }
 .azr-badge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .azr-kopfzeile-t { margin: 0; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
@@ -172,20 +169,20 @@ body.azr {
     min-height: 42px;
     padding: 10px 18px;
     border: 1px solid transparent;
-    border-radius: 11px;
+    border-radius: 10px;
     background: var(--primary);
     color: #fff;
     font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 5px 20px -5px var(--primary);
-    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
 }
 .azr-knopf:hover { background: color-mix(in srgb, var(--primary) 88%, #ffffff); }
 .azr-knopf svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.azr-knopf.is-leise { background: var(--bg-inset); border-color: var(--border); color: var(--text-main); box-shadow: none; }
+.azr-knopf.is-leise { background: var(--bg-inset); border-color: var(--border); color: var(--text-main); }
 .azr-knopf.is-leise:hover { border-color: var(--hover-border); background: var(--hover-fill); }
+.azr-knopf:active:not(:disabled) { transform: scale(0.98); }
 .azr-knopf:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Ergebnis */
@@ -238,7 +235,7 @@ body.azr {
 /* ── Text ─────────────────────────────────────────────────────────── */
 .azr-text { max-width: 68ch; }
 .azr-text section + section { margin-top: 44px; }
-.azr-text h2 { margin: 0 0 12px; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.azr-text h2 { margin: 0 0 12px; font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
 .azr-text p { margin: 0 0 12px; color: var(--text-muted); }
 .azr-text a { color: var(--text-main); text-underline-offset: 3px; }
 

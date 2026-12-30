@@ -111,8 +111,8 @@
     const IHK_FORMS = {
 
         'dihk-w': {
-            label: 'DIHK-Muster — wöchentlich',
-            labelEn: 'DIHK standard — weekly',
+            label: 'DIHK-Muster, wöchentlich',
+            labelEn: 'DIHK standard, weekly',
             hint: 'Anlage 3a, vier Unterschriftsfelder',
             hintEn: 'Annex 3a, four signature fields',
             title: 'Ausbildungsnachweis (wöchentlich)',
@@ -130,8 +130,8 @@
         },
 
         'dihk-t': {
-            label: 'DIHK-Muster — täglich',
-            labelEn: 'DIHK standard — daily',
+            label: 'DIHK-Muster, täglich',
+            labelEn: 'DIHK standard, daily',
             hint: 'Anlage 2a, Montag bis Samstag',
             hintEn: 'Annex 2a, Monday to Saturday',
             title: 'Ausbildungsnachweis (täglich)',
@@ -145,8 +145,8 @@
         },
 
         'neu-w': {
-            label: 'Neufassung — wöchentlich',
-            labelEn: 'Revised version — weekly',
+            label: 'Neufassung, wöchentlich',
+            labelEn: 'Revised version, weekly',
             hint: '„Ggf. ausbildende Abteilung", zwei Unterschriften',
             hintEn: '„Ggf. ausbildende Abteilung“ field, two signatures',
             title: 'Ausbildungsnachweis (wöchentlich)',
@@ -164,8 +164,8 @@
         },
 
         'neu-t': {
-            label: 'Neufassung — täglich',
-            labelEn: 'Revised version — daily',
+            label: 'Neufassung, täglich',
+            labelEn: 'Revised version, daily',
             hint: '„Ggf. ausbildende Abteilung", zwei Unterschriften',
             hintEn: '„Ggf. ausbildende Abteilung“ field, two signatures',
             title: 'Ausbildungsnachweis (täglich)',
@@ -193,8 +193,8 @@
         // Dafuer gibt es kein Eingabefeld, und eine erfundene Nummer waere
         // schlimmer als eine leere Spalte.
         'neu-w-arp': {
-            label: 'Neufassung — wöchentlich mit ARP-Bezug',
-            labelEn: 'Revised version — weekly, with training-plan reference',
+            label: 'Neufassung, wöchentlich mit ARP-Bezug',
+            labelEn: 'Revised version, weekly, with training-plan reference',
             hint: 'Zusatzspalte „Lfd. Nr. / Bezug zum Ausbildungsrahmenplan" je Block',
             hintEn: 'Extra column for the training-plan item in every block',
             title: 'Ausbildungsnachweis mit Bezug zum Ausbildungsrahmenplan (wöchentlich)',
@@ -213,8 +213,8 @@
         },
 
         'neu-t-arp': {
-            label: 'Neufassung — täglich mit ARP-Bezug',
-            labelEn: 'Revised version — daily, with training-plan reference',
+            label: 'Neufassung, täglich mit ARP-Bezug',
+            labelEn: 'Revised version, daily, with training-plan reference',
             hint: 'Zusatzspalten Lfd. Nr., Einzel- und Gesamtstunden',
             hintEn: 'Extra columns for item no., individual and total hours',
             title: 'Ausbildungsnachweis (täglich)',
@@ -237,8 +237,8 @@
         },
 
         'muc-w': {
-            label: 'IHK München — wöchentlich',
-            labelEn: 'IHK Munich — weekly',
+            label: 'IHK München, wöchentlich',
+            labelEn: 'IHK Munich, weekly',
             hint: 'Eigener Kopfstreifen, drei datierte Unterschriften',
             hintEn: 'Own header strip, three dated signatures',
             title: 'Ausbildungsnachweis',

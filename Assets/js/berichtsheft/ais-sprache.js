@@ -155,7 +155,7 @@ const SENTENCE_PATTERNS = [
     // Pattern: Problem-solving
     (v, o, t) => `Fehler bei ${o} identifiziert und behoben`,
     // Pattern: Documentation
-    (v, o, t) => `${o} ${conjugateVerb(v)} — Arbeitsschritte dokumentiert`,
+    (v, o, t) => `${o} ${conjugateVerb(v)}, Arbeitsschritte dokumentiert`,
     // Pattern: Guided
     (v, o, t) => `Unter Aufsicht: ${o} ${conjugateVerb(v)}`,
     // Pattern: Quality check
@@ -417,12 +417,12 @@ FAKT_RAHMEN.fliesstext = FAKT_RAHMEN.ichform;
 // steht also artikellos richtig — hier braucht es kein Genus.
 const SCHUL_FORMATE = {
     stichpunkte: t => [
-        `Berufsschule: ${t} — Unterrichtsinhalte nachbereitet`,
+        `Berufsschule: ${t}, Unterrichtsinhalte nachbereitet`,
         `Berufsschulunterricht: ${t}. Aufgaben bearbeitet und Zusammenfassung erstellt`,
         `Berufsschultag: Thema "${t}" behandelt. Übungen durchgeführt und Notizen gemacht`,
         `${t} im Berufsschulunterricht. Lernstoff zusammengefasst und Übungsaufgaben gelöst`,
         `Berufsschule: Klassenarbeitsvorbereitung zum Thema ${t}`,
-        `Berufsschultag: ${t} — Gruppenarbeit und Präsentation vorbereitet`,
+        `Berufsschultag: ${t}, Gruppenarbeit und Präsentation vorbereitet`,
     ],
     saetze: t => [
         `Im Berufsschulunterricht wurde das Thema ${t} behandelt.`,

@@ -267,7 +267,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <title>MyWorkLog – Berichtsheft &amp; Zeiterfassung für Azubis, kostenlos</title>
-<meta name="description" content="MyWorkLog: kostenloses Berichtsheft und Zeiterfassung für Azubis. Gleitzeit, Überstunden, IHK-Vordrucke, Ausbilder-Freigabe – offline, ohne Konto, Daten bleiben auf dem Gerät.">
+<meta name="description" content="MyWorkLog: kostenloses Berichtsheft und Zeiterfassung für Azubis. Gleitzeit, Überstunden, IHK-Vordrucke, Ausbilder-Freigabe. Läuft offline und ohne Konto, Daten bleiben auf dem Gerät.">
 <meta name="keywords" content="Azubi Zeiterfassung, Berichtsheft digital, Gleitzeitkonto, Ausbildung Arbeitszeitnachweis, Überstunden Azubi, Arbeitszeit App, Berichtsheft App, Zeiterfassung Auszubildende, Gleitzeitkonto App, Ausbildungsnachweis digital, IHK Berichtsheft, Stundenkonto Azubi, Arbeitszeiten erfassen, Zeiterfassung kostenlos, Azubi App, Fachinformatiker Berichtsheft, Ausbildung Zeitkonto, PWA Zeiterfassung, Arbeitszeitrechner, Stempeluhr App, Ausbildungsnachweis IHK, Zeitkonto Azubi, Berichtsheft online, Arbeitszeit dokumentieren">
 <meta name="theme-color" content="#5578a8">
 <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
@@ -308,7 +308,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
 <meta name="rating" content="general">
 <meta name="referrer" content="origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
-<meta name="generator" content="MyWorkLog v10.6.0">
+<meta name="generator" content="MyWorkLog v10.7.0">
 
 <!-- ===== CANONICAL & ALTERNATE ===== -->
 <link rel="canonical" href="https://myworklog.de/">
@@ -398,7 +398,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
       "applicationSubCategory": "Zeiterfassung",
       "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
       "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-      "softwareVersion": "10.6.0",
+      "softwareVersion": "10.7.0",
       "datePublished": "2025-01-01",
       "dateModified": "2026-12-30",
       "inLanguage": "de",
@@ -582,7 +582,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
 
 
 <!-- Local Scripts (defer für korrektes Laden) -->
-<script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+<script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
 <script defer src="/Assets/js/shortcuts.js?v=225515324a"></script>
 <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
 <!-- External CDN Scripts (nur was beim Start wirklich gebraucht wird) -->
@@ -629,7 +629,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 <!-- Supabase Integration (NACH Supabase JS) -->
 <script defer src="/Assets/js/Cloud/cloud-e2e.js?v=33735ed1cb"></script>
 <script defer src="/Assets/js/Cloud/supabase-integration.js?v=5548a6fbf2"></script>
-<script defer src="/Assets/js/Cloud/supabase-ui.js?v=ca9c044875"></script>
+<script defer src="/Assets/js/Cloud/supabase-ui.js?v=e6d7348c8e"></script>
 <!-- Deine Config (ZULETZT, optional - in .gitignore für Sicherheit) -->
 <script defer src="/config/supabase-config.js"></script>
 <script defer src="/Assets/js/erinnerung-push.js?v=9944f71317"></script>
@@ -638,29 +638,29 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 
     <!-- ═══ Component CSS (externalized) ═══ -->
     <!-- Critical — block render until loaded -->
-    <link rel="stylesheet" href="/components/core/core.css?v=86541e8322">
+    <link rel="stylesheet" href="/components/core/core.css?v=29381e6958">
     <link rel="stylesheet" href="/components/core/alerts.css?v=e8079993ce">
-    <link rel="stylesheet" href="/components/dashboard/dashboard.css?v=12a97773f9">
-    <link rel="stylesheet" href="/components/dashboard/weather-live.css?v=d9b34622ea">
-    <link rel="stylesheet" href="/components/dashboard/dashboard-neu.css?v=563b3163b1">
-    <link rel="stylesheet" href="/components/modals/modals.css?v=ce5ec192f4">
+    <link rel="stylesheet" href="/components/dashboard/dashboard.css?v=66f489ec38">
+    <link rel="stylesheet" href="/components/dashboard/weather-live.css?v=596313a32c">
+    <link rel="stylesheet" href="/components/dashboard/dashboard-neu.css?v=20beaf8a9e">
+    <link rel="stylesheet" href="/components/modals/modals.css?v=2a58c95a91">
     <link rel="stylesheet" href="/components/umfrage/umfrage.css?v=cc17946a25">
-    <link rel="stylesheet" href="/components/core/schnellsuche.css?v=1b6dfe53f4">
+    <link rel="stylesheet" href="/components/core/schnellsuche.css?v=3cc855d1d6">
     <link rel="stylesheet" href="/components/profil/profil.css?v=7c0d651d32">
     <link rel="stylesheet" href="/Assets/css/mwl-pass-marke.css?v=fa333df9da">
     <link rel="stylesheet" href="/components/core/misc.css?v=48939a3146">
     <link rel="stylesheet" href="/components/core/mobile.css?v=b9917243e6">
     <link rel="stylesheet" href="/components/core/layout-fix.css?v=a5d837866c">
     <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
-    <link rel="stylesheet" href="/components/geburtstag/geburtstag.css?v=cb4c765a07">
-    <link rel="stylesheet" href="/components/halloween/halloween.css?v=9230155c61">
+    <link rel="stylesheet" href="/components/geburtstag/geburtstag.css?v=a4f6ab25e2">
+    <link rel="stylesheet" href="/components/halloween/halloween.css?v=4b99a17fb7">
     <link rel="stylesheet" href="/components/weihnachten/weihnachten.css?v=5689611d1e">
     <link rel="stylesheet" href="/components/silvester/silvester.css?v=5d2fe408d4">
     <!-- Non-critical — async load (view-specific, not needed for first paint) -->
     <link rel="stylesheet" href="/components/performance/performance.css?v=f5243a20d2" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="/components/performance/performance.css?v=f5243a20d2"></noscript>
-    <link rel="stylesheet" href="/components/ihk/ihk.css?v=d947470029" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="/components/ihk/ihk.css?v=d947470029"></noscript>
+    <link rel="stylesheet" href="/components/ihk/ihk.css?v=ef13880cdf" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/components/ihk/ihk.css?v=ef13880cdf"></noscript>
     <link rel="stylesheet" href="/components/school/school.css?v=50eaf14758" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="/components/school/school.css?v=50eaf14758"></noscript>
     <link rel="stylesheet" href="/components/goals/goals.css?v=f270d5081b" media="print" onload="this.media='all'">
@@ -675,8 +675,8 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <noscript><link rel="stylesheet" href="/components/yearview/yearview.css?v=1f2e90ff52"></noscript>
     <link rel="stylesheet" href="/components/history/history.css?v=eff0b924e0" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="/components/history/history.css?v=eff0b924e0"></noscript>
-    <link rel="stylesheet" href="/components/nfc/nfc.css?v=4adcd24c02" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="/components/nfc/nfc.css?v=4adcd24c02"></noscript>
+    <link rel="stylesheet" href="/components/nfc/nfc.css?v=bfe4af5ffa" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/components/nfc/nfc.css?v=bfe4af5ffa"></noscript>
     <style>.nfc-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;z-index:9998;transition:opacity 0.25s ease}.nfc-overlay.active{opacity:1;pointer-events:all}</style>
     <link rel="stylesheet" href="/components/settings/settings.css?v=7ff4dac290" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="/components/settings/settings.css?v=7ff4dac290"></noscript>
@@ -707,7 +707,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
           if (!ov && document.body) {
             ov = document.createElement('div');
             ov.className = 'loading-overlay';
-            ov.innerHTML = '<h2 class="shimmer-text">MyWorkLog wird geladen...</h2>';
+            ov.innerHTML = '<h2 class="lade-text">MyWorkLog wird geladen...</h2>';
             document.body.appendChild(ov);
           } else if (ov) {
             ov.classList.remove('hidden');
@@ -763,7 +763,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 <!-- Fallback für deaktiviertes JavaScript -->
 <noscript>
     <div style="background:#1a1a2e;color:#f8fafc;padding:3rem;text-align:center;font-family:system-ui;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <h1 style="font-size:2rem;margin-bottom:1rem;background:linear-gradient(135deg,var(--primary),#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">MyWorkLog</h1>
+        <h1 style="font-size:2rem;margin-bottom:1rem;">MyWorkLog</h1>
         <p style="font-size:1.1rem;color:#94a3b8;max-width:500px;">Diese App benötigt JavaScript, um zu funktionieren. Bitte aktiviere JavaScript in deinen Browser-Einstellungen und lade die Seite neu.</p>
     </div>
 </noscript>
@@ -771,152 +771,135 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 <!-- Skip-to-content für Barrierefreiheit -->
 <a href="#mainContent" class="skip-link">Zum Inhalt springen</a>
 
-<!-- INTRO (Erstbesuch) — seit v8.1.3 eine Kamerafahrt durch sieben Stationen,
-     gebaut wie noomoagency.com (Pastell, Riesentypo hinter 3D-Objekten auf
-     Wuerfelsockeln, Scroll faehrt die Kamera einen Turm hinab). Die Objekte
-     zeigen echte Aufnahmen der App (Grafiken/intro/, tools/intro-aufnahmen.mjs).
-     Den Nachtteil (Karussell wie jesperlandberg.com) hat der Nutzer verworfen:
-     ein Stil von oben bis unten.
-     Alles, was sich bewegt, rechnet landing.js aus der Scrollposition.
-     Ohne WebGL bleibt dieselbe Seite als Text-Rundgang lesbar. -->
+<!-- STARTSEITE (Erstbesuch, #pro-intro) — seit v10.7.0 eine normale, kurze Seite: links was es
+     ist, rechts ein Heftblatt, das sich einmal vollschreibt. Bis v10.6.0 stand hier eine
+     3D-Kamerafahrt durch sieben Stationen (Tag intro-backup-v10.6.0). Raus, weil von 351
+     Erstbesuchern in 45 Tagen 25 ueberhaupt gescrollt haben und 9 ans Ende kamen; die Stoppuhr
+     verdeckte am PC das Wort „Berichtsheft“. Die Kamerafahrt lebt auf /about/ weiter.
+     Logik und Messpunkte: components/landing/landing.js, Hintergrund: .claude/notes/intro-video.md. -->
 <div id="pro-intro" style="display: none;">
-  <div class="vi-scroll">
-    <div class="vi-stick">
+  <div class="vi-seite" id="viStage">
 
-      <!-- Himmel: Pastell mit weichen Flecken -->
-      <div class="vi-sky" aria-hidden="true"><i class="vi-blob vi-blob-a"></i><i class="vi-blob vi-blob-b"></i><i class="vi-blob vi-blob-c"></i></div>
+    <header class="vi-kopf">
+      <p class="vi-marke" translate="no"><svg viewBox="2 2 60 60" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="currentColor"/></svg><span>MyWorkLog</span></p>
+      <!-- Wer die App schon kennt (neuer Browser, geloeschte Daten), kommt hier ohne Umweg hinein. -->
+      <button type="button" class="vi-btn vi-btn-klein" onclick="finishIntro('skip')">Zur App</button>
+    </header>
 
-      <!-- id viStage bleibt: die i18n-Schluessel aller Texte hier drin haengen an ihr -->
-      <div class="vi-stage" id="viStage">
-
-        <!-- Riesenworte der Stationen (baut landing.js aus den Eyebrows) -->
-        <div class="vi-big" id="viBig" aria-hidden="true"></div>
-
-        <!-- Hero: Titel und Zeilen liegen UNTER der Leinwand, die Objekte schweben davor -->
-        <div class="vi-hero" id="viHero">
-          <h1 class="vi-logo" id="viLogo">MyWorkLog</h1>
-          <div class="vi-lines" aria-hidden="true">
-            <span class="vi-line">Dein Berichtsheft</span>
-            <span class="vi-line">schreibt sich</span>
-            <span class="vi-line">fast von selbst</span>
-          </div>
+    <section class="vi-held">
+      <div class="vi-held-text" id="viHeroFoot">
+        <!-- Die erste Aussage der Seite fuer Suchmaschinen. „Berichtsheft“ gehoert hinein (Keyword-Planer 11/2026). -->
+        <h1 class="vi-h1">Schreib hier dein Berichtsheft</h1>
+        <p class="vi-lede">Trag ein, was du in der Woche gemacht hast. Dein Ausbilder zeichnet online ab, und am Ende hast du das PDF für die IHK.</p>
+        <!-- Haupteinstieg = Berichtsheft (20.12.2026): von 248 Startseiten-Besuchern in 30 Tagen
+             sahen 144 das Berichtsheft nie, nur 4 legten einen Zeiteintrag an. Echter Link, damit
+             i18n-build ihn auf /en/berichtsheft/ umschreibt und er ohne JS geht. -->
+        <div class="vi-hero-cta">
+          <a class="vi-btn vi-btn-main" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('hero')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('hero')">Berichtsheft schreiben</a>
+          <button type="button" class="vi-btn vi-btn-ghost" onclick="finishIntro('zeit')">Zeiten erfassen</button>
         </div>
-
-        <canvas class="vi-gl" id="viGl" aria-hidden="true"></canvas>
-
-        <div class="vi-hero-foot" id="viHeroFoot">
-          <div class="vi-sub-row"><span class="vi-typed" id="viTyped"></span><span class="vi-caret" aria-hidden="true">|</span></div>
-          <!-- Die Positionierung steht hier als echter Text, nicht im Typewriter:
-               das ist die erste Aussage der Seite, die ein Crawler zu lesen bekommt. -->
-          <!-- Abzeichnen + IHK-PDF stehen hier, weil sie die erste Frage vieler Azubis
-               beantworten und das Alleinstellungsmerkmal sind. Cloud-Sync steht dabei,
-               weil "Daten bleiben auf deinem Gerät" allein von KI-Suchen als "kein
-               Sync, kein Backup" zusammengefasst wurde (Perplexity, 10/2026). -->
-          <!-- Die vier staerksten Argumente als eigene Zeile, nicht im Fliesstext
-               (Positionierung 09.10.2026: "auf der Startseite sofort zeigen").
-               Vorher standen sie klein und grau im Lede, "ohne Konto" fehlte ganz.
-               Text je in <span>: Symbol + nackter Text verliert den i18n-Schluessel. -->
-          <ul class="vi-facts">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kostenlos</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ohne Konto</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Läuft offline</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Berichtsheft + Zeiterfassung</span></li>
-          </ul>
-          <p class="vi-lede">Mit Ausbilder-Freigabe und IHK‑PDF, Überstunden und Gleitzeit. Deine Daten bleiben bei dir, Cloud-Sync auf Wunsch. Für jeden Ausbildungsberuf; Fachinformatiker bekommen dazu den IT-Hub.</p>
-          <!-- Haupteinstieg = Berichtsheft (20.12.2026): von 248 Startseiten-Besuchern in 30 Tagen
-               sahen 144 das Berichtsheft nie, nur 4 legten einen Zeiteintrag an. Echter Link, damit
-               i18n-build ihn auf /en/berichtsheft/ umschreibt und er ohne JS geht. Die Zeiterfassung
-               ist der zweite Weg, der Rundgang bleibt leise dabei (8 Personen in 30 Tagen). -->
-          <div class="vi-hero-cta">
-            <a class="vi-btn vi-btn-main" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('hero')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('hero')"><span>Berichtsheft schreiben</span><span class="vi-btn-disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-            <button type="button" class="vi-btn vi-btn-ghost" onclick="finishIntro('zeit')"><span>Zeiten erfassen</span></button>
-            <button type="button" class="vi-btn vi-btn-text" onclick="viTour()"><span>Rundgang starten</span></button>
-          </div>
-        </div>
-
-        <!-- Kapitel. data-station = 3D-Objekt der Station (STATIONEN in landing.js),
-             data-src = echte Aufnahme fuer den Bildschirm des Objekts (so stempelt
-             stamp-assets das ?v= mit). Die Texte stehen hier, nicht im JS:
-             Crawler und i18n lesen sie. -->
-        <div class="vi-copy">
-          <section class="vi-ch" data-station="handy">
-            <span class="vi-eyebrow">Zeiterfassung</span>
-            <h2 class="vi-h">Vier Zahlen, und du weißt Bescheid.</h2>
-            <p class="vi-p">Woche, Monat, Gleitzeit, Resturlaub. Jede Abweichung an einer Nulllinie mit bezifferten Enden, erfasst per Knopf, per NFC-Tag oder nachträglich.</p>
-          </section>
-          <section class="vi-ch" data-station="laptop">
-            <span class="vi-eyebrow">Berichtsheft</span>
-            <h2 class="vi-h">Dein Berichtsheft, Woche für Woche.</h2>
-            <p class="vi-p">Aus deinen erfassten Tagen vorbefüllt, vom Papier abfotografiert oder aus dem IHK-PDF übernommen. Die Übersicht zeigt, welche Woche fehlt, bevor es jemand anderes tut.</p>
-          </section>
-          <section class="vi-ch" data-station="papier">
-            <span class="vi-eyebrow">IHK-Vordruck</span>
-            <h2 class="vi-h">Druckreif im Vordruck deiner Kammer.</h2>
-            <p class="vi-p">DIHK-Muster, die Neufassung aus Köln und Frankfurt, der Bogen der IHK München. Eine Woche, ein Blatt, als PDF.</p>
-          </section>
-          <section class="vi-ch" data-station="tablet" data-src="/Grafiken/wechseln/vorschau.webp?v=7ce88bd05a">
-            <span class="vi-eyebrow">Umzug</span>
-            <h2 class="vi-h">Deine alten Zeiten kommen mit.</h2>
-            <p class="vi-p">Aus Excel, CSV oder per Einfügen. Die Vorschau zeigt Zeile für Zeile, was übernommen wird und wie sich dein Saldo ändert.</p>
-          </section>
-          <section class="vi-ch" data-station="icon" data-src="/Grafiken/icon-512.png?v=5521dc3619">
-            <span class="vi-eyebrow">Unterwegs</span>
-            <h2 class="vi-h">Offline, und in deiner Hosentasche.</h2>
-            <p class="vi-p">Installierbar wie eine App, läuft ohne Netz. Kein Konto nötig: deine Daten bleiben auf deinem Gerät, bis du selbst Cloud-Sync oder Geräte-Sync einschaltest.</p>
-          </section>
-          <section class="vi-ch" data-station="schloss" data-src="/Grafiken/about/recovery.webp?v=bdce719997">
-            <span class="vi-eyebrow">Sicherheit</span>
-            <h2 class="vi-h">Nichts geht verloren.</h2>
-            <p class="vi-p">Automatische Sicherungen mit Zeitstempel, mit einem Klick wiederhergestellt oder ergänzt. Dazu verschlüsselter Export und Cloud-Sync, wenn du willst.</p>
-          </section>
-          <section class="vi-ch" data-station="monitor" data-src="/Grafiken/ausbilder/cockpit.webp?v=6e56330a66">
-            <span class="vi-eyebrow">Ausbilder</span>
-            <h2 class="vi-h">Und dein Ausbilder zeichnet online ab.</h2>
-            <p class="vi-p">Mit Betriebskonto stehen die offenen Wochen aller Azubis in einer Liste, die älteste zuerst, und die Prüfpflicht nach §14 BBiG immer im Blick. Ohne Konto geht eine Woche per Link. Die Freigabe landet im IHK-PDF.</p>
-          </section>
-        </div>
-
-        <div class="vi-end" id="viEnd">
-          <p class="vi-end-t">Bereit?</p>
-          <p class="vi-end-p">Läuft offline. Deine Daten bleiben auf deinem Gerät, Cloud-Sync nur wenn du willst.</p>
-          <!-- Dieselbe Gewichtung wie im Hero: Berichtsheft zuerst, Zeiterfassung als Nebenweg. -->
-          <a class="vi-cta" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('ende')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('ende')">
-            <span class="vi-cta-label">Berichtsheft schreiben</span>
-            <span class="vi-btn-disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </a>
-          <!-- Nebenwege in EINER Reihe: untereinander waeren es drei Pillen ueber dem Rand. -->
-          <div class="vi-end-alt">
-            <button type="button" class="vi-alt" onclick="finishIntro('ende')">Zeiten erfassen</button>
-            <!-- Zweiter Weg fuer die zweite Zielgruppe (Ausbilder aus der Suche). -->
-            <a class="vi-alt" href="/ausbilder/" onclick="if(typeof mwlEvent==='function')mwlEvent('intro',{aktion:'ausbilder'})">Ich bin Ausbilder</a>
-            <!-- Sichtbarkeit: MWLPassMarke.einsetzen() -->
-            <a class="vi-alt" id="viPass" href="/preise/#pass" hidden onclick="if(typeof mwlEvent==='function')mwlEvent('pass_werbung',{ort:'intro'},{transport:'sendBeacon'})">Ausbildungs-Pass ab 9,99 €</a>
-          </div>
-          <span class="vi-ver" data-app-version translate="no">v10.6.0</span>
-        </div>
+        <p class="vi-klein">Kostenlos, ohne Konto, läuft auch ohne Netz</p>
       </div>
 
-      <!-- Eckbeschriftungen (Vorbild Jesper): Marke + Kapitelzaehler baut landing.js -->
-      <div class="vi-corner" id="viCorner" aria-hidden="true"></div>
-
-      <div class="vi-hint" id="viHint" aria-hidden="true">
-        <span>Scrollen</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      <!-- Beispielinhalt, kein Seitentext: data-nosnippet. Woche und Datum setzt landing.js auf heute;
+           ohne JavaScript bleibt das Blatt fertig ausgefuellt liegen. -->
+      <div class="vi-tisch" data-nosnippet>
+        <article class="vi-blatt" id="viBlatt">
+          <header class="vi-bk"><p class="vi-bt">Ausbildungsnachweis</p><p class="vi-kw" id="viKw">KW 50</p></header>
+          <dl class="vi-bf">
+            <div><dt>Name</dt><dd translate="no">Emma Vogt</dd></div>
+            <div><dt>Woche</dt><dd id="viWoche">7.12. bis 11.12.</dd></div>
+            <div><dt>Ausbildungsberuf</dt><dd>Kauffrau für Büromanagement</dd></div>
+            <div><dt>Abteilung</dt><dd>Einkauf</dd></div>
+          </dl>
+          <table class="vi-tage">
+            <tbody>
+              <tr><th scope="row">Mo</th><td><span>Drei Angebote für Büromöbel eingeholt und verglichen</span></td><td><span>8 h</span></td></tr>
+              <tr><th scope="row">Di</th><td><span>Bestellung nach Freigabe geschrieben und verschickt</span></td><td><span>8 h</span></td></tr>
+              <tr><th scope="row">Mi</th><td><span>Berufsschule: Kaufvertrag, Pflichten von Käufer und Verkäufer</span></td><td><span>8 h</span></td></tr>
+              <tr><th scope="row">Do</th><td><span>Lieferschein mit der Bestellung abgeglichen, Wareneingang gebucht</span></td><td><span>8 h</span></td></tr>
+              <tr><th scope="row">Fr</th><td><span>Eingangsrechnungen geprüft, Ablage nach Aktenplan aktualisiert</span></td><td><span>6 h</span></td></tr>
+            </tbody>
+          </table>
+          <footer class="vi-bu">
+            <div class="vi-feld"><p class="vi-hand" translate="no">E. Vogt</p><p class="vi-fl">Auszubildende/r</p></div>
+            <div class="vi-feld"><p class="vi-stempel">Geprüft</p><p class="vi-fl">Freigabe Ausbilder/in</p></div>
+          </footer>
+        </article>
       </div>
+    </section>
 
-      <!-- Kapitel: baut landing.js aus den .vi-eyebrow der Kapitel -->
-      <nav class="vi-rail" id="viRail" aria-label="Kapitel"></nav>
+    <section class="vi-teil" data-teil="1">
+      <div class="vi-vor">
+        <h2 class="vi-h2">Dein Berichtsheft, Woche für Woche</h2>
+        <p class="vi-p">Aus deinen erfassten Tagen vorbefüllt, vom Papier abfotografiert oder aus dem IHK-PDF übernommen. Die Übersicht zeigt, welche Woche fehlt, bevor es jemand anderes tut.</p>
+      </div>
+      <figure class="vi-bild"><img src="/Grafiken/about/berichtsheft.webp?v=418033a29c" width="2880" height="1800" loading="lazy" decoding="async" alt="Übersicht im Berichtsheft: der Stapel der Wochen, die offene Woche und die Liste der fertigen Berichte"></figure>
+      <div class="vi-spalten">
+        <div>
+          <h3 class="vi-h3">Druckreif im Vordruck deiner Kammer</h3>
+          <p class="vi-p">DIHK-Muster, die Neufassung aus Köln und Frankfurt, der Bogen der IHK München. Jede Woche als PDF.</p>
+        </div>
+        <div>
+          <h3 class="vi-h3">Dein Ausbilder zeichnet online ab</h3>
+          <p class="vi-p">Mit Betriebskonto stehen die offenen Wochen aller Azubis in einer Liste, die älteste zuerst, und die Prüfpflicht nach §14 BBiG immer im Blick. Ohne Konto geht eine Woche per Link. Die Freigabe landet im IHK-PDF.</p>
+        </div>
+      </div>
+    </section>
 
-      <button type="button" class="vi-skip" onclick="finishIntro('skip')"><span>Überspringen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <section class="vi-teil vi-teil-zeit" data-teil="2">
+      <div class="vi-vor">
+        <h2 class="vi-h2">Arbeitszeit, Überstunden, Gleitzeit</h2>
+        <p class="vi-p">Woche, Monat, Gleitzeit und Resturlaub stehen auf einer Seite. Erfasst wird per Knopf, per NFC-Tag oder nachträglich.</p>
+        <h3 class="vi-h3">Deine alten Zeiten kommen mit</h3>
+        <p class="vi-p">Aus Excel, CSV oder per Einfügen. Die Vorschau zeigt Zeile für Zeile, was übernommen wird und wie sich dein Saldo ändert.</p>
+      </div>
+      <figure class="vi-bild"><img src="/Grafiken/about/dashboard.webp?v=ad17aee212" width="2880" height="1800" loading="lazy" decoding="async" alt="Dashboard mit Wochenstunden, Gleitzeit, dem Verlauf der Woche und Resturlaub"></figure>
+    </section>
 
-      <!-- Lader (Vorbild Jesper: drei Striche), solange Three.js und die ersten Bilder kommen -->
-      <div class="vi-load" id="viLoad" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>
+    <section class="vi-teil vi-spalten vi-spalten-3" data-teil="3">
+      <div>
+        <h2 class="vi-h3">Läuft ohne Netz</h2>
+        <p class="vi-p">Installierbar wie eine App. Ohne Konto liegen deine Einträge nur auf deinem Gerät. Ob du synchronisierst oder Berichte an deinen Betrieb gibst, entscheidest du.</p>
+      </div>
+      <div>
+        <h2 class="vi-h3">Sichert sich selbst</h2>
+        <p class="vi-p">Automatische Sicherungen mit Zeitstempel, mit einem Klick wiederhergestellt oder ergänzt. Dazu verschlüsselter Export und Cloud-Sync, wenn du willst.</p>
+      </div>
+      <div>
+        <h2 class="vi-h3">Für jeden Ausbildungsberuf</h2>
+        <p class="vi-p">Das Heft passt zu jedem Beruf. Fachinformatiker bekommen dazu den IT-Hub mit Lernseiten.</p>
+      </div>
+    </section>
+
+    <section class="vi-end" id="viEnd" data-teil="4">
+      <h2 class="vi-h2">Fang mit dieser Woche an</h2>
+      <div class="vi-hero-cta">
+        <a class="vi-btn vi-btn-main vi-cta" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('ende')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('ende')">Berichtsheft schreiben</a>
+        <button type="button" class="vi-btn vi-btn-ghost" onclick="finishIntro('ende')">Zeiten erfassen</button>
+      </div>
+      <nav class="vi-fuss" aria-label="Weitere Seiten">
+        <!-- Zweiter Weg fuer die zweite Zielgruppe (Ausbilder aus der Suche). -->
+        <a href="/ausbilder/" onclick="if(typeof mwlEvent==='function')mwlEvent('intro',{aktion:'ausbilder'},{transport:'sendBeacon'})">Ich bin Ausbilder</a>
+        <!-- Sichtbarkeit: MWLPassMarke.einsetzen(), Preis: pass-aktion.js -->
+        <a id="viPass" href="/preise/#pass" hidden onclick="if(typeof mwlEvent==='function')mwlEvent('pass_werbung',{ort:'intro'},{transport:'sendBeacon'})">Ausbildungs-Pass ab 9,99 €</a>
+        <a href="/about/">Über MyWorkLog</a>
+        <a href="/Impressum/">Impressum</a>
+        <a href="/DSGVO/">Datenschutz</a>
+        <span class="vi-ver" data-app-version translate="no">v10.7.0</span>
+      </nav>
+    </section>
+
   </div>
 
-    <link rel="stylesheet" href="/components/landing/landing.css?v=a9588806ee">
+    <link rel="stylesheet" href="/components/landing/landing.css?v=37fb7221f6">
 
-    <script defer src="/components/landing/landing.js?v=3c7a072beb"></script>
+    <!-- async statt defer: braucht nur den Block darueber und mwlEvent aus dem Kopf. Mit defer
+         wartete die Startseite auf alle App-Skripte. Die Adresse wird vorher festgehalten: Import,
+         Cloud-Login, Shortcuts und Ordner nehmen ihre Kennung bei DOMContentLoaded heraus, und auf
+         async wartet DOMContentLoaded nicht. Ohne die Zeile laege die Startseite ueber dem Dialog. -->
+    <script>window.mwlEinstieg={search:location.search,hash:location.hash};</script>
+    <script async src="/components/landing/landing.js?v=76c725bff9"></script>
 </div>
 
 
@@ -1016,12 +999,12 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/core/modal-dialogs.js?v=6b5b2350dc"></script>
     <script defer src="/components/core/utils.js?v=be806b8bc6"></script>
     <script defer src="/components/jobs/jobs.js?v=4743048a82"></script>
-    <script defer src="/components/core/storage-save.js?v=7790dd0a5e"></script>
+    <script defer src="/components/core/storage-save.js?v=c22d3d3356"></script>
     <script defer src="/components/core/entry-edit.js?v=d2d5c9852f"></script>
     <script defer src="/components/core/trash.js?v=6945ca74ec"></script>
-    <script defer src="/components/core/tab-navigation.js?v=11fd9a8a90"></script>
+    <script defer src="/components/core/tab-navigation.js?v=cde5fa3903"></script>
     <script defer src="/components/core/timer.js?v=d88ce5dba4"></script>
-    <script defer src="/components/core/vacation-holidays.js?v=5b12da00b7"></script>
+    <script defer src="/components/core/vacation-holidays.js?v=891f1c7bd9"></script>
     <script defer src="/components/core/weather-szene.js?v=4fbc530319"></script>
     <script defer src="/components/core/weather.js?v=3ceaf81117"></script>
     <script defer src="/components/core/dashboard-ui.js?v=78e66f8339"></script>
@@ -1031,23 +1014,23 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/core/emoji-picker.js?v=8dbc1dbf46"></script>
     <script defer src="/components/core/custom-types-fields.js?v=89b97c5139"></script>
     <script defer src="/components/core/encrypted-backup.js?v=bbd30205bc"></script>
-    <script defer src="/components/core/settings-panel.js?v=ebc82ab345"></script>
+    <script defer src="/components/core/settings-panel.js?v=fb8bbd916d"></script>
     <script defer src="/components/core/data-notice.js?v=d8a730143e"></script>
     <script defer src="/components/core/theme-colors.js?v=642451c59c"></script>
-    <script defer src="/components/core/p2p-sync.js?v=8a9da9749e"></script>
+    <script defer src="/components/core/p2p-sync.js?v=ab72326d97"></script>
     <script defer src="/components/core/school-rules.js?v=a236f80fc9"></script>
     <script defer src="/components/core/onboarding-tour.js?v=c970d4e4ed"></script>
-    <script defer src="/components/core/alerts-toasts.js?v=83b93a7f29"></script>
+    <script defer src="/components/core/alerts-toasts.js?v=6cc1d95606"></script>
     <script defer src="/components/core/app-startup.js?v=d4ddddb3e1"></script>
     <script defer src="/components/core/schnellsuche.js?v=3d6088b5d9"></script>
     <script defer src="/components/core/dashboard-extras.js?v=ea9ed1472f"></script>
     <script defer src="/components/core/mini-calendar-week.js?v=1abbe4f4cb"></script>
-    <script defer src="/components/core/hinweise-start.js?v=5096bad379"></script>
-    <script defer src="/components/core/api-cloud-sync.js?v=1603f21552"></script>
+    <script defer src="/components/core/hinweise-start.js?v=d625f69d82"></script>
+    <script defer src="/components/core/api-cloud-sync.js?v=05ca2e77ee"></script>
     <script defer src="/components/core/init-app.js?v=d0e6f33edf"></script>
-    <script defer src="/components/dashboard/dashboard.js?v=29dd8231c2"></script>
-    <script defer src="/components/dashboard/dashboard-neu.js?v=6abe19744c"></script>
-    <script defer src="/components/ihk/ihk.js?v=a30afe9d38"></script>
+    <script defer src="/components/dashboard/dashboard.js?v=62bd1e52a2"></script>
+    <script defer src="/components/dashboard/dashboard-neu.js?v=0cdd5cbc07"></script>
+    <script defer src="/components/ihk/ihk.js?v=6cfa04b819"></script>
     <script defer src="/components/school/school.js?v=f73e7cabe2"></script>
     <script defer src="/components/goals/goals.js?v=b2bf750ecf"></script>
 
@@ -1055,25 +1038,25 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/umfrage/umfrage.js?v=836aeda2e0"></script>
     <script defer src="/components/core/play-tester.js?v=60d4c4434e"></script>
     <script defer src="/components/geburtstag/geburtstag.js?v=17357dea01"></script>
-    <script defer src="/components/halloween/halloween.js?v=af586c7bd7"></script>
+    <script defer src="/components/halloween/halloween.js?v=5771f6dd7d"></script>
     <script defer src="/components/weihnachten/weihnachten-szene.js?v=e0ce88ed00"></script>
-    <script defer src="/components/weihnachten/weihnachten.js?v=64df39825c"></script>
+    <script defer src="/components/weihnachten/weihnachten.js?v=79725314ca"></script>
     <script defer src="/components/silvester/silvester-szene.js?v=8fdd7d72a7"></script>
-    <script defer src="/components/silvester/silvester.js?v=55fd971115"></script>
-    <script defer src="/components/bbig-scanner/bbig-scanner.js?v=2d0e84dc0b"></script>
+    <script defer src="/components/silvester/silvester.js?v=6c94d34b07"></script>
+    <script defer src="/components/bbig-scanner/bbig-scanner.js?v=5ce25518bd"></script>
     <script defer src="/components/settings/settings.js?v=6d021a17c9"></script>
     <script defer src="/components/profil/profil.js?v=3be94347e9"></script>
     <script defer src="/Assets/js/mwl-pass.js?v=09ab15d8f9"></script>
     <script defer src="/Assets/js/pass-aktion.js?v=6d53ed66b9"></script>
     <script defer src="/Assets/js/mwl-pass-marke.js?v=07b20f01b7"></script>
-    <script defer src="/components/import/import.js?v=f69363f5aa"></script>
+    <script defer src="/components/import/import.js?v=05bd35946c"></script>
     <!-- KI-Briefkasten: Krypto, Datenschicht, Oberflaeche (Reihenfolge zwingend) -->
     <script defer src="/Assets/js/ki-krypto.js?v=77835acc8e"></script>
     <script defer src="/Assets/js/ki-app-briefkasten.js?v=a5a994662d"></script>
     <script defer src="/Assets/js/kontakt.js?v=343c12b12a"></script>
-    <script defer src="/components/core/ki-assistent.js?v=165f09b780"></script>
+    <script defer src="/components/core/ki-assistent.js?v=27ca3a093e"></script>
 <!-- Ensure touch-mobile-optimizations is loaded as a fallback -->
-    <script defer src="/components/core/onboarding.js?v=5ea29a31f6"></script>
+    <script defer src="/components/core/onboarding.js?v=56ffd78e2b"></script>
 
 <!-- ═══ NFC MODAL ═══ -->
 <div id="nfcModal" class="nfc-overlay" onclick="if(event.target===this)closeNFCModal()">
@@ -1120,7 +1103,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <!-- View: Setup (Ersteinrichtung) -->
     <div id="nfcViewSetup" class="nfc-view">
       <div class="nfc-platform-pill android"><span>Android Chrome</span><svg class="mwl-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <p class="nfc-setup-intro">Programmiere deinen NFC-Chip einmalig. Danach reicht ein Antippen zum Ein- und Ausstempeln — ohne die App manuell öffnen zu müssen.</p>
+      <p class="nfc-setup-intro">Programmiere deinen NFC-Chip einmalig. Danach reicht ein Antippen zum Ein- und Ausstempeln, ohne dass du die App öffnest.</p>
 
       <div class="nfc-steps">
         <div class="nfc-step">
@@ -1160,7 +1143,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
         </div>
         <div class="nfc-pwa-hint-text">
-          <strong>Immer Chrome?</strong> App in Chrome als PWA installieren —
+          <strong>Immer Chrome?</strong> App in Chrome als PWA installieren:
           dann öffnet Android jeden Chip-Scan direkt in der App, ohne Browser-Auswahl.
           <br><span style="opacity:.6;">Chrome → Menü (⋮) → "Zum Startbildschirm hinzufügen"</span>
         </div>
@@ -1234,7 +1217,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     <script defer src="/components/core/app-shortcuts.js?v=a26a2d7b52"></script>
 
     <!-- NFC MODULE -->
-    <script defer src="/components/nfc/nfc.js?v=94fb1d1b67"></script>
+    <script defer src="/components/nfc/nfc.js?v=52ef9d18e1"></script>
 
     <!-- AUTO-CAMOUFLAGE / TAB-VERSTECKER -->
     <script defer src="/components/core/camo.js?v=4dae847b2b"></script>

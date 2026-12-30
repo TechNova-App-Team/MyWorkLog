@@ -35,7 +35,7 @@
     // ('unklar') und kein „gestört“. Unbekannte Gruende (alte Worker-Fassung im 60-s-Cache,
     // z. B. 'zeitueberschreitung') landen ebenfalls dort.
     function zustand(z) {
-        const ersatz = T(' – Ersatzmodell springt ein', ' – a backup model steps in');
+        const ersatz = T(', Ersatzmodell springt ein', ', a backup model steps in');
         const st = (ton, wort) => ({ ton, wort, anteil: anteil(z) });
         if (z.grund === 'ok') return st('gut', T('verfügbar', 'available'));
         if (z.grund === 'langsam') return st('warn', T('eingeschränkt', 'limited'));
@@ -44,7 +44,7 @@
                 : st('weg', T('gerade gestört', 'disrupted right now'));
         }
         if (z.grund === 'kein-budget') {
-            return z.ersatz ? st('warn', T('Kontingent aufgebraucht – ' + name('frei') + ' schreibt', 'Quota used up – ' + name('frei') + ' writes instead'))
+            return z.ersatz ? st('warn', T('Kontingent aufgebraucht, ' + name('frei') + ' schreibt', 'Quota used up, ' + name('frei') + ' writes instead'))
                 : st('weg', T('Kontingent aufgebraucht', 'Quota used up'));
         }
         if (z.grund === 'weg') {
@@ -140,8 +140,8 @@
             '</div>' +
             '<ul class="bhs-liste" aria-live="polite"></ul>' +
             '<p class="bhs-erklaerung" id="bhsErklaerung">' + esc(T(
-                'Ist ' + name('schnell') + ' nicht erreichbar, schreibt automatisch ' + name('frei') + ' deine Antwort – kostenlos, nur langsamer. Du musst nichts umstellen.',
-                'If ' + name('schnell') + ' isn’t reachable, ' + name('frei') + ' writes your answer automatically – free, just slower. You don’t need to change anything.')) + '</p>' +
+                'Ist ' + name('schnell') + ' nicht erreichbar, schreibt automatisch ' + name('frei') + ' deine Antwort, kostenlos, nur langsamer. Du musst nichts umstellen.',
+                'If ' + name('schnell') + ' isn’t reachable, ' + name('frei') + ' writes your answer automatically, free, just slower. You don’t need to change anything.')) + '</p>' +
             '<div class="bhs-fuss">' +
                 '<span class="bhs-stand" role="status"></span>' +
                 '<button type="button" class="bhs-neu">' + ICON_NEU + '<span>' + esc(T('Erneut prüfen', 'Check again')) + '</span></button>' +

@@ -325,12 +325,12 @@
         var n = Object.keys(d).length;
         $('spPreviewMode').textContent = modeName;
         $('spPreviewBody').innerHTML =
-            '<p class="fdp-intro">' + L('Im Modus „' + modeName + '“ werden ' + n + ' Felder gesendet — hier mit deinen echten Werten:',
-                                        n + ' fields are sent in “' + modeName + '” mode — shown here with your real values:') + '</p>'
+            '<p class="fdp-intro">' + L('Im Modus „' + modeName + '“ werden ' + n + ' Felder gesendet. Hier siehst du sie mit deinen echten Werten:',
+                                        n + ' fields are sent in “' + modeName + '” mode. Here they are with your real values:') + '</p>'
             + '<div class="fdp-table-wrap"><table class="fdp-table"><thead><tr><th>' + L('Feld', 'Field') + '</th><th>' + L('Wert', 'Value')
             + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-            + '<p class="fdp-note">' + L('Einzelne Zeiteinträge, Notizen, Projektnamen und das Schatten-Berichtsheft sind nie dabei — auch nicht im Modus „Vollständig“. Die Nachricht geht verschlüsselt (HTTPS) an unseren Server und von dort als E-Mail in das Postfach des Entwicklers.',
-                                          'Individual time entries, notes, project names and the shadow report book are never included — not even in “Full” mode. Your message goes encrypted (HTTPS) to our server and from there as an email to the developer’s inbox.')
+            + '<p class="fdp-note">' + L('Einzelne Zeiteinträge, Notizen, Projektnamen und das Schatten-Berichtsheft sind nie dabei, auch nicht im Modus „Vollständig“. Die Nachricht geht verschlüsselt (HTTPS) an unseren Server und von dort als E-Mail in das Postfach des Entwicklers.',
+                                          'Individual time entries, notes, project names and the shadow report book are never included, not even in “Full” mode. Your message goes encrypted (HTTPS) to our server and from there as an email to the developer’s inbox.')
             + ' <a href="' + (isEN ? '/en/DSGVO/' : '/DSGVO/') + '" target="_blank" rel="noopener">' + L('Datenschutzerklärung lesen', 'Read the privacy policy') + '</a></p>';
         var dlg = $('spPreview');
         $('spPreviewBody').scrollTop = 0;
@@ -388,7 +388,7 @@
             return;
         }
         if (!consent.checked) {
-            showStatus('warn', L('Setz den Haken bei der Zustimmung — ohne sie wird nichts gesendet.', 'Tick the consent box — nothing is sent without it.'));
+            showStatus('warn', L('Setz den Haken bei der Zustimmung. Ohne sie wird nichts gesendet.', 'Tick the consent box. Nothing is sent without it.'));
             var row = consent.closest('.sp-consent');
             row.classList.add('is-missing');
             consent.addEventListener('change', function () { row.classList.remove('is-missing'); }, { once: true });
@@ -408,7 +408,7 @@
                 state.rating = 0; pressGroup('.sp-rate-btn', 'data-rate', 0);
                 showStatus('ok', adresse
                     ? L('Gesendet. Die Antwort geht an ' + adresse + ', schau auch im Spam-Ordner nach.', 'Sent. The reply goes to ' + adresse + ', check your spam folder too.')
-                    : L('Gesendet. Danke — deine Nachricht ist beim Entwickler angekommen.', 'Sent. Thanks — your message has reached the developer.'));
+                    : L('Gesendet. Danke, deine Nachricht ist beim Entwickler angekommen.', 'Sent. Thanks, your message has reached the developer.'));
                 if (typeof window.mwlEvent === 'function') window.mwlEvent('feedback_gesendet', { art: state.kind, modus: state.mode, bewertet: payload.bewertung > 0, mit_adresse: !!adresse });
             })
             .catch(function (err) {
@@ -425,7 +425,7 @@
 
     function share() {
         var url = isEN ? 'https://myworklog.de/en/' : 'https://myworklog.de/';
-        var d = { title: 'MyWorkLog', text: L('Zeiterfassung und Berichtsheft für Azubis — kostenlos.', 'Time tracking and report book for apprentices — free.'), url: url };
+        var d = { title: 'MyWorkLog', text: L('Zeiterfassung und Berichtsheft für Azubis. Kostenlos.', 'Time tracking and report book for apprentices. Free.'), url: url };
         if (navigator.share) { navigator.share(d).catch(function () {}); return; }
         if (navigator.clipboard) {
             navigator.clipboard.writeText(url).then(function () {
@@ -548,7 +548,7 @@
                     var gridHtml = cells.map(function (iso) {
                         var n = byDay[iso] || 0;
                         if (!n) return '<div class="cl-day" aria-hidden="true"></div>';
-                        var label = n + ' ' + (n === 1 ? L('Version', 'version') : L('Versionen', 'versions')) + ' — ' + fmtFull.format(localDay(iso));
+                        var label = n + ' ' + (n === 1 ? L('Version', 'version') : L('Versionen', 'versions')) + ': ' + fmtFull.format(localDay(iso));
                         return '<button type="button" class="cl-day" data-lvl="' + lvl(n) + '" data-day="' + iso + '" tabindex="-1" aria-label="' + esc(label) + '"></button>';
                     }).join('');
 
@@ -587,7 +587,7 @@
                         + '<div class="cl-cal__months" aria-hidden="true">' + moHtml + '</div>'
                         + '<div class="cl-cal__body"><div class="cl-cal__days" aria-hidden="true">' + wdHtml + '</div>'
                         + '<div class="cl-cal__grid" id="clCal" role="group" style="aspect-ratio: ' + weeks + ' / 7" aria-label="'
-                        + esc(L('Release-Kalender — Tag auswählen, um die Liste zu filtern', 'Release calendar — pick a day to filter the list')) + '">' + gridHtml + '</div>'
+                        + esc(L('Release-Kalender. Tag auswählen, um die Liste zu filtern', 'Release calendar. Pick a day to filter the list')) + '">' + gridHtml + '</div>'
                         + '</div></div></div>'
                         + '<div class="cl-cal__foot"><div class="cl-cal__facts">' + facts + '</div>'
                         + '<div class="cl-legend"><span>' + L('weniger', 'less') + '</span><i></i><i data-lvl="1"></i><i data-lvl="2"></i><i data-lvl="3"></i><i data-lvl="4"></i><span>' + L('mehr', 'more') + '</span></div></div>'

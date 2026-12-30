@@ -12,8 +12,8 @@
 //   node tools/about-screenshots.mjs --nur-seed       → schreibt nur die Seed-Datei
 //
 // recovery.webp steht seit 11.12.2026 nicht mehr auf /about/ (dort jetzt der
-// Rechte-Checker), aber weiter auf /vergleich/, /ihk-berichtsheft/ und in der
-// Station „schloss“ des Intros (index.template.html) — nicht wegraeumen.
+// Rechte-Checker), aber weiter auf /vergleich/ und /ihk-berichtsheft/ — nicht
+// wegraeumen. berichtsheft.webp und dashboard.webp zeigt auch die Startseite.
 // --nur gibt es, damit ein neues Bild nicht nebenbei die anderen neu aufnimmt.
 //
 // Warum ein Skript und keine Handarbeit: die Bilder werden bei jeder Aenderung

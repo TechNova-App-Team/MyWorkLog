@@ -1,9 +1,9 @@
 /* tester.css — /tester/ (Aktionsseite geschlossener Play-Store-Test, Oktober 2026)
    Handschrift von /about/: Bricolage Grotesque gross und eng, Geist fuer Text,
-   ein Licht von oben, Pille mit Puls, Zeilen fahren aus einer Maske.
+   Zeilen fahren aus einer Maske.
    Farben nur aus components/core/core.css gemischt (Projektregel), Akzent ist
    --primary und folgt damit dem Theme-Sync. Gruen gibt es hier bewusst nicht:
-   auf der Seite ist noch nichts "fertig" — ausser dem Puls-Punkt (laeuft = Test aktiv). */
+   auf der Seite ist noch nichts "fertig". */
 :root {
     --ink: var(--text-main);
     --ink-2: var(--text-muted);
@@ -39,14 +39,6 @@ body {
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
 }
-/* Ein Licht von oben, sonst nichts (wie /about/ .hero::before). */
-body::before {
-    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 760px; pointer-events: none; z-index: 0;
-    background:
-        radial-gradient(55% 60% at 30% -12%, rgba(var(--primary-rgb), .26), transparent 70%),
-        radial-gradient(35% 40% at 88% 8%, rgba(var(--primary-rgb), .10), transparent 70%);
-}
-
 .ts { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 28px 28px 96px; }
 
 .ts-zurueck {
@@ -65,25 +57,13 @@ body::before {
     gap: 3rem 4.5rem; align-items: end;
     padding: 6.5rem 0 4.5rem;
 }
-.ts-pille {
-    display: inline-flex; align-items: center; gap: .6rem;
-    padding: .38rem .9rem .38rem .55rem; margin-bottom: 2rem;
-    background: rgba(255, 255, 255, .035); border: 1px solid var(--rand-2); border-radius: 999px;
-    font-size: .82rem; font-weight: 500; color: var(--ink-2);
-}
-.ts-punkt {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--success);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 18%, transparent);
-    animation: tsPuls 2.6s ease-in-out infinite;
-}
-@keyframes tsPuls {
-    0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 18%, transparent); }
-    50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--success) 5%, transparent); }
-}
+/* Hinweiszeile ueber dem Titel: ruhiger Text, kein Etikett, kein Puls-Punkt. */
+.ts-pille { margin-bottom: 1.25rem; font-size: .88rem; color: var(--ink-3); }
+.ts-punkt { display: none; }
 .ts-titel {
     font-family: var(--fd); font-variation-settings: 'opsz' 96;
     font-size: clamp(3rem, 6.6vw, 5.6rem); font-weight: 600;
-    line-height: .95; letter-spacing: -.045em; color: var(--ink);
+    line-height: .95; letter-spacing: -.02em; color: var(--ink);
     margin-bottom: 2rem;
 }
 /* Masken-Aufzug je Zeile; padding-bottom haelt Unterlaengen (g, f) in der Maske. */
@@ -106,9 +86,8 @@ body::before {
     display: grid; place-items: center;
     border: 1.5px solid rgba(var(--primary-rgb), .9);
     background: rgba(var(--primary-rgb), .16);
-    box-shadow: 0 0 0 6px rgba(var(--primary-rgb), .08), 0 14px 40px -10px rgba(var(--primary-rgb), .55);
     font-family: var(--fd); font-variation-settings: 'opsz' 48; font-weight: 600;
-    font-size: clamp(1.05rem, 2.2vw, 1.4rem); letter-spacing: -.03em; color: var(--ink);
+    font-size: clamp(1.05rem, 2.2vw, 1.4rem); letter-spacing: -.02em; color: var(--ink);
 }
 .js .ts-platz { opacity: 0; transform: scale(.82); transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-spring); transition-delay: calc(450ms + var(--i, 0) * 45ms); }
 .js .ts-hero.bereit .ts-platz { opacity: 1; transform: none; }
@@ -140,19 +119,19 @@ body::before {
 }
 .ts-schritt:first-child .ts-ziffer { background: var(--primary); border-color: transparent; color: #fff; }
 .ts-text { padding-top: .55rem; min-width: 0; }
-.ts-text h2 { font-family: var(--fd); font-variation-settings: 'opsz' 48; font-size: 1.55rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.ts-text h2 { font-family: var(--fd); font-variation-settings: 'opsz' 48; font-size: 1.55rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
 .ts-text p { margin-top: .45rem; color: var(--ink-2); max-width: 56ch; }
 
 .ts-knopf {
     display: inline-flex; align-items: center; justify-content: center;
-    margin-top: 1.1rem; min-height: 46px; padding: 11px 22px; border-radius: 999px;
+    margin-top: 1.1rem; min-height: 46px; padding: 11px 22px; border-radius: 10px;
     background: var(--ink); color: var(--bg-deep); text-decoration: none; font-weight: 600; font-size: .98rem;
-    transition: background-color .2s ease, box-shadow .2s ease;
+    transition: background-color .2s ease, box-shadow .2s ease, transform .14s ease;
 }
 .ts-schritt:first-child .ts-knopf { background: var(--primary); color: #fff; }
 .ts-knopf:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg-deep)); }
 .ts-schritt:first-child .ts-knopf:hover { background: color-mix(in srgb, var(--primary) 88%, #fff); }
-.ts-knopf:active { transform: translateY(1px); }
+.ts-knopf:active { transform: scale(.98); }
 .ts-knopf:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--primary-rgb), .45); }
 
 /* 14 Tage als Streifen: zwei Wochen, nichts abgehakt — die Zeit beginnt erst. */
@@ -162,7 +141,7 @@ body::before {
 
 /* ── Fragen ── */
 .ts-fragen { max-width: 720px; margin-top: 5.5rem; }
-.ts-fragen h2 { font-family: var(--fd); font-variation-settings: 'opsz' 48; font-size: 1.55rem; font-weight: 600; letter-spacing: -.03em; margin-bottom: .8rem; }
+.ts-fragen h2 { font-family: var(--fd); font-variation-settings: 'opsz' 48; font-size: 1.55rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: .8rem; }
 .ts-fragen dl > div { padding: 1.15rem 0; border-top: 1px solid var(--rand); }
 .ts-fragen dl > div:last-child { border-bottom: 1px solid var(--rand); }
 .ts-fragen dt { font-weight: 600; }
@@ -191,6 +170,5 @@ body::before {
 }
 @media (prefers-reduced-motion: reduce) {
     .js .tl > span, .js .ts-platz { transition: none; transform: none; opacity: 1; }
-    .ts-punkt { animation: none; }
     .ts-zurueck, .ts-knopf { transition: none; }
 }

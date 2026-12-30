@@ -352,7 +352,6 @@
 .nfc-scan-zone.scanning .nfc-chip-icon {
     border-color: rgba(var(--primary-rgb), 0.7);
     background: rgba(var(--primary-rgb), 0.18);
-    box-shadow: 0 0 24px rgba(var(--primary-rgb), 0.28), inset 0 0 16px rgba(var(--primary-rgb), 0.12);
     animation: nfcChipPulse 1.05s ease-in-out infinite;
 }
 

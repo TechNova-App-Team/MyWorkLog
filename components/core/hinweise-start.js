@@ -28,10 +28,10 @@
 
             // ArbZG § 4: 30 min Pause ab mehr als 6 h, 45 min ab mehr als 9 h
             if (workHours >= 9 && breakTime < 2700) {
-                text.textContent = `${workHours.toFixed(1)} h Arbeit – gesetzlich sind mindestens 45 Minuten Pause nötig.`;
+                text.textContent = `${workHours.toFixed(1)} h Arbeit. Gesetzlich sind mindestens 45 Minuten Pause nötig.`;
                 banner.classList.add('visible');
             } else if (workHours >= 6 && breakTime < 1800) {
-                text.textContent = `Du arbeitest seit ${workHours.toFixed(1)} h – bitte mach eine Pause (mindestens 30 Minuten).`;
+                text.textContent = `Du arbeitest seit ${workHours.toFixed(1)} h. Bitte mach eine Pause (mindestens 30 Minuten).`;
                 banner.classList.add('visible');
             } else {
                 banner.classList.remove('visible');
@@ -208,8 +208,8 @@
                     const nieGesichert = !lastExport;
                     const en = document.documentElement.lang === 'en';
                     const msg = nieGesichert
-                        ? (en ? 'There is no backup of your data yet — neither in the cloud nor as a file.'
-                              : 'Von deinen Daten gibt es noch keine Sicherung — weder in der Cloud noch als Datei.')
+                        ? (en ? 'There is no backup of your data yet, neither in the cloud nor as a file.'
+                              : 'Von deinen Daten gibt es noch keine Sicherung, weder in der Cloud noch als Datei.')
                         : (en ? 'Your data was last backed up more than 7 days ago.'
                               : 'Die letzte Sicherung deiner Daten ist über 7 Tage her.');
                     const titel = en ? 'No backup' : 'Sicherung fehlt';
@@ -295,7 +295,7 @@
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
   </div>
   <div class="mwl-err-title">Etwas ist schief gelaufen</div>
-  <div class="mwl-err-sub">Die App hat einen unerwarteten Fehler entdeckt. Eine Aktualisierung löst das meistens sofort — deine Daten bleiben erhalten.</div>
+  <div class="mwl-err-sub">Die App hat einen unerwarteten Fehler entdeckt. Eine Aktualisierung löst das meistens sofort. Deine Daten bleiben erhalten.</div>
   <div class="mwl-err-actions">
     <button class="mwl-err-primary" onclick="location.reload()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
@@ -327,7 +327,7 @@
         if (!overlay) {
             overlay = document.createElement('div');
             overlay.className = 'loading-overlay';
-            overlay.innerHTML = `<h2 class="shimmer-text">${message}</h2>`;
+            overlay.innerHTML = `<h2 class="lade-text">${message}</h2>`;
             document.body.appendChild(overlay);
         }
         overlay.classList.remove('hidden');

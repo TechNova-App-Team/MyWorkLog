@@ -110,12 +110,12 @@
         el().innerHTML = schale(false, b2bL('Nicht verbunden', 'Not connected'),
             '<div class="b2b-body">' +
             b2bL(
-                'Diese Verbindung braucht ein MyWorkLog-Konto. Danach gibst du hier den Einladungscode deines Betriebs ein — oder legst als Ausbilder selbst einen Betrieb an.',
-                'This connection needs a MyWorkLog account. After that you enter your company’s invite code here — or, as a trainer, create a company yourself.'
+                'Diese Verbindung braucht ein MyWorkLog-Konto. Danach gibst du hier den Einladungscode deines Betriebs ein oder legst als Ausbilder selbst einen Betrieb an.',
+                'This connection needs a MyWorkLog account. After that you enter your company’s invite code here or, as a trainer, create a company yourself.'
             ) +
             '<span class="b2b-muted">' + b2bL(
-                'Ohne Konto bleibt alles wie bisher — der Link- und QR-Weg zum Ausbilder funktioniert weiter.',
-                'Without an account nothing changes — the link and QR route to your trainer still works.'
+                'Ohne Konto bleibt alles wie bisher. Der Link- und QR-Weg zum Ausbilder funktioniert weiter.',
+                'Without an account nothing changes. The link and QR route to your trainer still works.'
             ) + '</span>' +
             '<div class="b2b-actions" style="margin-top:12px;">' +
             '<a class="btn btn-secondary" href="/?cloud=login">' +
@@ -139,8 +139,8 @@
                     'Den Einladungscode bekommst du von deinem Ausbilder oder Ausbildungsbetrieb.',
                     'You get the invite code from your trainer or company.') + '</div>' +
                 '<div class="b2b-warn">' + b2bL(
-                    'Tritt nur mit einem Code bei, den du von deinem echten Ausbilder hast. Wer einen Betrieb anlegt, wird von MyWorkLog nicht geprüft — nach dem Beitritt sieht dieser Betrieb deine Berichte.',
-                    'Only join with a code you got from your actual trainer. MyWorkLog does not verify who creates a company — after joining, that company can read your reports.') + '</div>' +
+                    'Tritt nur mit einem Code bei, den du von deinem echten Ausbilder hast. Wer einen Betrieb anlegt, wird von MyWorkLog nicht geprüft. Nach dem Beitritt sieht dieser Betrieb deine Berichte.',
+                    'Only join with a code you got from your actual trainer. MyWorkLog does not verify who creates a company. After joining, that company can read your reports.') + '</div>' +
                 '<div class="b2b-fehler" id="b2bFehler" hidden></div>' +
                 '<div class="b2b-actions">' +
                 '<button class="btn btn-primary" id="b2bJoinBtn" onclick="b2bBeitreten()">' +
@@ -192,8 +192,8 @@
     function domainZeile(st) {
         if (!st.nachgewiesen) {
             return '<span class="b2b-domno">' + b2bL(
-                'Noch nicht bestätigt — der Betriebsname ist frei gewählt, und abzeichnen kann dieser Betrieb erst nach der Bestätigung.',
-                'Not confirmed yet — the company name is freely chosen, and this company can only sign off once confirmed.') + '</span>';
+                'Noch nicht bestätigt: Der Betriebsname ist frei gewählt, und abzeichnen kann dieser Betrieb erst nach der Bestätigung.',
+                'Not confirmed yet: the company name is freely chosen, and this company can only sign off once confirmed.') + '</span>';
         }
         let text;
         if (st.nachweisArt === 'manuell') text = b2bL('Von MyWorkLog geprüft', 'Checked by MyWorkLog');
@@ -245,7 +245,7 @@
             // und dass der Betrieb ihn jederzeit zuruecknehmen darf (Entscheidung des Nutzers).
             '<span class="b2b-muted" id="b2bLizenz" hidden></span>' +
             '<span class="b2b-muted">' + (offline
-                ? b2bL('Offline — Stand vom letzten Abgleich.', 'Offline — last synced state.')
+                ? b2bL('Offline. Stand vom letzten Abgleich.', 'Offline. Last synced state.')
                 : b2bL('Abgleich läuft bei jedem Öffnen automatisch.', 'Syncs automatically each time you open the page.')) +
             '</span>' +
             '<div class="b2b-actions" style="margin-top:12px;">' +
@@ -325,8 +325,8 @@
             // waehrend in Wahrheit nur das falsche Konto angemeldet war.
             // Also hinschreiben, statt es plausibel aussehen zu lassen.
             (eigeneBerichte() ? '<span class="b2b-muted" style="display:block;margin-top:10px;">' + b2bL(
-                'Die Berichte weiter unten liegen auf diesem Gerät und gehören nicht zu diesem Ausbilder-Konto. Sie werden nicht mit dem Betrieb abgeglichen — Freigaben und Rückgaben erscheinen dort erst, wenn das Azubi-Konto angemeldet ist.',
-                'The reports below are stored on this device and do not belong to this trainer account. They are not synced with the company — approvals and returns only appear there once the apprentice account is signed in.') +
+                'Die Berichte weiter unten liegen auf diesem Gerät und gehören nicht zu diesem Ausbilder-Konto. Sie werden nicht mit dem Betrieb abgeglichen. Freigaben und Rückgaben erscheinen dort erst, wenn das Azubi-Konto angemeldet ist.',
+                'The reports below are stored on this device and do not belong to this trainer account. They are not synced with the company. Approvals and returns only appear there once the apprentice account is signed in.') +
                 '</span>' : '') +
             (liste ? '<div class="b2b-codes">' + liste + '</div>' : '') +
             '<div class="b2b-actions" style="margin-top:12px;">' +
@@ -568,7 +568,7 @@
             const wer = (f.ausbilder_name ? ' · ' + esc(f.ausbilder_name) : '') +
                 (f.ausbilder_email ? ' (' + esc(f.ausbilder_email) + ')' : '');
             const note = f.anmerkung ? ': ' + esc(f.anmerkung) : '';
-            return '<li style="margin-bottom:4px;">' + esc(wann) + ' — ' + was + wer + note + '</li>';
+            return '<li style="margin-bottom:4px;">' + esc(wann) + ': ' + was + wer + note + '</li>';
         }).join('');
 
         const p = report.approval && BHB2B.freigabePruefen
@@ -585,8 +585,8 @@
                 // ob etwas faul ist.
                 (p.trust === 'other-device'
                     ? ' ' + (report.approval && report.approval.by
-                        ? b2bL('Unterschrieben von ' + esc(report.approval.by) + ' — ein anderes Gerät als bei der ersten Freigabe.',
-                               'Signed by ' + esc(report.approval.by) + ' — a different device than the first approval.')
+                        ? b2bL('Unterschrieben von ' + esc(report.approval.by) + '. Anderes Gerät als bei der ersten Freigabe.',
+                               'Signed by ' + esc(report.approval.by) + '. A different device than the first approval.')
                         : b2bL('(anderes Gerät als beim ersten Mal)', '(different device than the first time)'))
                     : '') +
                 '</p>';

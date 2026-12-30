@@ -686,7 +686,6 @@
         .entry-form__voice-btn.voice-active {
             background: rgba(var(--primary-rgb), 0.18) !important;
             border-color: var(--primary) !important;
-            box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.35), inset 0 0 12px rgba(var(--primary-rgb), 0.08) !important;
             color: #fff !important;
         }
 
@@ -791,11 +790,7 @@
             font-size: 0.85rem !important;
             font-weight: 600 !important;
             padding: 13px 16px !important;
-            border-radius: 11px !important;
-            box-shadow: 0 6px 18px -8px rgba(var(--primary-rgb), 0.6);
-        }
-        .entry-form__submit:hover {
-            box-shadow: 0 8px 22px -8px rgba(var(--primary-rgb), 0.75);
+            border-radius: 10px !important;
         }
         .entry-form__submit-icon { flex-shrink: 0; opacity: 0.95; }
         .entry-form__cancel {

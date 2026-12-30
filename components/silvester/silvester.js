@@ -118,10 +118,8 @@
         const name = (typeof mwlAnzeigeName === 'function') ? mwlAnzeigeName() : '';
         if (name) gEl.textContent = wort + ',';
         else {
-            gEl.textContent = T('Willkommen zurück,', 'Welcome back,');
-            nEl.innerHTML = '';
-            nEl.appendChild(document.createTextNode(wort));
-            nEl.appendChild(el('span', 'dn-dotmark', '.'));
+            gEl.textContent = '';
+            nEl.textContent = wort;
         }
     }
     if (heroOriginal) {

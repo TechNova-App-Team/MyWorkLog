@@ -1,22 +1,23 @@
 #!/usr/bin/env node
-// ═══ BILDER UND FILME FUER DAS INTRO (#pro-intro) ═══
+// ═══ PAPIERBLAETTER UND HANDYFILM FUER /about/ ═══
+//
+// Bis v10.6.0 lief beides auch im Intro der Startseite; das ist seitdem eine normale Seite ohne Filme.
 //
 // Nimmt mit den erfundenen Beispieldaten von /about/ (Seed aus
 // tools/about-screenshots.mjs, Azubi "Anna Beispiel") auf:
 //   Grafiken/intro/blatt-{form,klassisch,klar}.webp  — die drei PDF-Vorlagen als
-//       einzelnes Blatt, fuer den Papierstapel im Intro (Textur, Hochformat)
+//       einzelnes Blatt, fuer den Papierstapel auf /about/ (Textur, Hochformat)
 //   Grafiken/intro/handy.mp4    — die App am Handy, scrollt durch das Dashboard
-//   Grafiken/intro/vorlagen.mp4 — der PDF-Dialog, wechselt die Vorlagen durch
 // Braucht den lokalen Server (Portman, 5001) und ffmpeg im PATH.
 //
 //   node tools/intro-aufnahmen.mjs            → alles
 //   node tools/intro-aufnahmen.mjs blatt      → nur die Blaetter
-//   node tools/intro-aufnahmen.mjs handy      → nur einen Film (handy|vorlagen)
+//   node tools/intro-aufnahmen.mjs handy      → nur der Film (Quelle der Bildfolge auf /about/)
 //
 // Filme werden NICHT in Echtzeit mitgeschnitten, sondern Bild fuer Bild:
 // window.__f(t) stellt den Zustand fuer t = 0…1 her, dann ein Screenshot. Nur
 // so ist jede Aufnahme gleich und ruckelfrei — ein Screencast liefert headless
-// Bilder in unregelmaessigen Abstaenden. Die Filme laufen im Intro als
+// Bilder in unregelmaessigen Abstaenden. Der Film ist eine
 // Schleife; deshalb faehrt jede Bewegung hin UND zurueck (Anfang = Ende).
 
 import { spawn, spawnSync } from 'node:child_process';
@@ -156,13 +157,4 @@ if (nur === 'alles' || nur === 'handy') {
     const el=kand.sort((a,b)=>(b.scrollHeight-b.clientHeight)-(a.scrollHeight-a.clientHeight))[0], max=Math.min(el.scrollHeight-el.clientHeight, 1500);
     window.__f=t=>{ const u=(1-Math.cos(t*2*Math.PI))/2; el.scrollTop=Math.round(u*max); return el.scrollTop; };
     return max;})()`, 9);
-}
-if (nur === 'alles' || nur === 'vorlagen') {
-  // Vorlagen: der PDF-Dialog schaltet alle 2 s weiter, 8 s = einmal rundherum
-  await film('vorlagen', 1280, 800, 1, 'http://localhost:5001/berichtsheft/', `(async()=>{
-    const r=reports.filter(x=>x.status==='signed').slice(-1)[0];
-    openPDFModal(r.id); await new Promise(z=>setTimeout(z,600));
-    const reihe=['form','klassisch','klar','clean']; let jetzt=-1;
-    window.__f=t=>{ const i=Math.floor(t*4)%4; if(i!==jetzt){ jetzt=i; selectPDFStyle(reihe[i]); } return i; };
-    return 'ok';})()`, 8);
 }

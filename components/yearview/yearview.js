@@ -265,8 +265,8 @@
         var sub = document.getElementById('yvMapSub');
         if (sub) {
             sub.textContent = en
-                ? 'One field per day, weeks left to right, weekdays top to bottom. The colour shows one thing at a time — pick which.'
-                : 'Ein Feld je Tag, Wochen von links nach rechts, Wochentage von oben nach unten. Die Farbe zeigt immer nur eine Sache — welche, wählst du.';
+                ? 'One field per day, weeks left to right, weekdays top to bottom. The colour shows one thing at a time. You pick which.'
+                : 'Ein Feld je Tag, Wochen von links nach rechts, Wochentage von oben nach unten. Die Farbe zeigt immer nur eine Sache. Welche, wählst du.';
         }
 
         var loc = yvLoc();
@@ -566,8 +566,8 @@
         var strongest = withData.slice().sort(function (a, b) { return b.worked - a.worked; })[0];
         if (strongest) {
             notes.push({ v: yvN(strongest.worked, 0) + ' h', k: en ? 'Strongest month' : 'Stärkster Monat',
-                t: en ? mName(strongest.i) + ' — ' + strongest.days + ' work days, ' + yvN(strongest.worked / strongest.days, 1) + ' h on average.'
-                      : mName(strongest.i) + ' — ' + strongest.days + ' Arbeitstage, im Schnitt ' + yvN(strongest.worked / strongest.days, 1) + ' h.' });
+                t: en ? mName(strongest.i) + ': ' + strongest.days + ' work days, ' + yvN(strongest.worked / strongest.days, 1) + ' h on average.'
+                      : mName(strongest.i) + ': ' + strongest.days + ' Arbeitstage, im Schnitt ' + yvN(strongest.worked / strongest.days, 1) + ' h.' });
         }
 
         // Ø je erfasstem Monat, nicht durch 12. Im August waere „/12" der
@@ -609,7 +609,7 @@
 
         notes.push({ v: t.over + ' / ' + t.under, k: en ? 'Over and under target' : 'Über und unter dem Soll',
             t: en ? t.over + ' work days ran past their target, ' + t.under + ' stopped short of it, out of ' + t.workDays + ' in total.'
-                  : t.over + ' Arbeitstage gingen über ihr Soll hinaus, ' + t.under + ' blieben darunter — von insgesamt ' + t.workDays + '.' });
+                  : t.over + ' Arbeitstage gingen über ihr Soll hinaus, ' + t.under + ' blieben darunter, von insgesamt ' + t.workDays + '.' });
 
         host.innerHTML = notes.map(function (n) {
             return '<div class="yv-note">'

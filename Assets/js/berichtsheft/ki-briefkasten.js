@@ -500,8 +500,8 @@ async function kiAuftraegeAusfuehren(liste) {
     if (geaendert) teile.push(L(geaendert === 1 ? 'einen Eintrag geändert' : geaendert + ' Einträge geändert', geaendert === 1 ? 'changed one entry' : 'changed ' + geaendert + ' entries'));
     if (geloescht) teile.push(L(geloescht === 1 ? 'einen gelöscht (im Papierkorb)' : geloescht + ' gelöscht (im Papierkorb)', geloescht === 1 ? 'deleted one (in the bin)' : 'deleted ' + geloescht + ' (in the bin)'));
     if (teile.length) showToast(L('Dein Assistent hat ', 'Your assistant ') + teile.join(L(' und ', ' and ')), 'success');
-    else if (abgelehnt) showToast(L(abgelehnt === 1 ? 'Ein Auftrag deines Assistenten wurde abgelehnt — siehe KI-Assistent' : abgelehnt + ' Aufträge deines Assistenten wurden abgelehnt — siehe KI-Assistent',
-                                    abgelehnt === 1 ? 'One request from your assistant was declined — see AI assistant' : abgelehnt + ' requests from your assistant were declined — see AI assistant'), 'info');
+    else if (abgelehnt) showToast(L(abgelehnt === 1 ? 'Ein Auftrag deines Assistenten wurde abgelehnt. Siehe KI-Assistent' : abgelehnt + ' Aufträge deines Assistenten wurden abgelehnt. Siehe KI-Assistent',
+                                    abgelehnt === 1 ? 'One request from your assistant was declined. See AI assistant' : abgelehnt + ' requests from your assistant were declined. See AI assistant'), 'info');
 }
 
 async function kiWiederherstellen(id) {
@@ -610,7 +610,7 @@ async function kiRechtGeben(recht) {
         closeModal('kiZustimmung');
         showToast(L('Erlaubt bis ', 'Allowed until ') + kiZeit(kiRechte.bis), 'success');
     } catch (e) {
-        showToast(L('Speichern fehlgeschlagen — bist du online?', 'Saving failed — are you online?'), 'error');
+        showToast(L('Speichern fehlgeschlagen. Bist du online?', 'Saving failed. Are you online?'), 'error');
     }
     kiRender();
 }
@@ -625,7 +625,7 @@ async function kiRechtUmschalten(recht, an) {
         kiProtokoll('recht', L('Recht entzogen: ', 'Right removed: ') + ({ lesen: L('Lesen', 'Read'), aendern: L('Ändern', 'Change'), loeschen: L('Löschen', 'Delete') })[recht], '');
         await kiLogSpeichern();
     } catch (e) {
-        showToast(L('Speichern fehlgeschlagen — bist du online?', 'Saving failed — are you online?'), 'error');
+        showToast(L('Speichern fehlgeschlagen. Bist du online?', 'Saving failed. Are you online?'), 'error');
     }
     kiRender();
 }
@@ -637,7 +637,7 @@ async function kiAlleEntziehen() {
         await kiLogSpeichern();
         showToast(L('Rechte entzogen, Lesekopie gelöscht', 'Rights removed, reading copy deleted'), 'info');
     } catch (e) {
-        showToast(L('Entziehen fehlgeschlagen — bitte erneut versuchen', 'Removing failed — please try again'), 'error');
+        showToast(L('Entziehen fehlgeschlagen, bitte erneut versuchen', 'Removing failed, please try again'), 'error');
     }
     kiRender();
 }
@@ -649,7 +649,7 @@ async function kiFristSetzen(tage) {
         await kiRechteSchreiben(kiNeueRechte({ bis: new Date(Date.now() + tage * 86400000).toISOString() }));
         showToast(L('Gilt jetzt bis ', 'Now valid until ') + kiZeit(kiRechte.bis), 'success');
     } catch (e) {
-        showToast(L('Speichern fehlgeschlagen — bist du online?', 'Saving failed — are you online?'), 'error');
+        showToast(L('Speichern fehlgeschlagen. Bist du online?', 'Saving failed. Are you online?'), 'error');
     }
     kiRender();
 }
@@ -657,7 +657,7 @@ async function kiFristSetzen(tage) {
 async function kiUmfangSetzen(feld, wert) {
     if (!kiRechteAktiv()) return;
     try { await kiRechteSchreiben(kiNeueRechte({ [feld]: wert })); }
-    catch (e) { showToast(L('Speichern fehlgeschlagen — bist du online?', 'Saving failed — are you online?'), 'error'); }
+    catch (e) { showToast(L('Speichern fehlgeschlagen. Bist du online?', 'Saving failed. Are you online?'), 'error'); }
     kiRender();
 }
 
@@ -688,7 +688,7 @@ async function kiEinschalten(opts) {
         kiEntwuerfe = [];
         if (!leise) showToast(L('KI-Assistent ist eingeschaltet', 'AI assistant is switched on'), 'success');
     } catch (e) {
-        showToast(L('Einschalten fehlgeschlagen — bist du online und angemeldet?', 'Switching on failed — are you online and signed in?'), 'error');
+        showToast(L('Einschalten fehlgeschlagen. Bist du online und angemeldet?', 'Switching on failed. Are you online and signed in?'), 'error');
     } finally {
         if (btn) btn.disabled = false;
         kiRender();
@@ -715,7 +715,7 @@ async function kiAusschalten() {
         try { localStorage.removeItem(KI_WUNSCH); } catch (e) { /* egal */ }
         showToast(L('KI-Assistent ist ausgeschaltet', 'AI assistant is switched off'), 'info');
     } catch (e) {
-        showToast(L('Ausschalten fehlgeschlagen — bitte erneut versuchen', 'Switching off failed — please try again'), 'error');
+        showToast(L('Ausschalten fehlgeschlagen, bitte erneut versuchen', 'Switching off failed, please try again'), 'error');
     }
     kiRender();
 }
@@ -744,8 +744,8 @@ function kiEntwurfInsFormular(d, herkunft) {
             : L('Aus einem Chat eingefügt', 'Pasted from a chat');
         box.innerHTML =
             '<p class="ki-form-lead">' + quelle + '. ' +
-            L('Prüf jede Angabe — gespeichert wird erst, was du hier bestätigst. Der Eintrag wird als „mit KI formuliert" gekennzeichnet.',
-              'Check every detail — only what you confirm here gets saved. The entry is marked as "worded with AI".') + '</p>' +
+            L('Prüf jede Angabe. Gespeichert wird erst, was du hier bestätigst. Der Eintrag wird als „mit KI formuliert" gekennzeichnet.',
+              'Check every detail. Only what you confirm here gets saved. The entry is marked as "worded with AI".') + '</p>' +
             (d.kategorieUnbekannt ? '<p class="ki-form-warn">' + L('Die vorgeschlagene Kategorie gibt es nicht, deshalb steht „Sonstiges" da.', 'The suggested category does not exist, so "Other" is selected.') + '</p>' : '') +
             (d.originalworte ? '<details class="ki-form-orig"><summary>' + L('Deine Originalworte', 'Your original words') + '</summary><p>' +
                 escapeHtml(d.originalworte) + '</p><small>' + L('Werden nicht gespeichert.', 'Not saved.') + '</small></details>' : '');
@@ -833,7 +833,7 @@ function kiChatVorlage() {
 async function kiVorlageKopieren() {
     try {
         await navigator.clipboard.writeText(kiChatVorlage());
-        showToast(L('Vorlage kopiert — in den Chat einfügen', 'Template copied — paste it into the chat'), 'success');
+        showToast(L('Vorlage kopiert, jetzt in den Chat einfügen', 'Template copied. Paste it into the chat'), 'success');
     } catch (e) {
         showToast(L('Kopieren nicht erlaubt', 'Copying not allowed'), 'error');
     }
@@ -865,7 +865,7 @@ function kiKopierKnopf(id) {
             L('Für deinen Assistenten kopieren', 'Copy for your assistant') + '</span>' +
         '<span class="ki-copy-face ki-copy-face--ok" aria-hidden="true">' +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>' +
-            L('Kopiert — im Chat einfügen', 'Copied — paste it in the chat') + '</span>' +
+            L('Kopiert, jetzt im Chat einfügen', 'Copied. Paste it in the chat') + '</span>' +
     '</button>';
 }
 
@@ -893,7 +893,7 @@ async function kiAgentKopieren(btn) {
     try {
         await kopiert;
     } catch (e) {
-        showToast(L('Kopieren nicht erlaubt — gib dem Browser die Erlaubnis und versuch es erneut', 'Copying not allowed — allow it in your browser and try again'), 'error');
+        showToast(L('Kopieren nicht erlaubt. Gib dem Browser die Erlaubnis und versuch es erneut', 'Copying not allowed. Allow it in your browser and try again'), 'error');
         return;
     }
     if (typeof mwlEvent === 'function') mwlEvent('ki_agent_kopiert', { status: kiStatus });
@@ -930,8 +930,8 @@ function kiRenderBanner() {
         '<span class="ki-inbox-ico">' + KI_ICON + '</span>' +
         '<div class="ki-connect-text">' +
             '<p class="ki-connect-title">' + L('Verbinde dein Schatten-Berichtsheft mit deinem KI-Assistenten', 'Connect your shadow report book to your AI assistant') + '</p>' +
-            '<p class="ki-connect-sub ki-connect-sub--vorher">' + L('Erzähl dem Assistenten, was passiert ist — er trägt es hier für dich ein.', 'Tell the assistant what happened — it records it here for you.') + '</p>' +
-            '<p class="ki-connect-sub ki-connect-sub--nachher">' + L('Fertig. Füg den Text bei Claude, ChatGPT & Co. ein — den Rest richtet der Assistent selbst ein.', 'Done. Paste the text into Claude, ChatGPT & co. — the assistant sets up the rest.') + '</p>' +
+            '<p class="ki-connect-sub ki-connect-sub--vorher">' + L('Erzähl dem Assistenten, was passiert ist. Er trägt es hier für dich ein.', 'Tell the assistant what happened. It records it here for you.') + '</p>' +
+            '<p class="ki-connect-sub ki-connect-sub--nachher">' + L('Fertig. Füg den Text bei Claude, ChatGPT & Co. ein. Den Rest richtet der Assistent selbst ein.', 'Done. Paste the text into Claude, ChatGPT & co. The assistant sets up the rest.') + '</p>' +
         '</div>' +
         kiKopierKnopf('kiCopyBanner') +
         '<button type="button" class="ki-connect-x" onclick="kiBannerWeg()" aria-label="' + L('Hinweis ausblenden', 'Hide this') + '">' + KI_SCHLIESSEN + '</button>';
@@ -1085,9 +1085,9 @@ function kiRenderEinrichten() {
     const selbst = '<details class="ki-self"><summary>' + L('Lieber selbst einrichten', 'Set it up yourself') + '</summary>' +
         '<div class="ki-url"><code>' + KI_MCP_URL + '</code><button class="btn btn-sm" onclick="kiAdresseKopieren()">' + L('Kopieren', 'Copy') + '</button></div>' +
         '<ol class="ki-steps">' +
-            '<li><b>Claude</b> — ' + L('Einstellungen → Connectors → eigenen Connector hinzufügen, Adresse einfügen. Danach meldest du dich mit deinem MyWorkLog-Konto an und erlaubst den Zugriff.',
+            '<li><b>Claude</b>: ' + L('Einstellungen → Connectors → eigenen Connector hinzufügen, Adresse einfügen. Danach meldest du dich mit deinem MyWorkLog-Konto an und erlaubst den Zugriff.',
                 'Settings → Connectors → add custom connector, paste the address. Then sign in with your MyWorkLog account and allow access.') + '</li>' +
-            '<li><b>Claude Code</b> — <code>claude mcp add --transport http myworklog ' + KI_MCP_URL + '</code></li>' +
+            '<li><b>Claude Code</b>: <code>claude mcp add --transport http myworklog ' + KI_MCP_URL + '</code></li>' +
             '<li>' + L('Andere Apps mit MCP-Unterstützung: dieselbe Adresse als Remote-Server eintragen.', 'Other apps with MCP support: add the same address as a remote server.') + '</li>' +
         '</ol></details>';
 

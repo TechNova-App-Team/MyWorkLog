@@ -44,8 +44,7 @@ html.mwl-geburtstag[data-theme="light"] {
 html.mwl-geburtstag .ord-marke svg path { stroke: var(--gb-gold); }
 html.mwl-geburtstag .ord-marke svg circle { fill: var(--gb-gold); }
 
-html.mwl-geburtstag .vi-logo { text-shadow: 0 0 80px rgba(var(--gb-gold-rgb), 0.38); }
-html.mwl-geburtstag .vi-caret { color: var(--gb-gold); }
+html.mwl-geburtstag .vi-marke svg { color: var(--gb-gold); }
 
 /* ─── Karte ─────────────────────────────────────────────────────────── */
 .gb-card { display: none; }

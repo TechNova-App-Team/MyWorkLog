@@ -12,28 +12,27 @@
 (function(){if(/^\/maintenance/.test(location.pathname))return;document.documentElement.style.visibility='hidden';var r=false;function re(){if(!r){r=true;document.documentElement.style.visibility='';}}fetch('/config/maintenance.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():null;}).then(function(c){if(c && c.active===true){location.replace('/maintenance/');}else{re();}}).catch(re);setTimeout(re,1200);})();
 </script>
     <meta name="description" content="Funktionsweise einer LED und die Erfindung der blauen LED: Rot gab es 1962, für Blau brauchte es drei Jahrzehnte. Der Deep Dive erklärt Bandlücke, Pufferschicht, p-Dotierung und Quantentöpfe mit sieben Diagrammen zum Ausprobieren.">
-    <title>Blaue LED: Erfindung und Funktionsweise – warum es 30 Jahre dauerte</title>
+    <title>Blaue LED: Erfindung, Funktionsweise und warum es 30 Jahre dauerte</title>
     <link rel="canonical" href="https://myworklog.de/it-stories/blaue-led/">
     <link rel="alternate" hreflang="de" href="https://myworklog.de/it-stories/blaue-led/">
     <link rel="alternate" hreflang="en" href="https://myworklog.de/en/it-stories/blaue-led/">
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/it-stories/blaue-led/">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Blaue LED: Erfindung und Funktionsweise – warum es 30 Jahre dauerte">
-    <meta property="og:description" content="Bandlücke, Pufferschicht, p-Dotierung und Quantentöpfe — erklärt mit sieben Diagrammen zum Ausprobieren.">
+    <meta property="og:title" content="Blaue LED: Erfindung, Funktionsweise und warum es 30 Jahre dauerte">
+    <meta property="og:description" content="Bandlücke, Pufferschicht, p-Dotierung und Quantentöpfe, erklärt mit sieben Diagrammen zum Ausprobieren.">
     <meta property="og:url" content="https://myworklog.de/it-stories/blaue-led/">
     <meta property="og:image" content="https://myworklog.de/Grafiken/icon-512.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Warum die blaue LED 30 Jahre gedauert hat">
-    <meta name="twitter:description" content="Bandlücke, Pufferschicht, p-Dotierung und Quantentöpfe — erklärt mit sieben Diagrammen zum Ausprobieren.">
-    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <meta name="twitter:description" content="Bandlücke, Pufferschicht, p-Dotierung und Quantentöpfe, erklärt mit sieben Diagrammen zum Ausprobieren.">
+    <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
     <link href="/Assets/fonts/inter-jetbrains-mono-f8080fb7.css?v=c7327cfca5" rel="stylesheet">
-    <link rel="stylesheet" href="/Assets/css/it-stories.css?v=ef587ae085">
+    <link rel="stylesheet" href="/Assets/css/it-stories.css?v=74320d1244">
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
 </head>
 <body>
-    <div class="bg-glow"></div>
     <div class="readbar"></div>
 
     <header class="topbar">
@@ -67,10 +66,6 @@
 
             <div>
                 <section class="hero">
-                    <span class="kicker">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-                        Deep Dive · Halbleiter
-                    </span>
                     <h1>Warum die blaue LED <em>dreißig Jahre</em> gedauert hat</h1>
                     <p class="standfirst">Rot leuchtete 1962. Grün kurz danach. Für Blau brauchte es drei Jahrzehnte, ein Material, das alle abgeschrieben hatten, und zwei Prozessschritte, die niemand für den entscheidenden Punkt hielt. Diese Seite erklärt das Problem von Grund auf und zeigt an sieben Diagrammen, was in der Diode wirklich passiert.</p>
                     <div class="byline">
@@ -83,7 +78,7 @@
                 <article class="prose">
 
                     <!-- ═══ 1 ═══ -->
-                    <h2 id="e1"><span class="num">KAPITEL 1</span>Farbe ist keine Farbe, Farbe ist Energie</h2>
+                    <h2 id="e1"><span class="num">Kapitel 1</span>Farbe ist keine Farbe, Farbe ist Energie</h2>
                     <p class="lead">Eine Leuchtdiode ist im Kern ein simples Bauteil. Zwei unterschiedlich dotierte Halbleiterschichten liegen aufeinander. Legt man Spannung an, wandern Elektronen von der einen Seite in die Mitte und Löcher, also fehlende Elektronen, von der anderen. Trifft ein Elektron auf ein Loch, fällt es hinein und gibt dabei genau die Energie ab, die es vorher mehr hatte.</p>
                     <p>Diese Energiedifferenz heißt Bandlücke. Sie ist keine Einstellung, sondern eine Eigenschaft des Materials, so fest wie dessen Dichte oder Schmelzpunkt. Und weil die Energie eines Lichtteilchens unmittelbar seine Wellenlänge festlegt, legt die Bandlücke die Farbe fest. Der Zusammenhang passt in eine Zeile:</p>
 
@@ -94,7 +89,7 @@
                     <p>Rot bei 650 Nanometern braucht rund 1,9 Elektronenvolt. Grün bei 550 Nanometern rund 2,25. Blau bei 460 Nanometern braucht 2,7. Wer eine blaue LED bauen will, sucht also kein blaues Material. Er sucht einen Halbleiter, dessen Bandlücke etwa anderthalbmal so groß ist wie die des roten. Zieh im Diagramm den Regler nach rechts und sieh zu, wie weit außen Blau liegt.</p>
 
                     <!-- Abb. 1 -->
-                    <figure class="fig rise" id="fig-gap">
+                    <figure class="fig" id="fig-gap">
                         <figcaption class="fig-head">
                             <span class="fig-num">Abbildung 1</span>
                             <span class="fig-title">Die Bandlücke bestimmt die Farbe</span>
@@ -124,13 +119,13 @@
                     <p>Für Rot erfüllt Galliumarsenidphosphid alle drei fast von allein. Für Blau erfüllte über Jahrzehnte kein einziges Material alle drei gleichzeitig. Genau daran hing die Sache, nicht an der Bandlücke.</p>
 
                     <!-- ═══ 2 ═══ -->
-                    <h2 id="e2"><span class="num">KAPITEL 2</span>Die erste Hürde: direkt oder indirekt</h2>
+                    <h2 id="e2"><span class="num">Kapitel 2</span>Die erste Hürde: direkt oder indirekt</h2>
                     <p>Ein Elektron im Kristall hat nicht nur eine Energie, sondern auch einen Impuls. Beides muss bei jedem Übergang erhalten bleiben. Trägt man die Energie der erlaubten Zustände über dem Impuls auf, bekommt man das Banddiagramm: unten das Valenzband mit den gebundenen Elektronen, oben das Leitungsband mit den freien.</p>
                     <p>Bei einem direkten Halbleiter liegt das Minimum des Leitungsbands genau über dem Maximum des Valenzbands. Das Elektron fällt senkrecht nach unten, sein Impuls ändert sich dabei nicht, und die gesamte Energie geht an ein Photon. Das passt, denn ein Photon trägt zwar Energie, aber so gut wie keinen Impuls.</p>
                     <p>Bei einem indirekten Halbleiter sind die beiden Punkte gegeneinander verschoben. Jetzt muss das Elektron beim Fallen zusätzlich seinen Impuls loswerden, und das kann ihm ein Photon nicht abnehmen. Es braucht ein Phonon dazu, eine Gitterschwingung. Dass Elektron, Loch und passendes Phonon gleichzeitig am selben Ort zusammenkommen, ist erheblich unwahrscheinlicher als der direkte Fall. Also passiert stattdessen meist etwas anderes: Die Energie versickert über Umwege im Gitter und wird Wärme.</p>
 
                     <!-- Abb. 2 -->
-                    <figure class="fig rise" id="fig-band">
+                    <figure class="fig" id="fig-band">
                         <figcaption class="fig-head">
                             <span class="fig-num">Abbildung 2</span>
                             <span class="fig-title">Links direkt, rechts indirekt: dieselbe Bandlücke, ein völlig anderes Ergebnis</span>
@@ -158,7 +153,7 @@
                     <p>Silizium ist indirekt. Deshalb gibt es keine Silizium-LED, obwohl Silizium der bestbeherrschte Halbleiter der Welt ist. Siliziumkarbid ist ebenfalls indirekt, und Siliziumkarbid war jahrelang die einzige blaue LED, die man kaufen konnte. Sie funktionierte tatsächlich. Ihr Wirkungsgrad lag allerdings im Bereich von hundertstel Prozent, man musste sie im abgedunkelten Raum suchen.</p>
 
                     <!-- ═══ 3 ═══ -->
-                    <h2 id="e3"><span class="num">KAPITEL 3</span>Drei Kandidaten, zwei Sackgassen</h2>
+                    <h2 id="e3"><span class="num">Kapitel 3</span>Drei Kandidaten, zwei Sackgassen</h2>
                     <p>Mitte der Achtziger war klar, welche Materialien überhaupt in Frage kamen. Es waren drei, und zwei davon endeten im Nichts.</p>
 
                     <h3>Siliziumkarbid: leuchtet, aber falsch herum</h3>
@@ -181,14 +176,14 @@
                     </div>
 
                     <!-- ═══ 4 ═══ -->
-                    <h2 id="e4"><span class="num">KAPITEL 4</span>Problem eins: Es gab keinen Untergrund</h2>
+                    <h2 id="e4"><span class="num">Kapitel 4</span>Problem eins: Es gab keinen Untergrund</h2>
                     <p>Halbleiterschichten wachsen epitaktisch. Man legt ein Substrat in einen heißen Reaktor, leitet die Ausgangsstoffe als Gas darüber und lässt den neuen Kristall Atomlage für Atomlage aufwachsen. Der wachsende Kristall übernimmt dabei das Gitter des Untergrunds. Passt der Untergrund nicht, passt auch nichts, was darauf wächst.</p>
                     <p>Für Galliumnitrid gab es keinen passenden Untergrund. GaN-Substrate hätte man aus einer Schmelze ziehen müssen, dazu bräuchte es weit über zweitausend Grad und einen Stickstoffdruck von mehreren Tausend Atmosphären. Also nahm man Saphir, weil er verfügbar, hitzefest und billig ist. Die Gitterkonstanten der beiden Materialien liegen allerdings rund sechzehn Prozent auseinander, und die Wärmeausdehnung unterscheidet sich um etwa ein Viertel.</p>
                     <p>Das Ergebnis waren Schichten mit einer Versetzungsdichte in der Größenordnung von einer Milliarde Fehlstellen pro Quadratzentimeter. Zum Vergleich: In Galliumarsenid gilt ein Bauteil bei zehntausend Versetzungen pro Quadratzentimeter als kaputt. Die frühen GaN-Filme waren rau, rissig und milchig, und das mit Abstand freundlichste Wort dafür war Polykristall.</p>
                     <p>Hiroshi Amano fand 1986 in Akasakis Gruppe den Ausweg, und der ist so einfach, dass er unplausibel klingt. Man beschichtet den Saphir zuerst mit einer sehr dünnen Lage Aluminiumnitrid, aber bei nur etwa fünfhundert Grad. Das ist viel zu kalt für ordentliches Kristallwachstum, es entsteht eine feinkörnige, fast strukturlose Pufferschicht. Erst danach heizt man auf die eigentlichen tausend Grad. Aus dem Puffer kristallisieren dann sehr viele, sehr kleine und vor allem gleich ausgerichtete Keime, die schnell zusammenwachsen. Der eigentliche Film startet nicht mehr auf dem fremden Saphirgitter, sondern auf einer Fläche, die zu ihm passt.</p>
 
                     <!-- Abb. 3 -->
-                    <figure class="fig rise" id="fig-buffer">
+                    <figure class="fig" id="fig-buffer">
                         <figcaption class="fig-head">
                             <span class="fig-num">Abbildung 3</span>
                             <span class="fig-title">Kristallwachstum auf Saphir, mit und ohne Pufferschicht</span>
@@ -223,14 +218,14 @@
                     <p>Nakamura baute später bei Nichia seinen Reaktor selbst um und ersetzte das Aluminiumnitrid durch Galliumnitrid als Puffermaterial, was reproduzierbarer war. Dazu kam sein Zwei-Fluss-Verfahren: Neben dem waagerechten Gasstrom mit den Ausgangsstoffen bläst ein zweiter, inaktiver Strom von oben senkrecht auf das Substrat und drückt die Reaktionsgase gegen die heiße Oberfläche. Ohne diesen Trick reißt die aufsteigende Konvektion über dem tausend Grad heißen Substrat das Gas weg, bevor es reagieren kann.</p>
 
                     <!-- ═══ 5 ═══ -->
-                    <h2 id="e5"><span class="num">KAPITEL 5</span>Problem zwei: die Diode ohne zweite Hälfte</h2>
+                    <h2 id="e5"><span class="num">Kapitel 5</span>Problem zwei: die Diode ohne zweite Hälfte</h2>
                     <p>Eine Leuchtdiode braucht beide Seiten. Auf der n-Seite überschüssige Elektronen, auf der p-Seite fehlende. Galliumnitrid war jedoch immer n-leitend, ganz von allein. Baute man Magnesium oder Zink ein, also Atome, die ein Loch beisteuern sollten, blieb der Kristall trotzdem praktisch isolierend. Spezifische Widerstände um eine Million Ohmzentimeter, das ist kein Halbleiter, das ist ein Isolator.</p>
                     <p>Zwei Effekte überlagerten sich, und das machte die Sache lange undurchsichtig. Der erste ist Wasserstoff. Er steckt zwangsläufig im Prozess, denn die Stickstoffquelle ist Ammoniak und das Trägergas ist Wasserstoff. Jedes eingebaute Magnesiumatom fängt sich ein Wasserstoffatom ein, und das Paar ist elektrisch tot. Der zweite Effekt ist die Lage des Magnesium-Niveaus: Es liegt rund zweihundert Millielektronenvolt über der Bandkante, also verhältnismäßig tief. Bei Raumtemperatur gibt nur etwa jedes hundertste Magnesiumatom sein Loch überhaupt ab. Man muss deshalb extrem hoch dotieren, was den Kristall wiederum belastet.</p>
                     <p>Der erste Durchbruch war ein Nebenbefund. Amano und Akasaki stellten 1989 fest, dass magnesiumdotiertes GaN unter dem Elektronenstrahl eines Rasterelektronenmikroskops heller leuchtete, und dass es danach leitfähig war. Aus dieser Beobachtung wurde die erste echte GaN-Diode mit p-n-Übergang. Für die Fertigung taugte das Verfahren allerdings nicht: Der Elektronenstrahl wirkt nur oberflächennah und muss Stück für Stück über den Wafer geführt werden.</p>
                     <p>Nakamura fand 1992 heraus, was dabei eigentlich passiert, und das änderte alles. Es ist kein Strahleneffekt, es ist der Wasserstoff. Erhitzt man die Schicht über siebenhundert Grad in reinem Stickstoff, brechen die Magnesium-Wasserstoff-Paare auf, der Wasserstoff diffundiert aus dem Kristall heraus und das Magnesium wird aktiv. Der spezifische Widerstand fällt von rund einer Million auf zwei Ohmzentimeter, die Löcherdichte steigt auf etwa drei mal zehn hoch siebzehn pro Kubikzentimeter. Damit war p-GaN kein Kunststück mehr, sondern ein Ofenprogramm für ganze Wafer.</p>
 
                     <!-- Abb. 4 -->
-                    <figure class="fig rise" id="fig-ptype">
+                    <figure class="fig" id="fig-ptype">
                         <figcaption class="fig-head">
                             <span class="fig-num">Abbildung 4</span>
                             <span class="fig-title">Tempern befreit das Magnesium, Ammoniak macht es rückgängig</span>
@@ -262,12 +257,12 @@
                     <p>Der Gegenversuch im Diagramm ist nicht ausgedacht. Dieselbe Probe, in Ammoniak statt Stickstoff getempert, wird wieder hochohmig, weil der Ammoniak beim Zerfall neuen Wasserstoff liefert. Mit dieser Umkehrbarkeit war die Erklärung eindeutig, und aus einem jahrzehntelang unverstandenen Ärgernis wurde ein Prozessparameter.</p>
 
                     <!-- ═══ 6 ═══ -->
-                    <h2 id="e6"><span class="num">KAPITEL 6</span>Der Zusammenbau: was in der fertigen LED passiert</h2>
+                    <h2 id="e6"><span class="num">Kapitel 6</span>Der Zusammenbau: was in der fertigen LED passiert</h2>
                     <p>Mit glattem Kristall und funktionierender p-Schicht war der Weg frei. Nichia stellte im November 1993 die erste blaue Leuchtdiode vor, die hell genug für den Alltag war, mit rund einer Candela Lichtstärke. Ihr Aufbau ist im Prinzip der, den blaue LEDs bis heute haben.</p>
                     <p>Ganz unten der Saphir, darauf die Pufferschicht, darüber eine dicke n-leitende GaN-Schicht als Elektronenreservoir. In der Mitte die aktive Zone: mehrere nur wenige Nanometer dünne Lagen aus Indiumgalliumnitrid zwischen GaN-Barrieren. Diese Quantentöpfe halten Elektronen und Löcher am selben Ort fest, statt sie durch das Bauteil laufen zu lassen, und der Indiumanteil stellt die Farbe ein. Darüber eine dünne Aluminiumgalliumnitrid-Sperre, die verhindert, dass Elektronen über die aktive Zone hinausschießen, denn sie sind erheblich beweglicher als Löcher. Ganz oben die p-Schicht mit dem Kontakt.</p>
 
                     <!-- Abb. 5 -->
-                    <figure class="fig rise" id="fig-led">
+                    <figure class="fig" id="fig-led">
                         <figcaption class="fig-head">
                             <span class="fig-num">Abbildung 5</span>
                             <span class="fig-title">Querschnitt der fertigen Diode im Betrieb</span>
@@ -291,12 +286,12 @@
                     <p>Dieser Effizienzeinbruch bei hohem Strom hat einen eigenen Namen bekommen, Droop, und er ist bis heute ein Forschungsthema. Für die Praxis bedeutet er eine unangenehme Umkehrung der üblichen Kostenlogik: Man kann eine LED-Lampe nicht dadurch billiger machen, dass man weniger Chips härter fährt.</p>
 
                     <!-- ═══ 7 ═══ -->
-                    <h2 id="e7"><span class="num">KAPITEL 7</span>Das eigentliche Rätsel: Warum funktioniert das überhaupt?</h2>
+                    <h2 id="e7"><span class="num">Kapitel 7</span>Das eigentliche Rätsel: Warum funktioniert das überhaupt?</h2>
                     <p>An dieser Stelle sollte man kurz innehalten. Die aktive Zone dieser Diode sitzt auf einem Kristall mit rund einer Milliarde Versetzungen pro Quadratzentimeter. Das ist eine Fehlstelle auf einer Fläche von etwa dreihundert mal dreihundert Nanometern. Versetzungen sind nichtstrahlende Rekombinationszentren: Ein Ladungsträger, der dort ankommt, gibt seine Energie als Wärme ab und ist für das Licht verloren. In Galliumarsenid würde bei dieser Fehlerdichte kein einziges Photon mehr herauskommen.</p>
                     <p>Die Antwort liegt im Indium. Es verteilt sich in der InGaN-Schicht nicht gleichmäßig, sondern schwankt auf einer Skala von wenigen Nanometern. Wo mehr Indium sitzt, ist die Bandlücke etwas kleiner, und eine kleinere Bandlücke ist für einen Ladungsträger eine Mulde. Elektronen und Löcher fallen in diese Mulden, bevor sie weit genug wandern können, um eine Versetzung zu finden. Sie sitzen dann fest, treffen dort aufeinander und rekombinieren strahlend. Der Kristall ist voller Fehler, aber die Ladungsträger kommen nie bei ihnen an.</p>
 
                     <!-- Abb. 6 -->
-                    <figure class="fig rise" id="fig-loc">
+                    <figure class="fig" id="fig-loc">
                         <figcaption class="fig-head">
                             <span class="fig-num">Abbildung 6</span>
                             <span class="fig-title">Aufsicht auf die aktive Schicht: Mulden schlagen Fehlstellen</span>
@@ -318,11 +313,11 @@
                     <p>Rückblickend ist das die eigentliche Pointe der Geschichte. Die entscheidende Eigenschaft von Indiumgalliumnitrid war nicht die einstellbare Bandlücke, die hatte man erwartet. Es war die Unempfindlichkeit gegen Kristallfehler, und die hatte niemand vorhergesagt. Hätte man sie vorhersagen können, hätte man vermutlich viel früher aufgehört, an Zinkselenid zu arbeiten.</p>
 
                     <!-- ═══ 8 ═══ -->
-                    <h2 id="e8"><span class="num">KAPITEL 8</span>Was daraus wurde</h2>
+                    <h2 id="e8"><span class="num">Kapitel 8</span>Was daraus wurde</h2>
                     <p>Blau war nie das Ziel, Blau war das fehlende Stück. Mit Rot, Grün und Blau lässt sich jede Farbe mischen, und vor allem lässt sich weißes Licht erzeugen. In der Praxis nimmt man dafür allerdings nicht drei LEDs, sondern eine einzige blaue und einen Leuchtstoff darüber, meist cerdotiertes Yttrium-Aluminium-Granat. Der Leuchtstoff schluckt einen Teil des blauen Lichts und gibt ihn als breites Gelb wieder ab. Blau und Gelb zusammen liest das Auge als Weiß.</p>
 
                     <!-- Abb. 7 -->
-                    <figure class="fig rise" id="fig-white">
+                    <figure class="fig" id="fig-white">
                         <figcaption class="fig-head">
                             <span class="fig-num">Abbildung 7</span>
                             <span class="fig-title">Aus einer blauen Linie wird weißes Licht</span>
@@ -356,7 +351,7 @@
 
                     <p>2014 ging der Nobelpreis für Physik an Isamu Akasaki, Hiroshi Amano und Shuji Nakamura, mit einer Begründung, die für diesen Preis ungewöhnlich anwendungsnah ausfällt: für die Erfindung effizienter blauer Leuchtdioden, die helle und energiesparende weiße Lichtquellen ermöglicht haben.</p>
 
-                    <div class="tl rise">
+                    <div class="tl">
                         <div class="tl-item">
                             <div class="tl-year">1907</div>
                             <div class="tl-text">Henry Joseph Round beobachtet an einem Siliziumkarbid-Kristall gelbliches Leuchten. Niemand kann es erklären, die Notiz ist zwei Absätze lang.</div>
@@ -404,7 +399,7 @@
                     </div>
 
                     <!-- ═══ 9 ═══ -->
-                    <h2 id="e9"><span class="num">KAPITEL 9</span>Was von der Geschichte bleibt</h2>
+                    <h2 id="e9"><span class="num">Kapitel 9</span>Was von der Geschichte bleibt</h2>
                     <p>Drei Dinge an dieser Geschichte sind übertragbar, und keines davon hat mit Halbleitern zu tun.</p>
                     <p>Erstens lag das Problem nicht dort, wo alle gesucht haben. Die Fachwelt optimierte jahrelang Zinkselenid, weil es das logisch naheliegende Material war, und scheiterte an einem Fehler, den man nicht wegoptimieren konnte. Gelöst wurde die Aufgabe mit dem Material, das als erledigt galt.</p>
                     <p>Zweitens waren die beiden Durchbrüche keine neue Theorie, sondern Prozessführung. Eine Temperaturrampe und ein Ofenprogramm. Was fehlte, war nicht das Wissen, was man bauen will, sondern wie man es herstellt.</p>
@@ -423,7 +418,7 @@
                     </div>
                 </article>
 
-                <section class="outro rise">
+                <section class="outro">
                     <div>
                         <h2>Weiter im IT Hub</h2>
                         <p>Der Deep Dive gehört zum IT-Bereich von MyWorkLog. Dort liegen auch die anderen Deep Dives.</p>
@@ -439,7 +434,7 @@
 
     <div id="page-footer"></div>
 
-    <script defer src="/Assets/js/it-stories.js?v=95e337fb96"></script>
+    <script defer src="/Assets/js/it-stories.js?v=4eb1f6bcdd"></script>
     <script defer src="/Assets/js/it-stories-blaue-led.js?v=72ef69c4ae"></script>
 
     <!-- Cloudflare Web Analytics (lazy + skip Localhost) -->

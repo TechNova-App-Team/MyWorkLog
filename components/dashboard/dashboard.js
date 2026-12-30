@@ -1102,7 +1102,7 @@
 
             rec.onerror = function(event) {
                 if (event.error === 'not-allowed') {
-                    showVoiceFeedback('❌ Mikrofon gesperrt – Browser-Einstellungen prüfen', 'error');
+                    showVoiceFeedback('❌ Mikrofon gesperrt. Browser-Einstellungen prüfen', 'error');
                 } else if (event.error !== 'no-speech') {
                     showVoiceFeedback('❌ Fehler: ' + event.error, 'error');
                 }
@@ -1119,7 +1119,7 @@
                 if (window._voiceRawText.trim()) {
                     parseVoiceInput(window._voiceRawText.trim());
                 } else {
-                    showVoiceFeedback('⚠️ Nichts erkannt – nochmal versuchen', 'warning');
+                    showVoiceFeedback('⚠️ Nichts erkannt. Nochmal versuchen', 'warning');
                 }
                 window._voiceRecognition = null;
             };
@@ -1263,7 +1263,7 @@
             if (Object.keys(chips).length) {
                 showVoiceFeedback('', 'success', chips);
             } else {
-                showVoiceFeedback('Nichts erkannt – sag z.B. "6 bis 16 IT Server"', 'warning');
+                showVoiceFeedback('Nichts erkannt. Sag z. B. "6 bis 16 IT Server"', 'warning');
             }
 
         } catch (e) {

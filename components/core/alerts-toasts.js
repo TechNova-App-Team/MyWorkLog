@@ -86,7 +86,7 @@
         // Zeige Willkommens-Alert nur beim ERSTEN Start (nie wieder danach)
         const welcomeShown = localStorage.getItem(ALERT_WELCOME_SHOWN);
         if (!welcomeShown && alertsHistory.length === 0) {
-            const welcomeAlert = createAlert('Willkommen! 👋', 'Dein Alert-System ist aktiv. Wichtige Meldungen werden hier angezeigt und bleiben gespeichert.', 'success', '✨');
+            const welcomeAlert = createAlert('Willkommen 👋', 'Dein Alert-System ist aktiv. Wichtige Meldungen werden hier angezeigt und bleiben gespeichert.', 'success', '✨');
             welcomeAlert.isRead = false;
             alertsHistory.push(welcomeAlert);
             localStorage.setItem(ALERT_WELCOME_SHOWN, 'true');
@@ -249,7 +249,7 @@
         if (alertSettings.saldoPositive && data.saldo >= 20) {
             const checkKey = `saldoPositive_${today}`;
             if (!lastAlertCheck[checkKey]) {
-                const alert = createAlert('🏆 Saldo überschritten', `Glückwunsch! Dein Saldo hat +20h erreicht!`, 'warning', '🏆');
+                const alert = createAlert('🏆 Saldo überschritten', `Dein Saldo hat +20h erreicht.`, 'warning', '🏆');
                 alert.isRead = false;
                 alertsHistory.unshift(alert);
                 lastAlertCheck[checkKey] = true;
@@ -262,7 +262,7 @@
         if (alertSettings.saldoNegative && data.saldo <= -5) {
             const checkKey = `saldoNegative_${today}`;
             if (!lastAlertCheck[checkKey]) {
-                const alert = createAlert('⚠️ Saldo kritisch', `Dein Saldo ist unter -5h gefallen. Mehr arbeiten empfohlen!`, 'danger', '⚠️');
+                const alert = createAlert('⚠️ Saldo kritisch', `Dein Saldo ist unter -5h gefallen. Mehr arbeiten empfohlen.`, 'danger', '⚠️');
                 alert.isRead = false;
                 alertsHistory.unshift(alert);
                 lastAlertCheck[checkKey] = true;
@@ -291,7 +291,7 @@
             if (totalToday > 10) {
                 const checkKey = `shiftMax_${today}`;
                 if (!lastAlertCheck[checkKey]) {
-                    const alert = createAlert('⏰ Lange Schicht heute', `Du hast bereits ${totalToday.toFixed(1)}h gearbeitet. Passe auf deine Gesundheit auf!`, 'warning', '⏰');
+                    const alert = createAlert('⏰ Lange Schicht heute', `Du hast bereits ${totalToday.toFixed(1)}h gearbeitet. Passe auf deine Gesundheit auf.`, 'warning', '⏰');
                     alert.isRead = false;
                     alertsHistory.unshift(alert);
                     lastAlertCheck[checkKey] = true;
@@ -306,7 +306,7 @@
             const checkKey = `vacationLow_${today}`;
             if (!lastAlertCheck[checkKey]) {
                 const remaining = data.vacationMax - data.vacationUsed;
-                const alert = createAlert('📅 Urlaub läuft aus', `Nur noch ${remaining.toFixed(1)} Urlaubstage übrig. Planen Sie rechtzeitig!`, 'warning', '📅');
+                const alert = createAlert('📅 Urlaub läuft aus', `Nur noch ${remaining.toFixed(1)} Urlaubstage übrig. Plane sie rechtzeitig ein.`, 'warning', '📅');
                 alert.isRead = false;
                 alertsHistory.unshift(alert);
                 lastAlertCheck[checkKey] = true;

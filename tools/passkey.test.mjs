@@ -165,7 +165,7 @@ console.log('\n5. Englische Fassung');
         ['Passkeys werden auf diesem Gerät nicht unterstützt', /does not support passkeys/],
         ['Noch keiner eingerichtet.', /None set up yet/],
         ['Warte auf Bestätigung…', /Waiting for confirmation/],
-        ['Passkey entfernt. Im Schlüsselbund deines Geräts liegt er weiterhin — dort musst du ihn getrennt löschen.', /still exists in your device keychain/],
+        ['Passkey entfernt. Im Schlüsselbund deines Geräts liegt er weiterhin. Dort musst du ihn getrennt löschen.', /still exists in your device keychain/],
     ];
     for (const [de, erwartet] of faelle) {
         const en = ue(de);

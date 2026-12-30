@@ -252,8 +252,8 @@ const RateLimit = {
         if (s.erschoepft) return {
             ok: false, reason: 'daily',
             message: L(
-                'Dein KI-Kontingent für heute ist aufgebraucht. Morgen geht es weiter — bis dahin schreibt die lokale Engine.',
-                'Your AI quota for today is used up. It resets tomorrow — the local engine writes until then.'),
+                'Dein KI-Kontingent für heute ist aufgebraucht. Morgen geht es weiter. Bis dahin schreibt die lokale Engine.',
+                'Your AI quota for today is used up. It resets tomorrow. The local engine writes until then.'),
         };
         if (s.cooldownMs > 0) return {
             ok: false, reason: 'cooldown',
@@ -690,17 +690,17 @@ async function generateWithCloud(professionId, options) {
         const fehler = (msg, grund) => Object.assign(new Error(msg), { grund });
         if (response.status === 429 && errData && errData.kontingent) {
             Kontingent.erschoepft();
-            throw fehler(L('Dein KI-Kontingent für heute ist aufgebraucht — morgen geht es weiter.',
-                'Your AI quota for today is used up — it resets tomorrow.'), 'tageslimit');
+            throw fehler(L('Dein KI-Kontingent für heute ist aufgebraucht. Morgen geht es weiter.',
+                'Your AI quota for today is used up. It resets tomorrow.'), 'tageslimit');
         }
         if (response.status === 429) {
             // Retry-After (in s) unterscheidet Burst-Limit (10-Min-Window) von Tageslimit.
             const retryAfter = parseInt(response.headers.get('Retry-After') || '0', 10);
             if (retryAfter > 0 && retryAfter < 900) {
-                throw fehler(L(`Burst-Limit erreicht — in ca. ${Math.ceil(retryAfter / 60)} Min wieder verfügbar.`, `Burst limit reached — available again in about ${Math.ceil(retryAfter / 60)} min.`), 'burst_limit');
+                throw fehler(L(`Burst-Limit erreicht. In ca. ${Math.ceil(retryAfter / 60)} Min wieder verfügbar.`, `Burst limit reached, available again in about ${Math.ceil(retryAfter / 60)} min.`), 'burst_limit');
             }
-            throw fehler(L('Die Cloud-KI nimmt gerade keine Anfragen an — es läuft die lokale Engine.',
-                'Cloud AI is not accepting requests right now — the local engine is running.'), 'burst_limit');
+            throw fehler(L('Die Cloud-KI nimmt gerade keine Anfragen an. Es läuft die lokale Engine.',
+                'Cloud AI is not accepting requests right now. The local engine is running.'), 'burst_limit');
         }
         if (response.status === 403) throw fehler(L('Proxy nicht erreichbar (403). Worker-URL oder CORS prüfen.', 'Proxy unreachable (403). Check the worker URL or CORS.'), 'proxy_offline');
         throw new Error(`Cloud-KI Fehler (${response.status}): ${errMsg}`);

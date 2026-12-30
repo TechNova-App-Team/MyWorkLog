@@ -65,7 +65,7 @@ function vsOpen() {
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error || new Error('IndexedDB konnte nicht geoeffnet werden'));
         // Ein blockiertes Upgrade (zweiter Tab mit alter Version) haengt sonst ewig.
-        req.onblocked = () => reject(new Error('IndexedDB blockiert — anderer Tab offen'));
+        req.onblocked = () => reject(new Error('IndexedDB blockiert, anderer Tab offen'));
     });
     return vsDbPromise;
 }

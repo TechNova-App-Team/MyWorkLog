@@ -18,14 +18,14 @@
     // yearview + monthcompare kommen zusammen: yvOpenMonth() setzt den Monat
     // per mcPickMonth(), BEVOR es auf die Monatsansicht schaltet.
     const VIEW_SCRIPTS = (function () {
-        const ym = ['/components/yearview/yearview.js?v=cee3ddc0e8', '/components/monthcompare/monthcompare.js?v=1f9b06cea5'];
+        const ym = ['/components/yearview/yearview.js?v=e2d0c35b19', '/components/monthcompare/monthcompare.js?v=d54387dadd'];
         return {
-            'performance':   ['/components/performance/performance.js?v=5c65529184'],
+            'performance':   ['/components/performance/performance.js?v=eb0c85b9b7'],
             'yearview':      ym,
             'monthcompare':  ym,
-            'urlaubsplaner': ['/components/urlaubsplaner/urlaubsplaner.js?v=ae79efc83b'],
-            'weekview':      ['/components/weekview/weekview.js?v=fd76c6ae9b'],
-            'history':       ['/components/history/history.js?v=170862dd4b']
+            'urlaubsplaner': ['/components/urlaubsplaner/urlaubsplaner.js?v=4d8c20b6bf'],
+            'weekview':      ['/components/weekview/weekview.js?v=baf94ad28d'],
+            'history':       ['/components/history/history.js?v=6580fa7da1']
         };
     })();
     // Jeder Pfad oben traegt seinen EIGENEN Inhalts-Hash: stamp-assets.js schreibt

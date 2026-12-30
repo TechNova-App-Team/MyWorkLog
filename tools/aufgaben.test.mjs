@@ -310,7 +310,7 @@ console.log('\n9 · Statische Proben');
     ok('kein weisser Hover-Schleier', !/hover[^{]*\{[^}]*rgba\(255,\s*255,\s*255/i.test(CSS_CODE));
     ok('keine Entrance-Animation ab opacity 0 (LCP-Falle)', !/@keyframes/.test(CSS_CODE));
     ok('font-family: inherit fuer Bedienelemente', /button, input, select, textarea \{ font-family: inherit; \}/.test(HTML));
-    ok('Schrift ist die der App', /Assets\/fonts\/[a-z-]*plus-jakarta-sans/.test(HTML) && !/Assets\/fonts\/inter/.test(HTML));
+    ok('Schrift ist die der App', /Assets\/fonts\/[a-z-]*geist/.test(HTML) && !/Assets\/fonts\/inter/.test(HTML));
     ok('Menüs und Details haben deckende Flächen', /--bg-panel: #[0-9a-f]{6};/.test(HTML) && CSS_CODE.includes('background: var(--bg-panel)'));
 
     // i18n: kein gemischter Textknoten (Element + nackter Text im selben Elternteil).

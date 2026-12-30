@@ -299,7 +299,7 @@
             height: 16px;
             border-radius: 50%;
             background: var(--primary);
-            box-shadow: 0 0 0 3px var(--bg-surface), 0 0 14px rgba(var(--primary-rgb), 0.55);
+            box-shadow: 0 0 0 3px var(--bg-surface);
         }
         /* Die Prozentzahl haengt an der Marke, nicht mittig unter dem Band:
            dort las sie sich wie eine Beschriftung der Bandmitte. */

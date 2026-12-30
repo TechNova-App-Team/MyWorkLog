@@ -305,7 +305,9 @@ gruppe('Fallliste ohne JS');
     const fehlt = F.filter((s) => !links.some((a) => a.getAttribute('href') === pre + '/rechte-checker/' + s.id + '/'));
     t(links.length === F.length && fehlt.length === 0, lang + ': jede der ' + F.length + ' Fallseiten verlinkt', fehlt.map((s) => s.id).slice(0, 8).join(','));
     const titel = new Map(links.map((a) => [a.getAttribute('href').split('/').slice(-2)[0], a.textContent]));
-    const falscheSprache = F.filter((s) => titel.get(s.id) !== (lang === 'en' ? EN[s.id].title : s.title)).map((s) => s.id);
+    // Die Oberflaeche zeigt gerade Anfuehrungszeichen im Titel typografisch.
+    const zitat = (x) => x.replace(/"([^"]*)"/g, lang === 'en' ? '“$1”' : '„$1“');
+    const falscheSprache = F.filter((s) => titel.get(s.id) !== zitat(lang === 'en' ? EN[s.id].title : s.title)).map((s) => s.id);
     t(falscheSprache.length === 0, lang + ': Titel aus den Daten der Sprache', falscheSprache.slice(0, 8).join(','));
   }
   const einmal = einsetzen(quelle, 'de');

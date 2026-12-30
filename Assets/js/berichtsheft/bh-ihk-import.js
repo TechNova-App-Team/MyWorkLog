@@ -777,8 +777,8 @@ function ihkExecuteImport() {
     
     if (typeof reports === 'undefined' || typeof saveToStorage !== 'function') {
         bhAlert(L('Import nicht möglich', 'Import not possible'),
-            L('Der Berichtsheft-Speicher ist auf dieser Seite nicht verfügbar. Es wurde nichts importiert und nichts geändert — lade die Seite neu und versuche es erneut.',
-              'The report-book storage is not available on this page. Nothing was imported and nothing was changed — reload the page and try again.'));
+            L('Der Berichtsheft-Speicher ist auf dieser Seite nicht verfügbar. Es wurde nichts importiert und nichts geändert. Lade die Seite neu und versuche es erneut.',
+              'The report-book storage is not available on this page. Nothing was imported and nothing was changed. Reload the page and try again.'));
         return;
     }
     

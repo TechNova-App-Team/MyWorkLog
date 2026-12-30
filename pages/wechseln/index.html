@@ -15,8 +15,6 @@
     <meta name="description" content="Von Excel, Papier oder einer anderen Zeiterfassung zu MyWorkLog wechseln: CSV- und Excel-Import, Foto vom Papier-Berichtsheft, alles lokal im Browser. Schritt für Schritt erklärt.">
     <meta name="keywords" content="Zeiterfassung wechseln, Excel Zeiterfassung importieren, Arbeitszeiten CSV importieren, Berichtsheft übertragen, Stundenzettel digitalisieren, Zeiterfassung Daten übernehmen, Azubi Zeiterfassung Umstieg">
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
-    <script>/* Anlauf-Zustaende gelten nur mit JS — sonst bliebe der Hero unsichtbar. */
-    document.documentElement.className += ' js';</script>
     <link href="/Assets/fonts/bricolage-grotesque-geist-d03d04c0.css?v=6de8a38cd0" rel="stylesheet">
 
     <link rel="canonical" href="https://myworklog.de/wechseln/">
@@ -25,7 +23,7 @@
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/wechseln/">
 
     <meta property="og:title" content="Zeiterfassung wechseln ohne Datenverlust">
-    <meta property="og:description" content="Excel, CSV oder Papier-Berichtsheft übernehmen — im Browser, ohne Upload.">
+    <meta property="og:description" content="Excel, CSV oder Papier-Berichtsheft übernehmen, im Browser und ohne Upload.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://myworklog.de/wechseln/">
     <meta property="og:site_name" content="MyWorkLog">
@@ -46,11 +44,11 @@
             --text-main: #f4f2f8;
             --text-muted: #a29eb1;
             --text-dim: #6e6a7d;
+            --text-step: #858195;
             --border: rgba(255,255,255,0.08);
             --border-hover: rgba(255,255,255,0.16);
             --edge: rgba(255,255,255,0.07);
             --shadow: 0 40px 100px -40px rgba(0,0,0,0.85);
-            --glow: 0.26;
             --grain: 0.045;
             --success: #10b981;
             --warning: #f59e0b;
@@ -68,11 +66,11 @@
             --text-main: #0d0b17;
             --text-muted: #4d4960;
             --text-dim: #7a7690;
+            --text-step: #656179;
             --border: rgba(20,16,40,0.09);
             --border-hover: rgba(20,16,40,0.18);
             --edge: rgba(255,255,255,0.9);
             --shadow: 0 30px 80px -40px rgba(40,20,80,0.25);
-            --glow: 0.14;
             --grain: 0.03;
             --warning: #d97706;
             --warning-rgb: 217, 119, 6;
@@ -98,12 +96,6 @@
         }
         ::selection { background: rgba(var(--primary-rgb), 0.3); }
 
-        .ambient {
-            position: absolute; top: 0; left: 0; right: 0; height: 1000px; z-index: 0; pointer-events: none;
-            background:
-                radial-gradient(55% 55% at 30% -8%, rgba(var(--primary-rgb), var(--glow)), transparent 70%),
-                radial-gradient(40% 40% at 90% 15%, rgba(var(--primary-rgb), calc(var(--glow) * 0.4)), transparent 70%);
-        }
         .progress {
             position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1000;
             background: var(--primary);
@@ -120,53 +112,36 @@
 
         .back-btn {
             display: inline-flex; align-items: center; gap: 7px;
-            margin: 14px 0 0; padding: 7px 14px 7px 11px;
-            border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card);
+            margin: 14px 0 0; padding: 7px 0; border-radius: 10px;
             color: var(--text-muted); text-decoration: none;
             font-size: 0.82rem; font-weight: 500;
-            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+            transition: color 0.2s var(--ease-out);
         }
-        .back-btn:hover { border-color: var(--border-hover); color: var(--text-main); }
+        .back-btn:hover { color: var(--text-main); }
         .back-btn svg { width: 15px; height: 15px; transition: transform 0.3s var(--ease-spring); }
         .back-btn:hover svg { transform: translateX(-2px); }
 
         /* ── Hero ── */
-        .hero { margin: clamp(48px, 7vw, 90px) 0 0; max-width: none; }
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;
-            padding: 6px 13px 6px 10px; border-radius: 999px;
-            background: var(--bg-card); border: 1px solid var(--border);
-            font-size: 0.8rem; font-weight: 500; color: var(--text-muted);
-        }
-        .hero-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2); }
+        .hero { margin: clamp(40px, 6vw, 72px) 0 0; max-width: none; }
         /* Kein Akzent auf „alten Zeiten": die Zeile ist die Aussage, nicht ein Wort darin. */
         h1 span { color: inherit; }
         h1 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
             font-size: clamp(2.4rem, 5.4vw, 4.6rem); font-weight: 600;
-            letter-spacing: -0.045em; line-height: 0.98; margin-bottom: 24px; max-width: 19ch;
+            letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; max-width: 19ch;
             text-wrap: balance;
         }
         .hero-sub { font-size: clamp(1.02rem, 1.4vw, 1.14rem); line-height: 1.65; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; }
         .hero-sub + .hero-sub { margin-top: 12px; font-size: 0.98rem; }
 
-        /* Anlauf beim Laden: einmal, dann Ruhe. */
-        .js .hero-badge, .js .hero h1, .js .hero-sub, .js .hero-shot {
-            opacity: 0; transform: translate3d(0, 24px, 0);
-            transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-spring);
-        }
-        .js .hero h1 { transition-delay: 0.05s; }
-        .js .hero-sub { transition-delay: 0.12s; }
-        .js .hero-shot { transition-delay: 0.3s; transform: translate3d(0, 60px, 0); }
-        .js.ready .hero-badge, .js.ready .hero h1, .js.ready .hero-sub, .js.ready .hero-shot { opacity: 1; transform: none; }
         .hero-shot { margin-top: clamp(40px, 6vw, 64px); }
 
         h2 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.02;
+            font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02;
             margin: clamp(80px, 11vw, 130px) 0 22px; scroll-margin-top: 24px; text-wrap: balance; max-width: 22ch;
         }
-        h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px; line-height: 1.35; }
+        h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0; margin-bottom: 8px; line-height: 1.35; }
         p { color: var(--text-muted); margin-bottom: 12px; }
         p strong, li strong, dd strong { color: var(--text-main); font-weight: 600; }
         a.inl { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -225,7 +200,7 @@
             position: relative; margin: 0; padding: 8px; border-radius: 26px;
             background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             border: 1px solid var(--border-hover);
-            box-shadow: inset 0 1px 0 var(--edge), var(--shadow), 0 0 90px -30px rgba(var(--primary-rgb), 0.45);
+            box-shadow: inset 0 1px 0 var(--edge), var(--shadow);
         }
         .flow-screen { position: relative; border-radius: 18px; overflow: hidden; background: var(--bg-solid); aspect-ratio: 2880 / 1800; }
         .flow-screen img {
@@ -242,7 +217,7 @@
             position: absolute; left: 50%; top: 50%; width: 40%; height: 16%;
             transform: translate(-50%, -50%); border-radius: 14px; pointer-events: none;
             border: 2px solid var(--primary);
-            box-shadow: 0 0 0 6px rgba(var(--primary-rgb), 0.18), 0 0 40px rgba(var(--primary-rgb), 0.5), 0 0 0 200vmax rgba(0, 0, 0, 0.42);
+            box-shadow: 0 0 0 6px rgba(var(--primary-rgb), 0.18), 0 0 0 200vmax rgba(0, 0, 0, 0.42);
             opacity: 0;
             transition: opacity 0.4s var(--ease-out) 0.55s, left 0.9s var(--ease-spring), top 0.9s var(--ease-spring),
                         width 0.9s var(--ease-spring), height 0.9s var(--ease-spring);
@@ -265,7 +240,7 @@
         }
         .flow .steps > li:first-child { padding-top: 28px; }
         .flow-intro { padding-bottom: 8px; }
-        .flow-intro .card-head h3 { font-family: var(--fd); font-size: 1.7rem; letter-spacing: -0.04em; margin: 0; line-height: 1.1; }
+        .flow-intro .card-head h3 { font-family: var(--fd); font-size: 1.7rem; letter-spacing: -0.03em; margin: 0; line-height: 1.1; }
         .flow-intro p { font-size: 1rem; line-height: 1.7; }
         .flow .steps > li::before {
             width: 40px; height: 40px; border-radius: 13px; font-size: 1rem;
@@ -273,16 +248,16 @@
         }
         .flow .steps h3 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.6rem, 2.6vw, 2.3rem); letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 12px;
-            color: var(--text-dim); transition: color 0.5s var(--ease-out);
+            font-size: clamp(1.6rem, 2.6vw, 2.3rem); letter-spacing: -0.03em; line-height: 1.02; margin-bottom: 12px;
+            color: var(--text-step); transition: color 0.5s var(--ease-out);
         }
-        .flow .steps p { font-size: 1rem; line-height: 1.7; color: var(--text-dim); transition: color 0.5s var(--ease-out); }
+        .flow .steps p { font-size: 1rem; line-height: 1.7; color: var(--text-step); transition: color 0.5s var(--ease-out); }
         .flow .steps .st-txt {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.45rem, 2.3vw, 2rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.15;
-            color: var(--text-dim); transition: color 0.5s var(--ease-out); text-wrap: balance;
+            font-size: clamp(1.45rem, 2.3vw, 2rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15;
+            color: var(--text-step); transition: color 0.5s var(--ease-out); text-wrap: balance;
         }
-        .flow .steps .st-txt strong { color: inherit; font-weight: 700; }
+        .flow .steps .st-txt strong { color: inherit; font-weight: 600; }
         .flow .steps > li.on .st-txt { color: var(--text-main); }
         .flow .steps > li.on::before { background: var(--primary); border-color: var(--primary); color: #fff; }
         .flow .steps > li.on h3 { color: var(--text-main); }
@@ -331,8 +306,7 @@
         .regeln li strong { display: block; font-family: var(--fd); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 6px; }
 
         /* ── Bilder im Rahmen, die beim Scrollen aus der Schraeglage flach
-              kippen (--hp 0…1 schreibt das Skript; nur auf .tilt-in, der
-              Reveal gehoert dem Elternteil). ── */
+              kippen (--hp 0…1 schreibt das Skript auf .tilt-in). ── */
         .tilt { perspective: 2000px; margin: 36px 0 0; }
         .tilt-in {
             --hp: 0; transform-origin: 50% 0%;
@@ -342,7 +316,7 @@
             position: relative; margin: 0; padding: 8px; border-radius: 26px;
             background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             border: 1px solid var(--border-hover);
-            box-shadow: inset 0 1px 0 var(--edge), var(--shadow), 0 0 100px -30px rgba(var(--primary-rgb), 0.4);
+            box-shadow: inset 0 1px 0 var(--edge), var(--shadow);
         }
         .frame-in { position: relative; border-radius: 18px; overflow: hidden; background: var(--bg-solid); }
         .frame-in img { display: block; width: 100%; height: auto; }
@@ -367,7 +341,7 @@
         .faq-item { border-bottom: 1px solid var(--border); }
         .faq-item:last-child { border-bottom: none; }
         .faq-item summary {
-            cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 1rem; letter-spacing: -0.01em;
+            cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 1rem; letter-spacing: 0;
             list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center;
             transition: color 0.2s var(--ease-out);
         }
@@ -393,29 +367,24 @@
             background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             box-shadow: inset 0 1px 0 var(--edge);
         }
-        .cta::before {
-            content: ''; position: absolute; left: 50%; bottom: -60%; width: 900px; height: 600px; z-index: -1;
-            transform: translateX(-50%); pointer-events: none;
-            background: radial-gradient(50% 50% at 50% 50%, rgba(var(--primary-rgb), calc(var(--glow) * 1.3)), transparent 70%);
-        }
         .cta-text { max-width: 760px; }
         .cta-text strong {
             display: block; font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(2.3rem, 5.6vw, 4.2rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98;
+            font-size: clamp(2.3rem, 5.6vw, 4.2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05;
             margin-bottom: 16px; text-wrap: balance;
         }
         .cta-text span { font-size: 1.05rem; color: var(--text-muted); }
         .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            padding: 13px 22px; border-radius: 999px; text-decoration: none;
+            padding: 13px 22px; border-radius: 10px; text-decoration: none;
             font-size: 0.93rem; font-weight: 600;
-            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), background 0.2s var(--ease-out), transform 0.16s var(--ease-out), box-shadow 0.3s var(--ease-out);
+            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), background 0.2s var(--ease-out), transform 0.16s var(--ease-out);
             border: 1px solid var(--border);
         }
-        .btn:active { transform: scale(0.97); }
-        .btn-primary { background: var(--text-main); border-color: transparent; color: var(--bg-deep); box-shadow: 0 12px 40px -10px rgba(var(--primary-rgb), 0.55); }
-        .btn-primary:hover { box-shadow: 0 16px 50px -10px rgba(var(--primary-rgb), 0.8); }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--text-main); border-color: transparent; color: var(--bg-deep); }
+        .btn-primary:hover { background: color-mix(in srgb, var(--text-main) 88%, var(--bg-deep)); }
         .btn-ghost { color: var(--text-muted); background: var(--bg-card); }
         .btn-ghost:hover { border-color: rgba(var(--primary-rgb), 0.35); color: var(--text-main); }
         :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
@@ -425,16 +394,6 @@
 
         /* Touch hat kein :hover — Ziele muessen auch ohne erkennbar sein. */
         @media (hover: none) { .btn-ghost { color: var(--text-main); } }
-
-        /* ═══ SCROLL-EINBLENDUNG ═══ EIN Schreiber: der Observer setzt .is-in.
-           filter:none im Ziel, damit kein Filter-Stapelkontext stehen bleibt;
-           kein clip-path (kappt, was aus dem Kasten ragt — siehe /about/). */
-        .js [data-reveal] {
-            opacity: 0; transform: translate3d(0, 32px, 0); filter: blur(6px);
-            transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-spring), filter 0.9s var(--ease-out);
-            transition-delay: calc(var(--i, 0) * 0.08s);
-        }
-        .js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 
         @media (max-width: 900px) {
             .flow { grid-template-columns: 1fr; gap: 8px; }
@@ -459,12 +418,10 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             * { transition: none !important; }
-            .js [data-reveal] { transform: none; filter: none; }
             .tilt-in { transform: none; }
-            .js .hero-badge, .js .hero h1, .js .hero-sub, .js .hero-shot { transform: none; }
         }
     </style>
-    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
@@ -472,7 +429,6 @@
     <script src="/components/silvester/silvester-seite.js?v=42f2a499db"></script>
 </head>
 <body>
-    <div class="ambient"></div>
     <div class="progress" id="progress" aria-hidden="true"></div>
 
     <div class="shell">
@@ -490,10 +446,9 @@
         </a>
 
         <header class="hero">
-            <div class="hero-badge">Umstieg</div>
             <h1>Wechseln, ohne die <span>alten Zeiten</span> zu verlieren</h1>
             <p class="hero-sub">
-                Die meisten haben schon Monate erfasst — in einer Excel-Tabelle, in einer anderen App
+                Die meisten haben schon Monate erfasst, in einer Excel-Tabelle, in einer anderen App
                 oder auf Papier. Genau das ist der Grund, warum ein Wechsel meistens unterbleibt.
                 MyWorkLog liest die alten Daten ein, damit du nicht bei Null anfängst.
             </p>
@@ -508,37 +463,37 @@
             <div class="tilt-in">
                 <figure class="frame">
                     <div class="frame-in">
-                        <img src="/Grafiken/wechseln/vorschau.webp?v=7ce88bd05a" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Vorschau des Imports in MyWorkLog: jede Zeile mit Datum, Typ, Ist, Soll und Differenz, oben 30 von 32 Zeilen und die Saldo-Änderung">
+                        <img src="/Grafiken/wechseln/vorschau.webp?v=cf06d0271c" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Vorschau des Imports in MyWorkLog: jede Zeile mit Datum, Typ, Ist, Soll und Differenz, oben 30 von 32 Zeilen und die Saldo-Änderung">
                     </div>
                 </figure>
             </div>
             <p class="cap"><b>Vorschau vor dem Speichern.</b> <span>Jede Zeile mit Ist, Soll und Differenz, oben die Saldo-Änderung. Tage, die es schon gibt, sind abgewählt.</span></p>
         </div>
 
-        <h2 id="ueberblick" data-reveal>Was übernommen werden kann</h2>
-        <p class="prose" data-reveal>
+        <h2 id="ueberblick">Was übernommen werden kann</h2>
+        <p class="prose">
             Vier Wege, je nachdem, wo deine Zeiten heute liegen. Alle vier laufen vollständig
-            im Browser — keine Datei wird hochgeladen, kein Konto ist nötig.
+            im Browser: Keine Datei wird hochgeladen, kein Konto ist nötig.
         </p>
 
         <!-- KEINE id an .flow oder seinen Kindern: der i18n-Schluessel eines
              Textes haengt an der naechsten id darueber. -->
         <div class="flow" data-step="1">
             <div class="flow-sticky">
-                <div class="flow-stage" data-reveal>
+                <div class="flow-stage">
                     <div class="flow-screen">
-                        <img data-shot="mehr" src="/Grafiken/wechseln/mehr.webp?v=641b09de93" width="2880" height="1800" loading="lazy" decoding="async" alt="MyWorkLog mit dem geöffneten Fach Mehr, darin der Eintrag Import">
-                        <img data-shot="menue" src="/Grafiken/wechseln/menue.webp?v=019ea105ba" width="2880" height="1800" loading="lazy" decoding="async" alt="Menü Daten übernehmen mit den Einträgen Vollständiges Backup, Verschlüsseltes Backup und Aus Excel oder CSV übernehmen">
-                        <img data-shot="einfuegen" src="/Grafiken/wechseln/einfuegen.webp?v=f522dfd27a" width="2880" height="1800" loading="lazy" decoding="async" alt="Import-Assistent, Schritt 1: Datei auswählen oder Zeilen aus einer Tabelle einfügen, das Feld ist mit kopierten Zeilen gefüllt">
-                        <img data-shot="spalten" src="/Grafiken/wechseln/spalten.webp?v=70c5249010" width="2880" height="1800" loading="lazy" decoding="async" alt="Import-Assistent, Schritt 2: Datum, Von, Bis, Pause, Typ und Notiz sind den Spalten der Tabelle zugeordnet">
-                        <img data-shot="vorschau" src="/Grafiken/wechseln/vorschau.webp?v=7ce88bd05a" width="2880" height="1800" loading="lazy" decoding="async" alt="Import-Assistent, Schritt 3: Vorschau mit Saldo-Änderung und allen Zeilen">
+                        <img data-shot="mehr" src="/Grafiken/wechseln/mehr.webp?v=34cf746c1c" width="2880" height="1800" loading="lazy" decoding="async" alt="MyWorkLog mit dem geöffneten Fach Mehr, darin der Eintrag Import">
+                        <img data-shot="menue" src="/Grafiken/wechseln/menue.webp?v=aa2562fea6" width="2880" height="1800" loading="lazy" decoding="async" alt="Menü Daten übernehmen mit den Einträgen Vollständiges Backup, Verschlüsseltes Backup und Aus Excel oder CSV übernehmen">
+                        <img data-shot="einfuegen" src="/Grafiken/wechseln/einfuegen.webp?v=66cedf46a9" width="2880" height="1800" loading="lazy" decoding="async" alt="Import-Assistent, Schritt 1: Datei auswählen oder Zeilen aus einer Tabelle einfügen, das Feld ist mit kopierten Zeilen gefüllt">
+                        <img data-shot="spalten" src="/Grafiken/wechseln/spalten.webp?v=adcfa1f15d" width="2880" height="1800" loading="lazy" decoding="async" alt="Import-Assistent, Schritt 2: Datum, Von, Bis, Pause, Typ und Notiz sind den Spalten der Tabelle zugeordnet">
+                        <img data-shot="vorschau" src="/Grafiken/wechseln/vorschau.webp?v=cf06d0271c" width="2880" height="1800" loading="lazy" decoding="async" alt="Import-Assistent, Schritt 3: Vorschau mit Saldo-Änderung und allen Zeilen">
                         <span class="flow-ring" aria-hidden="true"></span>
                     </div>
                 </div>
                 <div class="flow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             </div>
             <div class="flow-body">
-            <div class="flow-intro" data-reveal>
+            <div class="flow-intro">
             <div class="card-head">
                 <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
                 <h3>Excel, LibreOffice oder Google Tabellen</h3>
@@ -546,14 +501,14 @@
             <p>
                 <code>.xlsx</code> wird direkt gelesen, ebenso <code>.csv</code> und Tabulator-Text.
                 Du kannst die Zeilen auch einfach in der Tabelle markieren, kopieren und ins
-                Einfügefeld werfen — das ist oft der schnellste Weg.
+                Einfügefeld werfen. Das ist oft der schnellste Weg.
             </p>
             </div>
             <ol class="steps">
                 <li><span class="st-txt">In MyWorkLog unter Mehr auf <strong>Import</strong>.</span></li>
                 <li><span class="st-txt"><strong>Aus Excel oder CSV übernehmen</strong> wählen.</span></li>
                 <li><span class="st-txt">Datei aussuchen oder die kopierten Zeilen einfügen.</span></li>
-                <li><span class="st-txt">Spalten prüfen — meistens sind sie schon richtig zugeordnet.</span></li>
+                <li><span class="st-txt">Spalten prüfen. Meistens sind sie schon richtig zugeordnet.</span></li>
                 <li><span class="st-txt">In der Vorschau abhaken, was übernommen werden soll.</span></li>
             </ol>
             </div>
@@ -561,20 +516,20 @@
 
         <div class="ways">
 
-        <div class="card" data-reveal style="--i:0">
+        <div class="card">
             <div class="card-head">
                 <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
                 <h3>Aus einer anderen Zeiterfassungs-App</h3>
             </div>
             <p>
-                Fast jede App kann CSV exportieren — such in ihren Einstellungen nach
+                Fast jede App kann CSV exportieren. Such in ihren Einstellungen nach
                 „Export", „Daten herunterladen" oder „Backup". Die entstandene Datei
                 nimmst du dann wie oben. Wie die Spalten dort heißen, ist egal:
                 du ordnest sie im zweiten Schritt selbst zu.
             </p>
         </div>
 
-        <div class="card" data-reveal style="--i:1">
+        <div class="card">
             <div class="card-head">
                 <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg></span>
                 <h3>Papier-Berichtsheft abfotografieren</h3>
@@ -593,7 +548,7 @@
             </div>
         </div>
 
-        <div class="card" data-reveal style="--i:2">
+        <div class="card">
             <div class="card-head">
                 <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg></span>
                 <h3>Aus dem Digitalen Berichtsheft der IHK</h3>
@@ -609,12 +564,12 @@
 
         </div>
 
-        <h2 id="spalten" data-reveal>Welche Spalten erkannt werden</h2>
-        <p class="prose" data-reveal>
-            Die Kopfzeile wird automatisch gedeutet — deutsche und englische Bezeichnungen.
+        <h2 id="spalten">Welche Spalten erkannt werden</h2>
+        <p class="prose">
+            Die Kopfzeile wird automatisch gedeutet, deutsche wie englische Bezeichnungen.
             Passt etwas nicht, stellst du es per Auswahlfeld um. Nur das Datum ist Pflicht.
         </p>
-        <div class="tbl-frame" data-reveal>
+        <div class="tbl-frame">
         <div class="tbl-wrap">
             <table>
                 <thead>
@@ -633,23 +588,23 @@
         </div>
         </div>
         <p class="tbl-note prose">
-            Excel-Datumszellen und Uhrzeiten als Tagesbruchteil werden mitgelesen — du musst
+            Excel-Datumszellen und Uhrzeiten als Tagesbruchteil werden mitgelesen. Du musst
             in der Tabelle nichts umformatieren. Zeilen ohne brauchbares Datum landen nicht
             still im Nichts, sondern stehen mit Grund in der Vorschau.
         </p>
 
-        <h2 id="soll" data-reveal>Was mit Soll-Stunden und Saldo passiert</h2>
-        <p class="prose" data-reveal>
+        <h2 id="soll">Was mit Soll-Stunden und Saldo passiert</h2>
+        <p class="prose">
             Deine alte Tabelle kennt in der Regel nur die geleisteten Stunden. Das Tagessoll
-            kommt deshalb aus deinen Einstellungen in MyWorkLog — nicht aus der Datei.
+            kommt deshalb aus deinen Einstellungen in MyWorkLog, nicht aus der Datei.
         </p>
-        <ul class="regeln" data-reveal>
+        <ul class="regeln">
             <li><strong>Vor dem Import die Arbeitszeiten einstellen.</strong> Sonst rechnet der Saldo gegen die Vorgabewerte statt gegen deinen echten Wochenplan.</li>
             <li><strong>Urlaub, Krankheit, Feiertag</strong> bekommen automatisch das Tagessoll gutgeschrieben, ihr Saldo-Beitrag ist null.</li>
-            <li><strong>Gleittage</strong> ziehen das Tagessoll vom Guthaben ab — genau wie manuell erfasst.</li>
+            <li><strong>Gleittage</strong> ziehen das Tagessoll vom Guthaben ab, genau wie manuell erfasst.</li>
             <li><strong>Mehrere Einträge am selben Tag</strong> zählen das Tagessoll nur einmal; der zweite Block ist reine Zusatzzeit.</li>
         </ul>
-        <div class="note" data-reveal>
+        <div class="note">
             <p>
                 Die Vorschau zeigt die Saldo-Änderung, bevor irgendetwas gespeichert wird.
                 Und falls es doch danebengeht: <strong>Import rückgängig</strong> steht direkt
@@ -657,18 +612,18 @@
             </p>
         </div>
 
-        <h2 id="faq" data-reveal>Häufige Fragen</h2>
-        <div class="card faq" data-reveal>
+        <h2 id="faq">Häufige Fragen</h2>
+        <div class="card faq">
             <details class="faq-item">
                 <summary>Werden meine Daten irgendwohin hochgeladen?</summary>
                 <p>
                     Nein. Die Datei wird im Browser gelesen, die Texterkennung für Fotos läuft
-                    ebenfalls auf deinem Gerät. MyWorkLog speichert deine Zeiten lokal — es gibt
+                    ebenfalls auf deinem Gerät. MyWorkLog speichert deine Zeiten lokal. Es gibt
                     keinen Server, auf dem sie liegen könnten.
                 </p>
             </details>
             <details class="faq-item">
-                <summary>Meine Tabelle hat keine Kopfzeile — geht das trotzdem?</summary>
+                <summary>Meine Tabelle hat keine Kopfzeile. Geht das trotzdem?</summary>
                 <p>
                     Ja. Ohne Kopfzeile werden die Spalten am Inhalt erkannt: die Spalte, in der
                     überwiegend Datumsangaben stehen, ist das Datum, und so weiter. Die erste
@@ -680,20 +635,20 @@
                 <p>
                     Solche Zeilen werden als Dublette markiert und sind in der Vorschau
                     standardmäßig abgewählt. Doppelte Tage verfälschen den Saldo unauffälliger
-                    als eine fehlende Zeile — deshalb diese Richtung. Anhaken kannst du sie
+                    als eine fehlende Zeile, deshalb diese Richtung. Anhaken kannst du sie
                     trotzdem, etwa bei einem echten Split-Dienst.
                 </p>
             </details>
             <details class="faq-item">
                 <summary>Kann ich .xls-Dateien importieren?</summary>
                 <p>
-                    Das alte <code>.xls</code>-Format nicht — das lässt sich im Browser nicht
+                    Das alte <code>.xls</code>-Format nicht, denn es lässt sich im Browser nicht
                     auspacken. Öffne die Datei in Excel oder LibreOffice und speichere sie als
                     <code>.xlsx</code> oder CSV; danach klappt es.
                 </p>
             </details>
             <details class="faq-item">
-                <summary>Ich habe mehrere Jobs — welchem wird der Import zugeordnet?</summary>
+                <summary>Ich habe mehrere Jobs. Welchem wird der Import zugeordnet?</summary>
                 <p>
                     Wenn du mehr als einen Job angelegt hast, wählst du im zweiten Schritt aus,
                     zu welchem die Zeilen gehören. Soll und Pause kommen dann von diesem Job.
@@ -709,7 +664,7 @@
             </details>
         </div>
 
-        <div class="cta" data-reveal>
+        <div class="cta">
             <div class="cta-text">
                 <strong>Bereit zum Umstieg?</strong>
                 <span>Kostenlos, ohne Konto, ohne Installation.</span>
@@ -729,40 +684,20 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type":"Question","name":"Werden meine Daten irgendwohin hochgeladen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Die Datei wird im Browser gelesen, die Texterkennung für Fotos läuft ebenfalls auf dem Gerät. MyWorkLog speichert Zeiten lokal."}},
-        {"@type":"Question","name":"Meine Tabelle hat keine Kopfzeile — geht das trotzdem?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ohne Kopfzeile werden die Spalten am Inhalt erkannt: die Spalte mit überwiegend Datumsangaben ist das Datum. Die erste Zeile geht dabei nicht verloren."}},
+        {"@type":"Question","name":"Meine Tabelle hat keine Kopfzeile. Geht das trotzdem?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ohne Kopfzeile werden die Spalten am Inhalt erkannt: die Spalte mit überwiegend Datumsangaben ist das Datum. Die erste Zeile geht dabei nicht verloren."}},
         {"@type":"Question","name":"Was passiert mit Tagen, die ich schon erfasst habe?","acceptedAnswer":{"@type":"Answer","text":"Solche Zeilen werden als Dublette markiert und sind in der Vorschau standardmäßig abgewählt. Anhaken lassen sie sich trotzdem."}},
         {"@type":"Question","name":"Kann ich .xls-Dateien importieren?","acceptedAnswer":{"@type":"Answer","text":"Das alte .xls-Format nicht. In Excel oder LibreOffice als .xlsx oder CSV speichern, danach klappt der Import."}},
-        {"@type":"Question","name":"Ich habe mehrere Jobs — welchem wird der Import zugeordnet?","acceptedAnswer":{"@type":"Answer","text":"Bei mehreren Jobs wählt man im zweiten Schritt aus, zu welchem Job die Zeilen gehören. Soll und Pause kommen von diesem Job."}},
+        {"@type":"Question","name":"Ich habe mehrere Jobs. Welchem wird der Import zugeordnet?","acceptedAnswer":{"@type":"Answer","text":"Bei mehreren Jobs wählt man im zweiten Schritt aus, zu welchem Job die Zeilen gehören. Soll und Pause kommen von diesem Job."}},
         {"@type":"Question","name":"Muss ich alles auf einmal übernehmen?","acceptedAnswer":{"@type":"Answer","text":"Nein, in der Vorschau wird zeilenweise abgehakt. Man kann auch erst einen Monat einlesen und den Rest später nachziehen."}}
       ]
     }
     </script>
 
     <script>
-    /* Bewegung: Anlauf beim Laden, Einblenden, Kamerafahrt,
-       Neigung, Fortschritt. Eine rAF-Runde je Scroll/Resize; erst alles
+    /* Bewegung: Kamerafahrt, Neigung, Fortschritt. Eine rAF-Runde je Scroll/Resize; erst alles
        messen, dann schreiben. */
     (function () {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        requestAnimationFrame(function () { document.documentElement.classList.add('ready'); });
-
-        var els = document.querySelectorAll('[data-reveal]');
-        if ('IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (!e.isIntersecting) return;
-                    e.target.classList.add('is-in');
-                    io.unobserve(e.target);
-                });
-            }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-            els.forEach(function (el) { io.observe(el); });
-        }
-        /* Fallback: haengt alles am Observer und der feuert nicht
-           (Hintergrund-Tab, Automations-Browser), bliebe die Seite leer. */
-        setTimeout(function () { els.forEach(function (el) {
-            if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in');
-        }); }, 2500);
-
         var bar = document.getElementById('progress');
         var flow = document.querySelector('.flow');
         var steps = flow ? Array.prototype.slice.call(flow.querySelectorAll('.steps > li')) : [];

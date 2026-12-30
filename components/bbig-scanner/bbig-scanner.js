@@ -279,7 +279,7 @@ var BBIG_RULES = [
         severity: 'info',
         law: '§ 7 BUrlG',
         title: 'Urlaubszeitpunkt aufgezwungen',
-        text: 'Der Arbeitgeber darf den Urlaubszeitpunkt nicht einseitig vorgeben — Urlaubswünsche des Azubis sind zu berücksichtigen, soweit keine dringenden betrieblichen Belange entgegenstehen (§ 7 BUrlG).'
+        text: 'Der Arbeitgeber darf den Urlaubszeitpunkt nicht einseitig vorgeben. Urlaubswünsche des Azubis sind zu berücksichtigen, soweit keine dringenden betrieblichen Belange entgegenstehen (§ 7 BUrlG).'
     },
 
     // ── Berufsschule ──
@@ -429,7 +429,7 @@ var BBIG_RULES = [
         severity: 'info',
         law: '§ 20 BBiG',
         title: 'Probezeit',
-        text: 'Die Probezeit beträgt mindestens 1, höchstens 4 Monate (§ 20 BBiG). Eine darüber hinausgehende Verlängerung ist unzulässig — Ausnahme: Unterbrechung um mehr als 1/3 (z.B. lange Krankheit).'
+        text: 'Die Probezeit beträgt mindestens 1, höchstens 4 Monate (§ 20 BBiG). Eine darüber hinausgehende Verlängerung ist unzulässig. Ausnahme: Unterbrechung um mehr als 1/3 (z.B. lange Krankheit).'
     },
     {
         id: 'abmahnung',
@@ -452,8 +452,8 @@ var BBIG_RULES = [
         ],
         severity: 'danger',
         law: '§ 22 BBiG / § 159 SGB III',
-        title: 'Aufhebungsvertrag — VORSICHT',
-        text: 'Nichts ohne Bedenkzeit unterschreiben! Aufhebungsverträge können zu einer Sperrzeit beim ALG (bis 12 Wochen, § 159 SGB III) führen. Hol vorher Rat bei IHK/Kammer, Gewerkschaft oder JAV.'
+        title: 'Aufhebungsvertrag: Vorsicht',
+        text: 'Unterschreib nichts ohne Bedenkzeit. Aufhebungsverträge können zu einer Sperrzeit beim ALG (bis 12 Wochen, § 159 SGB III) führen. Hol vorher Rat bei IHK/Kammer, Gewerkschaft oder JAV.'
     },
 
     // ── Persönlichkeitsschutz ──
@@ -546,7 +546,7 @@ var BBIG_RULES = [
         severity: 'danger',
         law: '§ 618 BGB / § 3 ArbSchG',
         title: 'Psychische Belastung / Fürsorgepflicht',
-        text: 'Der Arbeitgeber muss Leben und Gesundheit schützen (§ 618 BGB, § 3 ArbSchG) — auch psychisch. Bei dauerhaftem Druck: Gespräch mit Ausbilder, JAV/Betriebsrat, Hausarzt. Telefonseelsorge: 0800/111 0 111. Du musst da nicht alleine durch.'
+        text: 'Der Arbeitgeber muss Leben und Gesundheit schützen (§ 618 BGB, § 3 ArbSchG), auch psychisch. Bei dauerhaftem Druck: Gespräch mit Ausbilder, JAV/Betriebsrat, Hausarzt. Telefonseelsorge: 0800/111 0 111. Du musst da nicht alleine durch.'
     },
     {
         id: 'arbeitssicherheit',
@@ -603,7 +603,7 @@ var BBIG_RULES = [
         severity: 'info',
         law: '§ 13 BBiG',
         title: 'Berichtsheft / Ausbildungsnachweis',
-        text: 'Das Berichtsheft ist während der Ausbildungszeit zu führen (§ 13 BBiG). Der Ausbildungsbetrieb muss Zeit dafür im Betrieb geben — die Erstellung in der Freizeit ist nicht verpflichtend.'
+        text: 'Das Berichtsheft ist während der Ausbildungszeit zu führen (§ 13 BBiG). Der Ausbildungsbetrieb muss Zeit dafür im Betrieb geben. Die Erstellung in der Freizeit ist nicht verpflichtend.'
     }
 ];
 

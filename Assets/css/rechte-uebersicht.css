@@ -27,25 +27,14 @@
     margin: 56px 0 88px;
 }
 .rc-start .hero { margin: 0; max-width: none; }
-.rc-start .hero-badge {
-    margin-bottom: 22px;
-    padding: 5px 12px 5px 10px;
-    border: 1px solid var(--haar);
-    border-radius: 999px;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-}
-.rc-start .hero-badge svg { width: 14px; height: 14px; color: var(--text-muted); stroke-width: 1.6; }
 .rc-start .hero h1 {
     margin-bottom: 20px;
     font-size: clamp(2.6rem, 5.6vw, 4.4rem);
     font-weight: 600;
-    letter-spacing: -0.042em;
+    letter-spacing: -0.015em;
     line-height: 1;
 }
-.rc-start .hero h1 span { color: var(--text-muted); }
 .rc-start .hero-sub { max-width: 46ch; font-size: 1rem; line-height: 1.65; margin-bottom: 22px; }
-.rc-start .hero-sub strong { font-weight: 550; }
 .rc-start .hero-stats { gap: 4px 22px; }
 .rc-start .hero-stat { font-size: 0.8rem; }
 .rc-start .hero-stat-num { font-weight: 550; }
@@ -81,7 +70,7 @@
 .rc-beispiel {
     padding: 6px 12px;
     border: 1px solid var(--haar);
-    border-radius: 999px;
+    border-radius: 10px;
     background: transparent;
     color: var(--text-muted);
     font-size: 0.8rem;
@@ -137,13 +126,11 @@
     place-items: center;
     width: 32px;
     height: 32px;
-    border: 1px solid var(--haar-2);
-    border-radius: 50%;
     color: var(--text-muted);
-    transition: transform 0.45s var(--weich), background-color 0.3s var(--weich), color 0.3s var(--weich);
+    transition: transform 0.45s var(--weich), color 0.3s var(--weich);
 }
 .rc-oft-pfeil svg { width: 14px; height: 14px; }
-.rc-oft-liste a:hover .rc-oft-pfeil { transform: translate(2px, -1px); background: var(--text); color: var(--bg-deep); }
+.rc-oft-liste a:hover .rc-oft-pfeil { transform: translate(2px, -1px); color: var(--text); }
 .rc-oft-liste a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
 
 /* ── Filter ── */

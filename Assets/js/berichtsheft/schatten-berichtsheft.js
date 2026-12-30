@@ -678,7 +678,7 @@ function updateStrengthBar(pw, barId) {
     const verdict = document.getElementById(barId + 'Text');
     if (!verdict) return;
     if (!pw) { verdict.textContent = ''; return; }
-    verdict.textContent = PW_LEVEL_NAMES[s] + L(' — mit einer starken Grafikkarte im Schnitt ', ' — on average ') +
+    verdict.textContent = PW_LEVEL_NAMES[s] + L(', mit einer starken Grafikkarte im Schnitt ', ', on average ') +
         pwCrackTimeLabel(estimatePwBits(pw)) + L(' zum Knacken', ' to crack with one strong graphics card');
 }
 
@@ -713,8 +713,8 @@ function fillGeneratedPassword(newId, confirmId, barId) {
     a.value = pw; b.value = pw;
     a.type = 'text';
     updateStrengthBar(pw, barId);
-    showToast(L('Vorschlag eingesetzt — schreib ihn auf Papier und bewahr ihn getrennt vom Gerät auf',
-                'Suggestion filled in — write it down on paper and keep it away from the device'), 'info');
+    showToast(L('Vorschlag eingesetzt. Schreib ihn auf Papier und bewahr ihn getrennt vom Gerät auf',
+                'Suggestion filled in. Write it down on paper and keep it away from the device'), 'info');
 }
 
 // ═════════════════════════════════════════
@@ -1071,8 +1071,8 @@ async function mergeCloudVault(password) {
     // statt den Nutzer eine leere Vorschau suchen zu lassen.
     const fehlend = entries.reduce((n, e) => n + (e.attachments || []).filter(a => !fileMetaCache.has(a.id)).length, 0);
     if (fehlend) {
-        showToast(L(fehlend + ' Beweismittel liegen auf dem anderen Gerät — dort ein Backup exportieren und hier einspielen',
-                    fehlend + ' evidence files are on the other device — export a backup there and import it here'), 'warning');
+        showToast(L(fehlend + ' Beweismittel liegen auf dem anderen Gerät. Dort ein Backup exportieren und hier einspielen',
+                    fehlend + ' evidence files are on the other device. Export a backup there and import it here'), 'warning');
     }
 }
 
@@ -1131,8 +1131,8 @@ async function migrateLegacyVault(kek) {
     const check = await vsGetEntries();
     const verified = JSON.parse(await decrypt(check, masterKey));
     if (!Array.isArray(verified) || verified.length !== entries.length) {
-        throw new Error(L('Migration fehlgeschlagen — der alte Tresor bleibt unangetastet',
-                          'Migration failed — the old vault remains untouched'));
+        throw new Error(L('Migration fehlgeschlagen. Der alte Tresor bleibt unangetastet',
+                          'Migration failed. The old vault remains untouched'));
     }
 
     vaultMeta = newMeta;
@@ -1436,8 +1436,8 @@ async function exportBackup() {
         vaultMeta.lastBackupAt = new Date().toISOString();
         try { await vsPutMeta(vaultMeta); } catch (e) { /* Erinnerung ist Komfort, kein Muss */ }
         if (typeof renderLagebild === 'function') renderLagebild();
-        showToast(L('Backup heruntergeladen (' + formatBytes(blob.size) + ') — an einem zweiten Ort sicher aufbewahren',
-                    'Backup downloaded (' + formatBytes(blob.size) + ') — keep it safe in a second location'), 'success');
+        showToast(L('Backup heruntergeladen (' + formatBytes(blob.size) + '). Bitte an einem zweiten Ort sicher aufbewahren',
+                    'Backup downloaded (' + formatBytes(blob.size) + '). Keep it safe in a second location'), 'success');
     } catch (e) {
         showToast(L('Backup konnte nicht erstellt werden', 'Could not create backup'), 'error');
     }
@@ -1624,7 +1624,7 @@ function driveRenderState() {
 
 async function driveConnectClick() {
     const D = window.SchattenDrive;
-    driveSetStatus(L('Google-Fenster geöffnet — bitte dort bestätigen.', 'Google window opened — please confirm there.'), 'info');
+    driveSetStatus(L('Google-Fenster geöffnet, bitte dort bestätigen.', 'Google window opened, please confirm there.'), 'info');
     try {
         await D.connect(true);
         driveSetStatus('');
@@ -1642,8 +1642,8 @@ async function driveConnectClick() {
             // Googles eigene Meldung ("Überprüfung nicht abgeschlossen") klingt
             // nach einem Verfahren, das man durchlaufen muss. Es ist keins: der
             // Zustimmungsbildschirm steht schlicht noch auf Testbetrieb.
-            driveSetStatus(L('Google lässt nur eingetragene Testnutzer zu, weil dein Projekt noch auf „Testbetrieb“ steht — auch dich selbst nicht. In der Cloud Console unter „Google Auth Platform → Zielgruppe“ entweder dein Konto als Testnutzer eintragen oder „App veröffentlichen“ wählen. Eine Überprüfung durch Google ist dafür nicht nötig.',
-                             'Google only admits listed test users because your project is still in “Testing” mode — including you. In the Cloud Console under “Google Auth Platform → Audience”, either add your account as a test user or choose “Publish app”. No Google review is required for this.'), 'error');
+            driveSetStatus(L('Google lässt nur eingetragene Testnutzer zu, weil dein Projekt noch auf „Testbetrieb“ steht, auch dich selbst nicht. In der Cloud Console unter „Google Auth Platform → Zielgruppe“ entweder dein Konto als Testnutzer eintragen oder „App veröffentlichen“ wählen. Eine Überprüfung durch Google ist dafür nicht nötig.',
+                             'Google only admits listed test users because your project is still in “Testing” mode, including you. In the Cloud Console under “Google Auth Platform → Audience”, either add your account as a test user or choose “Publish app”. No Google review is required for this.'), 'error');
         } else {
             driveSetStatus(L('Verbindung nicht zustande gekommen: ' + msg, 'Connection failed: ' + msg), 'error');
         }
@@ -1662,8 +1662,8 @@ async function driveBackupNow() {
         driveSetStatus(L('Tresor wird zusammengestellt …', 'Assembling vault …'), 'info');
         driveSetProgress(0, 0);
         const built = await buildBackupBlob();
-        driveSetStatus(L('Wird hochgeladen — verschlüsselt, Google sieht nur Zufallsdaten.',
-                         'Uploading — encrypted, Google only sees random data.'), 'info');
+        driveSetStatus(L('Wird hochgeladen, verschlüsselt. Google sieht nur Zufallsdaten.',
+                         'Uploading encrypted. Google only sees random data.'), 'info');
         const file = await D.uploadBlob(backupFileName(), built.blob, driveSetProgress);
         const now = new Date().toISOString();
         D.noteBackup(now);
@@ -1899,7 +1899,7 @@ async function confirmResetVault() {
     document.getElementById('lockError').textContent = '';
     document.getElementById('forgotPasswordLink').style.display = 'none';
     initLockScreen();
-    showToast(L('Tresor gelöscht — leg einen neuen mit einem neuen Passwort an', 'Vault deleted — set up a new one with a new password'), 'info');
+    showToast(L('Tresor gelöscht. Leg einen neuen mit einem neuen Passwort an', 'Vault deleted. Set up a new one with a new password'), 'info');
 }
 
 async function handleSetup() {
@@ -1907,14 +1907,14 @@ async function handleSetup() {
     const confirm = document.getElementById('confirmPwInput').value;
     const errEl = document.getElementById('setupError');
     if (pw.length < 8) { errEl.textContent = L('Mindestens 8 Zeichen', 'At least 8 characters'); return; }
-    if (calcPwStrength(pw) < 2) { errEl.textContent = L('Passwort zu schwach — mach es länger oder lass dir einen Vorschlag erzeugen', 'Password too weak — make it longer or generate a suggestion'); return; }
+    if (calcPwStrength(pw) < 2) { errEl.textContent = L('Passwort zu schwach. Mach es länger oder lass dir einen Vorschlag erzeugen', 'Password too weak. Make it longer or generate a suggestion'); return; }
     if (pw !== confirm) { errEl.textContent = L('Passwörter stimmen nicht überein', 'Passwords do not match'); return; }
     try {
         await createVault(pw);
         document.getElementById('newPwInput').value = '';
         document.getElementById('confirmPwInput').value = '';
         enterApp();
-        showToast(L('Tresor erstellt — dein Schatten-Berichtsheft ist bereit', 'Vault created — your shadow report book is ready'), 'success');
+        showToast(L('Tresor erstellt. Dein Schatten-Berichtsheft ist bereit', 'Vault created. Your shadow report book is ready'), 'success');
     } catch (e) {
         errEl.textContent = e.message;
     }
@@ -2059,8 +2059,8 @@ function updateDriveMenuState() {
 async function driveCopyOrigin() {
     try {
         await navigator.clipboard.writeText(location.origin);
-        showToast(L('Adresse kopiert — in der Cloud Console unter „Autorisierte JavaScript-Quellen" einfügen',
-                    'Address copied — paste it under “Authorised JavaScript origins” in the Cloud Console'), 'success');
+        showToast(L('Adresse kopiert, jetzt in der Cloud Console unter „Autorisierte JavaScript-Quellen" einfügen',
+                    'Address copied. Paste it under “Authorised JavaScript origins” in the Cloud Console'), 'success');
     } catch (e) {
         showToast(L('Kopieren nicht möglich', 'Could not copy'), 'error');
     }
@@ -2121,8 +2121,8 @@ function journalVerdict(tone, lead, body) {
 function journalRender(res) {
     if (!res.total) {
         return journalVerdict('empty', L('Noch keine Chronik', 'No chain yet'),
-            L('Sobald du den ersten Eintrag anlegst, beginnt die Kette. Für Einträge, die es vorher schon gab, lässt sie sich nicht rückwirkend bilden — das wäre genau die nachträgliche Konstruktion, gegen die sie hilft.',
-              'The chain starts with your first entry. It cannot be built retroactively for entries that already existed — that would be exactly the after-the-fact construction it guards against.'));
+            L('Sobald du den ersten Eintrag anlegst, beginnt die Kette. Für Einträge, die es vorher schon gab, lässt sie sich nicht rückwirkend bilden, denn das wäre genau die nachträgliche Konstruktion, gegen die sie hilft.',
+              'The chain starts with your first entry. It cannot be built retroactively for entries that already existed, because that would be exactly the after-the-fact construction it guards against.'));
     }
 
     if (res.chainBreak) {
@@ -2154,8 +2154,8 @@ function journalRender(res) {
 
     if (!findings.length) {
         return journalVerdict('ok', L('Kette vollständig', 'Chain complete'),
-            L(res.total + ' Ereignisse lückenlos verkettet — jeder Eintrag steht so da, wie er protokolliert wurde.',
-              res.total + ' events chained without a gap — every entry matches its log record.')) + head;
+            L(res.total + ' Ereignisse lückenlos verkettet. Jeder Eintrag steht so da, wie er protokolliert wurde.',
+              res.total + ' events chained without a gap. Every entry matches its log record.')) + head;
     }
 
     const list = '<ul class="journal-findings">' + findings.map(function (f) {
@@ -2186,15 +2186,15 @@ async function copyJournalHead() {
     }
     // Mit Fall-Nummer und Datum: der Kopf allein sagt einem Dritten nichts,
     // und genau als Beleg gegenueber Dritten ist er gedacht.
-    const text = L('MyWorkLog Schatten-Berichtsheft — Kettenkopf\nFall: ', 'MyWorkLog shadow report book — chain head\nCase: ') +
+    const text = L('MyWorkLog Schatten-Berichtsheft: Kettenkopf\nFall: ', 'MyWorkLog shadow report book: chain head\nCase: ') +
         (getCaseId() || '—') + '\n' +
         L('Stand: ', 'As of: ') + new Date().toLocaleString(mwlLocale()) + '\n' +
         L('Ereignisse: ', 'Events: ') + vaultJournal.length + '\n' +
         journalLastHead;
     try {
         await navigator.clipboard.writeText(text);
-        showToast(L('Kettenkopf kopiert — schick ihn dir selbst oder zeig ihn jemandem',
-                    'Chain head copied — send it to yourself or show it to someone'), 'success');
+        showToast(L('Kettenkopf kopiert. Schick ihn dir selbst oder zeig ihn jemandem',
+                    'Chain head copied. Send it to yourself or show it to someone'), 'success');
     } catch (e) {
         showToast(L('Kopieren nicht möglich', 'Could not copy'), 'error');
     }
@@ -2231,12 +2231,12 @@ async function renderStorageMeter() {
         const parts = [];
         if (quota.quota) parts.push(L('Verfügbar: ', 'Available: ') + formatBytes(quota.quota - quota.usage));
         if (vsIsFallback()) {
-            parts.push(L('Notbetrieb — enges Limit', 'Fallback mode — tight limit'));
+            parts.push(L('Notbetrieb, enges Limit', 'Fallback mode, tight limit'));
         } else if (!persisted) {
             // Ehrlich benennen: ohne Dauerhaftigkeit darf der Browser den
             // Tresor bei Speicherdruck raeumen. Der Nutzer soll wissen,
             // dass das Backup dann seine einzige Absicherung ist.
-            parts.push(L('Nicht dauerhaft geschützt — Backup exportieren', 'Not marked persistent — export a backup'));
+            parts.push(L('Nicht dauerhaft geschützt. Backup exportieren', 'Not marked persistent. Export a backup'));
         }
         noteEl.textContent = parts.join(' · ');
         noteEl.classList.toggle('is-warn', vsIsFallback() || !persisted);
@@ -2637,8 +2637,8 @@ async function handleAttachmentSelect(fileList) {
             currentAttachments = currentAttachments.filter(a => a.id !== pendingId);
             const full = e && (e.name === 'QuotaExceededError' || e.name === 'NotEnoughSpace');
             showToast(full
-                ? L('Speicher des Browsers voll — Platz schaffen oder ein Backup exportieren',
-                    'Browser storage full — free up space or export a backup')
+                ? L('Speicher des Browsers voll. Platz schaffen oder ein Backup exportieren',
+                    'Browser storage full. Free up space or export a backup')
                 : L('„' + file.name + '" konnte nicht gespeichert werden', '"' + file.name + '" could not be saved'), 'error');
         }
         renderAttachmentThumbs();
@@ -2726,8 +2726,8 @@ async function openAttachmentViewer(id) {
         // Kann auftreten, wenn ein Tresor aus der Cloud kam: dort reisen die
         // Eintraege mit, die Dateien bleiben auf dem Ursprungsgeraet.
         body.innerHTML = '<p class="viewer-status">' +
-            L('Diese Datei liegt nicht auf diesem Gerät. Anhänge bleiben lokal — spiel ein Backup vom Ursprungsgerät ein.',
-              'This file is not on this device. Attachments stay local — import a backup from the original device.') + '</p>';
+            L('Diese Datei liegt nicht auf diesem Gerät. Anhänge bleiben lokal. Spiel ein Backup vom Ursprungsgerät ein.',
+              'This file is not on this device. Attachments stay local. Import a backup from the original device.') + '</p>';
         return;
     }
 
@@ -2806,7 +2806,7 @@ function pdfBlock(meta) {
             '<span class="viewer-file-ico">' + ATT_ICONS.pdf + '</span>' +
             '<p class="viewer-status" translate="no">' + escapeHtml(meta.name) + ' · ' + formatBytes(meta.size) + '</p>' +
             '<p class="viewer-status">' + L(
-                'Dieser Browser kann PDFs nicht direkt anzeigen. Öffne die Datei in einem neuen Tab — dort übernimmt der PDF-Betrachter des Geräts.',
+                'Dieser Browser kann PDFs nicht direkt anzeigen. Öffne die Datei in einem neuen Tab. Dort übernimmt der PDF-Betrachter des Geräts.',
                 'This browser cannot display PDFs inline. Open the file in a new tab, where the device’s PDF viewer takes over.') + '</p>' +
             openInTabButton() +
         '</div>';
@@ -2831,8 +2831,8 @@ function textBlock(text, truncated, totalBytes) {
     let html = '<pre class="viewer-text" translate="no">' + escapeHtml(text) + '</pre>';
     if (truncated) {
         html += '<p class="viewer-status">' + L(
-            'Gekürzt angezeigt — die vollständige Datei (' + formatBytes(totalBytes) + ') bekommst du über „Herunterladen".',
-            'Shown shortened — get the complete file (' + formatBytes(totalBytes) + ') via "Download".') + '</p>';
+            'Gekürzt angezeigt. Die vollständige Datei (' + formatBytes(totalBytes) + ') bekommst du über „Herunterladen".',
+            'Shown shortened. Get the complete file (' + formatBytes(totalBytes) + ') via "Download".') + '</p>';
     }
     return html;
 }
@@ -2860,14 +2860,14 @@ async function renderTextualPreview(kind, meta, blob) {
     if (kind === 'undecodable') {
         const ext = P.extOf(meta.name).toUpperCase();
         return noPreviewBlock(meta, L(
-            'Browser können ' + ext + ' nicht darstellen. Die Datei liegt unverändert im Tresor — lade sie herunter und öffne sie mit einem passenden Programm.',
-            'Browsers cannot display ' + ext + '. The file is stored unchanged in the vault — download it and open it with a suitable program.'));
+            'Browser können ' + ext + ' nicht darstellen. Die Datei liegt unverändert im Tresor. Lade sie herunter und öffne sie mit einem passenden Programm.',
+            'Browsers cannot display ' + ext + '. The file is stored unchanged in the vault. Download it and open it with a suitable program.'));
     }
     if (kind === 'legacy-office') {
         const ext = P.extOf(meta.name).toUpperCase();
         return noPreviewBlock(meta, L(
-            ext + ' ist ein altes Binärformat, das sich im Browser nicht auslesen lässt. Öffne die Datei nach dem Herunterladen — oder speichere sie einmal als DOCX/XLSX, dann zeigt die Vorschau den Text.',
-            ext + ' is a legacy binary format that cannot be read in the browser. Open the file after downloading — or save it once as DOCX/XLSX and the preview will show its text.'));
+            ext + ' ist ein altes Binärformat, das sich im Browser nicht auslesen lässt. Öffne die Datei nach dem Herunterladen oder speichere sie einmal als DOCX/XLSX, dann zeigt die Vorschau den Text.',
+            ext + ' is a legacy binary format that cannot be read in the browser. Open the file after downloading, or save it once as DOCX/XLSX and the preview will show its text.'));
     }
 
     const buffer = await blob.arrayBuffer();
@@ -2896,8 +2896,8 @@ async function renderTextualPreview(kind, meta, blob) {
         // waere doppelt gemoppelt, und ein Artikel im Satz muesste sich je
         // nach Geschlecht des Labels aendern (einem Dokument / einer Tabelle).
         const note = originNote(L(
-            (labels[family] || ext.toUpperCase()) + ' — Textauszug. Layout, Kopfzeilen, Bilder und Unterschriften fehlen; als Beweis zählt die Originaldatei.',
-            (labels[family] || ext.toUpperCase()) + ' — text extract. Layout, headers, images and signatures are missing; the original file is what counts as evidence.'));
+            (labels[family] || ext.toUpperCase()) + ': Textauszug. Layout, Kopfzeilen, Bilder und Unterschriften fehlen; als Beweis zählt die Originaldatei.',
+            (labels[family] || ext.toUpperCase()) + ': text extract. Layout, headers, images and signatures are missing; the original file is what counts as evidence.'));
         if (res.type === 'table') {
             const capped = res.rows.length >= P.limits.tableRows
                 ? '<p class="viewer-status">' + L('Erste ' + P.limits.tableRows + ' Zeilen.', 'First ' + P.limits.tableRows + ' rows.') + '</p>'
@@ -2917,8 +2917,8 @@ async function renderTextualPreview(kind, meta, blob) {
             'Als Tabelle gelesen, Trennzeichen: ' + (names[delim] || delim) + ' · Zeichensatz: ' + dec.encoding,
             'Read as a table, delimiter: ' + (names[delim] || delim) + ' · character set: ' + dec.encoding));
         const capped = (dec.truncated || rows.length >= P.limits.tableRows)
-            ? '<p class="viewer-status">' + L('Erste ' + rows.length + ' Zeilen — vollständig über „Herunterladen".',
-                                              'First ' + rows.length + ' rows — complete file via "Download".') + '</p>'
+            ? '<p class="viewer-status">' + L('Erste ' + rows.length + ' Zeilen. Vollständig über „Herunterladen".',
+                                              'First ' + rows.length + ' rows. Complete file via "Download".') + '</p>'
             : '';
         return note + tableBlock(rows, capped);
     }
@@ -2940,7 +2940,7 @@ async function renderTextualPreview(kind, meta, blob) {
         const pretty = P.prettyJson(dec.text);
         const note = pretty
             ? originNote(L('JSON, zur Lesbarkeit eingerückt.', 'JSON, indented for readability.'))
-            : originNote(L('Kein gültiges JSON — als reiner Text angezeigt.', 'Not valid JSON — shown as plain text.'));
+            : originNote(L('Kein gültiges JSON, als reiner Text angezeigt.', 'Not valid JSON, shown as plain text.'));
         return note + textBlock(pretty || dec.text, dec.truncated, dec.totalBytes);
     }
 
@@ -2952,15 +2952,15 @@ async function renderTextualPreview(kind, meta, blob) {
     }
 
     if (kind === 'rtf') {
-        return originNote(L('Textauszug aus einer RTF-Datei — ohne Formatierung.',
-                            'Text extracted from an RTF file — without formatting.')) +
+        return originNote(L('Textauszug aus einer RTF-Datei, ohne Formatierung.',
+                            'Text extracted from an RTF file, without formatting.')) +
             textBlock(P.stripRtf(dec.text), dec.truncated, dec.totalBytes);
     }
 
     if (kind === 'ical' || kind === 'xml' || kind === 'text') {
         const note = dec.encoding === 'UTF-8' ? '' : originNote(L(
-            'Gelesen als ' + dec.encoding + ' — die Datei ist nicht UTF-8 kodiert.',
-            'Read as ' + dec.encoding + ' — the file is not UTF-8 encoded.'));
+            'Gelesen als ' + dec.encoding + ': Die Datei ist nicht UTF-8 kodiert.',
+            'Read as ' + dec.encoding + ': the file is not UTF-8 encoded.'));
         return note + textBlock(dec.text, dec.truncated, dec.totalBytes);
     }
 
@@ -2970,15 +2970,15 @@ async function renderTextualPreview(kind, meta, blob) {
     // dafuer, dass eine Datei sich nicht ansehen liess.
     if (P.looksTextual(buffer)) {
         return originNote(L(
-            'Kein bekannter Dateityp — der Inhalt ist lesbarer Text und wird als solcher gezeigt' +
+            'Kein bekannter Dateityp. Der Inhalt ist lesbarer Text und wird als solcher gezeigt' +
                 (dec.encoding === 'UTF-8' ? '.' : ', gelesen als ' + dec.encoding + '.'),
-            'Unknown file type — the content is readable text and is shown as such' +
+            'Unknown file type. The content is readable text and is shown as such' +
                 (dec.encoding === 'UTF-8' ? '.' : ', read as ' + dec.encoding + '.'))) +
             textBlock(dec.text, dec.truncated, dec.totalBytes);
     }
 
-    return noPreviewBlock(meta, L('Für diesen Dateityp gibt es keine Vorschau — die Datei liegt unverändert im Tresor.',
-                                  'There is no preview for this file type — the file is stored unchanged in the vault.'));
+    return noPreviewBlock(meta, L('Für diesen Dateityp gibt es keine Vorschau. Die Datei liegt unverändert im Tresor.',
+                                  'There is no preview for this file type. The file is stored unchanged in the vault.'));
 }
 
 function closeAttachmentViewer() {
@@ -3072,7 +3072,7 @@ function syncTimeBasisControls() {
         chip.hidden = chip.getAttribute('data-basis-std') !== basis;
     });
     const note = document.getElementById('exportBasisNote');
-    if (note) note.textContent = TIME_BASIS[basis].long + ' — ' + TIME_BASIS[basis].hint + '.';
+    if (note) note.textContent = TIME_BASIS[basis].long + ': ' + TIME_BASIS[basis].hint + '.';
     updateEntryBasisHelp();
 }
 
@@ -3096,10 +3096,10 @@ function updateEntryBasisHelp() {
     });
 
     const what = pick === 'created'
-        ? L('Führend ist der Erfassungszeitpunkt — automatisch gesetzt und nicht änderbar.',
-            'The time of entry leads — set automatically and not editable.')
-        : L('Führend ist der Vorfallszeitpunkt — frei eintragbar, Uhrzeit optional.',
-            'The time of the incident leads — freely editable, time optional.');
+        ? L('Führend ist der Erfassungszeitpunkt, automatisch gesetzt und nicht änderbar.',
+            'The time of entry leads. It is set automatically and not editable.')
+        : L('Führend ist der Vorfallszeitpunkt, frei eintragbar, Uhrzeit optional.',
+            'The time of the incident leads, freely editable, time optional.');
     const rel = pick === std
         ? L('Folgt dem Standard des Tresors.', 'Follows the vault default.')
         : L('Weicht vom Standard ab (' + TIME_BASIS[std].long + ') und bleibt beim Umschalten unverändert.',
@@ -3184,8 +3184,8 @@ async function saveEntry() {
     // und ein geratenes Datum ist als Beweismittel schlechter als keines.
     const formBasis = getFormBasis();
     if (!date && formBasis === 'occurred') {
-        showToast(L('Datum des Vorfalls fehlt — oder stelle den Eintrag auf „Erfasst am" um',
-                    'Date of the incident is missing — or switch this entry to "Recorded on"'), 'warning');
+        showToast(L('Datum des Vorfalls fehlt. Trag es ein oder stelle den Eintrag auf „Erfasst am" um',
+                    'Date of the incident is missing. Enter it or switch this entry to "Recorded on"'), 'warning');
         return;
     }
     if (!text) { showToast(L('Beschreibung fehlt', 'Description missing'), 'warning'); return; }
@@ -3263,8 +3263,8 @@ async function saveEntry() {
     } catch (e) {
         entries = beforeEntries;
         vaultJournal = beforeJournal;
-        showToast(L('Speichern fehlgeschlagen — exportiere zur Sicherheit ein Backup',
-                    'Saving failed — export a backup to be safe'), 'error');
+        showToast(L('Speichern fehlgeschlagen. Exportiere zur Sicherheit ein Backup',
+                    'Saving failed. Export a backup to be safe'), 'error');
         return;
     }
     await cleanupUnusedFiles();
@@ -3610,7 +3610,7 @@ function renderLostTimePanel() {
         '<div class="lost-time-rows">' + rows.map(r =>
             '<div class="lost-time-row"><span class="lost-time-val">' + r.value + '</span><span class="lost-time-lbl">' + r.label + '</span></div>'
         ).join('') + '</div>' +
-        '<p class="lost-time-hint">' + L('Hochgerechnet aus der bei „Ausbildungsfremde Tätigkeiten" hinterlegten Dauer und Häufigkeit — trag sie bei jedem Eintrag ein, damit die Rechnung stimmt.', 'Extrapolated from the duration and frequency recorded under “non-training tasks” — fill them in on every entry so the math holds up.') + '</p>';
+        '<p class="lost-time-hint">' + L('Hochgerechnet aus der bei „Ausbildungsfremde Tätigkeiten" hinterlegten Dauer und Häufigkeit. Trag sie bei jedem Eintrag ein, damit die Rechnung stimmt.', 'Extrapolated from the duration and frequency recorded under “non-training tasks”. Fill them in on every entry so the math holds up.') + '</p>';
 }
 
 // ═════════════════════════════════════════
@@ -3761,8 +3761,8 @@ function renderCategoryPickerList() {
     if (!matches.length) {
         list.innerHTML = '<div class="cat-picker-empty">' +
             '<p>' + L('Keine Kategorie passt zu „', 'No category matches “') + escapeHtml(query.trim()) + L('".', '”.') + '</p>' +
-            '<p class="cat-picker-empty-sub">' + L('Leg sie als eigene Kategorie an — sie steht dann bei jedem weiteren Eintrag zur Verfügung.',
-                                                   'Create it as your own category — it will be available on every later entry.') + '</p>' +
+            '<p class="cat-picker-empty-sub">' + L('Leg sie als eigene Kategorie an. Sie steht dann bei jedem weiteren Eintrag zur Verfügung.',
+                                                   'Create it as your own category. It will be available on every later entry.') + '</p>' +
             '</div>';
         catPickerIndex = -1;
         updateCatPickerCreateLabel(query);
@@ -3982,10 +3982,10 @@ async function deleteCustomCategory(id) {
     const used = entries.filter(e => e.category === id).length;
     if (used > 0) {
         showToast(used === 1
-            ? L('Ein Eintrag nutzt diese Kategorie — erst dort umstellen, dann löschen',
-                'One entry uses this category — change that one first, then delete')
-            : L(used + ' Einträge nutzen diese Kategorie — erst dort umstellen, dann löschen',
-                used + ' entries use this category — change those first, then delete'), 'warning');
+            ? L('Ein Eintrag nutzt diese Kategorie. Erst dort umstellen, dann löschen',
+                'One entry uses this category. Change that one first, then delete')
+            : L(used + ' Einträge nutzen diese Kategorie. Erst dort umstellen, dann löschen',
+                used + ' entries use this category. Change those first, then delete'), 'warning');
         return;
     }
     const ok = await mwlConfirm({
@@ -4114,7 +4114,7 @@ const ESCALATION = {
     verbal: {
         contacts: [L('Jugend- und Auszubildendenvertretung (JAV)', 'Youth and trainee representation (JAV)'), L('Betriebsrat', 'Works council'), L('IHK-Ausbildungsberatung', 'Chamber of commerce training advisory')],
         steps: [
-            L('Vorfall zeitnah mit Datum, Wortlaut und Zeugen festhalten — genau dafür ist dieses Protokoll da.', 'Record the incident promptly with date, exact wording and witnesses — that is exactly what this record is for.'),
+            L('Vorfall zeitnah mit Datum, Wortlaut und Zeugen festhalten. Genau dafür ist dieses Protokoll da.', 'Record the incident promptly with date, exact wording and witnesses. That is exactly what this record is for.'),
             L('Wenn möglich, das Gespräch mit dem Ausbilder suchen und den Vorfall ansprechen.', 'If possible, seek a conversation with the trainer and address the incident.'),
             L('Bleibt es ohne Wirkung: JAV oder Betriebsrat einschalten, bei kleineren Betrieben ohne JAV direkt die IHK-Ausbildungsberatung.', 'If nothing changes: involve the JAV or works council; at smaller companies without a JAV, contact the chamber of commerce training advisory directly.'),
         ],
@@ -4122,17 +4122,17 @@ const ESCALATION = {
     neglect: {
         contacts: [L('IHK-Ausbildungsberatung', 'Chamber of commerce training advisory'), L('Berufsschule (Klassenlehrer)', 'Vocational school (class teacher)'), L('JAV / Betriebsrat', 'JAV / works council')],
         steps: [
-            L('Fehlende Ausbildungsinhalte mit Zeitraum dokumentieren — der Ausbildungsrahmenplan der IHK zeigt, was in diesem Ausbildungsjahr vorgesehen wäre.', 'Document the missing training content with the time period — the IHK training framework shows what should be covered in this training year.'),
+            L('Fehlende Ausbildungsinhalte mit Zeitraum dokumentieren. Der Ausbildungsrahmenplan der IHK zeigt, was in diesem Ausbildungsjahr vorgesehen wäre.', 'Document the missing training content with the time period. The IHK training framework shows what should be covered in this training year.'),
             L('Das Thema im nächsten Berichtsheft-Gespräch mit dem Ausbilder ansprechen.', 'Raise the topic in the next training-record discussion with the trainer.'),
-            L('Bei anhaltender Vernachlässigung die IHK-Ausbildungsberatung kontaktieren — sie kann vermitteln oder prüfen.', 'If neglect continues, contact the chamber of commerce training advisory — they can mediate or investigate.'),
+            L('Bei anhaltender Vernachlässigung die IHK-Ausbildungsberatung kontaktieren. Sie kann vermitteln oder prüfen.', 'If neglect continues, contact the chamber of commerce training advisory. They can mediate or investigate.'),
         ],
     },
     unrelated: {
         contacts: [L('IHK-Ausbildungsberatung', 'Chamber of commerce training advisory'), L('JAV / Betriebsrat', 'JAV / works council')],
         steps: [
-            L('Die Tätigkeit mit Zeitraum und Häufigkeit dokumentieren — und ob sie im Ausbildungsrahmenplan vorkommt.', 'Document the task with time period and frequency — and whether it appears in the training curriculum.'),
+            L('Die Tätigkeit mit Zeitraum und Häufigkeit dokumentieren und festhalten, ob sie im Ausbildungsrahmenplan vorkommt.', 'Document the task with time period and frequency, and whether it appears in the training curriculum.'),
             L('Das Thema im nächsten Ausbildungsgespräch ansprechen: Ausbildungsfremde Aufgaben dürfen nur in engem Rahmen anfallen.', 'Raise the topic in the next training discussion: non-training tasks may only make up a small part of the work.'),
-            L('Hält es an, die IHK-Ausbildungsberatung informieren — sie prüft, ob der Ausbildungsrahmenplan eingehalten wird.', 'If it continues, inform the chamber of commerce training advisory — they check whether the training curriculum is being followed.'),
+            L('Hält es an, die IHK-Ausbildungsberatung informieren. Sie prüft, ob der Ausbildungsrahmenplan eingehalten wird.', 'If it continues, inform the chamber of commerce training advisory. They check whether the training curriculum is being followed.'),
         ],
     },
     overtime: {
@@ -4140,14 +4140,14 @@ const ESCALATION = {
         steps: [
             L('Überstunden mit Datum, Dauer und anordnender Person festhalten.', 'Record overtime with date, duration and who ordered it.'),
             L('Prüfen, ob ein Ausgleich (Freizeit oder Bezahlung) zugesagt und eingehalten wurde.', 'Check whether compensation (time off or pay) was promised and honoured.'),
-            L('Bei wiederholten Verstößen: JAV/Betriebsrat oder Gewerkschaft ansprechen — Jugendliche unter 18 unterliegen zusätzlich dem Jugendarbeitsschutzgesetz.', 'For repeated violations: contact the JAV/works council or a union — under-18s are additionally protected by the Youth Employment Protection Act.'),
+            L('Bei wiederholten Verstößen: JAV/Betriebsrat oder Gewerkschaft ansprechen. Jugendliche unter 18 unterliegen zusätzlich dem Jugendarbeitsschutzgesetz.', 'For repeated violations: contact the JAV/works council or a union. Under-18s are additionally protected by the Youth Employment Protection Act.'),
         ],
     },
     mobbing: {
         contacts: [L('JAV / Betriebsrat', 'JAV / works council'), L('Jugendberatung/Beratungsstelle vor Ort', 'Local youth counselling service'), L('IHK-Ausbildungsberatung', 'Chamber of commerce training advisory')],
         steps: [
-            L('Vorfälle einzeln mit Datum, Beteiligten und Zeugen dokumentieren — ein Muster über Zeit ist glaubwürdiger als ein Einzelfall.', 'Document incidents individually with date, people involved and witnesses — a pattern over time is more credible than a single case.'),
-            L('Falls belastend: eine Beratungsstelle oder Vertrauensperson außerhalb des Betriebs einbeziehen, nicht alles alleine tragen.', 'If it feels overwhelming: involve a counselling service or trusted person outside the company — don\'t carry it alone.'),
+            L('Vorfälle einzeln mit Datum, Beteiligten und Zeugen dokumentieren. Ein Muster über Zeit ist glaubwürdiger als ein Einzelfall.', 'Document incidents individually with date, people involved and witnesses. A pattern over time is more credible than a single case.'),
+            L('Falls belastend: eine Beratungsstelle oder Vertrauensperson außerhalb des Betriebs einbeziehen, nicht alles alleine tragen.', 'If it feels overwhelming: involve a counselling service or trusted person outside the company. Don\'t carry it alone.'),
             L('JAV/Betriebsrat einschalten; bei anhaltendem Mobbing kann die IHK-Ausbildungsberatung vermitteln.', 'Involve the JAV/works council; for persistent bullying, the chamber of commerce training advisory can mediate.'),
         ],
     },
@@ -4162,8 +4162,8 @@ const ESCALATION = {
     discrimination: {
         contacts: [L('Antidiskriminierungsstelle des Bundes', 'Federal Anti-Discrimination Agency'), L('JAV / Betriebsrat', 'JAV / works council'), L('IHK-Ausbildungsberatung', 'Chamber of commerce training advisory')],
         steps: [
-            L('Vorfall mit Wortlaut, Datum und Zeugen festhalten — wichtig für eine spätere Einschätzung nach dem Allgemeinen Gleichbehandlungsgesetz (AGG).', 'Record the incident with exact wording, date and witnesses — important for a later assessment under the General Equal Treatment Act (AGG).'),
-            L('AGG-Ansprüche müssen meist innerhalb von zwei Monaten schriftlich geltend gemacht werden — die Frist im Blick behalten.', 'AGG claims usually have to be asserted in writing within two months — keep the deadline in mind.'),
+            L('Vorfall mit Wortlaut, Datum und Zeugen festhalten. Das ist wichtig für eine spätere Einschätzung nach dem Allgemeinen Gleichbehandlungsgesetz (AGG).', 'Record the incident with exact wording, date and witnesses. This is important for a later assessment under the General Equal Treatment Act (AGG).'),
+            L('AGG-Ansprüche müssen meist innerhalb von zwei Monaten schriftlich geltend gemacht werden. Behalte die Frist im Blick behalten.', 'AGG claims usually have to be asserted in writing within two months. Keep the deadline in mind.'),
             L('Die Antidiskriminierungsstelle des Bundes berät kostenlos und unabhängig vom Betrieb.', 'The Federal Anti-Discrimination Agency provides free advice independent of the employer.'),
         ],
     },
@@ -4177,7 +4177,7 @@ const ESCALATION = {
     },
     positive: {
         contacts: [],
-        steps: [L('Kein Handlungsbedarf — positive Einträge sind vor allem für das eigene Berichtsheft und Bewerbungsgespräche wertvoll.', 'No action needed — positive entries are mainly valuable for your own training record and job interviews.')],
+        steps: [L('Kein Handlungsbedarf. Positive Einträge sind vor allem für das eigene Berichtsheft und Bewerbungsgespräche wertvoll.', 'No action needed. Positive entries are mainly valuable for your own training record and job interviews.')],
     },
     other: {
         contacts: [L('JAV / Betriebsrat', 'JAV / works council'), L('IHK-Ausbildungsberatung', 'Chamber of commerce training advisory')],
@@ -4849,7 +4849,7 @@ async function exportAsPDF() {
             html += '<div><dt>' + L('einmalig erfasst', 'recorded one-off') + '</dt><dd>' + fmtDuration(lostTime.onceMinutes) + '</dd></div>';
         }
         html += '</dl>';
-        html += '<p class="lost-hint">' + L('Durch ausbildungsfremde Tätigkeiten — hochgerechnet aus Dauer und Häufigkeit der einzelnen Vorfälle.', 'From non-training tasks — extrapolated from the duration and frequency recorded on the individual incidents.') + '</p>';
+        html += '<p class="lost-hint">' + L('Durch ausbildungsfremde Tätigkeiten, hochgerechnet aus Dauer und Häufigkeit der einzelnen Vorfälle.', 'From non-training tasks, extrapolated from the duration and frequency recorded on the individual incidents.') + '</p>';
         html += '</div>';
     }
 
@@ -4902,7 +4902,7 @@ async function exportAsPDF() {
             if (pics.length) {
                 html += '<div class="pics">' + pics.map(a =>
                     '<figure class="pic"><img src="' + attachmentUrls.get(a.id).url + '" alt="' + escapeHtml(a.name) + '">' +
-                    '<figcaption>' + L('Anlage ', 'Exhibit ') + attIndex.get(a.id) + ' — <span translate="no">' + escapeHtml(a.name) + '</span>' + '</figcaption></figure>'
+                    '<figcaption>' + L('Anlage ', 'Exhibit ') + attIndex.get(a.id) + ': <span translate="no">' + escapeHtml(a.name) + '</span>' + '</figcaption></figure>'
                 ).join('') + '</div>';
             }
 
@@ -4911,7 +4911,7 @@ async function exportAsPDF() {
             txts.forEach(a => {
                 const c = attachmentUrls.get(a.id);
                 html += '<figure class="att-txt">';
-                html += '<figcaption>' + L('Anlage ', 'Exhibit ') + attIndex.get(a.id) + ' — <span translate="no">' + escapeHtml(a.name) + '</span>' +
+                html += '<figcaption>' + L('Anlage ', 'Exhibit ') + attIndex.get(a.id) + ': <span translate="no">' + escapeHtml(a.name) + '</span>' +
                         ' <span class="att-meta">(' + escapeHtml(formatBytes(a.size)) + ')</span></figcaption>';
                 html += '<pre translate="no">' + escapeHtml(c.text) + '</pre>';
                 if (c.truncated) {
@@ -5033,13 +5033,13 @@ async function exportAsPDF() {
     holdHideLock();
     const printWin = window.open('', '_blank');
     if (!printWin) {
-        showToast(L('Popup blockiert — bitte Popups für diese Seite erlauben', 'Popup blocked — please allow popups for this page'), 'error');
+        showToast(L('Popup blockiert, bitte Popups für diese Seite erlauben', 'Popup blocked, please allow popups for this page'), 'error');
         return;
     }
     printWin.document.open();
     printWin.document.write(html);
     printWin.document.close();
-    showToast(L('Protokoll im neuen Tab — der Druckdialog öffnet sich selbst', 'Record opened in a new tab — the print dialog opens by itself'), 'info');
+    showToast(L('Protokoll im neuen Tab. Der Druckdialog öffnet sich selbst', 'Record opened in a new tab. The print dialog opens by itself'), 'info');
 }
 
 function openExportModal() {
@@ -5287,8 +5287,8 @@ async function bootVault() {
     }
 
     if (vsIsFallback()) {
-        showToast(L('Dieser Browser erlaubt keinen grossen Speicher — der Tresor läuft im Notbetrieb mit engem Limit',
-                    'This browser does not allow large storage — the vault runs in fallback mode with a tight limit'), 'warning');
+        showToast(L('Dieser Browser erlaubt keinen grossen Speicher. Der Tresor läuft im Notbetrieb mit engem Limit',
+                    'This browser does not allow large storage. The vault runs in fallback mode with a tight limit'), 'warning');
     }
 
     initLockScreen();

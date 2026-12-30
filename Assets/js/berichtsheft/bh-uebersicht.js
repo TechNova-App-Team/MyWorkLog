@@ -381,8 +381,8 @@ function renderNow() {
     const chip = (text, onclick, icon) =>
         `<button type="button" class="hf-chip hf-chip--gross" data-mess="${messName(onclick)}" onclick="${onclick}">${icon ? ico(icon).replace('class="icon"', 'class="icon icon-sm"') : ''}<span>${escapeHtml(text)}</span></button>`;
     const assistent = "AISChat.oeffnen()";
-    // Titel mit EINEM hervorgehobenen Wort (em). Nur feste Texte — nichts vom Nutzer.
-    const t = (vor, wort, nach) => escapeHtml(vor) + '<em>' + escapeHtml(wort) + '</em>' + escapeHtml(nach || '.');
+    // Titel einfarbig und ohne Schlusspunkt (30.12.2026). Nur feste Texte, nichts vom Nutzer.
+    const t = (vor, wort, nach) => escapeHtml(vor + wort + (nach || ''));
 
     // fokus = die Woche, um die es im Satz geht; sie liegt oben auf dem Stapel.
     let fokusMo = mo, fokusR = r;
@@ -464,7 +464,7 @@ function renderNow() {
         const gkw = getWeekNumber(g);
         fokusMo = g;
         fokusR = null;
-        titel = L(t(`KW ${gkw} `, 'fehlt', ' noch.'), t(`Week ${gkw} is still `, 'missing'));
+        titel = L(t(`KW ${gkw} `, 'fehlt', ' noch'), t(`Week ${gkw} is still `, 'missing'));
         text = luecken.length === 1
             ? L(`Diese Woche ist fertig. Nur KW ${gkw} (${hfZeitraumText(g)}${hfJahrZusatz(g)}) ist noch leer.`, `This week is done. Only week ${gkw} (${hfZeitraumText(g)}${hfJahrZusatz(g)}) is still empty.`)
             : L(`Diese Woche ist fertig. Insgesamt fehlen noch ${luecken.length} Wochen, das ist die älteste.`,

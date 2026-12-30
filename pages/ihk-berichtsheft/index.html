@@ -15,8 +15,6 @@
     <meta name="description" content="Das Digitale Berichtsheft der IHK im Serviceportal Bildung endet zum 31.12.2026. So sicherst du deine Ausbildungsnachweise als PDF, was das Azubiheft kostet und ob alte Einträge mitkommen.">
     <meta name="keywords" content="IHK Berichtsheft eingestellt, Digitales Berichtsheft IHK Abschaltung 2026, Serviceportal Bildung Berichtsheft Export, IHK Berichtsheft Alternative, Azubiheft, Meine IHK digital Berichtsheft, IHK Berichtsheft PDF importieren, Ausbildungsnachweis weiterführen, Berichtsheft App kostenlos">
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
-    <script>/* Anlauf-Zustaende gelten nur mit JS — sonst bliebe der Hero unsichtbar. */
-    document.documentElement.className += ' js';</script>
     <link href="/Assets/fonts/bricolage-grotesque-geist-d03d04c0.css?v=6de8a38cd0" rel="stylesheet">
 
     <link rel="canonical" href="https://myworklog.de/ihk-berichtsheft/">
@@ -48,11 +46,11 @@
             --text-main: #f4f2f8;
             --text-muted: #a29eb1;
             --text-dim: #6e6a7d;
+            --text-step: #858195;
             --border: rgba(255,255,255,0.08);
             --border-hover: rgba(255,255,255,0.16);
             --edge: rgba(255,255,255,0.07);
             --shadow: 0 40px 100px -40px rgba(0,0,0,0.85);
-            --glow: 0.26;
             --grain: 0.045;
             --success: #10b981;
             --warning: #f59e0b;
@@ -70,11 +68,11 @@
             --text-main: #0d0b17;
             --text-muted: #4d4960;
             --text-dim: #7a7690;
+            --text-step: #656179;
             --border: rgba(20,16,40,0.09);
             --border-hover: rgba(20,16,40,0.18);
             --edge: rgba(255,255,255,0.9);
             --shadow: 0 30px 80px -40px rgba(40,20,80,0.25);
-            --glow: 0.14;
             --grain: 0.03;
             --warning: #d97706;
             --warning-rgb: 217, 119, 6;
@@ -100,16 +98,9 @@
         }
         ::selection { background: rgba(var(--primary-rgb), 0.3); }
 
-        /* Der Schein oben ist bernsteinfarben: er gehoert zur Frist. */
-        .ambient {
-            position: absolute; top: 0; left: 0; right: 0; height: 1000px; z-index: 0; pointer-events: none;
-            background:
-                radial-gradient(55% 55% at 30% -8%, rgba(var(--warning-rgb), calc(var(--glow) * 0.55)), transparent 70%),
-                radial-gradient(40% 40% at 90% 15%, rgba(var(--primary-rgb), calc(var(--glow) * 0.4)), transparent 70%);
-        }
         .progress {
             position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1000;
-            background: linear-gradient(90deg, var(--warning), var(--primary));
+            background: var(--primary);
             transform: scaleX(0); transform-origin: left;
         }
 
@@ -123,13 +114,12 @@
 
         .back-btn {
             display: inline-flex; align-items: center; gap: 7px;
-            margin: 14px 0 0; padding: 7px 14px 7px 11px;
-            border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card);
+            margin: 14px 0 0; padding: 7px 0; border-radius: 10px;
             color: var(--text-muted); text-decoration: none;
             font-size: 0.82rem; font-weight: 500;
-            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+            transition: color 0.2s var(--ease-out);
         }
-        .back-btn:hover { border-color: var(--border-hover); color: var(--text-main); }
+        .back-btn:hover { color: var(--text-main); }
         .back-btn svg { width: 15px; height: 15px; transition: transform 0.3s var(--ease-spring); }
         .back-btn:hover svg { transform: translateX(-2px); }
 
@@ -138,27 +128,18 @@
         h1 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
             font-size: clamp(2.4rem, 5.4vw, 4.6rem); font-weight: 600;
-            letter-spacing: -0.045em; line-height: 0.98; margin-bottom: 24px; max-width: 19ch;
+            letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; max-width: 19ch;
             text-wrap: balance;
         }
         .hero-sub { font-size: clamp(1.02rem, 1.4vw, 1.14rem); line-height: 1.65; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; }
         .hero-sub + .hero-sub { margin-top: 12px; font-size: 0.98rem; }
 
-        /* Anlauf beim Laden: einmal, dann Ruhe. */
-        .js .hero h1, .js .hero-sub, .js .frist {
-            opacity: 0; transform: translate3d(0, 24px, 0);
-            transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-spring);
-        }
-        .js .hero-sub { transition-delay: 0.1s; }
-        .js .frist { transition-delay: 0.22s; }
-        .js.ready .hero h1, .js.ready .hero-sub, .js.ready .frist { opacity: 1; transform: none; }
-
         h2 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.02;
+            font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02;
             margin: clamp(80px, 11vw, 130px) 0 22px; scroll-margin-top: 24px; text-wrap: balance; max-width: 22ch;
         }
-        h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px; line-height: 1.35; }
+        h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0; margin-bottom: 8px; line-height: 1.35; }
         p { color: var(--text-muted); margin-bottom: 12px; }
         p strong, li strong, dd strong { color: var(--text-main); font-weight: 600; }
         a.inl { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -168,27 +149,24 @@
         li { margin-bottom: 6px; }
 
         /* ── Die Frist: die Signatur der Seite. Oben die Resttage als grosse
-              Zahl (das Skript laesst sie beim Laden von 365 herunterlaufen),
-              darunter der Jahresstreifen. Die Marken liegen in DEMSELBEN
+              Zahl (steht sofort richtig da, kein Hochzaehlen), darunter der Jahresstreifen. Die Marken liegen in DEMSELBEN
               Raster wie die Monate (12 Zellen), damit nichts verrutschen kann. ── */
         .frist {
             position: relative; overflow: hidden;
             margin-top: clamp(32px, 4vw, 48px);
             border: 1px solid rgba(var(--warning-rgb), 0.3);
             border-radius: 28px; padding: clamp(24px, 4vw, 44px);
-            background:
-                radial-gradient(80% 120% at 0% 0%, rgba(var(--warning-rgb), 0.12), transparent 60%),
-                linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
+            background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             box-shadow: inset 0 1px 0 var(--edge), var(--shadow);
         }
         .frist-lead {
             font-size: clamp(1.1rem, 1.9vw, 1.45rem); color: var(--text-main); margin-bottom: clamp(24px, 4vw, 40px);
-            line-height: 1.35; max-width: 42ch; letter-spacing: -0.01em;
+            line-height: 1.35; max-width: 42ch; letter-spacing: 0;
         }
         .frist-lead strong {
             display: block; color: var(--warning);
             font-family: var(--fd); font-variation-settings: 'opsz' 96; font-weight: 600;
-            font-size: clamp(3.6rem, 12vw, 9.5rem); letter-spacing: -0.06em; line-height: 0.9;
+            font-size: clamp(3.6rem, 12vw, 9.5rem); letter-spacing: -0.03em; line-height: 1.05;
             margin: 4px 0 10px; font-variant-numeric: tabular-nums;
         }
         .frist-track { position: relative; height: 52px; margin: 0 0 14px; }
@@ -198,12 +176,9 @@
         }
         .frist-rest {
             position: absolute; top: 0; bottom: 0; right: 0; left: 72%;
-            background: linear-gradient(90deg, var(--warning), rgba(var(--warning-rgb), 0.7));
+            background: var(--warning);
             border-radius: 0 8px 8px 0;
-            transform-origin: right; transition: transform 1.4s var(--ease-spring) 0.5s;
         }
-        .js .frist .frist-rest { transform: scaleX(0); }
-        .js.ready .frist .frist-rest { transform: none; }
         .frist-months {
             position: absolute; left: 0; right: 0; top: 30px;
             display: grid; grid-template-columns: repeat(12, 1fr);
@@ -214,7 +189,7 @@
         .frist-heute {
             position: absolute; top: 4px; left: 72%; width: 24px; height: 24px; margin-left: -12px;
             border-radius: 50%; background: var(--bg-deep);
-            border: 3px solid var(--text-main); box-shadow: 0 0 0 5px rgba(var(--warning-rgb), 0.25), 0 0 24px rgba(var(--warning-rgb), 0.6);
+            border: 3px solid var(--text-main); box-shadow: 0 0 0 5px rgba(var(--warning-rgb), 0.25);
         }
         .frist-ende {
             position: absolute; top: 4px; right: -1px; width: 3px; height: 24px;
@@ -251,7 +226,7 @@
             border-radius: 22px; padding: 28px 28px 24px; margin-bottom: 14px;
         }
         .wer .card { margin: 0; min-width: 0; }
-        .wer .card h3 { font-family: var(--fd); font-size: 1.7rem; letter-spacing: -0.04em; margin-bottom: 16px; }
+        .wer .card h3 { font-family: var(--fd); font-size: 1.7rem; letter-spacing: -0.03em; margin-bottom: 16px; }
         .card p:last-child, .card ol:last-child, .card ul:last-child { margin-bottom: 0; }
         .wer ul { margin-left: 0; list-style: none; }
         .wer ul li { position: relative; padding-left: 18px; margin-bottom: 10px; }
@@ -296,7 +271,7 @@
             position: relative; margin: 0; padding: 8px; border-radius: 26px;
             background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             border: 1px solid var(--border-hover);
-            box-shadow: inset 0 1px 0 var(--edge), var(--shadow), 0 0 90px -30px rgba(var(--primary-rgb), 0.45);
+            box-shadow: inset 0 1px 0 var(--edge), var(--shadow);
         }
         .flow-screen { position: relative; border-radius: 18px; overflow: hidden; background: var(--bg-solid); aspect-ratio: 2880 / 1800; }
         .flow-screen img {
@@ -315,7 +290,7 @@
         .flow-ring {
             position: absolute; left: 50%; top: 50%; width: 38%; height: 16%;
             transform: translate(-50%, -50%) scale(1.2); border-radius: 999px; pointer-events: none;
-            border: 2px solid var(--primary); box-shadow: 0 0 0 6px rgba(var(--primary-rgb), 0.18), 0 0 40px rgba(var(--primary-rgb), 0.5);
+            border: 2px solid var(--primary); box-shadow: 0 0 0 6px rgba(var(--primary-rgb), 0.18);
             opacity: 0; transition: opacity 0.4s var(--ease-out), transform 0.7s var(--ease-spring);
         }
         /* transform-origin haelt den Brennpunkt beim Zoomen an seiner Stelle —
@@ -340,17 +315,16 @@
         }
         .flow .steps h3 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.6rem, 2.6vw, 2.3rem); letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 12px;
-            color: var(--text-dim); transition: color 0.5s var(--ease-out);
+            font-size: clamp(1.6rem, 2.6vw, 2.3rem); letter-spacing: -0.03em; line-height: 1.02; margin-bottom: 12px;
+            color: var(--text-step); transition: color 0.5s var(--ease-out);
         }
-        .flow .steps p { font-size: 1rem; line-height: 1.7; color: var(--text-dim); transition: color 0.5s var(--ease-out); }
+        .flow .steps p { font-size: 1rem; line-height: 1.7; color: var(--text-step); transition: color 0.5s var(--ease-out); }
         .flow .steps > li.on::before { background: var(--primary); border-color: var(--primary); color: #fff; }
         .flow .steps > li.on h3 { color: var(--text-main); }
         .flow .steps > li.on p { color: var(--text-muted); }
 
         /* ── Bilder im Rahmen, die beim Scrollen aus der Schraeglage flach
-              kippen (--hp 0…1 schreibt das Skript; nur auf .tilt-in, der
-              Reveal gehoert dem Elternteil). ── */
+              kippen (--hp 0…1 schreibt das Skript auf .tilt-in). ── */
         .tilt { perspective: 2000px; margin: 36px 0 0; }
         .tilt-in {
             --hp: 0; transform-origin: 50% 0%;
@@ -360,7 +334,7 @@
             position: relative; margin: 0; padding: 8px; border-radius: 26px;
             background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             border: 1px solid var(--border-hover);
-            box-shadow: inset 0 1px 0 var(--edge), var(--shadow), 0 0 100px -30px rgba(var(--primary-rgb), 0.4);
+            box-shadow: inset 0 1px 0 var(--edge), var(--shadow);
         }
         .frame-in { position: relative; border-radius: 18px; overflow: hidden; background: var(--bg-solid); }
         .frame-in img { display: block; width: 100%; height: auto; }
@@ -384,7 +358,7 @@
 
         .zwei { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 28px; }
         .zwei > div { padding: 26px 28px; border-radius: 22px; background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card)); border: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--edge); }
-        .zwei h3 { font-family: var(--fd); font-size: 1.4rem; letter-spacing: -0.035em; margin-bottom: 14px; }
+        .zwei h3 { font-family: var(--fd); font-size: 1.4rem; letter-spacing: -0.03em; margin-bottom: 14px; }
         .zwei ul { margin: 0; list-style: none; }
         .zwei li { position: relative; padding-left: 26px; margin-bottom: 9px; font-size: 0.94rem; }
         .zwei > div:first-child li::before, .zwei > div:last-child li::before {
@@ -405,7 +379,7 @@
         .faq-item { border-bottom: 1px solid var(--border); }
         .faq-item:last-child { border-bottom: none; }
         .faq-item summary {
-            cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 1rem; letter-spacing: -0.01em;
+            cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 1rem; letter-spacing: 0;
             list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center;
             transition: color 0.2s var(--ease-out);
         }
@@ -446,45 +420,30 @@
             background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             box-shadow: inset 0 1px 0 var(--edge);
         }
-        .cta::before {
-            content: ''; position: absolute; left: 50%; bottom: -60%; width: 900px; height: 600px; z-index: -1;
-            transform: translateX(-50%); pointer-events: none;
-            background: radial-gradient(50% 50% at 50% 50%, rgba(var(--primary-rgb), calc(var(--glow) * 1.3)), transparent 70%);
-        }
         .cta-text { max-width: 760px; }
         .cta-text strong {
             display: block; font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(2.3rem, 5.6vw, 4.2rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98;
+            font-size: clamp(2.3rem, 5.6vw, 4.2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05;
             margin-bottom: 16px; text-wrap: balance;
         }
         .cta-text span { font-size: 1.05rem; color: var(--text-muted); }
         .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            padding: 13px 22px; border-radius: 999px; text-decoration: none;
+            padding: 13px 22px; border-radius: 10px; text-decoration: none;
             font-size: 0.93rem; font-weight: 600;
-            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), background 0.2s var(--ease-out), transform 0.16s var(--ease-out), box-shadow 0.3s var(--ease-out);
+            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), background 0.2s var(--ease-out), transform 0.16s var(--ease-out);
             border: 1px solid var(--border);
         }
-        .btn:active { transform: scale(0.97); }
-        .btn-primary { background: var(--text-main); border-color: transparent; color: var(--bg-deep); box-shadow: 0 12px 40px -10px rgba(var(--primary-rgb), 0.55); }
-        .btn-primary:hover { box-shadow: 0 16px 50px -10px rgba(var(--primary-rgb), 0.8); }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--text-main); border-color: transparent; color: var(--bg-deep); }
+        .btn-primary:hover { background: color-mix(in srgb, var(--text-main) 88%, var(--bg-deep)); }
         .btn-ghost { color: var(--text-muted); background: var(--bg-card); }
         .btn-ghost:hover { border-color: rgba(var(--primary-rgb), 0.35); color: var(--text-main); }
         :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
 
         /* Touch hat kein :hover — Ziele muessen auch ohne erkennbar sein. */
         @media (hover: none) { .btn-ghost { color: var(--text-main); } }
-
-        /* ═══ SCROLL-EINBLENDUNG ═══ EIN Schreiber: der Observer setzt .is-in.
-           filter:none im Ziel, damit kein Filter-Stapelkontext stehen bleibt;
-           kein clip-path (kappt, was aus dem Kasten ragt — siehe /about/). */
-        .js [data-reveal] {
-            opacity: 0; transform: translate3d(0, 32px, 0); filter: blur(6px);
-            transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-spring), filter 0.9s var(--ease-out);
-            transition-delay: calc(var(--i, 0) * 0.08s);
-        }
-        .js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 
         @media (max-width: 900px) {
             .flow { grid-template-columns: 1fr; gap: 8px; }
@@ -514,12 +473,10 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             * { transition: none !important; }
-            .js [data-reveal] { transform: none; filter: none; }
             .tilt-in { transform: none; }
-            .js .hero h1, .js .hero-sub, .js .frist { transform: none; }
         }
     </style>
-    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
@@ -527,7 +484,6 @@
     <script src="/components/silvester/silvester-seite.js?v=42f2a499db"></script>
 </head>
 <body>
-    <div class="ambient"></div>
     <div class="progress" id="progress" aria-hidden="true"></div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -574,9 +530,9 @@
                 </div>
             </div>
             <ul class="frist-legend">
-                <li class="l-heute"><i></i><span><b id="fristHeuteText">Heute</b> <span>— das Jahr 2026 ist das letzte Jahr des IHK-Berichtshefts.</span></span></li>
-                <li class="l-ende"><i></i><span><b>31. Dezember 2026</b> <span>— letzter Tag, an dem der Export im Serviceportal möglich ist.</span><a class="fn" href="#q5">5</a></span></li>
-                <li class="l-weg"><i></i><span><b>1. Januar 2027</b> <span>— kein Zugriff mehr auf das bisherige Heft, auch nicht auf alte Einträge.</span><a class="fn" href="#q2">2</a> <span>Ab dem 4. Januar 2027 werden laut IHK Ostwürttemberg alle Daten dauerhaft gelöscht.</span><a class="fn" href="#q3">3</a></span></li>
+                <li class="l-heute"><i></i><span><b id="fristHeuteText">Heute</b><span>: Das Jahr 2026 ist das letzte Jahr des IHK-Berichtshefts.</span></span></li>
+                <li class="l-ende"><i></i><span><b>31. Dezember 2026</b><span>: Letzter Tag, an dem der Export im Serviceportal möglich ist.</span><a class="fn" href="#q5">5</a></span></li>
+                <li class="l-weg"><i></i><span><b>1. Januar 2027</b><span>: Kein Zugriff mehr auf das bisherige Heft, auch nicht auf alte Einträge.</span><a class="fn" href="#q2">2</a> <span>Ab dem 4. Januar 2027 werden laut IHK Ostwürttemberg alle Daten dauerhaft gelöscht.</span><a class="fn" href="#q3">3</a></span></li>
             </ul>
             <dl class="facts">
                 <div>
@@ -594,9 +550,9 @@
             </dl>
         </section>
 
-        <h2 id="jetzt" data-reveal>Was jetzt zu tun ist</h2>
+        <h2 id="jetzt">Was jetzt zu tun ist</h2>
         <div class="wer">
-            <div class="card" data-reveal>
+            <div class="card">
                 <h3>Als Azubi</h3>
                 <ol class="steps">
                     <li>
@@ -606,7 +562,7 @@
                         <p><span>Kachel „Berichtsheftverwaltung" öffnen, dann „Berichtsheft herunterladen" und „Berichtsheftexport aller Einträge" wählen.</span><a class="fn" href="#q5">5</a></p>
                     </li>
                     <li>
-                        <p>Die PDF an zwei Orten ablegen, etwa auf dem Gerät und in einer Cloud oder auf einem Stick. Sie ist dein Nachweis für die Prüfung — auch dann, wenn du das Heft nirgends digital weiterführst.</p>
+                        <p>Die PDF an zwei Orten ablegen, etwa auf dem Gerät und in einer Cloud oder auf einem Stick. Sie ist dein Nachweis für die Prüfung, auch wenn du das Heft nirgends digital weiterführst.</p>
                     </li>
                     <li id="pdfPruefen">
                         <p><strong>PDF gleich öffnen und prüfen.</strong> <span>Öffnet sich die Datei nicht, wähle im Berichtsheft „Berichtsheft exportieren (.pdf)“ → „Berichtsheftexport reparieren“. Lade die Anleitung herunter, korrigiere die betroffenen Wochen und exportiere die PDF erneut. Prüfe die neue Datei und ersetze beide Kopien.</span><a class="fn" href="#q11">11</a></p>
@@ -618,13 +574,13 @@
                         <p><span>Entscheiden, wie es weitergeht: auf Papier, mit der</span> <a class="inl" href="/berichtsheft-vorlage/">Vorlage deiner Kammer</a> <span>oder in einem digitalen Heft. Wie der Export in MyWorkLog landet, steht weiter unten.</span></p>
                     </li>
                 </ol>
-                <p style="margin-top:10px;font-size:0.86rem;color:var(--text-dim);">Wer nach dem Export noch Wochen im Portal einträgt, exportiert danach einfach noch einmal — die PDF enthält immer alles bis zu diesem Moment.</p>
+                <p style="margin-top:10px;font-size:0.86rem;color:var(--text-dim);">Wer nach dem Export noch Wochen im Portal einträgt, exportiert danach einfach noch einmal. Die PDF enthält immer alles bis zu diesem Moment.</p>
             </div>
-            <div class="card" data-reveal style="--i:1">
+            <div class="card">
                 <h3>Als Ausbilder</h3>
                 <ul>
                     <li><span>Azubis jetzt informieren. Die Kammern bitten die Betriebe ausdrücklich darum.</span><a class="fn" href="#q4">4</a></li>
-                    <li>Den Export kann nur der Azubi auslösen. Einen Termin vereinbaren und die PDF gemeinsam ablegen — im Betrieb und beim Azubi.</li>
+                    <li>Den Export kann nur der Azubi auslösen. Einen Termin vereinbaren und die PDF gemeinsam ablegen, im Betrieb und beim Azubi.</li>
                     <li><span>Festlegen, wie ab Januar geführt wird: Papier, halbdigital oder digital. Alle drei sind laut der BIBB-Empfehlung von 2020 zulässig.</span><a class="fn" href="#q2">2</a></li>
                     <li><span>Ob die eigene IHK eine Nachfolgelösung nennt, ist verschieden: Nürnberg und Magdeburg nennen das Azubiheft, Hannover und Ostwürttemberg empfehlen keinen Anbieter. Was gilt, sagt die eigene IHK.</span><a class="fn" href="#q3">3</a></li>
                     <li><span>Die Freigabe braucht keine IHK. In MyWorkLog gibt der Ausbilder mit Konto frei, mit digitaler Signatur, für alle Azubis des Betriebs an einem Ort:</span> <a class="inl" href="/ausbilder/">Berichtshefte prüfen und abzeichnen</a><span>.</span></li>
@@ -635,9 +591,9 @@
         <!-- Bis 05.11.2026 stand oben „ohne einen Nachfolger von der IHK". Stand 20.09. war das richtig, dann nannten
              Kammern das Azubiheft. Wer danach sucht, will genau diese Frage beantwortet haben, auch wenn die
              Antwort nicht MyWorkLog heisst. Die Kammern sind sich nicht einig: nie als bundesweite Regel schreiben. -->
-        <h2 id="nachfolger" data-reveal>Azubiheft, Papier oder ein anderes Werkzeug?</h2>
-        <p class="prose" data-reveal id="nfText"><span>Die Kammern sagen nicht alle dasselbe. Laut IHK Nürnberg löst das Azubiheft das bisherige Heft ab, die deutschen IHKs haben es in einem Auswahlverfahren gewählt.</span><a class="fn" href="#q7">7</a> <span>Die IHK Hannover empfiehlt dagegen keinen einzelnen Anbieter.</span><a class="fn" href="#q2">2</a> <span>Führen musst du den Nachweis in jedem Fall, und abstimmen solltest du es mit deinem Betrieb.</span></p>
-        <div class="card" data-reveal id="nfWege">
+        <h2 id="nachfolger">Azubiheft, Papier oder ein anderes Werkzeug?</h2>
+        <p class="prose" id="nfText"><span>Die Kammern sagen nicht alle dasselbe. Laut IHK Nürnberg löst das Azubiheft das bisherige Heft ab, die deutschen IHKs haben es in einem Auswahlverfahren gewählt.</span><a class="fn" href="#q7">7</a> <span>Die IHK Hannover empfiehlt dagegen keinen einzelnen Anbieter.</span><a class="fn" href="#q2">2</a> <span>Führen musst du den Nachweis in jedem Fall, und abstimmen solltest du es mit deinem Betrieb.</span></p>
+        <div class="card" id="nfWege">
             <h3>Dein Betrieb stellt auf das Azubiheft um</h3>
             <p><span>Dann nimm das Azubiheft, dort gibt dein Ausbilder auch frei. In Nürnberg ist es für Betriebe und Azubis kostenfrei, in Koblenz die Basisversion für Mitgliedsbetriebe, Zusatzmodule kosten dort extra.</span><a class="fn" href="#q7">7</a><a class="fn" href="#q8">8</a> <span>Deine alten Einträge musst du trotzdem selbst exportieren, automatisch wandert nichts mit.</span></p>
             <h3>Dein Betrieb gibt nichts vor</h3>
@@ -649,8 +605,8 @@
         <!-- Wer „azubiheft" sucht, landet hier (Search Console 19.11.2026: azubiheft, azubi heft,
              azubiheft ihk/online, Position 11-19). Nur Fakten aus den Quellen q7/q8/q10, kein Urteil
              ueber das Produkt; Kosten haengen an der Kammer, nie als bundesweite Zahl schreiben. -->
-        <h3 class="prose" id="azubiheft" data-reveal style="margin-top:28px;">Das Azubiheft auf einen Blick</h3>
-        <dl class="facts vier" id="azubiheftFakten" data-reveal>
+        <h3 class="prose" id="azubiheft" style="margin-top:28px;">Das Azubiheft auf einen Blick</h3>
+        <dl class="facts vier" id="azubiheftFakten">
             <div>
                 <dt>Anbieter</dt>
                 <dd><span>ORA Software GmbH aus Mannheim, erreichbar über azubiheft.de und berichtsheft-ihk.de. Kein Angebot der IHK selbst, sondern ein Produkt, das Kammern ihren Betrieben anbieten.</span><a class="fn" href="#q10">10</a></dd>
@@ -669,9 +625,9 @@
             </div>
         </dl>
 
-        <h2 id="import" data-reveal>So kommt der IHK-Export in MyWorkLog</h2>
+        <h2 id="import">So kommt der IHK-Export in MyWorkLog</h2>
         <p class="prose">
-            MyWorkLog liest die PDF aus dem Serviceportal direkt ein — jede Woche, jeder Tag,
+            MyWorkLog liest die PDF aus dem Serviceportal direkt ein: jede Woche, jeder Tag,
             die Stunden und der Stand der Abzeichnung. Das passiert im Browser auf deinem Gerät;
             die Datei wird nirgendwohin geschickt.
         </p>
@@ -682,7 +638,7 @@
              neue Gruppe verschieben und ihre Uebersetzungen verwaisen lassen. -->
         <div class="flow" data-step="1">
             <div class="flow-sticky">
-                <div class="flow-stage" data-reveal>
+                <div class="flow-stage">
                     <div class="flow-screen">
                         <img data-shot="bh" src="/Grafiken/ihk/import-menue.webp?v=1ea86a9934" width="2880" height="1800" loading="lazy" decoding="async" alt="Berichtsheft von MyWorkLog mit geöffnetem Menü Importieren, darin der Eintrag IHK-PDF">
                         <img data-shot="start" src="/Grafiken/ihk/import-start.webp?v=a46375bde9" width="2880" height="1800" loading="lazy" decoding="async" alt="Dialog IHK-Export importieren mit dem Feld zum Ablegen der PDF">
@@ -695,7 +651,7 @@
         <ol class="steps">
             <li><div>
                 <h3>Berichtsheft öffnen</h3>
-                <p><span>Unter</span> <a class="inl" href="/berichtsheft/?import=ihk">myworklog.de/berichtsheft</a> <span>— ohne Konto, ohne Installation. Der Link öffnet den Import direkt.</span></p>
+                <p><span>Unter</span> <a class="inl" href="/berichtsheft/?import=ihk">myworklog.de/berichtsheft</a> <span>(ohne Konto, ohne Installation). Der Link öffnet den Import direkt.</span></p>
             </div></li>
             <li><div>
                 <h3>Import starten</h3>
@@ -707,45 +663,45 @@
             </div></li>
             <li><div>
                 <h3>Prüfen, was gefunden wurde</h3>
-                <p>Oben stehen Name, Beruf und Betrieb vom Deckblatt. Darunter jede erkannte Woche mit Kalenderwoche, Zeitraum, Stunden und Stand — „Geprüft &amp; Unterschrieben" oder „Fertiggestellt". Wochen, die es bei dir schon gibt, sind markiert und abgewählt; du entscheidest, was übernommen wird.</p>
+                <p>Oben stehen Name, Beruf und Betrieb vom Deckblatt. Darunter jede erkannte Woche mit Kalenderwoche, Zeitraum, Stunden und Stand („Geprüft &amp; Unterschrieben" oder „Fertiggestellt"). Wochen, die es bei dir schon gibt, sind markiert und abgewählt; du entscheidest, was übernommen wird.</p>
             </div></li>
             <li><div>
                 <h3>Importieren</h3>
-                <p>„Wochen importieren" — fertig. Die Wochen tragen die Herkunft „IHK-Import". Ein Ausbilder mit MyWorkLog-Konto sieht sie als „Bei der IHK abgezeichnet" und bekommt keine offene Freigabe dafür.</p>
+                <p>„Wochen importieren" wählen, dann ist der Import fertig. Die Wochen tragen die Herkunft „IHK-Import". Ein Ausbilder mit MyWorkLog-Konto sieht sie als „Bei der IHK abgezeichnet" und bekommt keine offene Freigabe dafür.</p>
             </div></li>
         </ol>
         </div>
 
         <div class="zwei">
-            <div data-reveal>
+            <div>
                 <h3>Was übernommen wird</h3>
                 <ul>
                     <li>Je Woche: Zeitraum, Kalenderwoche, Ausbildungsjahr</li>
-                    <li>Tagesbasis — je Tag: Tätigkeiten mit Aufzählung, Stunden, Berufsschultag</li>
-                    <li>Wochenbasis — je Woche: der Freitext (bei Ort „Schule/Betrieb" getrennt nach Schule und Betrieb), Anwesenheit, Ausbildungsstunden</li>
+                    <li>Tagesbasis, je Tag: Tätigkeiten mit Aufzählung, Stunden, Berufsschultag</li>
+                    <li>Wochenbasis, je Woche: der Freitext (bei Ort „Schule/Betrieb" getrennt nach Schule und Betrieb), Anwesenheit, Ausbildungsstunden</li>
                     <li>Abwesenheiten wie Urlaub oder Krankheit als Vermerk</li>
                     <li>Die Zuordnung „Qualifikationen" ins Feld Unterweisungen &amp; Schulungen</li>
                     <li>Der Stand: bei der IHK abgezeichnet oder nur fertiggestellt</li>
                     <li>Name, Beruf, Betrieb und Ausbildungsbeginn in die Angaben für den PDF-Export, wenn dort noch nichts steht</li>
                 </ul>
             </div>
-            <div data-reveal style="--i:1">
+            <div>
                 <h3>Was nicht geht</h3>
                 <ul>
-                    <li>Unterschriftsbilder und Anhänge. Der amtliche Beleg der Abzeichnung bleibt die PDF selbst — deshalb aufbewahren.</li>
+                    <li>Unterschriftsbilder und Anhänge. Der amtliche Beleg der Abzeichnung bleibt die PDF selbst, deshalb aufbewahren.</li>
                 </ul>
             </div>
         </div>
 
-        <h2 id="danach" data-reveal>Danach: das Heft weiterführen</h2>
+        <h2 id="danach">Danach: das Heft weiterführen</h2>
         <p class="prose">
             Ab hier ist es ein normales Berichtsheft. Täglich oder wöchentlich schreiben, die
             Berufsschultage markieren, am Ende der Woche fertigstellen. Zur Prüfung erzeugt
-            MyWorkLog das PDF auf dem Vordruck deiner Kammer — DIHK-Muster, Köln und
+            MyWorkLog das PDF auf dem Vordruck deiner Kammer: DIHK-Muster, Köln und
             Frankfurt, München; andere Kammern bekommen das DIHK-Muster, und das steht so dabei.
         </p>
         <!-- Kippt beim Scrollen flach: --hp setzt das Skript auf .tilt-in. -->
-        <div class="tilt" data-reveal>
+        <div class="tilt">
             <div class="tilt-in">
                 <figure class="frame">
                     <div class="frame-in">
@@ -753,57 +709,57 @@
                     </div>
                 </figure>
             </div>
-            <p class="cap"><b>PDF-Export.</b> <span>Links Kammer und Vordruck, rechts die Woche so, wie sie auf dem Blatt steht — Tätigkeiten, Unterweisungen, Berufsschule, Stunden, Unterschriftsfelder.</span></p>
+            <p class="cap"><b>PDF-Export.</b> <span>Links Kammer und Vordruck, rechts die Woche so, wie sie auf dem Blatt steht: Tätigkeiten, Unterweisungen, Berufsschule, Stunden, Unterschriftsfelder.</span></p>
         </div>
         <p class="prose">
             <span>Die Freigabe läuft ohne Kammer: Der Ausbilder legt ein Konto an, verbindet sich
             mit dem Betrieb und zeichnet Wochen mit digitaler Signatur ab; der Azubi sieht die
-            Entscheidung im Heft. Ohne Konto geht es auch — eine einzelne Woche als Link zum
+            Entscheidung im Heft. Ohne Konto geht es auch, für eine einzelne Woche als Link zum
             Gegenzeichnen. Beides beschreibt die Seite</span> <a class="inl" href="/ausbilder/">für Ausbilder</a><span>.</span>
         </p>
         <p class="prose">
             <span>Wer auch seine Arbeitszeit erfassen will, hat sie im selben Werkzeug: Soll,
             Gleitzeit, Überstunden, Urlaub. Stunden aus einer Excel- oder CSV-Tabelle lassen
-            sich ebenfalls übernehmen —</span> <a class="inl" href="/wechseln/">wie, steht hier</a><span>.</span>
+            sich ebenfalls übernehmen:</span> <a class="inl" href="/wechseln/">wie, steht hier</a><span>.</span>
         </p>
 
-        <h2 id="sichern" data-reveal>Sichern, bevor etwas schiefgeht</h2>
+        <h2 id="sichern">Sichern, bevor etwas schiefgeht</h2>
         <div class="sichern">
-        <div data-reveal>
+        <div>
         <p class="prose">
             MyWorkLog speichert auf deinem Gerät, im Browser. Das ist der Grund, warum es ohne
-            Konto und offline funktioniert — und der Grund für diese Liste:
+            Konto und offline funktioniert, und der Grund für diese Liste:
         </p>
         <ul class="check prose">
             <li><svg><use href="#i-check"/></svg><span><b>Die IHK-PDF selbst</b> <span>an zwei Orten. Sie ist der Beleg, den du bei der Prüfung vorzeigst, unabhängig von jeder App.</span></span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Vollständiges Backup</b> <span>nach dem Import: in der App unter Mehr → Backup. Eine JSON-Datei mit allem, auch dem Berichtsheft. Vor jedem Browserwechsel, jeder Neuinstallation, jedem „Websitedaten löschen".</span></span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Verschlüsseltes Backup</b> <span>im selben Menü: dieselbe Datei, mit Passwort verschlüsselt (AES-256) — für Cloud-Ordner und geteilte Rechner.</span></span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Verschlüsseltes Backup</b> <span>im selben Menü: dieselbe Datei, mit Passwort verschlüsselt (AES-256), gedacht für Cloud-Ordner und geteilte Rechner.</span></span></li>
             <li><svg><use href="#i-check"/></svg><span><b>Cloud-Abgleich</b> <span>optional, mit Konto: die Daten liegen zusätzlich auf einem Server in der EU und stehen auf jedem Gerät bereit.</span></span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Recovery Center</b> <span>in den Einstellungen: holt frühere Stände zurück, die die App selbst im Browser angelegt hat — wenn etwas fehlt, zuerst dort nachsehen.</span></span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Recovery Center</b> <span>in den Einstellungen: holt frühere Stände zurück, die die App selbst im Browser angelegt hat. Wenn etwas fehlt, zuerst dort nachsehen.</span></span></li>
         </ul>
         </div>
-        <figure class="frame" data-reveal style="--i:1">
+        <figure class="frame">
             <div class="frame-in">
-                <img src="/Grafiken/about/recovery.webp?v=bdce719997" width="2880" height="1800" loading="lazy" decoding="async" alt="Recovery Center von MyWorkLog: gespeicherte Stände mit Wiederherstellen und JSON-Export, darunter das Feld für eine Backup-Datei">
+                <img src="/Grafiken/about/recovery.webp?v=200dfad65e" width="2880" height="1800" loading="lazy" decoding="async" alt="Recovery Center von MyWorkLog: gespeicherte Stände mit Wiederherstellen und JSON-Export, darunter das Feld für eine Backup-Datei">
             </div>
         </figure>
         </div>
-        <div class="note warn prose" data-reveal>
+        <div class="note warn prose">
             <p>
                 <strong>Was ohne Backup nicht zurückkommt:</strong>
-                <span>Werden die Browserdaten für myworklog.de gelöscht — Verlauf leeren mit „Websitedaten", Browser neu installieren, Gerät zurücksetzen — sind die lokalen Daten weg. Ohne Cloud-Sync liegt auch keine Kopie auf einem Server, die jemand für dich hätte. Die PDF, ein Backup oder Cloud-Sync sind der Schutz davor.</span>
+                <span>Werden die Browserdaten für myworklog.de gelöscht (Verlauf leeren mit „Websitedaten", Browser neu installieren, Gerät zurücksetzen), sind die lokalen Daten weg. Ohne Cloud-Sync liegt auch keine Kopie auf einem Server, die jemand für dich hätte. Die PDF, ein Backup oder Cloud-Sync sind der Schutz davor.</span>
             </p>
         </div>
 
-        <h2 id="faq" data-reveal>Häufige Fragen</h2>
-        <div class="card faq" data-reveal>
+        <h2 id="faq">Häufige Fragen</h2>
+        <div class="card faq">
             <details class="faq-item">
                 <summary>Ist MyWorkLog der Nachfolger des IHK-Berichtshefts?</summary>
                 <p>
                     Nein. MyWorkLog hat keinen Auftrag und keine Vereinbarung mit einer IHK. Als
                     Nachfolger nennen Kammern wie Nürnberg das Azubiheft, andere wie Hannover
                     empfehlen keinen Anbieter. Ob ein Heft
-                    elektronisch geführt werden darf, steht im Ausbildungsvertrag — das gilt für
+                    elektronisch geführt werden darf, steht im Ausbildungsvertrag. Das gilt für
                     jedes Werkzeug.
                 </p>
             </details>
@@ -826,7 +782,7 @@
                 <p>
                     Der Import übernimmt den Stand aus der PDF und markiert die Woche als bei der
                     IHK abgezeichnet; ein Ausbilder mit MyWorkLog-Konto sieht genau das. Der
-                    amtliche Beleg der Abzeichnung bleibt aber die PDF aus dem Portal — bewahre
+                    amtliche Beleg der Abzeichnung bleibt aber die PDF aus dem Portal. Bewahre
                     sie auf und leg sie zur Prüfung vor, falls jemand danach fragt.
                 </p>
             </details>
@@ -834,7 +790,7 @@
                 <summary>Ich habe im Portal wochenweise geführt, nicht tageweise.</summary>
                 <p>
                     Beide Formen werden gelesen. Tageweise geführte Wochen kommen mit Tagesfeldern an,
-                    wochenweise geführte als ein Wochentext — bei Ort „Schule/Betrieb" getrennt in
+                    wochenweise geführte als ein Wochentext, bei Ort „Schule/Betrieb" getrennt in
                     Schule und Betrieb, mit Anwesenheit und Stunden. Der Wochen-Import wurde nach dem
                     Handbuch des Portals gebaut; landet bei dir etwas an der falschen Stelle, schick
                     die Seite als Text an info@myworklog.de, dann wird es nachgezogen.
@@ -877,32 +833,32 @@
             </details>
         </div>
 
-        <h2 id="quellen" data-reveal>Quellen</h2>
-        <div class="sources prose" data-reveal>
+        <h2 id="quellen">Quellen</h2>
+        <div class="sources prose">
             <!-- 25.12.2026 neu gelesen: 31.12. gilt unveraendert (Hannover, Nordschwarzwald, Stuttgart, Ostwuerttemberg, Magdeburg,
                  Koblenz), keine Kammer nennt eine Verlaengerung. Den Loeschtermin 04.01. nennt nur Ostwuerttemberg, deshalb mit Namen;
                  der Anbieter nennt fuer Betriebe kein 1-€-Paket mehr, sondern Standard 1,95 € netto je Azubi/Monat. -->
             <p>Alle Angaben zur Abschaltung stammen von den Kammern selbst, gelesen am 20. September, 5. und 19. November, 6. und 25. Dezember 2026.</p>
             <ol>
-                <li id="q1"><a href="https://www.ihk.de/nordschwarzwald/aus-und-weiterbildung/ausbildung/ausbildung-digital/serviceportal-bildung-berichtsheft/service-digitales-berichtsheft-wird-eingestellt-6821804" rel="noopener" target="_blank">IHK Nordschwarzwald</a> <span>— „zum 31. Dezember 2026 bundesweit eingestellt"; Nachweispflicht für die Zulassung bleibt</span></li>
-                <li id="q2"><a href="https://www.ihk.de/hannover/hauptnavigation/ausbildung-und-weiterbildung/ausbildung/aktuell/digitales-berichtsheft-gibt-es-nur-noch-bis-ende-2026-6743960" rel="noopener" target="_blank">IHK Hannover</a> <span>— Meldung vom 13. März 2026; Zugriff ab 1. Januar 2027 nicht mehr möglich; Papier und halbdigital bleiben zulässig (BIBB-Empfehlung 2020)</span></li>
-                <li id="q3"><a href="https://www.ihk.de/ostwuerttemberg/produktmarken/aus-und-weiterbildung/ausbildung/ausbildungsberatung/berichtsheft-6777626" rel="noopener" target="_blank">IHK Ostwürttemberg</a> <span>— keine Empfehlung zu Anbietern „aus rechtlichen Gründen"; ab 4. Januar 2027 werden alle Daten dauerhaft gelöscht</span></li>
-                <li id="q4"><a href="https://www.ihk.de/magdeburg/bildung/ausbildung-2-/digitales-berichtsheft-5096760" rel="noopener" target="_blank">IHK Magdeburg</a> <span>— Export „ausschließlich durch die Auszubildenden selbst"; Betriebe sollen frühzeitig informieren; Azubiheft als Angebot dieser Kammer</span></li>
-                <li id="q5"><a href="https://www.ihk.de/stuttgart/fuer-unternehmen/fachkraefte-und-ausbildung/ausbildung/digitales-berichtsheft-anleitung-export-6960548" rel="noopener" target="_blank">IHK Region Stuttgart</a> <span>— Anleitung zum Export: Berichtsheftverwaltung → Berichtsheft herunterladen → Berichtsheftexport aller Einträge; „vor dem 31.12.2026"</span></li>
-                <li id="q6"><a href="https://www.ihk.de/blueprint/servlet/resource/blob/7099488/b3c7561114cffa1543245eaee508333c/anleitung-export-berichtsheft-data.pdf" rel="noopener" target="_blank">Anleitung zum Export (PDF)</a> <span>— dieselben Schritte als Dokument</span></li>
-                <li id="q7"><a href="https://www.ihk-nuernberg.de/wim-wirtschaft-in-mittelfranken/ihk-magazin-wim-08-09-2026/details/das-azubiheft-ist-gestartet" rel="noopener" target="_blank">IHK Nürnberg</a> <span>— Azubiheft löst das Digitale Berichtsheft ab, Auswahlverfahren der IHKs, für Betriebe und Azubis kostenfrei</span></li>
-                <li id="q8"><a href="https://www.ihk.de/koblenz/bildung/aktuelles/serviceportal-bildung-berichtsheft-5029386" rel="noopener" target="_blank">IHK Koblenz</a> <span>— Basisversion für Mitgliedsbetriebe kostenfrei, Anmeldung über berichtsheft-ihk.de</span></li>
-                <li id="q10"><a href="https://berichtsheft-ihk.de/" rel="noopener" target="_blank">Azubiheft (berichtsheft-ihk.de)</a> <span>— Anbieter ORA Software GmbH; Kosten je nach Lizenz der IHK; alte Einträge „nicht automatisch" übernommen, PDF als Anhang; nicht alle IHKs nutzen dieselbe Lösung</span></li>
-                <li id="q9"><a href="https://www.ihk.de/karlsruhe/fachthemen/uebersicht-ausbildung/ihk-online-portal/ihk-online-portal-fuer-ausbilder-4491812" rel="noopener" target="_blank">IHK Karlsruhe</a> <span>— eigener Termin: Abschaltung zum 30.06.2026</span></li>
-                <li id="q11"><a href="https://hilfe-ihkdigital.atlassian.net/wiki/spaces/SPB/pages/140836865/4.10%2BBerichtsheftexport%2Breparieren" rel="noopener" target="_blank">IHK-Nutzerhandbuch, Abschnitt 4.10 – Berichtsheftexport reparieren</a></li>
-                <li id="q12"><a href="https://hilfe-ihkdigital.atlassian.net/wiki/spaces/SPB/pages/140640263/4.9%2BBerichtsheft%2Bexportieren" rel="noopener" target="_blank">IHK-Nutzerhandbuch, Abschnitt 4.9 – Anhänge als ZIP-Datei sichern</a></li>
+                <li id="q1"><a href="https://www.ihk.de/nordschwarzwald/aus-und-weiterbildung/ausbildung/ausbildung-digital/serviceportal-bildung-berichtsheft/service-digitales-berichtsheft-wird-eingestellt-6821804" rel="noopener" target="_blank">IHK Nordschwarzwald</a><span>: „zum 31. Dezember 2026 bundesweit eingestellt"; Nachweispflicht für die Zulassung bleibt</span></li>
+                <li id="q2"><a href="https://www.ihk.de/hannover/hauptnavigation/ausbildung-und-weiterbildung/ausbildung/aktuell/digitales-berichtsheft-gibt-es-nur-noch-bis-ende-2026-6743960" rel="noopener" target="_blank">IHK Hannover</a><span>: Meldung vom 13. März 2026; Zugriff ab 1. Januar 2027 nicht mehr möglich; Papier und halbdigital bleiben zulässig (BIBB-Empfehlung 2020)</span></li>
+                <li id="q3"><a href="https://www.ihk.de/ostwuerttemberg/produktmarken/aus-und-weiterbildung/ausbildung/ausbildungsberatung/berichtsheft-6777626" rel="noopener" target="_blank">IHK Ostwürttemberg</a><span>: keine Empfehlung zu Anbietern „aus rechtlichen Gründen"; ab 4. Januar 2027 werden alle Daten dauerhaft gelöscht</span></li>
+                <li id="q4"><a href="https://www.ihk.de/magdeburg/bildung/ausbildung-2-/digitales-berichtsheft-5096760" rel="noopener" target="_blank">IHK Magdeburg</a><span>: Export „ausschließlich durch die Auszubildenden selbst"; Betriebe sollen frühzeitig informieren; Azubiheft als Angebot dieser Kammer</span></li>
+                <li id="q5"><a href="https://www.ihk.de/stuttgart/fuer-unternehmen/fachkraefte-und-ausbildung/ausbildung/digitales-berichtsheft-anleitung-export-6960548" rel="noopener" target="_blank">IHK Region Stuttgart</a><span>: Anleitung zum Export: Berichtsheftverwaltung → Berichtsheft herunterladen → Berichtsheftexport aller Einträge; „vor dem 31.12.2026"</span></li>
+                <li id="q6"><a href="https://www.ihk.de/blueprint/servlet/resource/blob/7099488/b3c7561114cffa1543245eaee508333c/anleitung-export-berichtsheft-data.pdf" rel="noopener" target="_blank">Anleitung zum Export (PDF)</a><span>: dieselben Schritte als Dokument</span></li>
+                <li id="q7"><a href="https://www.ihk-nuernberg.de/wim-wirtschaft-in-mittelfranken/ihk-magazin-wim-08-09-2026/details/das-azubiheft-ist-gestartet" rel="noopener" target="_blank">IHK Nürnberg</a><span>: Azubiheft löst das Digitale Berichtsheft ab, Auswahlverfahren der IHKs, für Betriebe und Azubis kostenfrei</span></li>
+                <li id="q8"><a href="https://www.ihk.de/koblenz/bildung/aktuelles/serviceportal-bildung-berichtsheft-5029386" rel="noopener" target="_blank">IHK Koblenz</a><span>: Basisversion für Mitgliedsbetriebe kostenfrei, Anmeldung über berichtsheft-ihk.de</span></li>
+                <li id="q10"><a href="https://berichtsheft-ihk.de/" rel="noopener" target="_blank">Azubiheft (berichtsheft-ihk.de)</a><span>: Anbieter ORA Software GmbH; Kosten je nach Lizenz der IHK; alte Einträge „nicht automatisch" übernommen, PDF als Anhang; nicht alle IHKs nutzen dieselbe Lösung</span></li>
+                <li id="q9"><a href="https://www.ihk.de/karlsruhe/fachthemen/uebersicht-ausbildung/ihk-online-portal/ihk-online-portal-fuer-ausbilder-4491812" rel="noopener" target="_blank">IHK Karlsruhe</a><span>: eigener Termin: Abschaltung zum 30.06.2026</span></li>
+                <li id="q11"><a href="https://hilfe-ihkdigital.atlassian.net/wiki/spaces/SPB/pages/140836865/4.10%2BBerichtsheftexport%2Breparieren" rel="noopener" target="_blank">IHK-Nutzerhandbuch, Abschnitt 4.10: Berichtsheftexport reparieren</a></li>
+                <li id="q12"><a href="https://hilfe-ihkdigital.atlassian.net/wiki/spaces/SPB/pages/140640263/4.9%2BBerichtsheft%2Bexportieren" rel="noopener" target="_blank">IHK-Nutzerhandbuch, Abschnitt 4.9: Anhänge als ZIP-Datei sichern</a></li>
             </ol>
             <p>
                 <span>Die Angaben zu MyWorkLog stammen aus der App selbst und aus</span> <a href="/DSGVO/">Datenschutzerklärung</a> <span>und</span> <a href="/Impressum/">Impressum</a><span>. „IHK" und „Serviceportal Bildung" sind Bezeichnungen der Industrie- und Handelskammern; MyWorkLog steht in keiner Verbindung zu ihnen.</span>
             </p>
         </div>
 
-        <div class="cta" data-reveal>
+        <div class="cta">
             <div class="cta-text">
                 <strong>Export einlesen und weiterführen</strong>
                 <span>Kostenlos, ohne Konto, ohne Installation.</span>
@@ -924,7 +880,7 @@
         {"@type":"Question","name":"Ist MyWorkLog der Nachfolger des IHK-Berichtshefts?","acceptedAnswer":{"@type":"Answer","text":"Nein. MyWorkLog hat keinen Auftrag und keine Vereinbarung mit einer IHK. Als Nachfolger nennen Kammern wie Nürnberg das Azubiheft, andere wie Hannover empfehlen keinen Anbieter. Ob ein Heft elektronisch geführt werden darf, steht im Ausbildungsvertrag."}},
         {"@type":"Question","name":"Meine IHK hat das Heft schon früher abgeschaltet. Was nun?","acceptedAnswer":{"@type":"Answer","text":"Einzelne Kammern hatten eigene Termine, die IHK Karlsruhe etwa den 30. Juni 2026. Frag direkt bei der Ausbildungsberatung deiner IHK nach, ob deine Einträge noch zu retten sind. Das kann von außen niemand sagen."}},
         {"@type":"Question","name":"Was passiert, wenn ich bis zum 31. Dezember nicht exportiert habe?","acceptedAnswer":{"@type":"Answer","text":"Laut den Kammern ist ab dem 1. Januar 2027 kein Zugriff mehr möglich, und ein Export danach ausgeschlossen. Die IHK Ostwürttemberg schreibt, dass ab dem 4. Januar 2027 alle Daten dauerhaft gelöscht werden. Ob eine IHK im Einzelfall noch helfen kann, ist offen, frag deshalb sofort nach. Sicher ist nur der Weg vorher: exportieren, ablegen, weiterführen."}},
-        {"@type":"Question","name":"Mein Ausbilder hat im Portal abgezeichnet. Zählt das nach dem Import noch?","acceptedAnswer":{"@type":"Answer","text":"Der Import übernimmt den Stand aus der PDF und markiert die Woche als bei der IHK abgezeichnet. Der amtliche Beleg der Abzeichnung bleibt die PDF aus dem Portal — aufbewahren und zur Prüfung vorlegen können."}},
+        {"@type":"Question","name":"Mein Ausbilder hat im Portal abgezeichnet. Zählt das nach dem Import noch?","acceptedAnswer":{"@type":"Answer","text":"Der Import übernimmt den Stand aus der PDF und markiert die Woche als bei der IHK abgezeichnet. Der amtliche Beleg der Abzeichnung bleibt die PDF aus dem Portal. Bewahre sie auf, damit du sie zur Prüfung vorlegen kannst."}},
         {"@type":"Question","name":"Ich habe im Portal wochenweise geführt, nicht tageweise.","acceptedAnswer":{"@type":"Answer","text":"Beide Formen werden gelesen. Tageweise geführte Wochen kommen mit Tagesfeldern an, wochenweise geführte als ein Wochentext mit Anwesenheit und Stunden, bei Ort Schule/Betrieb getrennt in Schule und Betrieb."}},
         {"@type":"Question","name":"Brauche ich ein Konto?","acceptedAnswer":{"@type":"Answer","text":"Nein. Berichtsheft und Import laufen ohne Konto, auf dem eigenen Gerät, auch offline. Ein Konto braucht es nur für den Abgleich zwischen Geräten und die Verbindung zum Betrieb."}},
         {"@type":"Question","name":"Was kostet das?","acceptedAnswer":{"@type":"Answer","text":"Das Berichtsheft, der Import und die Ausbilder-Freigabe kosten nichts, auch nicht für Betriebe, und es gibt keine Werbung. Zusatzfunktionen wie mehrere Wochen auf einmal gibt es im Ausbildungs-Pass ab 9,99 € einmalig, ohne Abo."}},
@@ -1002,48 +958,10 @@
     </script>
 
     <script>
-    /* Bewegung: Anlauf beim Laden, Countdown, Einblenden, Kamerafahrt,
-       Neigung, Fortschritt. Eine rAF-Runde je Scroll/Resize; erst alles
+    /* Bewegung: Kamerafahrt, Neigung, Fortschritt. Eine rAF-Runde je Scroll/Resize; erst alles
        messen, dann schreiben. */
     (function () {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        requestAnimationFrame(function () { document.documentElement.classList.add('ready'); });
-
-        /* Countdown: die Zahl im Lead (vom Frist-Skript darueber gesetzt)
-           laeuft von 365 auf den echten Wert. Nur die fuehrende Zahl wird
-           ersetzt, der Rest des Textes („Tage"/„days") bleibt, wie er ist. */
-        var strong = document.querySelector('#fristLead strong');
-        var m = strong && !document.getElementById('frist').classList.contains('is-vorbei') && strong.textContent.match(/^(\d+)(.*)$/);
-        if (m && !reduce) {
-            var ziel = parseInt(m[1], 10), rest = m[2], von = 365, t0 = null, dauer = 1600;
-            strong.textContent = von + rest;
-            setTimeout(function () {
-                requestAnimationFrame(function tick(now) {
-                    if (t0 === null) t0 = now;
-                    var p = Math.min(1, (now - t0) / dauer), e = 1 - Math.pow(1 - p, 4);
-                    strong.textContent = Math.round(von + (ziel - von) * e) + rest;
-                    if (p < 1) requestAnimationFrame(tick);
-                });
-            }, 450);
-        }
-
-        var els = document.querySelectorAll('[data-reveal]');
-        if ('IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (!e.isIntersecting) return;
-                    e.target.classList.add('is-in');
-                    io.unobserve(e.target);
-                });
-            }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-            els.forEach(function (el) { io.observe(el); });
-        }
-        /* Fallback: haengt alles am Observer und der feuert nicht
-           (Hintergrund-Tab, Automations-Browser), bliebe die Seite leer. */
-        setTimeout(function () { els.forEach(function (el) {
-            if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in');
-        }); }, 2500);
-
         var bar = document.getElementById('progress');
         var flow = document.querySelector('.flow');
         var steps = flow ? Array.prototype.slice.call(flow.querySelectorAll('.steps > li')) : [];

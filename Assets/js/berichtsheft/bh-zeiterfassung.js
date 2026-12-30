@@ -35,10 +35,10 @@ function _trackingToDailyText(kw, year) {
 
         const noActivity = L('keine Tätigkeiten', 'no activities');
         if (day.status && STATUS_TEXT[day.status]) {
-            texts[d.key] = `— ${STATUS_TEXT[day.status]} — ${noActivity}`;
+            texts[d.key] = `${STATUS_TEXT[day.status]}: ${noActivity}`;
             return;
         }
-        if (day.isFrei) { texts[d.key] = `— ${L('GLEITTAG', 'FLEX DAY')} — ${noActivity}`; return; }
+        if (day.isFrei) { texts[d.key] = `${L('GLEITTAG', 'FLEX DAY')}: ${noActivity}`; return; }
 
         const lines = day.items.map(it =>
             it.kind === 'notiz' ? '• ' + it.text : `• ${it.label}: ${it.text}`
@@ -80,8 +80,8 @@ function fillDailyFromTracking() {
     showToast(found > 0
         ? L(`KW ${kw}: ${found} Angaben aus ${days} Tagen übernommen`,
             `Week ${kw}: ${found} details from ${days} days taken over`)
-        : L(`KW ${kw}: ${total} Std. übernommen — keine Projekte oder Notizen hinterlegt`,
-            `Week ${kw}: ${total} hrs taken over — no projects or notes recorded`),
+        : L(`KW ${kw}: ${total} Std. übernommen, keine Projekte oder Notizen hinterlegt`,
+            `Week ${kw}: ${total} hrs taken over, no projects or notes recorded`),
         found > 0 ? 'success' : 'info');
 }
 

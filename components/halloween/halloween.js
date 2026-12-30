@@ -256,11 +256,8 @@
         const name = (typeof mwlAnzeigeName === 'function') ? mwlAnzeigeName() : '';
         if (name) gEl.textContent = wort + ',';
         else {
-            gEl.textContent = T('Willkommen zurück,', 'Welcome back,');
-            nEl.innerHTML = '';
-            nEl.appendChild(document.createTextNode(wort));
-            const p = document.createElement('span'); p.className = 'dn-dotmark'; p.textContent = '.';
-            nEl.appendChild(p);
+            gEl.textContent = '';
+            nEl.textContent = wort;
         }
         const q = document.getElementById('dnQuote');
         const z = ZITATE[new Date().getHours() % ZITATE.length];

@@ -353,7 +353,7 @@ const OfflineDataManager = {
             localStorage.setItem(this.SYNC_KEY, new Date().toISOString());
             localStorage.removeItem(this.QUEUE_KEY);
             
-            showCustomMessage('✅ Synchronisiert', `${queue.length} Offline-Aktion(en) erfolgreich verarbeitet!`, 'success');
+            showCustomMessage('✅ Synchronisiert', `${queue.length} Offline-Aktion(en) verarbeitet.`, 'success');
         } catch (e) {
             console.warn('[PWA] Fehler beim Verarbeiten von Offline-Aktionen:', e);
         }
@@ -499,7 +499,7 @@ const networkMonitor = (() => {
         ui();
         if (typeof showCustomMessage === 'function') {
             if (on && wasOff) showCustomMessage('Verbindung hergestellt', 'Du bist wieder online.', 'success');
-            else if (!on) showCustomMessage('Verbindung verloren', 'Offline-Modus aktiv — Daten werden lokal gespeichert.', 'warning');
+            else if (!on) showCustomMessage('Verbindung verloren', 'Offline-Modus aktiv. Daten werden lokal gespeichert.', 'warning');
         }
     }
 
@@ -676,7 +676,7 @@ const updateManager = (() => {
         const spinIcon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary);display:block;animation:mwl-upd-spin 0.9s linear infinite;transform-origin:center;"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>';
 
         if (typeof showToast === 'function') {
-            showToast('App wird aktualisiert', 'Neue Version wird geladen – die Seite lädt gleich neu.', 'info', spinIcon, 4000);
+            showToast('App wird aktualisiert', 'Neue Version wird geladen. Die Seite lädt gleich neu.', 'info', spinIcon, 4000);
         }
 
         let reloaded = false;

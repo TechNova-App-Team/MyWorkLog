@@ -313,8 +313,8 @@
             out.push({
                 id: 'ihkCrit1', state: ok ? 'ok' : 'warn', icon: ok ? 'checkCircle' : 'alert',
                 text: ok
-                    ? ihkL('Vertrag endet am ' + ihkFmtDate(f.end) + ' — innerhalb der Zwei-Monats-Frist',
-                           'Contract ends on ' + ihkFmtDate(f.end) + ' — within the two-month window')
+                    ? ihkL('Vertrag endet am ' + ihkFmtDate(f.end) + ', innerhalb der Zwei-Monats-Frist',
+                           'Contract ends on ' + ihkFmtDate(f.end) + ', within the two-month window')
                     : ihkL('Vertrag endet mehr als zwei Monate nach dem Prüfungstermin',
                            'Contract ends more than two months after the exam date')
             });
@@ -330,16 +330,16 @@
         } else if (zpDone) {
             out.push({ id: 'ihkCrit2a', state: 'ok', icon: 'checkCircle', confirm: !hasNoteZ,
                        text: hasNoteZ
-                           ? ihkL('Note liegt vor — Teilnahme belegt', 'Grade on file — participation on record')
+                           ? ihkL('Note liegt vor, Teilnahme belegt', 'Grade on file, participation on record')
                            : ihkL('Von dir bestätigt', 'Confirmed by you') });
         } else if (f.examZ < f.today) {
             out.push({ id: 'ihkCrit2a', state: 'open', icon: 'clock', confirm: true,
-                       text: ihkL('Termin war am ' + ihkFmtDate(f.examZ) + ' — bitte bestätigen',
-                                  'Date was ' + ihkFmtDate(f.examZ) + ' — please confirm') });
+                       text: ihkL('Termin war am ' + ihkFmtDate(f.examZ) + ', bitte bestätigen',
+                                  'Date was ' + ihkFmtDate(f.examZ) + ', please confirm') });
         } else {
             out.push({ id: 'ihkCrit2a', state: 'open', icon: 'clock', confirm: false,
-                       text: ihkL('Termin am ' + ihkFmtDate(f.examZ) + ' — ' + ihkRel(ihkDayDiff(f.today, f.examZ)),
-                                  'Scheduled for ' + ihkFmtDate(f.examZ) + ' — ' + ihkRel(ihkDayDiff(f.today, f.examZ))) });
+                       text: ihkL('Termin am ' + ihkFmtDate(f.examZ) + ' (' + ihkRel(ihkDayDiff(f.today, f.examZ)) + ')',
+                                  'Scheduled for ' + ihkFmtDate(f.examZ) + ' (' + ihkRel(ihkDayDiff(f.today, f.examZ)) + ')') });
         }
 
         // Nr. 2, zweite Bedingung — Ausbildungsnachweis
@@ -363,8 +363,8 @@
             ? { id: 'ihkCrit3', state: 'ok',   icon: 'checkCircle',
                 text: ihkL('Von dir bestätigt', 'Confirmed by you') }
             : { id: 'ihkCrit3', state: 'open', icon: 'helpCircle',
-                text: ihkL('Nicht messbar — frag deinen Betrieb',
-                           'Not measurable — ask your employer') });
+                text: ihkL('Nicht messbar, frag deinen Betrieb',
+                           'Not measurable, ask your employer') });
 
         return out;
     }
@@ -449,8 +449,8 @@
         if (!f.configured) {
             ihkSetText('ihkHeadLede', ihkL('Ausbildungsdaten fehlen', 'Training data is missing'));
             ihkSetText('ihkHeadMeta', ihkL(
-                'Trag unten Beginn und Prüfungstermin ein — den Rest liest diese Seite aus deinen Einträgen.',
-                'Enter your start date and exam date below — this page reads the rest from your entries.'));
+                'Trag unten Beginn und Prüfungstermin ein. Den Rest liest diese Seite aus deinen Einträgen.',
+                'Enter your start date and exam date below. This page reads the rest from your entries.'));
             return;
         }
 

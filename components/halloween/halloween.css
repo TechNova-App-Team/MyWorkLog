@@ -54,8 +54,7 @@ html.mwl-halloween .brand {
 html.mwl-halloween[data-theme="light"] .brand {
     background-image: linear-gradient(135deg, var(--text-main) 0%, var(--hw-kuerbis) 100%);
 }
-html.mwl-halloween .vi-logo { text-shadow: 0 0 80px rgba(var(--hw-kuerbis-rgb), 0.42); }
-html.mwl-halloween .vi-caret { color: var(--hw-kuerbis); }
+html.mwl-halloween .vi-marke svg { color: var(--hw-kuerbis); }
 
 /* ─── Karte ─────────────────────────────────────────────────────────── */
 .hw-card { display: none; }

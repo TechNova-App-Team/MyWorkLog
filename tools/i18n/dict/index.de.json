@@ -26,62 +26,79 @@
   "app": {
     "zum_inhalt_springen": "Zum Inhalt springen"
   },
-  "viLogo": {
-    "myworklog": "MyWorkLog"
-  },
-  "viHero": {
-    "dein_berichtsheft": "Dein Berichtsheft",
-    "schreibt_sich": "schreibt sich",
-    "fast_von_selbst": "fast von selbst"
+  "viStage": {
+    "zur_app": "Zur App",
+    "dein_berichtsheft_woche_fuer_woche": "Dein Berichtsheft, Woche für Woche",
+    "aus_deinen_erfassten_tagen_vorbefuellt": "Aus deinen erfassten Tagen vorbefüllt, vom Papier abfotografiert oder aus dem IHK-PDF übernommen. Die Übersicht zeigt, welche Woche fehlt, bevor es jemand anderes tut.",
+    "druckreif_im_vordruck_deiner_kammer": "Druckreif im Vordruck deiner Kammer",
+    "dihkmuster_die_neufassung_aus_koeln": "DIHK-Muster, die Neufassung aus Köln und Frankfurt, der Bogen der IHK München. Jede Woche als PDF.",
+    "dein_ausbilder_zeichnet_online_ab": "Dein Ausbilder zeichnet online ab",
+    "mit_betriebskonto_stehen_die_offenen": "Mit Betriebskonto stehen die offenen Wochen aller Azubis in einer Liste, die älteste zuerst, und die Prüfpflicht nach §14 BBiG immer im Blick. Ohne Konto geht eine Woche per Link. Die Freigabe landet im IHK-PDF.",
+    "arbeitszeit_ueberstunden_gleitzeit": "Arbeitszeit, Überstunden, Gleitzeit",
+    "woche_monat_gleitzeit_und_resturlaub": "Woche, Monat, Gleitzeit und Resturlaub stehen auf einer Seite. Erfasst wird per Knopf, per NFC-Tag oder nachträglich.",
+    "deine_alten_zeiten_kommen_mit": "Deine alten Zeiten kommen mit",
+    "aus_excel_csv_oder_per": "Aus Excel, CSV oder per Einfügen. Die Vorschau zeigt Zeile für Zeile, was übernommen wird und wie sich dein Saldo ändert.",
+    "laeuft_ohne_netz": "Läuft ohne Netz",
+    "installierbar_wie_eine_app_ohne": "Installierbar wie eine App. Ohne Konto liegen deine Einträge nur auf deinem Gerät. Ob du synchronisierst oder Berichte an deinen Betrieb gibst, entscheidest du.",
+    "sichert_sich_selbst": "Sichert sich selbst",
+    "automatische_sicherungen_mit_zeitstempel": "Automatische Sicherungen mit Zeitstempel, mit einem Klick wiederhergestellt oder ergänzt. Dazu verschlüsselter Export und Cloud-Sync, wenn du willst.",
+    "fuer_jeden_ausbildungsberuf": "Für jeden Ausbildungsberuf",
+    "das_heft_passt_zu_jedem": "Das Heft passt zu jedem Beruf. Fachinformatiker bekommen dazu den IT-Hub mit Lernseiten.",
+    "uebersicht_im_berichtsheft_der_stapel": "Übersicht im Berichtsheft: der Stapel der Wochen, die offene Woche und die Liste der fertigen Berichte",
+    "dashboard_mit_wochenstunden_gleitzeit_de": "Dashboard mit Wochenstunden, Gleitzeit, dem Verlauf der Woche und Resturlaub"
   },
   "viHeroFoot": {
-    "kostenlos": "Kostenlos",
-    "ohne_konto": "Ohne Konto",
-    "laeuft_offline": "Läuft offline",
-    "berichtsheft_zeiterfassung": "Berichtsheft + Zeiterfassung",
-    "mit_ausbilderfreigabe_und_ihkpdf_ueberst": "Mit Ausbilder-Freigabe und IHK‑PDF, Überstunden und Gleitzeit. Deine Daten bleiben bei dir, Cloud-Sync auf Wunsch. Für jeden Ausbildungsberuf; Fachinformatiker bekommen dazu den IT-Hub.",
+    "schreib_hier_dein_berichtsheft": "Schreib hier dein Berichtsheft",
+    "trag_ein_was_du_in": "Trag ein, was du in der Woche gemacht hast. Dein Ausbilder zeichnet online ab, und am Ende hast du das PDF für die IHK.",
     "berichtsheft_schreiben": "Berichtsheft schreiben",
     "zeiten_erfassen": "Zeiten erfassen",
-    "rundgang_starten": "Rundgang starten"
+    "kostenlos_ohne_konto_laeuft_auch": "Kostenlos, ohne Konto, läuft auch ohne Netz"
   },
-  "viStage": {
-    "zeiterfassung": "Zeiterfassung",
-    "vier_zahlen_und_du_weisst": "Vier Zahlen, und du weißt Bescheid.",
-    "woche_monat_gleitzeit_resturlaub_jede": "Woche, Monat, Gleitzeit, Resturlaub. Jede Abweichung an einer Nulllinie mit bezifferten Enden, erfasst per Knopf, per NFC-Tag oder nachträglich.",
-    "berichtsheft": "Berichtsheft",
-    "dein_berichtsheft_woche_fuer_woche": "Dein Berichtsheft, Woche für Woche.",
-    "aus_deinen_erfassten_tagen_vorbefuellt": "Aus deinen erfassten Tagen vorbefüllt, vom Papier abfotografiert oder aus dem IHK-PDF übernommen. Die Übersicht zeigt, welche Woche fehlt, bevor es jemand anderes tut.",
-    "ihkvordruck": "IHK-Vordruck",
-    "druckreif_im_vordruck_deiner_kammer": "Druckreif im Vordruck deiner Kammer.",
-    "dihkmuster_die_neufassung_aus_koeln": "DIHK-Muster, die Neufassung aus Köln und Frankfurt, der Bogen der IHK München. Eine Woche, ein Blatt, als PDF.",
-    "umzug": "Umzug",
-    "deine_alten_zeiten_kommen_mit": "Deine alten Zeiten kommen mit.",
-    "aus_excel_csv_oder_per": "Aus Excel, CSV oder per Einfügen. Die Vorschau zeigt Zeile für Zeile, was übernommen wird und wie sich dein Saldo ändert.",
-    "unterwegs": "Unterwegs",
-    "offline_und_in_deiner_hosentasche": "Offline, und in deiner Hosentasche.",
-    "installierbar_wie_eine_app_laeuft": "Installierbar wie eine App, läuft ohne Netz. Kein Konto nötig: deine Daten bleiben auf deinem Gerät, bis du selbst Cloud-Sync oder Geräte-Sync einschaltest.",
-    "sicherheit": "Sicherheit",
-    "nichts_geht_verloren": "Nichts geht verloren.",
-    "automatische_sicherungen_mit_zeitstempel": "Automatische Sicherungen mit Zeitstempel, mit einem Klick wiederhergestellt oder ergänzt. Dazu verschlüsselter Export und Cloud-Sync, wenn du willst.",
-    "ausbilder": "Ausbilder",
-    "und_dein_ausbilder_zeichnet_online": "Und dein Ausbilder zeichnet online ab.",
-    "mit_betriebskonto_stehen_die_offenen": "Mit Betriebskonto stehen die offenen Wochen aller Azubis in einer Liste, die älteste zuerst, und die Prüfpflicht nach §14 BBiG immer im Blick. Ohne Konto geht eine Woche per Link. Die Freigabe landet im IHK-PDF."
+  "viBlatt": {
+    "ausbildungsnachweis": "Ausbildungsnachweis",
+    "name": "Name",
+    "woche": "Woche",
+    "ausbildungsberuf": "Ausbildungsberuf",
+    "kauffrau_fuer_bueromanagement": "Kauffrau für Büromanagement",
+    "abteilung": "Abteilung",
+    "einkauf": "Einkauf",
+    "mo": "Mo",
+    "drei_angebote_fuer_bueromoebel_eingeholt": "Drei Angebote für Büromöbel eingeholt und verglichen",
+    "8_h": "8 h",
+    "di": "Di",
+    "bestellung_nach_freigabe_geschrieben_und": "Bestellung nach Freigabe geschrieben und verschickt",
+    "8_h_2": "8 h",
+    "mi": "Mi",
+    "berufsschule_kaufvertrag_pflichten_von_k": "Berufsschule: Kaufvertrag, Pflichten von Käufer und Verkäufer",
+    "8_h_3": "8 h",
+    "do": "Do",
+    "lieferschein_mit_der_bestellung_abgeglic": "Lieferschein mit der Bestellung abgeglichen, Wareneingang gebucht",
+    "8_h_4": "8 h",
+    "fr": "Fr",
+    "eingangsrechnungen_geprueft_ablage_nach_": "Eingangsrechnungen geprüft, Ablage nach Aktenplan aktualisiert",
+    "6_h": "6 h",
+    "auszubildender": "Auszubildende/r",
+    "geprueft": "Geprüft",
+    "freigabe_ausbilderin": "Freigabe Ausbilder/in"
+  },
+  "viKw": {
+    "kw_50": "KW 50"
+  },
+  "viWoche": {
+    "712_bis_1112": "7.12. bis 11.12."
   },
   "viEnd": {
-    "bereit": "Bereit?",
-    "laeuft_offline_deine_daten_bleiben": "Läuft offline. Deine Daten bleiben auf deinem Gerät, Cloud-Sync nur wenn du willst.",
+    "fang_mit_dieser_woche_an": "Fang mit dieser Woche an",
     "berichtsheft_schreiben": "Berichtsheft schreiben",
     "zeiten_erfassen": "Zeiten erfassen",
-    "ich_bin_ausbilder": "Ich bin Ausbilder"
+    "ich_bin_ausbilder": "Ich bin Ausbilder",
+    "ueber_myworklog": "Über MyWorkLog",
+    "impressum": "Impressum",
+    "datenschutz": "Datenschutz",
+    "weitere_seiten": "Weitere Seiten"
   },
   "viPass": {
     "ausbildungspass_ab_999": "Ausbildungs-Pass ab 9,99 €"
-  },
-  "viHint": {
-    "scrollen": "Scrollen"
-  },
-  "proIntro": {
-    "ueberspringen": "Überspringen"
   },
   "pwaInstallBanner": {
     "myworklog_als_app": "MyWorkLog als App",
@@ -298,7 +315,7 @@
     "arbeit": "Arbeit"
   },
   "vacationMultiHint": {
-    "mehrere_urlaubstage_auf_einmal_wochenend": "Mehrere Urlaubstage auf einmal — Wochenenden & Feiertage werden automatisch übersprungen."
+    "mehrere_urlaubstage_auf_einmal_wochenend": "Mehrere Urlaubstage auf einmal. Wochenenden & Feiertage werden automatisch übersprungen."
   },
   "btnNowStart": {
     "jetzt": "Jetzt"
@@ -373,7 +390,7 @@
     "ausbildungsdaten_fehlen": "Ausbildungsdaten fehlen"
   },
   "ihkHeadMeta": {
-    "trag_unten_beginn_und_pruefungstermin": "Trag unten Beginn und Prüfungstermin ein — den Rest liest diese Seite aus deinen Einträgen."
+    "trag_unten_beginn_und_pruefungstermin": "Trag unten Beginn und Prüfungstermin ein. Den Rest liest diese Seite aus deinen Einträgen."
   },
   "ihkYearChip": {
     "1_lehrjahr": "1. Lehrjahr"
@@ -401,7 +418,7 @@
     "43_bbig": "§ 43 BBiG"
   },
   "ihkSrcNote43": {
-    "das_berufsbildungsgesetz_nennt_drei_vora": "Das Berufsbildungsgesetz nennt drei Voraussetzungen für die Zulassung zur Abschlussprüfung. Zulassen tut die Kammer, nicht diese Seite — hier steht nur, was aus deinen Daten ablesbar ist."
+    "das_berufsbildungsgesetz_nennt_drei_vora": "Das Berufsbildungsgesetz nennt drei Voraussetzungen für die Zulassung zur Abschlussprüfung. Zulassen tut die Kammer, nicht diese Seite. Hier steht nur, was aus deinen Daten ablesbar ist."
   },
   "ihkCrit1": {
     "ausbildungszeit_zurueckgelegt": "Ausbildungszeit zurückgelegt",
@@ -434,7 +451,7 @@
     "richtwert": "Richtwert"
   },
   "ihkSrcNoteQuota": {
-    "die_zehnprozentmarke_steht_in_keinem": "Die Zehn-Prozent-Marke steht in keinem Gesetz. Viele Kammern sehen ab dieser Höhe genauer hin, ob das Ausbildungsziel erreicht ist. Berufsschultage sind keine Fehlzeit — sie stehen in der Zeitverteilung."
+    "die_zehnprozentmarke_steht_in_keinem": "Die Zehn-Prozent-Marke steht in keinem Gesetz. Viele Kammern sehen ab dieser Höhe genauer hin, ob das Ausbildungsziel erreicht ist. Berufsschultage sind keine Fehlzeit. Sie stehen in der Zeitverteilung."
   },
   "ihkAbsBase": {
     "noch_keine_ausbildungstage_erfasst": "Noch keine Ausbildungstage erfasst"
@@ -547,7 +564,7 @@
   },
   "schoolAllHint": {
     "zum_eintragen_ein_lehrjahr_waehlen": "Zum Eintragen ein Lehrjahr wählen",
-    "die_gesamtansicht_fasst_alle_lehrjahre": "Die Gesamtansicht fasst alle Lehrjahre zusammen. Noten und Fächer gehören zu einem Lehrjahr – wähle oben eines aus."
+    "die_gesamtansicht_fasst_alle_lehrjahre": "Die Gesamtansicht fasst alle Lehrjahre zusammen. Noten und Fächer gehören zu einem Lehrjahr. Wähle oben eines aus."
   },
   "viewGoals": {
     "ziele": "Ziele"
@@ -721,7 +738,7 @@
   "privacyModal": {
     "was_mit_deinen_eintraegen_passiert": "Was mit deinen Einträgen passiert",
     "gespeichert_in_deinem_browser": "Gespeichert in deinem Browser",
-    "zeiten_notizen_und_projekte_liegen": "Zeiten, Notizen und Projekte liegen auf deinem Gerät. Cloud-Sync gibt es nur, wenn du ihn selbst einschaltest — dann liegt zusätzlich eine Ende-zu-Ende verschlüsselte Kopie auf dem Server, die nur du lesen kannst.",
+    "zeiten_notizen_und_projekte_liegen": "Zeiten, Notizen und Projekte liegen auf deinem Gerät. Cloud-Sync gibt es nur, wenn du ihn selbst einschaltest. Dann liegt zusätzlich eine Ende-zu-Ende verschlüsselte Kopie auf dem Server, die nur du lesen kannst.",
     "keine_cookies": "Keine Cookies",
     "weder_tracking_noch_werbecookies_die": "Weder Tracking- noch Werbe-Cookies. Die Reichweitenmessung ist anonym, die Auswertung",
     "oeffentlich_einsehbar": "öffentlich einsehbar",
@@ -777,11 +794,11 @@
     "kopiere_ihn_und_gib_ihn": "Kopiere ihn und gib ihn auf dem anderen Gerät ein."
   },
   "p2pOfferCodeBox": {
-    "schritt_1_einladungscode": "Schritt 1 — Einladungscode",
-    "schritt_2_antwortcode_einfuegen": "Schritt 2 — Antwort-Code einfügen"
+    "schritt_1_einladungscode": "Schritt 1: Einladungscode",
+    "schritt_2_antwortcode_einfuegen": "Schritt 2: Antwort-Code einfügen"
   },
   "p2pOfferQrBox": {
-    "mit_der_kamera_des_anderen": "Mit der Kamera des anderen Geräts scannen — der Link öffnet MyWorkLog dort direkt mit diesem Code."
+    "mit_der_kamera_des_anderen": "Mit der Kamera des anderen Geräts scannen. Der Link öffnet MyWorkLog dort direkt mit diesem Code."
   },
   "p2pHostConnectBtn": {
     "verbindung_herstellen": "Verbindung herstellen"
@@ -790,7 +807,7 @@
     "wird_vorbereitet": "wird vorbereitet"
   },
   "p2pWizStep2Client": {
-    "schritt_1_einladungscode_einfuegen": "Schritt 1 — Einladungscode einfügen"
+    "schritt_1_einladungscode_einfuegen": "Schritt 1: Einladungscode einfügen"
   },
   "p2pClientConnectBtn": {
     "code_verarbeiten": "Code verarbeiten"
@@ -802,7 +819,7 @@
     "suche_netzwerkwege": "Suche Netzwerkwege …"
   },
   "p2pAnswerCodeBox": {
-    "schritt_2_antwortcode": "Schritt 2 — Antwort-Code",
+    "schritt_2_antwortcode": "Schritt 2: Antwort-Code",
     "sendenden_geraet": "sendenden Gerät"
   },
   "p2pAnswerQrBox": {
@@ -1596,7 +1613,7 @@
     "export_statistik": "Export & Statistik",
     "exportmodus_waehlen": "Export-Modus wählen",
     "minimal": "Minimal",
-    "kompaktes_jsonbackup_nur_daten_kein": "Kompaktes JSON-Backup. Nur Daten, kein Schnickschnack. Perfekt für Speicher & Archiv.",
+    "kompaktes_jsonbackup_nur_daten_fuer": "Kompaktes JSON-Backup. Nur Daten, für Speicherung und Archiv.",
     "max_report": "MAX Report",
     "vollstaendiger_htmlreport_mit_diagrammen": "Vollständiger HTML-Report mit Diagrammen, Statistiken & schickem UI. Offline lesbar.",
     "schliessen": "Schließen",
@@ -1640,13 +1657,13 @@
     "schliessen": "Schließen"
   },
   "umfForm": {
-    "zeiterfassung_cloudsync_auswertungen_und": "Zeiterfassung, Cloud-Sync, Auswertungen und der PDF-Export bleiben kostenlos —\n                    daran ändert sich nichts. Nur die KI, die dein Berichtsheft formuliert, kostet\n                    laufend Geld. Deshalb geht es hier ausschließlich um sie. Die Punkte unten sind\n                    Ideen, noch nichts davon existiert.",
+    "zeiterfassung_cloudsync_auswertungen_und": "Zeiterfassung, Cloud-Sync, Auswertungen und der PDF-Export bleiben kostenlos,\n                    daran ändert sich nichts. Nur die KI, die dein Berichtsheft formuliert, kostet\n                    laufend Geld. Deshalb geht es hier ausschließlich um sie. Die Punkte unten sind\n                    Ideen, noch nichts davon existiert.",
     "wie_oft_schreibst_du_gerade": "Wie oft schreibst du gerade am Berichtsheft?",
     "eine_antwort": "Eine Antwort",
     "was_waere_dir_beim_kiberichtsheft": "Was wäre dir beim KI-Berichtsheft Geld wert?",
     "mehrfachauswahl_moeglich": "Mehrfachauswahl möglich",
     "und_wie_oft_wenn_es": "Und wie oft, wenn es das Angekreuzte gäbe?",
-    "eine_antwort_ehrlich_geschaetzt_auch": "Eine Antwort — ehrlich geschätzt, auch wenn sich nichts ändert",
+    "eine_antwort_ehrlich_geschaetzt_auch": "Eine Antwort, ehrlich geschätzt, auch wenn sich nichts ändert",
     "was_waere_dir_das_im": "Was wäre dir das im Monat wert?",
     "eine_antwort_2": "Eine Antwort",
     "es_werden_nur_diese_vier": "Es werden nur diese vier Antworten übertragen. Kein Name, keine E-Mail, keine Einträge. Nichts davon ist verbindlich.",
@@ -1706,12 +1723,12 @@
     "zeiten_uebernehmen": "Zeiten übernehmen"
   },
   "importWizard": {
-    "aus_excel_csv_oder_einer": "Aus Excel, CSV oder einer anderen App — alles bleibt auf diesem Gerät",
+    "aus_excel_csv_oder_einer": "Aus Excel, CSV oder einer anderen App. Alles bleibt auf diesem Gerät",
     "schliessen": "Schließen"
   },
   "impStep1": {
     "datei_auswaehlen": "Datei auswählen",
-    "csv_txt_oder_xlsx_oder": ".csv, .txt oder .xlsx — oder Datei hierher ziehen",
+    "csv_txt_oder_xlsx_oder": ".csv, .txt oder .xlsx oder Datei hierher ziehen",
     "oder": "oder",
     "aus_der_tabelle_kopieren_und": "Aus der Tabelle kopieren und hier einfügen",
     "eingefuegte_zeilen_lesen": "Eingefügte Zeilen lesen",
@@ -1761,7 +1778,7 @@
   },
   "nfcViewSetup": {
     "android_chrome": "Android Chrome",
-    "programmiere_deinen_nfcchip_einmalig_dan": "Programmiere deinen NFC-Chip einmalig. Danach reicht ein Antippen zum Ein- und Ausstempeln — ohne die App manuell öffnen zu müssen.",
+    "programmiere_deinen_nfcchip_einmalig_dan": "Programmiere deinen NFC-Chip einmalig. Danach reicht ein Antippen zum Ein- und Ausstempeln, ohne dass du die App öffnest.",
     "button_druecken": "Button drücken",
     "handy_an_chip_halten": "Handy an Chip halten",
     "fertig": "Fertig!",
@@ -1936,9 +1953,6 @@
   "alertsSettingsBtn": {
     "einstellungen": "Einstellungen",
     "einstellungen_2": "Einstellungen"
-  },
-  "viRail": {
-    "kapitel": "Kapitel"
   },
   "hwLaterne": {
     "fledermaeuse_rauslassen": "Fledermäuse rauslassen"

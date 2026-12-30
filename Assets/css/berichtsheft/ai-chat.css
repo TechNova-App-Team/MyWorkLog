@@ -131,7 +131,6 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 #aicVlKnopf .icon {
     width: 20px;
     height: 20px;
-    filter: drop-shadow(0 0 6px rgba(var(--primary-rgb), 0.65));
 }
 #aicVlKnopf::after {
     content: '';
@@ -394,7 +393,6 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
 .aic-avatar .icon {
     width: 18px;
     height: 18px;
-    filter: drop-shadow(0 0 5px rgba(var(--primary-rgb), 0.5));
 }
 .aic-inhalt { min-width: 0; padding-top: 2px; }
 .aic-text {
@@ -484,7 +482,6 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     height: 8px;
     border-radius: 50%;
     background: var(--primary);
-    box-shadow: 0 0 10px 2px rgba(var(--primary-rgb), 0.55);
     opacity: 0;
 }
 .aic-warte-blatt.is-still .aic-warte-tinte { transform: none; opacity: 0.35; }
@@ -926,7 +923,6 @@ body.aic-offen > :is(.bg-mesh, .page-wrap, .site-footer) { animation: aicVerdeck
     background: transparent;
     border: 0;
     color: var(--text-main);
-    filter: drop-shadow(0 0 10px rgba(var(--primary-rgb), 0.55));
 }
 .ais-als-einstellungen .ais-logo .icon { width: 28px; height: 28px; }
 .ais-als-einstellungen .ais-header-text h2 { font-size: 1.15rem; }
@@ -1575,7 +1571,6 @@ body.aic-offen .ai-studio-fab { display: none; }
     height: 2px;
     border-radius: 2px;
     background: rgba(var(--primary-rgb), 0.9);
-    box-shadow: 0 0 8px 1px rgba(var(--primary-rgb), 0.6);
 }
 .aic-vl-ok-kw i { flex: none; }
 .aic-vl-ok b {

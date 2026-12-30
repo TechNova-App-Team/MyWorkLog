@@ -461,7 +461,7 @@ function mwlBuildEntry(cells, mapping, ctx) {
         // Split-Shift: das Tagessoll zaehlt pro Tag und Job nur einmal.
         if (ctx.sollBelegt.has(key)) {
             expected = 0;
-            warn.push('Zusatzzeit — Tagessoll zählt bereits ein anderer Eintrag');
+            warn.push('Zusatzzeit: Tagessoll zählt bereits ein anderer Eintrag');
         } else if (expected > 0) {
             ctx.sollBelegt.add(key);
         }
@@ -716,8 +716,8 @@ function mwlExpectedFor(dateStr, jobId) {
 function mwlImportBuildPreview() {
     mwlImportMapChanged();
     if (_mwlImport.mapping.date === undefined) {
-        mwlImportError(mwlImpL('Ohne Datums-Spalte geht es nicht — bitte oben zuordnen.',
-                               'A date column is required — please map it above.'));
+        mwlImportError(mwlImpL('Ohne Datums-Spalte geht es nicht, bitte oben zuordnen.',
+                               'A date column is required, please map it above.'));
         return;
     }
     const jobSel = document.getElementById('impJob');

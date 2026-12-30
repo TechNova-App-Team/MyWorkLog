@@ -465,7 +465,7 @@
         if (note) {
             if (budget.isFuture) {
                 note.textContent = upL(
-                    'Voller Jahresanspruch — im nächsten Jahr ist noch nichts verbraucht.',
+                    'Voller Jahresanspruch. Im nächsten Jahr ist noch nichts verbraucht.',
                     'Full annual entitlement. Nothing used yet next year.'
                 );
             } else if (budget.carriedOver > 0) {
@@ -491,7 +491,7 @@
         if (!bl) {
             host.appendChild(upEmptyState(
                 upL('Bundesland fehlt', 'Federal state missing'),
-                upL('Ohne Bundesland kennt der Planer nur die neun bundesweiten Feiertage. Regionale Feiertage — und damit die meisten Brückentage — fehlen.',
+                upL('Ohne Bundesland kennt der Planer nur die neun bundesweiten Feiertage. Regionale Feiertage und damit die meisten Brückentage fehlen.',
                     'Without a federal state the planner only knows the nine nationwide holidays. Regional holidays, and with them most bridge days, are missing.'),
                 upL('Bundesland wählen', 'Choose federal state'),
                 'openSettings()'
@@ -676,7 +676,7 @@
                     if (key < todayKey) cell.classList.add('up-d--past');
                     if (sug[key]) {
                         cell.classList.add('up-d--sug');
-                        label = upL('Vorschlag ', 'Suggestion ') + sug[key] + ' — ' + upL('Urlaubstag', 'vacation day');
+                        label = upL('Vorschlag ', 'Suggestion ') + sug[key] + ': ' + upL('Urlaubstag', 'vacation day');
                     } else if (info.overtime) {
                         cell.classList.add('up-d--overtime');
                         label = upL('Überstunden', 'Overtime');
@@ -761,12 +761,12 @@
             renderUrlaubsplaner();
             var successTitle = isMix ? upL('Urlaub & Gleitzeit eingetragen', 'Leave & Flextime booked') : (isOvertime ? upL('Gleittag eingetragen', 'Flextime booked') : upL('Urlaub eingetragen', 'Leave booked'));
             var successMsg = isMix
-                ? upL(s.cost + ' Tage kombiniert eingetragen — ' + s.gain + ' Tage am Stück frei.',
+                ? upL(s.cost + ' Tage kombiniert eingetragen, ' + s.gain + ' Tage am Stück frei.',
                       s.cost + ' mixed days booked. ' + s.gain + ' days off in a row.')
                 : (isOvertime
-                    ? upL(s.cost + ' Gleittag(e) eingetragen — ' + s.gain + ' Tage am Stück frei.',
+                    ? upL(s.cost + ' Gleittag(e) eingetragen, ' + s.gain + ' Tage am Stück frei.',
                           s.cost + ' flextime day(s) booked. ' + s.gain + ' days off in a row.')
-                    : upL(s.cost + ' Urlaubstag(e) eingetragen — ' + s.gain + ' Tage am Stück frei.',
+                    : upL(s.cost + ' Urlaubstag(e) eingetragen, ' + s.gain + ' Tage am Stück frei.',
                           s.cost + ' vacation day(s) booked. ' + s.gain + ' days off in a row.'));
 
             showCustomMessage(successTitle, successMsg, 'success');

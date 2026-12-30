@@ -10,7 +10,7 @@
 (function(){if(/^\/maintenance/.test(location.pathname))return;document.documentElement.style.visibility='hidden';var r=false;function re(){if(!r){r=true;document.documentElement.style.visibility='';}}fetch('/config/maintenance.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():null;}).then(function(c){if(c && c.active===true){location.replace('/maintenance/');}else{re();}}).catch(re);setTimeout(re,1200);})();
 </script>
     <title>Muss ich dem Chef meine Diagnose sagen? Rechte als Azubi</title>
-    <meta name="description" content="Nein — die Diagnose geht den Betrieb nichts an. Du musst dem Betrieb nur mitteilen, dass du arbeitsunfähig bist und wie lange voraussichtlich (§ 5 EntgFG).">
+    <meta name="description" content="Nein, die Diagnose geht den Betrieb nichts an. Du musst dem Betrieb nur mitteilen, dass du arbeitsunfähig bist und wie lange voraussichtlich (§ 5 EntgFG).">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://myworklog.de/rechte-checker/diagnose-chef/">
     <link rel="alternate" hreflang="de" href="https://myworklog.de/rechte-checker/diagnose-chef/">
@@ -20,7 +20,7 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="MyWorkLog">
     <meta property="og:title" content="Muss ich dem Chef meine Diagnose sagen? Rechte als Azubi">
-    <meta property="og:description" content="Nein — die Diagnose geht den Betrieb nichts an. Du musst dem Betrieb nur mitteilen, dass du arbeitsunfähig bist und wie lange voraussichtlich (§ 5 EntgFG).">
+    <meta property="og:description" content="Nein, die Diagnose geht den Betrieb nichts an. Du musst dem Betrieb nur mitteilen, dass du arbeitsunfähig bist und wie lange voraussichtlich (§ 5 EntgFG).">
     <meta property="og:url" content="https://myworklog.de/rechte-checker/diagnose-chef/">
     <meta property="og:image" content="https://myworklog.de/Grafiken/icon-512.png">
     <meta name="twitter:card" content="summary">
@@ -37,7 +37,7 @@
       "name": "Muss ich dem Chef meine Diagnose sagen? Rechte als Azubi",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nein — die Diagnose geht den Betrieb nichts an. Du musst dem Betrieb nur mitteilen, dass du arbeitsunfähig bist und wie lange voraussichtlich (§ 5 EntgFG). Die Diagnose musst du nicht nennen — deshalb steht sie auch nicht auf der Ausfertigung für den Arbeitgeber und nicht in der eAU, die er abruft. Gesundheitsdaten sind besonders geschützt (Art. 9 DSGVO). Ausnahmen sind selten: etwa bei ansteckenden Krankheiten, die Kollegen gefährden, wenn eine Fortsetzungserkrankung für die Entgeltfortzahlung geklärt werden muss (das läuft über die Krankenkasse) oder wenn es um einen Arbeitsunfall geht. Freiwillig darfst du natürlich erzählen, was du möchtest."
+        "text": "Nein, die Diagnose geht den Betrieb nichts an. Du musst dem Betrieb nur mitteilen, dass du arbeitsunfähig bist und wie lange voraussichtlich (§ 5 EntgFG). Die Diagnose musst du nicht nennen. Deshalb steht sie auch nicht auf der Ausfertigung für den Arbeitgeber und nicht in der eAU, die er abruft. Gesundheitsdaten sind besonders geschützt (Art. 9 DSGVO). Ausnahmen sind selten: etwa bei ansteckenden Krankheiten, die Kollegen gefährden, wenn eine Fortsetzungserkrankung für die Entgeltfortzahlung geklärt werden muss (das läuft über die Krankenkasse) oder wenn es um einen Arbeitsunfall geht. Freiwillig darfst du natürlich erzählen, was du möchtest."
       }
     }
   ]
@@ -75,7 +75,7 @@
   "@type": "Article",
   "inLanguage": "de",
   "headline": "Muss ich dem Chef meine Diagnose sagen?",
-  "description": "Nein — die Diagnose geht den Betrieb nichts an. Du musst dem Betrieb nur mitteilen, dass du arbeitsunfähig bist und wie lange voraussichtlich (§ 5 EntgFG).",
+  "description": "Nein, die Diagnose geht den Betrieb nichts an. Du musst dem Betrieb nur mitteilen, dass du arbeitsunfähig bist und wie lange voraussichtlich (§ 5 EntgFG).",
   "dateModified": "2026-10-19",
   "mainEntityOfPage": "https://myworklog.de/rechte-checker/diagnose-chef/",
   "image": "https://myworklog.de/Grafiken/icon-512.png",
@@ -95,7 +95,7 @@
 }
     </script>
     <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
-    <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=ae6bfb683c">
+    <link rel="stylesheet" href="/Assets/css/rechte-checker.css?v=6b59c536b4">
     <link rel="stylesheet" href="/Assets/css/rechte-fall.css?v=cf7186afae">
     <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
@@ -132,7 +132,7 @@
                   <div class="rf-urteil-kern">
                     <p class="rf-urteil-marke">Kurz gesagt</p>
                     <p class="rf-urteil-wort" id="rf-urteil-wort">Darf er nicht.</p>
-                    <p class="rf-kurz">Nein — die Diagnose geht den Betrieb nichts an.</p>
+                    <p class="rf-kurz">Nein, die Diagnose geht den Betrieb nichts an.</p>
                     <div class="rf-erster">
                         <p class="rf-erster-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Tipp</p>
                         <p>Ein höfliches „Das möchte ich für mich behalten&quot; reicht.</p>
@@ -146,7 +146,7 @@
                 <article class="rf-inhalt">
                     <section class="rf-block" aria-labelledby="h-antwort">
                         <h2 class="rf-h2" id="h-antwort">Die ganze Antwort</h2>
-                        <div class="rf-detail">Du musst dem Betrieb nur mitteilen, <strong>dass</strong> du arbeitsunfähig bist und <strong>wie lange</strong> voraussichtlich (§ 5 EntgFG). Die <strong>Diagnose musst du nicht nennen</strong> — deshalb steht sie auch nicht auf der Ausfertigung für den Arbeitgeber und nicht in der eAU, die er abruft. Gesundheitsdaten sind besonders geschützt (Art. 9 DSGVO). <strong>Ausnahmen</strong> sind selten: etwa bei ansteckenden Krankheiten, die Kollegen gefährden, wenn eine Fortsetzungserkrankung für die Entgeltfortzahlung geklärt werden muss (das läuft über die Krankenkasse) oder wenn es um einen Arbeitsunfall geht. Freiwillig darfst du natürlich erzählen, was du möchtest.</div>
+                        <div class="rf-detail">Du musst dem Betrieb nur mitteilen, <strong>dass</strong> du arbeitsunfähig bist und <strong>wie lange</strong> voraussichtlich (§ 5 EntgFG). Die <strong>Diagnose musst du nicht nennen</strong>. Deshalb steht sie auch nicht auf der Ausfertigung für den Arbeitgeber und nicht in der eAU, die er abruft. Gesundheitsdaten sind besonders geschützt (Art. 9 DSGVO). <strong>Ausnahmen</strong> sind selten: etwa bei ansteckenden Krankheiten, die Kollegen gefährden, wenn eine Fortsetzungserkrankung für die Entgeltfortzahlung geklärt werden muss (das läuft über die Krankenkasse) oder wenn es um einen Arbeitsunfall geht. Freiwillig darfst du natürlich erzählen, was du möchtest.</div>
                         <p class="rf-stand"><time datetime="2026-10-19">Rechtsstand: 19. Oktober 2026</time> · 2 Fundstellen</p>
                     </section>
 
@@ -163,7 +163,7 @@
                         <ol class="rf-schritte">
                     <li>Ein höfliches „Das möchte ich für mich behalten&quot; reicht.</li>
                     <li>Bei ansteckenden Krankheiten: Hinweis zum Schutz der Kollegen geben, ohne Details.</li>
-                    <li>Hat die Krankheit mit der Arbeit zu tun (Unfall, Belastung), sag das — dann gelten andere Regeln.</li>
+                    <li>Hat die Krankheit mit der Arbeit zu tun (Unfall, Belastung), sag das. Dann gelten andere Regeln.</li>
                     <li>Wiederholtes Nachbohren kannst du JAV oder Betriebsrat melden.</li>
                         </ol>
                     </section>

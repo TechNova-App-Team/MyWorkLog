@@ -21,20 +21,20 @@
     <link rel="alternate" hreflang="de" href="https://myworklog.de/support/">
     <link rel="alternate" hreflang="en" href="https://myworklog.de/en/support/">
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/support/">
-    <meta name="description" content="Support für MyWorkLog: Feedback, Ideen und Fehler direkt an den Entwickler schicken — mit Datenvorschau und nur mit deiner Zustimmung. Dazu jede Version mit Datum, durchsuchbar im Volltext.">
+    <meta name="description" content="Support für MyWorkLog: Feedback, Ideen und Fehler direkt an den Entwickler schicken, mit Datenvorschau und nur mit deiner Zustimmung. Dazu jede Version mit Datum, durchsuchbar im Volltext.">
     <meta name="theme-color" content="#121218">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://myworklog.de/support/">
     <meta property="og:title" content="MyWorkLog | Support">
-    <meta property="og:description" content="Feedback, Ideen und Fehler direkt an den Entwickler — dazu jede Version mit Datum, durchsuchbar.">
+    <meta property="og:description" content="Feedback, Ideen und Fehler direkt an den Entwickler. Dazu jede Version mit Datum, durchsuchbar.">
     <meta property="og:image" content="https://myworklog.de/Grafiken/icon-512.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
-    <link rel="stylesheet" href="/Assets/fonts/jetbrains-mono-plus-jakarta-sans-1098d261.css?v=00444d2f66">
+    <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
 
-    <link rel="stylesheet" href="/Assets/css/support.css?v=81c2e50fd4">
-    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <link rel="stylesheet" href="/Assets/css/support.css?v=3d82c487e1">
+    <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
@@ -83,12 +83,11 @@
         <div class="sp-shell sp-hero-grid">
             <div class="sp-hero-text">
                 <h1 class="sp-title">
-                    <span>Danke, dass du</span>
-                    <span>MyWorkLog nutzt.</span>
+                    <span>Schreib dem Entwickler</span>
                 </h1>
                 <p class="sp-lede">Hier sagst du, was fehlt, meldest Fehler und siehst, was sich zuletzt geändert hat. Jede Rückmeldung landet direkt beim Entwickler.</p>
                 <div class="sp-btns">
-                    <a class="sp-btn sp-btn--main" href="#feedback"><span>Feedback schreiben</span><span class="sp-btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></a>
+                    <a class="sp-btn sp-btn--main" href="#feedback"><span>Feedback schreiben</span></a>
                     <a class="sp-btn" href="#updates"><span>Was neu ist</span></a>
                 </div>
             </div>
@@ -109,7 +108,7 @@
         <div class="sp-shell sp-split">
             <header>
                 <h2 class="sp-h2">Wie findest du MyWorkLog?</h2>
-                <p class="sp-desc">Dein Feedback hilft uns, besser zu werden — ehrlich und direkt.</p>
+                <p class="sp-desc">Ein Satz reicht. Wenn dich etwas nervt, schreib auch das.</p>
                 <ul class="sp-facts">
                     <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Geht als E-Mail direkt an den Entwickler.</span></li>
                     <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Von sich aus nur Nachricht, Thema, Bewertung, Zeitpunkt, Sprache der Seite und dein Name. Deine E-Mail nur, wenn du sie einträgst.</span></li>
@@ -169,7 +168,7 @@
                         <span class="sp-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
                         <span class="sp-consent-txt"><span>Ich stimme zu, dass meine Nachricht an den Entwickler gesendet wird.</span> <a href="/DSGVO/" target="_blank" rel="noopener">Datenschutzerklärung</a></span>
                     </label>
-                    <button type="submit" id="spSend" class="sp-btn sp-btn--main"><span class="sp-send-lbl">Senden</span><span class="sp-btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span></button>
+                    <button type="submit" id="spSend" class="sp-btn sp-btn--main"><span class="sp-send-lbl">Senden</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button>
                 </div>
                 <p class="sp-status" id="spStatus" role="status" aria-live="polite" hidden></p>
             </form>
@@ -180,7 +179,7 @@
         <div class="sp-shell sp-split">
             <header>
                 <h2 class="sp-h2">So kannst du beitragen</h2>
-                <p class="sp-desc">Kein Geld nötig — Zeit, Ideen und Weitersagen helfen genauso.</p>
+                <p class="sp-desc">Geld braucht es nicht. Auch Zeit, Ideen und Weitersagen helfen.</p>
             </header>
             <ul class="sp-actions">
                 <li><a class="sp-action" href="https://github.com/TechNova-App-Team/MyWorkLog" target="_blank" rel="noopener noreferrer">
@@ -211,7 +210,7 @@
         <div class="sp-shell">
             <header class="sp-head--wide">
                 <h2 class="sp-h2">Letzte Updates</h2>
-                <p class="sp-desc">Jede Version, die je ausgeliefert wurde — mit Datum, durchsuchbar, im Volltext.</p>
+                <p class="sp-desc">Jede ausgelieferte Version mit Datum. Die Suche liest den ganzen Text.</p>
             </header>
             <!-- Inhalt kommt vollstaendig aus config/changelog.json (changelog,
                  changelog_en, changelogDates) — renderChangelog() in support.js. -->
@@ -279,7 +278,7 @@ fetch('/pages/footer/footer.html')
     .catch(function () {});
 </script>
 
-<script src="/Assets/js/support.js?v=fa5a935794"></script>
+<script src="/Assets/js/support.js?v=a043d21687"></script>
 
 <!-- Cloudflare Web Analytics (lazy + skip Localhost) -->
 <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h===''||location.protocol==='file:')return;window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3aa3f484545341a0a8a390cd4dc9983a"}');document.body.appendChild(s);},2000);});})();</script>

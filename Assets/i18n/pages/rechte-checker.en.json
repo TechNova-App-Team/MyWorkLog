@@ -2,23 +2,19 @@
   "app": {
     "myworklog": "MyWorkLog",
     "rechtechecker": "Rights Checker",
-    "das": "that",
-    "bbig": "BBiG",
-    "jarbschg": "JArbSchG",
-    "arbzg": "ArbZG",
+    "darf_der_chef_das": "Is your boss allowed to do that?",
+    "such_deine_situation_oder_waehl": "Look up your situation or pick a case. Each one tells you what the law says, with the section from the BBiG, JArbSchG or ArbZG, tips and an email template.",
     "szenarien": "Scenarios",
     "kategorien": "Categories",
-    "bbig_2": "BBiG",
-    "rechtsgrundlage": "Legal basis",
     "szenario_suchen": "Search scenario",
     "berufsbildungsgesetz_bbig": "Vocational Training Act (BBiG)",
     "jugendarbeitsschutzgesetz_jarbschg": "Youth Employment Protection Act (JArbSchG)",
     "arbeitszeitgesetz_arbzg": "Working Hours Act (ArbZG)",
     "dieser_rechtechecker_hilft_dir_in": "This rights checker helps you quickly find out, in concrete situations, what your boss is and isn't allowed to do. Each scenario contains the relevant statutory provisions, practical tips and a ready-made email template so you can raise your concern politely and on a sound legal basis.",
     "wichtige_gesetze_fuer_azubis": "Important laws for apprentices",
-    "bbig_3": "BBiG",
-    "jarbschg_2": "JArbSchG",
-    "arbzg_2": "ArbZG",
+    "bbig": "BBiG",
+    "jarbschg": "JArbSchG",
+    "arbzg": "ArbZG",
     "burlg": "BUrlG",
     "agg": "AGG",
     "entgfg": "EntgFG",
@@ -28,9 +24,6 @@
     "rechtsstand": "Legal status:",
     "breadcrumb": "Breadcrumb",
     "szenarien_durchsuchen": "Search scenarios"
-  },
-  "heroBadge": {
-    "azubibodyguard": "Trainee bodyguard"
   },
   "rcOftT": {
     "haeufig_gesucht": "Frequently searched"
@@ -95,18 +88,18 @@
     "fuer_minderjaehrige_gilt_das_jugendarbei": "For minors the Youth Employment Protection Act applies: at least 30 working days if you are not yet 16 at the start of the calendar year, 27 working days under 17 and 25 working days under 18 (Section 19 JArbSchG). Adult trainees are entitled to at least 24 working days under the Federal Leave Act, i.e. 20 days with a five-day week (Section 3 BUrlG). Many collective and training agreements give more."
   },
   "searchInput": {
-    "beschreib_dein_problem_zb_mein": "Describe your problem… e.g. 'My boss wants me to come in on Saturday'"
+    "was_ist_passiert": "What happened?"
   },
   "scenariosGrid": {
     "szenarien_zur_azubirechtslage": "Scenarios on apprentice legal rights"
   },
   "__title": "Rights and duties as a trainee: is your boss allowed to do that? | MyWorkLog",
-  "__metaDescription": "Rights and duties as a trainee: over 100 everyday cases – overtime, vacation entitlement, protection against dismissal, vocational school, illness – with the law, tips and an email template. Free.",
+  "__metaDescription": "Rights and duties as a trainee: over 100 everyday cases (overtime, vacation entitlement, protection against dismissal, vocational school, illness) with the law, tips and an email template. Free.",
   "__jsonLd": {
     "faq": {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "name": "Can my boss do that? – Apprentice Rights Checker",
+      "name": "Can my boss do that? Apprentice Rights Checker",
       "description": "Interactive rights checker for trainees and apprentices in Germany, with scenarios on overtime, holiday, dismissal, vocational school and more.",
       "inLanguage": "en",
       "mainEntity": [
@@ -163,7 +156,7 @@
           "name": "Does my trainer have to provide tools and work materials?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The training company is obliged to provide training materials free of charge – tools, materials, specialist books and any prescribed work clothing (§ 14 (1) no. 3 BBiG)."
+            "text": "Yes. The training company is obliged to provide training materials free of charge: tools, materials, specialist books and any prescribed work clothing (§ 14 (1) no. 3 BBiG)."
           }
         }
       ]
@@ -171,7 +164,7 @@
     "webapp": {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Can my boss do that? – Apprentice Rights Checker",
+      "name": "Can my boss do that? Apprentice Rights Checker",
       "description": "Interactive rights checker for trainees and apprentices. Check your rights under the German BBiG, JArbSchG and ArbZG.",
       "url": "https://myworklog.de/en/rechte-checker/",
       "applicationCategory": "EducationalApplication",
@@ -214,8 +207,11 @@
       ]
     }
   },
-  "__ogTitle": "Rights and duties as a trainee – is your boss allowed to do that?",
-  "__ogDescription": "Over 100 cases from everyday training: what your boss may and may not do – with the relevant law (BBiG, JArbSchG, ArbZG), tips and a ready-made email template.",
-  "__twitterTitle": "Rights and duties as a trainee – is your boss allowed to do that?",
-  "__twitterDescription": "Check the legal situation as a trainee straight away – with the law, tips and email templates."
+  "__ogTitle": "Rights and duties as a trainee: is your boss allowed to do that?",
+  "__ogDescription": "Over 100 cases from everyday training: what your boss may and may not do, with the relevant law (BBiG, JArbSchG, ArbZG), tips and a ready-made email template.",
+  "__twitterTitle": "Rights and duties as a trainee: is your boss allowed to do that?",
+  "__twitterDescription": "Check the legal situation as a trainee straight away, with the law, tips and email templates.",
+  "heroBadge": {
+    "azubibodyguard": "Trainee bodyguard"
+  }
 }

@@ -51,15 +51,15 @@ async function quickCapture(ev) {
     } catch (e) {
         entries = beforeEntries;
         vaultJournal = beforeJournal;
-        showToast(L('Speichern fehlgeschlagen — exportiere zur Sicherheit ein Backup',
-                    'Saving failed — export a backup to be safe'), 'error');
+        showToast(L('Speichern fehlgeschlagen. Exportiere zur Sicherheit ein Backup',
+                    'Saving failed. Export a backup to be safe'), 'error');
         return;
     }
     inp.value = '';
     renderEntries();
     updateStats();
-    showToast(L('Notiz verschlüsselt gespeichert — Kategorie und Schweregrad kannst du später ergänzen',
-                'Note saved encrypted — you can add category and severity later'), 'success');
+    showToast(L('Notiz verschlüsselt gespeichert. Kategorie und Schweregrad kannst du später ergänzen',
+                'Note saved encrypted. You can add category and severity later'), 'success');
 }
 
 // ─── Auswahl fuer den Export ────────────────────────────

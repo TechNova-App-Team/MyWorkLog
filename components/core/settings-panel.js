@@ -186,7 +186,7 @@
         } catch (e) { console.warn('Fehler beim Speichern von allowInInput', e); }
         
         if (result.conflicts && result.conflicts.length > 0) {
-            showCustomMessage('Kombination ist doppelt', 'Diese Tastenkombination ist bereits belegt — sie löst jetzt zwei Aktionen aus.', 'error');
+            showCustomMessage('Kombination ist doppelt', 'Diese Tastenkombination ist bereits belegt. Sie löst jetzt zwei Aktionen aus.', 'error');
         }
         
         // Schließe Modal
@@ -348,8 +348,8 @@
         const cs = window.cloudSync;
         if (!cs || !cs.user) {
             showCustomMessage(recL('Kein Konto angemeldet', 'No account signed in'),
-                recL('Melde dich zuerst über Cloud Sync an. Ohne Anmeldung gibt es hier kein Konto, das gelöscht werden könnte — deine Daten liegen dann nur auf diesem Gerät.',
-                     'Sign in via Cloud Sync first. Without signing in there is no account to delete — your data only lives on this device.'), 'info');
+                recL('Melde dich zuerst über Cloud Sync an. Ohne Anmeldung gibt es hier kein Konto, das gelöscht werden könnte. Deine Daten liegen dann nur auf diesem Gerät.',
+                     'Sign in via Cloud Sync first. Without signing in there is no account to delete. Your data only lives on this device.'), 'info');
             return;
         }
         const ok = await appConfirm(recL('Konto endgültig löschen?', 'Delete account permanently?'),

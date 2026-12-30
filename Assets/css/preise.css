@@ -45,10 +45,7 @@ html { scroll-behavior: smooth; }
 body {
     margin: 0;
     min-height: 100vh;
-    background:
-        radial-gradient(64rem 38rem at 14% -10rem, rgba(var(--primary-rgb), 0.26), transparent 72%) fixed,
-        radial-gradient(52rem 40rem at 100% 112%, rgba(var(--primary-rgb), 0.11), transparent 70%) fixed,
-        var(--bg-grund);
+    background: var(--bg-grund);
     color: var(--text-main);
     font-family: var(--font-main);
     font-size: 16px;
@@ -57,7 +54,7 @@ body {
     overflow-x: clip;
 }
 /* Grund seit 28.11.2026 nicht mehr ganz schwarz (Wunsch des Nutzers: „man soll sehen,
-   dass da einer existiert“): seit v10.5 #121218 wie das Blatt der Navigation, zwei Lichtscheine im Akzent und
+   dass da einer existiert“): seit v10.5 #121218 wie das Blatt der Navigation, dazu
    feine Heftlinien oben, die nach unten auslaufen. Fest, ohne Zeiger, hinter dem Inhalt. */
 body::before {
     content: '';
@@ -95,7 +92,7 @@ a { color: inherit; }
     min-height: 46px;
     padding: 0 22px;
     border: 1px solid var(--linie);
-    border-radius: 999px;
+    border-radius: 10px;
     background: transparent;
     color: var(--text-main);
     font-size: 0.97rem;
@@ -105,7 +102,7 @@ a { color: inherit; }
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
 }
 .pr-knopf:hover { border-color: rgba(255, 255, 255, 0.28); }
-.pr-knopf:active { transform: scale(0.97); }
+.pr-knopf:active { transform: scale(0.98); }
 .pr-knopf:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.9); outline-offset: 3px; }
 /* Papierweiss auf der Buehne — der Hauptweg sieht aus wie ein Blatt */
 .pr-knopf.is-haupt { background: var(--papier); border-color: var(--papier); color: var(--papier-tinte); }
@@ -129,9 +126,9 @@ a { color: inherit; }
     font-family: var(--font-display);
     font-variation-settings: 'opsz' 96;
     font-size: clamp(2.5rem, 1.3rem + 4.4vw, 4.75rem);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 0.98;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
 }
 .pr-lede { margin: 24px 0 0; max-width: 50ch; font-size: 1.08rem; color: var(--text-2); text-wrap: pretty; }
@@ -165,7 +162,7 @@ a { color: inherit; }
 }
 /* Nur Plus liegt noch grau: der Pass ist fertig (01.11.2026) und liegt hell wie das offene Heft */
 .pr-mini.is-3 { background: var(--papier-2); color: var(--papier-tinte-2); }
-.pr-mini-kopf { display: block; padding-bottom: 12px; border-bottom: 1px solid rgba(21, 19, 29, 0.18); font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.pr-mini-kopf { display: block; padding-bottom: 12px; border-bottom: 1px solid rgba(21, 19, 29, 0.18); font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
 .pr-mini i { display: block; height: 30px; border-bottom: 1px solid var(--papier-linie); }
 .pr-mini.is-1 { z-index: 3; transform: rotate(-1.5deg); }
 .pr-mini.is-2 { z-index: 2; transform: rotate(1deg); }
@@ -189,9 +186,10 @@ a { color: inherit; }
     color: var(--rotstift);
     font-family: var(--font-vordruck);
     font-stretch: 112.5%;
-    font-size: 0.62rem;
+    /* "VERSIEGELT" muss in den Kreis passen (innen 78 px). */
+    font-size: 0.52rem;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     transform: rotate(-14deg);
     opacity: 0;
@@ -222,7 +220,7 @@ a { color: inherit; }
 .pr-probe-blatt dt { color: var(--papier-tinte-2); font-weight: 600; }
 .pr-probe-blatt dd { margin: 0; text-wrap: pretty; }
 .pr-probe-blatt .is-schule dd, .pr-probe-blatt .is-schule dt { color: var(--rotstift); }
-.pr-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.pr-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
 .pr-h2-unter { margin: 12px 0 0; max-width: 60ch; color: var(--text-2); }
 
 /* ── Blaetter (Papier) ─────────────────────────────────────────
@@ -272,7 +270,7 @@ a { color: inherit; }
 .pr-tarif-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .pr-tarif-nr { font-size: 0.8rem; color: var(--text-3); }
 .pr-tarif-marke { font-size: 0.78rem; font-weight: 600; color: var(--haken); }
-.pr-blatt-t { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+.pr-blatt-t { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
 .pr-preis { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0; }
 .pr-preis b { font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
 .pr-preis > span { font-size: 0.86rem; color: var(--text-3); }
@@ -290,7 +288,7 @@ a { color: inherit; }
 .pr-tarif.is-zu .pr-blatt-t, .pr-tarif.is-zu .pr-preis b { color: var(--text-2); }
 .pr-tarif.is-zu .pr-liste li { color: var(--text-3); }
 .pr-tarif.is-zu .pr-liste li::before { border-color: var(--text-3); }
-.pr-siegel.is-gross { border-color: var(--rotstift-hell); color: var(--rotstift-hell); top: auto; right: 28px; bottom: 84px; width: 74px; height: 74px; opacity: 0.85; font-size: 0.56rem; }
+.pr-siegel.is-gross { border-color: var(--rotstift-hell); color: var(--rotstift-hell); top: auto; right: 28px; bottom: 84px; width: 74px; height: 74px; opacity: 0.85; font-size: 0.46rem; }
 
 /* Knoepfe in den Tarifen: hell nur beim Pass */
 .pr-tarif .pr-knopf.is-haupt { background: transparent; border-color: var(--linie-2); color: var(--text-main); }
@@ -325,7 +323,7 @@ a { color: inherit; }
 .pr-vgl tbody tr:last-child th, .pr-vgl tbody tr:last-child td { border-bottom: 0; }
 .pr-vgl tbody th { line-height: 1.35; color: var(--text-main); }
 .pr-vgl thead th { padding-top: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--linie-2); vertical-align: bottom; }
-.pr-vgl thead th > span { display: block; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; }
+.pr-vgl thead th > span { display: block; font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; }
 .pr-vgl thead th:first-child > span { font-family: var(--font-main); font-size: 0.8rem; font-weight: 400; letter-spacing: 0; color: var(--text-3); }
 .pr-vgl thead small { display: block; margin-top: 2px; font-size: 0.72rem; color: var(--text-3); }
 .pr-vgl thead th.is-zu small { color: var(--rotstift-hell); }

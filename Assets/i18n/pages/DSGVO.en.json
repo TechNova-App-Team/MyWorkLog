@@ -2,7 +2,7 @@
   "app": {
     "myworklog": "← MyWorkLog",
     "datenschutzerklaerung": "Privacy Policy",
-    "transparenz_kontrolle_erfahre_genau_wie": "Transparency & control — find out exactly how MyWorkLog protects your data.",
+    "transparenz_kontrolle_erfahre_genau_wie": "Transparency & control: find out exactly how MyWorkLog protects your data.",
     "fassung": "Version",
     "stand": "Last updated",
     "geltungsbereich": "Scope",
@@ -95,7 +95,7 @@
     "feedbackfunktion_optional": "Feedback function (optional)",
     "feedback_senden_sie_freiwillig_und": "Sending feedback is voluntary, and you decide before sending how much goes with it. In the default “Minimal” mode this is exclusively your message, the topic, the rating, the page language, the time it was sent, the name you entered in the app and, if you enter one, your email address.",
     "im_modus_vollstaendig_kommen_erheblich": "In “Full” mode considerably more data is added: aggregated usage statistics (number and type of your entries, hours, balance, streak, date of the first and last entry), your app settings (target hours, break threshold, vacation allowance, theme) and device data (screen size, viewport, platform, language, time zone, user agent). This data is not anonymous, because your name is sent in both modes.",
-    "abschnitt_4_datenweitergabe": "section 4 — Sharing of data",
+    "abschnitt_4_datenweitergabe": "section 4: Sharing of data",
     "wuensche_und_umfragen_optional": "Wishes and surveys (optional)",
     "gelegentlich_stellt_myworklog_eine_kurze": "Occasionally MyWorkLog shows a short survey or, on the developer's birthday, a wish field. Whatever you submit there is sent without a name and without an account to a Cloudflare Worker and stored there: for the survey only the answer categories you picked, for the wish the sentence you typed, plus in both cases a random identifier generated in your browser (so that one device counts only once), the language of the page and the year. Do not enter personal data in the wish field. The optional microphone for blowing out the candle is evaluated exclusively locally in your browser; nothing is recorded or transmitted, and the permission ends after 30 seconds at the latest.",
     "datensicherheit": "Data security:"
@@ -107,9 +107,9 @@
     "cloud_optional": "Cloud (optional):",
     "abschnitt_4": "section 4",
     "schattenberichtsheft_verschluesselter_tr": "Shadow report book (encrypted vault)",
-    "das_schattenberichtsheft_speichert_seine": "The shadow report book stores its entries in a separate area encrypted with AES-256-GCM. A randomly generated master key encrypts both entries and evidence; that master key is itself stored encrypted inside the vault, protected by your vault password (PBKDF2). The password does not leave your device — it is neither stored anywhere nor transmitted.",
-    "beweismittel_fotos_pdfs_schreiben_und": "Evidence — photos, PDFs, letters and recordings — is stored in the same vault. It is kept unchanged and encrypted in your browser's database (IndexedDB). We never transmit it; it leaves your device only if you export a backup yourself.",
-    "dieser_tresor_bleibt_standardmaessig_aus": "By default this vault stays exclusively on your device. It is not transferred to the cloud even when cloud sync is active for the rest of your data. You can share it explicitly via the vault menu under “Cloud sharing”; doing so requires entering your vault password. While sharing is active, only the encrypted block containing your entries is transferred — the evidence files themselves stay on your device even then. The transferred contents are not readable by us or by the hosting provider. If you turn sharing off, the copy is removed from the cloud with the next upload.",
+    "das_schattenberichtsheft_speichert_seine": "The shadow report book stores its entries in a separate area encrypted with AES-256-GCM. A randomly generated master key encrypts both entries and evidence; that master key is itself stored encrypted inside the vault, protected by your vault password (PBKDF2). The password does not leave your device: it is neither stored anywhere nor transmitted.",
+    "beweismittel_fotos_pdfs_schreiben_und": "Evidence (photos, PDFs, letters and recordings) is stored in the same vault. It is kept unchanged and encrypted in your browser's database (IndexedDB). We never transmit it; it leaves your device only if you export a backup yourself.",
+    "dieser_tresor_bleibt_standardmaessig_aus": "By default this vault stays exclusively on your device. It is not transferred to the cloud even when cloud sync is active for the rest of your data. You can share it explicitly via the vault menu under “Cloud sharing”; doing so requires entering your vault password. While sharing is active, only the encrypted block containing your entries is transferred. The evidence files themselves stay on your device even then. The transferred contents are not readable by us or by the hosting provider. If you turn sharing off, the copy is removed from the cloud with the next upload.",
     "sicherheitsmassnahmen": "Security measures",
     "browsersicherheit": "Browser security:",
     "lokale_kontrolle": "Local control:",
@@ -163,7 +163,7 @@
     "produktverbesserung": "Product improvement",
     "fehlerbehebung": "Bug fixing",
     "datenvorschau_transparenz": "Data preview & transparency",
-    "direkt_ueber_dem_absendeknopf_finden": "Directly above the send button you will find the “Which data is sent?” button. It opens a table listing every field with its actual value in the currently selected mode — exactly what the email will contain. Next to it, “View email template” shows how the message arrives at the developer.",
+    "direkt_ueber_dem_absendeknopf_finden": "Directly above the send button you will find the “Which data is sent?” button. It opens a table listing every field with its actual value in the currently selected mode, so exactly what the email will contain. Next to it, “View email template” shows how the message arrives at the developer.",
     "widerruf_der_einwilligung": "Withdrawal of consent",
     "sie_koennen_ihre_einwilligung_jederzeit": "You can withdraw your consent at any time by unticking the checkbox. A withdrawal does not affect the lawfulness of processing carried out up to that point.",
     "openrouter_privacy_policy": "OpenRouter Privacy Policy",
@@ -223,7 +223,6 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(f) GDPR: the legitimate interest in providing the requested text generation and protecting the shared quota from abuse."
   },
   "dsMcpH": {
-    "f_kiassistent_verbinden_claude_chatgpt": "f) KI-Assistent verbinden (Claude, ChatGPT und andere)",
     "e_kiassistent_verbinden_claude_chatgpt": "e) Connecting an AI assistant (Claude, ChatGPT and others)"
   },
   "dsMcpP": {
@@ -251,7 +250,6 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(a) GDPR (your consent when connecting, when switching on “Allow reading”, or for each extended right in the shadow report book)."
   },
   "dsSprH": {
-    "g_spracheingabe_ueber_das_mikrofon": "g) Spracheingabe über das Mikrofon",
     "f_spracheingabe_ueber_das_mikrofon": "f) Voice input via the microphone"
   },
   "dsSprP": {
@@ -270,7 +268,6 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(a) GDPR (your consent by tapping the microphone and granting permission in the browser). You can withdraw microphone permission at any time in your browser settings."
   },
   "dsStripeH": {
-    "h_kauf_des_ausbildungspasses_stripe": "h) Kauf des Ausbildungs-Passes (Stripe, PayPal)",
     "g_kauf_des_ausbildungspasses_stripe": "g) Buying the training pass (Stripe, PayPal)"
   },
   "dsStripeP": {
@@ -307,7 +304,6 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(b) GDPR (contract with the company) and, for the apprentices’ data, Art. 6(1)(f) GDPR (legitimate interest of the company and of MyWorkLog in assigning paid passes and informing about their whereabouts)."
   },
   "dsWrH": {
-    "i_vertrag_online_widerrufen": "i) Vertrag online widerrufen",
     "h_vertrag_online_widerrufen": "h) Withdrawing from a contract online"
   },
   "dsWrP": {
@@ -323,7 +319,6 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(c) GDPR (obligation to provide a withdrawal function and acknowledgement of receipt under § 356a BGB). We keep the declaration as proof until the limitation period expires and delete it automatically after four years."
   },
   "dsErH": {
-    "j_berichtshefterinnerung_aufs_handy_supa": "j) Berichtsheft-Erinnerung aufs Handy (Supabase, Push-Dienste)",
     "i_berichtshefterinnerung_aufs_handy_supa": "i) Report book reminder on your phone (Supabase, push services)"
   },
   "dsErP": {
@@ -345,7 +340,6 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(a) GDPR (turning on the reminder and allowing notifications)."
   },
   "dsBtH": {
-    "k_verbindung_mit_dem_ausbildungsbetrieb": "k) Verbindung mit dem Ausbildungsbetrieb (Supabase)",
     "j_verbindung_mit_dem_ausbildungsbetrieb": "j) Connection to the training company (Supabase)"
   },
   "dsBtP": {
@@ -373,7 +367,6 @@
     "rechtsgrundlage_ist_art_6_abs": "The legal basis is Art. 6(1)(b) GDPR (providing the requested connection) and, for the training progress, Art. 6(1)(f) GDPR (legitimate interest of the company in planning and documenting training according to the training framework plan)."
   },
   "dsFreundeH": {
-    "l_freunde_einladen_supabase": "l) Freunde einladen (Supabase)",
     "k_freunde_einladen_supabase": "k) Invite friends (Supabase)"
   },
   "dsFreundeP": {
@@ -456,10 +449,10 @@
     "kein_marketingtracking": "No marketing tracking:"
   },
   "dsKiLs": {
-    "fuer_die_cloudki_liegt_im": "For the cloud AI, local storage also holds a random device identifier that the server uses to assign the daily quota (see section 4 — Cloud AI). It contains no personal data."
+    "fuer_die_cloudki_liegt_im": "For the cloud AI, local storage also holds a random device identifier that the server uses to assign the daily quota (see section 4, Cloud AI). It contains no personal data."
   },
   "dsFreundeLs": {
-    "fuer_freunde_einladen_liegen_im": "For “Invite friends”, local storage holds the invitation code from a link and details about the current state (see section 4 — Invite friends)."
+    "fuer_freunde_einladen_liegen_im": "For “Invite friends”, local storage holds the invitation code from a link and details about the current state (see section 4, Invite friends)."
   },
   "s7": {
     "myworklog_kann_links_zu_externen": "MyWorkLog may contain links to external websites. We are not responsible for their data protection practices:",
@@ -516,9 +509,9 @@
     "diese_anwendung_ist_datenschutzfreundlic": "This application is designed to be privacy-friendly because:",
     "inhaltliche_daten_standardmaessig_aussch": "Content data is stored exclusively locally in your browser by default",
     "externe_dienste_cloudsync_feedback_nur": "External services (cloud sync, feedback) are only used upon your active action and with explicit consent",
-    "kein_werbetracking_kein_profiling_und": "No advertising tracking, no profiling and no cross-site following takes place — the reach and product analytics are anonymous, cookie-free and EU-hosted",
+    "kein_werbetracking_kein_profiling_und": "No advertising tracking, no profiling and no cross-site following takes place; the reach and product analytics are anonymous, cookie-free and EU-hosted",
     "cookies_durch_den_hostingprovider_auf": "Cookies from the hosting provider are limited to what is technically necessary (security/bot protection)",
-    "sie_jederzeit_ihre_betroffenenrechte_aus": "You can exercise your data-subject rights at any time — most of them directly in the app",
+    "sie_jederzeit_ihre_betroffenenrechte_aus": "You can exercise your data-subject rights at any time, most of them directly in the app",
     "transparenz_ueber_alle_datenverarbeitung": "Transparency about all data-processing operations is documented in this policy",
     "beschwerderecht": "Right to complain:",
     "bayerische_landesamt_fuer_datenschutzauf": "Bavarian State Office for Data Protection Supervision (BayLDA)"

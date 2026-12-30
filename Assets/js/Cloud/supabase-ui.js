@@ -42,7 +42,7 @@ function authFehlerText(error) {
 
     if (code === 429 || s.includes('rate limit') || s.includes('too many requests')) {
         return 'Gerade wurden zu viele Anmelde-Mails verschickt. Versuch es in etwa einer '
-             + 'Stunde noch einmal — oder melde dich mit einem Google-Konto an, '
+             + 'Stunde noch einmal. Oder melde dich mit einem Google-Konto an, '
              + 'dafür braucht es keine E-Mail.';
     }
     /* Passkeys. Der haeufigste Fall ist harmlos: der Nutzer bricht den
@@ -50,7 +50,7 @@ function authFehlerText(error) {
        Geraet gar kein passender Schluessel liegt. Die beiden Faelle sind vom
        Browser NICHT zu unterscheiden, deshalb nennt der Text beide. */
     if (passkeyAbgebrochen(error)) {
-        return 'Die Passkey-Anmeldung wurde abgebrochen — oder auf diesem Gerät '
+        return 'Die Passkey-Anmeldung wurde abgebrochen, oder auf diesem Gerät '
              + 'liegt noch keiner für MyWorkLog. Richte ihn einmalig in den '
              + 'Einstellungen unter Cloud ein.';
     }

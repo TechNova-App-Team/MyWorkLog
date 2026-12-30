@@ -84,11 +84,8 @@
         const name = (typeof mwlAnzeigeName === 'function') ? mwlAnzeigeName() : '';
         if (name) gEl.textContent = wort + ',';
         else {
-            gEl.textContent = T('Willkommen zurück,', 'Welcome back,');
-            nEl.innerHTML = '';
-            nEl.appendChild(document.createTextNode(wort));
-            const p = el('span', 'dn-dotmark', '.');
-            nEl.appendChild(p);
+            gEl.textContent = '';
+            nEl.textContent = wort;
         }
         const q = document.getElementById('dnQuote');
         const z = ZITATE[h % ZITATE.length];

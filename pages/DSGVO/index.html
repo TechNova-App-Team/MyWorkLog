@@ -23,7 +23,7 @@
     <link rel="alternate" hreflang="en" href="https://myworklog.de/en/DSGVO/">
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/DSGVO/">
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
-    <link rel="stylesheet" href="/Assets/css/dsgvo-icons.css?v=9038f85680">
+    <link rel="stylesheet" href="/Assets/css/dsgvo-icons.css?v=d6f4b19ec5">
     <link rel="stylesheet" href="/Assets/fonts/geist-e2e2f2cf.css?v=0f81469db0">
     <style>
         :root {
@@ -77,7 +77,6 @@
             overflow: clip;
             padding: clamp(40px, 5vw, 76px) var(--rand);
             border-bottom: 1px solid var(--border-strong);
-            background: radial-gradient(ellipse at 82% 55%, var(--ton), transparent 60%);
         }
         .gravur {
             position: absolute;
@@ -90,7 +89,8 @@
         }
         .header h1 {
             font-size: clamp(2.4rem, 5.85vw, 4.45rem);
-            letter-spacing: -.062em;
+            font-weight: 600;
+            letter-spacing: -.02em;
             line-height: 1.06;
             color: var(--text-main);
             overflow-wrap: anywhere;
@@ -147,7 +147,7 @@
             align-items: center;
             gap: 14px;
             font-size: clamp(1.45rem, 2.4vw, 2rem);
-            letter-spacing: -.04em;
+            letter-spacing: -.02em;
             line-height: 1.2;
             text-wrap: balance;
             margin-bottom: 20px;
@@ -222,7 +222,7 @@
             .section + .section { margin-top: 20pt; padding: 0; }
         }
     </style>
-    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
@@ -286,7 +286,7 @@
                 <use href="#icon-lock" x="-26" y="-26" width="52" height="52"/>
             </svg>
             <h1>Datenschutz&shy;erklärung</h1>
-            <p>Transparenz & Kontrolle — erfahre genau, wie MyWorkLog deine Daten schützt.</p>
+            <p>Transparenz & Kontrolle: erfahre genau, wie MyWorkLog deine Daten schützt.</p>
             <dl class="doc-meta">
                 <div>
                     <dt>Fassung</dt>
@@ -344,7 +344,7 @@
                     <use xlink:href="#icon-bell" />
                 </svg><strong>Wichtig:</strong> Diese Anwendung speichert Daten <strong>standardmäßig lokal in Ihrem
                     Browser</strong> (Local Storage). Eine Übermittlung an Server erfolgt ausschließlich bei optionaler
-                Cloud-Synchronisation oder der Feedback-Funktion – jeweils mit Ihrer <strong>ausdrücklichen
+                Cloud-Synchronisation oder der Feedback-Funktion, jeweils mit Ihrer <strong>ausdrücklichen
                     Einwilligung</strong> (siehe <a href="#s4">Abschnitt 4</a>).
             </div>
         </div>
@@ -387,22 +387,22 @@
                 findet dabei nicht statt.</p>
             <p>Erfasst werden:</p>
             <ul>
-                <li><strong>Seitenaufrufe und Seitenwechsel</strong> — welche Seite wann aufgerufen und verlassen wurde
+                <li><strong>Seitenaufrufe und Seitenwechsel</strong>: welche Seite wann aufgerufen und verlassen wurde
                 </li>
-                <li><strong>Technische Merkmale</strong> — Browser, Betriebssystem, Gerätetyp, Bildschirm- und
+                <li><strong>Technische Merkmale</strong>: Browser, Betriebssystem, Gerätetyp, Bildschirm- und
                     Fenstergröße, Spracheinstellung</li>
-                <li><strong>Ungefährer Standort</strong> — Land, Region und Stadt, abgeleitet aus der IP-Adresse. Die
+                <li><strong>Ungefährer Standort</strong>: Land, Region und Stadt, abgeleitet aus der IP-Adresse. Die
                     IP-Adresse selbst wird nicht gespeichert.</li>
-                <li><strong>Ladeperformance (Web Vitals)</strong> — technische Messwerte wie die Ladezeit des größten
+                <li><strong>Ladeperformance (Web Vitals)</strong>: technische Messwerte wie die Ladezeit des größten
                     sichtbaren Inhalts (LCP). Reine Zeitmessung, kein Personenbezug.</li>
-                <li><strong>Feature-Nutzung</strong> — gezählt wird, <em>dass</em> eine Aktion stattgefunden hat
+                <li><strong>Feature-Nutzung</strong>: gezählt wird, <em>dass</em> eine Aktion stattgefunden hat
                     (z.&nbsp;B. „Eintrag erstellt", „Timer benutzt", „Daten exportiert"), zusammen mit einer groben
-                    Kategorie (etwa der Eintragstyp). <strong>Inhalte werden dabei nicht übertragen</strong> — keine
+                    Kategorie (etwa der Eintragstyp). <strong>Inhalte werden dabei nicht übertragen</strong>: keine
                     Arbeitszeiten, keine Notizen, keine Projekte, keine Namen, keine Beträge. Ihre Einträge bleiben
                     ausschließlich in Ihrem Browser.</li>
-                <li><strong>Fehlerberichte</strong> — schlägt etwas fehl (ein Programmfehler, eine Anmeldung, eine
-                    Synchronisierung), wird gezählt, <em>dass</em> es passiert ist, mit der Art des Fehlers und — bei
-                    Programmfehlern — Dateiname und Zeilennummer im Quelltext der App. <strong>Die Fehlermeldung selbst
+                <li><strong>Fehlerberichte</strong>: schlägt etwas fehl (ein Programmfehler, eine Anmeldung, eine
+                    Synchronisierung), wird gezählt, <em>dass</em> es passiert ist, mit der Art des Fehlers und, bei Programmfehlern,
+                    Dateiname und Zeilennummer im Quelltext der App. <strong>Die Fehlermeldung selbst
                     wird nicht übertragen</strong>, ebenso wenig Ihre Eingaben.</li>
             </ul>
             <p>PostHog ist so konfiguriert, dass <strong>keine Personenprofile</strong> angelegt werden
@@ -498,11 +498,10 @@
             <p>Einzelne Zeiteinträge, Notizen, Projektnamen und sämtliche Inhalte des Schatten-Berichtshefts werden in
                 keinem der beiden Modi übertragen. Der Versand erfolgt erst nach Ihrer ausdrücklichen Einwilligung, und
                 Sie können sich vorher jedes einzelne Feld mit seinem tatsächlichen Wert anzeigen lassen. Die
-                vollständige Feldliste steht in <a href="#s4">Abschnitt 4 —
-                    Datenweitergabe</a>.</p>
+                vollständige Feldliste steht in <a href="#s4">Abschnitt 4: Datenweitergabe</a>.</p>
 
             <h3>Wünsche und Umfragen (optional)</h3>
-            <p>Gelegentlich stellt MyWorkLog eine kurze Umfrage oder – am Geburtstag des Entwicklers – ein Wunschfeld
+            <p>Gelegentlich stellt MyWorkLog eine kurze Umfrage oder, am Geburtstag des Entwicklers, ein Wunschfeld
                 ein. Was Sie dort abschicken, geht ohne Namen und ohne Konto an einen Cloudflare Worker und wird dort
                 gespeichert: bei der Umfrage nur die gewählten Antwortkategorien, beim Wunsch der eingegebene Satz, dazu
                 jeweils eine zufällige, in Ihrem Browser erzeugte Kennung (damit ein Gerät nur einmal zählt), die
@@ -539,16 +538,16 @@
             <p>Das Schatten-Berichtsheft speichert seine Einträge in einem eigenen, mit AES-256-GCM verschlüsselten
                 Bereich. Ein zufällig erzeugter Hauptschlüssel verschlüsselt Einträge und Beweismittel; dieser
                 Hauptschlüssel liegt selbst verschlüsselt im Tresor und wird durch Ihr Tresor-Passwort gesichert
-                (PBKDF2). Das Passwort verlässt Ihr Gerät nicht — es wird nirgends gespeichert und auch nicht
+                (PBKDF2). Das Passwort verlässt Ihr Gerät nicht: es wird nirgends gespeichert und auch nicht
                 übertragen.</p>
-            <p>Beweismittel — Fotos, PDFs, Schreiben und Aufnahmen — legen Sie im selben Tresor ab. Sie werden
+            <p>Beweismittel (Fotos, PDFs, Schreiben und Aufnahmen) legen Sie im selben Tresor ab. Sie werden
                 unverändert und verschlüsselt in der Datenbank Ihres Browsers (IndexedDB) gespeichert. Wir übertragen
                 sie zu keinem Zeitpunkt; sie verlassen Ihr Gerät nur, wenn Sie selbst ein Backup exportieren.</p>
             <p>Dieser Tresor bleibt standardmäßig ausschließlich auf Ihrem Gerät. Er wird selbst dann nicht in die Cloud
                 übertragen, wenn die Cloud-Synchronisation für Ihre übrigen Daten aktiv ist. Sie können ihn im
                 Tresor-Menü unter „Cloud-Freigabe" ausdrücklich freigeben; das erfordert die Eingabe Ihres
                 Tresor-Passworts. Ist die Freigabe aktiv, wird ausschließlich der verschlüsselte Block mit Ihren
-                Einträgen übertragen — die Beweismittel selbst bleiben auch dann auf Ihrem Gerät. Die übertragenen
+                Einträgen übertragen. Die Beweismittel selbst bleiben auch dann auf Ihrem Gerät. Die übertragenen
                 Inhalte sind für uns und für den Hosting-Anbieter nicht lesbar. Heben Sie die Freigabe auf, wird die
                 Kopie beim nächsten Hochladen aus der Cloud entfernt.</p>
 
@@ -645,8 +644,8 @@
 
             <h4>Datenmodus „Vollständig"</h4>
             <p>Wenn Sie den Datenmodus auf „Vollständig" umschalten, werden <strong>zusätzlich</strong> die folgenden
-                Daten übermittelt. Es handelt sich um zusammengefasste Kennzahlen, nicht um Ihre einzelnen Einträge —
-                anonym sind sie dennoch nicht, da Ihr Name aus dem Minimal-Modus mitgesendet wird:</p>
+                Daten übermittelt. Es handelt sich um zusammengefasste Kennzahlen, nicht um Ihre einzelnen Einträge.
+                Anonym sind sie dennoch nicht, da Ihr Name aus dem Minimal-Modus mitgesendet wird:</p>
             <ul>
                 <li>Gesamtstatistik: Anzahl Einträge, Gesamtstunden, Saldo sowie die Verteilung auf Arbeit, Schule,
                     Urlaub, Krankheit und Feiertage</li>
@@ -672,7 +671,7 @@
 
             <h4>Datenvorschau &amp; Transparenz</h4>
             <p>Direkt über dem Absende-Knopf finden Sie die Schaltfläche „Welche Daten werden gesendet?". Sie öffnet
-                eine Tabelle mit allen Feldern und deren tatsächlichen Werten im gerade gewählten Modus — also genau
+                eine Tabelle mit allen Feldern und deren tatsächlichen Werten im gerade gewählten Modus, also genau
                 das, was die E-Mail enthalten wird. Daneben zeigt „E-Mail-Vorlage ansehen", wie die Nachricht beim
                 Entwickler ankommt.</p>
 
@@ -861,17 +860,17 @@
             <ul>
                 <li><strong>Local Storage:</strong> Persistente Speicherung Ihrer Zeiteinträge, Einstellungen und
                     Präferenzen. Zusätzlich liegt hier die zufällige Kennung, mit der die Reichweitenmessung
-                    wiederkehrende Sitzungen unterscheidet (siehe Abschnitt 2 — PostHog). Sie enthält keine
+                    wiederkehrende Sitzungen unterscheidet (siehe Abschnitt 2, PostHog). Sie enthält keine
                     personenbezogenen Angaben.</li>
                 <li id="dsKiLs">Für die Cloud-KI liegt im Local Storage außerdem eine zufällige Gerätekennung, mit der
-                    der Server das Tageskontingent zuordnet (siehe Abschnitt 4 — Cloud-KI). Sie enthält keine
+                    der Server das Tageskontingent zuordnet (siehe Abschnitt 4, Cloud-KI). Sie enthält keine
                     personenbezogenen Angaben.</li>
-                <li id="dsFreundeLs">Für „Freunde einladen“ liegen im Local Storage der Einladungscode aus einem Link und Angaben zum Stand (siehe Abschnitt 4 — Freunde einladen).</li>
+                <li id="dsFreundeLs">Für „Freunde einladen“ liegen im Local Storage der Einladungscode aus einem Link und Angaben zum Stand (siehe Abschnitt 4, Freunde einladen).</li>
                 <li><strong>Session Storage:</strong> Temporäre Speicherung für die laufende Sitzung (wird beim
                     Schließen des Tabs gelöscht).</li>
                 <li><strong>Service Worker / Cache Storage:</strong> Offline-Fähigkeit und schnelleres Laden (PWA).</li>
                 <li><strong>IndexedDB:</strong> Speichert die Beweismittel des Schatten-Berichtshefts (Fotos, PDFs,
-                    Schreiben, Aufnahmen) in verschlüsselter Form. Nur dafür — Ihre übrigen Daten liegen im Local
+                    Schreiben, Aufnahmen) in verschlüsselter Form. Nur dafür. Ihre übrigen Daten liegen im Local
                     Storage.</li>
             </ul>
             <p>Diese Mechanismen sind für den Betrieb der Anwendung <strong>unbedingt erforderlich</strong> im Sinne des
@@ -880,20 +879,20 @@
 
             <h3>Cookies durch unseren Hosting-Provider (Cloudflare)</h3>
             <p>Da diese Anwendung über die Infrastruktur von <strong>Cloudflare, Inc.</strong> ausgeliefert wird (siehe
-                Abschnitt 2 — Hosting), kann Cloudflare im Rahmen seines Bot- und DDoS-Schutzes Cookies in Ihrem Browser
+                Abschnitt 2, Hosting), kann Cloudflare im Rahmen seines Bot- und DDoS-Schutzes Cookies in Ihrem Browser
                 setzen. Diese Cookies werden <strong>nicht</strong> von MyWorkLog gesteuert und lassen sich technisch
                 nicht abschalten, ohne die Sicherheitsfunktionen der Plattform zu deaktivieren. Sie treten je nach
                 Risiko-Einschätzung der Anfrage nicht immer auf.</p>
 
             <p>Folgende Cookies kann Cloudflare setzen:</p>
             <ul>
-                <li><strong><code>__cf_bm</code></strong> (Cloudflare Bot Management) — Unterscheidet menschliche von
+                <li><strong><code>__cf_bm</code></strong> (Cloudflare Bot Management): Unterscheidet menschliche von
                     automatisierten Anfragen, schützt vor Bots und Scraping. <strong>Laufzeit:</strong> ca. 30 Minuten
                     ab letzter Aktivität. <strong>Anbieter:</strong> Cloudflare, Inc.</li>
-                <li><strong><code>cf_clearance</code></strong> — Wird nur gesetzt, wenn Cloudflare eine
+                <li><strong><code>cf_clearance</code></strong>: Wird nur gesetzt, wenn Cloudflare eine
                     Sicherheitsüberprüfung (Challenge) erfolgreich abgeschlossen hat. <strong>Laufzeit:</strong> bis zu
                     30 Tage. <strong>Anbieter:</strong> Cloudflare, Inc.</li>
-                <li><strong><code>_cfuvid</code></strong> — Ergänzt <code>__cf_bm</code> bei der Erkennung legitimer
+                <li><strong><code>_cfuvid</code></strong>: Ergänzt <code>__cf_bm</code> bei der Erkennung legitimer
                     Anfragen. <strong>Laufzeit:</strong> Session (wird beim Schließen des Browsers gelöscht).
                     <strong>Anbieter:</strong> Cloudflare, Inc.</li>
             </ul>
@@ -1057,11 +1056,11 @@
                 <li>Inhaltliche Daten standardmäßig ausschließlich lokal in Ihrem Browser gespeichert sind</li>
                 <li>Externe Dienste (Cloud-Sync, Feedback) nur auf Ihre aktive Aktion hin und mit
                     ausdrücklicher Einwilligung genutzt werden</li>
-                <li>Kein Werbe-Tracking, kein Profiling und keine websiteübergreifende Verfolgung stattfindet — die
+                <li>Kein Werbe-Tracking, kein Profiling und keine websiteübergreifende Verfolgung stattfindet; die
                     Reichweiten- und Produktanalyse ist anonym, cookiefrei und EU-gehostet</li>
                 <li>Cookies durch den Hosting-Provider auf das technisch Notwendige (Sicherheit/Bot-Schutz) beschränkt
                     sind</li>
-                <li>Sie jederzeit Ihre Betroffenenrechte ausüben können — die meisten davon direkt in der App</li>
+                <li>Sie jederzeit Ihre Betroffenenrechte ausüben können, die meisten davon direkt in der App</li>
                 <li>Transparenz über alle Datenverarbeitungsvorgänge in dieser Erklärung dokumentiert ist</li>
             </ul>
 

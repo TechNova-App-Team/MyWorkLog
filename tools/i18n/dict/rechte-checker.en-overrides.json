@@ -1,11 +1,11 @@
 {
   "__title": "Rights and duties as a trainee: is your boss allowed to do that? | MyWorkLog",
-  "__metaDescription": "Rights and duties as a trainee: over 100 everyday cases – overtime, vacation entitlement, protection against dismissal, vocational school, illness – with the law, tips and an email template. Free.",
+  "__metaDescription": "Rights and duties as a trainee: over 100 everyday cases (overtime, vacation entitlement, protection against dismissal, vocational school, illness) with the law, tips and an email template. Free.",
   "app.rechtechecker": "Rights Checker",
-  "app.das": "that",
+  "app.darf_der_chef_das": "Is your boss allowed to do that?",
+  "app.such_deine_situation_oder_waehl": "Look up your situation or pick a case. Each one tells you what the law says, with the section from the BBiG, JArbSchG or ArbZG, tips and an email template.",
   "app.szenarien": "Scenarios",
   "app.kategorien": "Categories",
-  "app.rechtsgrundlage": "Legal basis",
   "app.szenario_suchen": "Search scenario",
   "app.berufsbildungsgesetz_bbig": "Vocational Training Act (BBiG)",
   "app.jugendarbeitsschutzgesetz_jarbschg": "Youth Employment Protection Act (JArbSchG)",
@@ -28,13 +28,13 @@
   "catFilters.mitbestimmung": "Co-determination",
   "noResults.kein_szenario_gefunden": "No scenario found",
   "noResults.versuch_andere_suchbegriffe_oder_waehle": "Try different search terms or pick another category.",
-  "searchInput.beschreib_dein_problem_zb_mein": "Describe your problem… e.g. 'My boss wants me to come in on Saturday'",
+  "searchInput.was_ist_passiert": "What happened?",
   "scenariosGrid.szenarien_zur_azubirechtslage": "Scenarios on apprentice legal rights",
   "__jsonLd": {
     "faq": {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "name": "Can my boss do that? – Apprentice Rights Checker",
+      "name": "Can my boss do that? Apprentice Rights Checker",
       "description": "Interactive rights checker for trainees and apprentices in Germany, with scenarios on overtime, holiday, dismissal, vocational school and more.",
       "inLanguage": "en",
       "mainEntity": [
@@ -91,7 +91,7 @@
           "name": "Does my trainer have to provide tools and work materials?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The training company is obliged to provide training materials free of charge – tools, materials, specialist books and any prescribed work clothing (§ 14 (1) no. 3 BBiG)."
+            "text": "Yes. The training company is obliged to provide training materials free of charge: tools, materials, specialist books and any prescribed work clothing (§ 14 (1) no. 3 BBiG)."
           }
         }
       ]
@@ -99,7 +99,7 @@
     "webapp": {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Can my boss do that? – Apprentice Rights Checker",
+      "name": "Can my boss do that? Apprentice Rights Checker",
       "description": "Interactive rights checker for trainees and apprentices. Check your rights under the German BBiG, JArbSchG and ArbZG.",
       "url": "https://myworklog.de/en/rechte-checker/",
       "applicationCategory": "EducationalApplication",
@@ -146,10 +146,10 @@
   "catFilters.krankheit": "Sickness",
   "catFilters.privates": "Private life",
   "app.rechtsstand": "Legal status:",
-  "__ogTitle": "Rights and duties as a trainee – is your boss allowed to do that?",
-  "__ogDescription": "Over 100 cases from everyday training: what your boss may and may not do – with the relevant law (BBiG, JArbSchG, ArbZG), tips and a ready-made email template.",
-  "__twitterTitle": "Rights and duties as a trainee – is your boss allowed to do that?",
-  "__twitterDescription": "Check the legal situation as a trainee straight away – with the law, tips and email templates.",
+  "__ogTitle": "Rights and duties as a trainee: is your boss allowed to do that?",
+  "__ogDescription": "Over 100 cases from everyday training: what your boss may and may not do, with the relevant law (BBiG, JArbSchG, ArbZG), tips and a ready-made email template.",
+  "__twitterTitle": "Rights and duties as a trainee: is your boss allowed to do that?",
+  "__twitterDescription": "Check the legal situation as a trainee straight away, with the law, tips and email templates.",
   "heroBadge.azubibodyguard": "Trainee bodyguard",
   "rcOftT.haeufig_gesucht": "Frequently searched",
   "rcAlleT.alle_faelle": "All cases",

@@ -13,7 +13,7 @@
         email: 'Please enter a valid email address.',
         senden: 'Sending…',
         fehlt: 'Please check the marked fields.',
-        netz: 'No connection to our server. Please try again, or send your withdrawal to support@myworklog.de — that counts just the same.',
+        netz: 'No connection to our server. Please try again, or send your withdrawal to support@myworklog.de. That counts just the same.',
         mailOk: 'A confirmation of receipt is on its way to {email}.',
         mailSpaeter: 'The email confirmation could not be sent right away; we will send it shortly. Your declaration has been received and is saved.',
     } : {

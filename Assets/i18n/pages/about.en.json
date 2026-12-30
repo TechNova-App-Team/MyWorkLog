@@ -3,23 +3,22 @@
     "zum_inhalt_springen": "Skip to content"
   },
   "navbar": {
-    "work": "Work",
     "produkt": "Product",
     "ausprobieren": "Try it",
-    "features": "Features",
+    "funktionen": "Features",
     "datenfluss": "Data flow",
-    "journey": "Journey",
+    "werdegang": "Timeline",
     "team": "Team",
     "app_oeffnen": "Open App"
   },
   "railTicks": {
     "ein_blick": "A look",
     "ausprobieren": "Try it",
-    "features": "Features",
+    "funktionen": "Features",
     "kennzahlen": "Numbers",
     "grundsaetze": "Principles",
     "datenfluss": "Data flow",
-    "journey": "Journey",
+    "werdegang": "Timeline",
     "team": "Team"
   },
   "railHead": {
@@ -29,7 +28,7 @@
     "ausbildung": "Training,",
     "erfasst": "tracked.",
     "zeiterfassung_berichtsheft_fuer_auszubil": "Time tracking & report book for apprentices.",
-    "gleitzeitkonto_digitales_berichtsheft_ue": "Flextime account, digital report book, overtime calculator & working hours log. 100% offline, GDPR-compliant, and designed for your apprenticeship.",
+    "gleitzeitkonto_berichtsheft_ueberstunden": "Flextime account, report book, overtime and working-time record in one app. It runs without a network, and your data stays on your device.",
     "jetzt_starten": "Get started",
     "ausprobieren": "Try it",
     "fuer_ausbilder": "For trainers",
@@ -39,9 +38,9 @@
   },
   "film": {
     "ein_blick_in_die_app": "A look inside the app",
-    "morgens_aufmachen_und_alles_steht": "Open it in the morning, and everything is there.",
+    "die_erste_seite_zeigt_deinen": "The first screen shows where you stand.",
     "dein_stand": "Where you stand",
-    "wochenstunden_und_gleitzeit_ganz_oben": "Weekly hours and flextime right at the top. No maths, no searching.",
+    "wochenstunden_und_gleitzeit_stehen_ganz": "Weekly hours and flextime are right at the top.",
     "deine_woche": "Your week",
     "jeder_tag_ein_punkt_auf": "Each day a point on the line, today highlighted, the hours per day below.",
     "heute": "Today",
@@ -54,7 +53,7 @@
   },
   "demos": {
     "ausprobieren": "Try it",
-    "probier_es_aus_bevor_du": "Try it before you install it.",
+    "ausprobieren_ohne_etwas_zu_installieren": "Try it without installing anything.",
     "drei_ausschnitte_aus_der_app": "Three pieces of the app, right here on the page. Example values: 8 hours daily target, 30 minutes break."
   },
   "deUhr": {
@@ -125,15 +124,14 @@
     "entwickelt_in_deutschland": "Built in Germany",
     "ihkvordrucke": "IHK forms",
     "amtliche_formulare": "Official templates",
-    "azubi_zeiterfassung": "apprentice time tracking",
-    "gleitzeitkonto_digitales_berichtsheft_ue": "Flextime account, digital report book & overtime calculator — free, offline, GDPR-compliant. Join more than 2,800 apprentices.",
+    "zeiterfassung_fuer_deine_ausbildung": "Time tracking for your apprenticeship",
+    "gleitzeitkonto_berichtsheft_und_ueberstu": "Flextime account, report book and overtime calculator. Free, usable offline and GDPR-compliant.",
     "kostenlos_starten": "Start for free",
-    "features_ansehen": "See features"
+    "funktionen_ansehen": "See features"
   },
   "screens": {
-    "so_sieht_es_aus": "What it looks like",
-    "echte_aufnahmen_keine_attrappen": "Real screenshots, no mock-ups.",
-    "berichtsheft_und_rechtechecker_so_wie": "Report book and rights checker as they look today — the report book captured with sample data.",
+    "aufnahmen_aus_der_app": "Screenshots from the app",
+    "berichtsheft_und_rechtechecker_so_wie": "Report book and rights checker as they look today. The report book was captured with sample data.",
     "berichtsheft": "Report book.",
     "jede_woche_mit_stand_und": "Every week with status and hours, the year at a glance, the training record as a PDF on your chamber’s form.",
     "rechtechecker": "Rights checker.",
@@ -142,12 +140,12 @@
     "rechtechecker_von_myworklog_fall_ueberst": "MyWorkLog rights checker, overtime case: the question “Do I have to stay longer?”, next to it the short answer “It depends” with a tip and the sections of the Youth Employment Protection Act and the Working Hours Act, below it the full answer"
   },
   "features": {
-    "features": "Features",
-    "alles_was_azubis_fuer_die": "Everything apprentices need for time tracking",
-    "gleitzeitkonto_berichtsheft_ueberstunden": "Flextime account, report book, overtime calculator — one app for everything around your apprenticeship.",
+    "funktionen": "Features",
+    "was_die_app_kann": "What the app does",
+    "zeiterfassung_gleitzeitkonto_berichtshef": "Time tracking, flextime account, report book and overtime calculator for your apprenticeship.",
     "kernprodukt": "Core product",
-    "zeiterfassung_die_mitdenkt": "Time tracking that thinks along",
-    "livetracker_manueller_eintrag_oder_nfcta": "Live tracker, manual entry or an NFC tag at your workstation. Shifts, multiple jobs, vocational school days and holidays are their own entry types — whether your training is technical, commercial or industrial.",
+    "arbeitszeit_erfassen": "Track your hours",
+    "livetracker_manueller_eintrag_oder_nfcta": "Live tracker, manual entry or an NFC tag at your workstation. Shifts, multiple jobs, vocational school days and holidays are their own entry types. That applies to IT specialists as much as to commercial or industrial apprenticeships.",
     "100_ms": "<100 ms",
     "ladezeit": "Load time",
     "60_fps": "60 fps",
@@ -155,25 +153,25 @@
     "0_kb": "0 KB",
     "servertraffic": "Server traffic",
     "berichtsheft_ihkvordrucke": "Report book & IHK forms",
-    "der_ausbildungsnachweis_entsteht_aus_dei": "Your training record is built from your entries and exported as a PDF on the official form of your chamber — DIHK template, revised version or Munich.",
+    "der_ausbildungsnachweis_entsteht_aus_dei": "Your training record is built from your entries and exported as a PDF on the official form of your chamber: DIHK template, revised version or Munich.",
     "dsgvokonform_sicher": "GDPR-compliant & secure",
     "deine_eintraege_bleiben_im_browser": "Your entries stay in your device's browser. Backups are encrypted with AES-256-GCM before the app even offers you the file.",
     "offlinefirst_pwa": "Offline-first PWA",
-    "ein_service_worker_haelt_die": "A service worker keeps the whole app cached. No signal in the workshop? It still runs.",
+    "ein_service_worker_haelt_die": "A service worker keeps the whole app cached. It also runs without a signal, for example in the workshop.",
     "geraetesync_ohne_server": "Device sync without a server",
-    "handy_und_pc_gleichen_sich": "Phone and PC sync directly over WebRTC — device to device, with nothing in between.",
+    "handy_und_pc_gleichen_sich": "Phone and PC sync directly over WebRTC, device to device with nothing in between.",
     "ueberstundenrechner_charts": "Overtime calculator & charts",
     "heatmaps_wochen_und_jahresansicht_progno": "Heatmaps, weekly and yearly views, forecasts. Your flextime account as a picture instead of a table.",
     "freigabe_durch_den_ausbilder": "Approval by the trainer",
-    "der_ausbilder_legt_ein_konto": "The trainer creates an account, connects to the company and signs off weeks with a digital signature — all of the company’s apprentices in one place, free of charge. Without an account, a single week can be countersigned via a link.",
+    "der_ausbilder_legt_ein_konto": "The trainer creates an account, connects to the company and signs off weeks with a digital signature. All of the company’s apprentices are in one place, free of charge. Without an account, a single week can be countersigned via a link.",
     "so_arbeiten_ausbilder_mit_myworklog": "How trainers work with MyWorkLog",
     "ihkexport_einlesen": "Read in the IHK export",
-    "das_digitale_berichtsheft_der_ihk": "The IHK’s digital report book ends on 31 December 2026. Its PDF export can be taken over directly — weeks, days, hours and sign-off status — and carried on in the same report book.",
+    "das_digitale_berichtsheft_der_ihk": "The IHK’s digital report book ends on 31 December 2026. Its PDF export can be taken over directly (weeks, days, hours and sign-off status) and carried on in the same report book.",
     "frist_export_und_import_schritt": "Deadline, export and import step by step"
   },
   "stats": {
     "kennzahlen": "Numbers",
-    "vertrauen_in_zahlen": "Trust in numbers",
+    "nutzung_und_kosten": "Usage and cost",
     "aktive_nutzer": "Active users",
     "verweildauer": "Time on site",
     "engagement": "Engagement",
@@ -189,7 +187,7 @@
   "durationTooltip": {
     "woher_kommt_die_zahl": "Where does this number come from?",
     "die_mittlere_dauer_einer_sitzung": "The average length of a session on myworklog.de, measured by this site’s web analytics.",
-    "gezaehlt_wird_der_besuch_der": "What is counted is the visit to the website — not the time spent in the app itself. That runs in your browser and reports nothing outward."
+    "gezaehlt_wird_der_besuch_der": "What is counted is the visit to the website, not the time spent in the app itself. That runs in your browser and reports nothing outward."
   },
   "engagementTooltip": {
     "wie_wird_das_berechnet": "How is this calculated?",
@@ -200,14 +198,14 @@
   },
   "values": {
     "grundsaetze": "Principles",
-    "was_uns_antreibt": "What drives us",
+    "worauf_die_app_aufbaut": "What the app is built on",
     "drei_entscheidungen_die_jede_weitere": "Three decisions that shape every other one.",
     "privacy": "privacy",
     "daten_gehoeren_dem_nutzer": "Data belongs to the user",
     "deine_eintraege_bleiben_im_browser": "Your entries stay in the browser until you switch on cloud sync yourself. No account needed, no advertising pixels, no profiling. The anonymous usage statistics are cookie-free and publicly viewable.",
     "handwerk": "craft",
     "lieber_richtig_als_schnell": "Right beats fast",
-    "jede_rechnung_im_gleitzeitkonto_ist": "Every calculation in the flextime account is covered by tests. Where a number is uncertain, the app says so — instead of filling in the most plausible one.",
+    "jede_rechnung_im_gleitzeitkonto_ist": "Every calculation in the flextime account is covered by tests. Where a number is uncertain, the app says so instead of filling in the most plausible one.",
     "zugang": "access",
     "ohne_paywall": "No paywall",
     "kostenlos_und_ohne_anmeldung_werkzeuge": "Free and without sign-up. Tools for an apprenticeship should not depend on what somebody can pay."
@@ -215,7 +213,7 @@
   "datenfluss": {
     "datenfluss": "Data flow",
     "alles_laeuft_auf_deinem_geraet": "Everything comes together on your device.",
-    "jede_funktion_liest_und_schreibt": "Every feature reads and writes the same storage in your browser. Four paths lead outside — and each one only when you switch it on. Tap a building block to see what it reads and writes."
+    "jede_funktion_liest_und_schreibt": "Every feature reads and writes the same storage in your browser. Four paths lead outside, and each one only when you switch it on. Tap a building block to see what it reads and writes."
   },
   "dfDevice": {
     "dein_geraet": "Your device"
@@ -228,7 +226,7 @@
     "eintrag_erfassen": "Log an entry"
   },
   "dftEintrag": {
-    "kommen_pause_gehen_der_tag": "Clock in, break, clock out — the day is stored as an entry. A half-finished entry stays as a draft.",
+    "kommen_pause_gehen_der_tag": "Clock in, break, clock out: the day is stored as an entry. A half-finished entry stays as a draft.",
     "liest": "reads",
     "schreibt": "writes"
   },
@@ -236,7 +234,7 @@
     "livetimer": "Live timer"
   },
   "dftTimer": {
-    "laeuft_auch_bei_geschlossenem_tab": "Keeps running with the tab closed, because the start time is stored — not a counter.",
+    "laeuft_auch_bei_geschlossenem_tab": "Keeps running with the tab closed, because what is stored is the start time and not a counter.",
     "liest": "reads",
     "schreibt": "writes"
   },
@@ -270,7 +268,7 @@
     "berufsschule": "Vocational school"
   },
   "dftSchule": {
-    "schultage_faecher_und_noten_je": "School days, subjects and grades per training year — part of your settings, not a separate account.",
+    "schultage_faecher_und_noten_je": "School days, subjects and grades per training year. They are part of your settings, not of a separate account.",
     "liest": "reads",
     "schreibt": "writes"
   },
@@ -278,7 +276,7 @@
     "ihkansicht": "IHK view"
   },
   "dftIhk": {
-    "fehlzeiten_zulassung_vertragsende_gerech": "Absences, exam admission, contract end — calculated from the entries that are already there.",
+    "fehlzeiten_zulassung_und_vertragsende_ge": "Absences, exam admission and contract end, calculated from the entries that are already there.",
     "liest": "reads",
     "schreibt": "writes"
   },
@@ -294,7 +292,7 @@
     "aufgaben": "Tasks"
   },
   "dftAufgaben": {
-    "eigene_seite_mit_eigenen_schluesseln": "Its own page with its own keys — separate from the times, but in the same browser.",
+    "eigene_seite_mit_eigenen_schluesseln": "Its own page with its own keys, separate from the times but in the same browser.",
     "liest": "reads",
     "schreibt": "writes"
   },
@@ -308,7 +306,7 @@
     "auf_diesem_geraet_liegt_noch": "Nothing is stored on this device yet."
   },
   "dftHub": {
-    "ein_datensatz_fuer_eintraege_einstellung": "One record for entries, settings and goals; the report book and the tasks keep their own keys beside it. Clear the site data in your browser and everything is gone — hence the backup on the right.",
+    "ein_datensatz_fuer_eintraege_einstellung": "One record for entries, settings and goals; the report book and the tasks keep their own keys beside it. Clear the site data in your browser and everything is gone. Hence the backup on the right.",
     "kern": "core",
     "daneben": "beside it"
   },
@@ -328,7 +326,7 @@
     "auswertungen": "Analytics"
   },
   "dftAnalyse": {
-    "gleitzeitkonto_heatmaps_prognosen_alles_": "Flextime account, heatmaps, forecasts — all calculated in the browser, none of it stored separately.",
+    "gleitzeitkonto_heatmaps_und_prognosen_we": "Flextime account, heatmaps and forecasts are calculated in the browser, and none of it is stored separately.",
     "liest": "reads",
     "schreibt": "writes",
     "nichts": "nothing"
@@ -353,7 +351,7 @@
     "offlineworker": "Offline worker"
   },
   "dftOffline": {
-    "haelt_die_appdateien_vor_damit": "Keeps the app files ready so it starts without a network. It never touches your entries — those live elsewhere.",
+    "haelt_die_appdateien_vor_damit": "Keeps the app files ready so it starts without a network. Your entries live elsewhere, and it never touches them.",
     "liest": "reads",
     "die_appdateien_nicht_deine_daten": "the app files, not your data",
     "schreibt": "writes"
@@ -370,16 +368,16 @@
     "verschluesseltes_backup": "Encrypted backup"
   },
   "dftBackup": {
-    "der_ganze_datensatz_als_datei": "The whole record as a file, encrypted with your password (AES-GCM, key via PBKDF2). Without the password the file is unreadable — for us too.",
+    "der_ganze_datensatz_als_datei": "The whole record as a file, encrypted with your password (AES-GCM, key via PBKDF2). Without the password the file is unreadable, for us too.",
     "liest": "reads",
     "schreibt": "writes",
     "eine_jsondatei_auf_deinem_geraet": "a .json file on your device"
   },
   "dfMap": {
-    "ausserhalb_deines_geraets_nur_wenn": "Outside your device — only when you switch it on",
+    "ausserhalb_deines_geraets_nur_wenn": "Outside your device, only when you switch it on",
     "liest_und_schreibt_auf_diesem": "reads and writes on this device",
-    "verlaesst_das_geraet_nur_auf": "leaves the device — only at your request",
-    "dazu_kommt_die_anonyme_cookiefreie": "On top of that there is the anonymous, cookie-free usage statistic: it counts page views, not entries. And the shadow report book can additionally back up to your Google Drive on request — again only on click."
+    "verlaesst_das_geraet_nur_auf": "leaves the device, only at your request",
+    "dazu_kommt_die_anonyme_cookiefreie": "On top of that there is the anonymous, cookie-free usage statistic: it counts page views, not entries. And the shadow report book can additionally back up to your Google Drive on request, again only on click."
   },
   "dfCloud": {
     "cloudsync": "Cloud sync",
@@ -395,7 +393,7 @@
     "direkt_verschluesselt": "direct, encrypted"
   },
   "dftP2p": {
-    "zwei_geraete_reden_per_webrtc": "Two devices talk to each other directly over WebRTC, end-to-end encrypted. The pairing code travels by QR or clipboard — no server sees your entries, and without comparing the check digits the channel stays closed.",
+    "zwei_geraete_reden_per_webrtc": "Two devices talk to each other directly over WebRTC, end-to-end encrypted. The pairing code travels by QR or clipboard. No server sees your entries, and without comparing the check digits the channel stays closed.",
     "sendet": "sends",
     "merkt_sich": "remembers"
   },
@@ -404,13 +402,13 @@
     "berichtsheft_auf_klick": "report book, on click"
   },
   "dftKi": {
-    "nur_was_du_im_kistudio": "Only what you type into the AI studio goes through our proxy to the language model — and, if you switch on the \"time tracking\" source, the notes of the chosen week. The proxy holds the key, not your browser. Switched off, the generator runs locally.",
+    "nur_was_du_im_kistudio": "Only what you type into the AI studio goes through our proxy to the language model. If you switch on the “time tracking” source, the notes of the chosen week are sent too. The proxy holds the key, not your browser. Switched off, the generator runs locally.",
     "sendet": "sends",
     "den_text_der_anfrage": "the text of the request",
     "merkt_sich": "remembers"
   },
   "journey": {
-    "journey": "Journey",
+    "werdegang": "Timeline",
     "unsere_geschichte": "Our story",
     "von_der_ersten_idee_bis": "From the first idea until today."
   },
@@ -429,14 +427,14 @@
   },
   "jrP2": {
     "launch": "Launch",
-    "myworklog_geht_als_progressive_web": "MyWorkLog goes live as a progressive web app — offline-first, no account, no server in the data path.",
+    "myworklog_geht_als_progressive_web": "MyWorkLog goes live as a progressive web app: offline-first, with no account and no server in the data path.",
     "launch_2": "Launch",
     "offlinefirst": "Offline-first",
     "indexeddb": "IndexedDB"
   },
   "jrP3": {
     "auswertungen": "Analytics",
-    "regelbasierte_analysen_heatmaps_und_prog": "Rule-based analyses, heatmaps and forecasts arrive — and the report book learns the official forms of the chambers.",
+    "regelbasierte_analysen_heatmaps_und_prog": "Rule-based analyses, heatmaps and forecasts arrive. The report book learns the official forms of the chambers.",
     "analysen": "Analyses",
     "berichtsheft": "Report book",
     "ihkvordrucke": "IHK forms"
@@ -458,7 +456,7 @@
   "team": {
     "team": "Team",
     "wer_dahintersteckt": "Who is behind it",
-    "schreibt_myworklog_neben_der_eigenen": "Builds MyWorkLog alongside his own apprenticeship — and uses it every day.",
+    "schreibt_myworklog_neben_der_eigenen": "Builds MyWorkLog alongside an apprenticeship and uses it every day.",
     "sk": "SK",
     "sven_kunz": "Sven Kunz",
     "gruender_entwickler": "Founder & developer",
@@ -474,5 +472,5 @@
     "berechnung_anzeigen": "Show calculation"
   },
   "__title": "About MyWorkLog: time tracking & report book for apprentices",
-  "__metaDescription": "MyWorkLog is the free time-tracking app for apprentices. Digital report book, flextime account, overtime calculator & working-time record — 100% offline, GDPR-compliant."
+  "__metaDescription": "MyWorkLog is a free app for apprentices with a flextime account, report book, overtime calculator and working-time record. It runs without a network, and your data stays on your device."
 }

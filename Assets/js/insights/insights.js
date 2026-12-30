@@ -1708,7 +1708,7 @@ async function loadAll() {
             var errTxt = await res.text().catch(function () { return ''; });
             var errMsg = errTxt;
             try { errMsg = JSON.parse(errTxt).error || errTxt; } catch (e) { /* Rohtext */ }
-            throw new Error('HTTP ' + res.status + ' — ' + String(errMsg).slice(0, 300));
+            throw new Error('HTTP ' + res.status + ': ' + String(errMsg).slice(0, 300));
         }
         var d = await res.json();
         if (d.error) throw new Error(d.error);

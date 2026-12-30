@@ -15,8 +15,6 @@
     <meta name="description" content="Vier digitale Berichtshefte für Azubis nebeneinander: Kosten, Nutzung ohne Betrieb, Offline, Speicherort, Zeiterfassung, Ausbilder-Freigabe, KI. Belegt mit den Angaben der Anbieter, Stand 18.09.2026.">
     <meta name="keywords" content="Zubido Alternative, Azubiheft Alternative, BLok Alternative, digitales Berichtsheft Vergleich, Berichtsheft App kostenlos, Ausbildungsnachweis digital Vergleich, IHK Berichtsheft Nachfolger, Berichtsheft offline">
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
-    <script>/* Anlauf-Zustaende gelten nur mit JS — sonst bliebe der Hero unsichtbar. */
-    document.documentElement.className += ' js';</script>
     <link href="/Assets/fonts/bricolage-grotesque-geist-d03d04c0.css?v=6de8a38cd0" rel="stylesheet">
 
     <link rel="canonical" href="https://myworklog.de/vergleich/">
@@ -25,7 +23,7 @@
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/vergleich/">
 
     <meta property="og:title" content="MyWorkLog vs. Zubido vs. Azubiheft vs. BLok">
-    <meta property="og:description" content="Vier digitale Berichtshefte nebeneinander — nur mit dem, was die Anbieter selbst angeben.">
+    <meta property="og:description" content="Vier digitale Berichtshefte nebeneinander, nur mit dem, was die Anbieter selbst angeben.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://myworklog.de/vergleich/">
     <meta property="og:site_name" content="MyWorkLog">
@@ -47,11 +45,11 @@
             --text-main: #f4f2f8;
             --text-muted: #a29eb1;
             --text-dim: #6e6a7d;
+            --text-step: #858195;
             --border: rgba(255,255,255,0.08);
             --border-hover: rgba(255,255,255,0.16);
             --edge: rgba(255,255,255,0.07);
             --shadow: 0 40px 100px -40px rgba(0,0,0,0.85);
-            --glow: 0.26;
             --grain: 0.045;
             --success: #10b981;
             --warning: #f59e0b;
@@ -68,11 +66,11 @@
             --text-main: #0d0b17;
             --text-muted: #4d4960;
             --text-dim: #7a7690;
+            --text-step: #656179;
             --border: rgba(20,16,40,0.09);
             --border-hover: rgba(20,16,40,0.18);
             --edge: rgba(255,255,255,0.9);
             --shadow: 0 30px 80px -40px rgba(40,20,80,0.25);
-            --glow: 0.14;
             --grain: 0.03;
         }
 
@@ -96,12 +94,6 @@
         }
         ::selection { background: rgba(var(--primary-rgb), 0.3); }
 
-        .ambient {
-            position: absolute; top: 0; left: 0; right: 0; height: 900px; z-index: 0; pointer-events: none;
-            background:
-                radial-gradient(55% 60% at 50% -10%, rgba(var(--primary-rgb), var(--glow)), transparent 70%),
-                radial-gradient(35% 40% at 88% 10%, rgba(var(--primary-rgb), calc(var(--glow) * 0.35)), transparent 70%);
-        }
 
         /* Breiter als /wechseln/ (860): fuenf Spalten brauchen Platz. Fliesstext
            bleibt trotzdem bei ~70 Zeichen (max-width an den Absaetzen). */
@@ -115,13 +107,12 @@
 
         .back-btn {
             display: inline-flex; align-items: center; gap: 7px;
-            margin: 14px 0 0; padding: 7px 14px 7px 11px;
-            border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card);
+            margin: 14px 0 0; padding: 7px 0; border-radius: 10px;
             color: var(--text-muted); text-decoration: none;
             font-size: 0.82rem; font-weight: 500;
-            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+            transition: color 0.2s var(--ease-out);
         }
-        .back-btn:hover { border-color: var(--border-hover); color: var(--text-main); }
+        .back-btn:hover { color: var(--text-main); }
         .back-btn svg { width: 15px; height: 15px; transition: transform 0.3s var(--ease-spring); }
         .back-btn:hover svg { transform: translateX(-2px); }
 
@@ -130,18 +121,10 @@
         h1 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
             font-size: clamp(2.5rem, 6.4vw, 5.4rem); font-weight: 600;
-            letter-spacing: -0.045em; line-height: 0.98; margin-bottom: 28px; max-width: 15ch;
+            letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 28px; max-width: 15ch;
             text-wrap: balance;
         }
         .hero-sub { font-size: clamp(1.02rem, 1.4vw, 1.16rem); line-height: 1.65; color: var(--text-muted); max-width: 60ch; text-wrap: pretty; }
-
-        /* Einmaliger Anlauf beim Laden, sonst keine Einblendungen beim Scrollen. */
-        .js .hero h1, .js .hero-sub, .js .glance-card {
-            opacity: 0; transform: translate3d(0, 24px, 0);
-            transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-spring);
-        }
-        .js .hero-sub { transition-delay: 0.12s; }
-        .js.ready .hero h1, .js.ready .hero-sub, .js.ready .glance-card { opacity: 1; transform: none; }
 
         /* ── Auf einen Blick: aus Tabellenzeile 1+2 gebaut (JS), damit keine
               zweite Kopie der Preise gepflegt werden muss und /en/ die
@@ -158,35 +141,27 @@
             background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             border: 1px solid var(--border);
             box-shadow: inset 0 1px 0 var(--edge);
-            transition-delay: calc(0.25s + var(--i, 0) * 0.08s);
         }
         /* Subgrid: Name, Anbieter und die zwei Kostenzeilen stehen ueber alle
            Karten auf gleicher Hoehe, auch wenn ein Anbietername umbricht. */
         @supports (grid-template-rows: subgrid) {
             .glance-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
         }
-        .glance-card.is-mine {
-            border-color: rgba(var(--primary-rgb), 0.45);
-            background:
-                radial-gradient(120% 90% at 0% 0%, rgba(var(--primary-rgb), 0.18), transparent 60%),
-                linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
-            box-shadow: inset 0 1px 0 var(--edge), 0 0 0 4px rgba(var(--primary-rgb), 0.07), 0 20px 60px -20px rgba(var(--primary-rgb), 0.5);
-        }
-        .glance-name { font-family: var(--fd); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
-        .glance-card.is-mine .glance-name { color: var(--primary); }
+        .glance-card.is-mine { border-color: var(--primary); }
+        .glance-name { font-family: var(--fd); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
         .glance-org { font-size: 0.74rem; color: var(--text-dim); margin-top: 3px; line-height: 1.4; }
         .glance-row { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
         .glance-label { display: block; font-size: 0.72rem; color: var(--text-dim); margin-bottom: 2px; }
-        .glance-val { display: block; font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+        .glance-val { display: block; font-size: 0.95rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
         .glance-val small { display: block; font-size: 0.74rem; font-weight: 400; color: var(--text-dim); margin-top: 2px; }
 
         /* ── Abschnitte ── */
         h2 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.02;
+            font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02;
             margin: clamp(80px, 11vw, 130px) 0 22px; scroll-margin-top: 24px; text-wrap: balance;
         }
-        h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px; line-height: 1.35; }
+        h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0; margin-bottom: 8px; line-height: 1.35; }
         p { color: var(--text-muted); margin-bottom: 12px; }
         p strong, li strong { color: var(--text-main); font-weight: 600; }
         a.inl { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -224,11 +199,11 @@
         th, td { padding: 15px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
         tr:last-child td, tr:last-child th { border-bottom: none; }
         thead th {
-            color: var(--text-main); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em;
+            color: var(--text-main); font-weight: 600; font-size: 0.95rem; letter-spacing: 0;
             background: var(--bg-solid);
             position: sticky; top: 0; z-index: 2; padding-top: 20px; padding-bottom: 16px;
         }
-        thead th > span:first-child { font-family: var(--fd); font-size: 1.15rem; letter-spacing: -0.035em; }
+        thead th > span:first-child { font-family: var(--fd); font-size: 1.15rem; letter-spacing: -0.03em; }
         thead th:first-child > span:first-child { font-family: var(--font-main); font-size: 0.8rem; font-weight: 500; letter-spacing: 0; color: var(--text-dim); }
         thead th small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--text-dim); margin-top: 3px; letter-spacing: 0; }
         td { color: var(--text-muted); line-height: 1.5; }
@@ -297,12 +272,11 @@
         .card p:last-child { margin-bottom: 0; }
         .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
         .cases .card { margin: 0; }
-        .cases h3 { font-family: var(--fd); font-size: 1.35rem; letter-spacing: -0.035em; line-height: 1.12; margin-bottom: 12px; }
+        .cases h3 { font-family: var(--fd); font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 12px; }
         /* Der eigene Fall zuletzt in der Liste (bewusst, siehe Text „keinen
            Sieger") — hervorgehoben nur, damit man ihn findet. */
         .cases .card:last-child {
             border-color: rgba(var(--primary-rgb), 0.35);
-            background: radial-gradient(120% 90% at 100% 0%, rgba(var(--primary-rgb), 0.14), transparent 60%), linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
         }
 
         .note {
@@ -318,7 +292,7 @@
         .faq-item { border-bottom: 1px solid var(--border); }
         .faq-item:last-child { border-bottom: none; }
         .faq-item summary {
-            cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 1rem; letter-spacing: -0.01em;
+            cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 1rem; letter-spacing: 0;
             list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center;
             transition: color 0.2s var(--ease-out);
         }
@@ -358,32 +332,26 @@
             background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             box-shadow: inset 0 1px 0 var(--edge);
         }
-        .cta::before {
-            content: ''; position: absolute; left: 50%; bottom: -60%; width: 900px; height: 600px; z-index: -1;
-            transform: translateX(-50%); pointer-events: none;
-            background: radial-gradient(50% 50% at 50% 50%, rgba(var(--primary-rgb), calc(var(--glow) * 1.3)), transparent 70%);
-        }
         .cta-text { max-width: 760px; }
         .cta-text strong {
             display: block; font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98;
+            font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05;
             margin-bottom: 16px; text-wrap: balance;
         }
         .cta-text span { font-size: 1.05rem; color: var(--text-muted); }
         .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            padding: 13px 22px; border-radius: 999px; text-decoration: none;
+            padding: 13px 22px; border-radius: 10px; text-decoration: none;
             font-size: 0.93rem; font-weight: 600;
-            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), background 0.2s var(--ease-out), transform 0.16s var(--ease-out), box-shadow 0.3s var(--ease-out);
+            transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), background 0.2s var(--ease-out), transform 0.16s var(--ease-out);
             border: 1px solid var(--border);
         }
-        .btn:active { transform: scale(0.97); }
+        .btn:active { transform: scale(0.98); }
         .btn-primary {
             background: var(--text-main); border-color: transparent; color: var(--bg-deep);
-            box-shadow: 0 12px 40px -10px rgba(var(--primary-rgb), 0.55);
         }
-        .btn-primary:hover { box-shadow: 0 16px 50px -10px rgba(var(--primary-rgb), 0.8); }
+        .btn-primary:hover { background: color-mix(in srgb, var(--text-main) 88%, var(--bg-deep)); }
         .btn-ghost { color: var(--text-muted); background: var(--bg-card); }
         .btn-ghost:hover { border-color: rgba(var(--primary-rgb), 0.35); color: var(--text-main); }
         :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
@@ -414,35 +382,12 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             * { transition: none !important; }
-            .js .hero h1, .js .hero-sub, .js .glance-card { transform: none; }
         }
-
-        /* ═══ SCROLL-BEWEGUNG ═══
-           EIN Schreiber pro Element: .is-in setzt der Observer, sonst fasst
-           niemand transform/opacity dieser Elemente an. Kein clip-path hier —
-           er wuerde die Sprechblasen und klebenden Tabellenzellen beschneiden
-           (siehe /about/). filter:none im Zielzustand, damit kein
-           stehengebliebener Filter einen Stapelkontext um die Tabelle legt. */
-        .js [data-reveal] {
-            opacity: 0; transform: translate3d(0, 32px, 0); filter: blur(6px);
-            transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-spring), filter 0.9s var(--ease-out);
-            transition-delay: calc(var(--i, 0) * 0.08s);
-        }
-        .js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
-        /* Tabellenzeilen: nur Deckkraft — ein transform auf <tr> reisst die
-           klebende erste Spalte aus ihrer Spur. */
-        .js .tbl-frame tbody tr { opacity: 0; transition: opacity 0.6s var(--ease-out); }
-        .js .tbl-frame.is-in tbody tr { opacity: 1; }
-        .js .tbl-frame.is-in tbody tr:nth-child(n) { transition-delay: calc(0.25s + var(--r, 0) * 0.045s); }
 
         .progress {
             position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1000;
             background: var(--primary); transform: scaleX(0); transform-origin: left;
         }
-
-        /* Die Karten „Auf einen Blick" kippen beim Laden aus der Flaeche auf. */
-        .glance { perspective: 1400px; }
-        .js .glance-card { transform: translate3d(0, 40px, 0) rotateX(18deg); transform-origin: 50% 100%; }
 
         /* ═══ WO MYWORKLOG ANDERS IST ═══ */
         .show { position: relative; margin-top: clamp(90px, 12vw, 150px); }
@@ -457,7 +402,7 @@
             position: relative; margin: 0; padding: 8px; border-radius: 26px;
             background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
             border: 1px solid var(--border-hover);
-            box-shadow: inset 0 1px 0 var(--edge), var(--shadow), 0 0 90px -30px rgba(var(--primary-rgb), 0.45);
+            box-shadow: inset 0 1px 0 var(--edge), var(--shadow);
         }
         .show-screen-in {
             position: relative; border-radius: 18px; overflow: hidden; background: var(--bg-solid);
@@ -506,14 +451,14 @@
             padding: 24px 0; border-top: 1px solid var(--border);
         }
         .show-step:first-child { border-top: 0; }
-        .show-row { font-size: 0.76rem; color: var(--text-dim); margin-bottom: 14px; transition: color 0.4s var(--ease-out); }
+        .show-row { font-size: 0.76rem; color: var(--text-step); margin-bottom: 14px; transition: color 0.4s var(--ease-out); }
         .show-step h3 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02;
-            margin-bottom: 16px; color: var(--text-dim); transition: color 0.5s var(--ease-out);
+            font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02;
+            margin-bottom: 16px; color: var(--text-step); transition: color 0.5s var(--ease-out);
             text-wrap: balance;
         }
-        .show-step p { font-size: 1rem; line-height: 1.7; max-width: 44ch; margin: 0; color: var(--text-dim); transition: color 0.5s var(--ease-out); }
+        .show-step p { font-size: 1rem; line-height: 1.7; max-width: 44ch; margin: 0; color: var(--text-step); transition: color 0.5s var(--ease-out); }
         .show-step.on .show-row { color: var(--primary); }
         .show-step.on h3 { color: var(--text-main); }
         .show-step.on p { color: var(--text-muted); }
@@ -535,12 +480,10 @@
             .show-step { min-height: 62vh; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .js [data-reveal] { transform: none; filter: none; }
-            .js .glance-card { transform: none; }
             .show-phone { transform: none; }
         }
     </style>
-    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
@@ -548,7 +491,6 @@
     <script src="/components/silvester/silvester-seite.js?v=42f2a499db"></script>
 </head>
 <body>
-    <div class="ambient"></div>
     <div class="progress" id="progress" aria-hidden="true"></div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -574,7 +516,7 @@
         <header class="hero prose">
             <h1>MyWorkLog, Zubido, Azubiheft und BLok im Vergleich</h1>
             <p class="hero-sub">
-                Vier Werkzeuge, die dasselbe Papierheft ersetzen — und sich darin unterscheiden,
+                Vier Werkzeuge, die dasselbe Papierheft ersetzen und sich darin unterscheiden,
                 wer bezahlt, wo die Daten liegen und ob ein Betrieb mitmachen muss. Die Tabelle
                 nennt nur, was die Anbieter selbst auf ihren Seiten angeben. Wo eine Angabe fehlt,
                 steht das so da.
@@ -594,22 +536,22 @@
              data-step am Abschnitt, CSS haengt alles daran. Die Aussagen
              behaupten nichts, was nicht auch in der Tabelle steht. -->
         <section class="show" id="anders" data-step="1">
-            <h2 class="show-title" data-reveal>Wo MyWorkLog anders ist</h2>
-            <p class="prose show-lede" data-reveal>Vier Zeilen aus der Tabelle, in denen sich die MyWorkLog-Spalte von den anderen unterscheidet — und wie das in der App aussieht.</p>
+            <h2 class="show-title">Wo MyWorkLog anders ist</h2>
+            <p class="prose show-lede">Vier Zeilen aus der Tabelle, in denen sich die MyWorkLog-Spalte von den anderen unterscheidet, und wie das in der App aussieht.</p>
 
             <div class="show-grid">
                 <div class="show-sticky">
-                    <div class="show-stage" data-reveal>
+                    <div class="show-stage">
                         <figure class="show-screen">
                             <div class="show-screen-in">
-                                <img data-shot="1" src="/Grafiken/about/dashboard.webp?v=bc60e59de5" width="2880" height="1800" loading="lazy" decoding="async" alt="Dashboard von MyWorkLog: Begrüßung, Wochenstunden und Gleitzeit, darunter der Verlauf der Woche, Heute, Urlaub und Kalender">
-                                <img data-shot="3" src="/Grafiken/about/berichtsheft.webp?v=57d3eccba7" width="2880" height="1800" loading="lazy" decoding="async" alt="Berichtsheft von MyWorkLog: die laufende Woche als Heftblatt mit Tagen, daneben Serie, Lücken und Wochen, die auf Unterschrift warten">
-                                <img data-shot="4" src="/Grafiken/about/recovery.webp?v=bdce719997" width="2880" height="1800" loading="lazy" decoding="async" alt="Recovery Center von MyWorkLog: gespeicherte Stände zum Wiederherstellen und das Feld für eine Backup-Datei">
+                                <img data-shot="1" src="/Grafiken/about/dashboard.webp?v=ad17aee212" width="2880" height="1800" loading="lazy" decoding="async" alt="Dashboard von MyWorkLog: Begrüßung, Wochenstunden und Gleitzeit, darunter der Verlauf der Woche, Heute, Urlaub und Kalender">
+                                <img data-shot="3" src="/Grafiken/about/berichtsheft.webp?v=418033a29c" width="2880" height="1800" loading="lazy" decoding="async" alt="Berichtsheft von MyWorkLog: die laufende Woche als Heftblatt mit Tagen, daneben Serie, Lücken und Wochen, die auf Unterschrift warten">
+                                <img data-shot="4" src="/Grafiken/about/recovery.webp?v=200dfad65e" width="2880" height="1800" loading="lazy" decoding="async" alt="Recovery Center von MyWorkLog: gespeicherte Stände zum Wiederherstellen und das Feld für eine Backup-Datei">
                             </div>
                         </figure>
                         <figure class="show-phone">
                             <div class="show-phone-in">
-                                <img src="/Grafiken/about/handy.webp?v=85ac2e7196" width="780" height="1688" loading="lazy" decoding="async" alt="MyWorkLog am Handy als installierte App">
+                                <img src="/Grafiken/about/handy.webp?v=dcfbd061df" width="780" height="1688" loading="lazy" decoding="async" alt="MyWorkLog am Handy als installierte App">
                             </div>
                         </figure>
                         <div class="show-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -620,7 +562,7 @@
                     <article class="show-step" data-i="1">
                         <span class="show-row">Zeile: Arbeitszeit mit Soll, Gleitzeit und Überstunden</span>
                         <h3>Arbeitszeit und Berichtsheft in einer App</h3>
-                        <p>Stunden gegen dein Tagessoll, das Gleitzeitkonto, Überstunden und Urlaub — und aus denselben Einträgen das Berichtsheft. Bei den anderen drei steht zur Arbeitszeit auf der Anbieterseite nichts.</p>
+                        <p>Stunden gegen dein Tagessoll, das Gleitzeitkonto, Überstunden und Urlaub, und aus denselben Einträgen das Berichtsheft. Bei den anderen drei steht zur Arbeitszeit auf der Anbieterseite nichts.</p>
                     </article>
                     <article class="show-step" data-i="2">
                         <span class="show-row">Zeilen: Nutzbar ohne Betrieb, Offline, Wo die Daten liegen</span>
@@ -630,19 +572,19 @@
                     <article class="show-step" data-i="3">
                         <span class="show-row">Zeilen: Kosten für den Betrieb, Export für IHK oder HWK</span>
                         <h3>Freigabe und IHK-Vordruck, auch für den Betrieb kostenlos</h3>
-                        <p>Der Ausbilder gibt Wochen mit digitaler Signatur frei, ohne Tarif und ohne Rechnung. Das Heft kommt als PDF auf dem Vordruck deiner Kammer heraus — DIHK-Muster, Köln/Frankfurt oder München.</p>
+                        <p>Der Ausbilder gibt Wochen mit digitaler Signatur frei, ohne Tarif und ohne Rechnung. Das Heft kommt als PDF auf dem Vordruck deiner Kammer heraus: DIHK-Muster, Köln/Frankfurt oder München.</p>
                     </article>
                     <article class="show-step" data-i="4">
                         <span class="show-row">Zeile: Quellcode einsehbar</span>
                         <h3>Offener Quellcode, Sicherungen in deiner Hand</h3>
-                        <p>Der Code steht unter MIT-Lizenz offen. Frühere Stände holst du im Recovery Center zurück, ein Backup liegt als verschlüsselte Datei bei dir — nicht bei uns.</p>
+                        <p>Der Code steht unter MIT-Lizenz offen. Frühere Stände holst du im Recovery Center zurück, ein Backup liegt als verschlüsselte Datei bei dir, nicht bei uns.</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <h2 id="tabelle" data-reveal>Die Gegenüberstellung</h2>
-        <div class="meta-row" data-reveal>
+        <h2 id="tabelle">Die Gegenüberstellung</h2>
+        <div class="meta-row">
             <span class="stand">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 <span>Geprüft am 18. September 2026, Preise wie dort angegeben (netto)</span>
@@ -654,7 +596,7 @@
             </span>
         </div>
 
-        <div class="tbl-frame" data-reveal>
+        <div class="tbl-frame">
         <div class="tbl-wrap">
             <table>
                 <colgroup>
@@ -677,8 +619,8 @@
                     <tr>
                         <th scope="row"><span>Kosten für Azubis</span></th>
                         <td><span>0 €</span><small>Zusatzhefte geplant, Tabelle weiter unten</small></td>
-                        <td><span>0 € — „dauerhaft kostenlos"</span><a class="fn" href="#q1">1</a></td>
-                        <td><span>0 € — „Azubi (ohne verbundenes Unternehmen)"</span><a class="fn" href="#q4">4</a></td>
+                        <td><span>0 € („dauerhaft kostenlos")</span><a class="fn" href="#q1">1</a></td>
+                        <td><span>0 € („Azubi (ohne verbundenes Unternehmen)")</span><a class="fn" href="#q4">4</a></td>
                         <td><span>0 €, wenn die eigene Kammer eine Lizenz hat</span><a class="fn" href="#q7">7</a><small>sonst zahlt der Betrieb</small></td>
                     </tr>
                     <tr>
@@ -785,7 +727,7 @@
         </div>
         <p class="scroll-hint">Die Tabelle lässt sich seitlich schieben.</p>
 
-        <div class="note prose" data-reveal>
+        <div class="note prose">
             <p>
                 <strong>Wer heute das Berichtsheft im IHK-Serviceportal führt:</strong>
                 <span>Die Kammern stellen es bundesweit zum 31. Dezember 2026 ein; ab dem
@@ -800,8 +742,8 @@
              /preise/. 🔴 Hier gilt dieselbe Regel wie in der Gegenueberstellung: was ohne
              "neu" steht, gibt es heute (im Code geprueft, siehe Kommentar auf /preise/).
              Preise bleiben weg, bis es sie gibt. Wer eine Zeile aendert, aendert beide Seiten. -->
-        <h2 id="plaene" data-reveal>Was kostenlos bleibt und was dazukommt</h2>
-        <p class="prose" id="plaeneText" data-reveal>
+        <h2 id="plaene">Was kostenlos bleibt und was dazukommt</h2>
+        <p class="prose" id="plaeneText">
             <span>Das Berichtsheft ist kostenlos, für Azubis wie für Betriebe. Für Azubis kommen
             zwei Zusatzhefte dazu: der Ausbildungs-Pass, einmal bezahlt für zwei bis vier Jahre und
             fertig gebaut, und Plus, monatlich kündbar. Was heute kostenlos ist, wandert nicht hinein,
@@ -811,14 +753,14 @@
             1,49 € im Monat; den Pass gibt es seit November 2026 zu kaufen, Plus folgt. Den Stand zeigt die Seite</span>
             <a class="inl" href="/preise/">Preise</a><span>.</span>
         </p>
-        <div class="meta-row" data-reveal>
+        <div class="meta-row">
             <span class="legend">
                 <span class="st st-yes"><svg><use href="#i-check"/></svg><span>enthalten</span></span>
                 <span class="st st-na"><svg><use href="#i-minus"/></svg><span>nicht enthalten</span></span>
                 <span class="neu-tag">neu</span><span class="legend-t">gibt es noch nicht</span>
             </span>
         </div>
-        <div class="tbl-frame tbl-plaene" id="vgPlaene" data-reveal>
+        <div class="tbl-frame tbl-plaene" id="vgPlaene">
         <div class="tbl-wrap">
             <table>
                 <colgroup><col><col class="mine"><col><col></colgroup>
@@ -860,13 +802,13 @@
         </div>
         <p class="scroll-hint">Die Tabelle lässt sich seitlich schieben.</p>
 
-        <h2 id="wofuer" data-reveal>Wofür welches Werkzeug</h2>
-        <p class="prose" data-reveal>
+        <h2 id="wofuer">Wofür welches Werkzeug</h2>
+        <p class="prose">
             Die Tabelle hat keinen Sieger, weil die Frage nicht dieselbe ist. Vier Situationen,
             in denen die Antwort ziemlich klar ausfällt:
         </p>
         <div class="cases">
-            <div class="card" data-reveal style="--i:0">
+            <div class="card">
                 <h3>Die Kammer deines Betriebs hat BLok lizenziert</h3>
                 <p>
                     Dann ist BLok für dich kostenlos, der Betrieb ist schon registriert, und die
@@ -874,21 +816,21 @@
                     zusätzlich deine Arbeitszeit führen willst.
                 </p>
             </div>
-            <div class="card" data-reveal style="--i:1">
+            <div class="card">
                 <h3>Der Betrieb will Rahmenplan, Lernquiz und Messenger in einer App</h3>
                 <p>
                     Das ist Zubidos Paket, und der Betrieb zahlt es je Azubi. Für dich bleibt es
                     kostenlos, auch im Solomodus ohne Betrieb.
                 </p>
             </div>
-            <div class="card" data-reveal style="--i:2">
+            <div class="card">
                 <h3>Deine IHK stellt auf Azubiheft um</h3>
                 <p>
                     Dann bekommst du die Konditionen deiner IHK und einen Ausbilder, der schon
                     dort freigibt. Die Daten liegen in einem Frankfurter Rechenzentrum.
                 </p>
             </div>
-            <div class="card" data-reveal style="--i:3">
+            <div class="card">
                 <h3>Du willst Berichtsheft und Arbeitszeit zusammen, ohne Konto</h3>
                 <p>
                     Mit MyWorkLog erfasst du Arbeitszeit und Gleitzeit und führst dein Berichtsheft
@@ -898,13 +840,13 @@
             </div>
         </div>
 
-        <h2 id="faq" data-reveal>Häufige Fragen</h2>
-        <div class="card faq" data-reveal>
+        <h2 id="faq">Häufige Fragen</h2>
+        <div class="card faq">
             <details class="faq-item">
                 <summary>Warum steht bei manchen Feldern „nicht genannt" statt „nein"?</summary>
                 <p>
                     Weil nur zählt, was der Anbieter selbst schreibt. Eine Funktion, die auf der
-                    Seite nicht steht, kann es trotzdem geben — ihr Fehlen behaupten wir nicht.
+                    Seite nicht steht, kann es trotzdem geben. Ihr Fehlen behaupten wir nicht.
                     „Nein" steht nur dort, wo die Anbieterseite es belegt, etwa bei BLok, dessen
                     Konto ein registriertes Unternehmen voraussetzt.
                 </p>
@@ -913,7 +855,7 @@
                 <summary>Ist MyWorkLog auch für Betriebe kostenlos?</summary>
                 <p>
                     Ja. Für Betriebe gibt es keine Tarife: Der Ausbilder legt ein Konto an,
-                    verbindet sich mit dem Azubi und gibt Wochen frei — mit digitaler Signatur,
+                    verbindet sich mit dem Azubi und gibt Wochen frei, mit digitaler Signatur und
                     ohne Rechnung. Für Azubis gibt es zwei Zusatzhefte; was heute kostenlos ist,
                     bleibt kostenlos, bis auf Kestrel Thinking und den Feinschliff im Assistenten, die
                     zum Ausbildungs-Pass gehören.
@@ -925,7 +867,7 @@
                 <p>
                     Ob ein Heft elektronisch geführt werden darf, steht im Ausbildungsvertrag. Zur
                     Prüfung verlangen die Kammern in der Regel ein PDF; MyWorkLog erzeugt es auf
-                    dem Vordruck der jeweiligen IHK. Im Zweifel die eigene IHK fragen — das gilt
+                    dem Vordruck der jeweiligen IHK. Im Zweifel die eigene IHK fragen. Das gilt
                     für jedes der vier Werkzeuge.
                 </p>
             </details>
@@ -942,7 +884,7 @@
                 <p>
                     Die vier hier sind die, nach denen am häufigsten gesucht wird. Branchen-Apps
                     einzelner Verbände und Kammern gibt es viele; wenn dir eine fehlt, schreib an
-                    info@myworklog.de — Kriterium und Beleg wie oben, dann kommt sie dazu.
+                    info@myworklog.de (Kriterium und Beleg wie oben), dann kommt sie dazu.
                 </p>
             </details>
             <details class="faq-item">
@@ -951,21 +893,21 @@
                     Jede Zelle geht auf eine öffentliche Seite des Anbieters zurück, die unten
                     verlinkt ist, gelesen am 18. September 2026. Zitate stehen in Anführungszeichen.
                     Ändert ein Anbieter seine Angaben, stimmt die Tabelle bis zur nächsten Prüfung
-                    nicht mehr — ein Hinweis an info@myworklog.de reicht.
+                    nicht mehr. Ein Hinweis an info@myworklog.de reicht.
                 </p>
             </details>
         </div>
 
-        <h2 id="quellen" data-reveal>Quellen</h2>
-        <div class="sources prose" data-reveal>
+        <h2 id="quellen">Quellen</h2>
+        <div class="sources prose">
             <ol>
-                <li id="q1"><a href="https://zubido.de/preise" rel="noopener" target="_blank">zubido.de/preise</a> <span>— Tarife, Solomodus, Testphase</span></li>
-                <li id="q2"><a href="https://zubido.de/fuer-azubis" rel="noopener" target="_blank">zubido.de/fuer-azubis</a> <span>— Funktionen, Offline, Apps</span></li>
-                <li id="q3"><a href="https://zubido.de/datenschutzerklaerung" rel="noopener" target="_blank">zubido.de/datenschutzerklaerung</a> <span>— Hosting, Analyse-Dienste, Anbieter</span></li>
-                <li id="q4"><a href="https://www.azubiheft.de/" rel="noopener" target="_blank">azubiheft.de</a> <span>— Preise, Leistungsumfang, Server, IHK-Umstellung</span></li>
-                <li id="q5"><a href="https://www.bps-system.de/blok-berichtsheft/" rel="noopener" target="_blank">bps-system.de/blok-berichtsheft</a> <span>— Preise, Funktionen, Registrierung</span></li>
-                <li id="q6"><a href="https://www.bps-system.de/datenschutz/" rel="noopener" target="_blank">bps-system.de/datenschutz</a> <span>— Anbieter, Analyse-Dienste</span></li>
-                <li id="q7"><a href="https://www.ihk.de/sbh/ausbildung/schueler-fachkraefte2/blok-4037958" rel="noopener" target="_blank">ihk.de (Schwarzwald-Baar-Heuberg)</a> <span>— Beispiel einer Kammerlizenz: „für Mitgliedsunternehmen und deren Auszubildenden kostenfrei"</span></li>
+                <li id="q1"><a href="https://zubido.de/preise" rel="noopener" target="_blank">zubido.de/preise</a><span>: Tarife, Solomodus, Testphase</span></li>
+                <li id="q2"><a href="https://zubido.de/fuer-azubis" rel="noopener" target="_blank">zubido.de/fuer-azubis</a><span>: Funktionen, Offline, Apps</span></li>
+                <li id="q3"><a href="https://zubido.de/datenschutzerklaerung" rel="noopener" target="_blank">zubido.de/datenschutzerklaerung</a><span>: Hosting, Analyse-Dienste, Anbieter</span></li>
+                <li id="q4"><a href="https://www.azubiheft.de/" rel="noopener" target="_blank">azubiheft.de</a><span>: Preise, Leistungsumfang, Server, IHK-Umstellung</span></li>
+                <li id="q5"><a href="https://www.bps-system.de/blok-berichtsheft/" rel="noopener" target="_blank">bps-system.de/blok-berichtsheft</a><span>: Preise, Funktionen, Registrierung</span></li>
+                <li id="q6"><a href="https://www.bps-system.de/datenschutz/" rel="noopener" target="_blank">bps-system.de/datenschutz</a><span>: Anbieter, Analyse-Dienste</span></li>
+                <li id="q7"><a href="https://www.ihk.de/sbh/ausbildung/schueler-fachkraefte2/blok-4037958" rel="noopener" target="_blank">ihk.de (Schwarzwald-Baar-Heuberg)</a><span>: Beispiel einer Kammerlizenz: „für Mitgliedsunternehmen und deren Auszubildenden kostenfrei"</span></li>
             </ol>
             <p>
                 <span>Zubido, Azubiheft und BLok sind Marken ihrer jeweiligen Anbieter. MyWorkLog steht
@@ -974,7 +916,7 @@
             </p>
         </div>
 
-        <div class="cta" data-reveal>
+        <div class="cta">
             <div class="cta-text">
                 <strong>Selbst ausprobieren</strong>
                 <span>Kostenlos, ohne Konto, ohne Installation.</span>
@@ -1015,8 +957,7 @@
         var vg = document.querySelector('.tbl-frame table');
         var heads = vg ? vg.querySelectorAll('thead th') : [];
         var rows = vg ? vg.querySelectorAll('tbody tr') : [];
-        function ready() { requestAnimationFrame(function () { document.documentElement.classList.add('ready'); }); }
-        if (!box || heads.length < 2 || rows.length < 2) { ready(); return; }
+        if (!box || heads.length < 2 || rows.length < 2) return;
         function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
         function mainText(cell) {
             var first = cell && cell.querySelector(':scope > span');
@@ -1026,7 +967,6 @@
         for (var c = 1; c < heads.length; c++) {
             var th = heads[c];
             var card = el('div', 'glance-card' + (th.classList.contains('mine') ? ' is-mine' : ''));
-            card.style.setProperty('--i', c - 1);
             card.appendChild(el('span', 'glance-name', mainText(th)));
             var org = th.querySelector('small');
             card.appendChild(el('span', 'glance-org', org ? org.textContent.trim() : ''));
@@ -1043,36 +983,12 @@
             frag.appendChild(card);
         }
         box.appendChild(frag);
-        ready();
     })();
 
-    /* Scroll: Einblenden, Fortschrittsbalken, aktiver Punkt in „Wo MyWorkLog
+    /* Scroll: Fortschrittsbalken, aktiver Punkt in „Wo MyWorkLog
        anders ist". Eine rAF-Schleife, die nur bei Scroll/Resize laeuft; erst
        messen, dann schreiben. */
     (function () {
-        // --r je Tabelle ab 0, sonst startet die zweite erst nach 19 Zeilen Verzoegerung.
-        document.querySelectorAll('.tbl-frame').forEach(function (frame) {
-            var rows = frame.querySelectorAll('tbody tr');
-            for (var r = 0; r < rows.length; r++) rows[r].style.setProperty('--r', r);
-        });
-
-        var els = document.querySelectorAll('[data-reveal]');
-        if ('IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (!e.isIntersecting) return;
-                    e.target.classList.add('is-in');
-                    io.unobserve(e.target);
-                });
-            }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-            els.forEach(function (el) { io.observe(el); });
-        }
-        /* Fallback wie auf /about/: haengt alles am Observer und der feuert
-           nicht (Hintergrund-Tab, Automations-Browser), bliebe die Seite leer. */
-        setTimeout(function () { els.forEach(function (el) {
-            if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in');
-        }); }, 2500);
-
         var bar = document.getElementById('progress');
         var show = document.getElementById('anders');
         var steps = show ? Array.prototype.slice.call(show.querySelectorAll('.show-step')) : [];

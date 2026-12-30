@@ -304,7 +304,7 @@
         if (daysToOverride.length > 0) {
             showCustomConfirm(
                 '⚠️ Einträge überschreiben?',
-                `Achtung! ${daysToOverride.length} Tage haben bereits Einträge (z.B. Arbeit oder Schule).\nSollen diese überschrieben/gelöscht werden?`,
+                `${daysToOverride.length} Tage haben bereits Einträge (z.B. Arbeit oder Schule).\nSollen diese überschrieben/gelöscht werden?`,
                 () => {
                     data.entries = data.entries.filter(e => !daysToOverride.includes(e.date));
                     
@@ -317,7 +317,7 @@
                     data.entries.push(...tempEntries);
                     recalculateVacationUsed();
                     
-                    showCustomMessage('✅ Erfolg', `${tempEntries.length} Tage vom Typ "${periodType}" erfolgreich gebucht!`, 'success');
+                    showCustomMessage('✅ Erfolg', `${tempEntries.length} Tage vom Typ "${periodType}" gebucht.`, 'success');
                     save();
                     document.getElementById('settingsModal').classList.remove('active');
                 },
@@ -333,7 +333,7 @@
             data.entries.push(...tempEntries);
             recalculateVacationUsed();
             
-            showCustomMessage('✅ Erfolg', `${tempEntries.length} Tage vom Typ "${periodType}" erfolgreich gebucht!`, 'success');
+            showCustomMessage('✅ Erfolg', `${tempEntries.length} Tage vom Typ "${periodType}" gebucht.`, 'success');
             save();
             document.getElementById('settingsModal').classList.remove('active');
         }

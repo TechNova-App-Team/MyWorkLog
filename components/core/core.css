@@ -452,31 +452,27 @@
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 70%, #000));
+            background: var(--primary);
             cursor: pointer;
-            box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.6);
-            transition: all 0.2s;
+            transition: transform 0.2s;
         }
         
         input[type="range"]::-webkit-slider-thumb:hover {
-            box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.8);
-            transform: scale(1.2);
+            transform: scale(1.1);
         }
         
         input[type="range"]::-moz-range-thumb {
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 70%, #000));
+            background: var(--primary);
             cursor: pointer;
             border: none;
-            box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.6);
-            transition: all 0.2s;
+            transition: transform 0.2s;
         }
         
         input[type="range"]::-moz-range-thumb:hover {
-            box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.8);
-            transform: scale(1.2);
+            transform: scale(1.1);
         }
 
         /* --- CUSTOM SCROLLBAR (ÜBERALL) --- */
@@ -491,15 +487,14 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, var(--primary), rgba(var(--primary-rgb), 0.7));
+            background: rgba(var(--primary-rgb), 0.7);
             border-radius: 10px;
             border: 2px solid rgba(255, 255, 255, 0.05);
             transition: background 0.3s ease;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, rgba(var(--primary-rgb), 0.9), var(--primary));
-            box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.4);
+            background: var(--primary);
         }
 
         /* Firefox Scrollbar */
@@ -626,40 +621,7 @@
             pointer-events: none;
         }
 
-        .shimmer-text {
-            margin: 0;
-            font-size: 2rem;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            background: linear-gradient(
-                90deg,
-                var(--text-main) 0%,
-                var(--text-main) 20%,
-                rgba(255, 255, 255, 0.8) 40%,
-                rgba(255, 255, 255, 0.6) 50%,
-                rgba(255, 255, 255, 0.8) 60%,
-                var(--text-main) 80%,
-                var(--text-main) 100%
-            );
-            background-size: 200% 100%;
-            background-position: 0% 0%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shimmer-wave 3s ease-in-out infinite;
-        }
-
-        @keyframes shimmer-wave {
-            0% {
-                background-position: -200% 0%;
-            }
-            50% {
-                background-position: 200% 0%;
-            }
-            100% {
-                background-position: 200% 0%;
-            }
-        }
+        .lade-text { margin: 0; font-size: 1.25rem; font-weight: 500; color: var(--text-main); }
 
         /* Skeleton Loader */
         .skeleton {
@@ -797,12 +759,9 @@
         }
         .view-title {
             font-size: 1.7rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, var(--text-main) 30%, var(--primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
             line-height: 1.1;
             margin: 0;
         }
@@ -826,16 +785,6 @@
             }
             .view-title { font-size: 1.35rem; }
             .view-header-actions { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
-        }
-        /* Der Farbverlauf haengt an `background-clip: text` mit durchsichtiger
-           Fuellung. Chrome druckt Hintergruende nicht — ohne diese Regel bleibt
-           die Ueberschrift auf dem Papier leer. */
-        @media print {
-            .view-title {
-                background: none;
-                -webkit-text-fill-color: currentColor;
-                color: var(--text-main);
-            }
         }
         /* --- TYP-ICONS (Eintragstypen: Arbeit, Berufsschule, Urlaub …) ---
            Markup kommt aus getTypeIconHTML()/getTypeIconTile() in custom-types-fields.js.
@@ -1048,8 +997,8 @@
             background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; 
             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
         }
-        .timer-display { font-family: var(--font-mono); font-size: 2rem; font-weight: 700; color: #fff; text-shadow: 0 0 20px rgba(0,0,0,0.5); }
-        .timer-active .timer-display { color: var(--primary); text-shadow: 0 0 20px var(--primary); }
+        .timer-display { font-family: var(--font-mono); font-size: 2rem; font-weight: 700; color: var(--text-main); }
+        .timer-active .timer-display { color: var(--primary); }
         
         .btn {
             border: none; padding: 14px 24px; border-radius: 12px; font-weight: 600;
@@ -1066,7 +1015,7 @@
         /* Druckpunkt: der Knopf gibt unter dem Finger nach. Kostet nichts
            und ist der Unterschied zwischen "reagiert" und "haengt". */
         .btn:active { transform: scale(0.985); }
-        .btn-primary { background: var(--primary); color: #fff; width: 100%; box-shadow: 0 5px 20px -5px var(--primary); }
+        .btn-primary { background: var(--primary); color: #fff; width: 100%; }
         /* 🔴 Vorher `filter: brightness(1.1)`. Ein Filter rechnet den ganzen
            Knopf samt Text neu durch und schiebt jeden Kanal Richtung Weiss —
            der Akzent verliert Saettigung und der Knopf sieht ausgewaschen
@@ -1075,7 +1024,6 @@
            hochspringt, verschiebt den Klickpunkt unter dem Zeiger. */
         .btn-primary:hover {
             background: color-mix(in srgb, var(--primary) 88%, #ffffff);
-            box-shadow: 0 8px 24px -8px var(--primary);
         }
 
         .btn-icon-row { display: flex; gap: 8px; width: 100%; }
@@ -1127,29 +1075,9 @@
            renderHistoryView(), also lange nachdem history.css geladen ist. */
         .tag { padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; background: rgba(255,255,255,0.05); }
 
-        /* Mobile Responsive Loading Screen */
-        @media (max-width: 640px) {
-            .shimmer-text {
-                font-size: 1.5rem;
-            }
-        }
-
         /* Light Theme Loading Screen */
         [data-theme="light"] .loading-overlay {
             background: radial-gradient(circle at top right, rgba(var(--primary-rgb), 0.05) 0%, rgba(248, 250, 252, 0.95) 40%, rgba(248, 250, 252, 1) 100%);
-        }
-
-        [data-theme="light"] .shimmer-text {
-            background: linear-gradient(
-                90deg,
-                #1e293b 0%,
-                #1e293b 20%,
-                rgba(100, 100, 100, 0.8) 40%,
-                rgba(150, 150, 150, 0.6) 50%,
-                rgba(100, 100, 100, 0.8) 60%,
-                #1e293b 80%,
-                #1e293b 100%
-            );
         }
 
         /* ═══ DATENSICHERHEITS-HINWEIS (dezent, kein Alarm) ═══

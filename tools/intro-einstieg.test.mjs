@@ -8,7 +8,10 @@
 //     deutschen Heft (genau das tat der mobile „Bericht"-Knopf bis 20.12.2026; heute gilt es fuer den Reiter „Heft“).
 //  2. viZumHeft misst per sendBeacon (die Seite entlaedt sofort) und setzt
 //     pro_intro_seen, damit der Rueckweg aufs Dashboard fuehrt statt ins Intro.
-//  3. Die Zeiterfassung bleibt erreichbar (finishIntro), ebenso der Rundgang.
+//  3. Die Zeiterfassung bleibt erreichbar (finishIntro).
+//
+// Seit v10.7.0 ist das Intro eine normale Seite ohne 3D und ohne Rundgang; die Ausgaenge
+// und Ereignisnamen sind dieselben geblieben.
 //
 // Der Test fuehrt den ECHTEN landing.js in jsdom aus und loest die Handler aus dem
 // Markup aus. Die erste Fassung prueft nur Zeichenketten — Codex baute im Review vier
@@ -33,17 +36,21 @@ function pruefe(bed, name) {
 // Eine frische Seite: Template ohne Skripte, dann der echte landing.js.
 // runScripts 'dangerously', damit die onclick-Attribute laufen; die <script>-Bloecke
 // des Templates sind vorher entfernt (Theme, PostHog usw. gehoeren nicht zum Test).
-function seite(lang) {
+function seite(lang, o = {}) {
   let html = lies('index.template.html').replace(/<script\b[\s\S]*?<\/script>/gi, '');
   if (lang) html = html.replace(/<html lang="[a-z]+"/, '<html lang="' + lang + '"');
   const vc = new VirtualConsole();   // "Not implemented: navigation/canvas" nicht ausgeben
-  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'http://localhost/', virtualConsole: vc });
+  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'http://localhost/' + (o.ort || ''), virtualConsole: vc });
   const w = dom.window;
+  if (o.gesehen) w.localStorage.setItem('pro_intro_seen', 'true');
+  if (o.heute) w.eval('{ const E = Date; Date = class extends E { constructor(...a) { a.length ? super(...a) : super(' + JSON.stringify(o.heute + 'T09:00:00') + '); } }; }');
   const ereignisse = [];
   w.mwlEvent = (name, props, opts) => ereignisse.push({ name, props: props || {}, opts: opts || null });
-  w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  w.matchMedia = () => ({ matches: !!o.ruhig, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   // Navigation unterbinden: der Link soll nur seine Handler zeigen, nicht weg
   w.document.addEventListener('click', (e) => e.preventDefault());
+  if (o.einstieg) w.mwlEinstieg = o.einstieg;
+  if (o.vorher) o.vorher(w);
   w.eval(lies('components/landing/landing.js'));
   return { w, doc: w.document, ereignisse };
 }
@@ -54,11 +61,10 @@ const klick = (w, el, art, knopf) => el.dispatchEvent(new w.MouseEvent(art || 'c
 const S = seite();
 const cta = S.doc.querySelector('#viHeroFoot .vi-hero-cta');
 const kinder = cta ? [...cta.children] : [];
-pruefe(kinder.length === 3, 'Hero hat genau drei Einstiege (Heft, Zeiten, Rundgang), gefunden ' + kinder.length);
-const [heft, zeit, tour] = kinder;
+pruefe(kinder.length === 2, 'Hero hat genau zwei Einstiege (Heft, Zeiten), gefunden ' + kinder.length);
+const [heft, zeit] = kinder;
 pruefe(heft && heft.tagName === 'A' && heft.getAttribute('href') === '/berichtsheft/', 'Erster Einstieg ist <a href="/berichtsheft/">');
 pruefe(heft && heft.classList.contains('vi-btn-main') && zeit && !zeit.classList.contains('vi-btn-main'), 'Berichtsheft traegt die Hauptgewichtung, die Zeiterfassung nicht');
-pruefe(tour && tour.classList.contains('vi-btn-text'), 'Rundgang ist der leise dritte Weg');
 const introKnoepfe = [...S.doc.querySelectorAll('#pro-intro a, #pro-intro button')];
 pruefe(introKnoepfe.length > 5, 'Gegenprobe: das Intro hat ueberhaupt Knoepfe (' + introKnoepfe.length + ')');
 pruefe(!introKnoepfe.some((k) => /Direkt loslegen/.test(k.textContent)), 'kein „Direkt loslegen" mehr im Intro');
@@ -119,15 +125,70 @@ pruefe(!!zEnde, 'Ende: „Zeiten erfassen" bleibt als Nebenweg');
 await new Promise((r) => setTimeout(r, 1000));
 pruefe(Z.doc.getElementById('pro-intro').style.display === 'none', 'nach „Zeiten erfassen" ist das Intro weg (finishIntro lief)');
 
-// Rundgang
+// „Zur App“ oben rechts und Escape: Ausgang ohne Umweg, beide markieren als gesehen
+const A = seite();
+klick(A.w, A.doc.querySelector('.vi-kopf button'));
+pruefe(aktionen(A.ereignisse).includes('verlassen_skip'), '„Zur App“ meldet verlassen_skip');
+pruefe(A.w.localStorage.getItem('pro_intro_seen') === 'true', '„Zur App“ markiert das Intro als gesehen');
+const X = seite();
+X.doc.dispatchEvent(new X.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+pruefe(aktionen(X.ereignisse).join() === 'gestartet,verlassen_escape', 'Escape meldet verlassen_escape');
+await new Promise((r) => setTimeout(r, 400));
+X.doc.dispatchEvent(new X.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+pruefe(aktionen(X.ereignisse).join() === 'gestartet,verlassen_escape', 'ein zweites Escape bei geschlossenem Intro meldet nichts');
+
+// Wer schon da war oder mit einem Auftrag kommt, sieht die Startseite nicht
+const offen = (W) => W.doc.getElementById('pro-intro').style.display === 'block';
+pruefe(!offen(seite('de', { gesehen: true })), 'pro_intro_seen: keine Startseite');
+for (const ort of ['?import=tabelle', '?cloud=login', '?action=start', '?action=new', '#p2p=abc', '#ordner=zeiten']) {
+  pruefe(!offen(seite('de', { ort })), 'mit ' + ort + ' bleibt die Startseite zu');
+}
+pruefe(offen(seite('de', { ort: '?utm_source=tiktok' })), 'Gegenprobe: fremde Parameter halten sie nicht auf');
+// landing.js laeuft async: bis dahin haben die App-Skripte ihre Kennung schon aus der Adresse genommen.
+// Massgeblich ist deshalb die Adresse, die das Inline-Skript im Template vorher festhaelt.
+for (const [search, hash] of [['?import=tabelle', ''], ['?cloud=login', ''], ['?action=start', ''], ['', '#ordner=zeiten'], ['', '#p2p=abc']]) {
+  pruefe(!offen(seite('de', { einstieg: { search, hash } })), 'Kennung ' + search + hash + ' schon entfernt: die Startseite bleibt trotzdem zu');
+}
+const quelle = lies('index.template.html');
+const merkt = quelle.indexOf('<script>window.mwlEinstieg={search:location.search,hash:location.hash};</script>');
+pruefe(merkt > 0 && merkt < quelle.indexOf('src="/components/landing/landing.js'), 'das Template haelt die Adresse vor landing.js fest');
+
+// Tastatur und Screenreader: die App unter der Startseite ruht, danach ist sie wieder da
+const ruht = (W) => [...W.doc.body.children].filter((x) => x.inert).length;
+const app = (W) => W.doc.getElementById('mainContent').closest('body > *');
 const R = seite();
-klick(R.w, R.doc.querySelector('#viHeroFoot .vi-btn-text'));
-pruefe(aktionen(R.ereignisse).includes('rundgang'), 'Rundgang-Link startet den Rundgang');
-pruefe(R.w.localStorage.getItem('pro_intro_seen') === null, 'Rundgang markiert das Intro NICHT als gesehen');
+pruefe(app(R).inert === true && R.doc.querySelector('.skip-link').inert === true, 'offen: App und Sprunglink sind inert');
+pruefe(!R.doc.getElementById('pro-intro').inert, 'offen: die Startseite selbst nicht');
+const spaet = R.doc.body.appendChild(R.doc.createElement('div'));
+pruefe(!spaet.inert, 'ein spaeter angehaengter Dialog bleibt bedienbar');
+klick(R.w, R.doc.querySelector('.vi-kopf button'));
+pruefe(ruht(R) === 0, 'nach „Zur App“ ist nichts mehr inert (noch ' + ruht(R) + ')');
+await new Promise((r) => setTimeout(r, 400));
+pruefe(!offen(R) && R.doc.body.style.overflow === '', 'danach ist sie zu und die Seite scrollt wieder');
+const Q = seite();
+Q.w.viSchliessen();   // der Weg von p2p-sync.js
+pruefe(!offen(Q) && ruht(Q) === 0 && Q.w.localStorage.getItem('pro_intro_seen') === null, 'viSchliessen: zu, App wach, nicht als gesehen markiert');
+const V = seite('de', { vorher: (w) => { w.document.getElementById('mainContent').closest('body > *').inert = true; } });
+V.w.viSchliessen();
+pruefe(app(V).inert === true, 'was schon vorher inert war, bleibt es');
+pruefe(/window\.viSchliessen\(\)/.test(lies('components/core/p2p-sync.js')), 'p2p-sync.js schliesst ueber viSchliessen');
+
+// Das Blatt zeigt die laufende Woche; ISO-Woche auch am Jahreswechsel (53 Wochen, KW 1 im Dezember)
+for (const [tag, kw, woche] of [
+  ['2026-12-30', 'KW 53', '28.12. bis 1.1.'], ['2027-01-03', 'KW 53', '28.12. bis 1.1.'], ['2027-01-04', 'KW 1', '4.1. bis 8.1.'],
+  ['2024-12-30', 'KW 1', '30.12. bis 3.1.'], ['2026-03-29', 'KW 13', '23.3. bis 27.3.'], ['2026-10-26', 'KW 44', '26.10. bis 30.10.'],
+]) {
+  const W = seite('de', { heute: tag }).doc;
+  const ist = W.getElementById('viKw').textContent + ', ' + W.getElementById('viWoche').textContent;
+  pruefe(ist === kw + ', ' + woche, tag + ' ergibt ' + kw + ', ' + woche + ' (ist ' + ist + ')');
+}
+pruefe(seite('en', { heute: '2026-12-30' }).doc.getElementById('viWoche').textContent === '28 Dec to 1 Jan', 'EN: Datum auf Englisch');
+pruefe(seite().doc.getElementById('viBlatt').classList.contains('schreibt'), 'das Blatt schreibt sich');
+pruefe(!seite('de', { ruhig: true }).doc.getElementById('viBlatt').classList.contains('schreibt'), 'bei reduzierter Bewegung steht es fertig da');
 
 // Reiter „Heft“ in der Navigation: ein echter Link, das Ziel folgt der Seitensprache.
 function heftReiter(lang) {
-  const d = new JSDOM('<!DOCTYPE html><html lang="' + lang + '"><body></body></html>', { url: 'http://localhost/', runScripts: 'dangerously' });
+  const d = new JSDOM('<!DOCTYPE html><html lang="' + lang + '"><body></body></html>', { url: 'http://localhost/', runScripts: 'dangerously', pretendToBeVisual: true });
   const s = d.window.document.createElement('script');
   s.setAttribute('data-app', ''); s.textContent = lies('Assets/js/ordner.js');
   d.window.document.body.prepend(s);
@@ -155,7 +216,7 @@ if (existsSync(EN)) {
   console.log('(pages/en/index.html fehlt — EN-Teil uebersprungen, vorher npm run i18n:build)');
 }
 
-for (const x of [S, M, E, Z, R]) x.w.close();
+for (const x of [S, M, E, Z, A, X]) x.w.close();
 console.log(`intro-einstieg: ${ok} ok, ${fehler} Fehler`);
 if (ok === 0) process.exit(1);
 process.exit(fehler ? 1 : 0);

@@ -14,7 +14,7 @@
 <script>/* Reveal-Zustaende gelten nur, wenn JS laeuft — sonst bliebe die Seite leer. */
 document.documentElement.className += ' js';</script>
     <title>Über MyWorkLog: Zeiterfassung &amp; Berichtsheft für Azubis</title>
-    <meta name="description" content="MyWorkLog ist die kostenlose Zeiterfassungs-App für Azubis. Digitales Berichtsheft, Gleitzeitkonto, Überstundenrechner & Arbeitszeitnachweis – 100% offline, DSGVO-konform.">
+    <meta name="description" content="MyWorkLog ist eine kostenlose App für Azubis mit Gleitzeitkonto, Berichtsheft, Überstundenrechner und Arbeitszeitnachweis. Läuft ohne Netz, die Daten bleiben auf deinem Gerät.">
     <link rel="canonical" href="https://myworklog.de/about/">
     <link rel="alternate" hreflang="de" href="https://myworklog.de/about/">
     <link rel="alternate" hreflang="en" href="https://myworklog.de/en/about/">
@@ -25,12 +25,12 @@ document.documentElement.className += ' js';</script>
     <!-- Zweite Schriftdatei nur fuer Caveat (Handschrift auf dem Heftblatt der Demo);
          Geist/Bricolage darin zeigen auf dieselben woff2 und laden nicht doppelt. -->
     <link href="/Assets/fonts/bricolage-grotesque-caveat-67495892.css?v=946b7172ef" rel="stylesheet">
-    <link rel="stylesheet" href="/Assets/css/about-erlebnis.css?v=c00b87b28f">
+    <link rel="stylesheet" href="/Assets/css/about-erlebnis.css?v=f2bab8cdd1">
     <!-- about-erlebnis.js liest das ?v= dieses Links fuer den import() der
          3D-Buehne — so stempelt stamp-assets auch das dynamisch geladene Modul. -->
     <link rel="modulepreload" href="/Assets/js/about-buehne.js?v=ec279535a7">
     <script defer src="/Assets/js/about-erlebnis.js?v=044874efea"></script>
-    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
     <!-- Bewusst OHNE defer: das Inline-Skript vor </body> ist ein klassisches
          Skript und laeuft, sobald der Parser es erreicht — also VOR jedem
          defer-Skript. Mit defer waere window.mwlEngagement dort noch nicht da.
@@ -112,7 +112,7 @@ document.documentElement.className += ' js';</script>
         .skip-link {
             position: fixed; top: 8px; left: 8px; z-index: 10050;
             padding: .6rem 1rem; background: var(--accent); color: #fff;
-            border-radius: 999px; font-size: .85rem; font-weight: 600;
+            border-radius: 10px; font-size: .85rem; font-weight: 600;
             text-decoration: none; transform: translateY(-250%);
             transition: transform var(--dur-ui) var(--ease-out);
         }
@@ -128,18 +128,8 @@ document.documentElement.className += ' js';</script>
            Buehne, Film und das Innere der Demo-Karten — nie auf ein
            [data-reveal] selbst.
            ═══════════════════════════════════════════════════════════════ */
-        .js [data-reveal] {
-            opacity: 0;
-            transform: translate3d(0, 28px, 0);
-            filter: blur(6px);
-            transition: opacity var(--dur-rev) var(--ease-out),
-                        transform var(--dur-rev) var(--ease-out),
-                        filter var(--dur-rev) var(--ease-out);
-            transition-delay: calc(var(--i, 0) * var(--stagger));
-        }
-        .js [data-reveal="left"]  { transform: translate3d(-32px, 0, 0); }
-        .js [data-reveal="right"] { transform: translate3d(32px, 0, 0); }
-        .js [data-reveal="scale"] { transform: scale(.95); }
+        /* Inhalte stehen sofort da, kein Einblenden beim Scrollen. `.is-in`
+           bleibt als Signal: daran haengen Kennzahlen und Datenfluss-Linien. */
         .js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
         /* 🔴 KEIN clip-path auf [data-reveal] (stand bis v7.4 hier): er hat
            jede Sprechblase beschnitten, die ueber ihren Kasten hinausragt —
@@ -170,7 +160,6 @@ document.documentElement.className += ' js';</script>
             .rail-dot {
                 position: absolute; left: -3px; top: -3px; width: 7px; height: 7px;
                 border-radius: 50%; background: var(--accent);
-                box-shadow: 0 0 0 4px rgba(var(--primary-rgb),.16), 0 0 16px rgba(var(--primary-rgb),.6);
             }
             .rail-clock {
                 position: absolute; left: 16px; top: -12px;
@@ -200,43 +189,39 @@ document.documentElement.className += ' js';</script>
         }
         @media (min-width: 1500px) { .scroll-progress { opacity: 0; } }
 
-        /* ═══ NAV — schwebende Insel statt Balken ueber die volle Breite.
+        /* ═══ NAV — ruhige Leiste ueber die volle Breite.
                backdrop-filter ist hier erlaubt: die Leiste ist fixed und
                klein, der Blur wird nicht mit dem Inhalt gescrollt. ═══ */
         .navbar {
-            position: fixed; top: 14px; left: 50%; z-index: 1000;
-            width: min(1080px, calc(100% - 32px));
-            transform: translateX(-50%);
-            border-radius: 999px;
-            background: rgba(14,13,20,.62);
-            border: 1px solid var(--rule);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 10px 40px -12px rgba(0,0,0,.6);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(14,13,20,.7);
+            border-bottom: 1px solid var(--rule);
             backdrop-filter: blur(18px) saturate(1.5);
             -webkit-backdrop-filter: blur(18px) saturate(1.5);
             transition: background 300ms var(--ease-io), border-color 300ms var(--ease-io);
         }
-        .navbar.scrolled { background: rgba(14,13,20,.84); border-color: var(--rule-mid); }
+        .navbar.scrolled { background: rgba(14,13,20,.9); border-color: var(--rule-mid); }
         .nav-content {
-            height: 54px; padding: 0 7px 0 22px;
+            max-width: 1200px; margin: 0 auto; height: 58px; padding: 0 24px;
             display: flex; justify-content: space-between; align-items: center; gap: 1rem;
         }
-        .logo { font-family: var(--fd); font-weight: 700; font-size: 1.08rem; letter-spacing: -.03em; color: var(--ink); }
-        .logo span { color: var(--accent); }
+        .logo { display: flex; align-items: center; gap: .5rem; font-family: var(--fd); font-weight: 600; font-size: 1.08rem; letter-spacing: -.02em; color: var(--ink); }
+        .logo svg { width: 20px; height: 20px; }
         .nav-links { display: flex; gap: .25rem; list-style: none; }
         .nav-links a {
             display: block; color: var(--text-muted); text-decoration: none;
-            font-weight: 500; font-size: .86rem; padding: .45rem .85rem; border-radius: 999px;
+            font-weight: 500; font-size: .86rem; padding: .45rem .85rem; border-radius: 8px;
             transition: color var(--dur-ui) var(--ease-out), background var(--dur-ui) var(--ease-out);
         }
         @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--ink); } }
-        .nav-links a.current { color: var(--ink); background: rgba(var(--primary-rgb),.14); }
+        .nav-links a.current { color: var(--ink); background: rgba(255,255,255,.06); }
         .cta-button {
-            padding: .6rem 1.15rem; background: var(--ink); color: var(--bg);
-            text-decoration: none; border-radius: 999px; font-weight: 600; font-size: .85rem;
+            padding: .55rem 1.05rem; background: var(--ink); color: var(--bg);
+            text-decoration: none; border-radius: 10px; font-weight: 600; font-size: .85rem;
             transition: background var(--dur-ui) var(--ease-out), transform 160ms var(--ease-out);
         }
         @media (hover: hover) and (pointer: fine) { .cta-button:hover { background: #fff; } }
-        .cta-button:active { transform: scale(.97); }
+        .cta-button:active { transform: scale(.98); }
         @media (max-width: 860px) { .nav-links { display: none; } }
 
         /* ═══ SECTION-GRUNDLAGE ═══
@@ -251,18 +236,15 @@ document.documentElement.className += ' js';</script>
         }
         .section-eyebrow {
             grid-column: 1; grid-row: 1 / span 2; align-self: start;
-            display: flex; align-items: center; gap: .6rem;
+            display: flex; align-items: center;
             padding-top: .85rem;
             font-size: .82rem; font-weight: 500; color: var(--text-muted);
-        }
-        .section-eyebrow::before {
-            content: ''; width: 18px; height: 2px; border-radius: 2px; background: var(--accent);
         }
         .section-title {
             grid-column: 2;
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
             font-size: clamp(2.3rem, 4.8vw, 4.1rem); font-weight: 600;
-            line-height: 1.02; letter-spacing: -.045em; color: var(--ink);
+            line-height: 1.02; letter-spacing: -.03em; color: var(--ink);
             text-wrap: balance; max-width: 17ch;
         }
         .section-description {
@@ -276,38 +258,34 @@ document.documentElement.className += ' js';</script>
             .section-title, .section-description { grid-column: 1; }
         }
 
-        /* ═══ KNOEPFE — Pillen, der Pfeil sitzt in einer eigenen Scheibe ═══ */
+        /* ═══ KNOEPFE ═══ */
         .btn-primary, .btn-secondary, .btn-cta-primary, .btn-cta-outline {
-            display: inline-flex; align-items: center; justify-content: center; gap: .75rem;
-            border-radius: 999px; text-decoration: none; white-space: nowrap;
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: .72rem 1.35rem; border: 1px solid transparent;
+            border-radius: 10px; text-decoration: none; white-space: nowrap;
             font-weight: 600; font-size: .92rem;
             transition: background var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out),
-                        color var(--dur-ui) var(--ease-out), transform 160ms var(--ease-out),
-                        box-shadow 300ms var(--ease-out);
+                        color var(--dur-ui) var(--ease-out), transform 160ms var(--ease-out);
         }
-        .btn-primary, .btn-cta-primary {
-            padding: .4rem .4rem .4rem 1.4rem; background: var(--ink); color: var(--bg);
-            box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 12px 40px -10px rgba(var(--primary-rgb),.55);
-        }
+        .btn-primary, .btn-cta-primary { background: var(--ink); color: var(--bg); }
         .btn-secondary, .btn-cta-outline {
-            padding: .78rem 1.35rem; color: var(--ink-soft);
-            background: rgba(255,255,255,.03); border: 1px solid var(--rule-mid);
+            color: var(--ink-soft);
+            background: rgba(255,255,255,.03); border-color: var(--rule-mid);
         }
-        .btn-arrow {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 34px; height: 34px; border-radius: 50%;
-            background: var(--accent); color: #fff;
-            transition: transform 420ms var(--ease-spring);
+        .bu-textlink {
+            display: inline-flex; align-items: center; padding: .72rem .5rem;
+            font-size: .92rem; font-weight: 500; color: var(--text-muted); white-space: nowrap;
+            text-decoration: underline; text-decoration-color: var(--rule-mid); text-underline-offset: 4px;
         }
+        .btn-arrow { display: inline-flex; transition: transform 420ms var(--ease-spring); }
         .btn-arrow svg { display: block; }
-        .bcard-link .btn-arrow { width: auto; height: auto; background: none; color: inherit; }
         @media (hover: hover) and (pointer: fine) {
-            .btn-primary:hover, .btn-cta-primary:hover { background: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 16px 50px -10px rgba(var(--primary-rgb),.75); }
-            .btn-primary:hover .btn-arrow, .btn-cta-primary:hover .btn-arrow { transform: translateX(3px) rotate(-45deg); }
+            .btn-primary:hover, .btn-cta-primary:hover { background: #fff; }
             .btn-secondary:hover, .btn-cta-outline:hover { border-color: var(--accent-brd); color: var(--ink); background: rgba(var(--primary-rgb),.08); }
+            .bu-textlink:hover { color: var(--ink); }
             .bcard-link:hover .btn-arrow { transform: translateX(3px); }
         }
-        .btn-primary:active, .btn-secondary:active, .btn-cta-primary:active, .btn-cta-outline:active { transform: scale(.97); }
+        .btn-primary:active, .btn-secondary:active, .btn-cta-primary:active, .btn-cta-outline:active { transform: scale(.98); }
 
         /* ═══ FAKTEN — fuenf Belege als Zeile, nicht als fuenf Karten. ═══ */
         .facts { position: relative; z-index: 4; padding: 4rem 24px 1rem; }
@@ -333,17 +311,8 @@ document.documentElement.className += ' js';</script>
             overflow: hidden;
             transition: border-color 400ms var(--ease-out);
         }
-        /* Spotlight folgt dem Zeiger — nur auf echten Zeigergeraeten. Die
-           Karte selbst wechselt weder Flaeche noch Position (Behaelter). */
-        .bcard::before {
-            content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%),
-                        rgba(var(--primary-rgb),.13), transparent 65%);
-            transition: opacity 400ms var(--ease-out);
-        }
         @media (hover: hover) and (pointer: fine) {
             .bcard:hover { border-color: var(--accent-brd); }
-            .bcard:hover::before { opacity: 1; }
         }
         .bcard-lg { grid-column: span 3; grid-row: span 2; display: flex; flex-direction: column; padding: 2.5rem; }
         .bcard-md { grid-column: span 3; }
@@ -356,7 +325,7 @@ document.documentElement.className += ' js';</script>
         }
         .bcard-lg .bcard-title {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.02; letter-spacing: -.045em;
+            font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.02; letter-spacing: -.03em;
             margin-bottom: 1rem; max-width: 12ch;
         }
         .bcard-desc { position: relative; font-size: .92rem; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
@@ -373,15 +342,13 @@ document.documentElement.className += ' js';</script>
         }
         .bmetric { display: flex; flex-direction: column; gap: .3rem; padding-top: 1rem; border-top: 1px solid var(--rule-mid); }
         .bmetric-val {
-            font-family: var(--fd); font-size: 1.6rem; font-weight: 600; letter-spacing: -.04em;
+            font-family: var(--fd); font-size: clamp(1.3rem, 5.4vw, 1.6rem); white-space: nowrap; font-weight: 600; letter-spacing: -.03em;
             color: var(--ink); font-variant-numeric: tabular-nums;
         }
         .bmetric-label { font-size: .76rem; color: var(--text-faint); }
         .bcard-tag {
             position: absolute; top: 1.5rem; right: 1.5rem;
-            font-size: .72rem; font-weight: 500; color: var(--accent);
-            padding: .25rem .65rem; border: 1px solid var(--accent-brd); border-radius: 999px;
-            background: rgba(var(--primary-rgb),.06);
+            font-size: .72rem; font-weight: 500; color: var(--text-faint);
         }
         /* Der Umschaltpunkt der Spannen MUSS zum Umschaltpunkt der
            Spaltenzahl passen — sonst legt Grid eine Phantomspalte an. */
@@ -440,7 +407,7 @@ document.documentElement.className += ' js';</script>
         .stat-card + .stat-card { padding-left: 1.75rem; border-left: 1px solid var(--rule); }
         .stat-number {
             font-family: var(--ff); font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 500;
-            letter-spacing: -.06em; color: var(--ink); line-height: 1;
+            letter-spacing: -.03em; color: var(--ink); line-height: 1;
             font-variant-numeric: tabular-nums; margin-bottom: 1rem;
         }
         .stat-suffix { font-size: .45em; font-weight: 400; color: var(--text-muted); letter-spacing: 0; }
@@ -521,7 +488,7 @@ document.documentElement.className += ' js';</script>
         .value-key { font-family: var(--fm); font-size: .8rem; color: var(--accent); }
         .value-title {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
-            font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.05;
+            font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.05;
             color: var(--ink);
         }
         .value-desc { font-size: .95rem; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
@@ -564,7 +531,6 @@ document.documentElement.className += ' js';</script>
         .df-device {
             position: relative; padding: 2.6rem 2rem 2.3rem;
             border: 1px dashed rgba(255,255,255,.14); border-radius: var(--r-xl);
-            background: radial-gradient(50% 60% at 50% 50%, rgba(var(--primary-rgb),.06), transparent 70%);
         }
         .df-device-label {
             position: absolute; top: -.75em; left: 1.6rem; padding: 0 .6rem;
@@ -599,7 +565,6 @@ document.documentElement.className += ' js';</script>
         .df-btn.on, .df-btn[aria-expanded="true"] { color: var(--ink); }
         .df-btn.on::after, .df-btn[aria-expanded="true"]::after {
             border-color: var(--accent); background: var(--accent);
-            box-shadow: 0 0 0 4px rgba(var(--primary-rgb),.18), 0 0 12px rgba(var(--primary-rgb),.6);
         }
         @media (hover: hover) and (pointer: fine) { .df-btn:hover { color: var(--ink); } }
 
@@ -609,13 +574,12 @@ document.documentElement.className += ' js';</script>
             position: relative; width: 100%; padding: 1.4rem 1.35rem 1.25rem;
             border-radius: var(--r-lg); text-align: left; cursor: pointer;
             border: 1px solid var(--accent-brd); color: inherit; font: inherit;
-            background: linear-gradient(160deg, rgba(var(--primary-rgb),.2), rgba(var(--primary-rgb),.04)), var(--bg);
-            box-shadow: 0 0 0 6px rgba(var(--primary-rgb),.05), 0 0 60px -10px rgba(var(--primary-rgb),.45),
-                        0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
-            transition: border-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+            background: var(--surface);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+            transition: border-color 260ms var(--ease-out);
         }
         @media (hover: hover) and (pointer: fine) { .df-hub:hover { border-color: rgba(var(--primary-rgb),.5); } }
-        .df-hub[aria-expanded="true"] { border-color: rgba(var(--primary-rgb),.6); box-shadow: 0 0 0 6px rgba(var(--primary-rgb),.12), 0 0 70px -10px rgba(var(--primary-rgb),.6), 0 24px 60px rgba(0,0,0,.5); }
+        .df-hub[aria-expanded="true"] { border-color: var(--accent); }
         .df-hub-icon { color: var(--accent); margin-bottom: .8rem; display: block; }
         /* <span> im <button>: ohne display:block liefe alles in eine Zeile. */
         .df-hub-title { display: block; font-family: var(--fd); font-size: 1.15rem; font-weight: 600; letter-spacing: -.03em; color: var(--ink); }
@@ -708,14 +672,13 @@ document.documentElement.className += ' js';</script>
             position: relative; width: 11px; height: 11px; border-radius: 50%;
             background: var(--bg); border: 1px solid var(--rule-mid); z-index: 1;
             transition: border-color 300ms var(--ease-out), background 300ms var(--ease-out),
-                        box-shadow 300ms var(--ease-out), transform 400ms var(--ease-spring);
+                        transform 400ms var(--ease-spring);
         }
         .jr-node.active .jr-dot {
-            background: var(--accent); border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(var(--primary-rgb),.18), 0 0 16px rgba(var(--primary-rgb),.6); transform: scale(1.15);
+            background: var(--accent); border-color: var(--accent); transform: scale(1.15);
         }
         .jr-date {
-            font-family: var(--fd); font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 600; letter-spacing: -.04em;
+            font-family: var(--fd); font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 600; letter-spacing: -.03em;
             color: var(--text-faint); transition: color 300ms var(--ease-out);
         }
         .jr-node.active .jr-date { color: var(--ink); }
@@ -751,16 +714,14 @@ document.documentElement.className += ' js';</script>
         .maker {
             position: relative; overflow: hidden;
             padding: clamp(2rem, 5vw, 4rem); border-radius: var(--r-xl);
-            background:
-                radial-gradient(70% 90% at 100% 0%, rgba(var(--primary-rgb),.16), transparent 60%),
-                linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+            background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
             border: 1px solid var(--rule-mid);
             box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
         }
         .maker-quote {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
             font-size: clamp(1.9rem, 4vw, 3.4rem); font-weight: 500;
-            line-height: 1.06; letter-spacing: -.045em; color: var(--ink);
+            line-height: 1.06; letter-spacing: -.03em; color: var(--ink);
             max-width: 22ch; text-wrap: balance;
         }
         .maker-foot {
@@ -771,9 +732,8 @@ document.documentElement.className += ' js';</script>
         .team-avatar {
             display: flex; align-items: center; justify-content: center; flex-shrink: 0;
             width: 56px; height: 56px; border-radius: 18px;
-            background: linear-gradient(145deg, var(--accent), rgba(var(--primary-rgb),.45));
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 30px -8px rgba(var(--primary-rgb),.7);
-            font-family: var(--fd); font-weight: 700; font-size: 1.1rem; color: #fff; letter-spacing: -.02em;
+            background: var(--accent);
+            font-family: var(--fd); font-weight: 600; font-size: 1.1rem; color: #fff; letter-spacing: -.02em;
         }
         .team-name { font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
         .team-role { font-size: .84rem; color: var(--text-muted); margin-top: .1rem; }
@@ -782,7 +742,7 @@ document.documentElement.className += ' js';</script>
         .maker-facts dt { font-size: .78rem; color: var(--text-faint); }
         .maker-facts dd {
             font-family: var(--ff); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500;
-            letter-spacing: -.05em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums;
+            letter-spacing: -.03em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums;
         }
 
         @media (max-width: 560px) {
@@ -791,7 +751,7 @@ document.documentElement.className += ' js';</script>
         /* Verweis auf /traum/ — bewusst leise: eine Zeile unter den Fakten, kein Banner */
         .maker-dream {
             display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem;
-            padding: .55rem .6rem .55rem 1rem; border-radius: 999px; text-decoration: none;
+            padding: .55rem 1rem; border-radius: 10px; text-decoration: none;
             border: 1px solid var(--rule-mid); color: var(--text-muted); font-size: .9rem;
             transition: border-color .2s ease, color .2s ease;
         }
@@ -801,26 +761,18 @@ document.documentElement.className += ' js';</script>
             .maker-dream:hover svg { transform: translateX(3px); }
         }
 
-        /* ═══ CTA — das Finale: gross, mittig, ein Licht darunter ═══ */
+        /* ═══ CTA — das Finale: gross und mittig ═══ */
         .cta-outer { position: relative; z-index: 1; padding: 7rem 24px 9rem; overflow: hidden; }
-        .cta-outer::before {
-            content: ''; position: absolute; left: 50%; bottom: -40%; width: 1100px; height: 700px;
-            transform: translateX(-50%); pointer-events: none;
-            background: radial-gradient(50% 50% at 50% 50%, rgba(var(--primary-rgb),.28), transparent 70%);
-            filter: blur(20px);
-        }
         .cta-section { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
         .cta-title {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
             font-size: clamp(2.8rem, 7.4vw, 6.4rem); font-weight: 600;
-            line-height: .96; letter-spacing: -.042em; color: var(--ink); text-wrap: balance;
+            line-height: .96; letter-spacing: -.03em; color: var(--ink); text-wrap: balance;
         }
-        .cta-title em { font-style: normal; color: var(--text-muted); }
         .cta-description { font-size: 1.1rem; line-height: 1.7; color: var(--text-muted); max-width: 52ch; margin: 1.75rem auto 0; text-wrap: pretty; }
         .cta-actions { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: 2.5rem; }
         @media (max-width: 560px) {
             .cta-actions > a { flex: 1 1 100%; }
-            .btn-cta-primary { justify-content: space-between; }
         }
 
         @media (max-width: 700px) {
@@ -837,12 +789,6 @@ document.documentElement.className += ' js';</script>
            ═══════════════════════════════════════════════════════════════ */
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .js [data-reveal],
-            .js [data-reveal="left"], .js [data-reveal="right"],
-            .js [data-reveal="scale"] {
-                transform: none; filter: none;
-                transition: opacity 260ms ease; transition-delay: 0ms;
-            }
             .jr-pane { transition: opacity 260ms ease; transform: none; }
             .stat-metric-bar { transition: none; }
         }
@@ -859,13 +805,13 @@ document.documentElement.className += ' js';</script>
 
 <nav class="navbar" id="navbar">
     <div class="nav-content">
-        <div class="logo">My<span>Work</span>Log</div>
+        <div class="logo"><svg viewBox="2 2 60 60" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="currentColor"/></svg><span translate="no">MyWorkLog</span></div>
         <ul class="nav-links">
             <li><a href="#film">Produkt</a></li>
             <li><a href="#demos">Ausprobieren</a></li>
-            <li><a href="#features">Features</a></li>
+            <li><a href="#features">Funktionen</a></li>
             <li><a href="#datenfluss">Datenfluss</a></li>
-            <li><a href="#journey">Journey</a></li>
+            <li><a href="#journey">Werdegang</a></li>
             <li><a href="#team">Team</a></li>
         </ul>
         <a href="/" class="cta-button">App öffnen</a>
@@ -883,11 +829,11 @@ document.documentElement.className += ' js';</script>
     <div class="rail-ticks" id="railTicks">
         <div class="rail-tick" data-for="film"><span class="rail-tick-label">Ein Blick</span></div>
         <div class="rail-tick" data-for="demos"><span class="rail-tick-label">Ausprobieren</span></div>
-        <div class="rail-tick" data-for="features"><span class="rail-tick-label">Features</span></div>
+        <div class="rail-tick" data-for="features"><span class="rail-tick-label">Funktionen</span></div>
         <div class="rail-tick" data-for="stats"><span class="rail-tick-label">Kennzahlen</span></div>
         <div class="rail-tick" data-for="values"><span class="rail-tick-label">Grundsätze</span></div>
         <div class="rail-tick" data-for="datenfluss"><span class="rail-tick-label">Datenfluss</span></div>
-        <div class="rail-tick" data-for="journey"><span class="rail-tick-label">Journey</span></div>
+        <div class="rail-tick" data-for="journey"><span class="rail-tick-label">Werdegang</span></div>
         <div class="rail-tick" data-for="team"><span class="rail-tick-label">Team</span></div>
     </div>
     <div class="rail-head" id="railHead">
@@ -912,10 +858,10 @@ document.documentElement.className += ' js';</script>
         <canvas class="bu-cv" aria-hidden="true"></canvas>
         <div class="bu-flachbild">
             <figure class="bu-screen">
-                <img data-rolle="laptop" src="/Grafiken/about/dashboard.webp?v=bc60e59de5" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Dashboard von MyWorkLog am Rechner: Begrüßung, Wochenstunden und Gleitzeit, darunter der Verlauf der Woche, Heute, Urlaub und Kalender">
+                <img data-rolle="laptop" src="/Grafiken/about/dashboard.webp?v=ad17aee212" width="2880" height="1800" fetchpriority="high" decoding="async" alt="Dashboard von MyWorkLog am Rechner: Begrüßung, Wochenstunden und Gleitzeit, darunter der Verlauf der Woche, Heute, Urlaub und Kalender">
             </figure>
             <figure class="bu-phone">
-                <img data-rolle="handy" src="/Grafiken/about/handy.webp?v=85ac2e7196" width="780" height="1688" loading="lazy" decoding="async" alt="Dashboard von MyWorkLog am Handy: Begrüßung, Wochenstunden und Gleitzeit nebeneinander, darunter die Woche, unten die Leiste mit Dashboard, Bilanz, Bericht, Verlauf und Mehr">
+                <img data-rolle="handy" src="/Grafiken/about/handy.webp?v=dcfbd061df" width="780" height="1688" loading="lazy" decoding="async" alt="Dashboard von MyWorkLog am Handy: Begrüßung, Wochenstunden und Gleitzeit nebeneinander, darunter die Woche, unten die Leiste mit Dashboard, Bilanz, Bericht, Verlauf und Mehr">
             </figure>
         </div>
         <img hidden alt="" data-rolle="blatt" data-src="/Grafiken/intro/blatt-klassisch.webp?v=367037d911">
@@ -923,17 +869,13 @@ document.documentElement.className += ' js';</script>
         <img hidden alt="" data-rolle="blatt" data-src="/Grafiken/intro/blatt-klar.webp?v=83cd606a36">
 
         <div class="bu-foot shell">
-            <div class="bu-badge">
-                <span class="bu-badge-dot"></span>
-                <span>Version <span data-version translate="no">10.6.0</span> — Live</span>
-            </div>
             <h1 class="bu-title">Zeiterfassung &amp; Berichtsheft für Auszubildende.</h1>
             <div class="bu-row">
-                <p class="bu-lede">Gleitzeitkonto, digitales Berichtsheft, Überstundenrechner &amp; Arbeitszeitnachweis. 100% offline, DSGVO-konform, und designed für deine Ausbildung.</p>
+                <p class="bu-lede">Gleitzeitkonto, Berichtsheft, Überstunden und Arbeitszeitnachweis in einer App. Läuft ohne Netz, die Daten bleiben auf deinem Gerät.</p>
                 <div class="bu-knoepfe">
-                    <a href="/" class="btn-primary"><span>Jetzt starten</span><span class="btn-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+                    <a href="/" class="btn-primary"><span>Jetzt starten</span></a>
                     <a href="#demos" class="btn-secondary"><span>Ausprobieren</span></a>
-                    <a href="/ausbilder/" class="btn-secondary"><span>Für Ausbilder</span></a>
+                    <a href="/ausbilder/" class="bu-textlink"><span>Für Ausbilder</span></a>
                 </div>
             </div>
         </div>
@@ -951,10 +893,10 @@ document.documentElement.className += ' js';</script>
     <div class="fi-stick">
         <div class="fi-kopf">
             <span class="section-eyebrow">Ein Blick in die App</span>
-            <h2 class="section-title">Morgens aufmachen, und alles steht da.</h2>
+            <h2 class="section-title">Die erste Seite zeigt deinen Stand.</h2>
         </div>
         <ol class="fi-caps">
-            <li class="fi-cap on" data-von="1"><b>Dein Stand</b><span>Wochenstunden und Gleitzeit ganz oben. Kein Rechnen, kein Suchen.</span></li>
+            <li class="fi-cap on" data-von="1"><b>Dein Stand</b><span>Wochenstunden und Gleitzeit stehen ganz oben.</span></li>
             <li class="fi-cap" data-von="15"><b>Deine Woche</b><span>Jeder Tag ein Punkt auf der Linie, heute hervorgehoben, darunter die Stunden je Tag.</span></li>
             <li class="fi-cap" data-von="27"><b>Heute</b><span>Der Ring füllt sich mit dem Tag. Arbeit, Schule und Sonstiges zählen getrennt.</span></li>
             <li class="fi-cap" data-von="42"><b>Urlaub</b><span>Anspruch, genommen, geplant und der Übertrag aus dem Vorjahr.</span></li>
@@ -976,7 +918,7 @@ document.documentElement.className += ' js';</script>
     <div class="shell">
         <div class="section-header" data-reveal>
             <span class="section-eyebrow">Ausprobieren</span>
-            <h2 class="section-title">Probier es aus, bevor du es installierst.</h2>
+            <h2 class="section-title">Ausprobieren, ohne etwas zu installieren.</h2>
             <p class="section-description">Drei Ausschnitte aus der App, direkt hier auf der Seite. Beispielwerte: 8 Stunden Tagessoll, 30 Minuten Pause.</p>
         </div>
 
@@ -1122,22 +1064,21 @@ document.documentElement.className += ' js';</script>
 <section class="section tight" id="screens">
     <div class="shell">
         <div class="section-header" data-reveal>
-            <span class="section-eyebrow">So sieht es aus</span>
-            <h2 class="section-title">Echte Aufnahmen, keine Attrappen.</h2>
-            <p class="section-description">Berichtsheft und Rechte-Checker, so wie sie heute aussehen — das Heft mit Beispieldaten aufgenommen.</p>
+            <h2 class="section-title">Aufnahmen aus der App</h2>
+            <p class="section-description">Berichtsheft und Rechte-Checker, so wie sie heute aussehen. Das Heft wurde mit Beispieldaten aufgenommen.</p>
         </div>
 
         <!-- Zwei Rahmen nebeneinander, gleiche Hoehe (beide 16:9). -->
         <div class="stage stage-duo">
             <figure class="screen" data-reveal style="--i:0">
                 <div class="screen-in">
-                    <img src="/Grafiken/about/berichtsheft.webp?v=57d3eccba7" width="2880" height="1800" loading="lazy" decoding="async" alt="Berichtsheft von MyWorkLog: die laufende Woche als Heftblatt mit Tagen, daneben Serie, Fortschritt der Ausbildung, Lücken und Wochen, die auf Unterschrift warten">
+                    <img src="/Grafiken/about/berichtsheft.webp?v=418033a29c" width="2880" height="1800" loading="lazy" decoding="async" alt="Berichtsheft von MyWorkLog: die laufende Woche als Heftblatt mit Tagen, daneben Serie, Fortschritt der Ausbildung, Lücken und Wochen, die auf Unterschrift warten">
                 </div>
                 <figcaption class="stage-cap"><b>Berichtsheft.</b> <span>Jede Woche mit Stand und Stunden, das Jahr als Übersicht, der Ausbildungsnachweis als PDF im Vordruck deiner Kammer.</span></figcaption>
             </figure>
             <figure class="screen" data-reveal style="--i:1">
                 <div class="screen-in">
-                    <img src="/Grafiken/about/rechte-checker.webp?v=ec0217e8ca" width="2880" height="1800" loading="lazy" decoding="async" alt="Rechte-Checker von MyWorkLog, Fall Überstunden: die Frage „Muss ich länger bleiben?“, daneben die Kurzantwort „Kommt drauf an“ mit Tipp und den Paragraphen aus Jugendarbeitsschutz- und Arbeitszeitgesetz, darunter die ganze Antwort">
+                    <img src="/Grafiken/about/rechte-checker.webp?v=f7fbbc24e7" width="2880" height="1800" loading="lazy" decoding="async" alt="Rechte-Checker von MyWorkLog, Fall Überstunden: die Frage „Muss ich länger bleiben?“, daneben die Kurzantwort „Kommt drauf an“ mit Tipp und den Paragraphen aus Jugendarbeitsschutz- und Arbeitszeitgesetz, darunter die ganze Antwort">
                 </div>
                 <figcaption class="stage-cap"><b>Rechte-Checker.</b> <span>Über hundert Fälle aus dem Azubi-Alltag, jeder mit kurzer Antwort, Paragraph und fertiger E-Mail-Vorlage.</span></figcaption>
             </figure>
@@ -1149,16 +1090,16 @@ document.documentElement.className += ' js';</script>
 <section class="section" id="features">
     <div class="shell">
         <div class="section-header" data-reveal>
-            <span class="section-eyebrow">Features</span>
-            <h2 class="section-title">Alles, was Azubis für die Zeiterfassung brauchen</h2>
-            <p class="section-description">Gleitzeitkonto, Berichtsheft, Überstundenrechner — eine App für alles rund um deine Ausbildung.</p>
+            <span class="section-eyebrow">Funktionen</span>
+            <h2 class="section-title">Was die App kann</h2>
+            <p class="section-description">Zeiterfassung, Gleitzeitkonto, Berichtsheft und Überstundenrechner für deine Ausbildung.</p>
         </div>
         <div class="bento">
             <article class="bcard bcard-lg" data-reveal style="--i:0">
                 <span class="bcard-tag">Kernprodukt</span>
                 <span class="bcard-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-                <h3 class="bcard-title">Zeiterfassung, die mitdenkt</h3>
-                <p class="bcard-desc">Live-Tracker, manueller Eintrag oder NFC-Tag am Arbeitsplatz. Schichten, mehrere Jobs, Berufsschultage und Urlaub kennt die App als eigene Typen — ob Fachinformatiker, kaufmännische oder gewerbliche Ausbildung.</p>
+                <h3 class="bcard-title">Arbeitszeit erfassen</h3>
+                <p class="bcard-desc">Live-Tracker, manueller Eintrag oder NFC-Tag am Arbeitsplatz. Schichten, mehrere Jobs, Berufsschultage und Urlaub kennt die App als eigene Typen. Das gilt für Fachinformatiker genauso wie für kaufmännische oder gewerbliche Ausbildungen.</p>
                 <div class="bcard-metrics">
                     <span class="bmetric"><span class="bmetric-val">&lt;100 ms</span><span class="bmetric-label">Ladezeit</span></span>
                     <span class="bmetric"><span class="bmetric-val">60 fps</span><span class="bmetric-label">Rendering</span></span>
@@ -1168,7 +1109,7 @@ document.documentElement.className += ' js';</script>
             <article class="bcard bcard-md" data-reveal style="--i:1">
                 <span class="bcard-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
                 <h3 class="bcard-title">Berichtsheft &amp; IHK-Vordrucke</h3>
-                <p class="bcard-desc">Der Ausbildungsnachweis entsteht aus deinen Einträgen und wird als PDF im amtlichen Vordruck deiner Kammer ausgegeben — DIHK-Muster, Neufassung oder München.</p>
+                <p class="bcard-desc">Der Ausbildungsnachweis entsteht aus deinen Einträgen und wird als PDF im amtlichen Vordruck deiner Kammer ausgegeben: DIHK-Muster, Neufassung oder München.</p>
             </article>
             <article class="bcard bcard-md" data-reveal style="--i:2">
                 <span class="bcard-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
@@ -1178,12 +1119,12 @@ document.documentElement.className += ' js';</script>
             <article class="bcard bcard-sm" data-reveal style="--i:3">
                 <span class="bcard-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
                 <h3 class="bcard-title">Offline-First PWA</h3>
-                <p class="bcard-desc">Ein Service Worker hält die ganze App im Cache. Kein Empfang in der Werkhalle? Läuft trotzdem.</p>
+                <p class="bcard-desc">Ein Service Worker hält die ganze App im Cache. Sie läuft auch ohne Empfang, zum Beispiel in der Werkhalle.</p>
             </article>
             <article class="bcard bcard-sm" data-reveal style="--i:4">
                 <span class="bcard-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
                 <h3 class="bcard-title">Geräte-Sync ohne Server</h3>
-                <p class="bcard-desc">Handy und PC gleichen sich per WebRTC direkt ab — Gerät zu Gerät, ohne Zwischenstation.</p>
+                <p class="bcard-desc">Handy und PC gleichen sich per WebRTC direkt ab, von Gerät zu Gerät ohne Zwischenstation.</p>
             </article>
             <article class="bcard bcard-sm" data-reveal style="--i:5">
                 <span class="bcard-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/><line x1="2" x2="22" y1="20" y2="20"/></svg></span>
@@ -1195,13 +1136,13 @@ document.documentElement.className += ' js';</script>
             <article class="bcard bcard-md" data-reveal style="--i:6">
                 <span class="bcard-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
                 <h3 class="bcard-title">Freigabe durch den Ausbilder</h3>
-                <p class="bcard-desc">Der Ausbilder legt ein Konto an, verbindet sich mit dem Betrieb und zeichnet Wochen mit digitaler Signatur ab — alle Azubis des Betriebs an einem Ort, kostenlos. Ohne Konto geht eine einzelne Woche als Link zum Gegenzeichnen.</p>
+                <p class="bcard-desc">Der Ausbilder legt ein Konto an, verbindet sich mit dem Betrieb und zeichnet Wochen mit digitaler Signatur ab. Alle Azubis des Betriebs stehen an einem Ort, kostenlos. Ohne Konto geht eine einzelne Woche als Link zum Gegenzeichnen.</p>
                 <a class="bcard-link" href="/ausbilder/"><span>So arbeiten Ausbilder mit MyWorkLog</span><span class="btn-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
             </article>
             <article class="bcard bcard-md" data-reveal style="--i:7">
                 <span class="bcard-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg></span>
                 <h3 class="bcard-title">IHK-Export einlesen</h3>
-                <p class="bcard-desc">Das Digitale Berichtsheft der IHK endet am 31. Dezember 2026. Sein PDF-Export lässt sich direkt übernehmen — Wochen, Tage, Stunden und der Stand der Abzeichnung — und im selben Heft weiterführen.</p>
+                <p class="bcard-desc">Das Digitale Berichtsheft der IHK endet am 31. Dezember 2026. Sein PDF-Export lässt sich direkt übernehmen (Wochen, Tage, Stunden und der Stand der Abzeichnung) und im selben Heft weiterführen.</p>
                 <a class="bcard-link" href="/ihk-berichtsheft/"><span>Frist, Export und Import Schritt für Schritt</span><span class="btn-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
             </article>
         </div>
@@ -1213,7 +1154,7 @@ document.documentElement.className += ' js';</script>
     <div class="shell">
         <div class="section-header" data-reveal>
             <span class="section-eyebrow">Kennzahlen</span>
-            <h2 class="section-title">Vertrauen in Zahlen</h2>
+            <h2 class="section-title">Nutzung und Kosten</h2>
         </div>
         <div class="stats-grid">
             <div class="stat-card" data-reveal style="--i:0">
@@ -1235,7 +1176,7 @@ document.documentElement.className += ' js';</script>
                         <span>Woher kommt die Zahl?</span>
                     </div>
                     <p class="stat-tip-text">Die mittlere Dauer einer Sitzung auf myworklog.de, gemessen von der Web-Analyse dieser Seite.</p>
-                    <p class="stat-tip-text stat-tip-note">Gezählt wird der Besuch der Website — nicht die Zeit in der App selbst. Die läuft im Browser und meldet nichts nach außen.</p>
+                    <p class="stat-tip-text stat-tip-note">Gezählt wird der Besuch der Website, nicht die Zeit in der App selbst. Die läuft im Browser und meldet nichts nach außen.</p>
                     <div id="durationExample" class="stat-example">&mdash;</div>
                     <span class="tip-arrow"></span>
                 </div>
@@ -1289,7 +1230,7 @@ document.documentElement.className += ' js';</script>
     <div class="shell">
         <div class="section-header" data-reveal>
             <span class="section-eyebrow">Grundsätze</span>
-            <h2 class="section-title">Was uns antreibt</h2>
+            <h2 class="section-title">Worauf die App aufbaut</h2>
             <p class="section-description">Drei Entscheidungen, die jede weitere vorgeben.</p>
         </div>
         <div class="values-grid">
@@ -1301,7 +1242,7 @@ document.documentElement.className += ' js';</script>
             <div class="value-card" data-reveal style="--i:1">
                 <span class="value-key">handwerk</span>
                 <h3 class="value-title">Lieber richtig als schnell</h3>
-                <p class="value-desc">Jede Rechnung im Gleitzeitkonto ist durch Tests abgedeckt. Wo eine Zahl unsicher ist, sagt die App das — statt die plausibelste einzusetzen.</p>
+                <p class="value-desc">Jede Rechnung im Gleitzeitkonto ist durch Tests abgedeckt. Wo eine Zahl unsicher ist, sagt die App das, statt die plausibelste einzusetzen.</p>
             </div>
             <div class="value-card" data-reveal style="--i:2">
                 <span class="value-key">zugang</span>
@@ -1322,7 +1263,7 @@ document.documentElement.className += ' js';</script>
         <div class="section-header" data-reveal>
             <span class="section-eyebrow">Datenfluss</span>
             <h2 class="section-title">Alles läuft auf deinem Gerät zusammen.</h2>
-            <p class="section-description">Jede Funktion liest und schreibt denselben Speicher im Browser. Vier Wege führen nach draußen — und jeder nur, wenn du ihn einschaltest. Tippe auf einen Baustein, um zu sehen, was er liest und schreibt.</p>
+            <p class="section-description">Jede Funktion liest und schreibt denselben Speicher im Browser. Vier Wege führen nach draußen, und jeder nur, wenn du ihn einschaltest. Tippe auf einen Baustein, um zu sehen, was er liest und schreibt.</p>
         </div>
 
         <div class="df-map" id="dfMap" data-reveal>
@@ -1339,14 +1280,14 @@ document.documentElement.className += ' js';</script>
                                 <li class="df-node">
                                     <button type="button" class="df-btn" id="df-eintrag" aria-expanded="false" aria-controls="dft-eintrag">Eintrag erfassen</button>
                                     <div class="df-tip" id="dft-eintrag" role="tooltip" hidden>
-                                        <p class="df-tip-text">Kommen, Pause, Gehen — der Tag wird als Eintrag gespeichert. Ein halb ausgefüllter Eintrag bleibt als Entwurf liegen.</p>
+                                        <p class="df-tip-text">Kommen, Pause, Gehen: Der Tag wird als Eintrag gespeichert. Ein halb ausgefüllter Eintrag bleibt als Entwurf liegen.</p>
                                         <dl class="df-tip-io"><dt>liest</dt><dd><code>tg_pro_data</code></dd><dt>schreibt</dt><dd><code>tg_pro_data</code><code>mwl_entry_draft</code></dd></dl>
                                     </div>
                                 </li>
                                 <li class="df-node">
                                     <button type="button" class="df-btn" id="df-timer" aria-expanded="false" aria-controls="dft-timer">Live-Timer</button>
                                     <div class="df-tip" id="dft-timer" role="tooltip" hidden>
-                                        <p class="df-tip-text">Läuft auch bei geschlossenem Tab weiter, weil der Startzeitpunkt gespeichert ist — nicht ein Zähler.</p>
+                                        <p class="df-tip-text">Läuft auch bei geschlossenem Tab weiter, weil der Startzeitpunkt gespeichert ist und kein Zähler.</p>
                                         <dl class="df-tip-io"><dt>liest</dt><dd><code>tg_timer</code></dd><dt>schreibt</dt><dd><code>tg_timer</code><code>tg_timer_log</code><code>tg_pro_data</code></dd></dl>
                                     </div>
                                 </li>
@@ -1379,14 +1320,14 @@ document.documentElement.className += ' js';</script>
                                 <li class="df-node">
                                     <button type="button" class="df-btn" id="df-schule" aria-expanded="false" aria-controls="dft-schule">Berufsschule</button>
                                     <div class="df-tip" id="dft-schule" role="tooltip" hidden>
-                                        <p class="df-tip-text">Schultage, Fächer und Noten je Lehrjahr — Teil deiner Einstellungen, nicht eines eigenen Kontos.</p>
+                                        <p class="df-tip-text">Schultage, Fächer und Noten je Lehrjahr. Sie gehören zu deinen Einstellungen, nicht zu einem eigenen Konto.</p>
                                         <dl class="df-tip-io"><dt>liest</dt><dd><code>tg_pro_data</code></dd><dt>schreibt</dt><dd><code>tg_pro_data</code></dd></dl>
                                     </div>
                                 </li>
                                 <li class="df-node">
                                     <button type="button" class="df-btn" id="df-ihk" aria-expanded="false" aria-controls="dft-ihk">IHK-Ansicht</button>
                                     <div class="df-tip" id="dft-ihk" role="tooltip" hidden>
-                                        <p class="df-tip-text">Fehlzeiten, Zulassung, Vertragsende — gerechnet aus den Einträgen, die schon da sind.</p>
+                                        <p class="df-tip-text">Fehlzeiten, Zulassung und Vertragsende, gerechnet aus den Einträgen, die schon da sind.</p>
                                         <dl class="df-tip-io"><dt>liest</dt><dd><code>tg_pro_data</code><code>pdf_personal_cfg</code></dd><dt>schreibt</dt><dd><code>pdf_personal_cfg</code></dd></dl>
                                     </div>
                                 </li>
@@ -1400,7 +1341,7 @@ document.documentElement.className += ' js';</script>
                                 <li class="df-node">
                                     <button type="button" class="df-btn" id="df-aufgaben" aria-expanded="false" aria-controls="dft-aufgaben">Aufgaben</button>
                                     <div class="df-tip" id="dft-aufgaben" role="tooltip" hidden>
-                                        <p class="df-tip-text">Eigene Seite mit eigenen Schlüsseln — getrennt von den Zeiten, aber im selben Browser.</p>
+                                        <p class="df-tip-text">Eigene Seite mit eigenen Schlüsseln, getrennt von den Zeiten, aber im selben Browser.</p>
                                         <dl class="df-tip-io"><dt>liest</dt><dd><code>mwl_tasks_*</code></dd><dt>schreibt</dt><dd><code>mwl_tasks_states</code><code>mwl_tasks_notes</code><code>mwl_tasks_history</code></dd></dl>
                                     </div>
                                 </li>
@@ -1417,7 +1358,7 @@ document.documentElement.className += ' js';</script>
                                 <span class="df-hub-tech"><span>localStorage</span><span>IndexedDB</span><span>Cache Storage</span></span>
                             </button>
                             <div class="df-tip" id="dft-hub" role="tooltip" hidden>
-                                <p class="df-tip-text">Ein Datensatz für Einträge, Einstellungen und Ziele; das Berichtsheft und die Aufgaben haben eigene Schlüssel daneben. Löschst du die Website-Daten im Browser, ist alles weg — deshalb die Sicherung rechts.</p>
+                                <p class="df-tip-text">Ein Datensatz für Einträge, Einstellungen und Ziele; das Berichtsheft und die Aufgaben haben eigene Schlüssel daneben. Löschst du die Website-Daten im Browser, ist alles weg. Deshalb die Sicherung rechts.</p>
                                 <dl class="df-tip-io"><dt>Kern</dt><dd><code>tg_pro_data</code><code>tg_pro_data_backups</code></dd><dt>daneben</dt><dd><code>berichtsheft_reports</code><code>mwl_tasks_*</code></dd></dl>
                             </div>
                         </div>
@@ -1437,7 +1378,7 @@ document.documentElement.className += ' js';</script>
                                 <li class="df-node">
                                     <button type="button" class="df-btn" id="df-analyse" aria-expanded="false" aria-controls="dft-analyse">Auswertungen</button>
                                     <div class="df-tip" id="dft-analyse" role="tooltip" hidden>
-                                        <p class="df-tip-text">Gleitzeitkonto, Heatmaps, Prognosen — alles im Browser gerechnet, nichts davon wird extra gespeichert.</p>
+                                        <p class="df-tip-text">Gleitzeitkonto, Heatmaps und Prognosen werden im Browser gerechnet, nichts davon wird extra gespeichert.</p>
                                         <dl class="df-tip-io"><dt>liest</dt><dd><code>tg_pro_data</code></dd><dt>schreibt</dt><dd class="is-none">nichts</dd></dl>
                                     </div>
                                 </li>
@@ -1463,7 +1404,7 @@ document.documentElement.className += ' js';</script>
                                 <li class="df-node">
                                     <button type="button" class="df-btn" id="df-offline" aria-expanded="false" aria-controls="dft-offline">Offline-Worker</button>
                                     <div class="df-tip" id="dft-offline" role="tooltip" hidden>
-                                        <p class="df-tip-text">Hält die App-Dateien vor, damit sie ohne Netz startet. Deine Einträge fasst er nicht an — die liegen woanders.</p>
+                                        <p class="df-tip-text">Hält die App-Dateien vor, damit sie ohne Netz startet. Deine Einträge liegen woanders, die fasst er nicht an.</p>
                                         <dl class="df-tip-io"><dt>liest</dt><dd class="is-none">die App-Dateien, nicht deine Daten</dd><dt>schreibt</dt><dd><code>tt-cache-&lt;version&gt;</code></dd></dl>
                                     </div>
                                 </li>
@@ -1477,7 +1418,7 @@ document.documentElement.className += ' js';</script>
                                 <li class="df-node">
                                     <button type="button" class="df-btn" id="df-backup" aria-expanded="false" aria-controls="dft-backup">Verschlüsseltes Backup</button>
                                     <div class="df-tip" id="dft-backup" role="tooltip" hidden>
-                                        <p class="df-tip-text">Der ganze Datensatz als Datei, mit deinem Passwort verschlüsselt (AES-GCM, Schlüssel per PBKDF2). Ohne Passwort ist die Datei unlesbar — auch für uns.</p>
+                                        <p class="df-tip-text">Der ganze Datensatz als Datei, mit deinem Passwort verschlüsselt (AES-GCM, Schlüssel per PBKDF2). Ohne Passwort ist die Datei unlesbar, auch für uns.</p>
                                         <dl class="df-tip-io"><dt>liest</dt><dd><code>tg_pro_data</code></dd><dt>schreibt</dt><dd class="is-none">eine .json-Datei auf deinem Gerät</dd></dl>
                                     </div>
                                 </li>
@@ -1489,7 +1430,7 @@ document.documentElement.className += ' js';</script>
             </div>
 
             <div class="df-outside">
-                <div class="df-outside-head"><span>Außerhalb deines Geräts — nur wenn du es einschaltest</span></div>
+                <div class="df-outside-head"><span>Außerhalb deines Geräts, nur wenn du es einschaltest</span></div>
                 <ul class="df-out-list" id="dfOutList">
                     <li class="df-out">
                         <button type="button" class="df-out-btn" id="df-cloud" aria-expanded="false" aria-controls="dft-cloud"><strong>Cloud-Sync</strong><small>nur mit Konto</small></button>
@@ -1501,14 +1442,14 @@ document.documentElement.className += ' js';</script>
                     <li class="df-out">
                         <button type="button" class="df-out-btn" id="df-p2p" aria-expanded="false" aria-controls="dft-p2p"><strong>Geräte-Sync</strong><small>direkt, verschlüsselt</small></button>
                         <div class="df-tip" id="dft-p2p" role="tooltip" hidden>
-                            <p class="df-tip-text">Zwei Geräte reden per WebRTC direkt miteinander, Ende-zu-Ende verschlüsselt. Der Kopplungscode wandert per QR oder Zwischenablage — kein Server sieht deine Einträge, und ohne den Vergleich der Prüfziffer bleibt der Kanal zu.</p>
+                            <p class="df-tip-text">Zwei Geräte reden per WebRTC direkt miteinander, Ende-zu-Ende verschlüsselt. Der Kopplungscode wandert per QR oder Zwischenablage. Kein Server sieht deine Einträge, und ohne den Vergleich der Prüfziffer bleibt der Kanal zu.</p>
                             <dl class="df-tip-io"><dt>sendet</dt><dd><code>tg_pro_data</code></dd><dt>merkt sich</dt><dd><code>p2p_deviceId</code><code>p2p_lastSync</code></dd></dl>
                         </div>
                     </li>
                     <li class="df-out">
                         <button type="button" class="df-out-btn" id="df-ki" aria-expanded="false" aria-controls="dft-ki"><strong>Cloud-KI</strong><small>Berichtsheft, auf Klick</small></button>
                         <div class="df-tip" id="dft-ki" role="tooltip" hidden>
-                            <p class="df-tip-text">Nur was du im KI-Studio eingibst, geht über unseren Proxy an das Sprachmodell — und, wenn du die Quelle „Zeiterfassung" einschaltest, die Notizen der gewählten Woche. Der Proxy hält den Schlüssel, nicht dein Browser. Ausgeschaltet läuft der Generator lokal.</p>
+                            <p class="df-tip-text">Nur was du im KI-Studio eingibst, geht über unseren Proxy an das Sprachmodell. Wenn du die Quelle „Zeiterfassung“ einschaltest, gehen auch die Notizen der gewählten Woche mit. Der Proxy hält den Schlüssel, nicht dein Browser. Ausgeschaltet läuft der Generator lokal.</p>
                             <dl class="df-tip-io"><dt>sendet</dt><dd class="is-none">den Text der Anfrage</dd><dt>merkt sich</dt><dd><code>ais_use_cloud</code></dd></dl>
                         </div>
                     </li>
@@ -1517,9 +1458,9 @@ document.documentElement.className += ' js';</script>
 
             <div class="df-legend" aria-hidden="true">
                 <span><svg width="28" height="8" viewBox="0 0 28 8"><path d="M1 4h26" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-linecap="round"/></svg><span>liest und schreibt auf diesem Gerät</span></span>
-                <span><svg width="28" height="8" viewBox="0 0 28 8"><path d="M1 4h26" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/></svg><span>verlässt das Gerät — nur auf deinen Wunsch</span></span>
+                <span><svg width="28" height="8" viewBox="0 0 28 8"><path d="M1 4h26" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/></svg><span>verlässt das Gerät, nur auf deinen Wunsch</span></span>
             </div>
-            <p class="df-note">Dazu kommt die anonyme, cookiefreie Nutzungsstatistik: sie zählt Seitenaufrufe, keine Einträge. Und das Schatten-Berichtsheft kann auf Wunsch zusätzlich in dein Google Drive sichern — ebenfalls nur auf Klick.</p>
+            <p class="df-note">Dazu kommt die anonyme, cookiefreie Nutzungsstatistik: sie zählt Seitenaufrufe, keine Einträge. Und das Schatten-Berichtsheft kann auf Wunsch zusätzlich in dein Google Drive sichern, ebenfalls nur auf Klick.</p>
         </div>
     </div>
 </section>
@@ -1528,7 +1469,7 @@ document.documentElement.className += ' js';</script>
 <section class="section" id="journey">
     <div class="shell">
         <div class="section-header" data-reveal>
-            <span class="section-eyebrow">Journey</span>
+            <span class="section-eyebrow">Werdegang</span>
             <h2 class="section-title">Unsere Geschichte</h2>
             <p class="section-description">Von der ersten Idee bis heute.</p>
         </div>
@@ -1558,12 +1499,12 @@ document.documentElement.className += ' js';</script>
                 </div>
                 <div class="jr-pane" id="jr-p2" role="tabpanel">
                     <h3 class="jr-pane-title">Launch</h3>
-                    <p class="jr-pane-desc">MyWorkLog geht als Progressive Web App online — offline-first, ohne Konto, ohne Server im Datenweg.</p>
+                    <p class="jr-pane-desc">MyWorkLog geht als Progressive Web App online: offline-first, ohne Konto und ohne Server im Datenweg.</p>
                     <div class="jr-tags"><span class="jr-tag">Launch</span><span class="jr-tag">Offline-First</span><span class="jr-tag">IndexedDB</span></div>
                 </div>
                 <div class="jr-pane" id="jr-p3" role="tabpanel">
                     <h3 class="jr-pane-title">Auswertungen</h3>
-                    <p class="jr-pane-desc">Regelbasierte Analysen, Heatmaps und Prognosen kommen dazu — und das Berichtsheft lernt die amtlichen Vordrucke der Kammern.</p>
+                    <p class="jr-pane-desc">Regelbasierte Analysen, Heatmaps und Prognosen kommen dazu. Das Berichtsheft lernt die amtlichen Vordrucke der Kammern.</p>
                     <div class="jr-tags"><span class="jr-tag">Analysen</span><span class="jr-tag">Berichtsheft</span><span class="jr-tag">IHK-Vordrucke</span></div>
                 </div>
                 <div class="jr-pane" id="jr-p4" role="tabpanel">
@@ -1590,7 +1531,7 @@ document.documentElement.className += ' js';</script>
             <h2 class="section-title">Wer dahintersteckt</h2>
         </div>
         <div class="maker" data-reveal>
-            <p class="maker-quote team-bio">Schreibt MyWorkLog neben der eigenen Ausbildung — und benutzt es täglich selbst.</p>
+            <p class="maker-quote team-bio">Schreibt MyWorkLog neben der eigenen Ausbildung und benutzt es täglich selbst.</p>
             <div class="maker-foot">
                 <div class="maker-id">
                     <span class="team-avatar">SK</span>
@@ -1600,8 +1541,8 @@ document.documentElement.className += ' js';</script>
                     </div>
                 </div>
                 <dl class="maker-facts">
-                    <div><dt>Releases</dt><dd id="makerReleases" data-release-count translate="no">449</dd></div>
-                    <div><dt>aktuelle Version</dt><dd data-version translate="no">10.6.0</dd></div>
+                    <div><dt>Releases</dt><dd id="makerReleases" data-release-count translate="no">450</dd></div>
+                    <div><dt>aktuelle Version</dt><dd data-version translate="no">10.7.0</dd></div>
                     <div><dt>Personen im Team</dt><dd translate="no">1</dd></div>
                 </dl>
             </div>
@@ -1618,12 +1559,12 @@ document.documentElement.className += ' js';</script>
     <div class="shell">
         <div class="cta-section" data-reveal>
             <div>
-                <h2 class="cta-title">Starte jetzt deine<br><em>Azubi Zeiterfassung</em></h2>
-                <p class="cta-description">Gleitzeitkonto, digitales Berichtsheft &amp; Überstundenrechner — kostenlos, offline, DSGVO-konform. Schließe dich über 2.800 Azubis an.</p>
+                <h2 class="cta-title">Zeiterfassung für deine Ausbildung</h2>
+                <p class="cta-description">Gleitzeitkonto, Berichtsheft und Überstundenrechner. Kostenlos, offline nutzbar und DSGVO-konform.</p>
             </div>
             <div class="cta-actions">
-                <a href="/" class="btn-cta-primary"><span>Kostenlos starten</span><span class="btn-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-                <a href="#features" class="btn-cta-outline"><span>Features ansehen</span></a>
+                <a href="/" class="btn-cta-primary"><span>Kostenlos starten</span></a>
+                <a href="#features" class="btn-cta-outline"><span>Funktionen ansehen</span></a>
             </div>
         </div>
     </div>
@@ -1682,17 +1623,6 @@ document.documentElement.className += ' js';</script>
             });
         });
     });
-
-    /* ── 5. Spotlight auf den Bento-Karten (nur echte Zeigergeraete) ── */
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        document.querySelectorAll('.bcard').forEach(function (card) {
-            card.addEventListener('mousemove', function (e) {
-                var r = card.getBoundingClientRect();
-                card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-            });
-        });
-    }
 
     /* ── 8. Tages-Schiene: Marken aus den Abschnitten ────────────────── */
     var rail      = document.getElementById('rail');

@@ -46,17 +46,6 @@
             text-rendering: optimizeLegibility;
         }
 
-        /* Ambient: ein einziger, sehr dezenter Akzent-Schimmer oben */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background:
-                radial-gradient(60% 45% at 50% 0%, rgba(var(--primary-rgb), 0.10), transparent 70%),
-                radial-gradient(40% 30% at 85% 100%, rgba(var(--primary-rgb), 0.05), transparent 70%);
-            pointer-events: none;
-        }
-
         .card {
             position: relative;
             width: 100%;
@@ -118,9 +107,7 @@
         .readout__row + .readout__row { border-top: 1px solid var(--hairline); }
         .readout__k {
             color: var(--text-faint);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-size: 0.68rem;
+            font-size: 0.75rem;
         }
         .readout__v {
             display: inline-flex;
@@ -136,23 +123,14 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--success);
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
-            animation: ping 2.4s ease-out infinite;
-        }
-        @keyframes ping {
-            0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.45); }
-            70%  { box-shadow: 0 0 0 7px rgba(16,185,129,0); }
-            100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+            background: var(--text-muted);
         }
 
         /* Fähigkeiten-Listen */
         .caps { display: grid; gap: 18px; margin-bottom: 26px; }
         .caps__label {
-            font-size: 0.7rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.09em;
             color: var(--text-faint);
             margin-bottom: 10px;
         }
@@ -177,7 +155,7 @@
             gap: 8px;
             width: 100%;
             padding: 13px 20px;
-            border-radius: 11px;
+            border-radius: 10px;
             border: none;
             cursor: pointer;
             font-family: var(--font);
@@ -186,13 +164,12 @@
             color: #fff;
             text-decoration: none;
             background: var(--primary);
-            box-shadow: 0 8px 22px -6px rgba(var(--primary-rgb), 0.55);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+            transition: transform 0.14s ease, filter 0.18s ease;
         }
         .cta svg { width: 17px; height: 17px; }
-        .cta:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 12px 28px -6px rgba(var(--primary-rgb), 0.65); }
-        .cta:active { transform: translateY(0); }
-        .cta:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.35), 0 8px 22px -6px rgba(var(--primary-rgb), 0.55); }
+        .cta:hover { filter: brightness(1.06); }
+        .cta:active { transform: scale(0.98); }
+        .cta:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.35); }
 
         .note {
             margin-top: 16px;
@@ -209,7 +186,6 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .dot { animation: none; }
             .cta { transition: none; }
         }
     </style>
@@ -225,7 +201,7 @@
         </div>
 
         <h1>MyWorkLog läuft auch offline</h1>
-        <p class="lede">Du bist gerade ohne Internet — kein Problem. Deine Daten liegen lokal auf deinem Gerät. Tippe auf „App öffnen", um weiterzuarbeiten.</p>
+        <p class="lede">Du hast gerade kein Internet. Deine Daten liegen auf deinem Gerät, du kannst in der App weiterarbeiten.</p>
 
         <div class="readout" role="status">
             <div class="readout__row">
@@ -268,7 +244,7 @@
                 <ul>
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-                        <span>Cloud-Sync (falls aktiviert)</span>
+                        <span>Cloud-Sync, wenn eingeschaltet</span>
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
@@ -280,7 +256,6 @@
 
         <a class="cta" href="/">
             <span>App öffnen</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
 
         <p class="note">Diese Info erscheint nur, wenn eine noch nie geöffnete Seite offline aufgerufen wird.</p>

@@ -797,12 +797,11 @@
             border-radius: 10px;
         }
         .modal-box::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, var(--primary), rgba(var(--primary-rgb), 0.6));
+            background: rgba(var(--primary-rgb), 0.7);
             border-radius: 10px;
         }
         .modal-box::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, rgba(var(--primary-rgb), 0.9), var(--primary));
-            box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.3);
+            background: var(--primary);
         }
         
 

@@ -358,15 +358,15 @@
             + rows
             + '</div>'
             + '<p class="wv-plan__foot">' + wvEsc(en
-                ? 'The bar spans presence from start to end of shift, so it is longer than the hours worked whenever a break was logged — the exact figures are in the tooltip. A day split into two shifts gets two bars.'
-                : 'Der Balken ist die Anwesenheit von Schichtbeginn bis Schichtende und damit länger als die geleistete Zeit, sobald eine Pause erfasst ist — die genauen Werte stehen im Tooltip. Ein Tag mit zwei Schichten bekommt zwei Balken.') + '</p>';
+                ? 'The bar spans presence from start to end of shift, so it is longer than the hours worked whenever a break was logged. The exact figures are in the tooltip. A day split into two shifts gets two bars.'
+                : 'Der Balken ist die Anwesenheit von Schichtbeginn bis Schichtende und damit länger als die geleistete Zeit, sobald eine Pause erfasst ist. Die genauen Werte stehen im Tooltip. Ein Tag mit zwei Schichten bekommt zwei Balken.') + '</p>';
 
         var subEl = document.getElementById('wvPlanSub');
         if (subEl) {
             subEl.textContent = timed
                 ? (en ? 'All seven days on one clock axis, ' + wvClock(lo) + ' to ' + wvClock(hi) + '.'
                       : 'Alle sieben Tage auf einer Uhrzeit-Achse, ' + wvClock(lo) + ' bis ' + wvClock(hi) + '.')
-                : (en ? 'No clock times in this week — log a start and end time and the days line up here.'
+                : (en ? 'No clock times in this week. Log a start and end time and the days line up here.'
                       : 'Keine Uhrzeiten in dieser Woche. Erfasse Beginn und Ende, dann ordnen sich die Tage hier ein.');
         }
 
@@ -403,8 +403,8 @@
         var subEl = document.getElementById('wvTrendSub');
         if (subEl) {
             subEl.textContent = withData.length
-                ? (en ? 'Balance per week around a zero line — up is above target, down is below. A click opens that week.'
-                      : 'Saldo je Woche um eine Nulllinie — nach oben über dem Soll, nach unten darunter. Ein Klick öffnet die Woche.')
+                ? (en ? 'Balance per week around a zero line: up is above target, down is below. A click opens that week.'
+                      : 'Saldo je Woche um eine Nulllinie: nach oben über dem Soll, nach unten darunter. Ein Klick öffnet die Woche.')
                 : (en ? 'Weeks appear here as soon as there are entries around this one.'
                       : 'Hier erscheinen die Wochen, sobald rund um diese Einträge liegen.');
         }

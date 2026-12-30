@@ -490,7 +490,7 @@
         showCustomMessage('Verbindung fehlgeschlagen',
             reason + '. ' + (diag.relay
                 ? 'Ein Relay war verfügbar, die Gegenstelle war aber nicht erreichbar. Sind beide Codes frisch und vom richtigen Gerät?'
-                : 'Es stand kein Relay-Server bereit, deshalb geht es nur direkt — dafür müssen beide Geräte im selben Netzwerk sein. Alternativ VPN ausschalten.'),
+                : 'Es stand kein Relay-Server bereit, deshalb geht es nur direkt. Dafür müssen beide Geräte im selben Netzwerk sein. Alternativ VPN ausschalten.'),
             'error');
     }
 
@@ -680,7 +680,7 @@
             }
             p2pLog(sdpDiag.relay
                 ? sdpDiag.relay + ' Relay-Weg(e) verfügbar'
-                : 'Kein Relay — Verbindung nur direkt oder im selben Netz');
+                : 'Kein Relay. Verbindung nur direkt oder im selben Netz');
 
             try {
                 // Schluesselpaar VOR dem Code erzeugen — der oeffentliche Teil
@@ -810,7 +810,7 @@
                 }
                 p2pLog(sdpDiag.relay
                     ? sdpDiag.relay + ' Relay-Weg(e) verfügbar'
-                    : 'Kein Relay — Verbindung nur direkt oder im selben Netz');
+                    : 'Kein Relay. Verbindung nur direkt oder im selben Netz');
 
                 try {
                     const payload = {
@@ -1067,16 +1067,16 @@
                 const diagText = `\n\n(Diagnose: ${diag.host} lokal, ${diag.srflx} öffentlich, ${diag.relay} Relay)`;
                 
                 let msgText = 'Die direkte Verbindung kam nicht zustande.\n' +
-                    (hasRelay ? '• Ein Relay war verfügbar, die Gegenstelle blieb aber unerreichbar\n' : '• Kein Relay verfügbar — dann klappt es nur im selben Netzwerk\n') +
+                    (hasRelay ? '• Ein Relay war verfügbar, die Gegenstelle blieb aber unerreichbar\n' : '• Kein Relay verfügbar, dann klappt es nur im selben Netzwerk\n') +
                     '• Firewall oder striktes NAT blockiert den Aufbau\n' +
                     '• VPN aktiv? Dann ausschalten und neu versuchen\n' +
                     '• Beide Geräte im selben WLAN? Dann sollte es direkt gehen';
 
                 if (diag.host === 0) {
-                    msgText = 'Dein Gerät versteckt sich im lokalen Netzwerk. Die Geräte können sich daher nicht sehen, obwohl sie im selben WLAN sind!\n\n' +
+                    msgText = 'Dein Gerät verbirgt sich im lokalen Netzwerk. Die Geräte sehen sich deshalb nicht, obwohl sie im selben WLAN sind.\n\n' +
                         ' Nutzt du NordVPN? Gehe dort in die Einstellungen (Verbindung) und schalte "Unsichtbarkeit im LAN" AUS (am PC) bzw. die "Lokale Netzwerk-Erkennung" EIN (am Handy). Alternativ das VPN für den kurzen Moment des Syncs pausieren.\n' +
                         ' Nutzt du AdGuard (Stealth Mode) oder uBlock Origin? Schalte dort zwingend "WebRTC blockieren" für diese Seite AUS.\n\n' +
-                        'Sobald dein Browser sein Heimnetzwerk wieder sehen darf, klappt die Verbindung sofort.';
+                        'Sobald dein Browser sein Heimnetzwerk wieder sehen darf, klappt die Verbindung.';
                 }
 
                 if (typeof mwlEvent === 'function') mwlEvent('problem_p2p', { grund: 'ice_fehlgeschlagen', lan_sichtbar: diag.host > 0 });
@@ -1266,10 +1266,10 @@
                     p2pSync.wartend = p2pReceivedChunks.slice(0, 20000);
                     p2pReceivedChunks = [];
                     p2pUpdateProgress(0, 'Wartet auf Freigabe');
-                    p2pLog(`Gegenstelle hat ${p2pSync.wartend.length} Einträge geschickt – übernommen wird erst nach „Übertragen“`);
+                    p2pLog(`Gegenstelle hat ${p2pSync.wartend.length} Einträge geschickt. Übernommen wird erst nach „Übertragen“`);
                     showCustomMessage(p2pL('Einträge warten', 'Entries waiting'),
-                        p2pL('Das andere Gerät hat Einträge geschickt. Vergleiche zuerst die Prüfziffer auf beiden Geräten und tippe dann auf „Übertragen“ – erst dann werden sie übernommen.',
-                             'The other device sent entries. First compare the check code on both devices, then tap "Transfer" – only then are they applied.'), 'info');
+                        p2pL('Das andere Gerät hat Einträge geschickt. Vergleiche zuerst die Prüfziffer auf beiden Geräten und tippe dann auf „Übertragen“. Erst dann werden sie übernommen.',
+                             'The other device sent entries. First compare the check code on both devices, then tap "Transfer". Only then are they applied.'), 'info');
                     break;
                 }
                 console.log(' Sync-Complete empfangen. Merging', p2pReceivedChunks.length, 'Einträge...');
@@ -1294,7 +1294,7 @@
                 p2pSync.lastSyncTime = Date.now();
                 localStorage.setItem('p2p_lastSync', p2pSync.lastSyncTime);
 
-                p2pUpdateProgress(100, 'Sync abgeschlossen!');
+                p2pUpdateProgress(100, 'Sync abgeschlossen');
                 p2pLog('Synchronisation abgeschlossen');
                 if (typeof mwlEvent === 'function') mwlEvent('p2p_sync', { aktion: 'synchronisiert' });
 
@@ -1560,8 +1560,8 @@
         } catch (e) {
             console.error('[P2P] QR fehlgeschlagen:', e);
             host.innerHTML = '<span class="p2p-qr-loading">' +
-                p2pL('QR-Code nicht verfügbar — bitte den Code kopieren.',
-                     'QR code unavailable — please copy the code instead.') + '</span>';
+                p2pL('QR-Code nicht verfügbar, bitte den Code kopieren.',
+                     'QR code unavailable, please copy the code instead.') + '</span>';
         }
     }
 
@@ -1576,8 +1576,7 @@
     function p2pDismissIntro() {
         const intro = document.getElementById('pro-intro');
         if (!intro || intro.style.display === 'none' || intro.style.display === '') return;
-        intro.style.display = 'none';
-        document.body.style.overflow = '';
+        window.viSchliessen();   // landing.js; hebt auch die Tastatursperre der App auf
         // 'pro_intro_seen' bewusst NICHT setzen — das Intro kommt beim naechsten
         // normalen Aufruf ganz regulaer.
     }

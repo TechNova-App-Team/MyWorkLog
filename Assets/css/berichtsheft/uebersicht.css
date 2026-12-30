@@ -246,16 +246,13 @@
     max-width: 13ch;
     font-family: var(--font-display);
     font-variation-settings: 'opsz' 96;
-    font-weight: 700;
+    font-weight: 600;
     font-size: clamp(2.5rem, 1.5rem + 3vw, 4.3rem);
-    line-height: 0.98;
-    letter-spacing: -0.045em;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
     color: var(--text-main);
     text-wrap: balance;
 }
-/* Das eine Wort, auf das es ankommt (leer, angefangen, zurueckgegeben …) —
-   in der Farbe der Tinte, die gleich auf dem Blatt steht. */
-.hf-now-titel em { font-style: normal; color: var(--primary-light); }
 .hf-now-text {
     margin: 18px 0 0;
     max-width: 42ch;
@@ -266,7 +263,7 @@
 }
 .hf-now-aktionen { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
 
-/* Hauptaktion wie .vi-btn-main im Intro: Tinte, Kreis mit Symbol rechts. */
+/* Hauptaktion wie .vi-btn-main auf der Startseite: Tinte auf Grund. */
 .hf-cta {
     display: inline-flex;
     align-items: center;

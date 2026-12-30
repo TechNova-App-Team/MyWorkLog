@@ -485,8 +485,7 @@ self.addEventListener('fetch', event => {
   // Range-Anfragen: aus dem gecachten Ganzen ein echtes 206 schneiden (siehe
   // teilAntwort). Liegt nichts im Cache oder ist der Kopf nicht zu bedienen, holt
   // das Netz — die 206er-Antwort von dort wandert NICHT in den Cache, dort gehoert
-  // nur das Ganze hin (das legt der Zweig darunter ab, wenn landing.js den Film
-  // am Stueck holt).
+  // nur das Ganze hin.
   const gestempelt = istGestempelt(request.url);
   const bereich = request.headers.get('range');
   if (bereich) {
@@ -496,10 +495,8 @@ self.addEventListener('fetch', event => {
 
       // 🔴 Beim Miss das GANZE holen, nicht den erfragten Schnipsel. Eine Datei,
       // die ausschliesslich per Range angefragt wird, kaeme sonst NIE in den Cache:
-      // `<video preload="metadata">` fragt immer mit Range, und landing.js holt den
-      // Film nur am Stueck, wenn das Intro auch laeuft (`pro_intro_seen`). Bei einem
-      // Bestandsnutzer nach einem Versions-Bump traf beides nicht zu — der Film war
-      // offline nicht da und kostete bei JEDEM Aufruf eine Netz-Anfrage.
+      // `<video preload="metadata">` fragt immer mit Range. Ein Film war dann offline
+      // nicht da und kostete bei JEDEM Aufruf eine Netz-Anfrage (Intro bis v10.6.0).
       // Preis: einmal je Version die volle Datei statt nur der Kopfdaten.
       if (!voll) {
         try {

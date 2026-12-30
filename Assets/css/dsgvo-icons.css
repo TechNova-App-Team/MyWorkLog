@@ -60,8 +60,7 @@
 
 /* Hover effects for interactive icons */
 a:has(.dsgvo-icon):hover .dsgvo-icon {
-  color: #c084fc;
-  filter: drop-shadow(0 0 8px rgba(var(--primary-rgb), 0.3));
+  color: var(--primary);
 }
 
 /* Light theme support */

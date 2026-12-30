@@ -137,7 +137,7 @@ function updateSwVersionDisplay() {
             b.textContent = '· SW v' + sw + (match ? ' ✓' : ' ⟳');
             b.className = 'sw-version-badge ' + (match ? 'sw-ok' : 'sw-pending');
             b.title = match
-                ? 'Service Worker aktuell (v' + sw + ') — Update vollständig geladen.'
+                ? 'Service Worker aktuell (v' + sw + '). Update vollständig geladen.'
                 : 'Update lädt noch: App v' + appV + ', aktiver SW v' + sw + '. Nach kurzem Warten oder Reload gleichen sie sich an.';
         });
     });

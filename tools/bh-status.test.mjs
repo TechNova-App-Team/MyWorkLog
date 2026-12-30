@@ -28,11 +28,11 @@ const z = S._intern.zustand;
 const faelle = [
   [{ ok: true, grund: 'ok', ersatz: false, uptime: 100, fenster: 5 }, 'gut', 'verfügbar', `100${NB}% in den letzten 5${NB}Min.`],
   [{ ok: true, grund: 'langsam', ersatz: false, uptime: 62, fenster: 5 }, 'warn', 'eingeschränkt', `62${NB}% in den letzten 5${NB}Min.`],
-  [{ ok: false, grund: 'ueberlastet', ersatz: true, uptime: 12, fenster: 30 }, 'warn', 'überlastet – Ersatzmodell springt ein', `12${NB}% in den letzten 30${NB}Min.`],
+  [{ ok: false, grund: 'ueberlastet', ersatz: true, uptime: 12, fenster: 30 }, 'warn', 'überlastet, Ersatzmodell springt ein', `12${NB}% in den letzten 30${NB}Min.`],
   [{ ok: false, grund: 'ueberlastet', ersatz: false, uptime: 3, fenster: 5 }, 'weg', 'gerade gestört', `3${NB}% in den letzten 5${NB}Min.`],
-  [{ ok: false, grund: 'kein-budget', ersatz: true, uptime: null }, 'warn', 'Kontingent aufgebraucht – Albatros 2.5 Marathon schreibt', ''],
+  [{ ok: false, grund: 'kein-budget', ersatz: true, uptime: null }, 'warn', 'Kontingent aufgebraucht, Albatros 2.5 Marathon schreibt', ''],
   [{ ok: false, grund: 'kein-budget', ersatz: false, uptime: null }, 'weg', 'Kontingent aufgebraucht', ''],
-  [{ ok: false, grund: 'weg', ersatz: true, uptime: null }, 'warn', 'nicht erreichbar – Ersatzmodell springt ein', ''],
+  [{ ok: false, grund: 'weg', ersatz: true, uptime: null }, 'warn', 'nicht erreichbar, Ersatzmodell springt ein', ''],
   [{ ok: false, grund: 'weg', ersatz: false, uptime: null }, 'weg', 'gerade nicht erreichbar', ''],
   [{ ok: false, grund: 'fehler', ersatz: false, uptime: null }, 'unklar', 'Status gerade nicht abrufbar', ''],
   [{ ok: false, grund: 'zeitueberschreitung', ersatz: true }, 'unklar', 'Status gerade nicht abrufbar', ''],
@@ -43,7 +43,7 @@ for (const [ein, ton, wort, anteil] of faelle) {
 }
 ok(z({ grund: 'ok', uptime: 100 }).anteil.includes('5' + NB + 'Min.'), 'ohne Fenster-Angabe gilt 5 Min.');
 sandbox.document.documentElement.lang = 'en';
-ok(z({ ok: false, grund: 'ueberlastet', ersatz: true }).wort === 'overloaded – a backup model steps in', 'englisch auf /en/');
+ok(z({ ok: false, grund: 'ueberlastet', ersatz: true }).wort === 'overloaded, a backup model steps in', 'englisch auf /en/');
 ok(z({ grund: 'ok', uptime: 98, fenster: 5 }).anteil === `98% in the last 5${NB}min`, 'Anteil englisch');
 ok(/Check availability/.test(S.menueEintrag()), 'Menue-Eintrag englisch');
 sandbox.document.documentElement.lang = 'de';

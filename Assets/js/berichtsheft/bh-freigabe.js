@@ -239,8 +239,8 @@ async function rebuildFreigabeLink() {
     const lStr = link.length.toLocaleString(mwlLocaleSafe()) + bhL(' Zeichen', ' characters');
     if (link.length > FREIGABE_LINK_WARN) {
         budget.textContent = wStr + ' · ' + lStr + bhL(
-            ' — sehr lang, manche Messenger kürzen das. Im Zweifel in zwei Portionen schicken.',
-            ' — very long, some messengers truncate it. Consider sending it in two batches.');
+            '. Das ist sehr lang, manche Messenger kürzen das. Im Zweifel in zwei Portionen schicken.',
+            '. This is very long, some messengers truncate it. Consider sending it in two batches.');
         budget.style.color = 'var(--warning)';
     } else {
         budget.textContent = wStr + ' · ' + lStr;
@@ -249,8 +249,8 @@ async function rebuildFreigabeLink() {
 
     if (!MWLCodec.qrFits(link)) {
         hint.textContent = bhL(
-            'Für einen QR-Code ist das zu viel — schick deinem Ausbilder den Link. Ein QR geht nur bei einer einzelnen Woche.',
-            'That is too much for a QR code — send your trainer the link. A QR code only works for a single week.');
+            'Für einen QR-Code ist das zu viel. Schick deinem Ausbilder den Link. Ein QR geht nur bei einer einzelnen Woche.',
+            'That is too much for a QR code. Send your trainer the link. A QR code only works for a single week.');
         return;
     }
 
@@ -261,8 +261,8 @@ async function rebuildFreigabeLink() {
         hint.textContent = bhL('Dein Ausbilder scannt den Code mit seiner Handykamera.',
             'Your trainer scans this with their phone camera.');
     } catch (e) {
-        hint.textContent = bhL('QR-Code nicht verfügbar — nutze den Link darunter.',
-            'QR code unavailable — use the link below.');
+        hint.textContent = bhL('QR-Code nicht verfügbar. Nutze den Link darunter.',
+            'QR code unavailable. Use the link below.');
     }
 }
 
@@ -409,10 +409,10 @@ async function bhApplyResponse(code, opts) {
         if (typeof launchConfetti === 'function') launchConfetti();
     } else if (no && !ok) {
         showToast(no === 1
-            ? bhL('KW ' + liste.find(x => x.s === 'rejected').w + ' wurde zurückgegeben — bitte überarbeiten.',
-                'Week ' + liste.find(x => x.s === 'rejected').w + ' was returned — please revise.')
-            : bhL(no + ' Wochen wurden zurückgegeben — bitte überarbeiten.',
-                no + ' weeks were returned — please revise.'), 'info');
+            ? bhL('KW ' + liste.find(x => x.s === 'rejected').w + ' wurde zurückgegeben. Bitte überarbeiten.',
+                'Week ' + liste.find(x => x.s === 'rejected').w + ' was returned. Please revise.')
+            : bhL(no + ' Wochen wurden zurückgegeben. Bitte überarbeiten.',
+                no + ' weeks were returned. Please revise.'), 'info');
     } else {
         showToast(bhL(ok + ' freigegeben, ' + no + ' zurückgegeben' + von + '.',
             ok + ' approved, ' + no + ' returned' + von + '.'), 'success');

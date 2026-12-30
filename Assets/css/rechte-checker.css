@@ -69,20 +69,12 @@ strong { color: var(--text); font-weight: 600; }
 /* ═══════════════════════════════════════
    AMBIENT BACKGROUND
 ═══════════════════════════════════════ */
-/* Vorher lagen hier drei 100px-weich gezeichnete Farbkugeln (lila, rot,
-   gelb) mit Dauerschleife. Sie faerbten den halben Bildschirm, standen
-   in Konkurrenz zum Inhalt und liessen die GPU durchgehend rechnen.
-   Geblieben ist ein einzelner, sehr flacher Lichtschein hinter dem
-   Kopfbereich. Statisch, also keine Bewegung, die man wegblenden muesste. */
 /* Grund seit 28.11.2026 wie /preise/ und /impressum/ (Wunsch des Nutzers: nicht ganz
-   schwarz, „man soll sehen, dass da einer existiert“): seit v10.5 #121218 wie das Blatt der Navigation, zwei Lichtscheine im
-   Akzent und feine Heftlinien oben, die nach unten auslaufen. Werte aus preise.css. */
+   schwarz, „man soll sehen, dass da einer existiert“): seit v10.5 #121218 wie das Blatt der Navigation,
+   dazu feine Heftlinien oben, die nach unten auslaufen. Die Lichtscheine im Akzent sind raus. */
 .ambient {
     position: fixed; inset: 0;
     pointer-events: none; z-index: 0;
-    background:
-        radial-gradient(64rem 38rem at 14% -10rem, rgba(var(--primary-rgb), 0.26), transparent 72%),
-        radial-gradient(52rem 40rem at 100% 112%, rgba(var(--primary-rgb), 0.11), transparent 70%);
 }
 .ambient::after {
     content: '';
@@ -139,19 +131,10 @@ strong { color: var(--text); font-weight: 600; }
     margin: 36px 0 28px;
     max-width: 46rem;
 }
-/* Das Signal war vorher rot und schrie "Alarm", danach eine Grossbuchstaben-
-   Pille. Der Seitenzweck ist Nachschlagen: ein Name reicht. */
-.hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    color: var(--text-muted);
-    font-size: 0.9rem; font-weight: 500;
-    margin-bottom: 14px;
-}
-.hero-badge svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--primary); }
 .hero h1 {
     font-family: var(--font-display);
     font-size: clamp(2.6rem, 6.4vw, 4.25rem);
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: -0.022em;
     line-height: 1.02;
     margin-bottom: 18px;
@@ -169,7 +152,7 @@ strong { color: var(--text); font-weight: 600; }
     display: flex; flex-wrap: wrap;
     gap: 2px 20px;
 }
-/* Die drei Werte sind Einordnung, keine Kennzahlen: eine leise Zeile. */
+/* Die zwei Werte sind Einordnung, keine Kennzahlen: eine leise Zeile. */
 .hero-stat { display: inline-flex; align-items: baseline; gap: 6px; font-size: 0.84rem; }
 .hero-stat-num {
     font-weight: 600;

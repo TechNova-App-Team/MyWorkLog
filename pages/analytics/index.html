@@ -21,11 +21,11 @@
     <link rel="alternate" hreflang="de" href="https://myworklog.de/analytics/">
     <link rel="alternate" hreflang="en" href="https://myworklog.de/en/analytics/">
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/analytics/">
-    <link rel="stylesheet" href="/Assets/fonts/jetbrains-mono-plus-jakarta-sans-2ff9cf7a.css?v=680b1c1c56">
+    <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-bfd216ed.css?v=033ee648ed">
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
     <!-- Pfad bewusst "insights", nicht "analytics": EasyPrivacy & Co. filtern
          /analytics/analytics.js nach Namensmuster weg, die Seite stand dann leer. -->
-    <link rel="stylesheet" href="/Assets/css/insights/insights.css?v=9b2a943f0a">
+    <link rel="stylesheet" href="/Assets/css/insights/insights.css?v=84f54567ad">
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
@@ -37,17 +37,17 @@
 <header class="topbar">
     <div class="topbar-row">
         <a href="/" class="brand" aria-label="Zurück zur App">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <svg class="brand-mark" viewBox="2 2 60 60" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="currentColor"/></svg>
             <span>MyWorkLog</span>
         </a>
         <span class="crumb-sep" aria-hidden="true">/</span>
         <span class="crumb">Analytics</span>
 
+        <div class="status" id="liveBadge" role="status">
+            <span class="status-dot" id="liveDot"></span>
+            <span id="liveLabel">Verbinde…</span>
+        </div>
         <div class="topbar-tools">
-            <div class="status" id="liveBadge" role="status">
-                <span class="status-dot" id="liveDot"></span>
-                <span id="liveLabel">Verbinde…</span>
-            </div>
             <div class="range" id="rangeSelect" role="group" aria-label="Zeitraum">
                 <button type="button" class="range-btn" data-range="1"><span>24 h</span></button>
                 <button type="button" class="range-btn is-active" data-range="7" aria-pressed="true"><span>7 Tage</span></button>
@@ -56,31 +56,30 @@
                 <button type="button" class="range-btn" data-range="365"><span>1 Jahr</span></button>
             </div>
             <button type="button" class="icon-btn" id="refreshBtn" aria-label="Aktualisieren" title="Aktualisieren">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
             </button>
         </div>
     </div>
     <nav class="section-nav" aria-label="Bereiche">
-        <a href="#overview" class="is-current"><span>Übersicht</span></a>
-        <a href="#suche"><span>Google-Suche</span></a>
-        <a href="#content"><span>Seiten &amp; Quellen</span></a>
-        <a href="#geo"><span>Herkunft</span></a>
-        <a href="#tech"><span>Technik</span></a>
-        <a href="#usage"><span>Nutzung</span></a>
-        <a href="#product"><span>Funktionen</span></a>
-        <a href="#infra"><span>Infrastruktur</span></a>
+        <a href="#overview" class="is-current"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>Übersicht</span></a>
+        <a href="#suche"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Google-Suche</span></a>
+        <a href="#content"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Seiten &amp; Quellen</span></a>
+        <a href="#geo"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Herkunft</span></a>
+        <a href="#tech"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>Technik</span></a>
+        <a href="#usage"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Nutzung</span></a>
+        <a href="#product"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span>Funktionen</span></a>
+        <a href="#infra"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>Infrastruktur</span></a>
     </nav>
 </header>
 
 <main id="main" class="wrap">
 
-    <section class="page-head">
-        <div>
-            <h1>Besucherstatistik</h1>
-            <p class="lede">Wer myworklog.de besucht, woher, womit und wie lange. Erfasst ohne Cookies und ohne Personenprofile, gehostet in der EU. Die Arbeitszeiten selbst bleiben im Browser und tauchen hier nie auf.</p>
-        </div>
+    <header class="page-head">
+        <h1>Besucherstatistik</h1>
+        <span class="domain"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>myworklog.de</span></span>
         <p class="updated" id="lastUpdated">Noch nicht geladen</p>
-    </section>
+        <p class="lede"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Ohne Cookies und Personenprofile. Die Statistik wird in der EU gehostet und enthält keine Arbeitszeiten.</span></p>
+    </header>
 
     <!-- Drosselung / Netzfehler. Titel und Text setzt insights.js je nach Fall. -->
     <div class="notice" id="notice" role="alert" hidden>
@@ -127,30 +126,32 @@
                     <span class="metric-value" id="kSessions">—</span>
                     <span class="metric-delta" id="dSessions"></span>
                 </button>
-                <div class="metric is-static">
-                    <span class="metric-label">Absprungrate</span>
-                    <span class="metric-value" id="kBounce">—</span>
-                    <span class="metric-delta" id="dBounce"></span>
-                </div>
-                <div class="metric is-static">
-                    <span class="metric-label">Ø Sitzungsdauer</span>
-                    <span class="metric-value" id="kDuration">—</span>
-                    <span class="metric-delta" id="dDuration"></span>
-                </div>
             </div>
             <div class="chart" id="mainChart" aria-label="Verlauf der gewählten Kennzahl">
                 <div class="skeleton skeleton-chart"></div>
             </div>
             <p class="chart-foot" id="chartFoot"></p>
+            <div class="session-summary">
+                <div class="session-stat">
+                    <span class="metric-label">Absprungrate</span>
+                    <span class="metric-value" id="kBounce">—</span>
+                    <span class="metric-delta" id="dBounce"></span>
+                </div>
+                <div class="session-stat">
+                    <span class="metric-label">Ø Sitzungsdauer</span>
+                    <span class="metric-value" id="kDuration">—</span>
+                    <span class="metric-delta" id="dDuration"></span>
+                </div>
+            </div>
         </article>
 
         <aside class="panel panel-live" aria-labelledby="hLive">
             <div class="panel-head">
-                <h2 id="hLive">Gerade eben</h2>
-                <span class="live-state" id="liveFeedStatus"><span class="status-dot"></span><span class="lf-status-text">Verbinde…</span></span>
+                <h2 id="hLive">Letzte Aufrufe</h2>
+                <span class="live-state is-stale" id="liveFeedStatus"><span class="status-dot"></span><span class="lf-status-text">Verbinde…</span></span>
             </div>
-            <p class="panel-sub">Die letzten Seitenaufrufe mit Ladezeit, alle 20 Sekunden neu.</p>
-            <ul class="feed" id="liveFeed" aria-live="polite">
+            <p class="panel-sub">Ladezeiten und Aufrufe alle 20 Sekunden aktualisiert.</p>
+            <ul class="feed" id="liveFeed" aria-live="polite" tabindex="0" aria-labelledby="hLive">
                 <li class="empty">Warte auf Aktivität…</li>
             </ul>
         </aside>
@@ -378,7 +379,7 @@
 <script src="/Assets/js/insights/geo-maps.js?v=da867fe46b"></script>
 <script src="/Assets/js/insights/engagement.js?v=3fda343fe4"></script>
 <script src="/Assets/js/insights/behoben.js?v=e45e9abcd9"></script>
-<script src="/Assets/js/insights/insights.js?v=730663996f"></script>
+<script src="/Assets/js/insights/insights.js?v=c64fc5b319"></script>
 
 <script>
 /* Adblock-Guard — MUSS inline bleiben (externe Datei waere selbst blockierbar).

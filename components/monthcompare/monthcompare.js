@@ -311,7 +311,7 @@
         var subEl = document.getElementById('mcRankSub');
         if (subEl) {
             if (!withData.length) {
-                subEl.textContent = en ? 'Twelve months at a glance — hours worked per month. Nothing recorded yet.'
+                subEl.textContent = en ? 'Twelve months at a glance: hours worked per month. Nothing recorded yet.'
                                        : 'Zwölf Monate nebeneinander, geleistete Zeit je Monat. Bisher ist nichts erfasst.';
             } else {
                 var rank = withData.filter(function (x) { return x.worked > stats.worked; }).length + 1;
@@ -365,7 +365,7 @@
         if (subEl) {
             subEl.textContent = weeks.length
                 ? (en ? 'Real calendar weeks, so the rows match the week view. Weeks reaching into the neighbouring month count only their days here.'
-                      : 'Echte Kalenderwochen — die Zeilen decken sich mit der Wochenansicht. Wochen, die in den Nachbarmonat reichen, zählen hier nur ihre Tage in diesem Monat.')
+                      : 'Echte Kalenderwochen: Die Zeilen decken sich mit der Wochenansicht. Wochen, die in den Nachbarmonat reichen, zählen hier nur ihre Tage in diesem Monat.')
                 : (en ? 'Weeks appear as soon as the month holds entries.' : 'Die Wochen erscheinen, sobald der Monat Einträge trägt.');
         }
         if (!weeks.length) {

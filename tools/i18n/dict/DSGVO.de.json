@@ -2,7 +2,7 @@
   "app": {
     "myworklog": "← MyWorkLog",
     "datenschutzerklaerung": "Datenschutz­erklärung",
-    "transparenz_kontrolle_erfahre_genau_wie": "Transparenz & Kontrolle — erfahre genau, wie MyWorkLog deine Daten schützt.",
+    "transparenz_kontrolle_erfahre_genau_wie": "Transparenz & Kontrolle: erfahre genau, wie MyWorkLog deine Daten schützt.",
     "fassung": "Fassung",
     "stand": "Stand",
     "geltungsbereich": "Geltungsbereich",
@@ -95,9 +95,9 @@
     "feedbackfunktion_optional": "Feedback-Funktion (optional)",
     "feedback_senden_sie_freiwillig_und": "Feedback senden Sie freiwillig, und Sie legen vor dem Versand selbst fest, wie viel mitgeht. Im\n                Standardmodus „Minimal\" sind das ausschließlich Ihre Nachricht, das Thema, die Bewertung, die Sprache der Seite, der Zeitpunkt des\n                Versands, der Name, den Sie in der App eingetragen haben, und, falls Sie eine eintragen, Ihre E-Mail-Adresse.",
     "im_modus_vollstaendig_kommen_erheblich": "Im Modus „Vollständig\" kommen erheblich mehr Daten hinzu: aggregierte Nutzungsstatistiken (Anzahl und Art\n                Ihrer Einträge, Stunden, Saldo, Streak, Datum des ersten und letzten Eintrags), Ihre App-Einstellungen\n                (Soll-Stunden, Pausenschwelle, Urlaubskontingent, Theme) sowie Gerätedaten (Bildschirmgröße, Viewport,\n                Plattform, Sprache, Zeitzone, User-Agent). Diese Daten sind nicht anonym, denn Ihr Name wird in beiden\n                Modi mitgesendet.",
-    "abschnitt_4_datenweitergabe": "Abschnitt 4 —\n                    Datenweitergabe",
+    "abschnitt_4_datenweitergabe": "Abschnitt 4: Datenweitergabe",
     "wuensche_und_umfragen_optional": "Wünsche und Umfragen (optional)",
-    "gelegentlich_stellt_myworklog_eine_kurze": "Gelegentlich stellt MyWorkLog eine kurze Umfrage oder – am Geburtstag des Entwicklers – ein Wunschfeld\n                ein. Was Sie dort abschicken, geht ohne Namen und ohne Konto an einen Cloudflare Worker und wird dort\n                gespeichert: bei der Umfrage nur die gewählten Antwortkategorien, beim Wunsch der eingegebene Satz, dazu\n                jeweils eine zufällige, in Ihrem Browser erzeugte Kennung (damit ein Gerät nur einmal zählt), die\n                Sprache der Seite und das Jahr. Schreiben Sie keine personenbezogenen Daten in das Wunschfeld. Das\n                optionale Mikrofon zum Auspusten der Kerze wird ausschließlich lokal in Ihrem Browser ausgewertet; es\n                wird nichts aufgezeichnet oder übertragen, und die Freigabe endet spätestens nach 30 Sekunden.",
+    "gelegentlich_stellt_myworklog_eine_kurze": "Gelegentlich stellt MyWorkLog eine kurze Umfrage oder, am Geburtstag des Entwicklers, ein Wunschfeld\n                ein. Was Sie dort abschicken, geht ohne Namen und ohne Konto an einen Cloudflare Worker und wird dort\n                gespeichert: bei der Umfrage nur die gewählten Antwortkategorien, beim Wunsch der eingegebene Satz, dazu\n                jeweils eine zufällige, in Ihrem Browser erzeugte Kennung (damit ein Gerät nur einmal zählt), die\n                Sprache der Seite und das Jahr. Schreiben Sie keine personenbezogenen Daten in das Wunschfeld. Das\n                optionale Mikrofon zum Auspusten der Kerze wird ausschließlich lokal in Ihrem Browser ausgewertet; es\n                wird nichts aufgezeichnet oder übertragen, und die Freigabe endet spätestens nach 30 Sekunden.",
     "datensicherheit": "Datensicherheit:"
   },
   "s3": {
@@ -107,9 +107,9 @@
     "cloud_optional": "Cloud (optional):",
     "abschnitt_4": "Abschnitt 4",
     "schattenberichtsheft_verschluesselter_tr": "Schatten-Berichtsheft (verschlüsselter Tresor)",
-    "das_schattenberichtsheft_speichert_seine": "Das Schatten-Berichtsheft speichert seine Einträge in einem eigenen, mit AES-256-GCM verschlüsselten\n                Bereich. Ein zufällig erzeugter Hauptschlüssel verschlüsselt Einträge und Beweismittel; dieser\n                Hauptschlüssel liegt selbst verschlüsselt im Tresor und wird durch Ihr Tresor-Passwort gesichert\n                (PBKDF2). Das Passwort verlässt Ihr Gerät nicht — es wird nirgends gespeichert und auch nicht\n                übertragen.",
-    "beweismittel_fotos_pdfs_schreiben_und": "Beweismittel — Fotos, PDFs, Schreiben und Aufnahmen — legen Sie im selben Tresor ab. Sie werden\n                unverändert und verschlüsselt in der Datenbank Ihres Browsers (IndexedDB) gespeichert. Wir übertragen\n                sie zu keinem Zeitpunkt; sie verlassen Ihr Gerät nur, wenn Sie selbst ein Backup exportieren.",
-    "dieser_tresor_bleibt_standardmaessig_aus": "Dieser Tresor bleibt standardmäßig ausschließlich auf Ihrem Gerät. Er wird selbst dann nicht in die Cloud\n                übertragen, wenn die Cloud-Synchronisation für Ihre übrigen Daten aktiv ist. Sie können ihn im\n                Tresor-Menü unter „Cloud-Freigabe\" ausdrücklich freigeben; das erfordert die Eingabe Ihres\n                Tresor-Passworts. Ist die Freigabe aktiv, wird ausschließlich der verschlüsselte Block mit Ihren\n                Einträgen übertragen — die Beweismittel selbst bleiben auch dann auf Ihrem Gerät. Die übertragenen\n                Inhalte sind für uns und für den Hosting-Anbieter nicht lesbar. Heben Sie die Freigabe auf, wird die\n                Kopie beim nächsten Hochladen aus der Cloud entfernt.",
+    "das_schattenberichtsheft_speichert_seine": "Das Schatten-Berichtsheft speichert seine Einträge in einem eigenen, mit AES-256-GCM verschlüsselten\n                Bereich. Ein zufällig erzeugter Hauptschlüssel verschlüsselt Einträge und Beweismittel; dieser\n                Hauptschlüssel liegt selbst verschlüsselt im Tresor und wird durch Ihr Tresor-Passwort gesichert\n                (PBKDF2). Das Passwort verlässt Ihr Gerät nicht: es wird nirgends gespeichert und auch nicht\n                übertragen.",
+    "beweismittel_fotos_pdfs_schreiben_und": "Beweismittel (Fotos, PDFs, Schreiben und Aufnahmen) legen Sie im selben Tresor ab. Sie werden\n                unverändert und verschlüsselt in der Datenbank Ihres Browsers (IndexedDB) gespeichert. Wir übertragen\n                sie zu keinem Zeitpunkt; sie verlassen Ihr Gerät nur, wenn Sie selbst ein Backup exportieren.",
+    "dieser_tresor_bleibt_standardmaessig_aus": "Dieser Tresor bleibt standardmäßig ausschließlich auf Ihrem Gerät. Er wird selbst dann nicht in die Cloud\n                übertragen, wenn die Cloud-Synchronisation für Ihre übrigen Daten aktiv ist. Sie können ihn im\n                Tresor-Menü unter „Cloud-Freigabe\" ausdrücklich freigeben; das erfordert die Eingabe Ihres\n                Tresor-Passworts. Ist die Freigabe aktiv, wird ausschließlich der verschlüsselte Block mit Ihren\n                Einträgen übertragen. Die Beweismittel selbst bleiben auch dann auf Ihrem Gerät. Die übertragenen\n                Inhalte sind für uns und für den Hosting-Anbieter nicht lesbar. Heben Sie die Freigabe auf, wird die\n                Kopie beim nächsten Hochladen aus der Cloud entfernt.",
     "sicherheitsmassnahmen": "Sicherheitsmaßnahmen",
     "browsersicherheit": "Browser-Sicherheit:",
     "lokale_kontrolle": "Lokale Kontrolle:",
@@ -163,7 +163,7 @@
     "produktverbesserung": "Produktverbesserung",
     "fehlerbehebung": "Fehlerbehebung",
     "datenvorschau_transparenz": "Datenvorschau & Transparenz",
-    "direkt_ueber_dem_absendeknopf_finden": "Direkt über dem Absende-Knopf finden Sie die Schaltfläche „Welche Daten werden gesendet?\". Sie öffnet\n                eine Tabelle mit allen Feldern und deren tatsächlichen Werten im gerade gewählten Modus — also genau\n                das, was die E-Mail enthalten wird. Daneben zeigt „E-Mail-Vorlage ansehen\", wie die Nachricht beim\n                Entwickler ankommt.",
+    "direkt_ueber_dem_absendeknopf_finden": "Direkt über dem Absende-Knopf finden Sie die Schaltfläche „Welche Daten werden gesendet?\". Sie öffnet\n                eine Tabelle mit allen Feldern und deren tatsächlichen Werten im gerade gewählten Modus, also genau\n                das, was die E-Mail enthalten wird. Daneben zeigt „E-Mail-Vorlage ansehen\", wie die Nachricht beim\n                Entwickler ankommt.",
     "widerruf_der_einwilligung": "Widerruf der Einwilligung",
     "sie_koennen_ihre_einwilligung_jederzeit": "Sie können Ihre Einwilligung jederzeit widerrufen, indem Sie die Checkbox deaktivieren. Ein Widerruf\n                berührt nicht die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung.",
     "openrouter_privacy_policy": "OpenRouter Privacy Policy",
@@ -223,10 +223,10 @@
     "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: das berechtigte Interesse, die angeforderte\n                    Textgenerierung bereitzustellen und das gemeinsame Kontingent vor Missbrauch zu schützen."
   },
   "dsMcpH": {
-    "f_kiassistent_verbinden_claude_chatgpt": "f) KI-Assistent verbinden (Claude, ChatGPT und andere)"
+    "e_kiassistent_verbinden_claude_chatgpt": "e) KI-Assistent verbinden (Claude, ChatGPT und andere)"
   },
   "dsMcpP": {
-    "sie_koennen_einen_kiassistenten_ihrer": "Sie können einen KI-Assistenten Ihrer Wahl mit MyWorkLog verbinden. Er trägt dann auf Ihre Ansage Zeiten ein, schreibt und ändert Berichtsheft-Wochen, verwaltet Aufgaben, bedient die Stempeluhr, tritt einer Klasse bei und ändert Einstellungen. Das ist freiwillig und nur mit Konto möglich."
+    "sie_koennen_einen_kiassistenten_ihrer": "Sie können einen KI-Assistenten Ihrer Wahl mit MyWorkLog verbinden. Er trägt dann auf Ihre Ansage Zeiten ein, schreibt und ändert Berichtsheft-Wochen, verwaltet Aufgaben, bedient die Stempeluhr und ändert Einstellungen. Das ist freiwillig und nur mit Konto möglich."
   },
   "dsMcpL1": {
     "anmeldung_der_assistent_meldet_sich": "Anmeldung: Der Assistent meldet sich über Supabase (OAuth) mit Ihrem MyWorkLog-Konto an, nachdem Sie auf der Seite „KI verbinden“ zugestimmt haben. Die Verbindung trennen Sie jederzeit in den Einstellungen unter Cloud."
@@ -235,7 +235,7 @@
     "auftraege_des_assistenten_liegen_verschl": "Aufträge des Assistenten liegen verschlüsselt in Ihrem Briefkasten bei Supabase (AWS eu-west-1, Irland). Öffnen kann sie nur Ihr Gerät mit Ihrem Wiederherstellungs-Code; die App führt sie aus und löscht sie danach. Nicht abgeholte Aufträge löschen sich nach 30 Tagen."
   },
   "dsMcpL3": {
-    "lesbare_kopie_nur_wenn_sie": "Lesbare Kopie (nur wenn Sie „Lesen erlauben“ einschalten): Damit der Assistent sieht, was schon eingetragen ist, legt die App eine NICHT Ende-zu-Ende-verschlüsselte Kopie bei Supabase ab: Einstellungen, Zeiteinträge, Berichtsheft-Wochen mit Text, Aufgaben und Notizen, die beigetretene Klasse, den Stand der Stempeluhr und ein Protokoll der ausgeführten Aufträge. Ihr Cloud-Backup und das Schatten-Berichtsheft sind darin nicht enthalten. Lesen kann sie nur Ihr Konto und der damit verbundene Assistent. Ausschalten löscht die Kopie sofort."
+    "lesbare_kopie_nur_wenn_sie": "Lesbare Kopie (nur wenn Sie „Lesen erlauben“ einschalten): Damit der Assistent sieht, was schon eingetragen ist, legt die App eine NICHT Ende-zu-Ende-verschlüsselte Kopie bei Supabase ab: Einstellungen, Zeiteinträge, Berichtsheft-Wochen mit Text, Aufgaben und Notizen, den Stand der Stempeluhr und ein Protokoll der ausgeführten Aufträge. Ihr Cloud-Backup und das Schatten-Berichtsheft sind darin nicht enthalten. Lesen kann sie nur Ihr Konto und der damit verbundene Assistent. Ausschalten löscht die Kopie sofort."
   },
   "dsMcpL4": {
     "was_der_assistent_liest_verarbeitet": "Was der Assistent liest, verarbeitet dessen Anbieter nach seinen eigenen Bedingungen (z. B. Anthropic, OpenAI). Darauf hat MyWorkLog keinen Einfluss."
@@ -250,7 +250,7 @@
     "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Zustimmung beim Verbinden, beim Einschalten von „Lesen erlauben“ bzw. bei jedem erweiterten Recht im Schatten-Berichtsheft)."
   },
   "dsSprH": {
-    "g_spracheingabe_ueber_das_mikrofon": "g) Spracheingabe über das Mikrofon"
+    "f_spracheingabe_ueber_das_mikrofon": "f) Spracheingabe über das Mikrofon"
   },
   "dsSprP": {
     "auf_dem_dashboard_und_im": "Auf dem Dashboard und im Berichtsheft können Sie Text einsprechen statt tippen. Das geschieht nur, wenn Sie das Mikrofon antippen; Ihr Browser fragt vorher nach der Erlaubnis für das Mikrofon."
@@ -259,7 +259,7 @@
     "die_spracherkennung_uebernimmt_ihr_brows": "Die Spracherkennung übernimmt Ihr Browser, nicht MyWorkLog. In Google Chrome und in der Android-App wird die Aufnahme dafür an Google LLC (USA) übertragen und dort in Text umgewandelt. Andere Browser nutzen ihren eigenen Dienst, Safari etwa den von Apple, Edge den von Microsoft."
   },
   "dsSprL2": {
-    "myworklog_erhaelt_keine_aufnahme_nur": "MyWorkLog erhält keine Aufnahme, nur den erkannten Text. Auf dem Dashboard wird er auf Ihrem Gerät in einen Zeiteintrag übersetzt. Im Berichtsheft steht er danach im jeweiligen Feld und geht erst an die Cloud-KI, wenn Sie die Nachricht an den Assistenten senden (siehe e)."
+    "myworklog_erhaelt_keine_aufnahme_nur": "MyWorkLog erhält keine Aufnahme, nur den erkannten Text. Auf dem Dashboard wird er auf Ihrem Gerät in einen Zeiteintrag übersetzt. Im Berichtsheft steht er danach im jeweiligen Feld und geht erst an die Cloud-KI, wenn Sie die Nachricht an den Assistenten senden (siehe d)."
   },
   "dsSprL3": {
     "im_berichtsheft_weist_ein_hinweis": "Im Berichtsheft weist ein Hinweis vor dem ersten Einsprechen auf die Übertragung an den Dienst des Browsers hin."
@@ -268,7 +268,7 @@
     "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung durch Antippen des Mikrofons und die Erlaubnis im Browser). Sie können die Mikrofon-Erlaubnis jederzeit in den Einstellungen Ihres Browsers entziehen."
   },
   "dsStripeH": {
-    "h_kauf_des_ausbildungspasses_stripe": "h) Kauf des Ausbildungs-Passes (Stripe, PayPal)"
+    "g_kauf_des_ausbildungspasses_stripe": "g) Kauf des Ausbildungs-Passes (Stripe, PayPal)"
   },
   "dsStripeP": {
     "wenn_sie_den_ausbildungspass_kaufen": "Wenn Sie den Ausbildungs-Pass kaufen, wickelt unser Zahlungsdienstleister Stripe die Zahlung ab: Stripe Payments Europe, Limited, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland. Ihre Zahlungsdaten geben Sie direkt bei Stripe ein; MyWorkLog sieht sie nicht."
@@ -304,7 +304,7 @@
     "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag mit dem Betrieb) und für die Daten der Azubis Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse des Betriebs und von MyWorkLog, bezahlte Pässe zuzuordnen und über ihren Verbleib zu informieren)."
   },
   "dsWrH": {
-    "i_vertrag_online_widerrufen": "i) Vertrag online widerrufen"
+    "h_vertrag_online_widerrufen": "h) Vertrag online widerrufen"
   },
   "dsWrP": {
     "ueber_die_seite_vertrag_widerrufen": "Über die Seite „Vertrag widerrufen“ können Sie einen Vertrag ohne Anmeldung widerrufen. Dabei verarbeiten wir die Angaben, die Sie dort eintragen: Name, Angaben zum Vertrag, E-Mail-Adresse und, falls Sie ihn nennen, den Grund, dazu den Zeitpunkt des Eingangs."
@@ -319,7 +319,7 @@
     "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO (Pflicht zur Widerrufsfunktion und Eingangsbestätigung nach § 356a BGB). Die Erklärung bewahren wir als Nachweis bis zum Ablauf der Verjährung auf und löschen sie nach vier Jahren automatisch."
   },
   "dsErH": {
-    "j_berichtshefterinnerung_aufs_handy_supa": "j) Berichtsheft-Erinnerung aufs Handy (Supabase, Push-Dienste)"
+    "i_berichtshefterinnerung_aufs_handy_supa": "i) Berichtsheft-Erinnerung aufs Handy (Supabase, Push-Dienste)"
   },
   "dsErP": {
     "im_berichtsheft_und_in_der": "Im Berichtsheft und in der App können Sie eine wöchentliche Erinnerung an einem selbst gewählten Tag und zu einer selbst gewählten Uhrzeit einschalten. Das ist freiwillig und funktioniert ohne Konto."
@@ -340,7 +340,7 @@
     "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Einschalten der Erinnerung und Erlauben der Benachrichtigungen)."
   },
   "dsBtH": {
-    "k_verbindung_mit_dem_ausbildungsbetrieb": "k) Verbindung mit dem Ausbildungsbetrieb (Supabase)"
+    "j_verbindung_mit_dem_ausbildungsbetrieb": "j) Verbindung mit dem Ausbildungsbetrieb (Supabase)"
   },
   "dsBtP": {
     "azubis_koennen_ihr_berichtsheft_mit": "Azubis können ihr Berichtsheft mit einem Einladungscode mit ihrem Ausbildungsbetrieb verbinden. Das ist freiwillig und nur mit Konto möglich. Speicherort ist Supabase, AWS eu-west-1 (Irland)."
@@ -367,7 +367,7 @@
     "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der gewünschten Verbindung), für den Ausbildungsstand Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse des Betriebs, die Ausbildung nach dem Ausbildungsrahmenplan zu planen und zu belegen)."
   },
   "dsFreundeH": {
-    "l_freunde_einladen_supabase": "l) Freunde einladen (Supabase)"
+    "k_freunde_einladen_supabase": "k) Freunde einladen (Supabase)"
   },
   "dsFreundeP": {
     "mit_einem_konto_koennen_sie": "Mit einem Konto können Sie andere über einen persönlichen Link einladen. Das ist freiwillig. MyWorkLog verschickt dabei selbst keine Nachrichten, den Link teilen nur Sie. Speicherort ist Supabase, AWS eu-west-1 (Irland)."
@@ -449,10 +449,10 @@
     "kein_marketingtracking": "Kein Marketing-Tracking:"
   },
   "dsKiLs": {
-    "fuer_die_cloudki_liegt_im": "Für die Cloud-KI liegt im Local Storage außerdem eine zufällige Gerätekennung, mit der\n                    der Server das Tageskontingent zuordnet (siehe Abschnitt 4 — Cloud-KI). Sie enthält keine\n                    personenbezogenen Angaben."
+    "fuer_die_cloudki_liegt_im": "Für die Cloud-KI liegt im Local Storage außerdem eine zufällige Gerätekennung, mit der\n                    der Server das Tageskontingent zuordnet (siehe Abschnitt 4, Cloud-KI). Sie enthält keine\n                    personenbezogenen Angaben."
   },
   "dsFreundeLs": {
-    "fuer_freunde_einladen_liegen_im": "Für „Freunde einladen“ liegen im Local Storage der Einladungscode aus einem Link und Angaben zum Stand (siehe Abschnitt 4 — Freunde einladen)."
+    "fuer_freunde_einladen_liegen_im": "Für „Freunde einladen“ liegen im Local Storage der Einladungscode aus einem Link und Angaben zum Stand (siehe Abschnitt 4, Freunde einladen)."
   },
   "s7": {
     "myworklog_kann_links_zu_externen": "MyWorkLog kann Links zu externen Websites enthalten. Wir sind nicht verantwortlich für deren\n                Datenschutzpraktiken:",
@@ -509,9 +509,9 @@
     "diese_anwendung_ist_datenschutzfreundlic": "Diese Anwendung ist datenschutzfreundlich konzipiert, weil:",
     "inhaltliche_daten_standardmaessig_aussch": "Inhaltliche Daten standardmäßig ausschließlich lokal in Ihrem Browser gespeichert sind",
     "externe_dienste_cloudsync_feedback_nur": "Externe Dienste (Cloud-Sync, Feedback) nur auf Ihre aktive Aktion hin und mit\n                    ausdrücklicher Einwilligung genutzt werden",
-    "kein_werbetracking_kein_profiling_und": "Kein Werbe-Tracking, kein Profiling und keine websiteübergreifende Verfolgung stattfindet — die\n                    Reichweiten- und Produktanalyse ist anonym, cookiefrei und EU-gehostet",
+    "kein_werbetracking_kein_profiling_und": "Kein Werbe-Tracking, kein Profiling und keine websiteübergreifende Verfolgung stattfindet; die\n                    Reichweiten- und Produktanalyse ist anonym, cookiefrei und EU-gehostet",
     "cookies_durch_den_hostingprovider_auf": "Cookies durch den Hosting-Provider auf das technisch Notwendige (Sicherheit/Bot-Schutz) beschränkt\n                    sind",
-    "sie_jederzeit_ihre_betroffenenrechte_aus": "Sie jederzeit Ihre Betroffenenrechte ausüben können — die meisten davon direkt in der App",
+    "sie_jederzeit_ihre_betroffenenrechte_aus": "Sie jederzeit Ihre Betroffenenrechte ausüben können, die meisten davon direkt in der App",
     "transparenz_ueber_alle_datenverarbeitung": "Transparenz über alle Datenverarbeitungsvorgänge in dieser Erklärung dokumentiert ist",
     "beschwerderecht": "Beschwerderecht:",
     "bayerische_landesamt_fuer_datenschutzauf": "Bayerische Landesamt für\n                    Datenschutzaufsicht (BayLDA)"

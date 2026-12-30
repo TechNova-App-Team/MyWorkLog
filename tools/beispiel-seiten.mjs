@@ -266,7 +266,7 @@ ${lang === 'en' ? '<script src="/Assets/js/i18n-runtime.js" defer></script>\n' :
 `;
 }
 
-const MARKE = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+const MARKE = `<svg viewBox="2 2 60 60" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="currentColor" stroke="none"/></svg>`;
 
 function blatt(w, we, lang) {
   const q = lang === 'de' ? w : { ...w, ...we, betrieb: w.betrieb.map((z, i) => ({ text: we.betrieb[i], std: z.std })) };

@@ -223,7 +223,7 @@
         const box = document.getElementById('timerBox');
         const zurueck = () => { const v = JSON.parse(vorher); Object.keys(timer).forEach(k => delete timer[k]); Object.assign(timer, v); saveTimerState(); if (typeof displayTimerTime === 'function') displayTimerTime(timer.paused || 0); };
         if (d.aktion === 'start' || d.aktion === 'weiter') {
-            if (timer.running) { prot('Stempeluhr', 'läuft schon seit ' + uhr(timer.start) + ' — nichts geändert'); return; }
+            if (timer.running) { prot('Stempeluhr', 'läuft schon seit ' + uhr(timer.start) + ', nichts geändert'); return; }
             timer.start = t; timer.running = true;
             logTimerAction('start', t);
             if (typeof timerRun === 'function') timerRun();
@@ -503,7 +503,7 @@
         // Zeit- und Datenauftraege gesammelt ins Protokoll (je Tag eine Zeile waere zu viel)
         const zt = [];
         if (z.neu) zt.push(z.neu + ' Tag(e) eingetragen');
-        if (z.doppelt) zt.push(z.doppelt + ' gab es schon (übersprungen — zum Korrigieren zeit_eintrag_aendern)');
+        if (z.doppelt) zt.push(z.doppelt + ' gab es schon (übersprungen; zum Korrigieren zeit_eintrag_aendern)');
         if (z.geaendert) zt.push(z.geaendert + ' geändert');
         if (z.geloescht) zt.push(z.geloescht + ' in den Papierkorb');
         if (z.unbekannt - z.datenNein) zt.push((z.unbekannt - z.datenNein) + ' passten nicht (id unbekannt, Datum ungültig oder Pfad gesperrt)');
@@ -738,8 +738,8 @@
         const box = document.getElementById('kiAppSection');
         if (!box) return;
         const lead = '<p class="kia-lead">' + L(
-            'Verbinde Claude, ChatGPT & Co. mit MyWorkLog. Sag deinem Assistenten einfach, wie dein Tag war — er trägt Arbeitszeiten ein, bedient die Stempeluhr, schreibt und ändert Berichtsheft-Wochen, verwaltet Aufgaben, tritt deiner Klasse bei, richtet deine Einstellungen ein und schlägt deine Rechte als Azubi nach. Die App übernimmt das selbst; du kannst es rückgängig machen.',
-            'Connect Claude, ChatGPT & co. to MyWorkLog. Just tell your assistant how your day went — it adds working hours, operates the time clock, writes and changes report book weeks, manages tasks, joins your class, sets up your settings and looks up your rights as an apprentice. The app applies it by itself; you can undo it.') + '</p>';
+            'Verbinde Claude, ChatGPT & Co. mit MyWorkLog. Sag deinem Assistenten einfach, wie dein Tag war. Er trägt Arbeitszeiten ein, bedient die Stempeluhr, schreibt und ändert Berichtsheft-Wochen, verwaltet Aufgaben, richtet deine Einstellungen ein und schlägt deine Rechte als Azubi nach. Die App übernimmt das selbst; du kannst es rückgängig machen.',
+            'Connect Claude, ChatGPT & co. to MyWorkLog. Just tell your assistant how your day went. It adds working hours, operates the time clock, writes and changes report book weeks, manages tasks, sets up your settings and looks up your rights as an apprentice. The app applies it by itself; you can undo it.') + '</p>';
         let teil = '';
         if (status === 'konto') {
             teil = '<button class="settings-btn settings-btn-primary kia-voll" onclick="openCloudLoginModal()">' + L('Erst anmelden', 'Sign in first') + '</button>';
@@ -752,7 +752,7 @@
         } else {
             teil = '<button type="button" class="settings-btn settings-btn-primary kia-voll kia-copy" onclick="kiaKopieren(this)">' +
                     '<span class="kia-copy-an">' + L('Für deinen Assistenten kopieren', 'Copy for your assistant') + '</span>' +
-                    '<span class="kia-copy-ok" aria-hidden="true">' + L('Kopiert — im Chat einfügen', 'Copied — paste it in the chat') + '</span>' +
+                    '<span class="kia-copy-ok" aria-hidden="true">' + L('Kopiert, jetzt im Chat einfügen', 'Copied. Paste it in the chat') + '</span>' +
                 '</button>' +
                 '<p class="kia-hint">' + L('Der Text sagt deinem Assistenten, wie er sich verbindet. Du bestätigst danach nur noch einmal mit deinem MyWorkLog-Konto.',
                     'The text tells your assistant how to connect. Afterwards you only confirm once with your MyWorkLog account.') + '</p>';
@@ -760,8 +760,8 @@
             const an = MWLKiApp.lesenAn();
             teil += '<label class="kia-schalter"><input type="checkbox" ' + (an ? 'checked ' : '') + 'onchange="kiaLesen(this.checked)">' +
                 '<span><b>' + L('Lesen erlauben', 'Allow reading') + '</b>' +
-                L('Dein Assistent sieht deine Einstellungen, Zeiteinträge, Berichtsheft-Wochen mit Text, und Aufgaben und weiß so, was fehlt. Dafür liegt eine lesbare Kopie davon auf dem Server — getrennt von deinem verschlüsselten Backup, ohne Schatten-Berichtsheft. Ausschalten löscht sie.',
-                  'Your assistant sees your settings, time entries, report book weeks with their text, and tasks and so knows what is missing. For this a readable copy is kept on the server — separate from your encrypted backup, without the shadow report book. Switching off deletes it.') + '</span></label>';
+                L('Dein Assistent sieht deine Einstellungen, Zeiteinträge, Berichtsheft-Wochen mit Text und Aufgaben und weiß so, was fehlt. Dafür liegt eine lesbare Kopie davon auf dem Server, getrennt von deinem verschlüsselten Backup und ohne Schatten-Berichtsheft. Ausschalten löscht sie.',
+                  'Your assistant sees your settings, time entries, report book weeks with their text, and tasks and so knows what is missing. For this a readable copy is kept on the server, separate from your encrypted backup and without the shadow report book. Switching off deletes it.') + '</span></label>';
             if (status === 'fremd') {
                 teil += '<p class="kia-note">' + L('Dein Wiederherstellungs-Code hat sich geändert. Beim Kopieren wird der Briefkasten neu eingerichtet; liegende Aufträge werden dabei gelöscht.',
                     'Your recovery code has changed. Copying sets the mailbox up again; waiting requests are deleted.') + '</p>';
@@ -856,15 +856,15 @@
             const t = teile(zuletzt);
             titel = L('Dein KI-Assistent hat ', 'Your AI assistant ') + t.join(', ');
             const extra = [];
-            if (zuletzt.doppelt) extra.push(L(zuletzt.doppelt + ' Tag(e) gab es schon — übersprungen.', zuletzt.doppelt + ' day(s) already existed — skipped.'));
+            if (zuletzt.doppelt) extra.push(L(zuletzt.doppelt + ' Tag(e) gab es schon und wurden übersprungen.', zuletzt.doppelt + ' day(s) already existed and were skipped.'));
             if (zuletzt.unbekannt) extra.push(L(zuletzt.unbekannt + ' Auftrag/Aufträge passten nicht (Eintrag nicht gefunden).', zuletzt.unbekannt + ' request(s) did not fit (entry not found).'));
             text = extra.join(' ') || L('Alles ist schon in deiner Zeiterfassung.', 'Everything is already in your time tracking.');
             knoepfe = (rueckgaengig ? '<button class="umf-banner-btn" onclick="kiaRueckgaengig()">' + L('Rückgängig', 'Undo') + '</button>' : '') +
                 '<button class="umf-banner-btn umf-banner-btn--quiet" onclick="kiaHinweisWeg()">' + L('OK', 'OK') + '</button>';
         } else if (MWLKiApp.status === 'an' && eingeloggt() && !MWLKiApp.lesenAn() && !gefragtLesen()) {
             titel = L('Soll dein Assistent sehen, was schon eingetragen ist?', 'Should your assistant see what is already recorded?');
-            text = L('Dann weiß er, welche Tage fehlen, und fragt nicht nach. Dafür liegt eine lesbare Kopie deiner Zeiten und Einstellungen auf dem Server — dein Backup und das Schatten-Berichtsheft bleiben verschlüsselt.',
-                     'Then it knows which days are missing and doesn\'t have to ask. A readable copy of your hours and settings is kept on the server for this — your backup and the shadow report book stay encrypted.');
+            text = L('Dann weiß er, welche Tage fehlen, und fragt nicht nach. Dafür liegt eine lesbare Kopie deiner Zeiten und Einstellungen auf dem Server. Dein Backup und das Schatten-Berichtsheft bleiben verschlüsselt.',
+                     'Then it knows which days are missing and doesn\'t have to ask. A readable copy of your hours and settings is kept on the server for this. Your backup and the shadow report book stay encrypted.');
             knoepfe = '<button class="umf-banner-btn" onclick="kiaLesen(true)">' + L('Erlauben', 'Allow') + '</button>' +
                 '<button class="umf-banner-btn umf-banner-btn--quiet" onclick="kiaLesenNein()">' + L('Nein danke', 'No thanks') + '</button>';
         }
@@ -921,8 +921,8 @@
         let gesehen = false;
         try { gesehen = localStorage.getItem(CHIP_GESEHEN) === '1'; } catch (e) { /* Punkt zeigen */ }
         const titel = MWLKiApp.gemerkt()
-            ? L('KI-Assistent verbunden — klicken kopiert den Satz für einen weiteren', 'AI assistant connected — click copies the line for another one')
-            : L('KI-Assistent verbinden — kopiert einen Satz für Claude, ChatGPT & Co.', 'Connect your AI assistant — copies one line for Claude, ChatGPT & co.');
+            ? L('KI-Assistent verbunden. Klicken kopiert den Satz für einen weiteren', 'AI assistant connected. Click to copy the line for another one')
+            : L('KI-Assistent verbinden: kopiert einen Satz für Claude, ChatGPT & Co.', 'Connect your AI assistant: copies one line for Claude, ChatGPT & co.');
         b.title = titel;
         b.setAttribute('aria-label', titel);
         document.getElementById('kiChipPunkt').hidden = gesehen;
@@ -932,7 +932,7 @@
         b.addEventListener('click', async () => {
             const tip = b.querySelector('.dn-ki__tip');
             const ok = await MWLKiApp.verbindenKopieren('dashboard', eingeloggt);
-            tip.textContent = ok ? L('Kopiert — im Chat einfügen', 'Copied — paste it in the chat')
+            tip.textContent = ok ? L('Kopiert, jetzt im Chat einfügen', 'Copied. Paste it in the chat')
                                  : L('Kopieren nicht erlaubt', 'Copying not allowed');
             try { localStorage.setItem(CHIP_GESEHEN, '1'); } catch (e) { /* egal */ }
             document.getElementById('kiChipPunkt').hidden = true;

@@ -3113,7 +3113,7 @@ async function vorwissenKopieren() {
     const k = $('aicVwKopieren');
     const span = k && k.querySelector('span');
     if (span) {
-        span.textContent = ok ? Lx('Kopiert', 'Copied') : Lx('Markiert – Strg+C drücken', 'Selected – press Ctrl+C');
+        span.textContent = ok ? Lx('Kopiert', 'Copied') : Lx('Markiert. Drücke Strg+C', 'Selected. Press Ctrl+C');
         setTimeout(() => { if (span.isConnected) span.textContent = Lx('Bitte kopieren', 'Copy request'); }, 2200);
     }
 }
@@ -3230,8 +3230,8 @@ function gelerntZeichnen() {
         }
 
         if (!BHLernen.hatInhalt(p) && !z.korrekturen.length) {
-            teile += '<p class="aic-lp-leer">' + esc(Lx('Noch nichts gelernt. Lass dir eine Woche entwerfen, übernimm sie und speichere den Bericht – was du vorher änderst, merke ich mir.',
-                'Nothing learned yet. Let me draft a week, take it over and save the report – I remember what you change first.')) + '</p>';
+            teile += '<p class="aic-lp-leer">' + esc(Lx('Noch nichts gelernt. Lass dir eine Woche entwerfen, übernimm sie und speichere den Bericht. Was du vorher änderst, merke ich mir.',
+                'Nothing learned yet. Let me draft a week, take it over and save the report. I remember what you change first.')) + '</p>';
         }
     }
 
@@ -3243,7 +3243,7 @@ function gelerntZeichnen() {
                                         'I learn from your saved reports: what you change in my drafts, what your trainer notes and what comes up every week.')) + '</p>' +
         stilKarteHTML() +
         '<label class="aic-lp-schalter"><input type="checkbox" ' + (istAn ? 'checked ' : '') + 'onchange="AISChat.lpSchalten(this.checked)">' +
-        '<span>' + esc(istAn ? Lx('Lernen ist an', 'Learning is on') : Lx('Lernen ist aus – der Assistent schreibt ohne dein Profil', 'Learning is off – the assistant writes without your profile')) + '</span></label>' +
+        '<span>' + esc(istAn ? Lx('Lernen ist an', 'Learning is on') : Lx('Lernen ist aus, der Assistent schreibt ohne dein Profil', 'Learning is off, the assistant writes without your profile')) + '</span></label>' +
         teile +
         '<footer class="aic-vw-fuss">' +
         '<span class="aic-vw-zaehler"></span>' +

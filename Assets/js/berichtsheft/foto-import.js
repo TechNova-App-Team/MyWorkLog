@@ -241,8 +241,8 @@ function mwlFotoLibLaden() {
         s.onerror = () => {
             _mwlFoto.lib = null;   // beim nächsten Versuch neu laden, nicht ewig am Fehlschlag hängen
             reject(new Error(mwlFotoL(
-                'Die Texterkennung konnte nicht geladen werden. Sie wird einmalig aus dem Netz geholt — ohne Verbindung geht das nicht.',
-                'Text recognition could not be loaded. It is fetched once from the network — that needs a connection.')));
+                'Die Texterkennung konnte nicht geladen werden. Sie wird einmalig aus dem Netz geholt. Ohne Verbindung geht das nicht.',
+                'Text recognition could not be loaded. It is fetched once from the network, which needs a connection.')));
         };
         document.head.appendChild(s);
     });
@@ -389,8 +389,8 @@ function mwlFotoUebernehmen() {
     }
 
     if (typeof showToast === 'function') {
-        showToast(mwlFotoL('Aus dem Foto übernommen — bitte prüfen und dann speichern',
-                           'Taken from the photo — please check, then save'), 'info');
+        showToast(mwlFotoL('Aus dem Foto übernommen, bitte prüfen und dann speichern',
+                           'Taken from the photo, please check, then save'), 'info');
     }
     if (typeof mwlEvent === 'function') mwlEvent('foto_import_applied');
 }

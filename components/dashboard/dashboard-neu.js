@@ -47,7 +47,6 @@ const DN_ICON = {
     bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
     flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
     calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
-    calcheck: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
     sliders: '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
     left: '<path d="m15 18-6-6 6-6"/>',
     right: '<path d="m9 18 6-6-6-6"/>',
@@ -227,7 +226,7 @@ function dnBoot() {
         new MutationObserver(mass).observe(nm, { childList: true, characterData: true, subtree: true });
         mass();
     }
-    // Zitat ganz oder gar nicht: ueber zwei Zeilen haette die Kappung es mit … abgeschnitten
+    // Zeile unter dem Namen ganz oder gar nicht (die Weihnachts- und Halloween-Sprueche sind lang): ueber zwei Zeilen haette die Kappung es mit … abgeschnitten
     // ("Dein Berichtsheft schreibt er trotzdem…", gemessen 16.12.2026 bei 1440 px).
     const qw = document.querySelector('.dn-hero__quote'), q = dn$('dnQuote');
     if (qw && q && typeof ResizeObserver === 'function') {
@@ -638,29 +637,33 @@ function dnRenderTop() {
     } catch (e) { w.hidden = true; }
 }
 
-const DN_QUOTES = [
-    ['Kleine Einträge heute, große Fortschritte morgen.', 'Small entries today, big progress tomorrow.'],
-    ['Fortschritt entsteht durch Kontinuität, nicht durch Perfektion.', 'Progress comes from consistency, not perfection.'],
-    ['Disziplin heute, mehr Möglichkeiten morgen.', 'Discipline today, more options tomorrow.'],
-    ['Ein Tag nach dem anderen.', 'One day at a time.'],
-    ['Was du heute festhältst, musst du morgen nicht suchen.', 'What you note today, you won’t have to look for tomorrow.'],
-    ['Konstanz bringt mehr als Motivation.', 'Consistency beats motivation.'],
-    ['Gut erfasst ist halb erklärt.', 'Well recorded is half explained.']
-];
+// Zeile unter dem Namen: sagt, was fehlt, sonst steht dort nichts. Bis v10.6.0 stand
+// hier ein taeglich wechselnder Motivationsspruch. Gleiche Quelle wie die Statuszeile
+// unten (dnMissingDays), also zaehlen als frei markierte Tage auch hier nicht.
+function dnFehltSatz(by, today) {
+    const m = dnMissingDays(by, today), n = m.length;
+    if (!n) return '';
+    if (n > 2) return dnT(n + ' Tage der letzten vier Wochen fehlen noch', n + ' days from the last four weeks are still missing');
+    const mo = dnMonday(0);
+    const tag = m.map(function (d) {
+        const w = d.toLocaleDateString(dnLoc(), { weekday: 'long' });
+        return d >= mo ? w : w + ' (' + d.toLocaleDateString(dnLoc(), { day: 'numeric', month: 'numeric' }) + ')';
+    }).join(dnT(' und ', ' and '));
+    return n === 1 ? dnT(tag + ' fehlt noch', tag + ' is still missing') : dnT(tag + ' fehlen noch', tag + ' are still missing');
+}
 function dnRenderHero(by, today) {
     const h = new Date().getHours();
     const greet = h < 6 ? dnT('Gute Nacht', 'Good night') : h < 11 ? dnT('Guten Morgen', 'Good morning') : h < 17 ? dnT('Guten Tag', 'Good afternoon') : h < 22 ? dnT('Guten Abend', 'Good evening') : dnT('Gute Nacht', 'Good night');
     const name = (typeof mwlAnzeigeName === 'function') ? mwlAnzeigeName() : '';
     if (name) {
         dn$('dnGreet').textContent = greet + ',';
-        dn$('dnName').innerHTML = dnEsc(name) + '<span class="dn-dotmark">.</span>';
+        dn$('dnName').textContent = name;
     } else {
-        dn$('dnGreet').textContent = dnT('Willkommen zurück,', 'Welcome back,');
-        dn$('dnName').innerHTML = dnEsc(greet) + '<span class="dn-dotmark">.</span>';
+        // Ohne Namen traegt der Gruss die grosse Zeile allein (leer = ausgeblendet, CSS).
+        dn$('dnGreet').textContent = '';
+        dn$('dnName').textContent = greet;
     }
-    const doy = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 864e5);
-    const q = DN_QUOTES[doy % DN_QUOTES.length];
-    dn$('dnQuote').textContent = dnT('„' + q[0] + '“', '“' + q[1] + '”');
+    dn$('dnQuote').textContent = dnFehltSatz(by, today);
 
     dnRenderKw(by, today);
 

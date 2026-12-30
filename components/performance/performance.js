@@ -624,7 +624,7 @@
                 var v = row.values[hh];
                 if (v <= 0.001) { html += '<span class="pf-rhythm__cell"></span>'; continue; }
                 var a = 0.14 + (v / rh.max) * 0.86;
-                var t = d.toLocaleDateString(loc, { weekday: 'long' }) + ' ' + hh + ':00 — Ø ' + pfN(v, 2) + ' h';
+                var t = d.toLocaleDateString(loc, { weekday: 'long' }) + ' ' + hh + ':00, Ø ' + pfN(v, 2) + ' h';
                 html += '<button type="button" class="pf-rhythm__cell" tabindex="-1" data-v="1" aria-label="' + pfEsc(t) + '" ' +
                         'style="background:rgba(var(--primary-rgb),' + a.toFixed(3) + ')"></button>';
             }
@@ -752,8 +752,8 @@
                         : (law.breaks.checked ? (en ? 'Clear' : 'Eingehalten') : (en ? 'Not checkable' : 'Nicht prüfbar')),
             dates: n2 ? law.breaks.bad.slice(0, 4).map(function (d) { return pfDay(d); }) : [],
             note: law.breaks.skipped
-                ? (en ? law.breaks.skipped + ' days without clock times were skipped — they carry no break data.'
-                      : law.breaks.skipped + ' Tage ohne Uhrzeit blieben außen vor — sie tragen keine Pausenangabe.')
+                ? (en ? law.breaks.skipped + ' days without clock times were skipped because they carry no break data.'
+                      : law.breaks.skipped + ' Tage ohne Uhrzeit blieben außen vor, denn sie tragen keine Pausenangabe.')
                 : ''
         });
 

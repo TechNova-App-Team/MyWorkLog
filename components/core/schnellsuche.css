@@ -116,7 +116,6 @@
 .cmd-palette-item:hover .cpi-icon {
     background: rgba(var(--primary-rgb), 0.12);
     border-color: rgba(var(--primary-rgb), 0.1);
-    box-shadow: 0 0 16px rgba(var(--primary-rgb), 0.12);
 }
 .cmd-palette-empty {
     padding: 40px; text-align: center;
@@ -143,7 +142,7 @@
 [data-theme="light"] .cmd-palette {
     background: rgba(255,255,255,0.98);
     border-color: rgba(0,0,0,0.08);
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 24px 80px -12px rgba(0,0,0,0.18), 0 0 60px -20px rgba(var(--primary-rgb), 0.08);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 24px 80px -12px rgba(0,0,0,0.18);
 }
 [data-theme="light"] .cmd-palette-input { color: var(--text-main); }
 [data-theme="light"] .cmd-palette-input-wrap { border-bottom-color: rgba(0,0,0,0.05); }

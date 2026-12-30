@@ -11,13 +11,13 @@
 /* Maintenance-Gate: prueft /config/maintenance.json, leitet bei active:true auf /maintenance/ um. */
 (function(){if(/^\/maintenance/.test(location.pathname))return;document.documentElement.style.visibility='hidden';var r=false;function re(){if(!r){r=true;document.documentElement.style.visibility='';}}fetch('/config/maintenance.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():null;}).then(function(c){if(c && c.active===true){location.replace('/maintenance/');}else{re();}}).catch(re);setTimeout(re,1200);})();
 </script>
-    <meta name="description" content="IT Professional Hub — Technik-Deep-Dives mit Diagrammen zum Ausprobieren, in MyWorkLog.">
+    <meta name="description" content="IT Professional Hub: Technik-Deep-Dives mit Diagrammen zum Ausprobieren, in MyWorkLog.">
     <title>MyWorkLog | IT Professional Hub</title>
     <link rel="canonical" href="https://myworklog.de/it-landing/">
     <link rel="alternate" hreflang="de" href="https://myworklog.de/it-landing/">
     <link rel="alternate" hreflang="en" href="https://myworklog.de/en/it-landing/">
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/it-landing/">
-    <script defer src="/Assets/js/version-loader.js?v=38a158e014"></script>
+    <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
     <link href="/Assets/fonts/inter-jetbrains-mono-f8080fb7.css?v=c7327cfca5" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -53,14 +53,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ── Ambient background ── */
-        .bg-glow {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background:
-                radial-gradient(ellipse 70% 45% at 50% -8%, rgba(var(--primary-rgb), 0.10) 0%, transparent 65%),
-                radial-gradient(ellipse 50% 40% at 90% 15%, rgba(var(--primary-rgb), 0.04) 0%, transparent 60%);
-        }
-
         /* ── Layout ── */
         .page {
             position: relative; z-index: 1;
@@ -78,7 +70,6 @@
         .brand-mark {
             width: 34px; height: 34px; border-radius: 9px;
             background: linear-gradient(135deg, var(--primary), rgba(var(--primary-rgb), 0.55));
-            box-shadow: 0 0 22px rgba(var(--primary-rgb), 0.35);
             display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
         .brand-mark svg { width: 18px; height: 18px; color: #fff; }
@@ -96,45 +87,16 @@
 
         /* ── Hero ── */
         .hero { margin-bottom: 40px; animation: fadeUp 0.55s 0.05s ease-out both; }
-        .eyebrow {
-            display: inline-flex; align-items: center; gap: 8px;
-            font-size: 12px; font-weight: 600; color: var(--primary);
-            padding: 5px 12px; border-radius: 999px;
-            background: var(--primary-dim); border: 1px solid rgba(var(--primary-rgb), 0.25);
-            margin-bottom: 22px;
-        }
-        .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 8px var(--primary); }
         .hero h1 {
             font-size: clamp(2.3rem, 6vw, 3.4rem);
-            font-weight: 800; letter-spacing: -0.03em; line-height: 1.04;
+            font-weight: 600; letter-spacing: -0.02em; line-height: 1.04;
             margin-bottom: 18px;
-        }
-        .hero h1 .accent {
-            background: linear-gradient(120deg, var(--primary), rgba(var(--primary-rgb), 0.7));
-            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
         }
         .hero p {
             font-size: 16px; line-height: 1.65; color: var(--text-muted);
             max-width: 560px;
         }
 
-        /* ── Feature strip ── */
-        .strip {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
-            background: var(--border); border: 1px solid var(--border);
-            border-radius: var(--radius); overflow: hidden;
-            animation: fadeUp 0.55s 0.34s ease-out both;
-        }
-        @media (max-width: 620px) { .strip { grid-template-columns: 1fr; } }
-        .strip-item { background: var(--bg-deep); padding: 22px 22px; display: flex; gap: 14px; align-items: flex-start; }
-        .strip-icon {
-            width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center;
-            background: var(--primary-dim); border: 1px solid rgba(var(--primary-rgb), 0.2);
-        }
-        .strip-icon svg { width: 18px; height: 18px; color: var(--primary); }
-        .strip-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-        .strip-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
 
         /* ── Deep Dives ── */
         .section-head {
@@ -142,7 +104,7 @@
             gap: 16px; flex-wrap: wrap; margin: 54px 0 16px;
             animation: fadeUp 0.55s 0.42s ease-out both;
         }
-        .section-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+        .section-head h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
         .section-head p { font-size: 13px; color: var(--text-dim); }
         .stories { display: grid; gap: 14px; animation: fadeUp 0.55s 0.48s ease-out both; }
         .story {
@@ -157,14 +119,14 @@
             content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 2px;
             background: linear-gradient(180deg, var(--primary), transparent 85%);
         }
-        .story:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+        .story:hover { border-color: var(--border-hover); }
         .story-meta {
             display: flex; flex-wrap: wrap; gap: 7px 14px; margin-bottom: 11px;
-            font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
+            font-size: 13px;
             color: var(--text-dim);
         }
         .story-meta span:first-child { color: var(--primary); }
-        .story-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+        .story-title { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
         .story-desc { font-size: 14px; line-height: 1.62; color: var(--text-muted); max-width: 60ch; }
         .story-go {
             display: inline-flex; align-items: center; justify-content: center;
@@ -200,8 +162,6 @@
 </head>
 <body>
 <script src="/Assets/js/ordner.js?v=711bbbffe2"></script>
-    <div class="bg-glow"></div>
-
     <main class="page">
 
         <!-- Top -->
@@ -220,21 +180,8 @@
 
         <!-- Hero -->
         <section class="hero">
-            <span class="eyebrow"><span class="eyebrow-dot"></span>Lernplattform</span>
-            <h1>Dein <span class="accent">IT-Entwicklungspfad</span><br>an einem Ort.</h1>
-            <p>Technik-Deep-Dives zum Nachlesen, mit Diagrammen zum Ausprobieren — offline nutzbar und Teil von MyWorkLog.</p>
-        </section>
-
-        <!-- Feature strip -->
-        <section class="strip">
-            <div class="strip-item">
-                <span class="strip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
-                <div><div class="strip-title">Voll offline</div><div class="strip-sub">Läuft als PWA komplett ohne Internet — deine Daten bleiben lokal im Browser, Cloud-Sync nur auf Wunsch.</div></div>
-            </div>
-            <div class="strip-item">
-                <span class="strip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
-                <div><div class="strip-title">Sofort startklar</div><div class="strip-sub">Keine Anmeldung, keine Ladezeit — einfach loslegen und lernen.</div></div>
-            </div>
+            <h1>Wie Speicher, LED und Qubit funktionieren</h1>
+            <p>Vier ausführliche Erklärungen mit Diagrammen zum Ausprobieren. Ohne Anmeldung, einmal geöffnet auch ohne Internet.</p>
         </section>
 
         <!-- Deep Dives -->
@@ -246,12 +193,12 @@
             <a href="/it-stories/qubit/" class="story">
                 <div>
                     <div class="story-meta">
-                        <span>QUANTENINFORMATIK</span>
+                        <span>Quanteninformatik</span>
                         <span>14 Min</span>
                         <span>7 Diagramme</span>
                     </div>
                     <div class="story-title">Was ein Qubit anders macht</div>
-                    <div class="story-desc">Nicht „0 und 1 gleichzeitig“, sondern Amplituden, die sich gegenseitig auslöschen können. Von der Bloch-Kugel über Interferenz und Verschränkung bis zu Grover — alles zum Mitrechnen.</div>
+                    <div class="story-desc">Nicht „0 und 1 gleichzeitig“, sondern Amplituden, die sich gegenseitig auslöschen können. Von der Bloch-Kugel über Interferenz und Verschränkung bis zu Grover, alles zum Mitrechnen.</div>
                 </div>
                 <span class="story-go">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -260,7 +207,7 @@
             <a href="/it-stories/blaue-led/" class="story">
                 <div>
                     <div class="story-meta">
-                        <span>HALBLEITER</span>
+                        <span>Halbleiter</span>
                         <span>18 Min</span>
                         <span>7 Diagramme</span>
                     </div>
@@ -274,12 +221,12 @@
             <a href="/it-stories/arbeitsspeicher/" class="story">
                 <div>
                     <div class="story-meta">
-                        <span>ARBEITSSPEICHER</span>
+                        <span>Arbeitsspeicher</span>
                         <span>11 Min</span>
                         <span>5 Diagramme</span>
                     </div>
                     <div class="story-title">Wie der Arbeitsspeicher vergisst</div>
-                    <div class="story-desc">Ein Bit auf einem Kondensator, der von allein leerläuft. Von der DRAM-Zelle über den Zeilenpuffer bis zu Rowhammer — wo Lesen die Nachbarzeile verändert.</div>
+                    <div class="story-desc">Ein Bit auf einem Kondensator, der von allein leerläuft. Von der DRAM-Zelle über den Zeilenpuffer bis zu Rowhammer, wo Lesen die Nachbarzeile verändert.</div>
                 </div>
                 <span class="story-go">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -288,12 +235,12 @@
             <a href="/it-stories/ssd-speicher/" class="story">
                 <div>
                     <div class="story-meta">
-                        <span>SPEICHERTECHNIK</span>
+                        <span>Speichertechnik</span>
                         <span>9 Min</span>
                         <span>5 Diagramme</span>
                     </div>
                     <div class="story-title">Wie eine SSD sich erinnert</div>
-                    <div class="story-desc">Flash-Zellen, NAND-Blöcke und die Adressübersetzung dazwischen — plus ein gerechneter Zugriffsvergleich: SSD gegen HDD.</div>
+                    <div class="story-desc">Flash-Zellen, NAND-Blöcke und die Adressübersetzung dazwischen, dazu ein gerechneter Zugriffsvergleich: SSD gegen HDD.</div>
                 </div>
                 <span class="story-go">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>

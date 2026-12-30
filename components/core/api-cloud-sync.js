@@ -104,7 +104,7 @@
                         tooltip = `${warnings.length} Warnings / ${segLogs.length} Requests`;
                     } else {
                         color = '#10b981';
-                        tooltip = `${segLogs.length} Requests — alles OK`;
+                        tooltip = `${segLogs.length} Requests, alles OK`;
                     }
                 }
                 
@@ -140,7 +140,7 @@
                     diagBanner.style.display = 'block';
                     diagBanner.innerHTML = `<div class="api-diag-banner server503">
                         <span class="api-diag-icon"><svg class="mwl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
-                        <div><div class="api-diag-title">Service Unavailable — HTTP 503</div>
+                        <div><div class="api-diag-title">Service Unavailable (HTTP 503)</div>
                         Der Server antwortet, ist aber überlastet oder im Wartungsmodus. Das ist ein echtes Server-Problem, kein AdBlocker. Warte einige Minuten und versuche es erneut.</div>
                     </div>`;
                 } else if (recentAdblocked > 0 && recent5xx === 0) {
@@ -155,7 +155,7 @@
                     diagBanner.innerHTML = `<div class="api-diag-banner neterr">
                         <span class="api-diag-icon"><svg class="mwl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg></span>
                         <div><div class="api-diag-title">Verbindungsfehler</div>
-                        Kein AdBlocker erkannt — prüfe deine Netzwerkverbindung oder ob die API-URL korrekt konfiguriert ist.</div>
+                        Kein AdBlocker erkannt. Prüfe deine Netzwerkverbindung oder ob die API-URL korrekt konfiguriert ist.</div>
                     </div>`;
                 } else {
                     diagBanner.style.display = 'none';
@@ -167,7 +167,7 @@
                 statusDot.style.background = '#ef4444';
                 statusDot.style.boxShadow = '0 0 8px rgba(239,68,68,0.5)';
                 statusText.textContent = recent503 > 0
-                    ? `Service Unavailable (503) — Server offline`
+                    ? `Service Unavailable (503): Server offline`
                     : `${recent5xx} Server-Fehler in der letzten Stunde`;
                 statusText.style.color = '#ef4444';
             } else if (recentAdblocked > 0) {
@@ -178,12 +178,12 @@
             } else if (recentNetErr > 0) {
                 statusDot.style.background = '#f59e0b';
                 statusDot.style.boxShadow = '0 0 8px rgba(245,158,11,0.5)';
-                statusText.textContent = 'Verbindungsfehler — Netzwerk prüfen';
+                statusText.textContent = 'Verbindungsfehler: Netzwerk prüfen';
                 statusText.style.color = '#f59e0b';
             } else if (recent4xx > 2) {
                 statusDot.style.background = '#f59e0b';
                 statusDot.style.boxShadow = '0 0 8px rgba(245,158,11,0.5)';
-                statusText.textContent = `${recent4xx} Client-Fehler — prüfen`;
+                statusText.textContent = `${recent4xx} Client-Fehler, bitte prüfen`;
                 statusText.style.color = '#f59e0b';
             } else if (logs.length === 0) {
                 statusDot.style.background = 'rgba(255,255,255,0.15)';
@@ -749,8 +749,8 @@
             // den kann eine Webseite nicht loeschen. Ohne diesen Satz taucht er
             // bei der naechsten Anmeldung wieder in der Auswahl auf und tut
             // dann nichts, was wie ein Fehler aussieht.
-            passkeyMeldung('Passkey entfernt. Im Schlüsselbund deines Geräts liegt er weiterhin — '
-                           + 'dort musst du ihn getrennt löschen.', 'success');
+            passkeyMeldung('Passkey entfernt. Im Schlüsselbund deines Geräts liegt er weiterhin. '
+                           + 'Dort musst du ihn getrennt löschen.', 'success');
             passkeyCache = null;
             await renderPasskeySection(true);
         } catch (e) {
@@ -793,7 +793,7 @@
         // Zwei Sätze, weil der zweite die Erwartung geradezieht: „Cloud-Daten
         // löschen" liest sich sonst wie „Konto löschen".
         const ok = await appConfirm('Alle Cloud-Daten dieses Kontos löschen?',
-            'Die Daten auf diesem Gerät bleiben erhalten. Dein Konto bleibt bestehen — ' +
+            'Die Daten auf diesem Gerät bleiben erhalten. Dein Konto bleibt bestehen, ' +
             'du kannst jederzeit wieder hochladen.',
             { danger: true, confirmText: 'Cloud-Daten löschen' });
         if (!ok) return;
@@ -829,7 +829,7 @@
             closeBtn.setAttribute('disabled', 'disabled');
             closeBtn.setAttribute('aria-disabled', 'true');
             closeBtn.classList.add('settings-close-btn--locked');
-            closeBtn.setAttribute('title', 'Cloud-Sync läuft — bitte warten');
+            closeBtn.setAttribute('title', 'Cloud-Sync läuft, bitte warten');
         } else {
             delete closeBtn.dataset.cloudBusy;
             closeBtn.removeAttribute('disabled');

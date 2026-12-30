@@ -41,8 +41,8 @@
                 '<svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkles" /></svg>' +
                 // Neue Wochen legt selbstAnlegen() an. Eine neue steht hier nur, wenn das Speichern scheiterte.
                 '<span class="bh-ki-text">' + (wocheGibtEs(d)
-                    ? L('KW ' + d.kw + '/' + d.jahr + ' gibt es schon — dein KI-Assistent hat eine neue Fassung vorgeschlagen', 'CW ' + d.kw + '/' + d.jahr + ' already exists — your AI assistant suggested a new version')
-                    : L('KW ' + d.kw + '/' + d.jahr + ' ist noch nicht angelegt — Vorschlag deines KI-Assistenten', 'CW ' + d.kw + '/' + d.jahr + ' has not been created yet — suggested by your AI assistant')) +
+                    ? L('KW ' + d.kw + '/' + d.jahr + ' gibt es schon. Dein KI-Assistent hat eine neue Fassung vorgeschlagen', 'CW ' + d.kw + '/' + d.jahr + ' already exists. Your AI assistant suggested a new version')
+                    : L('KW ' + d.kw + '/' + d.jahr + ' ist noch nicht angelegt: Vorschlag deines KI-Assistenten', 'CW ' + d.kw + '/' + d.jahr + ' has not been created yet: suggested by your AI assistant')) +
                     (d.client ? ' <small>(' + L('laut Client: ', 'client says: ') + esc(d.client) + ')</small>' : '') + '</span>' +
                 '<button type="button" class="hf-chip" onclick="bhKiOeffnen(\'' + e.id + '\')">' + L('Prüfen', 'Review') + '</button>' +
                 '<button type="button" class="hf-chip" onclick="bhKiVerwerfen(\'' + e.id + '\')">' + L('Verwerfen', 'Discard') + '</button>' +
@@ -79,7 +79,7 @@
         setze('reportHours', d.stunden);
         pending = id;
         if (!still && typeof showToast === 'function') {
-            showToast(L('Entwurf eingefügt — prüfen und speichern', 'Draft filled in — review and save'), 'info');
+            showToast(L('Entwurf eingefügt, bitte prüfen und speichern', 'Draft filled in, review and save'), 'info');
         }
     }
 
@@ -159,12 +159,12 @@
         const r = berichtZurWoche(d.jahr, d.kw), w = 'KW ' + d.kw + '/' + d.jahr;
         if (!r) return { fehler: w + ' gibt es nicht' };
         if (typeof bhIsLocked === 'function' && bhIsLocked(r)) {
-            if (r.approval.server) return { fehler: w + ' ist über den Betrieb abgezeichnet — gesperrt' };
-            if (!d.freigabe_aufheben) return { fehler: w + ' ist bestätigt — ohne freigabe_aufheben nicht geändert' };
+            if (r.approval.server) return { fehler: w + ' ist über den Betrieb abgezeichnet und gesperrt' };
+            if (!d.freigabe_aufheben) return { fehler: w + ' ist bestätigt, ohne freigabe_aufheben nicht geändert' };
         }
         const f = d.felder || {};
         const neuModus = f.tage ? 'daily' : ('taetigkeiten' in f ? 'weekly' : (r.mode || 'weekly'));
-        if ('berufsschule' in f && neuModus === 'daily') return { fehler: w + ': Tagesbericht hat kein Berufsschul-Feld — Schultag als eigenen Tag beschreiben' };
+        if ('berufsschule' in f && neuModus === 'daily') return { fehler: w + ': Tagesbericht hat kein Berufsschul-Feld. Schultag als eigenen Tag beschreiben' };
         const vorher = JSON.parse(JSON.stringify(r));
         if (r.approval && d.freigabe_aufheben) { delete r.approval; if (!('status' in f) && r.status === 'signed') r.status = 'complete'; }
         if (f.tage) {
@@ -198,7 +198,7 @@
                 if (e.fehler) { MWLKiApp.protokollieren('Berichtsheft', 'NICHT geändert: ' + e.fehler); }
                 // Je Auftrag speichern, VOR dem Loeschen aus dem Briefkasten: sonst waere er nach
                 // einem vollen Speicher weder im Heft noch im Briefkasten.
-                else if (!saveToStorage()) { gescheitert = w; MWLKiApp.protokollieren('Berichtsheft', 'NICHT geändert: ' + w + ' — Speicher voll oder gesperrt'); break; }
+                else if (!saveToStorage()) { gescheitert = w; MWLKiApp.protokollieren('Berichtsheft', 'NICHT geändert: ' + w + ': Speicher voll oder gesperrt'); break; }
                 else {
                     MWLKiApp.protokollieren('Berichtsheft', e.ok);
                     getan.push(w);
@@ -211,7 +211,7 @@
                 else if (typeof bhIsLocked === 'function' && bhIsLocked(r)) MWLKiApp.protokollieren('Berichtsheft', 'NICHT gelöscht: ' + w + ' ist abgezeichnet');
                 else {
                     // Gleicher Weg wie der Papierkorb-Knopf (Papierkorb, Betriebs-Spiegel, eigener Toast mit Rueckgaengig)
-                    if (!entferneBericht(r.id)) { gescheitert = w; MWLKiApp.protokollieren('Berichtsheft', 'NICHT gelöscht: ' + w + ' — Speicher voll oder gesperrt'); break; }
+                    if (!entferneBericht(r.id)) { gescheitert = w; MWLKiApp.protokollieren('Berichtsheft', 'NICHT gelöscht: ' + w + ': Speicher voll oder gesperrt'); break; }
                     MWLKiApp.protokollieren('Berichtsheft', w + ' in den Papierkorb');
                 }
             }
@@ -326,7 +326,7 @@
                     gescheitert = 'KW ' + e.daten.kw;
                     bhFormularOffen = false;
                     closeReportModal();
-                    MWLKiApp.protokollieren('Berichtsheft', 'NICHT angelegt: ' + gescheitert + '/' + e.daten.jahr + ' — nicht gespeichert, der Entwurf bleibt');
+                    MWLKiApp.protokollieren('Berichtsheft', 'NICHT angelegt: ' + gescheitert + '/' + e.daten.jahr + ': nicht gespeichert, der Entwurf bleibt');
                     break;
                 }
                 catch (x) { console.warn('[KI-Berichtsheft]', x && x.message); bhKiAbbrechen(); }
@@ -339,7 +339,7 @@
         MWLKiApp.entwuerfe('bericht').filter(e => wocheGibtEs(e.daten) && !neu.includes(e))
             .forEach(e => {
                 // Der Vorschlag bleibt in der Leiste und kaeme bei jedem Blick wieder — nur einmal vermerken.
-                const t = 'KW ' + e.daten.kw + '/' + e.daten.jahr + ' gibt es schon — nicht angelegt; zum Ändern berichtsheft_woche_aendern';
+                const t = 'KW ' + e.daten.kw + '/' + e.daten.jahr + ' gibt es schon und wurde nicht angelegt; zum Ändern berichtsheft_woche_aendern';
                 if (!MWLKiApp.protokoll().some(p => p.text === t)) MWLKiApp.protokollieren('Berichtsheft', t);
             });
         if (!kw.length) return !gescheitert;
@@ -386,7 +386,7 @@
                     box.textContent = L('In deinen Chat kopieren: ', 'Copy into your chat: ') + kiAgentZeile(document.documentElement.lang === 'en');
                     return;
                 }
-                knopf.textContent = L('Kopiert – in deinen Chat einfügen', 'Copied – paste into your chat');
+                knopf.textContent = L('Kopiert, jetzt in deinen Chat einfügen', 'Copied. Paste it into your chat');
                 knopf.disabled = true;
                 const pause = new Promise(resolve => setTimeout(resolve, 2600));
                 if (BHB2B.angemeldet()) await MWLKiApp.laden(false);

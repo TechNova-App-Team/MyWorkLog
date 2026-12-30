@@ -811,7 +811,7 @@ function validateIHKCompliance(week) {
     const varietyRatio = uniqueEntries.size / Math.max(allEntries.length, 1);
     if (varietyRatio >= 0.9) score += 20;
     else if (varietyRatio >= 0.7) score += 15;
-    else { score += 5; issues.push(L('Zu viele ähnliche Einträge — mehr Variation empfohlen', 'Too many similar entries — more variety recommended')); }
+    else { score += 5; issues.push(L('Zu viele ähnliche Einträge, mehr Variation empfohlen', 'Too many similar entries, more variety recommended')); }
 
     // 3. Stunden gegen das SOLL des Azubis (bhSollStunden, Haupt-App), nicht
     //    gegen 8 h je Tag: wer 35 h die Woche hat, bekam sonst bei jeder
@@ -826,7 +826,7 @@ function validateIHKCompliance(week) {
     const hasSchoolDay = week.days.some(d => d.isSchoolDay);
     const schultagGewollt = !Array.isArray(state.schoolDayIndices) || state.schoolDayIndices.length > 0;
     if (hasSchoolDay || !schultagGewollt) score += 15;
-    else { score += 5; issues.push(L('Kein Berufsschultag — IHK empfiehlt Berufsschuleinträge', 'No vocational school day — the IHK recommends school entries')); }
+    else { score += 5; issues.push(L('Kein Berufsschultag. Die IHK empfiehlt Berufsschuleinträge', 'No vocational school day. The IHK recommends school entries')); }
 
     // 5. Check entry length (not too short)
     let goodLength = true;
@@ -840,7 +840,7 @@ function validateIHKCompliance(week) {
         }
     }
     if (goodLength) score += 15;
-    else { score += 5; issues.push(L('Einige Einträge zu kurz — mindestens 15 Zeichen empfohlen', 'Some entries too short — at least 15 characters recommended')); }
+    else { score += 5; issues.push(L('Einige Einträge zu kurz, mindestens 15 Zeichen empfohlen', 'Some entries too short, at least 15 characters recommended')); }
 
     // 6. Department mentioned
     if (week.department) score += 5;
@@ -877,7 +877,7 @@ function renderPreview(week) {
                     <div class="ais-preview-empty">
                         <div class="empty-icon"><svg class="icon icon-xl"><use href="#i-sparkles"/></svg></div>
                         <h3>Noch keine Einträge generiert</h3>
-                        <p>Wähle im Tab "Generieren" deinen Beruf und klicke auf den Button — die AI erstellt dir sofort IHK-konforme Einträge.</p>
+                        <p>Wähle im Tab "Generieren" deinen Beruf und klicke auf den Button. Die KI erstellt dann IHK-konforme Einträge.</p>
                     </div>`;
         if (toolbar) toolbar.style.display = 'none';
         if (compliance) compliance.style.display = 'none';
@@ -912,7 +912,7 @@ function renderPreview(week) {
                     </div>
                     <div class="ais-day-status-block status-${day.dayStatus}">
                         <svg class="ais-status-icon-svg"><use href="#${st.svgId}"/></svg>
-                        <span>${st.short} — keine Tätigkeiten erfasst</span>
+                        <span>${st.short}: keine Tätigkeiten erfasst</span>
                     </div>
                 </div>`;
         }
@@ -1091,7 +1091,7 @@ function _doFillForm(week, nachher) {
                 let text;
                 if (day.dayStatus && DAY_STATUS_LABELS[day.dayStatus]) {
                     const st = DAY_STATUS_LABELS[day.dayStatus];
-                    text = `${st.short} — keine Tätigkeiten`;
+                    text = `${st.short}: keine Tätigkeiten`;
                 } else {
                     text = bhEntriesAlsText(day.entries);
                 }
@@ -1159,7 +1159,7 @@ function _fillSingleDay(dayData, dayIndex) {
             // ✦ Status-Tag: schreibe Status-Label statt Tätigkeiten
             if (dayData.dayStatus && DAY_STATUS_LABELS[dayData.dayStatus]) {
                 const st = DAY_STATUS_LABELS[dayData.dayStatus];
-                textarea.value = `${st.short} — keine Tätigkeiten`;
+                textarea.value = `${st.short}: keine Tätigkeiten`;
             } else {
                 textarea.value = bhEntriesAlsText(dayData.entries);
             }
@@ -1508,7 +1508,7 @@ function _updateRateLimitUI() {
     // Stand unbekannt (noch keine Antwort vom Server, oder offline): nichts
     // behaupten — weder "voll" noch eine Zahl.
     if (s.erschoepft) {
-        txt = L('KI-Kontingent für heute aufgebraucht — es schreibt die lokale Engine', 'AI quota used up for today — the local engine is writing');
+        txt = L('KI-Kontingent für heute aufgebraucht, es schreibt die lokale Engine', 'AI quota used up for today, the local engine is writing');
         cls = 'limit';
     } else if (s.cooldownMs > 0) {
         txt = L(`Kurz warten · ${Math.ceil(s.cooldownMs / 1000)}s`, `One moment · ${Math.ceil(s.cooldownMs / 1000)}s`);
@@ -1667,8 +1667,8 @@ function toggleAufgaben(checked) {
         showToast(total > 0
             ? L(`${total} geplante Aufgaben werden bei der nächsten Generierung berücksichtigt`,
                 `${total} planned tasks will be used in the next generation`)
-            : L('Keine Aufgaben gefunden — Wochenplanung zuerst befüllen',
-                'No tasks found — fill in your weekly planning first'),
+            : L('Keine Aufgaben gefunden. Fülle zuerst die Wochenplanung',
+                'No tasks found. Fill in your weekly planning first'),
             total > 0 ? 'success' : 'warning');
     }
 }
@@ -1811,7 +1811,7 @@ function toggleTracking(checked) {
         const applied = _applyTrackingPrefill();
         const week = state.trackingWeek;
         const n = week ? week.total : 0;
-        const extra = applied ? L(' — Stunden und Tage angepasst', ' — hours and days adjusted') : '';
+        const extra = applied ? L(', Stunden und Tage angepasst', ', hours and days adjusted') : '';
         showToast(n > 0
             ? L(`${n} Angaben aus deiner Zeiterfassung übernommen${extra}`,
                 `${n} details taken from your time tracking${extra}`)
@@ -1932,7 +1932,7 @@ function toggleSundayReminder(checked) {
             return;
         }
         if (Notification.permission === 'denied') {
-            showToast(L('Browser hat Notifications blockiert — siehe Anleitung unter dem Toggle', 'The browser blocked notifications — see the instructions below the toggle'), 'error');
+            showToast(L('Browser hat Notifications blockiert. Siehe Anleitung unter dem Toggle', 'The browser blocked notifications. See the instructions below the toggle'), 'error');
             if (chk) chk.checked = false;
             _updateReminderHelp();
             return;
@@ -1940,7 +1940,7 @@ function toggleSundayReminder(checked) {
         const enable = () => {
             state.sundayReminder = true;
             try { localStorage.setItem(STORAGE_KEYS.sundayReminder, '1'); } catch (e) { }
-            showToast(L('Reminder aktiviert — Sonntag 18 Uhr', 'Reminder enabled — Sunday 6 pm'), 'success');
+            showToast(L('Reminder aktiviert: Sonntag 18 Uhr', 'Reminder enabled: Sunday 6 pm'), 'success');
             _scheduleSundayCheck();
             _updateReminderHelp();
         };
@@ -1952,7 +1952,7 @@ function toggleSundayReminder(checked) {
                 if (p === 'granted') {
                     enable();
                 } else if (p === 'denied') {
-                    showToast(L('Du hast Benachrichtigungen abgelehnt — siehe Anleitung unter dem Toggle', 'You declined notifications — see the instructions below the toggle'), 'warning');
+                    showToast(L('Du hast Benachrichtigungen abgelehnt. Siehe Anleitung unter dem Toggle', 'You declined notifications. See the instructions below the toggle'), 'warning');
                     if (chk) chk.checked = false;
                     _updateReminderHelp();
                 } else {
@@ -1961,7 +1961,7 @@ function toggleSundayReminder(checked) {
                 }
             }).catch(err => {
                 console.warn('[AIStudio] requestPermission failed:', err);
-                showToast(L('Permission konnte nicht abgefragt werden — siehe Anleitung', 'The permission could not be requested — see the instructions'), 'error');
+                showToast(L('Permission konnte nicht abgefragt werden. Siehe Anleitung', 'The permission could not be requested. See the instructions'), 'error');
                 if (chk) chk.checked = false;
                 _updateReminderHelp();
             });
@@ -1993,7 +1993,7 @@ function _scheduleSundayCheck() {
         if (generated) return;
         // Notification feuern
         try {
-            new Notification('MyWorkLog — Berichtsheft offen', {
+            new Notification('MyWorkLog: Berichtsheft offen', {
                 body: `Sonntag-Reminder: KW ${currentKW} fehlt noch im Berichtsheft.`,
                 icon: '/Grafiken/icon-192.png',
                 tag: 'mwl-sunday-' + currentKW,
@@ -2547,7 +2547,7 @@ const BTN_SPRUECHE = [
     ['Räuspert sich…',                   'Clearing throat…'],
     ['Holt einmal tief Luft…',           'Taking a deep breath…'],
     ['Nickt bedeutungsvoll…',            'Nodding meaningfully…'],
-    ['Sucht das perfekte Verb…',         'Hunting the perfect verb…'],
+    ['Sucht ein passendes Verb…',        'Looking for a fitting verb…'],
     ['Macht kurz die Augen zu…',         'Closing eyes for a sec…'],
     ['Zählt bis drei…',                  'Counting to three…'],
     ['Erinnert sich an Dienstag…',       'Remembering Tuesday…'],
@@ -2777,11 +2777,11 @@ async function generate() {
                         grund: apiErr.grund || 'sonstiges'
                     });
                     if (apiErr.grund === 'tageslimit') {
-                        showToast(L('KI-Kontingent für heute aufgebraucht — es läuft die lokale Engine', 'AI quota used up for today — the local engine is running'), 'warning');
+                        showToast(L('KI-Kontingent für heute aufgebraucht, es läuft die lokale Engine', 'AI quota used up for today, the local engine is running'), 'warning');
                     } else if (apiErr.grund === 'burst_limit') {
                         showToast(apiErr.message + L(' Nutze solange die lokale Engine.', ' Using the local engine in the meantime.'), 'warning');
                     } else if (apiErr.grund === 'proxy_offline') {
-                        showToast(L('Cloud-KI Proxy offline — es läuft die lokale Engine', 'Cloud AI proxy offline — the local engine is running'), 'warning');
+                        showToast(L('Cloud-KI Proxy offline, es läuft die lokale Engine', 'Cloud AI proxy offline, the local engine is running'), 'warning');
                     }
                     await new Promise(r => setTimeout(r, 300));
                     week = generateWeek(state.selectedProfession, genOptions);
@@ -2868,7 +2868,7 @@ function regenerateDay(dayIdx) {
 async function regenerateDayCloud(dayIdx) {
     if (!state.generatedEntries || !state.selectedProfession) return;
     if (state.isGenerating) {
-        showToast(L('Bitte warten — eine Generierung läuft schon.', 'Please wait — a generation is already running.'), 'warning');
+        showToast(L('Bitte warten, eine Generierung läuft schon.', 'Please wait, a generation is already running.'), 'warning');
         return;
     }
     if (!state.useCloud) {
@@ -2934,7 +2934,7 @@ async function regenerateDayCloud(dayIdx) {
         showToast(L(`${day.name} mit Cloud-KI neu generiert`, `${day.name} regenerated with cloud AI`), 'success');
     } catch (e) {
         console.warn('[AIStudio] regenerateDayCloud failed:', e.message);
-        showToast(L('Cloud-KI Fehler: ', 'Cloud AI error: ') + e.message + L(' — versuche "Lokal neu" daneben.', ' — try "Regenerate locally" next to it.'), 'error');
+        showToast(L('Cloud-KI Fehler: ', 'Cloud AI error: ') + e.message + L('. Versuche "Lokal neu" daneben.', '. Try "Regenerate locally" next to it.'), 'error');
     } finally {
         state.isGenerating = false;
         _updateRateLimitUI();

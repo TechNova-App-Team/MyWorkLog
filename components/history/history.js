@@ -797,7 +797,7 @@
             foot.hidden = false;
             foot.innerHTML = done
                 ? '<span>' + hlLastSorted.length + '</span> <span>' + hlT('Einträge · Ende des Zeitraums', 'entries · end of range') + '</span>'
-                : '<span>' + hlRendered + ' / ' + hlLastSorted.length + '</span> <span>' + hlT('geladen — weiter scrollen', 'loaded — keep scrolling') + '</span>';
+                : '<span>' + hlRendered + ' / ' + hlLastSorted.length + '</span> <span>' + hlT('geladen, weiter scrollen', 'loaded, keep scrolling') + '</span>';
         }
     }
 
@@ -886,7 +886,7 @@
             + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-6"/></svg>'
             + '<p class="hl-empty__head">' + (noData ? hlT('Noch nichts erfasst', 'Nothing recorded yet') : hlT('Keine Einträge in dieser Auswahl', 'No entries in this selection')) + '</p>'
             + '<p class="hl-empty__sub">' + (noData
-                ? hlT('Erfasse deinen ersten Tag im Dashboard — er erscheint dann hier.', 'Record your first day on the dashboard — it will show up here.')
+                ? hlT('Erfasse deinen ersten Tag im Dashboard. Er erscheint dann hier.', 'Record your first day on the dashboard. It will show up here.')
                 : hlT('Aktiv: ', 'Active: ') + reasons.join(' · ')) + '</p>'
             + (noData ? '' : '<button class="hl-btn hl-btn-ghost" onclick="hlResetFilters()">' + hlT('Filter zurücksetzen', 'Reset filters') + '</button>')
             + '</div>';
