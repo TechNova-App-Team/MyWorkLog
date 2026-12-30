@@ -609,7 +609,6 @@ button.dn-card:focus-visible { outline: 2px solid var(--dn-acc-line); outline-of
 .dn-drawer .timer-log-bar { grid-column: 1 / -1; }
 .dn-drawer .btn-icon-row { grid-column: 1 / -1; justify-self: stretch; }
 .dn-drawer .timer-btn { flex: 1; justify-content: center; }
-.dn-drawer .timer-box__help { display: none; }
 body.dn-locked { overflow: hidden; }
 
 /* Theme-Wechsel aus dem Kopf: Farben gleiten statt zu springen (nur fuer den Moment). */

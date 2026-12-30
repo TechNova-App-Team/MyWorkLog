@@ -271,7 +271,6 @@
     "beginn_ende_pause_die_stunden": "Start, end, break: the app works out the hours",
     "datum_typ": "Date & type",
     "zeitraum": "Time range",
-    "hilfe": "Help",
     "eintrag_schreiben": "Write entry",
     "schliessen": "Close"
   },
@@ -282,8 +281,7 @@
     "stopp": "Stop",
     "zeitmessung_starten": "Start tracking",
     "zeitmessung_anhalten": "Pause tracking",
-    "beenden_und_als_eintrag_buchen": "Stop and save as an entry",
-    "hilfe": "Help"
+    "beenden_und_als_eintrag_buchen": "Stop and save as an entry"
   },
   "timerStatus": {
     "stop": "STOP"
@@ -342,53 +340,31 @@
     "entwurf_loeschen": "Delete draft"
   },
   "viewPerformance": {
-    "befund": "Findings",
-    "dein_arbeitsrhythmus": "Your working rhythm",
+    "bilanz": "Summary",
     "30_tage": "30 days",
     "90_tage": "90 days",
     "1_jahr": "1 year",
     "saldo_im_zeitraum": "Balance for this period",
+    "zeit_erfassen": "Log time",
+    "iststunden": "Actual hours",
+    "sollstunden": "Target hours",
     "soll_erfuellt": "Target met",
-    "arbeitsbeginn": "Ø Start of work",
-    "block_am_stueck": "Ø Unbroken block",
-    "bilanz": "Tally",
-    "soll_und_ist_nebeneinander": "Target and actual side by side",
-    "soll": "Target",
-    "ist": "Actual",
-    "rhythmus": "Rhythm",
-    "wann_du_tatsaechlich_arbeitest": "When you actually work",
+    "arbeitsbeginn": "Avg. start time",
+    "block_am_stueck": "Avg. work block",
+    "soll_und_ist": "Target and actual",
+    "arbeitsrhythmus": "Work patterns",
     "wenig": "low",
     "viel": "high",
-    "aufteilung": "Split",
-    "wohin_die_stunden_gehen": "Where the hours go",
-    "pruefung": "Check",
+    "projekte": "Projects",
+    "stimmung": "Mood",
+    "tage_nach_eintragsart": "Days by entry type",
     "arbeitszeitgesetz": "German Working Hours Act",
     "grundlage": "Basis:",
     "geprueft_wird_gegen_das_arbeitszeitgeset": "Checked against the German Working Hours Act (§ 3 maximum working time, § 4 rest breaks, § 5 rest period). Apprentices under 18 fall under the Youth Employment Protection Act instead, which sets stricter limits. This check is not legal advice.",
-    "stimmung": "Mood",
-    "wie_sich_die_tage_angefuehlt": "How the days felt",
     "zeitraum": "Period"
   },
-  "pfHeadSub": {
-    "zeitraum_wird_geladen": "Loading the period."
-  },
-  "pfSaldoSay": {
-    "noch_keine_eintraege_in_diesem": "No entries in this period yet."
-  },
-  "pfBand": {
-    "kumulierter_saldo_gegen_die_nulllinie": "Cumulative balance against the zero line"
-  },
-  "vacPacingBlock": {
-    "tempo": "Pace",
-    "urlaub_gegen_das_kalenderjahr": "Vacation against the calendar year",
-    "beide_balken_auf_derselben_skala": "Both bars on the same scale. Whichever one leads is setting the pace.",
-    "urlaub_verbraucht": "Vacation taken",
-    "jahr_vergangen": "Year elapsed",
-    "noch_verfuegbar": "still available",
-    "prognose_3112": "Forecast Dec 31"
-  },
-  "vacCarriedOverHint": {
-    "enthaelt_uebertrag_aus_dem_vorjahr": "Includes carry-over from last year:"
+  "pfBandCaption": {
+    "saldo_im_verlauf": "Cumulative balance"
   },
   "ihkHeadEyebrow": {
     "ausbildung": "Apprenticeship"

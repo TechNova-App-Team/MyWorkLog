@@ -48,7 +48,6 @@
         impressum: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h5"/>',
         dsgvo: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
         about: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
-        hilfe: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
         suche: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>',
         // Der Pfeil steckt in einer eigenen Gruppe: beim Hochladen bewegt sich nur er, die Wolke bleibt stehen.
         cloud: '<path d="M20.4 14.5A4 4 0 0 0 18 7h-1.3a8 8 0 1 0-13.7 7.3"/><g class="ord-pfeil"><path d="m8 13 4-4 4 4"/><path d="M12 9v12"/></g>',
@@ -89,7 +88,6 @@
         tour: { name: L('Anleitung', 'Guide'), tu: () => startOnboardingTour() },
         import: { name: 'Import', tu: () => showBackupMenu() },
         backup: { name: 'Backup', tu: () => showExportMenu() },
-        hilfe: { name: L('Kurzhilfe', 'Quick help'), tu: () => openQuickHelp('global') },
         nfc: { name: L('NFC-Chip', 'NFC tag'), tu: () => openNFCModal() },
         settings: { name: L('Einstellungen', 'Settings'), tu: () => openSettings() },
         suche: { name: L('Suche', 'Search'), tu: () => openCmdPalette() },
@@ -111,7 +109,7 @@
     // `handy`: am PC stehen diese Eintraege schon unten im Ruecken.
     const FACH = [
         [L('Werkzeuge', 'Tools'), [['suche', 'handy'], ['alerts', 'handy'], ['settings'], ['cloud', 'handy'], ['cloudholen', 'handy'], ['backup'], ['import'], ['nfc']]],
-        [L('Hilfe', 'Help'), [['hilfe'], ['tour'], ['support'], ['about']]],
+        [L('Hilfe', 'Help'), [['tour'], ['support'], ['about']]],
         [L('Technik', 'Under the hood'), [['graphify'], ['repo'], ['analytics']]],
         [L('Rechtliches', 'Legal'), [['impressum'], ['dsgvo']]]
     ];

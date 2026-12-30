@@ -1,194 +1,138 @@
-        /* ═══ PERFORMANCE — „Befund" ══════════════════════════════════════
-           Die Ansicht ist bewusst KEIN Kachelraster mehr, sondern ein Dokument:
-           Rubrik, Titel, Beleg — getrennt durch Haarlinien statt durch neun
-           schwebende Glaskarten. Farbe traegt hier nur zwei Aussagen:
-           Vorzeichen (success/danger gegen eine sichtbare Nulllinie) und
-           Menge (eine einzige Akzent-Rampe in der Heatmap). Alles andere ist
-           Tinte auf Papier.
-
-           Lokale Tokens statt roher rgba(255,255,255,…): der weisse Schleier
-           entsaettigt im Dark-Theme und ist im Light-Theme unsichtbar. Hier
-           steht deshalb je Theme ein eigener Wert.                            */
-
         #view-performance {
-            --pf-ink-03:  rgba(255, 255, 255, 0.035);
-            --pf-ink-06:  rgba(255, 255, 255, 0.065);
-            --pf-ink-10:  rgba(255, 255, 255, 0.11);
-            --pf-rule:    var(--border);
-            --pf-gap:     30px;
-        }
-        [data-theme="light"] #view-performance {
-            --pf-ink-03:  rgba(7, 16, 35, 0.035);
-            --pf-ink-06:  rgba(7, 16, 35, 0.07);
-            --pf-ink-10:  rgba(7, 16, 35, 0.13);
-        }
-
-
-        /* ─── Rubrik: das eine Strukturelement der Seite ───────────────── */
-        .pf-eyebrow {
-            font-size: 0.6rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            color: var(--primary);
-            margin: 0 0 6px;
-            line-height: 1;
-        }
-
-
-        /* ─── Kopf ─────────────────────────────────────────────────────── */
-        .pf-head {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            padding-bottom: 18px;
-        }
-        .pf-head__title {
-            font-size: 1.55rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
+            --pf-ink-03: color-mix(in srgb, var(--text-main) 4%, transparent);
+            --pf-ink-06: color-mix(in srgb, var(--text-main) 7%, transparent);
+            --pf-ink-10: color-mix(in srgb, var(--text-main) 12%, transparent);
+            --pf-rule: var(--pf-ink-10);
+            --pf-accent: color-mix(in srgb, var(--primary) 62%, var(--text-main));
+            --pf-deficit: color-mix(in srgb, var(--danger) 75%, var(--text-main));
+            --pf-surface: color-mix(in srgb, var(--bg-deep) 96%, var(--text-main));
+            --pf-gap: clamp(14px, 1.5vw, 24px);
+            max-width: 1500px;
+            margin-inline: auto;
+            padding: 8px clamp(0px, 2vw - 10px, 30px) 48px;
             color: var(--text-main);
-            line-height: 1.05;
+            font-variant-numeric: tabular-nums;
+            container-type: inline-size;
+        }
+        .pf-head, .pf-head__title, .pf-range, .pf-act__head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .pf-head, .pf-act__head { justify-content: space-between; flex-wrap: wrap; }
+        .pf-head__title, .pf-act__title {
+            font: 700 1.2rem/1.2 var(--font-display);
+            letter-spacing: -.035em;
             margin: 0;
         }
-        .pf-head__sub {
-            font-size: 0.78rem;
+        .pf-head__title svg { color: var(--pf-accent); }
+        .pf-head__sub, .pf-act__sub {
             color: var(--text-muted);
-            margin: 6px 0 0;
-            line-height: 1.4;
+            font-size: .84rem;
+            line-height: 1.5;
+            margin: 5px 0 0;
         }
-
         .pf-range {
-            display: inline-flex;
-            padding: 3px;
             gap: 2px;
+            padding: 4px;
             border: 1px solid var(--pf-rule);
-            border-radius: 10px;
             background: var(--pf-ink-03);
+            border-radius: 999px;
         }
-        .pf-range__btn {
-            appearance: none;
+        .pf-range__btn, .pf-entry {
+            border-radius: 999px;
             border: 0;
+            font: 550 .86rem/1.3 var(--font-main);
+            padding: 0 18px;
+            min-height: 38px;
             background: transparent;
             color: var(--text-muted);
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: -0.005em;
-            padding: 7px 13px;
-            border-radius: 7px;
             cursor: pointer;
-            white-space: nowrap;
-            transition: color 0.15s ease, background-color 0.15s ease;
+            transition: background .18s ease, color .18s ease;
         }
-        .pf-range__btn:hover { color: var(--text-main); background: var(--hover-fill); }
-        .pf-range__btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
-        .pf-range__btn.is-on {
-            background: var(--primary);
-            color: #fff;
-        }
-        [data-theme="light"] .pf-range__btn.is-on { color: #fff; }
+        .pf-range__btn:hover { color: var(--text-main); background: var(--pf-ink-06); }
+        .pf-range__btn.is-on, .pf-entry { background: var(--text-main); color: var(--bg-deep); }
+        .pf-entry { margin-top: 18px; }
+        .pf-entry:hover { background: var(--pf-accent); }
+        .pf-clock { display: none; }
+        .pf-no-data .pf-clock { display: block; color: var(--pf-accent); width: min(100%, 480px); justify-self: center; }
+        .pf-no-data .pf-verdict__num { font-size: clamp(2.5rem, 6cqi, 5rem); max-width: 13ch; }
+        .pf-no-data .pf-band, .pf-no-data > .pf-facts, .pf-no-data > .pf-duo,
+        .pf-no-data > .pf-act, .pf-no-data .pf-days, .pf-no-data #pfTrend { display: none; }
+        #view-performance button:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 3px; }
 
-
-        /* ─── 1 · Befund + Saldo-Band (Signature) ──────────────────────── */
         .pf-verdict {
             display: grid;
-            grid-template-columns: minmax(230px, 300px) 1fr;
-            gap: 34px;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
             align-items: center;
-            padding: 26px 0 30px;
-            border-top: 1px solid var(--pf-rule);
+            gap: 6%;
+            padding: clamp(36px, 5cqi, 72px) 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(var(--primary-rgb), .08), transparent 68%);
         }
         .pf-verdict__kicker {
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
+            font: 500 .81rem/1.4 var(--font-mono);
             color: var(--text-muted);
-            margin: 0 0 8px;
+            margin: 0;
         }
         .pf-verdict__num {
-            font-family: var(--font-num);
-            font-size: clamp(2.6rem, 6vw, 3.7rem);
-            font-weight: 800;
-            letter-spacing: -0.045em;
-            line-height: 0.95;
-            font-variant-numeric: tabular-nums;
-            color: var(--text-main);
+            font: 750 clamp(3rem, 7.6cqi, 7rem)/1.08 var(--font-display);
+            letter-spacing: -.045em;
+            margin: 6px 0 14px;
+            overflow-wrap: anywhere;
+        }
+        .pf-verdict__num.is-plus { color: var(--pf-accent); }
+        .pf-verdict__num.is-minus { color: var(--pf-deficit); }
+        .pf-u { margin-left: .14em; font-size: .58em; letter-spacing: -.04em; }
+        .pf-verdict__say {
+            color: color-mix(in srgb, var(--text-main) 58%, var(--text-muted));
+            font-size: clamp(.92rem, 1.35cqi, 1.06rem);
+            line-height: 1.55;
+            max-width: 42ch;
             margin: 0;
         }
-        .pf-verdict__num .pf-u {
-            font-size: 0.4em;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            margin-left: 0.14em;
-            color: var(--text-muted);
-        }
-        .pf-verdict__num.is-plus  { color: var(--success); }
-        .pf-verdict__num.is-minus { color: var(--danger); }
-        .pf-verdict__say {
-            font-size: 0.85rem;
-            line-height: 1.5;
-            color: var(--text-muted);
-            margin: 12px 0 0;
-            max-width: 34ch;
-        }
-
-        /* Kennzahlen als Definitionsliste — keine Kacheln mehr */
         .pf-facts {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0;
-            margin: 20px 0 0;
-            border-top: 1px solid var(--pf-rule);
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            margin: 0 0 calc(1.6 * var(--pf-gap));
+            padding: 22px 0;
+            border-block: 1px solid var(--pf-rule);
         }
-        .pf-facts--tight { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
-        .pf-fact {
-            padding: 13px 12px 0 0;
-            min-width: 0;
-        }
-        .pf-fact + .pf-fact {
-            padding-left: 14px;
-            border-left: 1px solid var(--pf-rule);
-        }
-        .pf-fact__k {
-            font-size: 0.66rem;
-            color: var(--text-muted);
-            font-weight: 500;
-            line-height: 1.25;
-            margin-bottom: 5px;
-        }
+        .pf-fact { display: flex; flex-direction: column-reverse; gap: 5px; justify-content: end; }
+        .pf-fact + .pf-fact { border-left: 1px solid var(--pf-rule); padding-left: 2.5cqi; }
+        .pf-fact__k { color: var(--text-muted); font-size: .81rem; }
         .pf-fact__v {
-            font-family: var(--font-num);
-            font-size: 1.02rem;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -0.02em;
-            color: var(--text-main);
+            font: 650 clamp(1.3rem, 2.25cqi, 2rem)/1.15 var(--font-display);
+            letter-spacing: -.04em;
             margin: 0;
-            line-height: 1.15;
         }
-        .pf-fact__v.is-plus  { color: var(--success); }
-        .pf-fact__v.is-minus { color: var(--danger); }
-        .pf-fact__v.is-warn  { color: var(--audit-warn); }
-
         /* Das Band selbst */
         .pf-band {
             position: relative;
             margin: 0;
             min-width: 0;
         }
+        .pf-band .pf-day {
+            position: absolute;
+            inset: 0 0 auto;
+            width: 100%;
+            height: 100%;
+            max-height: clamp(160px, 17cqi, 230px);
+            margin: 0;
+            opacity: 0;
+            cursor: crosshair;
+            touch-action: pan-y;
+        }
+        .pf-band:has(.pf-day:focus-visible) { outline: 2px solid var(--pf-accent); outline-offset: 6px; }
         .pf-band__plot {
             position: relative;
-            height: 172px;
+            height: clamp(160px, 17cqi, 230px);
             width: 100%;
         }
         .pf-band__plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
         .pf-band__cursor {
             position: absolute;
             top: 0;
-            height: 172px;
+            height: clamp(160px, 17cqi, 230px);
             width: 1px;
             background: var(--text-muted);
             opacity: 0.55;
@@ -211,7 +155,7 @@
             z-index: 3;
             padding: 7px 10px;
             border-radius: 8px;
-            background: var(--bg-sidebar);
+            background: var(--pf-surface);
             border: 1px solid var(--pf-ink-10);
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
             font-size: 0.7rem;
@@ -230,7 +174,7 @@
             justify-content: space-between;
             gap: 12px;
             margin-top: 10px;
-            font-size: 0.66rem;
+            font-size: .75rem;
             color: var(--text-muted);
             font-variant-numeric: tabular-nums;
         }
@@ -239,82 +183,93 @@
             text-align: center;
             font-variant-numeric: normal;
         }
-        .pf-band__empty {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            font-size: 0.8rem;
+        .pf-band__axis {
+            position: absolute;
+            right: calc(100% + 8px);
+            transform: translateY(-50%);
             color: var(--text-muted);
-            border: 1px dashed var(--pf-ink-10);
-            border-radius: 12px;
-            text-align: center;
-            padding: 0 16px;
+            white-space: nowrap;
+            font: 500 .7rem var(--font-mono);
         }
-
-
-        /* ─── Abschnitt („Akt") ────────────────────────────────────────── */
-        .pf-act {
-            border-top: 1px solid var(--pf-rule);
-            padding: 24px 0 var(--pf-gap);
-        }
-        .pf-act__head {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 18px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-        .pf-act__id { min-width: 0; }
-        .pf-act__title {
-            font-size: 1rem;
-            font-weight: 650;
-            letter-spacing: -0.018em;
-            color: var(--text-main);
-            line-height: 1.2;
-            margin: 0;
-        }
-        .pf-act__sub {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            line-height: 1.45;
-            margin: 5px 0 0;
-            max-width: 62ch;
-        }
-
+        .pf-band { margin-left: 3.6rem; }
         .pf-duo {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0 40px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--pf-gap);
+            margin-bottom: var(--pf-gap);
         }
-        .pf-duo > .pf-act { min-width: 0; }
-
-
-        /* ─── Legenden-Chips ───────────────────────────────────────────── */
-        .pf-key {
-            display: inline-flex;
-            align-items: center;
-            gap: 16px;
-            flex-shrink: 0;
+        .pf-act {
+            background: var(--pf-surface);
+            padding: clamp(16px, 2.2cqi, 32px);
+            min-width: 0;
+            border-radius: 16px;
+            border: 1px solid var(--pf-rule);
         }
-        .pf-key__item {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.7rem;
-            color: var(--text-muted);
+        .pf-act__head { margin-bottom: 20px; }
+        .pf-act__title { font-size: 1.24rem; }
+        .pf-extra:not(:has(.pf-act:not([hidden]))) { display: none; }
+        .pf-extra:has([hidden]) { grid-template-columns: minmax(0, 1fr); }
+        .pf-verdict__say { display: flex; gap: 10px; align-items: center; }
+        #pfTrend {
+            border-radius: 999px;
+            background: var(--pf-ink-06);
+            font: 550 .86rem var(--font-mono);
+            padding: 7px 12px;
+            white-space: nowrap;
+            color: var(--text-main);
+        }
+        .pf-balance.is-compact tbody tr:nth-child(n+8) { display: none; }
+        .pf-more {
+            display: block;
+            margin: 12px auto 0;
+            color: var(--text-main);
+            background: var(--pf-ink-03);
+            border: 1px solid var(--pf-rule);
+            border-radius: 999px;
+            padding: 10px 18px;
+            font: 550 .8rem var(--font-main);
+            cursor: pointer;
+        }
+        .pf-more:hover { background: var(--pf-ink-10); }
+        .pf-balance table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+        .pf-balance th, .pf-balance td {
+            text-align: right;
+            padding: 7px 0;
             font-weight: 500;
+            white-space: nowrap;
         }
-        .pf-key__tick {
-            width: 2px; height: 13px;
-            background: var(--expected-color);
-            border-radius: 1px;
+        .pf-balance th:first-child { text-align: left; }
+        .pf-balance thead th { color: var(--text-muted); font-size: .75rem; }
+        .pf-balance tbody tr { border-top: 1px solid var(--pf-ink-06); }
+        .pf-balance tbody tr:hover { background: var(--pf-ink-03); }
+        .pf-balance .is-void { color: var(--text-muted); }
+        .pf-balance .is-plus { color: color-mix(in srgb, var(--success) 65%, var(--text-main)); }
+        .pf-balance .is-minus { color: color-mix(in srgb, var(--danger) 65%, var(--text-main)); }
+        .pf-balance__bar { width: 32%; }
+        .pf-balance__bar small { display: flex; justify-content: center; align-items: center; gap: 5px; font-size: .69rem; }
+        .pf-balance__bar small::before { content: ''; width: 14px; height: 5px; border-radius: 4px; background: var(--pf-accent); }
+        .pf-balance__bar small i { width: 2px; height: 11px; background: var(--text-main); margin-left: 4px; }
+        .pf-balance__track {
+            display: block;
+            height: 7px;
+            margin-inline: 12px;
+            border-radius: 4px;
+            background: var(--pf-ink-06);
+            position: relative;
         }
-        .pf-key__dot {
-            width: 10px; height: 10px;
-            border-radius: 50%;
-            background: var(--primary);
+        .pf-balance__track i {
+            display: block;
+            height: 100%;
+            background: var(--pf-accent);
+            border-radius: inherit;
+        }
+        .pf-balance__track b {
+            position: absolute;
+            top: -3px;
+            width: 2px;
+            height: 13px;
+            background: var(--text-main);
+            box-shadow: 0 0 0 1px var(--pf-surface);
         }
 
         .pf-scale {
@@ -335,93 +290,12 @@
         }
 
 
-        /* ─── 2 · Hantel-Diagramm: Soll (Strich) vs. Ist (Punkt) ───────── */
-        .pf-dumb {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-        .pf-dumb__row {
-            display: grid;
-            grid-template-columns: 62px 1fr 84px;
-            align-items: center;
-            gap: 14px;
-            padding: 5px 8px 5px 0;
-            border-radius: 8px;
-            transition: background-color 0.15s ease;
-        }
-        .pf-dumb__row:hover { background: var(--hover-fill); }
-        .pf-dumb__row.is-void { opacity: 0.42; }
-        .pf-dumb__row.is-void:hover { background: transparent; }
-        .pf-dumb__lbl {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-        .pf-dumb__track {
-            position: relative;
-            height: 22px;
-        }
-        .pf-dumb__track::before {
-            content: '';
-            position: absolute;
-            left: 0; right: 0; top: 50%;
-            height: 1px;
-            background: var(--pf-ink-06);
-        }
-        /* Strecke zwischen Soll und Ist — traegt das Vorzeichen */
-        .pf-dumb__span {
-            position: absolute;
-            top: 50%;
-            height: 3px;
-            margin-top: -1.5px;
-            border-radius: 2px;
-            transition: left 0.5s cubic-bezier(.22,.61,.36,1), width 0.5s cubic-bezier(.22,.61,.36,1);
-        }
-        .pf-dumb__span.is-plus  { background: var(--success); }
-        .pf-dumb__span.is-minus { background: var(--danger); }
-        /* Soll: senkrechter Strich */
-        .pf-dumb__tick {
-            position: absolute;
-            top: 3px; bottom: 3px;
-            width: 2px;
-            margin-left: -1px;
-            background: var(--expected-color);
-            border-radius: 1px;
-            transition: left 0.5s cubic-bezier(.22,.61,.36,1);
-        }
-        /* Ist: Punkt */
-        .pf-dumb__dot {
-            position: absolute;
-            top: 50%;
-            width: 11px; height: 11px;
-            margin: -5.5px 0 0 -5.5px;
-            border-radius: 50%;
-            background: var(--primary);
-            box-shadow: 0 0 0 2px var(--bg-deep);
-            transition: left 0.5s cubic-bezier(.22,.61,.36,1);
-        }
-        .pf-dumb__val {
-            font-family: var(--font-num);
-            font-size: 0.76rem;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -0.015em;
-            text-align: right;
-            color: var(--text-muted);
-        }
-        .pf-dumb__val.is-plus  { color: var(--success); }
-        .pf-dumb__val.is-minus { color: var(--danger); }
-
-
         /* ─── 3 · Tagesrhythmus (Wochentag × Stunde) ───────────────────── */
         .pf-rhythm { overflow-x: auto; padding-bottom: 4px; }
         .pf-rhythm__grid {
             display: grid;
             gap: 3px;
-            min-width: 460px;
+            min-width: 0;
         }
         .pf-rhythm__hour {
             font-size: 0.6rem;
@@ -433,7 +307,7 @@
             white-space: nowrap;
         }
         .pf-rhythm__day {
-            font-size: 0.68rem;
+            font-size: .78rem;
             font-weight: 600;
             color: var(--text-muted);
             display: flex;
@@ -442,14 +316,15 @@
             white-space: nowrap;
         }
         .pf-rhythm__cell {
-            height: 26px;
+            height: clamp(23px, 2.7cqi, 38px);
             border-radius: 5px;
             background: var(--pf-ink-03);
             transition: outline-color 0.12s ease;
             outline: 1px solid transparent;
             outline-offset: 1px;
         }
-        .pf-rhythm__cell[data-v]:hover { outline-color: var(--text-main); }
+        .pf-rhythm__cell[data-v] { border: 0; padding: 0; min-width: 0; cursor: pointer; }
+        .pf-rhythm__cell[data-v]:is(:hover, :focus-visible, .is-selected) { outline-color: var(--text-main); }
         .pf-rhythm__peak {
             display: flex;
             align-items: center;
@@ -508,77 +383,21 @@
             background: var(--primary);
             transition: width 0.55s cubic-bezier(.22,.61,.36,1);
         }
-        .pf-rank__row:nth-child(n+2) .pf-rank__fill { background: rgba(var(--primary-rgb), 0.72); }
-        .pf-rank__row:nth-child(n+4) .pf-rank__fill { background: rgba(var(--primary-rgb), 0.48); }
 
 
-        /* ─── 4b · Urlaubstempo: zwei Schienen, eine Skala ─────────────── */
-        .pf-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 5px 11px;
-            border-radius: 999px;
-            border: 1px solid var(--pf-rule);
-            background: var(--pf-ink-03);
-            font-size: 0.72rem;
-            font-weight: 600;
-            flex-shrink: 0;
-        }
-        .pf-pill__dot {
-            width: 7px; height: 7px;
-            border-radius: 50%;
-            background: var(--text-muted);
-            flex-shrink: 0;
-        }
-        .pf-rails { display: flex; flex-direction: column; gap: 16px; }
-        .pf-rail__head {
+        .pf-days {
             display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 7px;
+            align-items: center;
+            gap: 18px 32px;
+            padding: 18px 0;
+            margin-bottom: var(--pf-gap);
+            flex-wrap: wrap;
         }
-        .pf-rail__k { font-size: 0.75rem; color: var(--text-main); font-weight: 550; }
-        .pf-rail__v {
-            font-family: var(--font-num);
-            font-size: 0.8rem;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-            color: var(--text-main);
-        }
-        .pf-rail__track {
-            position: relative;
-            height: 10px;
-            border-radius: 5px;
-            background: var(--pf-ink-03);
-        }
-        .pf-rail__fill {
-            height: 100%;
-            width: 0;
-            border-radius: 5px;
-            transition: width 0.6s cubic-bezier(.22,.61,.36,1);
-        }
-        .pf-rail__fill--vac  { background: var(--primary); }
-        .pf-rail__fill--year { background: var(--expected-color); }
-        /* Wo das Jahr gerade steht — der eigentliche Tempo-Vergleich */
-        .pf-rail__mark {
-            position: absolute;
-            top: -4px; bottom: -4px;
-            width: 2px;
-            margin-left: -1px;
-            border-radius: 1px;
-            background: var(--text-main);
-            opacity: 0.65;
-            transition: left 0.6s cubic-bezier(.22,.61,.36,1);
-        }
-        .pf-rail__foot {
-            font-size: 0.68rem;
-            color: var(--text-muted);
-            margin: 7px 0 0;
-            line-height: 1.4;
-        }
-
+        .pf-days dl, .pf-days dl div { display: flex; align-items: center; margin: 0; }
+        .pf-days dl { gap: 14px 28px; flex-wrap: wrap; }
+        .pf-days dl div { flex-direction: row-reverse; gap: 8px; }
+        .pf-days dd { font: 650 1.15rem var(--font-display); color: var(--pf-accent); margin: 0; }
+        .pf-days dt { font-size: .88rem; color: var(--text-muted); }
 
         /* ─── 5 · Arbeitszeitgesetz ────────────────────────────────────── */
         .pf-law { display: flex; flex-direction: column; }
@@ -612,14 +431,14 @@
             line-height: 1.25;
         }
         .pf-law__desc {
-            font-size: 0.73rem;
+            font-size: .82rem;
             color: var(--text-muted);
             line-height: 1.45;
             margin-top: 3px;
         }
         .pf-law__dates {
             font-family: var(--font-num);
-            font-size: 0.68rem;
+            font-size: .78rem;
             color: var(--text-muted);
             margin-top: 6px;
             font-variant-numeric: tabular-nums;
@@ -692,7 +511,7 @@
 
         /* ─── Fussnoten & Leerzustaende ───────────────────────────────── */
         .pf-note {
-            font-size: 0.68rem;
+            font-size: .78rem;
             color: var(--text-muted);
             line-height: 1.55;
             margin: 14px 0 0;
@@ -700,7 +519,7 @@
         .pf-note--legal {
             padding-top: 13px;
             border-top: 1px solid var(--pf-rule);
-            max-width: 78ch;
+            max-width: 100ch;
         }
         .pf-note__k { color: var(--text-main); font-weight: 600; }
         .pf-empty {
@@ -714,38 +533,37 @@
         }
 
 
-        /* ─── Responsive ──────────────────────────────────────────────── */
-        @media (max-width: 1000px) {
-            .pf-verdict { grid-template-columns: 1fr; gap: 26px; }
-            .pf-duo { grid-template-columns: 1fr; gap: 0; }
+        @container (max-width: 940px) {
+            .pf-duo { grid-template-columns: minmax(0, 1fr); }
+            .pf-verdict { gap: 3%; }
         }
-
-        @media (max-width: 640px) {
-            #view-performance { --pf-gap: 24px; }
-            .pf-head { align-items: flex-start; flex-direction: column; }
-            .pf-head__title { font-size: 1.3rem; }
+        @container (max-width: 700px) {
+            .pf-head { align-items: flex-start; flex-direction: column; gap: 18px; }
             .pf-range { width: 100%; }
-            .pf-range__btn { flex: 1; text-align: center; padding: 9px 6px; }
-            .pf-verdict__num { font-size: 2.5rem; }
-            .pf-facts { grid-template-columns: 1fr 1fr; }
-            .pf-fact:nth-child(3) {
-                grid-column: 1 / -1;
-                padding-left: 0;
-                border-left: 0;
-                border-top: 1px solid var(--pf-rule);
-                margin-top: 13px;
-            }
-            .pf-band__plot, .pf-band__cursor { height: 132px; }
-            .pf-dumb__row { grid-template-columns: 52px 1fr 70px; gap: 10px; }
+            .pf-range__btn { flex: 1; padding-inline: 4px; }
+            .pf-verdict { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 30px 0; }
+            .pf-verdict__num { font-size: clamp(3.4rem, 13cqi, 4.5rem); }
+            .pf-band .pf-day, .pf-band__plot, .pf-band__cursor { height: 140px; }
+            .pf-no-data .pf-clock { max-width: 250px; }
+            .pf-facts { grid-template-columns: repeat(6, minmax(0,1fr)); row-gap: 22px; }
+            .pf-fact { grid-column: span 2; }
+            .pf-fact:nth-child(n+4) { grid-column: span 3; }
+            .pf-fact:nth-child(4) { border-left: 0; padding-left: 0; }
+            .pf-fact__k { font-size: .74rem; }
             .pf-law__row { grid-template-columns: 30px 1fr; }
             .pf-law__icon { width: 30px; height: 30px; }
             .pf-law__verdict { grid-column: 2; padding-top: 0; margin-top: 2px; }
             .pf-mood__row { grid-template-columns: 24px 1fr 62px; gap: 10px; }
         }
-
+        @container (max-width: 480px) {
+            .pf-balance__bar { display: none; }
+            .pf-band__cap { gap: 4px; font-size: .68rem; }
+            .pf-balance table { font-size: .76rem; }
+            .pf-fact__v { font-size: clamp(1.05rem, 6cqi, 1.3rem); }
+        }
         @media (prefers-reduced-motion: reduce) {
-            .pf-dumb__span, .pf-dumb__tick, .pf-dumb__dot,
-            .pf-rank__fill, .pf-rail__fill, .pf-rail__mark, .pf-mood__fill {
+            .pf-range__btn, .pf-entry,
+            .pf-rank__fill, .pf-mood__fill {
                 transition: none;
             }
         }

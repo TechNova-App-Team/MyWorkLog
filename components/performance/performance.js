@@ -1,8 +1,4 @@
 // ═══ PERFORMANCE MODULE ═══
-    // Die Ansicht ist ein Befund, kein Kachelbrett: ein Zeitraum gilt fuer ALLE
-    // Abschnitte. Vorher rechnete jeder Block seinen eigenen Ausschnitt (8 Wochen,
-    // 12 Monate, alles) waehrend oben "Letzte 90 Tage" stand — der Chip war Deko.
-
     var PF_RANGES = [30, 90, 365];
 
     function pfRange() {
@@ -32,7 +28,10 @@
     }
     // Echtes Minuszeichen (U+2212): der Bindestrich sitzt in der Anzeigegroesse
     // sichtbar zu tief und zu kurz neben einer 3,7-rem-Ziffer.
-    function pfSigned(v, dec) { return (v >= 0 ? '+' : '−') + pfN(Math.abs(v), dec); }
+    function pfSigned(v, dec) {
+        var sign = Math.abs(v) < 0.5 * Math.pow(10, -dec) ? '' : (v > 0 ? '+' : '−');
+        return sign + pfN(Math.abs(v), dec);
+    }
 
     function pfDay(dateStr, opts) {
         var d = new Date(dateStr + 'T00:00:00');
@@ -124,7 +123,7 @@
             var end = new Date(cur); end.setDate(end.getDate() + 6);
             var b = {
                 key: pfKey(cur),
-                label: 'KW ' + (typeof getWeek === 'function' ? getWeek(cur) : ''),
+                label: (pfEN() ? 'W ' : 'KW ') + (typeof getWeek === 'function' ? getWeek(cur) : ''),
                 title: pfDay(pfKey(cur)) + ' – ' + pfDay(pfKey(end)),
                 actual: 0, expected: 0
             };
@@ -147,7 +146,7 @@
         while (cur <= to) {
             var b = {
                 key: cur.getFullYear() + '-' + cur.getMonth(),
-                label: cur.toLocaleDateString(loc, { month: 'short' }),
+                label: cur.toLocaleDateString(loc, { month: 'short', year: '2-digit' }),
                 title: cur.toLocaleDateString(loc, { month: 'long', year: 'numeric' }),
                 actual: 0, expected: 0
             };
@@ -325,16 +324,17 @@
 
         var sub = document.getElementById('pfHeadSub');
         if (sub) {
-            sub.textContent = (en ? 'All figures below cover ' : 'Alle Zahlen unten gelten für ')
-                + pfDay(pfKey(perfData.from), { day: '2-digit', month: 'long', year: 'numeric' })
-                + (en ? ' to today · ' : ' bis heute · ')
-                + perfData.entries.length + (en ? ' entries' : ' Einträge');
+            var count = perfData.entries.length;
+            sub.textContent = pfDay(pfKey(perfData.from), { day: 'numeric', month: 'short', year: 'numeric' })
+                + ' – ' + pfDay(pfKey(perfData.to), { day: 'numeric', month: 'short', year: 'numeric' })
+                + ' · ' + count + (en ? (count === 1 ? ' entry' : ' entries') : (count === 1 ? ' Eintrag' : ' Einträge'));
         }
 
         pfRenderVerdict(perfData, en);
         pfRenderBalance(perfData, en);
         pfRenderRhythm(deepData.rhythm, en);
         pfRenderProjects(perfData, en);
+        pfRenderDays(perfData.entries, en);
         pfRenderLaw(deepData.law, perfData, en);
         pfRenderMood(deepData.mood, perfData, en);
 
@@ -342,15 +342,41 @@
     }
 
 
-    // ── Befund + Band ────────────────────────────────────────────────────
+    function pfRenderDays(entries, en) {
+        var labels = new Map([
+            ['work', en ? 'Work' : 'Arbeit'], ['school', en ? 'School' : 'Berufsschule'],
+            ['vacation', en ? 'Vacation' : 'Urlaub'], ['sick', en ? 'Sick leave' : 'Krankheit'],
+            ['holiday', en ? 'Public holiday' : 'Feiertag'], ['gleittag', en ? 'Flex leave' : 'Gleittag'],
+            ['other', en ? 'Other' : 'Sonstige']
+        ]);
+        // Geteilte Schichten am selben Tag zählen je Eintragsart nur einmal.
+        var dates = new Map();
+        entries.forEach(function (e) {
+            var key = labels.has(e.type) ? e.type : 'other';
+            if (!dates.has(key)) dates.set(key, new Set());
+            dates.get(key).add(e.date);
+        });
+        var host = document.getElementById('pfDayCounts');
+        host.innerHTML = Array.from(labels, function (pair) {
+            var days = dates.get(pair[0]);
+            return days ? '<div><dt>' + pair[1] + '</dt><dd>' + days.size + '</dd></div>' : '';
+        }).join('');
+    }
+
     function pfRenderVerdict(p, en) {
+        var empty = !p.entries.length;
+        var view = document.getElementById('view-performance');
+        view.classList.toggle('pf-no-data', empty);
+        view.querySelector('.pf-entry').hidden = !empty;
+        document.getElementById('pfWorked').textContent = empty ? '—' : pfN(p.workedSum, 1) + ' h';
+        document.getElementById('pfExpected').textContent = empty ? '—' : pfN(p.expectedSum, 1) + ' h';
         var numEl = document.getElementById('pfSaldoNum');
         if (numEl) {
             // Ohne einen einzigen Eintrag ist „+0,0 h" keine Aussage, sondern eine
             // Behauptung ueber Daten, die es nicht gibt.
             if (!p.entries.length) {
                 numEl.className = 'pf-verdict__num';
-                numEl.textContent = '—';
+                numEl.textContent = en ? 'No entries yet' : 'Noch keine Einträge';
             } else {
                 numEl.className = 'pf-verdict__num ' + (Math.abs(p.saldo) < 0.05 ? '' : (p.saldo > 0 ? 'is-plus' : 'is-minus'));
                 numEl.innerHTML = pfEsc(pfSigned(p.saldo, 1)) + '<span class="pf-u">h</span>';
@@ -358,52 +384,30 @@
         }
 
         var sayEl = document.getElementById('pfSaldoSay');
-        if (sayEl) sayEl.textContent = pfVerdictSentence(p, en);
+        var trend = document.getElementById('pfTrend');
+        if (empty) {
+            sayEl.textContent = en ? 'Log your hours or choose another period to see your balance.'
+                : 'Erfasse deine Arbeitszeit oder wähle einen anderen Zeitraum, um deinen Saldo zu sehen.';
+        } else {
+            var first = p.band[p.band.length - 7].date;
+            var recent = p.saldo - p.band[p.band.length - 8].cum;
+            var hasRecent = p.entries.some(function (e) { return e.date >= first; });
+            trend.textContent = !hasRecent ? '—' : Math.abs(recent) < 0.05 ? '0 h' : pfSigned(recent, 1) + ' h';
+            sayEl.textContent = hasRecent ? (en ? 'in the last 7 days' : 'in den letzten 7 Tagen')
+                : (en ? 'No entries in the last 7 days' : 'Keine Einträge in den letzten 7 Tagen');
+        }
 
         var pctEl = document.getElementById('kpiPerformance');
-        if (pctEl) {
-            if (p.sollPct === null) { pctEl.textContent = '—'; pctEl.className = 'pf-fact__v'; }
-            else {
-                pctEl.textContent = Math.round(p.sollPct) + '%';
-                pctEl.className = 'pf-fact__v ' + (p.sollPct >= 99.5 ? 'is-plus' : (p.sollPct >= 95 ? 'is-warn' : 'is-minus'));
-            }
-        }
+        if (pctEl) pctEl.textContent = p.sollPct === null ? '—' : Math.round(p.sollPct) + '%';
         var startEl = document.getElementById('kpiAvgStartTime');
         if (startEl) startEl.textContent = p.deepMetrics.avgStartTime === '---' ? '—' : p.deepMetrics.avgStartTime;
         var focusEl = document.getElementById('kpiAvgFocus');
         if (focusEl) focusEl.textContent = parseFloat(p.deepMetrics.avgFocusHours) > 0 ? (pfN(p.deepMetrics.avgFocusHours, 1) + ' h') : '—';
 
-        pfRenderBand(p, en);
+        pfRenderBand(p);
     }
 
-    function pfVerdictSentence(p, en) {
-        if (!p.entries.length) {
-            return en ? 'No entries in this period yet. Log a day and the report fills itself.'
-                      : 'Noch keine Einträge in diesem Zeitraum. Erfasse einen Tag, dann füllt sich der Befund von selbst.';
-        }
-        var half = Math.floor(p.band.length / 2);
-        var mid = half > 0 ? p.band[half - 1].cum : 0;
-        var recent = p.saldo - mid;
-        var abs = Math.abs(p.saldo);
-
-        var state = abs < 1
-            ? (en ? 'Your balance is level.' : 'Dein Saldo steht praktisch auf null.')
-            : (p.saldo > 0
-                ? (en ? 'You are ' + pfN(abs, 1) + ' h above target.' : 'Du liegst ' + pfN(abs, 1) + ' h über dem Soll.')
-                : (en ? 'You are ' + pfN(abs, 1) + ' h below target.' : 'Dir fehlen ' + pfN(abs, 1) + ' h auf das Soll.'));
-
-        var trend;
-        if (Math.abs(recent) < 0.5) trend = en ? 'The second half of the period barely moved it.' : 'In der zweiten Hälfte des Zeitraums hat sich daran kaum etwas geändert.';
-        else if (recent > 0) trend = en ? 'The second half added ' + pfN(recent, 1) + ' h.' : 'In der zweiten Hälfte sind ' + pfN(recent, 1) + ' h dazugekommen.';
-        else trend = en ? 'The second half gave back ' + pfN(Math.abs(recent), 1) + ' h.' : 'In der zweiten Hälfte sind ' + pfN(Math.abs(recent), 1) + ' h abgebaut worden.';
-
-        return state + ' ' + trend;
-    }
-
-    // Das Band ist das Signaturbild der Seite: eine Flaeche, die an einer
-    // sichtbaren Nulllinie haengt. Bewusst KEIN Ring — ein Ring hat einen
-    // Nenner und faengt bei null an; ein Saldo hat ein Vorzeichen.
-    function pfRenderBand(p, en) {
+    function pfRenderBand(p) {
         var host = document.getElementById('pfBandPlot');
         if (!host) return;
         var fromEl = document.getElementById('pfBandFrom');
@@ -412,9 +416,7 @@
         if (toEl) toEl.textContent = pfDay(p.band.length ? p.band[p.band.length - 1].date : pfKey(p.to));
 
         if (!p.entries.length || p.band.length < 2) {
-            host.innerHTML = '<div class="pf-band__empty">' +
-                (en ? 'The curve appears as soon as this period holds entries.'
-                    : 'Die Kurve erscheint, sobald in diesem Zeitraum Einträge liegen.') + '</div>';
+            host.replaceChildren();
             pfBandHover(null);
             return;
         }
@@ -434,7 +436,15 @@
         var line = vals.map(function (v, i) { return (i ? 'L' : 'M') + xOf(i).toFixed(2) + ' ' + yOf(v).toFixed(2); }).join(' ');
         var area = line + ' L' + W + ' ' + zero.toFixed(2) + ' L0 ' + zero.toFixed(2) + ' Z';
 
-        host.innerHTML =
+        // Die Beschriftung bleibt außerhalb des gestreckten SVG lesbar.
+        var marks = [0];
+        if (hi > 0 && yOf(0) - yOf(hi) > 24) marks.push(hi);
+        if (lo < 0 && yOf(lo) - yOf(0) > 24) marks.push(lo);
+        var axis = marks.map(function (v) {
+            var label = v ? pfSigned(v, 1) : '0';
+            return '<span class="pf-band__axis" style="top:' + (yOf(v) / H * 100) + '%">' + pfEsc(label) + ' h</span>';
+        }).join('');
+        host.innerHTML = axis +
             '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
               '<defs>' +
                 '<clipPath id="pfClipUp"><rect x="0" y="0" width="' + W + '" height="' + Math.max(0, zero).toFixed(2) + '"/></clipPath>' +
@@ -443,12 +453,12 @@
                 // Praesentationsattribut — `stop-color="var(--success)"` bleibt
                 // in Safari schwarz. Deshalb ueberall style="".
                 '<linearGradient id="pfGradUp" x1="0" y1="0" x2="0" y2="1">' +
-                  '<stop offset="0%" style="stop-color:var(--success);stop-opacity:.30"/>' +
-                  '<stop offset="100%" style="stop-color:var(--success);stop-opacity:.02"/>' +
+                  '<stop offset="0%" style="stop-color:var(--pf-accent);stop-opacity:.30"/>' +
+                  '<stop offset="100%" style="stop-color:var(--pf-accent);stop-opacity:.02"/>' +
                 '</linearGradient>' +
                 '<linearGradient id="pfGradDown" x1="0" y1="1" x2="0" y2="0">' +
-                  '<stop offset="0%" style="stop-color:var(--danger);stop-opacity:.30"/>' +
-                  '<stop offset="100%" style="stop-color:var(--danger);stop-opacity:.02"/>' +
+                  '<stop offset="0%" style="stop-color:var(--pf-deficit);stop-opacity:.30"/>' +
+                  '<stop offset="100%" style="stop-color:var(--pf-deficit);stop-opacity:.02"/>' +
                 '</linearGradient>' +
               '</defs>' +
               '<path d="' + area + '" clip-path="url(#pfClipUp)" style="fill:url(#pfGradUp)"/>' +
@@ -456,12 +466,12 @@
               '<line x1="0" y1="' + zero.toFixed(2) + '" x2="' + W + '" y2="' + zero.toFixed(2) + '" ' +
                     'vector-effect="non-scaling-stroke" style="stroke:var(--expected-color);stroke-width:1;stroke-dasharray:3 4"/>' +
               '<path d="' + line + '" clip-path="url(#pfClipUp)" vector-effect="non-scaling-stroke" ' +
-                    'style="fill:none;stroke:var(--success);stroke-width:2;stroke-linejoin:round"/>' +
+                    'style="fill:none;stroke:var(--pf-accent);stroke-width:2;stroke-linejoin:round"/>' +
               '<path d="' + line + '" clip-path="url(#pfClipDown)" vector-effect="non-scaling-stroke" ' +
-                    'style="fill:none;stroke:var(--danger);stroke-width:2;stroke-linejoin:round"/>' +
+                    'style="fill:none;stroke:var(--pf-deficit);stroke-width:2;stroke-linejoin:round"/>' +
             '</svg>';
 
-        pfBandHover({ band: p.band, yOf: yOf, H: H, en: en });
+        pfBandHover({ band: p.band, yOf: yOf, H: H });
     }
 
     function pfBandHover(ctx) {
@@ -471,40 +481,50 @@
         var tip = document.getElementById('pfBandTip');
         if (!fig || !plot || !cursor || !tip) return;
 
-        if (fig._pfMove) {
-            fig.removeEventListener('pointermove', fig._pfMove);
-            fig.removeEventListener('pointerleave', fig._pfLeave);
-        }
-        cursor.hidden = true; tip.hidden = true;
+        var slider = fig.querySelector('.pf-day');
+        slider.removeAttribute('aria-valuetext');
+        cursor.hidden = true;
+        tip.hidden = true;
+        slider.onpointerup = slider.onpointermove = slider.onpointerleave = null;
+        slider.oninput = slider.onfocus = slider.onblur = null;
         if (!ctx) return;
 
-        fig._pfMove = function (ev) {
-            var r = plot.getBoundingClientRect();
-            if (!r.width) return;
-            var frac = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
-            var i = Math.round(frac * (ctx.band.length - 1));
+        var last = ctx.band.length - 1;
+        slider.max = last;
+        slider.value = last;
+        function show(i) {
             var pt = ctx.band[i];
-            var xPct = (i / (ctx.band.length - 1)) * 100;
-
-            cursor.hidden = false;
-            cursor.style.left = xPct + '%';
-            cursor.style.setProperty('--dot-y', (ctx.yOf(pt.cum) / ctx.H * 100).toFixed(2) + '%');
-
-            tip.hidden = false;
-            tip.innerHTML = '<b>' + pfEsc(pfSigned(pt.cum, 1)) + ' h</b><br>' + pfEsc(pfDay(pt.date, { day: '2-digit', month: 'short', year: '2-digit' }));
-            var tw = tip.offsetWidth || 110;
-            var x = Math.min(Math.max(r.width * (xPct / 100) - tw / 2, 0), Math.max(0, r.width - tw));
-            tip.style.left = x + 'px';
+            var frac = i / last;
+            var value = pfSigned(pt.cum, 1) + ' h';
+            var date = pfDay(pt.date, { day: '2-digit', month: 'short', year: 'numeric' });
+            slider.value = i;
+            slider.setAttribute('aria-valuetext', date + ', ' + value);
+            cursor.hidden = tip.hidden = false;
+            cursor.style.left = (frac * 100) + '%';
+            cursor.style.setProperty('--dot-y', (ctx.yOf(pt.cum) / ctx.H * 100) + '%');
+            tip.innerHTML = '<b>' + pfEsc(value) + '</b><br>' + pfEsc(date);
+            var width = plot.clientWidth;
+            tip.style.left = Math.max(0, Math.min(width * frac - tip.offsetWidth / 2, width - tip.offsetWidth)) + 'px';
+        }
+        slider.oninput = slider.onfocus = function () { show(slider.valueAsNumber); };
+        slider.onpointermove = function (ev) {
+            if (ev.buttons || ev.pointerType !== 'mouse') return;
+            var r = plot.getBoundingClientRect();
+            if (r.width) show(Math.round(last * Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width))));
         };
-        fig._pfLeave = function () { cursor.hidden = true; tip.hidden = true; };
-        fig.addEventListener('pointermove', fig._pfMove);
-        fig.addEventListener('pointerleave', fig._pfLeave);
+        function hide() { cursor.hidden = tip.hidden = true; }
+        slider.onblur = hide;
+        slider.onpointerup = function (ev) {
+            if (ev.pointerType === 'mouse') return;
+            show(slider.valueAsNumber);
+            document.addEventListener('pointerdown', hide, { once: true });
+        };
+        slider.onpointerleave = function (ev) {
+            // Bei Touch folgt pointerleave schon beim Abheben des Fingers.
+            if (ev.pointerType === 'mouse' && !slider.matches(':focus-visible')) hide();
+        };
     }
 
-
-    // ── Bilanz: Hantel statt gestapeltem Balken ──────────────────────────
-    // Ein Balken kann nur eine Laenge zeigen; Soll UND Ist auf einer Achse
-    // brauchen zwei Marken. Die Strecke dazwischen IST der Saldo.
     function pfRenderBalance(p, en) {
         var host = document.getElementById('pfBalance');
         if (!host) return;
@@ -512,52 +532,60 @@
         var rows = p.buckets.rows;
         var isWeek = p.buckets.unit === 'week';
 
+        var expanded = host.dataset.days === String(p.days) && host.classList.contains('is-expanded');
+        host.classList.remove('is-compact', 'is-expanded');
+        host.dataset.days = p.days;
         var withData = rows.filter(function (r) { return r.actual > 0 || r.expected > 0; });
 
-        if (subEl) {
-            var lead = en ? 'Target as a tick, actual as a dot — the gap between them is the balance.'
-                          : 'Soll als Strich, Ist als Punkt — der Abstand dazwischen ist der Saldo.';
-            subEl.textContent = withData.length
-                ? lead + ' ' + rows.length + (isWeek ? (en ? ' weeks.' : ' Wochen.') : (en ? ' months.' : ' Monate.'))
-                : lead;
-        }
+        if (subEl) subEl.textContent = isWeek
+            ? (en ? 'Hours by calendar week' : 'Stunden je Kalenderwoche')
+            : (en ? 'Hours by month' : 'Stunden je Monat');
 
         if (!withData.length) {
-            host.innerHTML = '<p class="pf-empty">' + (en ? 'No target or actual hours recorded in this period.'
-                : 'In diesem Zeitraum sind weder Soll- noch Ist-Stunden erfasst.') + '</p>';
+            host.innerHTML = '<p class="pf-empty">' + (en ? 'No hours recorded.' : 'Keine Stunden erfasst.') + '</p>';
             return;
         }
 
         var max = Math.max.apply(null, rows.map(function (r) { return Math.max(r.actual, r.expected); }));
-        max = max > 0 ? max * 1.06 : 1;
+        var period = isWeek ? (en ? 'Week' : 'Woche') : (en ? 'Month' : 'Monat');
+        var actual = en ? 'Actual' : 'Ist';
+        var target = en ? 'Target' : 'Soll';
+        var balance = en ? 'Balance' : 'Saldo';
+        host.innerHTML = '<table><thead><tr><th scope="col">' + period + '</th>' +
+            '<th class="pf-balance__bar" aria-hidden="true"><small>' + actual + '<i></i>' + target + '</small></th><th scope="col">' + target + '</th>' +
+            '<th scope="col">' + actual + '</th><th scope="col">' + balance + '</th></tr></thead><tbody>' +
+            rows.slice().reverse().map(function (r) {
+                var label = '<th scope="row" title="' + pfEsc(r.title) + '">' + pfEsc(r.label) + '</th>';
+                if (r.actual <= 0 && r.expected <= 0) {
+                    return '<tr class="is-void">' + label + '<td class="pf-balance__bar"></td><td>—</td><td>—</td><td>—</td></tr>';
+                }
+                var diff = r.actual - r.expected;
+                var cls = Math.abs(diff) < 0.05 ? '' : (diff > 0 ? 'is-plus' : 'is-minus');
+                return '<tr>' + label + '<td class="pf-balance__bar" aria-hidden="true">' +
+                    '<span class="pf-balance__track"><i style="width:' + (100 * r.actual / max) + '%"></i>' +
+                    '<b style="left:' + (100 * r.expected / max) + '%"></b></span></td>' +
+                    '<td>' + pfN(r.expected, 1) + '</td><td>' + pfN(r.actual, 1) + '</td>' +
+                    '<td class="' + cls + '">' + pfSigned(diff, 1) + '</td></tr>';
+            }).join('') + '</tbody></table>';
 
-        host.innerHTML = rows.map(function (r) {
-            // Eine Woche ohne jeden Eintrag bekommt keine Marken: Soll 0 und Ist 0
-            // saehen sonst wie „punktgenau erfuellt" aus, obwohl gar nichts da ist.
-            if (r.actual <= 0 && r.expected <= 0) {
-                return '<div class="pf-dumb__row is-void">' +
-                         '<span class="pf-dumb__lbl">' + pfEsc(r.label) + '</span>' +
-                         '<span class="pf-dumb__track"></span>' +
-                         '<span class="pf-dumb__val">—</span>' +
-                       '</div>';
-            }
-            var diff = r.actual - r.expected;
-            var cls = Math.abs(diff) < 0.05 ? '' : (diff > 0 ? 'is-plus' : 'is-minus');
-            var aPct = (r.actual / max) * 100;
-            var ePct = (r.expected / max) * 100;
-            var left = Math.min(aPct, ePct), width = Math.abs(aPct - ePct);
-            var title = r.title + ' · ' + (en ? 'actual ' : 'Ist ') + pfN(r.actual, 1) + ' h · '
-                      + (en ? 'target ' : 'Soll ') + pfN(r.expected, 1) + ' h';
-            return '<div class="pf-dumb__row" title="' + pfEsc(title) + '">' +
-                     '<span class="pf-dumb__lbl">' + pfEsc(r.label) + '</span>' +
-                     '<span class="pf-dumb__track">' +
-                       (width > 0.2 ? '<span class="pf-dumb__span ' + cls + '" style="left:' + left.toFixed(2) + '%;width:' + width.toFixed(2) + '%"></span>' : '') +
-                       '<span class="pf-dumb__tick" style="left:' + ePct.toFixed(2) + '%"></span>' +
-                       '<span class="pf-dumb__dot" style="left:' + aPct.toFixed(2) + '%"></span>' +
-                     '</span>' +
-                     '<span class="pf-dumb__val ' + cls + '">' + pfEsc(pfSigned(diff, 1)) + ' h</span>' +
-                   '</div>';
-        }).join('');
+        // Wenn nur ältere Wochen belegt sind, darf die Vorschau nicht leer wirken.
+        if (rows.length <= 7 || !rows.slice(-7).some(function (r) { return r.actual > 0 || r.expected > 0; })) {
+            return;
+        }
+        var toggle = document.createElement('button');
+        toggle.className = 'pf-more';
+        toggle.type = 'button';
+        function expand(on) {
+            host.classList.toggle('is-compact', !on);
+            host.classList.toggle('is-expanded', on);
+            toggle.setAttribute('aria-expanded', String(on));
+            toggle.textContent = on ? (en ? 'Show less' : 'Weniger anzeigen')
+                : (en ? 'Show all ' + rows.length + (isWeek ? ' weeks' : ' months')
+                      : 'Alle ' + rows.length + (isWeek ? ' Wochen' : ' Monate') + ' anzeigen');
+        }
+        toggle.onclick = function () { expand(host.classList.contains('is-compact')); };
+        expand(expanded);
+        host.appendChild(toggle);
     }
 
 
@@ -568,10 +596,11 @@
         var subEl = document.getElementById('pfRhythmSub');
         if (subEl) {
             subEl.textContent = en
-                ? 'Average hours worked per weekday and clock hour. Darker means denser.'
-                : 'Ø geleistete Zeit je Wochentag und Uhrzeit. Je dichter, desto dunkler die Fläche.';
+                ? 'Average time worked by weekday and hour'
+                : 'Ø Arbeitszeit nach Wochentag und Uhrzeit';
         }
 
+        host.onkeydown = null;
         if (!rh.hasData) {
             host.innerHTML = '<p class="pf-empty">' + (en
                 ? 'This grid needs entries with a start and end time. Days logged as a plain hour count carry no clock times.'
@@ -581,10 +610,10 @@
 
         var loc = typeof mwlLocale === 'function' ? mwlLocale() : 'de-DE';
         var cols = rh.to - rh.from + 1;
-        var html = '<div class="pf-rhythm__grid" style="grid-template-columns:auto repeat(' + cols + ',minmax(16px,1fr))">';
+        var html = '<div class="pf-rhythm__grid" style="grid-template-columns:auto repeat(' + cols + ',minmax(10px,1fr))">';
         html += '<span class="pf-rhythm__corner"></span>';
         for (var h = rh.from; h <= rh.to; h++) {
-            var show = cols <= 10 || (h % 2 === 0);
+            var show = cols <= 10 || h % (cols > 16 ? 3 : 2) === 0;
             html += '<span class="pf-rhythm__hour">' + (show ? h : '') + '</span>';
         }
 
@@ -596,8 +625,8 @@
                 if (v <= 0.001) { html += '<span class="pf-rhythm__cell"></span>'; continue; }
                 var a = 0.14 + (v / rh.max) * 0.86;
                 var t = d.toLocaleDateString(loc, { weekday: 'long' }) + ' ' + hh + ':00 — Ø ' + pfN(v, 2) + ' h';
-                html += '<span class="pf-rhythm__cell" data-v="1" title="' + pfEsc(t) + '" ' +
-                        'style="background:rgba(var(--primary-rgb),' + a.toFixed(3) + ')"></span>';
+                html += '<button type="button" class="pf-rhythm__cell" tabindex="-1" data-v="1" aria-label="' + pfEsc(t) + '" ' +
+                        'style="background:rgba(var(--primary-rgb),' + a.toFixed(3) + ')"></button>';
             }
         });
         html += '</div>';
@@ -607,11 +636,49 @@
             var name = pd.toLocaleDateString(loc, { weekday: 'long' });
             html += '<p class="pf-rhythm__peak">' +
                     (typeof mwlIcon === 'function' ? mwlIcon('flame', 16) : '') +
-                    '<span>' + (en ? 'Densest slot: ' : 'Dichteste Stunde: ') +
+                    '<span>' + (en ? 'Busiest hour: ' : 'Am meisten gearbeitet: ') +
                     '<b>' + pfEsc(name) + ', ' + rh.peak.hour + ':00</b> ' +
                     (en ? 'with Ø ' : 'mit Ø ') + pfEsc(pfN(rh.peak.value, 2)) + ' h.</span></p>';
         }
         host.innerHTML = html;
+        var cells = Array.from(host.querySelectorAll('button'));
+        var peak = host.querySelector('.pf-rhythm__peak');
+        if (!cells.length || !peak) return;
+        var initial = peak.innerHTML;
+        var selected;
+        cells[0].tabIndex = 0;
+        function select(cell) {
+            if (selected) selected.classList.remove('is-selected');
+            cells[0].tabIndex = -1;
+            if (selected) selected.tabIndex = -1;
+            selected = cell;
+            cell.tabIndex = 0;
+            cell.classList.add('is-selected');
+            peak.textContent = cell.getAttribute('aria-label');
+        }
+        host.onkeydown = function (ev) {
+            var index = cells.indexOf(ev.target);
+            if (index < 0) return;
+            var step = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -1, ArrowDown: 1 }[ev.key];
+            if (!step) return;
+            ev.preventDefault();
+            var next = cells[index + step];
+            if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+                var column = ev.target.offsetLeft;
+                while (next && next.offsetLeft !== column) {
+                    index += step;
+                    next = cells[index + step];
+                }
+            }
+            if (next) next.focus();
+        };
+        cells.forEach(function (cell) {
+            cell.onfocus = cell.onclick = function () { select(cell); };
+            cell.onblur = function () {
+                cell.classList.remove('is-selected');
+                peak.innerHTML = initial;
+            };
+        });
     }
 
 
@@ -625,29 +692,17 @@
         var rows = p.projects.distribution || [];
         var total = p.projects.totalWorkHours || 0;
 
-        if (subEl) {
-            subEl.textContent = total > 0
-                ? (en ? pfN(total, 1) + ' h across ' + rows.length + ' projects, largest first.'
-                      : pfN(total, 1) + ' h auf ' + rows.length + ' Projekte, größtes zuerst.')
-                : (en ? 'Assign a project when logging a day to see the split.'
-                      : 'Trage beim Erfassen ein Projekt ein, dann steht hier die Aufteilung.');
-        }
-        if (!rows.length || total <= 0) {
-            host.innerHTML = '<p class="pf-empty">' + (en
-                ? 'No project assigned on any work entry in this period.'
-                : 'In diesem Zeitraum trägt kein Arbeitseintrag ein Projekt.') + '</p>';
-            return;
-        }
-
-        var max = rows[0].hours || 1;
+        host.closest('section').hidden = !rows.length || total <= 0;
+        if (!rows.length || total <= 0) { host.replaceChildren(); return; }
+        subEl.textContent = pfN(total, 1) + (en ? ' h across all projects' : ' h insgesamt');
         host.innerHTML = rows.map(function (r) {
             var pct = (r.hours / total) * 100;
             return '<div class="pf-rank__row">' +
                      '<div class="pf-rank__head">' +
-                       '<span class="pf-rank__name">' + pfEsc(r.name) + '</span>' +
+                       '<span class="pf-rank__name">' + pfEsc(r.name === 'Unbekannt' ? (en ? 'Unassigned' : 'Ohne Projekt') : r.name) + '</span>' +
                        '<span class="pf-rank__val"><em>' + pfEsc(pfN(r.hours, 1)) + ' h</em> · ' + Math.round(pct) + '%</span>' +
                      '</div>' +
-                     '<div class="pf-rank__track"><div class="pf-rank__fill" style="width:' + ((r.hours / max) * 100).toFixed(2) + '%"></div></div>' +
+                     '<div class="pf-rank__track"><div class="pf-rank__fill" style="width:' + pct.toFixed(2) + '%"></div></div>' +
                    '</div>';
         }).join('');
     }
@@ -660,8 +715,8 @@
         var subEl = document.getElementById('pfLawSub');
         if (subEl) {
             subEl.textContent = en
-                ? law.days + ' work days in this period were checked against three limits.'
-                : law.days + ' Arbeitstage in diesem Zeitraum wurden gegen drei Grenzwerte geprüft.';
+                ? law.days + (law.days === 1 ? ' workday checked' : ' workdays checked')
+                : law.days + (law.days === 1 ? ' Arbeitstag geprüft' : ' Arbeitstage geprüft');
         }
         if (!law.days) {
             host.innerHTML = '<p class="pf-empty">' + (en
@@ -736,19 +791,9 @@
         var host = document.getElementById('moodOverview');
         if (!host) return;
         var subEl = document.getElementById('pfMoodSub');
-        if (subEl) {
-            subEl.textContent = mood.total
-                ? (en ? mood.total + ' entries carry a mood — beside each one, the hours those days actually took.'
-                      : mood.total + ' Einträge tragen eine Stimmung — daneben steht, wie lang diese Tage wirklich waren.')
-                : (en ? 'Pick a mood when saving an entry to build this up.'
-                      : 'Wähle beim Speichern eines Eintrags eine Stimmung, dann entsteht hier ein Bild.');
-        }
-        if (!mood.rows.length) {
-            host.innerHTML = '<p class="pf-empty">' + (en
-                ? 'No mood recorded in this period yet.'
-                : 'In diesem Zeitraum ist noch keine Stimmung erfasst.') + '</p>';
-            return;
-        }
+        host.closest('section').hidden = !mood.rows.length;
+        if (!mood.rows.length) { host.replaceChildren(); return; }
+        subEl.textContent = en ? 'Entries and average hours per entry' : 'Einträge und Ø Stunden pro Eintrag';
 
         var max = mood.rows[0].count || 1;
         host.innerHTML = mood.rows.map(function (r) {
@@ -760,10 +805,10 @@
                      '</span>' +
                      '<div class="pf-mood__bar">' +
                        '<div class="pf-mood__name"><span>' + pfEsc(label) + '</span>' +
-                         '<span class="pf-mood__count">' + r.count + (en ? (r.count === 1 ? ' day' : ' days') : (r.count === 1 ? ' Tag' : ' Tage')) + '</span></div>' +
+                         '<span class="pf-mood__count">' + r.count + (en ? (r.count === 1 ? ' entry' : ' entries') : (r.count === 1 ? ' Eintrag' : ' Einträge')) + '</span></div>' +
                        '<div class="pf-mood__track"><div class="pf-mood__fill" style="width:' + ((r.count / max) * 100).toFixed(2) + '%"></div></div>' +
                      '</div>' +
-                     '<span class="pf-mood__avg" title="' + pfEsc(en ? 'average hours worked on those days' : 'Ø geleistete Zeit an diesen Tagen') + '">' +
+                     '<span class="pf-mood__avg" title="' + pfEsc(en ? 'average hours per entry' : 'Ø Stunden pro Eintrag') + '">' +
                        pfEsc(pfN(avg, 1)) + ' h</span>' +
                    '</div>';
         }).join('');

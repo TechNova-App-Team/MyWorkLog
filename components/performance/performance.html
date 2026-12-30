@@ -1,11 +1,11 @@
 <div id="view-performance" class="view-section">
-
-            <!-- ═══ Kopf: Befund-Titel + Zeitraum-Wahl ═══ -->
             <header class="pf-head">
-                <div class="pf-head__id">
-                    <p class="pf-eyebrow">Befund</p>
-                    <h2 class="pf-head__title">Dein Arbeitsrhythmus</h2>
-                    <p class="pf-head__sub" id="pfHeadSub">Zeitraum wird geladen.</p>
+                <div>
+                    <h2 class="pf-head__title">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h18M7 14l4-5 4 3 6-8"/></svg>
+                        <span>Bilanz</span>
+                    </h2>
+                    <p class="pf-head__sub" id="pfHeadSub" aria-live="polite"></p>
                 </div>
                 <div class="pf-range" role="group" aria-label="Zeitraum">
                     <button type="button" class="pf-range__btn" data-range="30" onclick="setPerfRange(30)">30 Tage</button>
@@ -14,150 +14,115 @@
                 </div>
             </header>
 
-            <!-- ═══ 1 · Der Befund — Saldo als Band ═══ -->
             <section class="pf-verdict">
                 <div class="pf-verdict__lead">
                     <p class="pf-verdict__kicker">Saldo im Zeitraum</p>
                     <p class="pf-verdict__num" id="pfSaldoNum">&mdash;</p>
-                    <p class="pf-verdict__say" id="pfSaldoSay">Noch keine Einträge in diesem Zeitraum.</p>
-                    <dl class="pf-facts">
-                        <div class="pf-fact">
-                            <dt class="pf-fact__k">Soll erfüllt</dt>
-                            <dd class="pf-fact__v" id="kpiPerformance">&mdash;</dd>
-                        </div>
-                        <div class="pf-fact">
-                            <dt class="pf-fact__k">Ø Arbeitsbeginn</dt>
-                            <dd class="pf-fact__v" id="kpiAvgStartTime">&mdash;</dd>
-                        </div>
-                        <div class="pf-fact">
-                            <dt class="pf-fact__k">Ø Block am Stück</dt>
-                            <dd class="pf-fact__v" id="kpiAvgFocus">&mdash;</dd>
-                        </div>
-                    </dl>
+                    <p class="pf-verdict__say"><strong id="pfTrend"></strong><span id="pfSaldoSay"></span></p>
+                    <button class="pf-entry" type="button" hidden onclick="switchTab('dashboard'); dnOpenEntry()">Zeit erfassen</button>
                 </div>
-
+                <svg class="pf-clock" viewBox="0 0 360 260" aria-hidden="true" fill="none" stroke="currentColor">
+                    <circle cx="180" cy="130" r="127" opacity=".14" stroke-dasharray="2 6"/>
+                    <circle cx="180" cy="130" r="108" opacity=".3"/>
+                    <circle cx="180" cy="130" r="96" opacity=".6" pathLength="60" stroke-dasharray=".12 .88" stroke-width="6"/>
+                    <circle cx="180" cy="130" r="92" pathLength="12" stroke-dasharray=".05 .95" stroke-width="14"/>
+                    <path d="M180 130V45a85 85 0 0 1 74 127.5Z" fill="currentColor" opacity=".1" stroke="none"/>
+                    <path d="M143 94l37 36 61-35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M180 130l-26 72" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="180" cy="130" r="6" fill="currentColor"/>
+                </svg>
                 <figure class="pf-band" id="pfBand">
                     <div class="pf-band__plot" id="pfBandPlot"></div>
+                    <input type="range" class="pf-day" min="0" aria-labelledby="pfBandCaption">
                     <div class="pf-band__cursor" id="pfBandCursor" hidden></div>
                     <div class="pf-band__tip" id="pfBandTip" hidden role="status"></div>
                     <figcaption class="pf-band__cap">
                         <span id="pfBandFrom">&mdash;</span>
-                        <span class="pf-band__cap-mid">Kumulierter Saldo gegen die Nulllinie</span>
+                        <span class="pf-band__cap-mid" id="pfBandCaption">Saldo im Verlauf</span>
                         <span id="pfBandTo">&mdash;</span>
                     </figcaption>
                 </figure>
             </section>
 
-            <!-- ═══ 2 · Soll und Ist je Periode ═══ -->
-            <section class="pf-act">
-                <div class="pf-act__head">
-                    <div class="pf-act__id">
-                        <p class="pf-eyebrow">Bilanz</p>
-                        <h3 class="pf-act__title">Soll und Ist nebeneinander</h3>
-                        <p class="pf-act__sub" id="pfBalanceSub">&mdash;</p>
-                    </div>
-                    <div class="pf-key">
-                        <span class="pf-key__item"><span class="pf-key__tick" aria-hidden="true"></span><span>Soll</span></span>
-                        <span class="pf-key__item"><span class="pf-key__dot" aria-hidden="true"></span><span>Ist</span></span>
-                    </div>
+            <dl class="pf-facts">
+                <div class="pf-fact">
+                    <dt class="pf-fact__k">Ist-Stunden</dt>
+                    <dd class="pf-fact__v" id="pfWorked">&mdash;</dd>
                 </div>
-                <div class="pf-dumb" id="pfBalance"></div>
-            </section>
-
-            <!-- ═══ 3 · Tagesrhythmus ═══ -->
-            <section class="pf-act">
-                <div class="pf-act__head">
-                    <div class="pf-act__id">
-                        <p class="pf-eyebrow">Rhythmus</p>
-                        <h3 class="pf-act__title">Wann du tatsächlich arbeitest</h3>
-                        <p class="pf-act__sub" id="pfRhythmSub">&mdash;</p>
-                    </div>
-                    <div class="pf-scale">
-                        <span class="pf-scale__lbl">wenig</span>
-                        <span class="pf-scale__ramp" aria-hidden="true"></span>
-                        <span class="pf-scale__lbl">viel</span>
-                    </div>
+                <div class="pf-fact">
+                    <dt class="pf-fact__k">Soll-Stunden</dt>
+                    <dd class="pf-fact__v" id="pfExpected">&mdash;</dd>
                 </div>
-                <div class="pf-rhythm" id="pfRhythm"></div>
-            </section>
+                <div class="pf-fact">
+                    <dt class="pf-fact__k">Soll erfüllt</dt>
+                    <dd class="pf-fact__v" id="kpiPerformance">&mdash;</dd>
+                </div>
+                <div class="pf-fact">
+                    <dt class="pf-fact__k">Ø Arbeitsbeginn</dt>
+                    <dd class="pf-fact__v" id="kpiAvgStartTime">&mdash;</dd>
+                </div>
+                <div class="pf-fact">
+                    <dt class="pf-fact__k">Ø Block am Stück</dt>
+                    <dd class="pf-fact__v" id="kpiAvgFocus">&mdash;</dd>
+                </div>
+            </dl>
 
-            <!-- ═══ Statistik pro Job (nur bei 2+ Jobs) ═══ -->
-            <div id="jobStatsContainer" style="display:none;"></div>
-
-            <!-- ═══ 4 · Projekte + Urlaubstempo ═══ -->
             <div class="pf-duo">
                 <section class="pf-act">
                     <div class="pf-act__head">
                         <div class="pf-act__id">
-                            <p class="pf-eyebrow">Aufteilung</p>
-                            <h3 class="pf-act__title">Wohin die Stunden gehen</h3>
-                            <p class="pf-act__sub" id="pfProjectSub">&mdash;</p>
+                            <h3 class="pf-act__title">Soll und Ist</h3>
+                            <p class="pf-act__sub" id="pfBalanceSub"></p>
+                        </div>
+                    </div>
+                    <div class="pf-balance" id="pfBalance"></div>
+                </section>
+                <section class="pf-act">
+                    <div class="pf-act__head">
+                        <div class="pf-act__id">
+                            <h3 class="pf-act__title">Arbeitsrhythmus</h3>
+                            <p class="pf-act__sub" id="pfRhythmSub"></p>
+                        </div>
+                        <div class="pf-scale">
+                            <span>wenig</span>
+                            <span class="pf-scale__ramp" aria-hidden="true"></span>
+                            <span>viel</span>
+                        </div>
+                    </div>
+                    <div class="pf-rhythm" id="pfRhythm"></div>
+                </section>
+            </div>
+            <div id="jobStatsContainer" style="display:none;"></div>
+
+            <div class="pf-duo pf-extra">
+                <section class="pf-act">
+                    <div class="pf-act__head">
+                        <div class="pf-act__id">
+                            <h3 class="pf-act__title">Projekte</h3>
+                            <p class="pf-act__sub" id="pfProjectSub"></p>
                         </div>
                     </div>
                     <div class="pf-rank" id="pfProjects"></div>
                 </section>
-
-                <section class="pf-act" id="vacPacingBlock" style="display:none;">
+                <section class="pf-act">
                     <div class="pf-act__head">
                         <div class="pf-act__id">
-                            <p class="pf-eyebrow">Tempo</p>
-                            <h3 class="pf-act__title">Urlaub gegen das Kalenderjahr</h3>
-                            <p class="pf-act__sub">Beide Balken auf derselben Skala. Wer vorne liegt, gibt das Tempo vor.</p>
-                        </div>
-                        <span class="pf-pill">
-                            <span id="vacPaceDot" class="pf-pill__dot"></span>
-                            <span id="vacPaceLabel" class="pf-pill__lbl">&mdash;</span>
-                        </span>
-                    </div>
-
-                    <div class="pf-rails">
-                        <div class="pf-rail">
-                            <div class="pf-rail__head">
-                                <span class="pf-rail__k">Urlaub verbraucht</span>
-                                <span class="pf-rail__v" id="vacArcPct">0%</span>
-                            </div>
-                            <div class="pf-rail__track">
-                                <div class="pf-rail__fill pf-rail__fill--vac" id="vacArcFill"></div>
-                                <div class="pf-rail__mark" id="vacPaceMark"></div>
-                            </div>
-                            <p class="pf-rail__foot" id="vacArcDetail">&mdash;</p>
-                        </div>
-
-                        <div class="pf-rail">
-                            <div class="pf-rail__head">
-                                <span class="pf-rail__k">Jahr vergangen</span>
-                                <span class="pf-rail__v" id="vacYearArcPct">0%</span>
-                            </div>
-                            <div class="pf-rail__track">
-                                <div class="pf-rail__fill pf-rail__fill--year" id="vacYearArcFill"></div>
-                            </div>
-                            <p class="pf-rail__foot" id="vacYearDetail">&mdash;</p>
+                            <h3 class="pf-act__title">Stimmung</h3>
+                            <p class="pf-act__sub" id="pfMoodSub"></p>
                         </div>
                     </div>
-
-                    <dl class="pf-facts pf-facts--tight">
-                        <div class="pf-fact">
-                            <dt class="pf-fact__k">Noch verfügbar</dt>
-                            <dd class="pf-fact__v" id="vacRemainVal">&mdash;</dd>
-                        </div>
-                        <div class="pf-fact">
-                            <dt class="pf-fact__k">Prognose 31.12.</dt>
-                            <dd class="pf-fact__v" id="vacPacePrognoseYear">&mdash;</dd>
-                        </div>
-                    </dl>
-
-                    <p id="vacCarriedOverHint" class="pf-note" style="display:none;">
-                        <span class="pf-note__k">Enthält Übertrag aus dem Vorjahr:</span>
-                        <span id="vacCarriedOverVal">0</span>
-                    </p>
+                    <div class="pf-mood" id="moodOverview"></div>
                 </section>
             </div>
 
-            <!-- ═══ 5 · Arbeitszeitgesetz ═══ -->
+            <section class="pf-days">
+                <h3 class="pf-act__title">Tage nach Eintragsart</h3>
+                <dl id="pfDayCounts"></dl>
+            </section>
+
             <section class="pf-act">
                 <div class="pf-act__head">
                     <div class="pf-act__id">
-                        <p class="pf-eyebrow">Prüfung</p>
                         <h3 class="pf-act__title">Arbeitszeitgesetz</h3>
                         <p class="pf-act__sub" id="pfLawSub">&mdash;</p>
                     </div>
@@ -167,17 +132,5 @@
                     <span class="pf-note__k">Grundlage:</span>
                     <span>Geprüft wird gegen das Arbeitszeitgesetz (§ 3 Höchstarbeitszeit, § 4 Ruhepausen, § 5 Ruhezeit). Für Auszubildende unter 18 Jahren gilt stattdessen das Jugendarbeitsschutzgesetz mit strengeren Grenzen. Die Prüfung ersetzt keine Rechtsberatung.</span>
                 </p>
-            </section>
-
-            <!-- ═══ 6 · Stimmung ═══ -->
-            <section class="pf-act">
-                <div class="pf-act__head">
-                    <div class="pf-act__id">
-                        <p class="pf-eyebrow">Stimmung</p>
-                        <h3 class="pf-act__title">Wie sich die Tage angefühlt haben</h3>
-                        <p class="pf-act__sub" id="pfMoodSub">&mdash;</p>
-                    </div>
-                </div>
-                <div id="moodOverview" class="pf-mood"></div>
             </section>
         </div>

@@ -79,13 +79,13 @@
                   ['#dnCalDay', 'Details zum Tag', 'Day details']] },
 
         { icon: 'gauge', tab: 'performance', target: ['.pf-range', '.pf-verdict'], optional: true,
-          de: ['Bilanz: das Ergebnis', 'Was in einem Zeitraum herauskam — Saldo, Soll und Ist. Den Zeitraum wählst du oben rechts.'],
-          en: ['Summary: the result', 'What a period added up to — balance, target and actual hours. Pick the period at the top right.'],
+          de: ['Deine Bilanz', 'Wähle oben den Zeitraum für deinen Saldo. Auf der Kurve kannst du den Stand für jeden Tag ablesen.'],
+          en: ['Your summary', 'Choose a period at the top. Select a day on the chart to see your balance on that date.'],
           marks: [['.pf-range', 'Zeitraum wählen', 'Choose period']] },
 
         { icon: 'clock', tab: 'performance', target: ['.pf-act:has(#pfBalance)', '.pf-act:has(#pfRhythm)'], optional: true,
-          de: ['Bilanz: dein Rhythmus', 'Darunter Soll und Ist nebeneinander und wann du tatsächlich arbeitest. Weiter unten folgen Urlaub und die Prüfung nach Arbeitszeitgesetz.'],
-          en: ['Summary: your rhythm', 'Below: target and actual side by side, and when you actually work. Further down come vacation and the Working Hours Act check.'],
+          de: ['Dein Arbeitsrhythmus', 'Vergleiche Soll und Ist pro Woche oder Monat. Tippe im Raster auf eine Stunde, um die durchschnittliche Arbeitszeit zu sehen.'],
+          en: ['Your work patterns', 'Compare target and actual hours by week or month. Tap an hour in the grid to see the average time worked.'],
           marks: [['#pfBalance', 'Soll und Ist', 'Target vs. actual'],
                   ['#pfRhythm', 'Wann du arbeitest', 'When you work']] },
 
@@ -541,9 +541,4 @@
             launchTourConfetti();
             if (typeof showCustomMessage === 'function') showCustomMessage(_tourT('Tour abgeschlossen', 'Tour complete'), _tourT('Viel Erfolg mit deinem ersten Eintrag!', 'Good luck with your first entry!'), 'success');
         }
-    }
-
-    function closeQuickHelp() {
-        const modal = document.getElementById('quickHelpModal');
-        if (modal) modal.classList.remove('active');
     }

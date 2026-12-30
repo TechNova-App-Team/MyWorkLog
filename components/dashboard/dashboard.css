@@ -825,15 +825,13 @@
         .timer-box {
             position: relative;
             display: grid;
-            /* Punkt · Beschriftung · Uhr · Verlaufsband · Knoepfe
-               (der Hilfe-Knopf steht absolut und zaehlt nicht mit) */
             grid-template-columns: auto auto auto 1fr auto;
             align-items: center;
             gap: 0.875rem;
             background: var(--bg-inset);
             border: 1px solid var(--border-default);
             border-radius: 12px;
-            padding: 0.75rem 2.25rem 0.75rem 1rem;
+            padding: 0.75rem 1rem;
             /* Der Abstand kommt aus dem `gap` von .entry-form. Ein eigenes
                margin oben drauf ergab 2,2 rem Luft zwischen Uhr und Formular
                und liess die Leiste wie ein fremdes Element wirken. */
@@ -949,12 +947,6 @@
         .timer-btn--pause svg { color: #f59e0b; }
         .timer-btn--stop  svg { color: var(--role-neg); }
 
-        .timer-box__help {
-            position: absolute;
-            top: 0.5rem;
-            right: 0.5rem;
-        }
-
         @media (max-width: 860px) {
             .timer-box {
                 grid-template-columns: auto 1fr auto;
@@ -965,7 +957,6 @@
             .timer-log-bar     { grid-column: 1 / -1; }
             .btn-icon-row      { grid-column: 1 / -1; justify-self: stretch; }
             .timer-btn         { flex: 1; justify-content: center; }
-            .timer-box__help   { display: none; }
         }
 
         /* ═══════════════════════════════════════════════════════════════

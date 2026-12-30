@@ -1115,35 +1115,6 @@
             color: #fff;
         }
 
-        /* Dezenter Hilfe-Trigger (Ghost) — wird bei Hover zum Akzent */
-        .help-slim {
-            width: 22px;
-            height: 22px;
-            padding: 0;
-            border-radius: 50%;
-            background: transparent;
-            color: var(--text-muted);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.72rem;
-            font-weight: 600;
-            line-height: 1;
-            border: 1px solid rgba(255,255,255,0.14);
-            cursor: pointer;
-            transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-        }
-        .help-slim:hover {
-            color: var(--primary);
-            background: rgba(var(--primary-rgb),0.1);
-            border-color: rgba(var(--primary-rgb),0.5);
-        }
-        .help-slim:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb),0.3);
-        }
-        [data-theme="light"] .help-slim { border-color: rgba(0,0,0,0.15); }
-
         /* --- LISTS ---
            `.entry-row` gehoert jetzt vollstaendig history.css. Die Karten-Fassung,
            die frueher hier stand, hat der neuen Zeile zwei Werte untergeschoben,

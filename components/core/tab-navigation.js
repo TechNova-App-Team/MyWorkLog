@@ -20,7 +20,7 @@
     const VIEW_SCRIPTS = (function () {
         const ym = ['/components/yearview/yearview.js?v=cee3ddc0e8', '/components/monthcompare/monthcompare.js?v=1f9b06cea5'];
         return {
-            'performance':   ['/components/performance/performance.js?v=a652713e91'],
+            'performance':   ['/components/performance/performance.js?v=5c65529184'],
             'yearview':      ym,
             'monthcompare':  ym,
             'urlaubsplaner': ['/components/urlaubsplaner/urlaubsplaner.js?v=ae79efc83b'],
