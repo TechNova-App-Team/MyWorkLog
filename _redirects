@@ -215,3 +215,7 @@
 /klasse/*      /      301
 /en/klasse     /en/   301
 /en/klasse/*   /en/   301
+# Die Dashboard-Regel schreibt /klasse/ auf /pages/klasse/ um, bevor diese Datei gelesen wird
+# (notes/routing-deploy.md). Ohne diese zwei Zeilen endet der alte Link in einer 404.
+/pages/klasse/*      /      301
+/pages/en/klasse/*   /en/   301
