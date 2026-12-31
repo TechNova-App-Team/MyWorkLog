@@ -101,7 +101,7 @@ function renderDailyFields() {
                         <div class="daily-day-header">
                             <span class="day-name">${day.name}</span>
                             <span class="day-date">${dateStr}</span>
-                            ${feiertag ? `<button type="button" class="tag-feiertag" id="daily_feiertag_${i}" aria-pressed="false" data-datum="${feiertag.datum}" data-text="${escapeHtml(bhFeiertagText(feiertag.name))}"
+                            ${feiertag ? `<button type="button" class="tag-feiertag" id="daily_feiertag_${i}" aria-pressed="false" data-datum="${feiertag.datum}" data-sicher="${feiertag.sicher ? 1 : ''}" data-text="${escapeHtml(bhFeiertagText(feiertag.name))}"
                                 title="${escapeHtml(feiertag.sicher ? L('Als Feiertag eintragen oder wieder herausnehmen', 'Enter as public holiday or remove it again') : L('Gilt nicht überall. Antippen, wenn du frei hattest', 'Not a holiday everywhere. Tap if you had the day off'))}"
                                 onclick="bhFeiertagUmschalten(${i})"><span>${escapeHtml(feiertag.name)}</span></button>` : ''}
                             <label class="daily-school-toggle">

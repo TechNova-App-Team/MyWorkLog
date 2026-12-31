@@ -211,6 +211,47 @@
     color: var(--bb-text);
 }
 
+/* Berichtsheft: je Tag eine Gruppe, jedes Wort springt an seine Stelle */
+.bbig-stelle { display: inline-block; margin: 0 10px 2px 0; }
+.bbig-stelle b { font-weight: 600; color: var(--bb-text); }
+.bbig-stelle__wort {
+    padding: 3px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.bbig-stelle__wort:hover mark { background: color-mix(in srgb, var(--bb-sev) 32%, transparent); }
+.bbig-stelle__wort:focus-visible { outline: 2px solid rgba(var(--primary-rgb, 85, 120, 168), 0.5); outline-offset: 1px; border-radius: 4px; }
+@media (pointer: coarse) { .bbig-stelle__wort { padding: 9px 0; } }
+
+/* ── Im Text und am Tag ── */
+/* Gleiche Farbe wie der Streifen am Hinweis, damit beides zusammengehört. */
+::highlight(bbig-danger)  { background-color: rgba(239, 68, 68, 0.26); text-decoration: underline 2px #ef4444; }
+::highlight(bbig-warning) { background-color: rgba(245, 158, 11, 0.26); text-decoration: underline 2px #f59e0b; }
+::highlight(bbig-info)    { background-color: rgba(85, 120, 168, 0.26); text-decoration: underline 2px #5578a8; }
+
+.daily-day-block[data-bbig] { --bb-tag: var(--primary, #5578a8); position: relative; }
+.daily-day-block[data-bbig="danger"]  { --bb-tag: #ef4444; }
+.daily-day-block[data-bbig="warning"] { --bb-tag: #f59e0b; }
+.daily-day-block[data-bbig]::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 14px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--bb-tag);
+}
+.daily-day-block[data-bbig] .day-name {
+    padding: 1px 6px;
+    margin-left: -2px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--bb-tag) 24%, transparent);
+}
+
 /* ── Fuß ── */
 .bbig-scanner__footer {
     padding: 8px 14px 10px;

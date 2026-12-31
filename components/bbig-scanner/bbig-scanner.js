@@ -14,26 +14,20 @@ function bbigEsc(s) {
 }
 
 // ─── Text-Normalisierung ───
-// Bringt User-Input in matchbare Form: NBSP→Space, Quotes glätten,
-// Whitespace kollabieren, lowercase. Umlaut-Varianten (ae/oe/ue) werden
-// in den Patterns direkt mit-ge-or-t — kein Text-Rewriting, das verbiegt Indizes.
-function normalizeText(s) {
-    return String(s || '')
-        .replace(/ /g, ' ')
-        .replace(/[‘’ʼ`´]/g, "'")
-        .replace(/[“”„]/g, '"')
-        .replace(/–|—/g, '-')
-        .replace(/\s+/g, ' ')
-        .toLowerCase()
-        // Umlaut -> ASCII. JS-`\b` greift ohne /u-Flag nicht zwischen Space
-        // und Umlaut-Buchstabe — `\b(ü|ue)berfordert` würde sonst auf
-        // "überfordert" leerlaufen. Patterns nutzen weiter (ü|ue) / (ä|ae)
-        // Alternativen, damit beide Schreibweisen im Quelltext lesbar bleiben.
-        .replace(/ü/g, 'ue')
-        .replace(/ö/g, 'oe')
-        .replace(/ä/g, 'ae')
-        .replace(/ß/g, 'ss')
-        .trim();
+// Klein, Leerraum zusammengefasst, ü→ue, ß→ss: `\b` greift ohne /u-Flag nicht zwischen Leerzeichen
+// und Umlaut, `\b(ü|ue)berfordert` liefe auf „überfordert" sonst leer. `ort` merkt sich zu jedem
+// Zeichen die Stelle im Original: nur so laesst sich genau das getippte Wort im Feld markieren.
+var ERSATZ = { 'ü': 'ue', 'ö': 'oe', 'ä': 'ae', 'ß': 'ss', '–': '-', '—': '-', '‘': "'", '’': "'", 'ʼ': "'", '`': "'", '´': "'", '“': '"', '”': '"', '„': '"' };
+function normalisieren(roh) {
+    var aus = '', ort = [];
+    for (var i = 0; i < roh.length; i++) {
+        var c = roh.charAt(i);
+        if (/\s/.test(c)) { if (!aus || aus.charAt(aus.length - 1) === ' ') continue; c = ' '; }
+        c = c.toLowerCase();
+        c = ERSATZ[c] || c;
+        for (var k = 0; k < c.length; k++) { aus += c.charAt(k); ort.push(i); }
+    }
+    return { text: aus, ort: ort };
 }
 
 // ─── Negations-Detection ───
@@ -64,6 +58,24 @@ function isNegated(text, matchIndex) {
     var words = afterNeg.match(/\b\w+\b/g) || [];
     return words.length <= 1;
 }
+
+// ─── Frei oder gearbeitet? ───
+// „Feiertag (Neujahr): keine Tätigkeiten" traegt das Berichtsheft seit v10.8.0 selbst ein, „Samstag frei"
+// schreibt der Nutzer. Beides ist das Gegenteil eines Verstosses.
+var FREI_RE = /\b(frei|geschlossen|urlaub|krank|nichts|keine\s+(taetigkeiten|arbeit)|day\s+off|closed|no\s+activities)\b/;
+function istFrei(text) { return FREI_RE.test(text.replace(/\bnicht\s+frei\b/g, ' ')); }
+
+// Nur gesetzliche Feiertage. Gruendonnerstag, Heiligabend und Silvester sind keine.
+var FEIERTAG = '(?:feiertag(?:s|en|e)?|public\\s+holiday|neujahr(?:stag)?|new\\s+year\'?s\\s+day|heilige\\s+drei\\s+koenige|karfreitag|oster(?:n|sonntag|montag)|' +
+    'maifeiertag|tag\\s+der\\s+(?:arbeit|deutschen\\s+einheit)|christi\\s+himmelfahrt|himmelfahrt|pfingst(?:en|sonntag|montag)|fronleichnam|' +
+    'reformationstag|allerheiligen|buss-?\\s+und\\s+bettag|weihnachten|(?:(?:ersten?|zweiten?|1\\.|2\\.)\\s+)?weihnachts(?:feier)?tag)';
+var ARBEIT = '(?:gearbeitet|arbeite(?:n|te)?|(?:not|bereitschafts|wochenend)?dienst|bereitschaft|(?:frueh|spaet|nacht)?schicht|eingesprungen|im\\s+(?:betrieb|dienst|einsatz))';
+// „vor Weihnachten", „nach Neujahr": da geht es nicht um den Feiertag selbst.
+var DRUMHERUM = /\b(vor|nach|bis|fuer|zu|zum|zur|ab|seit|zwischen|von|vom)(\s+(dem|den|der))?\s+$/;
+var FEIERTAG_G = new RegExp('\\b' + FEIERTAG + '\\b', 'g');
+
+// An einem Feiertag laut Kalender: steht da mehr als der Feiertag selbst?
+function istArbeit(text) { return !istFrei(text) && /[a-z]{3}/.test(text.replace(FEIERTAG_G, ' ').replace(/\b(war|ist|wegen|gesetzlicher?|heute)\b/g, ' ')); }
 
 // Severity-Reihenfolge: danger zuerst, dann warning, dann info
 var SEVERITY_RANK = { danger: 0, warning: 1, info: 2 };
@@ -131,6 +143,7 @@ var BBIG_RULES = [
             /\bam\s+sonntag\b/,
             /\bsonntagsarbeit\b/
         ],
+        nurGearbeitet: true,
         severity: 'danger',
         law: '§ 17 JArbSchG',
         title: 'Sonntagsarbeit',
@@ -143,6 +156,7 @@ var BBIG_RULES = [
             /\bam\s+samstag\b/,
             /\bsamstagsarbeit\b/
         ],
+        nurGearbeitet: true,
         severity: 'warning',
         law: '§ 16 JArbSchG',
         title: 'Samstagsarbeit',
@@ -151,10 +165,13 @@ var BBIG_RULES = [
     {
         id: 'feiertag',
         patterns: [
-            /\bfeiertag(s|en)?\b/,
-            /\b(gr(ü|ue)ndonnerstag|karfreitag|ostermontag|pfingstmontag|fronleichnam|allerheiligen)\b/,
-            /\b(weihnachten|heiligabend|silvester|neujahr)\b/
+            /\bfeiertags?(arbeit|dienst|schicht|bereitschaft)\b/,
+            new RegExp('\\b(?:am|an|trotz)\\s+(?:(?:einem|dem|den|gesetzlichen)\\s+)*' + FEIERTAG + '\\b'),
+            new RegExp('\\b' + FEIERTAG + '\\b.{0,40}?\\b' + ARBEIT + '\\b'),
+            new RegExp('\\b' + ARBEIT + '\\b.{0,40}?\\b' + FEIERTAG + '\\b')
         ],
+        nurGearbeitet: true,
+        ausser: function(vor, wort) { return DRUMHERUM.test(vor) || new RegExp(DRUMHERUM.source.replace('$', FEIERTAG)).test(wort); },
         severity: 'danger',
         law: '§ 9 ArbZG',
         title: 'Feiertagsarbeit',
@@ -607,6 +624,10 @@ var BBIG_RULES = [
     }
 ];
 
+BBIG_RULES.forEach(function(rule) {
+    rule.alle = rule.patterns.map(function(p) { return new RegExp(p.source, 'g'); });
+});
+
 var DISMISSED_ALERTS = new Set();
 
 function bbigIsEN() { return document.documentElement.lang === 'en'; }
@@ -662,61 +683,145 @@ function rank(sev) {
     return Object.prototype.hasOwnProperty.call(SEVERITY_RANK, sev) ? SEVERITY_RANK[sev] : 9;
 }
 
-// Der Treffer entsteht im normalisierten Text (klein, ü→ue, ß→ss, Leerraum
-// zusammengefasst). Angezeigt wird die Stelle so, wie der Nutzer sie getippt
-// hat: aus dem Treffer ein tolerantes Muster bauen und im Originaltext suchen.
-function originalSpelling(rawText, matched) {
-    var src = matched.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-        .replace(/ue/g, '(?:ü|ue)').replace(/oe/g, '(?:ö|oe)')
-        .replace(/ae/g, '(?:ä|ae)').replace(/ss/g, '(?:ß|ss)')
-        .replace(/ /g, '\\s+');
-    try {
-        var m = String(rawText).match(new RegExp(src, 'i'));
-        return m ? m[0] : matched;
-    } catch (e) { return matched; }
+// ─── Suche ───
+// Ein Teil ist ein Tag (oder der ganze Text): { zeilen: [{ roh, el, tag }], tag, block, feiertag }.
+// Zeile fuer Zeile, damit „frei" am Montag nicht den Dienstag entschuldigt.
+function stellenInZeile(zeile) {
+    var n = normalisieren(zeile.roh), treffer = [];
+    BBIG_RULES.forEach(function(rule) {
+        if (rule.nurGearbeitet && istFrei(n.text)) return;
+        var bereiche = [];
+        rule.alle.forEach(function(re) {
+            re.lastIndex = 0;
+            for (var m = re.exec(n.text); m; m = re.exec(n.text)) {
+                if (!m[0]) { re.lastIndex++; continue; }
+                if (!rule.containsNegation && isNegated(n.text, m.index)) continue;
+                if (rule.ausser && rule.ausser(n.text.slice(0, m.index), m[0])) continue;
+                bereiche.push([m.index, m.index + m[0].length]);
+            }
+        });
+        // „total überfordert" und „überfordert" sind eine Stelle, nicht zwei
+        bereiche.sort(function(a, b) { return a[0] - b[0] || b[1] - a[1]; });
+        var letzter = null;
+        bereiche.forEach(function(b) {
+            if (letzter && b[0] < letzter[1]) { letzter[1] = Math.max(letzter[1], b[1]); return; }
+            letzter = b;
+            treffer.push({ regel: rule, b: b });
+        });
+    });
+    return treffer.map(function(t) {
+        var von = n.ort[t.b[0]], bis = n.ort[t.b[1] - 1] + 1;
+        return { regel: t.regel, wort: zeile.roh.slice(von, bis), von: von, bis: bis, el: zeile.el, tag: zeile.tag };
+    });
 }
 
-function scanText(rawText, scannerId) {
+function stellenFinden(teile) {
+    var alle = [];
+    teile.forEach(function(teil) {
+        var hier = [];
+        teil.zeilen.forEach(function(z) { hier = hier.concat(stellenInZeile(z)); });
+        // Der Tag IST ein Feiertag und es steht Arbeit drin: das zaehlt auch ohne das Wort „Feiertag".
+        if (teil.feiertag && !hier.some(function(s) { return s.regel.id === 'feiertag'; })
+            && teil.zeilen.some(function(z) { return istArbeit(normalisieren(z.roh).text); })) {
+            hier.push({ regel: BBIG_RULES.find(function(x) { return x.id === 'feiertag'; }), wort: teil.feiertag });
+        }
+        hier.forEach(function(s) { s.tag = s.tag || teil.tag || ''; s.block = teil.block || null; });
+        alle = alle.concat(hier);
+    });
+    return alle;
+}
+
+// ─── Markieren ───
+// Die CSS Custom Highlight API faerbt Text, ohne das Markup anzufassen: Schreibmarke, Rueckgaengig und
+// der gespeicherte Text bleiben, wie sie sind. Ein <mark> im Editor laege nach dem Speichern im Bericht.
+var STELLEN = {};
+function bereichVon(s) {
+    if (!s.el || !s.el.isConnected) return null;
+    var lauf = document.createTreeWalker(s.el, 4), ab = 0, r = document.createRange(), offen = true;
+    for (var k = lauf.nextNode(); k; k = lauf.nextNode()) {
+        var ende = ab + k.nodeValue.length;
+        if (offen && s.von < ende) { r.setStart(k, s.von - ab); offen = false; }
+        if (!offen && s.bis <= ende) { r.setEnd(k, s.bis - ab); return r; }
+        ab = ende;
+    }
+    return null;
+}
+function markieren(scannerId) {
+    var offen = (STELLEN[scannerId] || []).filter(function(s) { return !DISMISSED_ALERTS.has(scannerId + ':' + s.regel.id); });
+    if (scannerId === 'bbigScannerBericht') {
+        document.querySelectorAll('.daily-day-block').forEach(function(b) {
+            var stufen = offen.filter(function(s) { return s.block === b; }).map(function(s) { return s.regel.severity; })
+                .sort(function(x, y) { return rank(x) - rank(y); });
+            if (stufen.length) b.dataset.bbig = stufen[0]; else delete b.dataset.bbig;
+        });
+    }
+    if (typeof Highlight !== 'function' || !window.CSS || !CSS.highlights) return;
+    Object.keys(SEVERITY_RANK).forEach(function(stufe) {
+        var h = new Highlight();
+        offen.forEach(function(s) { var b = s.regel.severity === stufe && bereichVon(s); if (b) h.add(b); });
+        h.priority = 3 - SEVERITY_RANK[stufe];
+        CSS.highlights.set('bbig-' + stufe, h);
+    });
+}
+
+// Klick auf ein gefundenes Wort: hin und auswaehlen. Am Handy nur hin, sonst springt die Tastatur auf.
+function springen(s) {
+    var ziel = s.el || s.block;
+    if (!ziel || !ziel.isConnected) return;
+    var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ziel.scrollIntoView({ block: 'center', behavior: ruhig ? 'auto' : 'smooth' });
+    var b = bereichVon(s), feld = s.el && s.el.closest('[contenteditable]');
+    if (!b || !feld || (window.matchMedia && matchMedia('(pointer: coarse)').matches)) return;
+    feld.focus({ preventScroll: true });
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(b);
+}
+
+// „Gefunden": je Tag eine Gruppe mit den Woertern
+function stellenZeigen(el, stellen) {
+    var key = stellen.map(function(s) { return s.tag + '|' + s.wort; }).join('\n');
+    el._stellen = stellen;
+    if (el.dataset.key === key) return;
+    el.dataset.key = key;
+    el.replaceChildren((bbigIsEN() ? 'Found: ' : 'Gefunden: '));
+    var tag = null, gruppe = null;
+    stellen.forEach(function(s, i) {
+        if (!gruppe || s.tag !== tag) {
+            tag = s.tag;
+            gruppe = document.createElement('span');
+            gruppe.className = 'bbig-stelle';
+            if (tag) gruppe.append(Object.assign(document.createElement('b'), { textContent: tag }), ' ');
+            el.append(gruppe, ' ');
+        }
+        var mark = Object.assign(document.createElement('mark'), { textContent: s.wort });
+        mark.setAttribute('translate', 'no');   // Nutzertext: auf /en/ stand sonst „Overtime“ im Kasten und „Überstunden“ im Feld
+        if (!s.el && !s.block) { gruppe.append(mark, ' '); return; }
+        var k = document.createElement('button');
+        k.type = 'button';
+        k.className = 'bbig-stelle__wort';
+        k.title = bbigIsEN() ? 'Go to this spot' : 'Zur Stelle springen';
+        k.append(mark);
+        k.addEventListener('click', function() { springen(el._stellen[i]); });
+        gruppe.append(k, ' ');
+    });
+}
+
+function scanTeile(teile, scannerId) {
     var container = document.getElementById(scannerId);
     if (!container) return;
 
     var alertsEl = container.querySelector('.bbig-scanner__alerts');
     if (!alertsEl) return;
 
-    var text = normalizeText(rawText);
-    var matches = [];
-
-    for (var i = 0; i < BBIG_RULES.length; i++) {
-        var rule = BBIG_RULES[i];
-        if (DISMISSED_ALERTS.has(scannerId + ':' + rule.id)) continue;
-
-        var matchedWord = null;
-        for (var j = 0; j < rule.patterns.length; j++) {
-            var pattern = rule.patterns[j];
-            var m = text.match(pattern);
-            if (!m) continue;
-            if (!rule.containsNegation && isNegated(text, m.index)) continue;
-            matchedWord = m[0];
-            break;
-        }
-
-        if (matchedWord) {
-            matches.push({
-                id: rule.id,
-                severity: rule.severity,
-                law: rule.law,
-                title: rule.title,
-                text: rule.text,
-                matchedWord: originalSpelling(rawText, matchedWord)
-            });
-        }
-    }
-
-    matches.sort(function(a, b) {
+    var stellen = STELLEN[scannerId] = stellenFinden(teile);
+    var matches = BBIG_RULES.filter(function(rule) {
+        return !DISMISSED_ALERTS.has(scannerId + ':' + rule.id) && stellen.some(function(s) { return s.regel === rule; });
+    }).sort(function(a, b) {
         return rank(a.severity) - rank(b.severity);
     });
 
-    var existing = alertsEl.querySelectorAll('.bbig-alert');
+    var existing = alertsEl.querySelectorAll('.bbig-alert:not(.is-leaving)');
     existing.forEach(function(el) {
         var ruleId = el.dataset.ruleId;
         var stillMatching = matches.some(function(m) { return m.id === ruleId; });
@@ -732,37 +837,41 @@ function scanText(rawText, scannerId) {
 
     for (var k = 0; k < matches.length; k++) {
         var match = matches[k];
-        var existingEl = alertsEl.querySelector('[data-rule-id="' + match.id + '"]');
-        if (existingEl) {
-            var currentOrder = parseInt(existingEl.style.order, 10) || 0;
-            if (currentOrder !== k) existingEl.style.order = String(k);
-            continue;
-        }
-        var alertEl = document.createElement('div');
-        alertEl.className = 'bbig-alert bbig-alert--' + match.severity;
-        alertEl.dataset.ruleId = match.id;
-        alertEl.style.order = String(k);
-        alertEl.innerHTML = '' +
-            '<span class="bbig-alert__icon" role="img" aria-label="' + SEVERITY_LABEL[match.severity] + '">' + (SEVERITY_ICON[match.severity] || SEVERITY_ICON.info) + '</span>' +
-            '<div class="bbig-alert__body">' +
-                '<div class="bbig-alert__top">' +
-                    '<span class="bbig-alert__title">' + bbigEsc(match.title) + '</span>' +
-                    '<span class="bbig-alert__law">' + bbigEsc(match.law) + '</span>' +
+        var alertEl = alertsEl.querySelector('.bbig-alert:not(.is-leaving)[data-rule-id="' + match.id + '"]');
+        if (!alertEl) {
+            alertEl = document.createElement('div');
+            alertEl.className = 'bbig-alert bbig-alert--' + match.severity;
+            alertEl.dataset.ruleId = match.id;
+            alertEl.innerHTML = '' +
+                '<span class="bbig-alert__icon" role="img" aria-label="' + SEVERITY_LABEL[match.severity] + '">' + (SEVERITY_ICON[match.severity] || SEVERITY_ICON.info) + '</span>' +
+                '<div class="bbig-alert__body">' +
+                    '<div class="bbig-alert__top">' +
+                        '<span class="bbig-alert__title">' + bbigEsc(match.title) + '</span>' +
+                        '<span class="bbig-alert__law">' + bbigEsc(match.law) + '</span>' +
+                    '</div>' +
+                    '<div class="bbig-alert__text">' + bbigEsc(match.text) + '</div>' +
+                    '<div class="bbig-alert__keyword"></div>' +
                 '</div>' +
-                '<div class="bbig-alert__text">' + bbigEsc(match.text) + '</div>' +
-                '<div class="bbig-alert__keyword">' + (bbigIsEN() ? 'Found: ' : 'Gefunden: ') + '<mark>' + bbigEsc(match.matchedWord) + '</mark></div>' +
-            '</div>' +
-            '<button type="button" class="bbig-alert__close" title="' + (bbigIsEN() ? 'Hide' : 'Ausblenden') + '" aria-label="' + (bbigIsEN() ? 'Hide' : 'Ausblenden') + '" ' +
-                'onclick="bbigDismissRule(\'' + bbigEsc(scannerId) + '\',\'' + bbigEsc(match.id) + '\',this.closest(\'.bbig-alert\'))">' + X_ICON + '</button>';
-        alertsEl.appendChild(alertEl);
+                '<button type="button" class="bbig-alert__close" title="' + (bbigIsEN() ? 'Hide' : 'Ausblenden') + '" aria-label="' + (bbigIsEN() ? 'Hide' : 'Ausblenden') + '" ' +
+                    'onclick="bbigDismissRule(\'' + bbigEsc(scannerId) + '\',\'' + bbigEsc(match.id) + '\',this.closest(\'.bbig-alert\'))">' + X_ICON + '</button>';
+            alertsEl.appendChild(alertEl);
+        }
+        if (alertEl.style.order !== String(k)) alertEl.style.order = String(k);
+        stellenZeigen(alertEl.querySelector('.bbig-alert__keyword'), stellen.filter(function(s) { return s.regel === match; }));
     }
 
     updateCount(container);
     container.classList.toggle('bbig-scanner--active', matches.length > 0);
+    markieren(scannerId);
+}
+
+function scanText(rawText, scannerId) {
+    scanTeile([{ zeilen: String(rawText || '').split('\n').map(function(z) { return { roh: z }; }) }], scannerId);
 }
 
 function bbigDismissRule(scannerId, ruleId, alertEl) {
     DISMISSED_ALERTS.add(scannerId + ':' + ruleId);
+    markieren(scannerId);
     if (alertEl) {
         alertEl.classList.add('is-leaving');
         var host = document.getElementById(scannerId);
@@ -789,6 +898,7 @@ function bbigDismissAll(scannerId) {
         if (ruleId) DISMISSED_ALERTS.add(scannerId + ':' + ruleId);
     });
     container.classList.remove('bbig-scanner--active');
+    markieren(scannerId);
     setTimeout(function() {
         var alertsEl = container.querySelector('.bbig-scanner__alerts');
         if (alertsEl) alertsEl.innerHTML = '';
@@ -841,36 +951,71 @@ window.initBbigBerichtsheft = function() {
         anchor.parentNode.insertBefore(scanner, anchor.nextSibling);
     }
 
-    function collectAllText() {
-        var parts = [];
-        var weekly = document.getElementById('reportActivities');
-        if (weekly && weekly.value.trim()) parts.push(weekly.value);
-        document.querySelectorAll('.daily-textarea').forEach(function(ta) {
-            if (ta.value.trim()) parts.push(ta.value);
+    // Gelesen wird der sichtbare Editor (.bt-feld), nicht das Feld dahinter: dort stehen **Sternchen**,
+    // und nur im Editor laesst sich etwas markieren.
+    function zeilenVon(ta) {
+        var feld = ta._bt && ta._bt.feld;
+        var zs = feld ? Array.prototype.slice.call(feld.children) : [];
+        return zs.length ? zs.map(function(z) { return { roh: z.textContent, el: z }; })
+            : ta.value.split('\n').map(function(z) { return { roh: z }; });
+    }
+    function textVon(el) { return el ? el.textContent.trim() : ''; }
+
+    // Nur der Modus, den man sieht: der andere behaelt seinen Text, hat aber keinen Platz zum Zeigen.
+    function teile() {
+        var gruppe = document.getElementById('dailyFieldsGroup');
+        if (gruppe && gruppe.classList.contains('active')) {
+            return Array.prototype.map.call(gruppe.querySelectorAll('.daily-day-block'), function(b) {
+                var ta = b.querySelector('.daily-textarea'), frei = b.querySelector('.tag-feiertag[data-sicher="1"]');
+                return {
+                    zeilen: ta ? zeilenVon(ta) : [],
+                    tag: [textVon(b.querySelector('.day-name')), textVon(b.querySelector('.day-date'))].filter(Boolean).join(', '),
+                    block: b,
+                    feiertag: textVon(frei)
+                };
+            });
+        }
+        var wt = document.getElementById('reportActivities');
+        if (!wt) return [];
+        // Wochentext mit Tagen drin („Montag:" als Zeile oder am Anfang): bis zur Leerzeile gilt der Tag
+        var tag = '', zeilen = zeilenVon(wt);
+        zeilen.forEach(function(z) {
+            var m = z.roh.trim().match(/^(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/i);
+            if (m) tag = m[0]; else if (!z.roh.trim()) tag = '';
+            z.tag = tag;
         });
-        return parts.join('\n');
+        return [{ zeilen: zeilen }];
     }
 
-    var debounce;
-    function onAnyInput() {
-        clearTimeout(debounce);
-        debounce = setTimeout(function() {
-            ensureCentralScanner();
-            var text = collectAllText();
-            if (!text.trim()) {
-                var el = document.getElementById(SCANNER_ID);
-                if (el) el.classList.remove('bbig-scanner--active');
-                return;
-            }
-            scanText(text, SCANNER_ID);
-        }, 300);
+    var debounce, woche = '';
+    function pruefen() {
+        ensureCentralScanner();
+        // Andere Woche: was in der letzten weggeklickt wurde, gilt hier nicht mehr
+        var jetzt = ['reportWeek', 'reportDateFrom'].map(function(id) { var e = document.getElementById(id); return e ? e.value : ''; }).join('|');
+        if (jetzt !== woche) {
+            woche = jetzt;
+            Array.from(DISMISSED_ALERTS).forEach(function(k) { if (k.indexOf(SCANNER_ID + ':') === 0) DISMISSED_ALERTS.delete(k); });
+        }
+        scanTeile(teile(), SCANNER_ID);
     }
+    function bald() { clearTimeout(debounce); debounce = setTimeout(pruefen, 300); }
 
     document.addEventListener('input', function(e) {
         var t = e.target;
-        if (t.id === 'reportActivities' || t.classList.contains('daily-textarea')) {
-            onAnyInput();
-        }
+        if (t.id === 'reportActivities' || t.classList.contains('daily-textarea')) bald();
+    });
+
+    // Andere Woche geladen, Ansicht umgeschaltet, Text per Knopf eingesetzt: loest kein input aus. Ein
+    // stehender Hinweis zeigte dann auf Text, den es nicht mehr gibt.
+    if (!window.MutationObserver) return;
+    var beobachter = new MutationObserver(function() {
+        var el = document.getElementById(SCANNER_ID);
+        if (el && el.classList.contains('bbig-scanner--active')) bald();
+    });
+    [['dailyFieldsContainer', { childList: true, subtree: true }], ['weeklyFieldGroup', { childList: true, subtree: true }],
+        ['dailyFieldsGroup', { attributes: true, attributeFilter: ['class'] }]].forEach(function(x) {
+        var el = document.getElementById(x[0]);
+        if (el) beobachter.observe(el, x[1]);
     });
 };
 
