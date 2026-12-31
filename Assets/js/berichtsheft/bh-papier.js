@@ -27,20 +27,21 @@ function bhAbgabeOffen() {
     catch (e) { return false; }
 }
 
-// ort: wo umgestellt wurde ('leiste', 'betrieb', sonst der Freigabe-Dialog). In der Leiste ist die
-// Änderung direkt zu sehen, eine Meldung dazu wäre doppelt.
+// ort: wo umgestellt wurde ('leiste', 'betrieb', sonst der Freigabe-Dialog). Auf dem Zettel und im
+// Menü ist die Änderung direkt zu sehen, eine Meldung dazu wäre doppelt.
 function bhPapierSetzen(an, ort) {
     const vorher = bhPapier();
     try { localStorage.setItem(BH_ABGABE_KEY, an ? 'papier' : 'online'); }
     catch (e) { showToast(L('Nicht gespeichert. Der Speicher deines Browsers ist gesperrt.', 'Not saved. Your browser storage is blocked.'), 'error'); return; }
+    if (ort !== 'leiste') bhZettelZu = true;   // woanders beantwortet, die Frage auf dem Zettel ist erledigt
     if (vorher === !!an) { bhPapierLeiste(); return; }
     bhMess(an ? 'papier_an' : 'papier_aus', { ort: ort || 'freigabe' });
     updateUI();
     if (typeof b2bKarteNeu === 'function') b2bKarteNeu();
-    if (ort === 'leiste') return;
+    if (ort) return;
     showToast(an
-        ? L('Umgestellt auf Papier. Fertige Wochen druckst du oben im Heft und hakst sie nach der Unterschrift ab.',
-            'Switched to paper. Print finished weeks at the top of your report book and tick them off once signed.')
+        ? L('Umgestellt auf Papier. Drucken und abhaken kannst du oben unter „Betrieb“.',
+            'Switched to paper. You can print and tick off weeks under “Company” at the top.')
         : L('Umgestellt auf online', 'Switched to online'), 'success');
 }
 
@@ -161,42 +162,76 @@ function bhPapierText(r) {
         { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
 }
 
+const bhWartetText = (liste) => liste.length === 1
+    ? L('1 Woche wartet auf Unterschrift', '1 week is waiting for a signature')
+    : L(`${liste.length} Wochen warten auf Unterschrift`, `${liste.length} weeks are waiting for a signature`);
+
+function bhWartetKws(liste) {
+    const kws = liste.map(r => L('KW ', 'Week ') + hfKwText(r.week, r.dateFrom));
+    return (kws.length > 6 ? kws.slice(0, 5).concat(L(`und ${kws.length - 5} weitere`, `and ${kws.length - 5} more`)) : kws).join(', ');
+}
+
 // ── Zettel in der Bühne ──
-// Erscheint, sobald eine fertige Woche wartet, in beiden Fällen: hier merkt man, dass der Betrieb
-// unterschreiben muss, also steht die Wahl hier und nicht nur im Menü. Mit verbundenem Betrieb
-// entfällt sie. Das Gerüst bleibt stehen, sonst glitte der Umschalter nicht und verlöre den Fokus.
+// Fragt EINMAL, wie der Betrieb unterschreibt, sobald eine fertige Woche wartet: im Menü allein fand
+// die Wahl niemand. Danach kommt er nie wieder, sonst läge er bei jeder liegen gebliebenen Woche da
+// (Nutzer, 31.12.2026). Nach der Wahl bleibt er bis zum X oder Neuladen stehen, damit man sieht, was
+// sich geändert hat. Alles, was er kann, steht dauerhaft im Menü „Betrieb“ (bhPapierMenue).
+// Das Gerüst bleibt stehen, sonst glitte der Umschalter nicht und verlöre den Fokus.
+let bhZettelZu = false;
+
 function bhPapierLeiste() {
+    bhPapierMenue();
     const el = document.getElementById('hfPapier');
     if (!el) return;
     const liste = bhBetriebVerbunden() ? [] : bhPapierOffen();
-    el.hidden = !liste.length;
-    if (!liste.length) return;
+    if (!bhAbgabeOffen() && (!liste.length || !el.firstElementChild)) bhZettelZu = true;
+    el.hidden = bhZettelZu || !liste.length;
+    if (el.hidden) return;
     if (!el.firstElementChild) {
+        const zu = L('Hinweis schließen', 'Close notice');
         el.innerHTML = '<div class="hf-papier-blatt"><div class="hf-papier-kopf"><div class="hf-papier-text"></div>' + bhAbgabeWahl('leiste') + '</div>' +
-            '<div class="hf-papier-fuss"><p></p><div class="hf-papier-knoepfe"></div></div></div>';
-        // Wer schon gewählt hat, braucht keine Erklärung mehr: eine Zeile statt eines Zettels. Nur beim
-        // Aufbau, sonst klappte er beim Umstellen unter dem Finger zusammen.
-        el.classList.toggle('ist-ruhig', !bhAbgabeOffen());
+            '<div class="hf-papier-fuss"><p></p><div class="hf-papier-knoepfe"></div></div>' +
+            `<button type="button" class="hf-papier-x" title="${zu}" aria-label="${zu}" onclick="bhZettelSchliessen()"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button></div>`;
         bhWahlZeigen(el);
     }
     const papier = bhPapier(), eine = liste.length === 1;
     el.querySelectorAll('.bh-wahl button').forEach((b, i) => b.setAttribute('aria-pressed', String(papier === !!i)));
     el.classList.toggle('ist-offen', bhAbgabeOffen());
 
-    const kws = liste.map(r => L('KW ', 'Week ') + hfKwText(r.week, r.dateFrom));
-    const zeigen = kws.length > 6 ? kws.slice(0, 5).concat(L(`und ${kws.length - 5} weitere`, `and ${kws.length - 5} more`)) : kws;
-    el.querySelector('.hf-papier-text').innerHTML = `<b>${escapeHtml(eine
-        ? L('1 Woche wartet auf Unterschrift', '1 week is waiting for a signature')
-        : L(`${liste.length} Wochen warten auf Unterschrift`, `${liste.length} weeks are waiting for a signature`))}</b>` +
-        `<span>${escapeHtml(zeigen.join(', '))}</span>`;
+    el.querySelector('.hf-papier-text').innerHTML = `<b>${escapeHtml(bhWartetText(liste))}</b><span>${escapeHtml(bhWartetKws(liste))}</span>`;
     el.querySelector('.hf-papier-fuss p').textContent = papier
-        ? L('Drucken, unterschreiben lassen, hier abhaken.', 'Print, get it signed, tick it off here.')
-        : L('Dein Ausbilder öffnet einen Link und zeichnet dort ab, ohne Konto.', 'Your trainer opens a link and signs off there, no account needed.');
+        ? L('Umgestellt. Drucken, abhaken und zurückstellen geht jederzeit auch oben unter „Betrieb“.',
+            'Switched. You can print, tick off and switch back at any time under “Company” at the top.')
+        : L('Dein Ausbilder öffnet einen Link und zeichnet dort ab, ohne Konto. Umstellen geht jederzeit oben unter „Betrieb“.',
+            'Your trainer opens a link and signs off there, no account needed. You can switch at any time under “Company” at the top.');
     el.querySelector('.hf-papier-knoepfe').innerHTML = papier
         ? `<button type="button" class="hf-papier-k" data-tut="drucken" onclick="bhPapierDrucken()"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"/></svg><span>${L('Drucken', 'Print')}</span></button>` +
           `<button type="button" class="hf-papier-k is-leise" data-tut="abhaken" onclick="bhPapierAbhaken(bhPapierOffen().map(r => r.id))"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-pen"/></svg><span>${eine
               ? L('Ist unterschrieben', 'Is signed') : L('Alle sind unterschrieben', 'All are signed')}</span></button>`
         : `<button type="button" class="hf-papier-k" data-tut="link" data-mess="unterschrift_link" onclick="bhLinkSchicken()"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-link"/></svg><span>${L('Link schicken', 'Send link')}</span></button>`;
+}
+
+// Ohne Wahl geschlossen heißt: Es bleibt bei online. Der Fokus geht dorthin, wo es weitergeht.
+function bhZettelSchliessen() {
+    bhZettelZu = true;
+    if (bhAbgabeOffen()) try { localStorage.setItem(BH_ABGABE_KEY, 'online'); } catch (e) { /* dann nur bis zum Neuladen */ }
+    bhMess('papier_zettel_zu', { wahl: bhPapier() ? 'papier' : 'online' });
+    bhPapierLeiste();
+    const menue = document.getElementById('b2bCard') && document.getElementById('b2bCard').closest('details');
+    if (menue) menue.querySelector('summary').focus({ preventScroll: true });
+}
+
+// Im Menü „Betrieb“ (zeigePapier in bh-b2b-ui.js), solange auf Papier unterschrieben wird.
+function bhPapierMenue() {
+    const el = document.getElementById('b2bPapier');
+    if (!el) return;
+    const liste = bhPapierOffen();
+    el.innerHTML = !liste.length
+        ? `<span>${L('Gerade wartet keine fertige Woche auf eine Unterschrift.', 'No finished week is waiting for a signature right now.')}</span>`
+        : `<b>${escapeHtml(bhWartetText(liste))}</b><span>${escapeHtml(bhWartetKws(liste))}</span><div class="b2b-actions">` +
+          `<button type="button" class="btn btn-primary" data-tut="drucken" onclick="bhPapierDrucken()"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>${L('Drucken', 'Print')}</span></button>` +
+          `<button type="button" class="btn btn-secondary" data-tut="abhaken" onclick="bhPapierAbhaken(bhPapierOffen().map(r => r.id))"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span>${liste.length === 1
+              ? L('Ist unterschrieben', 'Is signed') : L('Alle sind unterschrieben', 'All are signed')}</span></button></div>`;
 }
 
 // Der Schriftzug schreibt sich erst, wenn der Zettel wirklich zu sehen ist.

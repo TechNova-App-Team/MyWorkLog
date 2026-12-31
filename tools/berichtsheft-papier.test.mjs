@@ -91,12 +91,14 @@ gruppe('Der Zettel in der Bühne: online oder auf Papier');
     const wahl = () => [...zettel.querySelectorAll('.bh-wahl button')].map(b => b.getAttribute('aria-pressed')).join();
     ok(!zettel.hidden && /^2 Wochen warten auf Unterschrift/.test(zettel.textContent), 'steht da, sobald fertige Wochen warten, ohne dass jemand etwas eingestellt hat', zettel.textContent);
     ok(wahl() === 'true,false' && tun() === 'link', 'Vorgabe online mit „Link schicken“', [wahl(), tun()]);
-    ok(zettel.classList.contains('ist-offen') && !zettel.classList.contains('ist-ruhig'), 'noch nichts gewählt: mit Erklärung und Schriftzug');
+    const hinweis = () => zettel.querySelector('.hf-papier-fuss p').textContent;
+    ok(zettel.classList.contains('ist-offen') && /jederzeit oben unter „Betrieb“/.test(hinweis()), 'noch nichts gewählt: mit Schriftzug, und er sagt, wo man später umstellt', hinweis());
 
     s.b(`openFreigabeModalFuer = function (ids) { __log.pdf.push(['link', ids]); }`);
     const knopf = zettel.querySelectorAll('.bh-wahl button')[1];
     s.klick(knopf);
     ok(s.b('bhPapier()') && wahl() === 'false,true' && tun() === 'drucken,abhaken', 'ein Klick stellt auf Papier um', [wahl(), tun()]);
+    ok(!zettel.hidden && /^Umgestellt\..*jederzeit.*„Betrieb“/.test(hinweis()), 'er bestätigt das und bleibt bis zum X liegen', hinweis());
     ok(zettel.contains(knopf), 'der Umschalter bleibt dabei stehen (Fokus, Bewegung)');
     ok(!s.log.toasts.length && !zettel.classList.contains('ist-offen'), 'keine Meldung obendrauf, der Schriftzug ruht', s.log.toasts);
     s.klick(zettel.querySelectorAll('.bh-wahl button')[0]);
@@ -111,8 +113,26 @@ gruppe('Der Zettel in der Bühne: online oder auf Papier');
 
     const leer = await seite({ wochen: HEFT().filter(r => r.status !== 'complete' || r.approval) });
     ok(leer.$('hfPapier').hidden, 'wartet nichts, liegt kein Zettel da');
-    const ruhig = await seite({ speicher: { bh_abgabe: 'papier' } });
-    ok(ruhig.$('hfPapier').classList.contains('ist-ruhig'), 'beim nächsten Besuch nach der Wahl: eine ruhige Zeile');
+    for (const wert of ['papier', 'online']) {
+        const wieder = await seite({ speicher: { bh_abgabe: wert } });
+        ok(wieder.$('hfPapier').hidden, 'einmal gewählt (' + wert + '): beim nächsten Besuch kommt er nicht wieder, auch wenn Wochen warten');
+    }
+
+    const x = (s) => s.klick(s.$('hfPapier').querySelector('.hf-papier-x'));
+    const zu = await seite();
+    zu.klick(zu.$('hfPapier').querySelectorAll('.bh-wahl button')[1]);
+    x(zu);
+    ok(zu.$('hfPapier').hidden && zu.b('bhPapier()'), 'auf Papier gestellt, X: weg, und es bleibt bei Papier');
+    zu.b(`bhFertigMarkieren(['entwurf'])`);
+    ok(zu.$('hfPapier').hidden, 'auch die nächste fertige Woche holt ihn nicht zurück');
+    const ohne = await seite();
+    x(ohne);
+    ok(ohne.$('hfPapier').hidden && ohne.w.localStorage.getItem('bh_abgabe') === 'online', 'ohne Wahl geschlossen: bleibt online und kommt nicht wieder');
+    const ab = await seite();
+    ab.klick(ab.$('hfPapier').querySelectorAll('.bh-wahl button')[1]);
+    ab.klick(ab.$('hfPapier').querySelector('[data-tut="abhaken"]'));
+    ab.b(`bhFertigMarkieren(['entwurf'])`);
+    ok(ab.$('hfPapier').hidden, 'alles abgehakt: erledigt, die nächste Woche bringt keinen neuen Zettel');
     const en = await seite({ lang: 'en' });
     ok(/Your company signs/.test(en.$('hfPapier').textContent) && !/Betrieb|Unterschrift|Papier/.test(en.$('hfPapier').textContent), 'englisch ohne deutsche Reste', en.$('hfPapier').textContent);
 }
@@ -122,15 +142,25 @@ gruppe('Derselbe Umschalter im Menü „Betrieb“');
     const ui = lies('Assets/js/berichtsheft/bh-b2b-ui.js');
     ok((ui.match(/wahl\(\) \+/g) || []).length === 3, 'in allen drei Ansichten ohne Betrieb', (ui.match(/wahl\(\) \+/g) || []).length);
     const s = await seite();
+    ok(/id="b2bPapier"[\s\S]{0,600}bhPapierMenue\(\)/.test(ui), 'die Papier-Ansicht hat den Platz für wartende Wochen und füllt ihn');
+    s.w.document.body.insertAdjacentHTML('beforeend', '<div id="b2bPapier"></div>');
     s.b('bhPapierSetzen(true, "betrieb")');
-    ok(/oben im Heft/.test((s.log.toasts.at(-1) || {}).text), 'von dort gestellt sagt eine Meldung, wo es weitergeht', s.log.toasts);
-    ok(s.$('hfPapier').querySelectorAll('.bh-wahl button')[1].getAttribute('aria-pressed') === 'true', 'der Zettel zieht mit');
+    const menue = s.$('b2bPapier'), tun = (was) => menue.querySelector(`[data-tut="${was}"]`);
+    ok(!s.log.toasts.length && s.$('hfPapier').hidden, 'dort beantwortet: keine Meldung, und der Zettel ist erledigt', s.log.toasts);
+    ok(/^2 Wochen warten auf Unterschrift/.test(menue.textContent), 'dafür steht im Menü, was wartet', menue.textContent);
+    s.klick(tun('drucken'));
+    ok(JSON.stringify(s.log.pdf) === '[[null,["fertig1","fertig2"]]]', 'von dort drucken', s.log.pdf);
+    s.klick(tun('abhaken'));
+    ok(s.r('fertig1').status === 'signed' && s.r('fertig2').status === 'signed' && !tun('abhaken') && /keine fertige Woche/.test(menue.textContent), 'von dort abhaken, danach steht da, dass nichts wartet', menue.textContent);
+    const dialog = await seite();
+    dialog.b('bhPapierSetzen(true)');
+    ok(/oben unter „Betrieb“/.test((dialog.log.toasts.at(-1) || {}).text) && dialog.$('hfPapier').hidden, 'im Freigabe-Dialog umgestellt: eine Meldung sagt, wo es weitergeht', dialog.log.toasts);
 }
 
 gruppe('Papiermodus: drucken und abhaken');
 {
     const s = await seite();
-    s.b('bhPapierSetzen(true)');
+    s.b('bhPapierSetzen(true, "leiste")');
     ok(/^2 Wochen warten auf Unterschrift/.test(s.$('hfPapier').textContent), 'zwei Wochen warten, die zurückgegebene und die ungültige nicht', s.$('hfPapier').textContent);
     ok(s.knoepfe('fertig1')[0] === 'Als unterschrieben abhaken' && !s.knoepfe('fertig1').includes('Freigabe durch Ausbilder'), 'Stift statt Freigabe-Link', s.knoepfe('fertig1'));
     ok(!s.knoepfe('zurueck').includes('Als unterschrieben abhaken') && !s.knoepfe('ungueltig').includes('Als unterschrieben abhaken'), 'zurückgegebene und ungültige Woche: kein Stift');
@@ -141,7 +171,7 @@ gruppe('Papiermodus: drucken und abhaken');
     ok(s.r('fertig1').status === 'signed' && s.r('fertig1').papierAm === '2026-12-09' && s.platte()[0].status, 'abgehakt mit Datum');
     ok(s.r('zurueck').status === 'complete' && s.r('zurueck').approval, 'die zurückgegebene Woche bleibt zurückgegeben');
     ok(JSON.stringify(s.log.abgleich) === '["fertig1:signed","fertig2:signed"]', 'beide gehen in den Abgleich', s.log.abgleich);
-    ok(s.$('hfPapier').hidden, 'nichts mehr offen: Zeile weg');
+    ok(s.$('hfPapier').hidden, 'nichts mehr offen: Zettel weg');
     s.log.pdf.length = 0; s.b('bhPapierDrucken()');
     ok(!s.log.pdf.length, 'ohne offene Woche öffnet „Drucken“ nicht das ganze Heft');
 

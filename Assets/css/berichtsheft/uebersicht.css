@@ -909,8 +909,17 @@ body.hf-schau-offen { overflow: hidden; }   /* 🔴 nur body selbst: eine Regel 
     :root:not([data-g-buehne="mitte"], [data-g-buehne="ohne"]) .hf-buehne:not(.g-halb) > .hf-papier { grid-row: 2; }
     :root:not([data-g-buehne="mitte"], [data-g-buehne="ohne"]) .hf-buehne:not(.g-halb):has(> .hf-papier:not([hidden])) > .hf-riesen { grid-row: 1 / 2; }
 }
+.hf-papier-blatt { position: relative; }
 .hf-papier-kopf, .hf-papier-fuss { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; }
-.hf-papier-kopf { padding: 16px 18px 15px 22px; }
+.hf-papier-kopf { padding: 16px 62px 15px 22px; }
+.hf-papier-x {
+    position: absolute; top: 17px; right: 12px;
+    display: grid; place-items: center; width: 40px; height: 40px;
+    border: 0; border-radius: var(--pille, 999px); background: none; color: rgba(var(--papier-tinte-rgb), 0.6); cursor: pointer;
+    transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.hf-papier-x:hover { background: rgba(var(--papier-tinte-rgb), 0.08); color: var(--papier-tinte); }
+.hf-papier-x:focus-visible { outline: 2px solid var(--papier-tinte); outline-offset: -2px; }
 .hf-papier-fuss { padding: 11px 18px 12px 22px; border-top: 1.5px dashed rgba(var(--papier-tinte-rgb), 0.2); }
 .hf-papier-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .hf-papier-text b { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
@@ -966,20 +975,12 @@ body.hf-schau-offen { overflow: hidden; }   /* 🔴 nur body selbst: eine Regel 
 }
 @keyframes bh-zug { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .bh-wahl::before { transition: none; } }
-/* Schon gewählt (Klasse aus bh-papier.js): ohne Erklärung, breit in einer Zeile. Die Knöpfe bekommen
-   feste Breite, damit der Umschalter beim Umstellen nicht wandert. */
-.hf-papier.ist-ruhig .hf-papier-fuss { justify-content: flex-end; }
-.hf-papier.ist-ruhig .hf-papier-fuss p { display: none; }
-@container (min-width: 1000px) {
-    .ist-ruhig .hf-papier-blatt { display: flex; align-items: center; gap: 12px 20px; padding: 13px 18px 13px 22px; }
-    .ist-ruhig :is(.hf-papier-kopf, .hf-papier-fuss) { display: contents; }
-    .ist-ruhig .hf-papier-knoepfe { min-width: 21.5rem; justify-content: flex-end; }
-    .ist-ruhig .bh-wahl-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
 @container (max-width: 860px) { .hf-papier .bh-wahl-feld { flex: none; flex-direction: column; align-items: flex-start; gap: 7px; } }
 @container (max-width: 640px) {
     .hf-papier-kopf, .hf-papier-fuss { flex-direction: column; align-items: stretch; }
     .hf-papier-kopf { padding: 15px 16px 14px; }
+    .hf-papier-text { padding-right: 40px; }
+    .hf-papier-x { top: 4px; right: 4px; width: 44px; height: 44px; }
     .hf-papier-fuss { padding: 12px 16px 14px; }
     .hf-papier .bh-wahl-feld { align-items: stretch; }
     .hf-papier .bh-wahl button { min-height: 42px; }

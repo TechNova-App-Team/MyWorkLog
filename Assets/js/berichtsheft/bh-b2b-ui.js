@@ -105,11 +105,11 @@
     function zeigePapier() {
         betriebsStatus(b2bL('Unterschrift auf Papier', 'Signed on paper'), 'papier');
         el().innerHTML = schale(true, b2bL('Auf Papier', 'On paper'), wahl() +
-            '<div class="b2b-body">' +
-            b2bL('Du gibst dein Heft ausgedruckt ab. Fertige Wochen stehen oben im Heft bereit: drucken, unterschreiben lassen, abhaken.',
-                'You hand in your report book printed. Finished weeks are ready at the top of your report book: print, get them signed, tick them off.') +
-            '<span class="b2b-muted">' + b2bL('Das Häkchen ist deine eigene Notiz. Gültig ist die Unterschrift auf dem Blatt.',
-                'The tick is your own note. What counts is the signature on the sheet.') + '</span></div>');
+            '<div class="b2b-offen" id="b2bPapier"></div>' +
+            '<div class="b2b-body"><span class="b2b-muted">' +
+            b2bL('Fertige Wochen drucken, unterschreiben lassen, abhaken. Das Häkchen ist deine eigene Notiz, gültig ist die Unterschrift auf dem Blatt.',
+                'Print finished weeks, get them signed, tick them off. The tick is your own note, what counts is the signature on the sheet.') + '</span></div>');
+        bhPapierMenue();
         el().hidden = false;
     }
 

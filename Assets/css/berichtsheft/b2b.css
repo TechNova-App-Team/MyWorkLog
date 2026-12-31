@@ -241,6 +241,10 @@
 .b2b-wahl { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
 .b2b-wahl .bh-wahl-feld { justify-content: space-between; }
 [data-theme="light"] .b2b-wahl { --w-spur: rgba(21, 19, 29, 0.07); --w-griff: #ffffff; }
+/* Was auf Papier wartet (bhPapierMenue in bh-papier.js) */
+.b2b-offen { display: grid; gap: 2px; margin-bottom: 12px; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
+.b2b-offen b { font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
+.b2b-offen .b2b-actions { margin-top: 10px; }
 
 /* Angebot „nur auf Papier“ im Freigabe-Dialog */
 .b2b-papier {
