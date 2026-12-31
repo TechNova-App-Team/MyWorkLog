@@ -177,12 +177,35 @@
     margin-bottom: 4px;
 }
 
+.bbig-alert.is-zu .bbig-alert__text,
+.bbig-alert.is-zu .bbig-alert__privat,
+.bbig-alert.is-zu .bbig-alert__aktionen { display: none; }
+
 .bbig-alert__title {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.35;
     color: var(--bb-text);
 }
+
+.bbig-alert__title::after {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 2px 3px 8px;
+    border-right: 1.5px solid var(--bb-muted);
+    border-bottom: 1.5px solid var(--bb-muted);
+    transform: rotate(45deg);
+}
+.bbig-alert__title[aria-expanded="true"]::after { transform: translateY(3px) rotate(225deg); }
+.bbig-alert__title:focus-visible { outline: 2px solid rgba(var(--primary-rgb, 85, 120, 168), 0.5); outline-offset: 2px; border-radius: 4px; }
 
 .bbig-alert__law {
     font-family: var(--font-mono, ui-monospace, monospace);
@@ -226,6 +249,46 @@
 .bbig-stelle__wort:focus-visible { outline: 2px solid rgba(var(--primary-rgb, 85, 120, 168), 0.5); outline-offset: 1px; border-radius: 4px; }
 @media (pointer: coarse) { .bbig-stelle__wort { padding: 9px 0; } }
 
+.bbig-alert__oft { margin-top: 4px; font-size: 0.78rem; font-weight: 600; color: var(--bb-text); }
+.bbig-alert__privat { margin-top: 8px; font-size: 0.8rem; line-height: 1.5; color: var(--bb-muted); max-width: 68ch; }
+
+/* Antworten: Text zuerst, Knöpfe leise darunter */
+.bbig-alert__aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }
+.bbig-alert__knopf {
+    padding: 5px 12px;
+    border: 1px solid var(--bb-line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--bb-text);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+.bbig-alert__knopf:hover { background: var(--bb-hover); }
+.bbig-alert__link { color: var(--bb-text); font-size: 0.78rem; text-decoration: underline; text-decoration-color: var(--bb-muted); text-underline-offset: 3px; }
+.bbig-alert__privat .bbig-alert__link { font-size: inherit; }
+.bbig-alert__link:hover { text-decoration-color: currentColor; }
+.bbig-alert__link svg { width: 12px; height: 12px; margin-left: 3px; vertical-align: -1px; }
+.bbig-alert__knopf:focus-visible,
+.bbig-alert__link:focus-visible,
+.bbig-scanner__wieder:focus-visible { outline: 2px solid rgba(var(--primary-rgb, 85, 120, 168), 0.5); outline-offset: 1px; border-radius: 8px; }
+@media (pointer: coarse) {
+    .bbig-alert__knopf { padding: 10px 16px; }
+    .bbig-alert__link { padding: 8px 0; }
+}
+.bbig-gemerkt {
+    order: 99;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--bb-line-soft);
+    font-size: 0.82rem;
+    color: var(--bb-muted);
+}
+
 /* ── Im Text und am Tag ── */
 /* Gleiche Farbe wie der Streifen am Hinweis, damit beides zusammengehört. */
 ::highlight(bbig-danger)  { background-color: rgba(239, 68, 68, 0.26); text-decoration: underline 2px #ef4444; }
@@ -254,6 +317,11 @@
 
 /* ── Fuß ── */
 .bbig-scanner__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 14px;
     padding: 8px 14px 10px;
     border-top: 1px solid var(--bb-line-soft);
 }
@@ -263,6 +331,20 @@
     line-height: 1.45;
     color: var(--bb-muted);
 }
+
+.bbig-scanner__wieder {
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.75rem;
+    color: var(--bb-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.bbig-scanner__wieder:hover { color: var(--bb-text); }
+.bbig-scanner__wieder[hidden] { display: none; }
 
 /* Bearbeiten-Dialog: etwas knapper, der Platz dort ist enger. */
 .edit-field .bbig-scanner {
