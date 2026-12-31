@@ -1,7 +1,7 @@
 // ═══ LANDING / STARTSEITE MODULE ═══
 // Startseite fuer Erstbesucher (#pro-intro, Markup in index.template.html). Seit v10.7.0
-// eine normale Seite zum Scrollen; davor eine Three.js-Kamerafahrt (Tag intro-backup-v10.6.0).
-// Hier liegen nur: wann sie kommt, das Blatt, die Messpunkte und die Ausgaenge.
+// ohne Three.js (davor: Tag intro-backup-v10.6.0), seit v10.9.1 der Schreibtisch voller Zettel.
+// Hier liegen: wann sie kommt, der Tisch, die Messpunkte und die Ausgaenge.
 // Hintergrund und Fallen: .claude/notes/intro-video.md.
 (function(){
     if(localStorage.getItem('pro_intro_seen')==='true') return;
@@ -49,12 +49,13 @@
       appWach();
     };
 
-    // Handschrift fuer die Unterschrift, nur hier geladen. Alle anderen Schriften hat die App.
+    // Handschrift fuer die Zettel, nur hier geladen. Alle anderen Schriften hat die App.
+    // caveat-1e8ab137.css reicht nicht: das ist ein Ausschnitt mit den Buchstaben einer einzigen Unterschrift.
     (function(){
       if(document.getElementById('viFonts')) return;
       var l=document.createElement('link');
       l.id='viFonts'; l.rel='stylesheet';
-      l.href='/Assets/fonts/caveat-1e8ab137.css';
+      l.href='/Assets/fonts/caveat-latein-600.css';
       document.head.appendChild(l);
     })();
     var EN=document.documentElement.lang==='en';
@@ -68,7 +69,7 @@
     var weitestes=0;
     function mess(aktion, props, opts){
       if(typeof mwlEvent!=='function') return;
-      var p={aktion:aktion, fassung:'heft', schmal:window.innerWidth<=900};
+      var p={aktion:aktion, fassung:'zettel', schmal:window.innerWidth<=900};
       if(props) for(var k in props) p[k]=props[k];
       mwlEvent('intro', p, opts);
     }
@@ -100,10 +101,118 @@
       function tag(d){ return EN?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):d.getDate()+'.'+(d.getMonth()+1)+'.'; }
       if(kw) kw.textContent=(EN?'Week ':'KW ')+nr;
       if(wo) wo.textContent=tag(mo)+(EN?' to ':' bis ')+tag(fr);
-      if(REDUCE) return;
-      blatt.querySelectorAll('.vi-tage tr').forEach(function(tr,i){ tr.style.setProperty('--i',i); });
-      blatt.querySelector('.vi-bu').style.setProperty('--i',5.6);
-      blatt.classList.add('schreibt');
+    })();
+
+    /* ═══ DER SCHREIBTISCH ═══ */
+    // Ein Wert p (0 bis 1, aus dem Scrollweg) stellt alles: deshalb laeuft es vor und zurueck gleich,
+    // und „Aufräumen" ist nichts weiter als ein gefuehrter Scroll.
+    (function(){
+      var held=intro.querySelector('.vi-held'), sz=intro.querySelector('.vi-szene');
+      var blatt=document.getElementById('viBlatt'), tisch=intro.querySelector('.vi-tisch');
+      var text=document.getElementById('viHeroFoot'), fertig=document.getElementById('viFertig');
+      if(!held||!sz||!blatt||!tisch) return;
+      function zahlen(s){ return s?s.split(' ').map(Number):null; }
+      var dinge=[].map.call(sz.querySelectorAll('.vi-ding'),function(el,i){
+        var z=el.dataset.ziel, fest=zahlen(/ /.test(z)?z:'');
+        return {el:el, i:i, da:zahlen(el.dataset.da), handy:zahlen(el.dataset.handy), zeile:/^\d$/.test(z)?+z:-1, art:z, fest:fest, dx:0, dy:0, tiefe:0.35+(i*7%10)/12};
+      });
+      var zeilen=[].slice.call(blatt.querySelectorAll('.vi-tage tr'));
+      var W,H,schmal,G,mitte,ziele=[],hoch=0,tief=0,p=-1,zeiger={x:0,y:0},sanft={x:0,y:0},los=0,laeuft=false,fahrt=0,gemeldet=false;
+      function klemm(x){ return x<0?0:x>1?1:x; }
+      function weich(x){ x=klemm(x); return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+      function aus(x){ return 1-Math.pow(1-klemm(x),4); }
+      // offset* kennt keine Transforms: gemessen wird die Endlage, auch waehrend das Blatt noch unten steht
+      function ort(el){ var x=el.offsetWidth/2,y=el.offsetHeight/2; while(el&&el!==sz){ x+=el.offsetLeft; y+=el.offsetTop; el=el.offsetParent; } return {x:x-W/2,y:y-H/2}; }
+      function messen(){
+        W=sz.clientWidth; H=sz.clientHeight; schmal=W<=900;
+        G=schmal?Math.min(1,Math.max(0.5,Math.min(W/390,H/800)*0.72)):Math.min(1.3,Math.max(0.62,Math.min(W/1440,H/830)));
+        mitte=ort(tisch); ziele=zeilen.map(ort);
+        dinge.forEach(function(d){ d.el.style.display=schmal&&!d.handy?'none':''; });
+        // Am Handy ist der Text je nach Sprache und Schriftgroesse verschieden hoch: was oben liegt, rueckt
+        // als Gruppe ueber ihn, was unten liegt, unter ihn. Sonst lag auf 360x640 ein Zettel unter der Ueberschrift.
+        hoch=tief=0;
+        if(schmal){
+          var kopf=text.firstElementChild, fuss=text.lastElementChild, oben=kopf.offsetTop-H/2-6, unten=fuss.offsetTop+fuss.offsetHeight-H/2+6;
+          dinge.forEach(function(d){
+            if(!d.handy) return;
+            var w=d.handy[2]*Math.PI/180, halb=(d.el.offsetHeight*Math.abs(Math.cos(w))+d.el.offsetWidth*Math.abs(Math.sin(w)))/2*G*(d.handy[3]||1), y=d.handy[1]*H/100;
+            if(y<0) hoch=Math.min(hoch,oben-(y+halb)); else tief=Math.max(tief,unten-(y-halb));
+          });
+        }
+        p=-1; weiter();
+      }
+      function stand(){ return klemm(intro.scrollTop/Math.max(1,held.offsetHeight-intro.clientHeight)); }
+      function malen(jetzt){
+        laeuft=false;
+        if(intro.style.display==='none') return;
+        if(!los) los=jetzt;
+        var t=REDUCE?9e9:jetzt-los, q=stand();
+        if(REDUCE) q=q>0.35?1:0;
+        sanft.x+=(zeiger.x-sanft.x)*0.09; sanft.y+=(zeiger.y-sanft.y)*0.09;
+        dinge.forEach(function(d){
+          var h=schmal?d.handy:d.da; if(!h) return;
+          var ein=aus((t-120-d.i*38)/900), gr=G*(h[3]||1);
+          var x=h[0]*W/100*(1+(1-ein)*1.1)+d.dx+sanft.x*d.tiefe*26, y=(h[1]*H/100+(h[1]<0?hoch:tief))*(1+(1-ein)*1.1)+d.dy+sanft.y*d.tiefe*18, r=h[2]+(1-ein)*(d.i%2?46:-46), o=klemm(ein*3);
+          var a,b,zx,zy,zr=0,zg,zo=1;
+          if(d.zeile>=0){ a=0.36+d.zeile*0.09; b=a+0.13; zx=ziele[d.zeile].x; zy=ziele[d.zeile].y; zg=G*0.34; zo=0; }
+          else { a=0.05+d.i*0.011; b=a+0.32;
+            if(d.art==='weg'||(schmal&&d.fest)){ zx=(h[0]<0?-1:1)*W*0.85; zy=h[1]*H/100+H*0.1; zr=h[0]<0?-420:420; zg=gr; if(d.fest) zr=h[2]*3; }
+            else if(d.fest){ zx=d.fest[0]*W/100; zy=d.fest[1]*H/100; zr=d.fest[2]; zg=G*d.fest[3]; }
+            else { zx=mitte.x; zy=mitte.y; zg=gr*0.9; b=a+0.36; }
+          }
+          var e=weich((q-a)/(b-a));
+          x+=(zx-x)*e; y+=(zy-y)*e-Math.sin(Math.PI*e)*70*G; r+=(zr-r)*e; var g=gr+(zg-gr)*e+Math.sin(Math.PI*e)*0.08;
+          if(!zo) o*=1-klemm((e-0.86)/0.14);
+          d.el.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotate('+r.toFixed(2)+'deg) scale('+g.toFixed(3)+')';
+          d.el.style.opacity=o.toFixed(2);
+        });
+        if(q!==p){
+          p=q;
+          var w=klemm(p/0.13), auf=aus((p-0.1)/0.3), f=klemm((p-0.84)/0.1);
+          text.style.opacity=1-w; text.style.transform='translateY('+(-w*40)+'px)'; text.style.visibility=w<1?'':'hidden';
+          tisch.style.transform='translateY('+((1-auf)*H*1.05).toFixed(1)+'px) rotate('+((1-auf)*-9).toFixed(2)+'deg)';
+          zeilen.forEach(function(tr,i){ tr.style.setProperty('--z',weich((p-0.45-i*0.09)/0.09).toFixed(3)); });
+          blatt.classList.toggle('unterschrieben',p>0.89); blatt.classList.toggle('gestempelt',p>0.95);
+          sz.style.setProperty('--fertig',f.toFixed(2)); fertig.style.opacity=f; fertig.style.visibility=f>0?'visible':'hidden';
+          sz.classList.toggle('liegt',p<0.04);
+          if(p>0.95&&!gemeldet){ gemeldet=true; mess('aufgeraeumt'); }
+        }
+        if(t<2400||Math.abs(zeiger.x-sanft.x)+Math.abs(zeiger.y-sanft.y)>0.004) weiter();
+      }
+      function weiter(){ if(!laeuft){ laeuft=true; requestAnimationFrame(malen); } }
+      sz.classList.add('spielt');
+      messen();
+      intro.addEventListener('scroll',weiter,{passive:true});
+      window.addEventListener('resize',messen);
+      if(document.fonts&&document.fonts.ready) document.fonts.ready.then(messen);
+      if(!REDUCE) sz.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; zeiger.x=0.5-e.clientX/W; zeiger.y=0.5-e.clientY/H; weiter(); });
+
+      // Zettel herumschieben, solange noch Chaos ist. Am Handy nur seitlich, senkrecht bleibt Scrollen.
+      dinge.forEach(function(d){
+        d.el.addEventListener('pointerdown',function(e){
+          if(p>0.04||e.button) return;
+          var x=e.clientX-d.dx, y=e.clientY-d.dy;
+          function zieh(m){ d.dx=m.clientX-x; d.dy=m.clientY-y; weiter(); }
+          function ende(){ d.el.classList.remove('zieh'); d.el.removeEventListener('pointermove',zieh); d.el.removeEventListener('pointerup',ende); d.el.removeEventListener('pointercancel',ende); }
+          try{ d.el.setPointerCapture(e.pointerId); }catch(_){}
+          d.el.classList.add('zieh');
+          d.el.addEventListener('pointermove',zieh); d.el.addEventListener('pointerup',ende); d.el.addEventListener('pointercancel',ende);
+        });
+      });
+
+      // Gefuehrter Scroll; wer selbst scrollt oder tippt, uebernimmt sofort.
+      window.viAufraeumen=function(){
+        var von=intro.scrollTop, bis=held.offsetHeight-intro.clientHeight, start=0, ich=++fahrt;
+        if(REDUCE){ intro.scrollTop=bis; return; }
+        requestAnimationFrame(function schritt(jetzt){
+          if(ich!==fahrt) return;
+          if(!start) start=jetzt;
+          var k=klemm((jetzt-start)/4200);
+          intro.scrollTop=von+(bis-von)*(k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2);
+          if(k<1) requestAnimationFrame(schritt);
+        });
+      };
+      ['wheel','touchstart','keydown'].forEach(function(n){ intro.addEventListener(n,function(){ fahrt++; },{passive:true}); });
     })();
 
     /* ═══ AUSGAENGE ═══ */
@@ -114,7 +223,7 @@
     // Hier nur Messung per sendBeacon (sonst verliert das Entladen das Ereignis) und
     // das Intro als gesehen markieren, damit der Rueckweg aufs Dashboard fuehrt.
     window.viZumHeft=function(wo){
-      mess('verlassen_heft_'+(wo==='ende'?'ende':'hero'), {kapitel: weitestes}, {transport:'sendBeacon'});
+      mess('verlassen_heft_'+(/^(?:ende|blatt)$/.test(wo)?wo:'hero'), {kapitel: weitestes}, {transport:'sendBeacon'});
       try{ localStorage.setItem('pro_intro_seen','true'); }catch(e){}
     };
     // Zurueck aus dem Heft: '/' hat kein no-store, der Browser stellt die Seite also aus

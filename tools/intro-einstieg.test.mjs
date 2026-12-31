@@ -116,7 +116,7 @@ pruefe(e && e.opts && e.opts.transport === 'sendBeacon', 'Ende-Link meldet verla
 
 // Zeiterfassung: das Intro geht zu, Ausgang verlassen_zeit
 const Z = seite();
-const zKnopf = Z.doc.querySelector('#viHeroFoot .vi-btn-ghost');
+const zKnopf = Z.doc.querySelector('#viHeroFoot .vi-link');
 klick(Z.w, zKnopf);
 pruefe(aktionen(Z.ereignisse).includes('verlassen_zeit'), 'Zeiten erfassen meldet verlassen_zeit');
 pruefe(Z.w.localStorage.getItem('pro_intro_seen') === 'true', 'Zeiten erfassen markiert das Intro als gesehen');
@@ -183,8 +183,30 @@ for (const [tag, kw, woche] of [
   pruefe(ist === kw + ', ' + woche, tag + ' ergibt ' + kw + ', ' + woche + ' (ist ' + ist + ')');
 }
 pruefe(seite('en', { heute: '2026-12-30' }).doc.getElementById('viWoche').textContent === '28 Dec to 1 Jan', 'EN: Datum auf Englisch');
-pruefe(seite().doc.getElementById('viBlatt').classList.contains('schreibt'), 'das Blatt schreibt sich');
-pruefe(!seite('de', { ruhig: true }).doc.getElementById('viBlatt').classList.contains('schreibt'), 'bei reduzierter Bewegung steht es fertig da');
+// Der Schreibtisch: erst Chaos, nach dem Aufraeumen steht die Woche da. jsdom kennt keine Hoehen, scrollTop 1 ist dort das Ende.
+const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+for (const ruhig of [false, true]) {
+  const S = seite('de', { ruhig }), wie = ruhig ? ' (reduzierte Bewegung)' : '';
+  const blatt = S.doc.getElementById('viBlatt'), intro = S.doc.getElementById('pro-intro'), fertig = S.doc.getElementById('viFertig');
+  await warte(60);
+  pruefe(!blatt.classList.contains('gestempelt') && fertig.style.visibility === 'hidden', 'am Anfang ist nichts gestempelt und der zweite Knopf nicht erreichbar' + wie);
+  intro.scrollTop = 1; intro.dispatchEvent(new S.w.Event('scroll'));
+  await warte(60);
+  pruefe(blatt.classList.contains('unterschrieben') && blatt.classList.contains('gestempelt') && fertig.style.visibility === 'visible', 'nach dem Aufraeumen: unterschrieben, gestempelt, Knopf da' + wie);
+  pruefe([...blatt.querySelectorAll('.vi-tage tr')].every((tr) => +tr.style.getPropertyValue('--z') === 1), 'alle fuenf Tage sind geschrieben' + wie);
+  pruefe(S.doc.getElementById('viHeroFoot').style.visibility === 'hidden', 'der erste Text ist dann weg, auch fuer die Tab-Taste' + wie);
+  pruefe(aktionen(S.ereignisse).filter((a) => a === 'aufgeraeumt').length === 1, '„aufgeraeumt" wird genau einmal gemeldet' + wie);
+  intro.scrollTop = 0; intro.dispatchEvent(new S.w.Event('scroll'));
+  await warte(60);
+  pruefe(!blatt.classList.contains('gestempelt'), 'zurueckgescrollt ist wieder Chaos' + wie);
+}
+{
+  const S = seite(), D = [...S.doc.querySelectorAll('.vi-ding')];
+  const zahl = (x, n) => { const l = x.split(' ').map(Number); return l.length >= n && l.every(Number.isFinite); };
+  pruefe([0, 1, 2, 3, 4].every((n) => D.filter((d) => d.dataset.ziel === String(n) && d.dataset.handy).length === 1), 'zu jedem Tag gehoert genau ein Zettel, auch am Handy');
+  pruefe(D.length > 15 && D.every((d) => zahl(d.dataset.da, 3) && (!d.dataset.handy || zahl(d.dataset.handy, 3)) && (/^([0-4]|stapel|weg)$/.test(d.dataset.ziel) || zahl(d.dataset.ziel, 4))), D.length + ' Dinge mit gueltiger Lage und gueltigem Ziel');
+  pruefe(/viAufraeumen/.test(S.doc.querySelector('#viHeroFoot .vi-btn-ghost').getAttribute('onclick')) && typeof S.w.viAufraeumen === 'function', '„Aufräumen" ist verdrahtet');
+}
 
 // Reiter „Heft“ in der Navigation: ein echter Link, das Ziel folgt der Seitensprache.
 function heftReiter(lang) {
@@ -207,7 +229,8 @@ if (existsSync(EN)) {
   const href = (sel) => { const el = en.querySelector(sel); return el ? el.getAttribute('href') : null; };
   pruefe(href('#viHeroFoot .vi-btn-main') === '/en/berichtsheft/', 'EN: Hero-Link zeigt auf /en/berichtsheft/ (ist ' + href('#viHeroFoot .vi-btn-main') + ')');
   pruefe(text('#viHeroFoot .vi-btn-main') === 'Write your report book', 'EN: Hero-Link heisst „Write your report book" (ist ' + text('#viHeroFoot .vi-btn-main') + ')');
-  pruefe(text('#viHeroFoot .vi-btn-ghost') === 'Track your hours', 'EN: Nebenweg heisst „Track your hours" (ist ' + text('#viHeroFoot .vi-btn-ghost') + ')');
+  pruefe(text('#viHeroFoot .vi-link') === 'I only want to track time', 'EN: Nebenweg heisst „I only want to track time" (ist ' + text('#viHeroFoot .vi-link') + ')');
+  pruefe(text('#viHeroFoot .vi-btn-ghost') === 'Tidy up', 'EN: „Aufräumen" heisst „Tidy up" (ist ' + text('#viHeroFoot .vi-btn-ghost') + ')');
   pruefe(href('#viEnd a.vi-cta') === '/en/berichtsheft/', 'EN: Ende-Link zeigt auf /en/berichtsheft/');
   pruefe(text('#viEnd a.vi-cta') === 'Write your report book', 'EN: Ende-Link ist uebersetzt (ist ' + text('#viEnd a.vi-cta') + ')');
   pruefe(href('.setup-card__heft a') === '/en/berichtsheft/', 'EN: Link in der Einrichtung zeigt auf /en/berichtsheft/');

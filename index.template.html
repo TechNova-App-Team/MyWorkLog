@@ -308,7 +308,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
 <meta name="rating" content="general">
 <meta name="referrer" content="origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
-<meta name="generator" content="MyWorkLog v10.9.0">
+<meta name="generator" content="MyWorkLog v10.9.1">
 
 <!-- ===== CANONICAL & ALTERNATE ===== -->
 <link rel="canonical" href="https://myworklog.de/">
@@ -398,7 +398,7 @@ html.mwl-start.mwl-start-aus::after{opacity:0;transform:scale(1.06)}
       "applicationSubCategory": "Zeiterfassung",
       "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
       "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-      "softwareVersion": "10.9.0",
+      "softwareVersion": "10.9.1",
       "datePublished": "2025-01-01",
       "dateModified": "2026-12-31",
       "inLanguage": "de",
@@ -771,8 +771,8 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 <!-- Skip-to-content für Barrierefreiheit -->
 <a href="#mainContent" class="skip-link">Zum Inhalt springen</a>
 
-<!-- STARTSEITE (Erstbesuch, #pro-intro) — seit v10.7.0 eine normale, kurze Seite: links was es
-     ist, rechts ein Heftblatt, das sich einmal vollschreibt. Bis v10.6.0 stand hier eine
+<!-- STARTSEITE (Erstbesuch, #pro-intro) — seit v10.9.1 ein Schreibtisch voller Zettel, der
+     sich beim Scrollen aufraeumt: aus dem Gekritzel wird die fertige Woche. Bis v10.6.0 stand hier eine
      3D-Kamerafahrt durch sieben Stationen (Tag intro-backup-v10.6.0). Raus, weil von 351
      Erstbesuchern in 45 Tagen 25 ueberhaupt gescrollt haben und 9 ans Ende kamen; die Stoppuhr
      verdeckte am PC das Wort „Berichtsheft“. Die Kamerafahrt lebt auf /about/ weiter.
@@ -780,52 +780,92 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 <div id="pro-intro" style="display: none;">
   <div class="vi-seite" id="viStage">
 
-    <header class="vi-kopf">
-      <p class="vi-marke" translate="no"><svg viewBox="2 2 60 60" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="currentColor"/></svg><span>MyWorkLog</span></p>
-      <!-- Wer die App schon kennt (neuer Browser, geloeschte Daten), kommt hier ohne Umweg hinein. -->
-      <button type="button" class="vi-btn vi-btn-klein" onclick="finishIntro('skip')">Zur App</button>
-    </header>
-
+    <!-- Der Schreibtisch am Sonntagabend: beim Scrollen (oder „Aufräumen“) fliegt jeder Zettel in seine Zeile,
+         der Rest legt sich rechtwinklig hin. landing.js liest je Ding: data-da / data-handy = Mitte in % von
+         Breite und Hoehe, Drehung, Groesse; data-ziel = Zeile 0 bis 4, „stapel“ (unters Blatt), „weg“ oder ein Platz. -->
     <section class="vi-held">
-      <div class="vi-held-text" id="viHeroFoot">
-        <!-- Die erste Aussage der Seite fuer Suchmaschinen. „Berichtsheft“ gehoert hinein (Keyword-Planer 11/2026). -->
-        <h1 class="vi-h1">Schreib hier dein Berichtsheft</h1>
-        <p class="vi-lede">Trag ein, was du in der Woche gemacht hast. Dein Ausbilder zeichnet online ab, und am Ende hast du das PDF für die IHK.</p>
-        <!-- Haupteinstieg = Berichtsheft (20.12.2026): von 248 Startseiten-Besuchern in 30 Tagen
-             sahen 144 das Berichtsheft nie, nur 4 legten einen Zeiteintrag an. Echter Link, damit
-             i18n-build ihn auf /en/berichtsheft/ umschreibt und er ohne JS geht. -->
-        <div class="vi-hero-cta">
-          <a class="vi-btn vi-btn-main" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('hero')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('hero')">Berichtsheft schreiben</a>
-          <button type="button" class="vi-btn vi-btn-ghost" onclick="finishIntro('zeit')">Zeiten erfassen</button>
-        </div>
-        <p class="vi-klein">Kostenlos, ohne Konto, läuft auch ohne Netz</p>
-      </div>
+      <div class="vi-szene">
+        <header class="vi-kopf">
+          <p class="vi-marke" translate="no"><svg viewBox="2 2 60 60" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="currentColor"/></svg><span>MyWorkLog</span></p>
+          <!-- Wer die App schon kennt (neuer Browser, geloeschte Daten), kommt hier ohne Umweg hinein. -->
+          <button type="button" class="vi-btn vi-btn-klein" onclick="finishIntro('skip')">Zur App</button>
+        </header>
+        <div class="vi-unterlage" aria-hidden="true"><svg viewBox="0 0 1000 560" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M96 402v78M122 400v82M70 426l80-3M68 454l84-2M76 408l14 14m0-14-14 14M132 464l12 12m0-12-12 12"/><circle cx="109" cy="440" r="8"/><path d="M842 96c-14-20 18-32 26-10 8 24-34 34-44 8-10-30 34-50 56-24 20 28-10 60-42 50"/><path d="M806 446l46-16 40 20-44 18zM806 446v44l42 24v-46M848 514l44-22v-42"/><path d="M150 112l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3zM505 512c30-14 58 12 88-2s54 10 84-4M682 498l14 8-10 12"/></svg></div>
 
-      <!-- Beispielinhalt, kein Seitentext: data-nosnippet. Woche und Datum setzt landing.js auf heute;
-           ohne JavaScript bleibt das Blatt fertig ausgefuellt liegen. -->
-      <div class="vi-tisch" data-nosnippet>
-        <article class="vi-blatt" id="viBlatt">
-          <header class="vi-bk"><p class="vi-bt">Ausbildungsnachweis</p><p class="vi-kw" id="viKw">KW 50</p></header>
-          <dl class="vi-bf">
-            <div><dt>Name</dt><dd translate="no">Emma Vogt</dd></div>
-            <div><dt>Woche</dt><dd id="viWoche">7.12. bis 11.12.</dd></div>
-            <div><dt>Ausbildungsberuf</dt><dd>Kauffrau für Büromanagement</dd></div>
-            <div><dt>Abteilung</dt><dd>Einkauf</dd></div>
-          </dl>
-          <table class="vi-tage">
-            <tbody>
-              <tr><th scope="row">Mo</th><td><span>Drei Angebote für Büromöbel eingeholt und verglichen</span></td><td><span>8 h</span></td></tr>
-              <tr><th scope="row">Di</th><td><span>Bestellung nach Freigabe geschrieben und verschickt</span></td><td><span>8 h</span></td></tr>
-              <tr><th scope="row">Mi</th><td><span>Berufsschule: Kaufvertrag, Pflichten von Käufer und Verkäufer</span></td><td><span>8 h</span></td></tr>
-              <tr><th scope="row">Do</th><td><span>Lieferschein mit der Bestellung abgeglichen, Wareneingang gebucht</span></td><td><span>8 h</span></td></tr>
-              <tr><th scope="row">Fr</th><td><span>Eingangsrechnungen geprüft, Ablage nach Aktenplan aktualisiert</span></td><td><span>6 h</span></td></tr>
-            </tbody>
-          </table>
-          <footer class="vi-bu">
-            <div class="vi-feld"><p class="vi-hand" translate="no">E. Vogt</p><p class="vi-fl">Auszubildende/r</p></div>
-            <div class="vi-feld"><p class="vi-stempel">Geprüft</p><p class="vi-fl">Freigabe Ausbilder/in</p></div>
-          </footer>
-        </article>
+        <div class="vi-dinge" aria-hidden="true" data-nosnippet>
+          <div class="vi-ding" data-da="-13 45 5" data-ziel="stapel"><div class="vi-formular"><b>Stundenzettel</b><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="vi-ding" data-da="44 43 -11" data-ziel="stapel"><div class="vi-umschlag"><span>An die IHK</span><s></s></div></div>
+          <div class="vi-ding" data-da="-45 -33 7" data-handy="-41 19 8 .62" data-ziel="stapel"><div class="vi-abriss"><b>Sonntag</b><span>22:47</span></div></div>
+          <div class="vi-ding" data-da="40 -29 0" data-handy="37 45 0 .85" data-ziel="41 -29 0 .8"><svg class="vi-tasse" viewBox="0 0 200 200"><defs><radialGradient id="viKaffee" cx=".42" cy=".36"><stop offset="0" stop-color="#7a4a28"/><stop offset=".55" stop-color="#4a2915"/><stop offset="1" stop-color="#2a150a"/></radialGradient></defs><circle cx="100" cy="106" r="92" fill="#000" opacity=".32"/><circle cx="100" cy="100" r="92" fill="#d9dce3"/><circle cx="100" cy="100" r="80" fill="#c5c9d2"/><circle cx="100" cy="100" r="78" fill="#e6e8ed"/><path d="M142 122l38 24" stroke="#f4f5f8" stroke-width="17" stroke-linecap="round"/><circle cx="100" cy="100" r="58" fill="#f7f8fa"/><circle cx="100" cy="100" r="50" fill="url(#viKaffee)"/><path d="M66 88a37 37 0 0 1 29-24" fill="none" stroke="#c89b74" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg></div>
+          <div class="vi-ding" data-da="-40 24 -12" data-handy="-31 37 -11 .92" data-ziel="41 13 0 .84"><div class="vi-telefon"><p>22:47</p><b translate="no">Lea</b><span>weißt du noch was wir donnerstag gemacht haben</span><span class="er">lager?</span><span>das war mittwoch</span><span class="er">dann keine ahnung</span><span>muss heft schreiben hilfe</span></div></div>
+          <div class="vi-ding" data-da="22 45 -6" data-ziel="36 43 0 .5"><div class="vi-zollstock"><u>10</u><u>20</u><u>30</u><u>40</u><u>50</u></div></div>
+          <div class="vi-ding" data-da="42 20 13" data-ziel="30 -27 0 .82"><div class="vi-rechner"><b>38</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="vi-ding" data-da="-44 -5 9" data-ziel="30.5 33 1 .62"><div class="vi-haft" style="--f:#a5d5ee">Unterschrift holen!</div></div>
+          <div class="vi-ding" data-da="-32 4 -4" data-ziel="stapel"><div class="vi-karte">Frau Kaya fragen: welche Abteilung war das??</div></div>
+          <div class="vi-ding" data-da="23 27 7" data-handy="43 19 8 .66" data-ziel="30.2 33 -2 .62"><div class="vi-haft" style="--f:#b9e39b">Was war Donnerstag???</div></div>
+          <div class="vi-ding" data-da="5 39 -4" data-handy="6 45 -5 .8" data-ziel="30.4 33 0 .62"><div class="vi-haft" style="--f:#f3b0c3">KW 47 bis 51 nach&shy;tragen!!!</div></div>
+          <div class="vi-ding" data-da="31 -15 -8" data-ziel="stapel"><div class="vi-karo vi-fetzen">8 h? 7,5?</div></div>
+          <div class="vi-ding" data-da="-25 -34 42" data-handy="-12 -26 18 .66" data-ziel="28.4 8 90 .8"><div class="vi-kuli"></div></div>
+          <div class="vi-ding" data-da="9 -42 -17" data-ziel="32 8 90 .8"><div class="vi-marker"></div></div>
+          <div class="vi-ding" data-da="-27 41 0" data-ziel="weg"><svg class="vi-ball" viewBox="0 0 100 100"><path d="M22 20 48 6l28 9 17 27-5 32-25 20-35-3L7 66 8 38z" fill="#d9dbe0"/><path d="M22 20 48 6l-6 26-34 6zM93 42 64 50l24 24zM42 32l22 18-30 12zM28 91l6-29 29 32z" fill="#f4f5f7"/><path d="M48 6l28 9-12 35-22-18zM8 38l34-6-8 30-27 4zM64 50l24 24-25 20-29-32z" fill="#b3b7c0"/></svg></div>
+          <div class="vi-ding" data-da="33 -3 70" data-ziel="weg"><svg class="vi-ball klein" viewBox="0 0 100 100"><path d="M22 20 48 6l28 9 17 27-5 32-25 20-35-3L7 66 8 38z" fill="#f0d977"/><path d="M22 20 48 6l-6 26-34 6zM93 42 64 50l24 24zM42 32l22 18-30 12zM28 91l6-29 29 32z" fill="#f9eba6"/><path d="M48 6l28 9-12 35-22-18zM8 38l34-6-8 30-27 4zM64 50l24 24-25 20-29-32z" fill="#cdb34e"/></svg></div>
+          <div class="vi-ding" data-da="8 -28 -5" data-ziel="30.3 33 3 .5"><div class="vi-krepp">HEFT!!!</div></div>
+          <!-- Die fuenf Tage -->
+          <div class="vi-ding" data-da="-33 -26 -7" data-handy="-29 -34 -8 .9" data-ziel="0"><div class="vi-haft" style="--f:#f5e27a">Mo: 3 Angebote, Stühle. oder 4?</div></div>
+          <div class="vi-ding" data-da="25 -35 6" data-handy="36 -29 7 .82" data-ziel="1"><div class="vi-schein"><b>Lieferschein</b><i></i><i></i><span>Di Bestellung raus, Chefin hat ok gesagt</span></div></div>
+          <div class="vi-ding" data-da="-9 -36 3" data-handy="3 -37 3 .85" data-ziel="2"><div class="vi-karo">Mi Schule, Kauf&shy;vertrag, Rest vergessen</div></div>
+          <div class="vi-ding" data-da="-23 32 -6" data-handy="11 27 -5 .85" data-ziel="3"><div class="vi-karton">Do Paket kam, 2 Stühle fehlen!!</div></div>
+          <div class="vi-ding" data-da="36 6 8" data-handy="37 33 8 .85" data-ziel="4"><div class="vi-bon"><b>Bäckerei</b><p><span>1 Kaffee</span><span>2,40</span></p><p><span>1 Brezel</span><span>1,10</span></p><em>Fr Rechnungen + Ablage, um 2 heim</em></div></div>
+        </div>
+
+        <div class="vi-held-text" id="viHeroFoot">
+          <!-- Die erste Aussage der Seite fuer Suchmaschinen. „Berichtsheft“ gehoert hinein (Keyword-Planer 11/2026). -->
+          <h1 class="vi-h1">Aus Zetteln wird dein Berichtsheft</h1>
+          <p class="vi-lede">Schreib auf, was du noch weißt. Daraus wird eine Woche, die dein Ausbilder online abzeichnet, und am Ende das PDF für die IHK.</p>
+          <!-- Haupteinstieg = Berichtsheft (20.12.2026): von 248 Startseiten-Besuchern in 30 Tagen
+               sahen 144 das Berichtsheft nie, nur 4 legten einen Zeiteintrag an. Echter Link, damit
+               i18n-build ihn auf /en/berichtsheft/ umschreibt und er ohne JS geht. -->
+          <div class="vi-hero-cta">
+            <a class="vi-btn vi-btn-main" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('hero')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('hero')">Berichtsheft schreiben</a>
+            <button type="button" class="vi-btn vi-btn-ghost" onclick="if(window.viAufraeumen)viAufraeumen()">Aufräumen</button>
+          </div>
+          <p class="vi-klein"><span>Kostenlos und ohne Konto.</span> <button type="button" class="vi-link" onclick="finishIntro('zeit')">Ich will nur Zeiten erfassen</button></p>
+        </div>
+
+        <!-- Beispielinhalt, kein Seitentext: data-nosnippet. Woche und Datum setzt landing.js auf heute;
+             ohne JavaScript bleibt das Blatt fertig ausgefuellt liegen. -->
+        <div class="vi-tisch" data-nosnippet>
+          <article class="vi-blatt" id="viBlatt">
+            <header class="vi-bk"><p class="vi-bt">Ausbildungsnachweis</p><p class="vi-kw" id="viKw">KW 50</p></header>
+            <dl class="vi-bf">
+              <div><dt>Name</dt><dd translate="no">Emma Vogt</dd></div>
+              <div><dt>Woche</dt><dd id="viWoche">7.12. bis 11.12.</dd></div>
+              <div><dt>Ausbildungsberuf</dt><dd>Kauffrau für Büromanagement</dd></div>
+              <div><dt>Abteilung</dt><dd>Einkauf</dd></div>
+            </dl>
+            <table class="vi-tage">
+              <tbody>
+                <tr><th scope="row">Mo</th><td><span>Drei Angebote für Büromöbel eingeholt und verglichen</span></td><td><span>8 h</span></td></tr>
+                <tr><th scope="row">Di</th><td><span>Bestellung nach Freigabe geschrieben und verschickt</span></td><td><span>8 h</span></td></tr>
+                <tr><th scope="row">Mi</th><td><span>Berufsschule: Kaufvertrag, Pflichten von Käufer und Verkäufer</span></td><td><span>8 h</span></td></tr>
+                <tr><th scope="row">Do</th><td><span>Lieferschein mit der Bestellung abgeglichen, Wareneingang gebucht</span></td><td><span>8 h</span></td></tr>
+                <tr><th scope="row">Fr</th><td><span>Eingangsrechnungen geprüft, Ablage nach Aktenplan aktualisiert</span></td><td><span>6 h</span></td></tr>
+              </tbody>
+            </table>
+            <footer class="vi-bu">
+              <div class="vi-feld"><p class="vi-hand" translate="no">E. Vogt</p><p class="vi-fl">Auszubildende/r</p></div>
+              <div class="vi-feld"><p class="vi-stempel">Geprüft</p><p class="vi-fl">Freigabe Ausbilder/in</p></div>
+            </footer>
+          </article>
+        </div>
+
+        <div class="vi-fertig" id="viFertig">
+          <h2 class="vi-h2">Fertig, und niemand musste Lea fragen</h2>
+          <p class="vi-p">Stichworte reichen. Der Assistent macht ganze Sätze daraus, und du siehst, welche Woche noch fehlt.</p>
+          <div class="vi-hero-cta">
+            <a class="vi-btn vi-btn-main" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('blatt')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('blatt')">Meine Woche schreiben</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -886,20 +926,20 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
         <a href="/about/">Über MyWorkLog</a>
         <a href="/Impressum/">Impressum</a>
         <a href="/DSGVO/">Datenschutz</a>
-        <span class="vi-ver" data-app-version translate="no">v10.9.0</span>
+        <span class="vi-ver" data-app-version translate="no">v10.9.1</span>
       </nav>
     </section>
 
   </div>
 
-    <link rel="stylesheet" href="/components/landing/landing.css?v=37fb7221f6">
+    <link rel="stylesheet" href="/components/landing/landing.css?v=29333823c8">
 
     <!-- async statt defer: braucht nur den Block darueber und mwlEvent aus dem Kopf. Mit defer
          wartete die Startseite auf alle App-Skripte. Die Adresse wird vorher festgehalten: Import,
          Cloud-Login, Shortcuts und Ordner nehmen ihre Kennung bei DOMContentLoaded heraus, und auf
          async wartet DOMContentLoaded nicht. Ohne die Zeile laege die Startseite ueber dem Dialog. -->
     <script>window.mwlEinstieg={search:location.search,hash:location.hash};</script>
-    <script async src="/components/landing/landing.js?v=76c725bff9"></script>
+    <script async src="/components/landing/landing.js?v=a5ec1ad65b"></script>
 </div>
 
 

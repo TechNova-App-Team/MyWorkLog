@@ -1,6 +1,6 @@
 /* ═══ STARTSEITE (Erstbesuch, #pro-intro) ═══
-   Dunkler Tisch, ein helles Blatt: das Heftblatt ist das Einzige mit Farbe, alles
-   andere bleibt ruhig. Grundfarben sind die der App (--bg-deep, --text-main), damit
+   Der Schreibtisch am Sonntagabend: Zettel, Handy, Kaffee, und beim Scrollen raeumt er sich
+   auf. Farbe tragen nur die Dinge auf dem Tisch, die Seite selbst bleibt ruhig. Grundfarben sind die der App (--bg-deep, --text-main), damit
    Startseite und App dieselbe Flaeche haben; der Nutzer fand das Dashboard nach dem
    alten Pastell-Intro „eine komplett andere App“ (04.10.2026). Papier, Kuli und
    Rotstift haben dieselben Werte wie auf /ausbilder/ (ausbilder-heft.css). */
@@ -28,7 +28,8 @@
 #pro-intro * { box-sizing: border-box; margin: 0; }
 #pro-intro.vi-geht { opacity: 0; transition: opacity 0.24s ease; }
 
-#pro-intro .vi-seite { max-width: 1360px; margin-inline: auto; padding-inline: var(--vi-innen); }
+/* Die Szene geht ueber die ganze Breite, alles darunter steht in der Spalte. */
+#pro-intro .vi-teil, #pro-intro .vi-end { width: min(100% - 2 * var(--vi-innen), 1360px - 2 * var(--vi-innen)); margin-inline: auto; }
 
 /* ── Kopf ── */
 #pro-intro .vi-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
@@ -53,27 +54,91 @@
 }
 #pro-intro .vi-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* ── Erster Bildschirm ── */
-/* 100svh minus Kopf minus ein Streifen: der naechste Abschnitt schaut unten herein und
-   macht ein „Scrollen“-Schild ueberfluessig. */
-#pro-intro .vi-held {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(32px, 6vw, 96px);
-    min-height: calc(100svh - 76px - 56px); padding-block: 24px 56px;
+/* ── Erster Bildschirm: der Schreibtisch ── */
+/* .vi-held gibt den Scrollweg vor, .vi-szene bleibt dabei stehen. Alle Lagen setzt landing.js. */
+#pro-intro .vi-held { position: relative; height: 290vh; height: 290svh; }
+#pro-intro .vi-szene {
+    position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; isolation: isolate;
+    background: radial-gradient(58% 62% at 50% 40%, color-mix(in srgb, var(--bg-deep) 80%, #5b76c4) 0, transparent 100%), var(--bg-deep);
 }
+#pro-intro .vi-szene .vi-kopf { position: absolute; z-index: 30; inset: 0 0 auto; padding-inline: var(--vi-innen); }
+#pro-intro .vi-kopf .vi-btn { background: color-mix(in srgb, var(--bg-deep) 82%, transparent); }
+/* Schreibunterlage mit Kritzeleien */
+#pro-intro .vi-unterlage {
+    position: absolute; z-index: 0; left: 50%; top: 53%; width: min(86vw, 1500px); aspect-ratio: 1000 / 560; transform: translate(-50%, -50%) rotate(-1.6deg);
+    border-radius: 14px; background: color-mix(in srgb, var(--bg-deep) 88%, #6f8be0); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 40px 90px -30px #000; color: rgba(190, 208, 255, 0.2);
+}
+#pro-intro .vi-unterlage::after { content: ''; position: absolute; right: 17%; top: 15%; width: 150px; height: 150px; border-radius: 50%; border: 7px solid rgba(150, 96, 52, 0.26); border-left-color: rgba(150, 96, 52, 0.08); }
+#pro-intro .vi-unterlage svg { width: 100%; height: 100%; opacity: calc(1 - var(--fertig, 0)); }
+#pro-intro .vi-held-text { position: absolute; z-index: 10; inset: 0; display: grid; align-content: center; justify-items: center; padding: 40px var(--vi-innen) 0; text-align: center; pointer-events: none; }
+#pro-intro .vi-held-text::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 52%; width: min(1000px, 118vw); height: 560px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--bg-deep) 88%, transparent) 45%, transparent); }
+#pro-intro .vi-held-text a, #pro-intro .vi-held-text button { pointer-events: auto; }
 /* Die Untergrenze in rem waechst mit der Schriftgroesse des Nutzers, das min() haelt „Berichtsheft“
    dabei in der Spalte: bei 200 % ragte das Wort bei 320 px sonst hinaus und wurde abgeschnitten. */
 #pro-intro .vi-h1 {
-    font-family: var(--font-display); font-weight: 600;
-    font-size: clamp(min(2.875rem, 7vw), 5.4vw, 5rem); line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: anywhere;
+    max-width: 15ch; font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(min(2.875rem, 7vw), min(5.8vw, 10.4vh), 6rem); line-height: 1.02; letter-spacing: -0.022em; text-wrap: balance; overflow-wrap: anywhere;
 }
-#pro-intro .vi-lede { max-width: 44ch; margin-top: 24px; font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem); line-height: 1.55; color: var(--text-muted); text-wrap: pretty; }
-#pro-intro .vi-held .vi-hero-cta { margin-top: 36px; }
-#pro-intro .vi-klein { margin-top: 20px; font-size: 0.9375rem; color: var(--text-muted); }
+#pro-intro .vi-lede { max-width: 46ch; margin-top: 22px; font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem); line-height: 1.5; color: color-mix(in srgb, var(--text-main) 78%, var(--bg-deep)); text-wrap: pretty; }
+#pro-intro .vi-held-text .vi-hero-cta { justify-content: center; margin-top: 30px; }
+#pro-intro .vi-held-text .vi-btn-ghost { background: var(--bg-deep); border-color: color-mix(in srgb, var(--text-main) 30%, transparent); }
+#pro-intro .vi-klein { margin-top: 18px; font-size: 0.9375rem; color: color-mix(in srgb, var(--text-main) 70%, var(--bg-deep)); }
+#pro-intro .vi-link { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+#pro-intro .vi-link:hover { color: var(--text-main); }
+
+/* ── Was herumliegt ── */
+/* Aussen bewegt landing.js, innen liegt das Aussehen: so bleibt jede Schattenebene unangetastet, wenn sich etwas bewegt. */
+#pro-intro .vi-ding { position: absolute; z-index: 2; left: 50%; top: 50%; opacity: 0; will-change: transform; user-select: none; -webkit-user-select: none; touch-action: pan-y; font: 600 32px/1 var(--vi-hand); color: #1c2a55; }
+#pro-intro .vi-ding[data-ziel="0"], #pro-intro .vi-ding[data-ziel="1"], #pro-intro .vi-ding[data-ziel="2"], #pro-intro .vi-ding[data-ziel="3"], #pro-intro .vi-ding[data-ziel="4"] { z-index: 6; }
+#pro-intro .liegt .vi-ding { cursor: grab; }
+#pro-intro .liegt .vi-ding.zieh { z-index: 9; cursor: grabbing; }
+#pro-intro .vi-ding > * { transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@media (hover: hover) and (pointer: fine) { #pro-intro .liegt .vi-ding:hover > * { transform: scale(1.05) rotate(-1.5deg); } }
+#pro-intro .vi-haft {
+    width: 172px; min-height: 164px; padding: 26px 16px 18px; border-radius: 1px 2px 46px 2px / 1px 2px 9px 2px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.09) 0, transparent 16%), linear-gradient(140deg, transparent 62%, rgba(255,255,255,0.4) 88%, rgba(0,0,0,0.05)), var(--f);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.35), 0 5px 7px rgba(0,0,0,0.25), 10px 26px 26px -14px rgba(0,0,0,0.75);
+}
+#pro-intro .vi-karo, #pro-intro .vi-karton, #pro-intro .vi-bon, #pro-intro .vi-krepp { filter: drop-shadow(0 1px 1px rgba(0,0,0,0.4)) drop-shadow(0 14px 13px rgba(0,0,0,0.5)); }
+#pro-intro .vi-karo { position: relative; width: 236px; padding: 30px 22px 30px 40px; }
+#pro-intro .vi-karo::before {
+    content: ''; position: absolute; z-index: -1; inset: 0; clip-path: polygon(0 5%, 6% 2%, 13% 6%, 22% 1%, 31% 5%, 43% 2%, 52% 6%, 64% 1%, 73% 5%, 84% 2%, 93% 6%, 100% 3%, 100% 100%, 0 100%);
+    background: linear-gradient(90deg, transparent 27px, rgba(214,86,86,0.5) 27px 28px, transparent 28px), repeating-linear-gradient(rgba(74,120,190,0.28) 0 1px, transparent 1px 17px), repeating-linear-gradient(90deg, rgba(74,120,190,0.28) 0 1px, transparent 1px 17px), linear-gradient(110deg, #fbfbf9 40%, #e9eaec 52%, #f8f8f6 54%);
+}
+#pro-intro .vi-fetzen { width: 134px; padding: 24px 14px 22px 34px; }
+#pro-intro .vi-karton { position: relative; width: 246px; padding: 28px 24px 30px; font-size: 35px; color: #2b190a; }
+#pro-intro .vi-karton::before { content: ''; position: absolute; z-index: -1; inset: 0; clip-path: polygon(1% 0, 98% 2%, 100% 22%, 98% 38%, 100% 62%, 97% 100%, 62% 97%, 40% 100%, 0 98%, 2% 60%, 0 34%); background: repeating-linear-gradient(90deg, rgba(80,46,16,0.13) 0 2px, transparent 2px 9px), linear-gradient(170deg, #c49a6c, #a97c4d); }
+#pro-intro .vi-bon { position: relative; width: 178px; padding: 22px 16px 30px; font: 500 13px/1.6 var(--font-mono); color: #3a3c43; }
+#pro-intro .vi-bon::before { content: ''; position: absolute; z-index: -1; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 97%, 94% 100%, 88% 97%, 82% 100%, 76% 97%, 70% 100%, 64% 97%, 58% 100%, 52% 97%, 46% 100%, 40% 97%, 34% 100%, 28% 97%, 22% 100%, 16% 97%, 10% 100%, 4% 97%, 0 100%); background: linear-gradient(100deg, #fafafa 30%, #dfe0e4 48%, #f6f6f7 60%); }
+#pro-intro .vi-bon b { display: block; text-align: center; } #pro-intro .vi-bon p { display: flex; justify-content: space-between; }
+#pro-intro .vi-bon em { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #9a9ca4; font: 600 30px/1 var(--vi-hand); color: #1c2a55; }
+#pro-intro .vi-schein { width: 250px; padding: 14px 18px 18px; border-radius: 2px; background: linear-gradient(120deg, #f6d9de, #eec6cf); box-shadow: 0 1px 1px rgba(0,0,0,0.35), 0 20px 26px -12px rgba(0,0,0,0.75); }
+#pro-intro .vi-schein b, #pro-intro .vi-formular b { display: block; margin-bottom: 8px; font: 600 14px/1.2 var(--font-main); color: #6a2f3e; }
+#pro-intro .vi-schein i, #pro-intro .vi-formular i { display: block; height: 15px; border: 1px solid rgba(106,47,62,0.35); border-bottom: 0; }
+#pro-intro .vi-schein span { display: block; padding-top: 12px; border-top: 1px solid rgba(106,47,62,0.35); }
+#pro-intro .vi-formular { width: 330px; padding: 20px 22px 26px; background: #eef0f3; border-radius: 2px; box-shadow: 0 1px 1px rgba(0,0,0,0.35), 0 20px 26px -12px rgba(0,0,0,0.75); }
+#pro-intro .vi-formular b { color: #3b4254; font-size: 17px; } #pro-intro .vi-formular i { height: 27px; border-color: #a5adbd; background: linear-gradient(90deg, transparent 22%, #a5adbd 22% calc(22% + 1px), transparent calc(22% + 1px) 60%, #a5adbd 60% calc(60% + 1px), transparent calc(60% + 1px)); }
+#pro-intro .vi-formular i:last-child { border-bottom: 1px solid #a5adbd; }
+#pro-intro .vi-umschlag { position: relative; width: 300px; height: 176px; padding: 84px 0 0 104px; font-size: 32px; border-radius: 3px; background: linear-gradient(160deg, #f2efe8, #dcd8ce); box-shadow: 0 1px 1px rgba(0,0,0,0.35), 0 20px 26px -12px rgba(0,0,0,0.75); }
+#pro-intro .vi-umschlag s { position: absolute; right: 16px; top: 14px; width: 40px; height: 48px; border: 3px dotted #f2efe8; background: linear-gradient(135deg, #234c92, #6f95d8); }
+#pro-intro .vi-abriss { width: 150px; overflow: hidden; border-radius: 4px; background: #f8f8f7; text-align: center; box-shadow: 0 1px 1px rgba(0,0,0,0.35), 0 4px 0 -1px #d5d6da, 0 7px 0 -2px #bfc1c7, 0 24px 26px -10px rgba(0,0,0,0.75); }
+#pro-intro .vi-abriss b { display: block; padding: 9px 0; background: var(--vi-rot); color: #fff; font: 600 17px/1.2 var(--font-main); } #pro-intro .vi-abriss span { display: block; padding: 20px 0 24px; font: 600 42px/1 var(--font-display); color: var(--vi-tinte); letter-spacing: -0.02em; }
+#pro-intro .vi-karte { width: 232px; padding: 40px 18px 26px; border-radius: 4px; background: linear-gradient(transparent 32px, rgba(191,58,48,0.55) 32px 34px, transparent 34px), repeating-linear-gradient(transparent 0 27px, rgba(35,76,146,0.2) 27px 28px) 0 34px, #fbfaf5; box-shadow: 0 1px 1px rgba(0,0,0,0.35), 0 18px 24px -12px rgba(0,0,0,0.75); }
+#pro-intro .vi-krepp { padding: 9px 30px 8px; font-size: 38px; line-height: 1; color: #16171a; background: repeating-linear-gradient(92deg, rgba(120,90,30,0.1) 0 1px, transparent 1px 4px), #ecdcae; clip-path: polygon(0 6%, 2% 22%, 0 38%, 2% 55%, 0 74%, 2% 100%, 99% 97%, 100% 80%, 98% 62%, 100% 44%, 98% 25%, 100% 0); }
+#pro-intro .vi-telefon { display: flex; flex-direction: column; gap: 7px; width: 226px; height: 440px; padding: 16px 14px; border: 7px solid #22252e; border-radius: 36px; background: #0f1320; color: #e8ecf5; font: 500 15px/1.3 var(--font-main); box-shadow: 0 0 0 1px #4a4f5d, 0 30px 40px -14px #000; }
+#pro-intro .vi-telefon p { text-align: center; font-size: 13px; color: #aab3c6; } #pro-intro .vi-telefon b { padding: 4px 4px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); font-weight: 600; font-size: 17px; }
+#pro-intro .vi-telefon span { align-self: flex-end; max-width: 84%; padding: 8px 12px; border-radius: 16px 16px 4px 16px; background: #2b5fc4; color: #fff; } #pro-intro .vi-telefon .er { align-self: flex-start; border-radius: 16px 16px 16px 4px; background: #262c3c; }
+#pro-intro .vi-tasse { width: 218px; } #pro-intro .vi-ball { width: 104px; filter: drop-shadow(0 16px 12px rgba(0,0,0,0.6)); } #pro-intro .vi-ball.klein { width: 66px; }
+#pro-intro .vi-tasse, #pro-intro .vi-ball { display: block; height: auto; }
+#pro-intro .vi-zollstock { display: flex; justify-content: space-around; align-items: flex-end; width: 620px; height: 44px; padding-bottom: 3px; border-radius: 6px; background: repeating-linear-gradient(90deg, #2a2205 0 1.5px, transparent 1.5px 12px) 0 0 / 100% 11px no-repeat, linear-gradient(#ffd94a, #e8b51f); box-shadow: 0 2px 0 #a97f0c, 0 18px 20px -8px rgba(0,0,0,0.75); font: 600 17px/1 var(--font-main); color: #2a2205; } #pro-intro .vi-zollstock u { text-decoration: none; }
+#pro-intro .vi-rechner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; width: 164px; padding: 14px; border-radius: 14px; background: linear-gradient(#3b404d, #282c36); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 5px 0 #14161c, 0 26px 28px -10px #000; } #pro-intro .vi-rechner b { grid-column: 1 / -1; padding: 8px 10px; border-radius: 6px; background: #b9c8b0; color: #1e2a1a; text-align: right; font: 500 28px/1 var(--font-mono); } #pro-intro .vi-rechner i { height: 28px; border-radius: 6px; background: #596072; box-shadow: 0 3px 0 #1b1e26; } #pro-intro .vi-rechner i:nth-child(4n) { background: #c9684b; }
+#pro-intro .vi-kuli { width: 236px; height: 15px; border-radius: 8px 3px 3px 8px; background: linear-gradient(90deg, transparent 58%, #dfe3ec 58% 61%, transparent 61%), linear-gradient(#6d97e6, #234c92 55%, #15306a); box-shadow: 0 14px 12px -4px rgba(0,0,0,0.7); position: relative; } #pro-intro .vi-kuli::after { content: ''; position: absolute; left: 100%; top: 2px; border: 5.5px solid transparent; border-left: 22px solid #c4c9d4; } #pro-intro .vi-kuli::before { content: ''; position: absolute; left: 10px; top: -5px; width: 74px; height: 5px; border-radius: 3px; background: #c4c9d4; }
+#pro-intro .vi-marker { width: 176px; height: 28px; border-radius: 7px; background: linear-gradient(90deg, #1d2027 0 34%, transparent 34%), linear-gradient(#eaff6b, #c2e017 60%, #93ad08); box-shadow: 0 16px 14px -4px rgba(0,0,0,0.7); }
 
 /* ── Das Blatt ── */
 /* Alle Masse in em, damit es als Ganzes skaliert; --bb richtet sich nach Breite UND Hoehe,
    sonst laeuft es auf flachen Laptops unten hinaus. */
-#pro-intro .vi-tisch { --bb: min(39vw, 520px, calc((100svh - 190px) * 0.74)); position: relative; padding: 0 14px 0 0; }
+#pro-intro .vi-tisch { --bb: min(37vw, 540px, calc((100svh - 130px) * 0.74)); position: absolute; z-index: 4; left: calc(50% + 4vw - var(--bb) / 2); top: calc(50% + 18px - var(--bb) / 1.48); isolation: isolate; }
 #pro-intro .vi-blatt {
     position: relative; display: flex; flex-direction: column; width: var(--bb); min-height: calc(var(--bb) / 0.74);
     padding: 1.7em 1.7em 1.5em 3.4em; border-radius: 3px; font-size: calc(var(--bb) / 29); line-height: 1.4;
@@ -116,16 +181,19 @@
     font-family: var(--font-mono); font-weight: 500; font-size: 1.15em; line-height: 1.2; color: var(--vi-rot); transform: rotate(-6deg);
 }
 
-/* Der eine Moment der Seite: die Woche schreibt sich, dann wird unterschrieben und gestempelt.
-   Laeuft einmal, nur wenn landing.js .schreibt setzt (nie bei reduzierter Bewegung). */
-#pro-intro .schreibt td span, #pro-intro .schreibt .vi-hand { animation: viSchreib 0.52s cubic-bezier(0.4, 0.1, 0.5, 1) backwards; animation-delay: calc(0.45s + var(--i, 0) * 0.42s); }
-#pro-intro .schreibt .vi-stempel { animation: viStempel 0.2s cubic-bezier(0.3, 0, 0.6, 1) backwards; animation-delay: calc(0.75s + var(--i, 0) * 0.42s); }
-@keyframes viSchreib { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
-@keyframes viStempel { from { opacity: 0; transform: rotate(-6deg) scale(1.5); } }
+/* Je Zeile schreibt --z (0 bis 1) den Satz, sobald sein Zettel gelandet ist. Ohne landing.js steht alles da. */
+#pro-intro .spielt .vi-tisch { will-change: transform; transform: translateY(110vh); }
+#pro-intro .spielt .vi-tage td span { clip-path: inset(-20% calc(100% - var(--z, 0) * 105%) -20% 0); }
+#pro-intro .spielt .vi-hand { clip-path: inset(-20% 100% -20% 0); }
+#pro-intro .spielt .unterschrieben .vi-hand { clip-path: inset(-20% -5% -20% 0); transition: clip-path 0.5s cubic-bezier(0.4, 0.1, 0.5, 1); }
+#pro-intro .spielt .vi-stempel { opacity: 0; }
+#pro-intro .spielt .gestempelt .vi-stempel { opacity: 1; animation: viStempel 0.2s cubic-bezier(0.3, 0, 0.6, 1); }
+@keyframes viStempel { from { opacity: 0; transform: rotate(-6deg) scale(1.7); } }
+#pro-intro .vi-fertig { position: absolute; z-index: 10; left: max(var(--vi-innen), calc(50% - 680px + var(--vi-innen))); top: 50%; width: min(25vw, 360px); transform: translateY(-50%); }
+#pro-intro .vi-fertig .vi-hero-cta { margin-top: 28px; }
 
 /* ── Abschnitte ── */
 #pro-intro .vi-teil { margin-top: var(--vi-luft); }
-#pro-intro .vi-held + .vi-teil { margin-top: 0; }
 #pro-intro .vi-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; }
 #pro-intro .vi-h3 { font-family: var(--font-main); font-weight: 600; font-size: 1.1875rem; line-height: 1.35; overflow-wrap: anywhere; }
 #pro-intro .vi-p { max-width: 62ch; margin-top: 12px; font-size: 1.0625rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
@@ -151,11 +219,19 @@
 /* ── Schmal ── */
 @media (max-width: 900px) {
     #pro-intro .vi-kopf { min-height: 64px; }
-    #pro-intro .vi-held { grid-template-columns: minmax(0, 1fr); gap: 48px; min-height: 0; padding-block: 28px 0; }
-    #pro-intro .vi-h1 { font-size: clamp(min(1.875rem, 14vw), 10vw, 4.5rem); }
-    #pro-intro .vi-lede { margin-top: 18px; }
-    #pro-intro .vi-held .vi-hero-cta { margin-top: 28px; }
-    #pro-intro .vi-tisch { --bb: min(calc(100vw - 2 * var(--vi-innen) - 14px), 520px); justify-self: start; }
+    #pro-intro .vi-h1 { font-size: clamp(min(1.875rem, 14vw), min(11vw, 6.4vh), 4.5rem); }
+    #pro-intro .vi-unterlage { width: 150vw; }
+    /* Die Zettel duerfen bis unter den Kopf rutschen, Logo und Knopf bleiben lesbar */
+    #pro-intro .vi-szene .vi-kopf::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -14px; background: linear-gradient(var(--bg-deep) 62%, transparent); }
+    #pro-intro .vi-held-text { padding-top: 20px; }
+    #pro-intro .vi-lede { margin-top: 14px; font-size: 1.0625rem; }
+    #pro-intro .vi-held-text .vi-hero-cta { margin-top: 20px; }
+    #pro-intro .vi-klein { margin-top: 10px; }
+    #pro-intro .vi-held-text .vi-btn { padding-inline: 16px; }
+    #pro-intro .vi-tisch { --bb: min(calc(100vw - 40px), 520px, calc((100svh - 272px) * 0.57)); left: calc(50% - var(--bb) / 2); top: 72px; }
+    #pro-intro .vi-fertig { left: var(--vi-innen); right: var(--vi-innen); top: auto; bottom: 24px; width: auto; transform: none; text-align: center; }
+    #pro-intro .vi-fertig .vi-p { display: none; }
+    #pro-intro .vi-fertig .vi-hero-cta { justify-content: center; margin-top: 16px; }
     #pro-intro .vi-blatt { min-height: 0; padding-left: 3em; font-size: calc(var(--bb) / 25); }
     #pro-intro .vi-bf { grid-template-columns: 1.4fr 1fr; }
     #pro-intro .vi-tage th, #pro-intro .vi-tage td { padding: 0.6em 0; }
@@ -165,8 +241,10 @@
 }
 /* Am Handy eine Spalte, volle Breite: so liegt der Hauptknopf unter dem Daumen. */
 @media (max-width: 480px) {
-    #pro-intro .vi-hero-cta { flex-direction: column; }
-    #pro-intro .vi-hero-cta .vi-btn { width: 100%; }
+    #pro-intro .vi-held-text .vi-hero-cta { gap: 8px; }
+    #pro-intro .vi-held-text .vi-btn { padding-inline: 12px; font-size: min(1rem, 4.1vw); }
+    #pro-intro .vi-end .vi-hero-cta { flex-direction: column; }
+    #pro-intro .vi-end .vi-btn, #pro-intro .vi-fertig .vi-btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
     #pro-intro .vi-btn, #pro-intro.vi-geht { transition: none; }
