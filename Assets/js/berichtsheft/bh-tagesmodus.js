@@ -73,6 +73,7 @@ function setMode(mode) {
         // Restore required
         const weeklyTA = document.getElementById('reportActivities');
         if (weeklyTA) weeklyTA.setAttribute('required', '');
+        bhFeiertagZeile();
     }
 
     syncModeSliders();
@@ -87,10 +88,12 @@ function renderDailyFields() {
     const weekNum = parseInt(document.getElementById('reportWeek')?.value) || getWeekNumber(new Date());
     const { monday } = getWeekDates(weekNum, bhFormularJahr());
     const monDate = new Date(monday);
+    const feiertage = bhFeiertageDerWoche(monday);
 
     container.innerHTML = DAYS.map((day, i) => {
         const dayDate = new Date(monDate);
         dayDate.setDate(monDate.getDate() + i);
+        const feiertag = feiertage.find(f => f.i === i);
         const dateStr = dayDate.toLocaleDateString((window.mwlLocale ? window.mwlLocale() : document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE'), { day: '2-digit', month: '2-digit' });
 
         return `
@@ -98,8 +101,11 @@ function renderDailyFields() {
                         <div class="daily-day-header">
                             <span class="day-name">${day.name}</span>
                             <span class="day-date">${dateStr}</span>
+                            ${feiertag ? `<button type="button" class="tag-feiertag" id="daily_feiertag_${i}" aria-pressed="false" data-datum="${feiertag.datum}" data-text="${escapeHtml(bhFeiertagText(feiertag.name))}"
+                                title="${escapeHtml(feiertag.sicher ? L('Als Feiertag eintragen oder wieder herausnehmen', 'Enter as public holiday or remove it again') : L('Gilt nicht überall. Antippen, wenn du frei hattest', 'Not a holiday everywhere. Tap if you had the day off'))}"
+                                onclick="bhFeiertagUmschalten(${i})"><span>${escapeHtml(feiertag.name)}</span></button>` : ''}
                             <label class="daily-school-toggle">
-                                Schultag
+                                ${L('Schultag', 'School day')}
                                 <input type="checkbox" id="daily_school_${i}" class="daily-school-input" data-day="${day.key}" onchange="toggleSchoolDay(this)">
                                 <span class="toggle-track"></span>
                             </label>
@@ -107,17 +113,105 @@ function renderDailyFields() {
                                 <input type="number" step="any" min="0" max="12" value="${bhSollStunden(i)}"
                                        id="daily_hours_${i}" class="daily-hours-input" data-day="${day.key}" 
                                        oninput="updateDailyTotalHours()">
-                                <span>Std.</span>
+                                <span>${L('Std.', 'hrs')}</span>
                             </div>
                         </div>
                         <textarea class="daily-textarea" id="daily_${i}" data-day="${day.key}" rows="4"
-                                  placeholder="${day.name}: Tätigkeiten beschreiben..."
+                                  placeholder="${L(`${day.name}: Tätigkeiten beschreiben...`, 'Describe what you did...')}"
                                   oninput="onDailyInput()"></textarea>
                     </div>
                 `;
     }).join('');
 
+    // Neue Woche: sichere Feiertage stehen gleich drin, ausser an dem Tag wurde laut Zeiterfassung
+    // gearbeitet oder der Tag ist ohnehin frei. Regionale und alles in einer gespeicherten Woche
+    // traegt nur ein Klick ein.
+    if (!editingId) feiertage.forEach(f => {
+        if (!f.sicher || !bhSollStunden(f.i) || bhTagErfasst(f.datum)) return;
+        document.getElementById('daily_' + f.i).value = bhFeiertagText(f.name);
+    });
+    bhFeiertagKnoepfe();
     updateDailyTotalHours();
+}
+
+// ── Feiertage ──
+// Steht im Feld nur der Feiertag, hat der Nutzer dort noch nichts geschrieben.
+function bhNurFeiertag(ta) {
+    const knopf = ta && document.getElementById('daily_feiertag_' + ta.id.slice(6));
+    return !!knopf && BH_FEIERTAG_ZEILE.test(ta.value.trim());
+}
+
+function bhFeiertagKnoepfe() {
+    document.querySelectorAll('.tag-feiertag').forEach(k => {
+        const ta = document.getElementById('daily_' + k.id.slice(15));
+        k.setAttribute('aria-pressed', String(!!ta && ta.value.split('\n').some(z => BH_FEIERTAG_ZEILE.test(z.trim()))));
+    });
+}
+
+function bhFeiertagUmschalten(i) {
+    const k = document.getElementById('daily_feiertag_' + i), ta = document.getElementById('daily_' + i);
+    if (!k || !ta) return;
+    const zeilen = ta.value.split('\n'), ohne = zeilen.filter(z => !BH_FEIERTAG_ZEILE.test(z.trim()));
+    ta.value = ohne.length < zeilen.length ? ohne.join('\n').trim()
+        : [k.dataset.text, ta.value.trim()].filter(Boolean).join('\n');
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+// Wochentext: eine Zeile zum Eintragen, nichts von selbst. Ein Fliesstext hat keinen freien Tag, in den
+// der Feiertag ungefragt passte.
+function bhFeiertagZeile() {
+    const gruppe = document.getElementById('weeklyFieldGroup'), feld = document.getElementById('reportActivities');
+    if (!gruppe || !feld) return;
+    const kw = parseInt(document.getElementById('reportWeek')?.value, 10) || getWeekNumber(new Date());
+    const offen = bhFeiertageDerWoche(getWeekDates(kw, bhFormularJahr()).monday).filter(f => {
+        const tag = f.datum.slice(8), monat = f.datum.slice(5, 7);
+        return !feld.value.includes(f.name) && !feld.value.split('\n').some(z => /Feiertag|Public holiday/.test(z) && (z.includes(tag + '.' + monat + '.') || z.includes(tag + '/' + monat)));
+    });
+    let el = document.getElementById('rmFeiertage');
+    if (!offen.length) { if (el) el.hidden = true; return; }
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'rmFeiertage';
+        el.className = 'rm-feiertage';
+        gruppe.insertBefore(el, gruppe.querySelector('.rm-mess'));
+    }
+    el.hidden = false;
+    el.replaceChildren(...offen.map(f => {
+        const tag = L(DAYS[f.i].name + ', ' + f.datum.slice(8) + '.' + f.datum.slice(5, 7) + '.',
+            (window.mwlEn ? window.mwlEn(DAYS[f.i].name) : DAYS[f.i].name) + ', ' + f.datum.slice(8) + '/' + f.datum.slice(5, 7));
+        const k = document.createElement('button');
+        k.type = 'button';
+        k.className = 'tag-feiertag';
+        k.append(Object.assign(document.createElement('span'), { textContent: f.name }), ' ', Object.assign(document.createElement('span'), { textContent: L('eintragen', 'add') }));
+        k.onclick = () => {
+            feld.value = [feld.value.trim(), tag + ': ' + bhFeiertagText(f.name)].filter(Boolean).join('\n');
+            feld.dispatchEvent(new Event('input', { bubbles: true }));
+            bhFeiertagZeile();
+        };
+        return k;
+    }));
+}
+
+// Andere Woche im offenen Formular: Datum und Feiertage neu, der Text bleibt. Bis v10.7.0 leerte jeder
+// Wechsel der KW alle fuenf Tage. Der Feiertag gehoert zum Datum, nicht zum Wochentag: er geht nicht mit,
+// steht aber wieder da, wenn man zurueckblaettert.
+let bhFeiertagWahl = {};
+function bhWocheGewechselt() {
+    if (currentMode !== 'daily') { bhFeiertagZeile(); return; }
+    const text = {}, stunden = getDailyHoursFromForm(), schule = getDailySchoolFromForm();
+    document.querySelectorAll('.daily-textarea').forEach(ta => {
+        const k = document.getElementById('daily_feiertag_' + ta.id.slice(6));
+        const ohne = k ? ta.value.split('\n').filter(z => !BH_FEIERTAG_ZEILE.test(z.trim())) : [];
+        const stand = !!k && ohne.length < ta.value.split('\n').length;
+        if (k) bhFeiertagWahl[k.dataset.datum] = stand;
+        text[ta.dataset.day] = stand ? ohne.join('\n').trim() : ta.value;
+    });
+    renderDailyFields();
+    setDailyFieldsFromData(text, stunden, schule);
+    document.querySelectorAll('.tag-feiertag[data-datum]').forEach(k => {
+        const soll = bhFeiertagWahl[k.dataset.datum];
+        if (soll !== undefined && String(soll) !== k.getAttribute('aria-pressed')) bhFeiertagUmschalten(Number(k.id.slice(15)));
+    });
 }
 
 function updateDailyTotalHours() {
@@ -195,6 +289,7 @@ function setDailyFieldsFromData(dailyActivities, dailyHours, dailySchool) {
             toggleSchoolDay(cb); // Update UI class
         }
     });
+    bhFeiertagKnoepfe();
     updateDailyTotalHours();
 }
 
@@ -209,3 +304,4 @@ function combineDailyToWeeklyText(dailyActivities) {
     }).filter(Boolean).join('\n\n');
 }
 
+document.addEventListener('input', e => { if (e.target && e.target.classList && e.target.classList.contains('daily-textarea')) bhFeiertagKnoepfe(); });

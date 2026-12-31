@@ -13,6 +13,7 @@ w.statusPriority = s => ({ incomplete: 1, complete: 2, signed: 3 })[s] || 0;
 w.beginn = null;
 w.bhAusbildungsZeitraum = () => ({ beginn: w.beginn, ende: null });
 w.eval(['var hfJahrGewaehlt = null;',
+    funktion('bh-freigabe.js', 'bhIsLocked'),
     ...['getWeekNumber', 'isoWeekYear', 'isoWeekMonday'].map(n => funktion('bh-bericht.js', n)),
     ...['isoWeeksInYear', 'reportCalendarYear', 'hfErstesJahr', 'hfJahrBlaettern', 'hfJahrKnoepfe', 'renderCalendarHeatmap'].map(n => funktion('bh-uebersicht.js', n))
 ].join('\n'));

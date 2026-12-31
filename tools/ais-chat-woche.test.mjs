@@ -130,6 +130,20 @@ t.ok(/nur \*\*Mittwoch\*\* drin/.test(wegText) && !/Kabel/.test(wegText), 'die A
 t.ok(!lauf(nein[0], [[], [], schule('Englisch', ['Englisch']), [], []]).verloren, 'Gegenprobe: nur Schule genannt → nichts verloren');
 t.ok(I.hatArbeitstag([{ entries: ['a'] }]) && !I.hatArbeitstag([{ entries: ['a'], schule: true }, { entries: [] }]), 'hatArbeitstag: Schule zählt nicht');
 
+t.gruppe('Gesetzliche Feiertage');
+{
+    const mit = (eintraege) => {
+        const e = ladeEngine({ speicher: { tg_pro_data: JSON.stringify({ settings: { hours: [0, 8, 8, 8, 8, 8, 0], bundesland: 'BY' }, entries: eintraege }) } });
+        runInContext(readFileSync(new URL('../Assets/js/feiertage.js', import.meta.url), 'utf8') + '\n;\n' + CHAT, e.sandbox, { filename: 'ais-chat.js' });
+        e.AIStudio.init();
+        const X = e.sandbox.AISChat._intern;
+        return { X, frei: X.freieFeiertage('2026-12-28', X.leererEntwurf()) };
+    };
+    const leer = mit([]);
+    t.ok(leer.frei.map(f => f.i + f.name).join() === '4Neujahr' && leer.X.feiertagHinweis(leer.frei).includes('Freitag ist Neujahr'), 'KW 53/2026: Neujahr wird dem Assistenten genannt', leer.frei);
+    t.ok(!mit([{ date: '2027-01-01', type: 'work', worked: 4 }]).frei.length, 'Notdienst steht in der Zeiterfassung: kein Feiertag ohne Tätigkeiten');
+}
+
 t.gruppe('Verdrahtung in senden()');
 t.ok(I.ohneEntwurfArt('Hallo', { days: [{ entries: ['Ticket'] }], antwort: 'Passt?' }) === 'verworfen' && I.ohneEntwurfArt('Hallo', { days: [], antwort: 'Was war los?' }) === 'kurz'
     && I.ohneEntwurfArt('Kannst du mir bitte beim Bericht helfen', { days: [], antwort: 'Was hast du gemacht?' }) === 'rueckfrage' && I.ohneEntwurfArt('Kannst du mir bitte beim Bericht helfen', { antwort: 'Gern.' }) === 'sonst', 'Antwort ohne Tag: Grund richtig eingeordnet');

@@ -368,7 +368,7 @@ bhw.eval(
     'function saveToStorage() { localStorage.setItem("berichtsheft_reports", JSON.stringify(reports)); return true; }\nfunction updateUI() {}\n' +
     'var BHB2B = { client: async () => null, angemeldet: () => false };\n' +
     lies('Assets/js/berichtsheft/bh-tagesmodus.js').replace(/^document\.addEventListener[\s\S]*$/m, '') + '\n' +
-    lies('Assets/js/berichtsheft/bh-freigabe.js') + '\n' +
+    lies('Assets/js/berichtsheft/bh-freigabe.js') + '\n' + lies('Assets/js/berichtsheft/bh-papier.js').replace(/^document\.addEventListener.*$/m, '') + '\n' +
     lies('Assets/js/ki-krypto.js') + '\n' + lies('Assets/js/ki-app-briefkasten.js') + '\n' + lies('Assets/js/berichtsheft/bh-ki.js') +
     '\nwindow.__b = function (c) { return eval(c); };');
 const BK = bhw.__bhki;

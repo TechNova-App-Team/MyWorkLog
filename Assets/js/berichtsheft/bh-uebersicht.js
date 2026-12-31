@@ -474,7 +474,7 @@ function renderNow() {
         aktionen = cta(L(`KW ${gkw} nachtragen`, `Add week ${gkw}`), 'hfLueckeOeffnen()', 'plus') +
             chip(L('Mit dem Assistenten', 'With the assistant'), `AISChat.nachtragen(${gkw}, ${isoWeekYear(g)})`, 'sparkles');
     } else {
-        const frei = r.approval && r.approval.state === 'approved' && !r.approval.stale;
+        const frei = bhIsLocked(r);
         titel = frei ? L(t('Diese Woche ist ', 'freigegeben'), t('This week is ', 'approved'))
             : r.status === 'signed' ? L(t('Diese Woche ist ', 'unterschrieben'), t('This week is ', 'signed'))
             : L(t('Diese Woche ist ', 'fertig'), t('This week is ', 'done'));
@@ -483,7 +483,7 @@ function renderNow() {
                 `${r.approval.by || 'Your trainer'} has signed off this week. No gaps, nothing open.`)
             : L('Keine Lücken, nichts offen. Bis nächste Woche.', 'No gaps, nothing open. See you next week.');
         aktionen = cta(L('Ansehen', 'View'), `viewReport('${r.id}')`, 'eye') +
-            chip(L('Als PDF', 'As PDF'), `exportReportPDF('${r.id}')`, 'file');
+            chip(L('Drucken & PDF', 'Print & PDF'), `exportReportPDF('${r.id}')`, 'file');
     }
 
     const fokusKw = getWeekNumber(fokusMo);
@@ -535,12 +535,13 @@ function hfStempel(r) {
     // Zurueckgegeben schlaegt einen alten Status "signed": kein Stempel auf
     // einem Blatt, das der Ausbilder gerade abgelehnt hat.
     if (a && a.state === 'rejected') return '';
-    if (a && a.state === 'approved' && !a.stale) {
+    const art = bhUnterschriftArt(r);
+    if (art === 'digital') {
         const d = a.at ? new Date(a.at) : null;
-        const datum = d && !isNaN(d) ? d.toLocaleDateString(window.mwlLocale ? window.mwlLocale() : 'de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+        const datum = d && !isNaN(d) ? d.toLocaleDateString(window.mwlLocale ? window.mwlLocale() : L('de-DE', 'en-GB'), { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
         return `<div class="hf-stempel">${escapeHtml(L('FREIGEGEBEN', 'APPROVED'))}${datum ? `<small>${escapeHtml(datum)}</small>` : ''}</div>`;
     }
-    if (r.status === 'signed') return `<div class="hf-stempel">${escapeHtml(L('UNTERSCHRIEBEN', 'SIGNED'))}</div>`;
+    if (art) return `<div class="hf-stempel">${escapeHtml(L('UNTERSCHRIEBEN', 'SIGNED'))}${art === 'papier' ? `<small>${escapeHtml(bhPapierText(r))}</small>` : ''}</div>`;
     return '';
 }
 
@@ -575,10 +576,11 @@ function renderStapel(fokusMo, r) {
 function hfUnterschriften(r) {
     const cfg = hfPdfCfg();
     const azubiUnterschrieben = r && (r.status === 'complete' || r.status === 'signed');
-    const ausbilderUnterschrieben = r && (r.status === 'signed' || (r.approval && r.approval.state === 'approved' && !r.approval.stale));
     const nameAzubi = azubiUnterschrieben && cfg.name ? `<span class="hf-hand">${escapeHtml(String(cfg.name).trim())}</span>` : '';
-    const nameAusb = ausbilderUnterschrieben && ((r.approval && r.approval.by) || cfg.ausbilder)
-        ? `<span class="hf-hand">${escapeHtml(String((r.approval && r.approval.by) || cfg.ausbilder).trim())}</span>` : '';
+    // Den Namen des Ausbilders schreibt nur seine eigene Freigabe hin. Ein Häkchen des Azubis tat das
+    // bis v10.7.0 auch, das sah aus wie eine echte Unterschrift.
+    const nameAusb = bhUnterschriftArt(r) === 'digital' && (r.approval.by || cfg.ausbilder)
+        ? `<span class="hf-hand">${escapeHtml(String(r.approval.by || cfg.ausbilder).trim())}</span>` : '';
     return `<div class="hf-unterschrift"><div class="hf-us">${nameAzubi}${escapeHtml(L('Unterschrift Azubi', 'Trainee signature'))}</div>` +
         `<div class="hf-us">${nameAusb}${escapeHtml(L('Unterschrift Ausbilder', 'Trainer signature'))}</div></div>`;
 }
@@ -821,8 +823,7 @@ function renderCalendarHeatmap() {
     reports.forEach(r => {
         const ry = reportCalendarYear(r);
         if (ry !== null && ry !== year) return;
-        const frei = r.approval && r.approval.state === 'approved' && !r.approval.stale;
-        const st = frei ? 'signed' : r.status;
+        const st = bhIsLocked(r) ? 'signed' : r.status;
         const existing = weekMap[r.week];
         if (!existing || statusPriority(st) > statusPriority(existing)) weekMap[r.week] = st;
     });
@@ -963,6 +964,7 @@ function bhImBetrieb() {
 
 function renderReports() {
     if (window.BHWochenbuch) BHWochenbuch.auffrischen();
+    bhPapierLeiste();
     const list = document.getElementById('reportList');
     const emptyState = document.getElementById('emptyState');
     const reportCount = document.getElementById('reportCount');
@@ -1032,7 +1034,7 @@ function renderReports() {
     }
     emptyState.style.display = 'none';
 
-    const isB2BMitglied = bhImBetrieb();
+    const ohneLink = bhImBetrieb() || bhPapier();
 
     list.innerHTML = filtered.map((report) => {
         // Zustand wie auf echtem Papier: Rotstift (zurueckgegeben) > Stempel
@@ -1051,7 +1053,7 @@ function renderReports() {
         } else if (a && a.state === 'approved') {
             zustand = `<span class="hf-mini-stempel">${L('FREIGEGEBEN', 'APPROVED')}</span>`;
         } else if (report.status === 'signed') {
-            zustand = `<span class="hf-mini-stempel">${L('UNTERSCHRIEBEN', 'SIGNED')}</span>`;
+            zustand = `<span class="hf-mini-stempel">${L('UNTERSCHRIEBEN', 'SIGNED')}${report.ihkSigned ? '' : `<small>${escapeHtml(bhPapierText(report))}</small>`}</span>`;
         } else if (report.status === 'complete') {
             zustand = `<span class="hf-vermerk">${L('fertig, wartet auf Unterschrift', 'done, awaiting signature')}</span>`;
         } else {
@@ -1086,10 +1088,11 @@ function renderReports() {
                         <div class="hf-zeile-status">${zustand}</div>
                         ${!bulkMode ? `
                         <div class="report-actions" onclick="event.stopPropagation()">
-                            ${!isB2BMitglied ? `<button class="btn-icon" onclick="openFreigabeModal('${report.id}')" title="${L('Freigabe durch Ausbilder', 'Trainer sign-off')}" aria-label="${L('Freigabe durch Ausbilder', 'Trainer sign-off')}"><svg class="icon"><use href="#i-tie"/></svg></button>` : ''}
+                            ${bhStandKnopf(report)}
+                            ${!ohneLink ? `<button class="btn-icon" onclick="openFreigabeModal('${report.id}')" title="${L('Freigabe durch Ausbilder', 'Trainer sign-off')}" aria-label="${L('Freigabe durch Ausbilder', 'Trainer sign-off')}"><svg class="icon"><use href="#i-tie"/></svg></button>` : ''}
                             <button class="btn-icon" onclick="editReport('${report.id}')" title="${L('Bearbeiten', 'Edit')}" aria-label="${L('Bearbeiten', 'Edit')}"><svg class="icon"><use href="#i-edit"/></svg></button>
                             <button class="btn-icon success" onclick="duplicateReport('${report.id}')" title="${L('Duplizieren', 'Duplicate')}" aria-label="${L('Duplizieren', 'Duplicate')}"><svg class="icon"><use href="#i-copy"/></svg></button>
-                            <button class="btn-icon" onclick="exportReportPDF('${report.id}')" title="${L('Als PDF exportieren', 'Export as PDF')}" aria-label="${L('Als PDF exportieren', 'Export as PDF')}"><svg class="icon"><use href="#i-file"/></svg></button>
+                            <button class="btn-icon" onclick="exportReportPDF('${report.id}')" title="${L('Drucken oder als PDF', 'Print or save as PDF')}" aria-label="${L('Drucken oder als PDF', 'Print or save as PDF')}"><svg class="icon"><use href="#i-file"/></svg></button>
                             <button class="btn-icon danger" onclick="deleteReport('${report.id}')" title="${L('Löschen', 'Delete')}" aria-label="${L('Löschen', 'Delete')}"><svg class="icon"><use href="#i-trash"/></svg></button>
                         </div>
                         <div class="ais-del-confirm-strip" onclick="event.stopPropagation()">

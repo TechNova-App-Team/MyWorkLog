@@ -166,7 +166,9 @@
             datum_bis: kern.datum_bis,
             inhalt: kern.inhalt,
             status: STATUS_ERLAUBT.indexOf(report.status) !== -1 ? report.status : 'incomplete',
-            quelle: QUELLE_ERLAUBT.indexOf(report.source) !== -1 ? report.source : 'local',
+            // Ein IHK-Import, den die Kammer NICHT abgezeichnet hatte und der danach auf Papier unterschrieben
+            // wurde, hieße beim Ausbilder sonst „Bei der IHK abgezeichnet“.
+            quelle: QUELLE_ERLAUBT.indexOf(report.source) !== -1 && !(report.source === 'ihk-import' && report.status === 'signed' && (report.ihkSigned === false || report.papierAm)) ? report.source : 'local',
             ki_erzeugt: !!(report.aiGenerated || report.source === 'cloud'),
             // Muss MIT in den Upsert: legt der Azubi eine geloeschte Woche neu
             // an, traegt die vorhandene Zeile (Konflikt auf azubi_id,jahr,kw)

@@ -65,9 +65,10 @@ function fillDailyFromTracking() {
     let filled = 0;
     DAYS.forEach((d, i) => {
         const ta = document.getElementById(`daily_${i}`);
-        if (ta && texts[d.key]) {
+        if (ta && bhNurFeiertag(ta) && /^(FEIERTAG|PUBLIC HOLIDAY):/.test(texts[d.key] || '')) filled++;   // steht schon da, mit Namen
+        else if (ta && texts[d.key]) {
             // Bestehenden Text nicht überschreiben, sondern ergänzen
-            ta.value = ta.value.trim() ? ta.value.trim() + '\n' + texts[d.key] : texts[d.key];
+            ta.value = ta.value.trim() && !bhNurFeiertag(ta) ? ta.value.trim() + '\n' + texts[d.key] : texts[d.key];
             ta.dispatchEvent(new Event('input'));
             filled++;
         }

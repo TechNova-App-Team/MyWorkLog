@@ -44,7 +44,8 @@ var ladePdfjs = () => Promise.reject(new Error('pdf.js fehlt'));
         return d;
     } };
 })();`);
-lauf([funktion('bh-uebersicht.js', 'hfAusDatum'), funktion('bh-uebersicht.js', 'reportCalendarYear'), funktion('bh-bericht.js', 'isoWeekYear')].join('\n'));
+lauf([funktion('bh-uebersicht.js', 'hfAusDatum'), funktion('bh-uebersicht.js', 'reportCalendarYear'), funktion('bh-bericht.js', 'isoWeekYear'),
+    funktion('bh-freigabe.js', 'bhIsLocked'), funktion('bh-freigabe.js', 'bhUnterschriftArt')].join('\n'));
 for (const d of ['bh-text.js', 'ihk-formulare.js', 'bh-pdf-modal.js', 'bh-pdf-export.js']) lauf(lies('Assets/js/berichtsheft/' + d), d);
 
 const zahl = (t, muster) => t.split(muster).length - 1;
@@ -176,6 +177,38 @@ ok(lauf(`tab(true).className`) === 'pdf-zu', 'Umschalt+Tab am Anfang ans Ende');
 console.log('Ohne Vorschau');
 await warte(200);
 ok(lauf(`pdfDocPreview.textContent`).includes('Herunterladen geht trotzdem'), 'laedt pdf.js nicht, sagt der Dialog das');
+
+console.log('Drucken am PC');
+w.testdaten = [woche('p1', 40, '02'), woche('p2', 41, '09')];
+lauf(`closePDFModal(); reports = testdaten; URL.createObjectURL = () => 'about:blank'; URL.revokeObjectURL = () => {};
+Object.defineProperty(navigator, 'pdfViewerEnabled', { value: true, configurable: true });
+var rahmenDruck = zu => { let n = 0; const r = document.getElementById('pdfDruckRahmen');
+    Object.defineProperty(r, 'contentWindow', { value: { focus() {}, print() { n++; } }, configurable: true }); if (zu) closePDFModal(); r.onload(); r.onload = null; return n; }`);
+await lauf(`openPDFModal('p1'); pdfDrucken()`);
+ok(lauf('rahmenDruck(false)') === 1, 'Gegenprobe: ungestört wird gedruckt');
+await lauf(`openPDFModal('p1'); pdfDrucken()`);
+ok(lauf('rahmenDruck(true)') === 0, 'Dialog zu, bevor das PDF geladen ist: kein Druck');
+
+console.log('Drucken am Handy');
+w.testdaten = [woche('d1', 40, '02'), woche('d2', 41, '09'), woche('d3', 44, '16')];
+lauf(`closePDFModal(); reports = testdaten; var gedruckt = [], ladePdfjsVorher = ladePdfjs;
+Object.defineProperty(navigator, 'pdfViewerEnabled', { value: false, configurable: true });
+HTMLCanvasElement.prototype.getContext = () => ({}); HTMLCanvasElement.prototype.toBlob = f => f({});
+URL.createObjectURL = () => 'blob:x'; URL.revokeObjectURL = () => {}; HTMLImageElement.prototype.decode = () => new Promise(r => setTimeout(r, 20));
+ladePdfjs = async () => ({ getDocument: ({ data }) => ({ promise: Promise.resolve({ numPages: 2, destroy() {}, getPage: async () => ({ getViewport: () => ({ width: 10, height: 10 }), render: () => ({ promise: Promise.resolve() }) }) }) }) });
+window.print = () => gedruckt.push(document.querySelectorAll('#pdfDruckSeiten img').length);`);
+await lauf(`openPDFModal(null, ['d1', 'd2']); pdfDrucken()`);
+ok(lauf('gedruckt.join()') === '2', 'Gegenprobe: ungestört wird gedruckt, eine Seite je Bild');
+let druck = lauf(`gedruckt.length = 0; closePDFModal(); openPDFModal(null, ['d1', 'd2']); pdfDrucken()`);
+lauf(`closePDFModal(); openPDFModal('d3')`);
+await druck;
+ok(lauf('gedruckt.length') === 0 && !lauf(`document.getElementById('pdfDruckSeiten')`), 'Dialog zu und andere Woche offen: der alte Druck startet nicht mehr');
+druck = lauf(`closePDFModal(); openPDFModal(null, ['d1', 'd2']); pdfDrucken()`);
+await warte(45);
+lauf('closePDFModal()');
+await druck;
+ok(lauf('gedruckt.length') === 0, 'geschlossen, während die Seiten gezeichnet werden: ebenso');
+lauf('ladePdfjs = ladePdfjsVorher');
 
 console.log('Voller Browserspeicher');
 lauf(`window.Storage.prototype.setItem = () => { throw new Error('voll'); }`);

@@ -68,7 +68,8 @@ function renderSingleReportToDoc(doc, report, stand) {
     const ausbilder = stand.ausbilder || '—';
     const beruf = stand.beruf || report.department || '—';
     const { optSig, optSchool, optFooter, optHours } = stand;
-    const statusLabel = { incomplete: 'Entwurf', complete: 'Vollständig', signed: 'Unterschrieben' }[report.status] || 'Entwurf';
+    // Auf Papier unterschreibt der Ausbilder erst auf dem Ausdruck, da steht vorher nicht „Unterschrieben“.
+    const statusLabel = { incomplete: 'Entwurf', complete: 'Vollständig', signed: bhUnterschriftArt(report) === 'papier' ? 'Vollständig' : 'Unterschrieben' }[report.status] || 'Entwurf';
     const zeitraum = `${formatDate(report.dateFrom)} – ${formatDate(report.dateTo)}`;
 
     // Fliesstext nie unter 10 pt, Beschriftungen nie unter 7: „Schlicht“ hatte 8 und 5,5, das war auch

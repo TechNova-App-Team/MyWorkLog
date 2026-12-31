@@ -642,6 +642,12 @@
 }
 .rm-fuss-felder { display: grid; grid-template-columns: 92px 180px; gap: 10px; }
 .rm-fuss .form-group { margin: 0; }
+/* „Auf Papier unterschrieben“ braucht Breite, das Datum bekommt eine eigene Zeile darunter. */
+.rm-fuss-felder:has(> #rmPapier:not([hidden])) { grid-template-columns: 58px minmax(214px, 1fr); }
+#rmPapier { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#rmPapier[hidden] { display: none; }
+#rmPapier .form-label { margin: 0; white-space: nowrap; }
+#rmPapier .form-input { width: 138px; }
 .rm-aktionen { margin: 0 0 0 auto; flex: 0 0 auto; gap: 10px; flex-wrap: nowrap; }
 .rm-aktionen .btn { flex: 0 0 auto; min-width: 0; }
 .rm-speichern { min-width: 148px !important; }
@@ -846,6 +852,23 @@
     transform: rotate(-4deg);
     opacity: 0.85;
 }
+/* Feiertag: gestrichelt = Vorschlag, voll = steht im Feld */
+.rm .tag-feiertag {
+    min-height: 30px;
+    padding: 3px 11px;
+    border: 1px dashed rgba(var(--rm-tinte-rgb), 0.35);
+    border-radius: var(--pille, 999px);
+    background: transparent;
+    color: var(--papier-tinte-2);
+    font: 600 0.76rem/1.3 var(--font-main);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.rm .tag-feiertag[aria-pressed="true"] { border: 1px solid var(--kuli); color: var(--kuli); background: color-mix(in srgb, var(--kuli) 9%, transparent); }
+.rm .tag-feiertag:focus-visible { outline: 2px solid var(--kuli); outline-offset: 2px; }
+.rm-feiertage { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.rm-feiertage[hidden] { display: none; }
+@media (pointer: coarse) { .rm .tag-feiertag { min-height: 40px; padding-inline: 14px; } }
 .rm .daily-school-toggle { color: var(--papier-tinte-2); }
 .rm .daily-school-toggle .toggle-track { background-color: rgba(var(--rm-tinte-rgb), 0.16); }
 .rm .daily-school-input:checked + .toggle-track { background-color: var(--kuli); }

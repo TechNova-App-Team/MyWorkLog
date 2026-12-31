@@ -400,6 +400,7 @@
     'Silvester': "New Year's Eve",
     'Weltkindertag': "World Children's Day",
     'Internationaler Frauentag': "International Women's Day",
+    '80. Jahrestag der Befreiung': '80th Anniversary of Liberation',
 
     // ── IHK-PDF-Import (bh-ihk-import.js) ──
     // Der Name des Vordrucks bleibt deutsch: es ist die Bezeichnung eines

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 
-const quelle = readFileSync('components/core/vacation-holidays.js', 'utf8').split('\r\n').join('\n');
+const quelle = ['Assets/js/feiertage.js', 'components/core/vacation-holidays.js'].map(d => readFileSync(d, 'utf8').split('\r\n').join('\n')).join('\n;\n');
 function planer(eintraege = [], mode = 'days') {
     const { window: w } = new JSDOM('<input id="inpDate" value="2026-12-24">', {
         runScripts: 'outside-only', pretendToBeVisual: true

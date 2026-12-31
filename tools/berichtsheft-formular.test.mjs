@@ -53,8 +53,10 @@ console.log('Soll-Stunden');
     ok(JSON.stringify(soll) === '[8.75,8.75,8.75,8.75,4.5]', 'liest settings.hours Mo-Fr (Index 1-5, Sonntag-basiert)');
     ok(runInContext('bhSollStunden(0)', kontext({})) === 8, 'ohne Haupt-App bleibt es bei 8');
     ok(runInContext('bhSollStunden(0)', kontext({ tg_pro_data: '{kaputt' })) === 8, 'kaputtes JSON wirft nicht');
-    ok(runInContext('bhSollStunden(4)', kontext({ tg_pro_data: JSON.stringify({ settings: { hours: [0, 8, 8, 8, 8, 0, 0] } }) })) === 8,
-        'Soll 0 (freier Tag) faellt auf 8 zurueck — leer im Feld waere schlimmer');
+    ok(runInContext('bhSollStunden(4)', kontext({ tg_pro_data: JSON.stringify({ settings: { hours: [0, 8, 8, 8, 8, 0, 0] } }) })) === 0,
+        'Soll 0 neben anderen Stunden ist ein freier Tag, keine 8');
+    ok(runInContext('bhSollStunden(4)', kontext({ tg_pro_data: JSON.stringify({ settings: { hours: [0, 0, 0, 0, 0, 0, 0] } }) })) === 8,
+        'gar keine Stunden eingestellt: weiter 8');
 }
 
 console.log('Ausbildungszeitraum');

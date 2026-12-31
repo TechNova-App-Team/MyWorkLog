@@ -884,6 +884,19 @@ body.hf-schau-offen { overflow: hidden; }   /* 🔴 nur body selbst: eine Regel 
 .hf-schau-zu:active { transform: scale(0.95); }
 .hf-schau-zu:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.8); outline-offset: 2px; }
 
+/* ═══ PAPIERMODUS (bh-papier.js) ═══ was gerade auf eine Unterschrift wartet */
+.hf-papier {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+    margin-bottom: 14px; padding: 14px 16px;
+    border: 1px solid var(--border-light); border-radius: 14px;
+}
+.hf-papier[hidden] { display: none; }
+.hf-papier-text { flex: 1 1 16rem; min-width: 0; display: grid; gap: 2px; }
+.hf-papier-text b { font-size: 0.95rem; font-weight: 600; }
+.hf-papier-text span { font-size: 0.84rem; line-height: 1.45; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.hf-papier-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 560px) { .hf-papier-knoepfe { flex: 1 1 100%; } .hf-papier-knoepfe .hf-chip { flex: 1 1 auto; justify-content: center; min-height: 44px; } }
+
 /* ═══ KI-ENTWÜRFE (bh-ki.js) ═══ eine Zeile je vorgeschriebener Woche,
    ruhig wie die Werkzeug-Chips daneben; Akzent nur als Randlinie. */
 .bh-ki { display: grid; gap: 8px; margin-bottom: 14px; }

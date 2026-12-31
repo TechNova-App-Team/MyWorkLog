@@ -1969,6 +1969,16 @@ function datumHinweis(d) {
     return '[Hinweis der App: das genannte Datum ist ' + wt + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + ', KW ' + kwVon(d) + ']';
 }
 
+// Gesetzliche Feiertage der Woche, an denen im Entwurf noch nichts steht. Ohne den Hinweis erfand das
+// Modell beim Auffuellen Arbeit fuer Karfreitag; leer gebliebene Tage fuellt senden() selbst.
+function freieFeiertage(montag, entwurf) {
+    if (!montag || typeof bhFeiertageDerWoche !== 'function') return [];
+    return bhFeiertageDerWoche(montag).filter(f => f.sicher && !bhTagErfasst(f.datum) && AIStudio.konfig().tage.includes(f.i) && !tagHatInhalt(entwurf.tage[f.i]));
+}
+function feiertagHinweis(liste) {
+    return liste.length ? '[Hinweis der App: ' + liste.map(f => TAG_DE[f.i] + ' ist ' + f.name).join(', ') + ', gesetzlicher Feiertag. Dort "status": "feiertag" und "entries": [], außer der Azubi sagt ausdrücklich, dass er an dem Tag gearbeitet hat.]' : '';
+}
+
 // ── Vorwissen ────────────────────────────────────────────────────────
 function vorwissenText() {
     try {
@@ -2623,7 +2633,7 @@ async function senden(e, vorgabeText, opt) {
             stromZeigen({ antwort: st.antwort, tage });
         };
         const abschnitte = tagAbschnitte(text);
-        const hinweis = [datum ? datumHinweis(datum) : woche ? wocheHinweis(woche) : '', schreibBitte(text) ? SCHREIB_HINWEIS : '',
+        const hinweis = [datum ? datumHinweis(datum) : woche ? wocheHinweis(woche) : '', feiertagHinweis(freieFeiertage(ziel || zielMontag(gespraech), gespraech.entwurf)), schreibBitte(text) ? SCHREIB_HINWEIS : '',
             abschnitte ? abschnittHinweis(abschnitte) : '',
             frei && gespraech.entwurf.tage.filter(t => !tagHatInhalt(t)).length > 1 ? aufzaehlungHinweis() : ''].filter(Boolean).join('\n');
         try { ergebnis = await denken(text, hinweis, beiStrom); }
@@ -2661,6 +2671,13 @@ async function senden(e, vorgabeText, opt) {
     const nurTage = opt && Array.isArray(opt.nurTage) ? opt.nurTage : null;
     const zus = entwurfZusammenfuehren(gespraech.entwurf, ergebnis.days, k.form,
         nurTage || erlaubteTage(text, datum, geaendert), abschriftVerbote(k));
+    // Erst wenn wirklich etwas in die Woche kam: eine Rueckfrage legt keinen Entwurf an. Nicht bei „nur
+    // diesen Tag neu“ (nurTage), da bleibt der Rest, wie er ist.
+    if (zus.geaendert.length && !nurTage) freieFeiertage(ziel || zielMontag(gespraech), zus.entwurf).forEach(f => {
+        zus.entwurf.tage[f.i] = Object.assign(leererTag(f.i), { dayStatus: 'feiertag' });
+        zus.geaendert.push(f.i);
+        zus.verworfen = zus.verworfen.filter(i => i !== f.i);
+    });
     const auf = wocheAufraeumen(gespraech.entwurf, zus.entwurf, zus.geaendert, text,
         gespraech.nachrichten.filter(n => n.rolle === 'nutzer').map(n => n.text).join('\n'), frei);
     zus.entwurf = auf.entwurf;
@@ -3402,6 +3419,7 @@ return {
     gelernt, gelerntZu, lpSchalten, lpRegelNeu, lpLoesePin, lpAnpinnen, lpVerbergen, lpKorrekturWeg, lpAusbilderWeg, lpVergessen,
     // Fuer tools/ais-chat.test.mjs: die reinen Teile ohne DOM.
     _intern: {
+        freieFeiertage, feiertagHinweis,
         vorschlaegeFuer, mehrwochenWunsch, schreibBitte, SCHREIB_HINWEIS, kwAusText, jahrAusText, kwBezug, vorwissenText, vorwissenSetzen, vorwissenBitte, eigeneBerichte, berichteAlsVorwissen, VORWISSEN_MAX,
         lernProfil,
         ersterJsonWert, teilAntwort, streamLesen, streamFaehig, stromHTML, denken, systemPrompt, chipsFuer, profilTeile, wochenSchluessel, istAbgelaufen,

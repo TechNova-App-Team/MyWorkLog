@@ -195,6 +195,7 @@ document.addEventListener('input', (e) => {
 
 function openNewReportModal() {
     editingId = null;
+    bhFeiertagWahl = {};
     bhStatusSelbst = false;
     bhJahrSelbst = false;
     bhFormularOffen = true;
@@ -212,6 +213,7 @@ function openNewReportModal() {
     document.getElementById('reportDateFrom').value = monday;
     document.getElementById('reportDateTo').value = friday;
     bhAusbildungsjahrVorbelegen(monday, false);
+    bhPapierFeld();
 
     // Restore draft if exists
     restoreDraft();
@@ -236,7 +238,7 @@ let bhFormularOffen = false;
 function bhFormularHatText() {
     const w = document.getElementById('reportActivities');
     if (w && w.value.trim()) return true;
-    return [...document.querySelectorAll('#reportModal textarea')].some(t => t.value.trim());
+    return [...document.querySelectorAll('#reportModal textarea')].some(t => t.value.trim() && !bhNurFeiertag(t));
 }
 function closeReportModal() {
     // Leer oder mit Text steht im Namen: der Analytics-Proxy wertet nur 'aktion' aus
@@ -343,6 +345,17 @@ async function saveReport(event) {
         createdAt: editingId ? (reports.find(r => r.id === editingId)?.createdAt || new Date().toISOString()) : new Date().toISOString(),
         updatedAt: new Date().toISOString()
     };
+    const bearbeitet = editingId;
+    await bhPapierBeimSpeichern(report, bearbeitet && reports.find(r => r.id === bearbeitet), bhStill);
+    // Bei offenem Formular oder offener Frage kann der Betrieb abgezeichnet haben: dann gilt seine Fassung.
+    if (bearbeitet && bhIsLocked(reports.find(r => r.id === bearbeitet) || {})) {
+        await bhAlert(L('Inzwischen abgezeichnet', 'Signed off in the meantime'),
+            L('Dein Ausbilder hat diese Woche gerade bestätigt. Deine Änderung ist deshalb nicht gespeichert, der Text steht noch im Formular.',
+                'Your trainer has just approved this week. Your change was therefore not saved, the text is still in the form.'));
+        return false;
+    }
+    // Esc in der Frage schließt auch das Formular dahinter und leert editingId.
+    editingId = bearbeitet;
 
     if (editingId) {
         const index = reports.findIndex(r => r.id === editingId);
@@ -470,6 +483,7 @@ async function editReport(id) {
     }
 
     editingId = id;
+    bhFeiertagWahl = {};
     // Bearbeiten: der gespeicherte Status gilt als gewaehlt — nichts automatisch umstellen
     bhStatusSelbst = true;
     bhJahrSelbst = true;
@@ -483,6 +497,7 @@ async function editReport(id) {
     document.getElementById('reportSchool').value = report.school || '';
     document.getElementById('reportHours').value = report.hours;
     document.getElementById('reportStatus').value = report.status;
+    bhPapierFeld();
 
     // Restore mode
     const reportMode = report.mode || 'weekly';
@@ -500,6 +515,7 @@ async function editReport(id) {
         document.getElementById('reportActivities').value = report.activities;
         document.getElementById('charCount').textContent = report.activities.length + L(' Zeichen', ' characters');
         updateQualityMeter(report.activities);
+        bhFeiertagZeile();
     }
 
     document.getElementById('reportModal').classList.add('active');
@@ -519,7 +535,7 @@ function viewReport(id) {
     const statusText = {
         'incomplete': `<span class="badge badge-warning" style="font-size: 0.8rem; padding: 5px 14px;">${L('In Bearbeitung', 'In progress')}</span>`,
         'complete': `<span class="badge badge-success" style="font-size: 0.8rem; padding: 5px 14px;">${L('Vollständig', 'Complete')}</span>`,
-        'signed': `<span class="badge badge-signed" style="font-size: 0.8rem; padding: 5px 14px;">&#10003; ${L('Unterschrieben', 'Signed')}</span>`
+        'signed': `<span class="badge badge-signed" style="font-size: 0.8rem; padding: 5px 14px;">&#10003; ${L('Unterschrieben', 'Signed')}${bhUnterschriftArt(report) === 'papier' ? ' ' + escapeHtml(bhPapierText(report)) : ''}</span>`
     }[report.status];
 
     const textForStats = report.mode === 'daily' 
@@ -587,12 +603,12 @@ function viewReport(id) {
                         <svg class="icon"><use href="#i-copy"/></svg> ${L('Duplizieren', 'Duplicate')}
                     </button>
                     <button class="btn btn-secondary" onclick="exportReportPDF('${report.id}')">
-                        <svg class="icon"><use href="#i-file"/></svg> ${L('PDF Export', 'PDF export')}
+                        <svg class="icon"><use href="#i-file"/></svg> ${L('Drucken & PDF', 'Print & PDF')}
                     </button>
-                    <button class="btn btn-secondary" onclick="window.print()">
-                        <svg class="icon"><use href="#i-file"/></svg> ${L('Drucken', 'Print')}
-                    </button>
-                    ${bhImBetrieb() ? '' : `<button class="btn btn-secondary" onclick="closeViewModal(); openFreigabeModal('${report.id}')">
+                    ${bhPapier() && report.status === 'complete' && !report.approval ? `<button class="btn btn-secondary" onclick="if (bhPapierAbhaken(['${report.id}'])) closeViewModal()">
+                        <svg class="icon"><use href="#i-pen"/></svg> ${L('Ist unterschrieben', 'Is signed')}
+                    </button>` : ''}
+                    ${bhImBetrieb() || bhPapier() ? '' : `<button class="btn btn-secondary" onclick="closeViewModal(); openFreigabeModal('${report.id}')">
                         <svg class="icon"><use href="#i-tie"/></svg> ${L('Freigabe', 'Sign-off')}
                     </button>`}
                 </div>
@@ -732,6 +748,9 @@ function duplicateReport(id) {
     // die Kopie — mitkopiert waere die neue Woche sofort gesperrt und stuende
     // als „bestaetigt" im Heft, ohne dass je jemand draufgeschaut hat.
     delete newReport.approval;
+    if (newReport.source === 'ihk-import') delete newReport.source;     // die Kopie kommt nicht von der Kammer
+    delete newReport.papierAm;
+    delete newReport.ihkSigned;
 
     reports.push(newReport);
     if (!saveToStorage()) return;
@@ -755,6 +774,7 @@ function toggleBulkMode() {
     const confirmUi = document.getElementById('bulkDeleteConfirmUi');
     if (normalUi) normalUi.style.display = 'flex';
     if (confirmUi) confirmUi.style.display = 'none';
+    document.getElementById('bulkPapier').hidden = !bhPapier();
 
     renderReports();
 }
@@ -834,6 +854,10 @@ function confirmBulkDelete() {
 
     // 4. Cloud benachrichtigen (Soft-Delete)
     if (typeof b2bOnReportsDeleted === 'function') b2bOnReportsDeleted(deletedIds);
+}
+
+function bulkStand(aktion) {
+    if (selectedIds.size && aktion([...selectedIds])) toggleBulkMode();
 }
 
 function bulkExportPDF() {

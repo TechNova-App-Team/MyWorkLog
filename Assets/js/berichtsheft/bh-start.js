@@ -118,8 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('reportDateFrom').value = monday;
             document.getElementById('reportDateTo').value = friday;
             bhAusbildungsjahrVorbelegen(monday, true);
-            // Re-render daily fields with correct dates
-            if (currentMode === 'daily') renderDailyFields();
+            bhWocheGewechselt();
         }
     });
 
@@ -137,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.target.value = monday;
         document.getElementById('reportDateTo').value = friday;
         bhAusbildungsjahrVorbelegen(monday, true);
-        if (currentMode === 'daily') renderDailyFields();
+        bhWocheGewechselt();
     });
 
     // Close modals on backdrop click

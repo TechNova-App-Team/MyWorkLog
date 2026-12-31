@@ -1091,7 +1091,8 @@ function _doFillForm(week, nachher) {
                 let text;
                 if (day.dayStatus && DAY_STATUS_LABELS[day.dayStatus]) {
                     const st = DAY_STATUS_LABELS[day.dayStatus];
-                    text = `${st.short}: keine Tätigkeiten`;
+                    const f = day.dayStatus === 'feiertag' && vonInput && vonInput.value && bhFeiertageDerWoche(vonInput.value).find(x => x.i === day.index);
+                    text = f ? bhFeiertagText(f.name) : `${st.short}: keine Tätigkeiten`;
                 } else {
                     text = bhEntriesAlsText(day.entries);
                 }

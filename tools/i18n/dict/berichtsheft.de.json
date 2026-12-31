@@ -11,7 +11,7 @@
     "fehlt": "Fehlt",
     "neue_woche": "Neue Woche",
     "mehrere_wochen": "Mehrere Wochen",
-    "pdf": "PDF",
+    "drucken_pdf": "Drucken & PDF",
     "format": "Format",
     "dein_berichtsheft_unterschreibt_dein_bet": "Dein Berichtsheft unterschreibt dein Betrieb. Manches kannst du da schlecht\n                    reinschreiben.",
     "unterschrieben_2": "Unterschrieben",
@@ -137,9 +137,13 @@
   },
   "bulkActionsNormal": {
     "alle": "Alle",
-    "pdf_export": "PDF Export",
+    "drucken_pdf": "Drucken & PDF",
+    "fertig": "Fertig",
     "loeschen": "Löschen",
     "abbrechen": "Abbrechen"
+  },
+  "bulkPapier": {
+    "unterschrieben": "Unterschrieben"
   },
   "bulkDeleteConfirmUi": {
     "wirklich_loeschen": "Wirklich löschen?",
@@ -257,7 +261,10 @@
   "reportStatus": {
     "in_bearbeitung": "In Bearbeitung",
     "vollstaendig": "Vollständig",
-    "unterschrieben": "Unterschrieben"
+    "auf_papier_unterschrieben": "Auf Papier unterschrieben"
+  },
+  "rmPapier": {
+    "unterschrieben_am": "Unterschrieben am"
   },
   "trashModal": {
     "papierkorb": "Papierkorb",
@@ -287,6 +294,10 @@
   },
   "freigabeEcht": {
     "die_freigabe_zaehlt_nur_wenn": "Die\n                Freigabe zählt nur, wenn deine Ausbilderin oder dein Ausbilder sie selbst gibt. Wer sich selbst\n                abzeichnet, riskiert Ärger mit Betrieb und Kammer."
+  },
+  "freigabePapier": {
+    "dein_betrieb_unterschreibt_nur_auf": "Dein Betrieb unterschreibt nur auf Papier?",
+    "auf_papier_umstellen": "Auf Papier umstellen"
   },
   "freigabeShareBtn": {
     "link_teilen": "Link teilen"
@@ -432,7 +443,7 @@
     "wochen_importieren": "Wochen importieren"
   },
   "pdfTitel": {
-    "als_pdf_speichern": "Als PDF speichern"
+    "drucken_pdf": "Drucken & PDF"
   },
   "pdfVorlageT": {
     "vorlage": "Vorlage"

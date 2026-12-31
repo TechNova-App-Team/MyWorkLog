@@ -66,6 +66,7 @@ function openPDFModal(id, auswahl) {
     // Ausgefüllt reicht eine Zeile; fehlt etwas Wichtiges, stehen die Felder offen.
     pdfEl('pdfAngaben').open = !(pdfWert('pdfAzubiName') && pdfWert('pdfBetrieb'));
 
+    _pdfDialogNr++;
     _pdfExportLauf++;       // ein noch laufendes Sammel-PDF fasst diesen Dialog nicht mehr an
     pdfExportSperre(false);
     pdfKopfZeichnen(liste, einzeln);
@@ -107,6 +108,8 @@ function closePDFModal() {
     _pdfLauf++;
     _pdfKontoLauf++;
     PDF_VORLAGEN.forEach(s => { _pdfMiniLauf[s] = (_pdfMiniLauf[s] || 0) + 1; });
+    pdfDruckAufraeumen();
+    _pdfDialogNr++;
     if (!pdfEl('pdfModal').classList.contains('active')) return;
     pdfEl('pdfModal').classList.remove('active');
     document.body.style.overflow = _pdfScrollVorher;
@@ -148,9 +151,6 @@ function pdfKopfZeichnen(liste, einzeln) {
     pdfEl('pdfDocPreview').classList.toggle('is-stapel', mehrere);
     pdfEl('pdfExportBtn').disabled = !n;
     pdfEl('pdfDruckBtn').disabled = !n;
-    // Ohne eingebauten PDF-Betrachter kann die Seite das PDF nicht an den Drucker geben. Am Handy
-    // druckt man das gespeicherte PDF.
-    pdfEl('pdfDruckBtn').hidden = navigator.pdfViewerEnabled === false || matchMedia('(pointer: coarse)').matches;
     pdfHauptknopfText();
     pdfStandZeichnen(liste);
 }
@@ -435,11 +435,15 @@ function executePDFExportWoche() {
 
 // Druckt das PDF, nicht die Webseite: window.print() brachte bis v10.2.2 die Berichtsheft-Seite mit
 // dem Dialog darüber aufs Papier.
+let _pdfDialogNr = 0;       // jedes Öffnen und Schließen: ein Druck von vorher startet dann nicht mehr
 async function pdfDrucken() {
     _savePDFPersonalCfg();
+    const dialog = _pdfDialogNr;
     const doc = await pdfDocHolen();
-    if (!doc) return;
+    if (!doc || dialog !== _pdfDialogNr) return;
     document.getElementById('pdfDruckRahmen')?.remove();
+    // Handy und Tablet zeigen kein PDF in einem Rahmen, dort bliebe der Knopf ohne Wirkung.
+    if (navigator.pdfViewerEnabled === false || matchMedia('(pointer: coarse)').matches) return pdfDruckenAlsBilder(doc);
     const rahmen = document.createElement('iframe');
     rahmen.id = 'pdfDruckRahmen';
     rahmen.title = L('Druckansicht', 'Print view');
@@ -447,6 +451,7 @@ async function pdfDrucken() {
     rahmen.style.cssText = 'position:fixed;width:0;height:0;border:0;visibility:hidden';
     const url = URL.createObjectURL(doc.output('blob'));
     rahmen.onload = () => {
+        if (dialog !== _pdfDialogNr) { rahmen.remove(); URL.revokeObjectURL(url); return; }
         rahmen.contentWindow.focus();
         rahmen.contentWindow.print();
         // Die Adresse bleibt, solange der Druckdialog sie noch lesen kann.
@@ -455,4 +460,60 @@ async function pdfDrucken() {
     rahmen.src = url;
     document.body.appendChild(rahmen);
     bhMess('pdf_druck', { einzeln: !!_pdfCurrentId });
+}
+
+// Drucken ohne eingebauten PDF-Betrachter (Android, iOS): dieselben PDF-Seiten als Bilder in einen
+// Behälter, den nur der Druck zeigt, dann window.print(). Gemessen am 31.12.2026 in der Android-App:
+// window.print() öffnet dort den Druckdialog des Systems. Nacheinander gezeichnet und sofort als Bild
+// abgelegt: fünfzig offene Zeichenflächen in Druckgröße brauchen über 500 MB.
+let _pdfDruckAdressen = [];
+function pdfDruckAufraeumen() {
+    document.getElementById('pdfDruckSeiten')?.remove();
+    document.documentElement.classList.remove('druckt-heft');
+    _pdfDruckAdressen.forEach(u => URL.revokeObjectURL(u));
+    _pdfDruckAdressen = [];
+}
+async function pdfDruckenAlsBilder(doc) {
+    pdfDruckAufraeumen();
+    const lauf = _pdfExportLauf, dialog = _pdfDialogNr;
+    pdfExportSperre(true);
+    const halter = document.createElement('div');
+    halter.id = 'pdfDruckSeiten';
+    halter.setAttribute('aria-hidden', 'true');
+    let pdf = null;
+    try {
+        const pdfjs = await ladePdfjs();
+        pdf = await pdfjs.getDocument({ data: doc.output('arraybuffer'), isEvalSupported: false }).promise;
+        const canvas = document.createElement('canvas');
+        // Im Arbeitsspeicher statt auf der Grafikkarte: dort kamen im Emulator Seiten leer zurueck.
+        const stift = canvas.getContext('2d', { willReadFrequently: true });
+        for (let i = 1; i <= pdf.numPages; i++) {
+            if (dialog !== _pdfDialogNr) return;
+            if (pdf.numPages > 1) pdfHauptknopfText(L(`Seite ${i} von ${pdf.numPages}`, `Page ${i} of ${pdf.numPages}`));
+            const seite = await pdf.getPage(i);
+            const viewport = seite.getViewport({ scale: 200 / 72 });    // 200 dpi
+            canvas.width = Math.round(viewport.width);
+            canvas.height = Math.round(viewport.height);
+            await seite.render({ canvasContext: stift, viewport }).promise;
+            const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+            const bild = new Image();
+            bild.src = URL.createObjectURL(blob);
+            _pdfDruckAdressen.push(bild.src);
+            await bild.decode();
+            halter.appendChild(bild);
+        }
+        if (dialog !== _pdfDialogNr) return;
+        document.body.appendChild(halter);
+        document.documentElement.classList.add('druckt-heft');
+        bhMess('pdf_druck', { einzeln: !!_pdfCurrentId });
+        window.print();
+    } catch (e) {
+        console.warn('Drucken:', e);
+        pdfDruckAufraeumen();
+        showToast(L('Drucken geht hier gerade nicht. Lade das PDF herunter und drucke es aus der Dateien-App.',
+            'Printing is not available here right now. Download the PDF and print it from your files app.'), 'error');
+    } finally {
+        if (pdf) pdf.destroy();
+        if (lauf === _pdfExportLauf) pdfExportSperre(false);
+    }
 }

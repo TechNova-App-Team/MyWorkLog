@@ -7,6 +7,17 @@
 /* ═══════════════════════════════════════════════
    PRINT STYLES
    ═══════════════════════════════════════════════ */
+
+/* Drucken am Handy: nur die PDF-Seiten als Bilder (pdfDruckenAlsBilder in bh-pdf-modal.js) */
+#pdfDruckSeiten { display: none; }
+@media print {
+    html.druckt-heft body { display: block; margin: 0; min-height: 0; }
+    html.druckt-heft body > *:not(#pdfDruckSeiten) { display: none !important; }
+    html.druckt-heft #pdfDruckSeiten { display: block; }
+    #pdfDruckSeiten img { display: block; width: 100%; max-height: 100vh; object-fit: contain; break-after: page; }
+    #pdfDruckSeiten img:last-child { break-after: auto; }
+}
+
 @media print {
     body {
         background: #fff;
@@ -432,6 +443,9 @@ a:hover {
     background: rgba(var(--primary-rgb), 0.25);
     color: var(--text-main);
 }
+
+/* Feiertag unter den Tag: daneben („Tag der Deutschen Einheit“) rutschte das Stundenfeld um. */
+@media (max-width: 640px) { .daily-day-header .tag-feiertag { order: 1; } }
 
 /* Tageskarten am Handy (384 px, gemessen 01.11.2026): Kopf in EINER Zeile — Tag, Datum,
    Schultag und Stunden passten bei 12 px Abstand und 70 px Stundenfeld nicht, die Stunden

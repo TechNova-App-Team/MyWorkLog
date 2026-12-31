@@ -778,74 +778,7 @@
         }
     }
 
+    // Die Rechnung steht in Assets/js/feiertage.js, das Berichtsheft benutzt dieselbe.
     function getGermanHolidays(year) {
-        const holidays = [];
-        const pad = n => (n < 10 ? '0' : '') + n;
-        const toKey = (d) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-        const bundesland = (data.settings && data.settings.bundesland) || '';
-
-        const getEasterSunday = (Y) => {
-            const a = Y % 19; const b = Y % 4; const c = Y % 7;
-            // Gauss: p = floor((13 + 8k)/25). Stand bis v5.1.0 als (13k+8)/25 —
-            // damit ergab sich fuer 2000-2099 M=20 statt der korrekten 24 und
-            // Ostern lag in den meisten Jahren 1-3 Wochen daneben (2027: 18.4.
-            // statt 28.3.). Betraf Karfreitag, Ostermontag, Christi Himmelfahrt,
-            // Pfingstmontag und Fronleichnam.
-            const k = Math.floor(Y / 100); const p = Math.floor((13 + 8 * k) / 25);
-            const q = Math.floor(k / 4);
-            const M = (15 - p + k - q) % 30;
-            const N = (4 + k - q) % 7;
-            const d = (19 * a + M) % 30;
-            const e = (2 * b + 4 * c + 6 * d + N) % 7;
-            let days = (22 + d + e);
-            let month = 3;
-            if (days > 31) { month = 4; days -= 31; }
-            if (days === 26 && month === 4) days = 19;
-            if (days === 25 && month === 4 && d === 28 && e === 6 && a > 10) days = 18;
-            return new Date(Y, month - 1, days);
-        };
-
-        const easter = getEasterSunday(year);
-        const addDays = (d, days) => { const r = new Date(d); r.setDate(r.getDate() + days); return r; };
-        const add = (date, name) => holidays.push({ date: toKey(date), name, type: 'holiday' });
-
-        // Bundesweite Feiertage (gelten in allen Bundesländern)
-        add(new Date(year, 0, 1), "Neujahr");
-        add(addDays(easter, -2), "Karfreitag");
-        add(addDays(easter, 1), "Ostermontag");
-        add(new Date(year, 4, 1), "Tag der Arbeit");
-        add(addDays(easter, 39), "Christi Himmelfahrt");
-        add(addDays(easter, 50), "Pfingstmontag");
-        add(new Date(year, 9, 3), "Tag der Deutschen Einheit");
-        add(new Date(year, 11, 25), "1. Weihnachtstag");
-        add(new Date(year, 11, 26), "2. Weihnachtstag");
-
-        // Regionale Feiertage nur wenn Bundesland gesetzt
-        if (bundesland) {
-            const dreiKoenige = ['BW','BY','ST'];
-            const fronleichnam = ['BW','BY','HE','NW','RP','SL','SN','TH'];
-            const mariaeHimmelfahrt = ['BY','SL'];
-            const reformationstag = ['BB','HB','HH','MV','NI','SN','ST','SH','TH'];
-            const allerheiligen = ['BW','BY','NW','RP','SL'];
-            const bussUndBettag = ['SN'];
-            const weltKindertag = ['TH'];
-            const frauentag = ['BE','MV'];
-
-            if (dreiKoenige.includes(bundesland)) add(new Date(year, 0, 6), "Heilige Drei Könige");
-            if (frauentag.includes(bundesland)) add(new Date(year, 2, 8), "Internationaler Frauentag");
-            if (fronleichnam.includes(bundesland)) add(addDays(easter, 60), "Fronleichnam");
-            if (mariaeHimmelfahrt.includes(bundesland)) add(new Date(year, 7, 15), "Mariä Himmelfahrt");
-            if (weltKindertag.includes(bundesland)) add(new Date(year, 8, 20), "Weltkindertag");
-            if (reformationstag.includes(bundesland)) add(new Date(year, 9, 31), "Reformationstag");
-            if (allerheiligen.includes(bundesland)) add(new Date(year, 10, 1), "Allerheiligen");
-            if (bussUndBettag.includes(bundesland)) {
-                // Buß- und Bettag: Mittwoch vor dem 23. November
-                let nov23 = new Date(year, 10, 23);
-                let dayOfWeek = nov23.getDay();
-                let diff = (dayOfWeek >= 3) ? (dayOfWeek - 3) : (dayOfWeek + 4);
-                add(new Date(year, 10, 23 - diff), "Buß- und Bettag");
-            }
-        }
-
-        return holidays.filter((h, i, a) => a.findIndex(h2 => h2.date === h.date) === i);
+        return mwlFeiertage(year, (data.settings && data.settings.bundesland) || '');
     }

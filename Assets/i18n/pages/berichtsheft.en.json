@@ -11,7 +11,7 @@
     "fehlt": "Missing",
     "neue_woche": "New week",
     "mehrere_wochen": "Several weeks",
-    "pdf": "PDF",
+    "drucken_pdf": "Print & PDF",
     "format": "Format",
     "dein_berichtsheft_unterschreibt_dein_bet": "Your company signs your report book. Some things are hard to put in there.",
     "unterschrieben_2": "Signed",
@@ -137,9 +137,13 @@
   },
   "bulkActionsNormal": {
     "alle": "All",
-    "pdf_export": "PDF export",
+    "drucken_pdf": "Print & PDF",
+    "fertig": "Done",
     "loeschen": "Delete",
     "abbrechen": "Cancel"
+  },
+  "bulkPapier": {
+    "unterschrieben": "Signed"
   },
   "bulkDeleteConfirmUi": {
     "wirklich_loeschen": "Really delete?",
@@ -257,7 +261,10 @@
   "reportStatus": {
     "in_bearbeitung": "In progress",
     "vollstaendig": "Complete",
-    "unterschrieben": "Signed"
+    "auf_papier_unterschrieben": "Signed on paper"
+  },
+  "rmPapier": {
+    "unterschrieben_am": "Signed on"
   },
   "trashModal": {
     "papierkorb": "Trash",
@@ -287,6 +294,10 @@
   },
   "freigabeEcht": {
     "die_freigabe_zaehlt_nur_wenn": "The approval only counts if your trainer gives it themselves. Signing off your own weeks can get you into trouble with your company and the chamber."
+  },
+  "freigabePapier": {
+    "dein_betrieb_unterschreibt_nur_auf": "Does your company only sign on paper?",
+    "auf_papier_umstellen": "Switch to paper"
   },
   "freigabeShareBtn": {
     "link_teilen": "Share link"
@@ -432,7 +443,7 @@
     "wochen_importieren": "Import weeks"
   },
   "pdfTitel": {
-    "als_pdf_speichern": "Save as PDF"
+    "drucken_pdf": "Print & PDF"
   },
   "pdfVorlageT": {
     "vorlage": "Template"

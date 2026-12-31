@@ -180,9 +180,12 @@
         if ('abteilung' in f) r.department = f.abteilung;
         if ('unterweisungen' in f) r.instruction = f.unterweisungen;
         if ('stunden' in f) r.hours = f.stunden;
-        if ('status' in f) r.status = f.status;
+        // Mit verbundenem Betrieb zeichnet der Ausbilder dort ab, ein Auftrag setzt das nicht.
+        const nichtSetzen = f.status === 'signed' && vorher.status !== 'signed' && bhBetriebVerbunden();
+        if ('status' in f && !nichtSetzen) { r.status = f.status; if (f.status !== 'signed') { delete r.papierAm; delete r.ihkSigned; } }
+        else if (bhBlattGeaendert(vorher, r)) bhPapierLoesen(r);
         r.updatedAt = new Date().toISOString();
-        return { ok: w + ' geändert (' + Object.keys(f).join(', ') + ')', r, vorher };
+        return { ok: w + ' geändert (' + Object.keys(f).filter(x => x !== 'status' || !nichtSetzen).join(', ') + ')' + (nichtSetzen ? ', „unterschrieben“ nicht gesetzt: das macht der verbundene Betrieb' : ''), r, vorher };
     }
 
     async function aendernUndLoeschen() {

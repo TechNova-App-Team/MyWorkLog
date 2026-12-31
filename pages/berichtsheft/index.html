@@ -66,11 +66,11 @@
          Selektor gewinnt die spaetere Datei, und druck-responsive.css muss
          alle Regeln davor schlagen koennen. Nicht umsortieren. -->
     <link rel="stylesheet" href="/Assets/css/berichtsheft/basis.css?v=5c9ed172ad">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=57f9fbab9e">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=6e64a537ab">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/wochenbuch.css?v=ff52ca9ed8">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/doppelseite.css?v=63119e8fad">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/berichte.css?v=b725204ad0">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/modal-formular.css?v=da031497cf">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/berichte.css?v=8fd0de8ffd">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/modal-formular.css?v=79d9529e5d">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/bh-text.css?v=4cb0f2fe3b">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-panel.css?v=7ebd765f57">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-vorschau.css?v=155407dccc">
@@ -82,10 +82,10 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-kontingent.css?v=5f3cbc437f">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-chat.css?v=b6d08a6f78">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/bh-status.css?v=b72cd90a97">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/b2b.css?v=babe088c09">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/b2b.css?v=2997e802b1">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ihk-import.css?v=c026ac1991">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/siegel.css?v=a161f7a2e3">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/druck-responsive.css?v=2bb9e1df37">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/druck-responsive.css?v=1ca0d22003">
     <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
     <link rel="stylesheet" href="/Assets/css/pass-aktion.css?v=d9dfa33bd8">
     <script defer src="/Assets/js/pass-aktion.js?v=6d53ed66b9"></script>
@@ -102,7 +102,7 @@
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
     <script defer src="/Assets/js/kontakt.js?v=343c12b12a"></script>
     <script src="/components/weihnachten/weihnachten-seite.js?v=bb7823f54f"></script>
-    <script src="/components/silvester/silvester-seite.js?v=42f2a499db"></script>
+    <script src="/components/silvester/silvester-seite.js?v=c8c07f4170"></script>
     <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
 </head>
 
@@ -695,7 +695,7 @@
                         </details>
                         <button type="button" class="hf-chip" data-mess="leiste_pdf" onclick="openPDFModal(null)">
                             <svg class="icon icon-sm"><use href="#i-file" /></svg>
-                            <span>PDF</span>
+                            <span>Drucken &amp; PDF</span>
                             <kbd class="hf-kbd">E</kbd>
                         </button>
                         <!-- Drei Pruefungs-Werkzeuge (Pass-Paket) unter EINEM Menue, wie beim Import:
@@ -734,6 +734,9 @@
                         </details>
                     </div>
                 </div>
+
+                <!-- Papiermodus: was gerade auf eine Unterschrift wartet (bh-papier.js) -->
+                <div class="hf-papier" id="hfPapier" hidden></div>
 
                 <div class="hf-filter">
                     <label class="hf-suche">
@@ -789,7 +792,13 @@
                             <svg class="icon icon-sm"><use href="#i-checksq" /></svg> <span>Alle</span>
                         </button>
                         <button class="hf-chip" onclick="bulkExportPDF()">
-                            <svg class="icon icon-sm"><use href="#i-file" /></svg> <span>PDF Export</span>
+                            <svg class="icon icon-sm"><use href="#i-file" /></svg> <span>Drucken &amp; PDF</span>
+                        </button>
+                        <button class="hf-chip" onclick="bulkStand(bhFertigMarkieren)">
+                            <svg class="icon icon-sm"><use href="#i-check" /></svg> <span>Fertig</span>
+                        </button>
+                        <button class="hf-chip" id="bulkPapier" onclick="bulkStand(bhPapierAbhaken)" hidden>
+                            <svg class="icon icon-sm"><use href="#i-pen" /></svg> <span>Unterschrieben</span>
                         </button>
                         <button class="hf-chip hf-chip--gefahr" onclick="showBulkDeleteConfirm()">
                             <svg class="icon icon-sm"><use href="#i-trash" /></svg> <span>Löschen</span>
@@ -1126,8 +1135,12 @@ An der Teambesprechung teilgenommen" required></textarea>
                             <select class="form-select" id="reportStatus">
                                 <option value="incomplete">In Bearbeitung</option>
                                 <option value="complete">Vollständig</option>
-                                <option value="signed">Unterschrieben</option>
+                                <option value="signed">Auf Papier unterschrieben</option>
                             </select>
+                        </div>
+                        <div class="form-group" id="rmPapier" hidden>
+                            <label class="form-label" for="reportPapierAm">Unterschrieben am</label>
+                            <input type="date" class="form-input" id="reportPapierAm">
                         </div>
                     </div>
                     <div class="modal-actions rm-aktionen">
@@ -1220,6 +1233,8 @@ An der Teambesprechung teilgenommen" required></textarea>
             <p id="freigabeEcht" style="color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.8rem; padding: 8px 11px; border-left: 2px solid var(--warning); background: rgba(var(--warning-rgb), 0.06); border-radius: 6px;">Die
                 Freigabe zählt nur, wenn deine Ausbilderin oder dein Ausbilder sie selbst gibt. Wer sich selbst
                 abzeichnet, riskiert Ärger mit Betrieb und Kammer.</p>
+            <p class="b2b-papier" id="freigabePapier"><span>Dein Betrieb unterschreibt nur auf Papier?</span>
+                <button type="button" class="btn btn-secondary" onclick="closeFreigabeModal();bhPapierSetzen(true)">Auf Papier umstellen</button></p>
 
             <div style="display:flex;gap:6px;margin-bottom:0.6rem;flex-wrap:wrap;">
                 <button type="button" class="btn btn-secondary" onclick="freigabeSelect('offen')"
@@ -1668,7 +1683,7 @@ An der Teambesprechung teilgenommen" required></textarea>
             <div class="pdf-flaeche">
                 <div class="pdf-spalte">
                     <header class="pdf-kopf">
-                        <h2 class="rm-titel" id="pdfTitel">Als PDF speichern</h2>
+                        <h2 class="rm-titel" id="pdfTitel">Drucken &amp; PDF</h2>
                         <p class="rm-zf" id="pdfModalSubtitle"></p>
                         <p class="rm-kw-gross" id="pdfKw" hidden></p>
                     </header>
@@ -2344,27 +2359,29 @@ An der Teambesprechung teilgenommen" required></textarea>
     <!-- Rueckfragen/Hinweise als Dialog der Seite (mwlConfirm/mwlAlert).
          Vor bh-ui-helfer.js, das die zwei Namen nur durchreicht. -->
     <script src="/Assets/js/mwl-dialog.js?v=701a9b3a42"></script>
-    <script src="/Assets/js/berichtsheft/bh-basis.js?v=4176885c0b"></script>
+    <script src="/Assets/js/feiertage.js?v=717e065442"></script>
+    <script src="/Assets/js/berichtsheft/bh-basis.js?v=70748d6c23"></script>
     <!-- Formatierter Berichtstext (BHText): Vordrucke, PDF, Editor und Chat nutzen ihn erst zur Laufzeit -->
     <script src="/Assets/js/berichtsheft/bh-text.js?v=9708ed3a93"></script>
-    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=a07ae06db2"></script>
+    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=a1c4081e6b"></script>
     <script src="/Assets/js/berichtsheft/bh-doppelseite.js?v=0e32ded6be"></script>
     <script src="/Assets/js/berichtsheft/bh-wochenbuch.js?v=946194a004"></script>
-    <script src="/Assets/js/berichtsheft/bh-freigabe.js?v=2785297d49"></script>
+    <script src="/Assets/js/berichtsheft/bh-freigabe.js?v=673ea28202"></script>
     <!-- B2B: Betriebs-Anbindung. supabase-config.js OHNE ?v= laden (eine der
          vier Dateien, die per Stale-While-Revalidate laufen). bh-b2b.js laedt
          die Supabase-Bibliothek nur, wenn wirklich eine Sitzung vorliegt. -->
     <script src="/config/supabase-config.js"></script>
-    <script src="/Assets/js/berichtsheft/bh-b2b.js?v=698424731a"></script>
-    <script src="/Assets/js/berichtsheft/bh-b2b-ui.js?v=88337ea002"></script>
+    <script src="/Assets/js/berichtsheft/bh-b2b.js?v=0631ac375c"></script>
+    <script src="/Assets/js/berichtsheft/bh-b2b-ui.js?v=cf8b929809"></script>
     <script src="/Assets/js/erinnerung-push.js?v=9944f71317"></script>
     <script defer src="/Assets/js/speicher-aufraeumen.js?v=6065df49bf"></script>
-    <script src="/Assets/js/berichtsheft/bh-bericht.js?v=b09a08584c"></script>
-    <script src="/Assets/js/berichtsheft/bh-pdf-modal.js?v=f81c0338f4"></script>
-    <script src="/Assets/js/berichtsheft/bh-pdf-export.js?v=c79aa6c189"></script>
-    <script src="/Assets/js/berichtsheft/bh-zeiterfassung.js?v=286a6c7a3a"></script>
-    <script src="/Assets/js/berichtsheft/bh-ui-helfer.js?v=5a0c8b5c64"></script>
-    <script src="/Assets/js/berichtsheft/bh-tagesmodus.js?v=edaea9db3b"></script>
+    <script src="/Assets/js/berichtsheft/bh-papier.js?v=0d3bc7d25c"></script>
+    <script src="/Assets/js/berichtsheft/bh-bericht.js?v=8d80927506"></script>
+    <script src="/Assets/js/berichtsheft/bh-pdf-modal.js?v=c8bce52736"></script>
+    <script src="/Assets/js/berichtsheft/bh-pdf-export.js?v=bdba782f12"></script>
+    <script src="/Assets/js/berichtsheft/bh-zeiterfassung.js?v=660e991938"></script>
+    <script src="/Assets/js/berichtsheft/bh-ui-helfer.js?v=ebbaaaf517"></script>
+    <script src="/Assets/js/berichtsheft/bh-tagesmodus.js?v=782efce242"></script>
     <script src="/Assets/js/berichtsheft/bh-editor.js?v=8a8a74799d"></script>
     <script src="/Assets/js/berichtsheft/bh-ihk-import.js?v=6e6565d98c"></script>
     <!-- Pruefungs-Check (Ausbildungs-Pass, Vorschau): Sperre, Kern, Ansicht -->
@@ -2372,24 +2389,25 @@ An der Teambesprechung teilgenommen" required></textarea>
          Pass-Karte kommen nach der Freischaltung vom ai-proxy (mwl-pass.js, pass/ ist gitignored). -->
     <script src="/Assets/js/mwl-pass.js?v=09ab15d8f9" data-laden></script>
     <script src="/Assets/js/berichtsheft/bh-siegel.js?v=195d46615c"></script>
-    <script src="/Assets/js/berichtsheft/bh-start.js?v=de43486695"></script>
+    <script src="/Assets/js/berichtsheft/bh-start.js?v=6becec8979"></script>
     <!-- KI-Briefkasten: Krypto + Datenschicht teilt die Seite mit der App -->
     <script src="/Assets/js/ki-krypto.js?v=77835acc8e"></script>
     <script src="/Assets/js/ki-app-briefkasten.js?v=a5a994662d"></script>
-    <script src="/Assets/js/berichtsheft/bh-ki.js?v=2752e99295"></script>
+    <script src="/Assets/js/berichtsheft/bh-ki.js?v=475ac1e79b"></script>
     <script defer src="/Assets/js/berichtsheft/bh-stapel.js?v=3e72ccfbed"></script>
     <script src="/Assets/js/berichtsheft/ais-berufe.js?v=7aab670139"></script>
     <script src="/Assets/js/berichtsheft/ais-sprache.js?v=38ee6aa19f"></script>
     <script src="/Assets/js/berichtsheft/ais-cloud.js?v=3c24688b21"></script>
-    <script src="/Assets/js/berichtsheft/ais-studio.js?v=999b344c77"></script>
+    <script src="/Assets/js/berichtsheft/ais-studio.js?v=88840fd1d6"></script>
     <script src="/Assets/js/berichtsheft/bh-lernen.js?v=9aab820b6a"></script>
-    <script src="/Assets/js/berichtsheft/ais-chat.js?v=b3cc42e6c2"></script>
+    <script src="/Assets/js/berichtsheft/ais-chat.js?v=c958f1bb84"></script>
     <!-- Polarlicht und Verlauf lesen den Chat nur von aussen (AISChat-API, Ereignis aischat:chats). -->
     <script src="/Assets/js/berichtsheft/ais-licht.js?v=35df867224"></script>
     <script src="/Assets/js/berichtsheft/ais-verlauf.js?v=a318977cd4"></script>
     <script src="/Assets/js/berichtsheft/bh-status.js?v=3b76dcc125"></script>
     <script src="/Assets/js/berichtsheft/bh-gestaltung-ui.js?v=999bb6d5de"></script>
     <script defer src="/Assets/js/berichtsheft/bh-app.js?v=20660504e4"></script>
+    <script defer src="/Assets/js/berichtsheft/bh-zurueck.js?v=251ec2f50a"></script>
     <script>
         // Secret access: 5x rapid click on title → Schatten-Berichtsheft
         (function () {

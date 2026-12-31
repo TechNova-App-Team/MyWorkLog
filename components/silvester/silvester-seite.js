@@ -24,7 +24,7 @@
         // Stylesheet auch bei ausgeschalteter Deko: es trägt den Schalter (siehe weihnachten-seite.js).
         const css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = '/components/silvester/silvester-seite.css?v=caa777d29d';
+        css.href = '/components/silvester/silvester-seite.css?v=25a2adb7d0';
         document.head.appendChild(css);
 
         let szeneGeladen = false;

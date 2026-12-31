@@ -133,11 +133,45 @@ function bhParseDatum(str) {
 }
 
 // Tag i: 0 = Montag … 4 = Freitag. settings.hours ist Sonntag-basiert
-// (Index 0 = So), deshalb i + 1. Ohne Angabe bleibt es bei 8.
+// (Index 0 = So), deshalb i + 1. Ohne Angabe bleibt es bei 8. Eine 0 neben anderen Stunden ist eine
+// Angabe (Vier-Tage-Woche): bis v10.7.0 standen an so einem freien Freitag 8 Stunden im Bericht.
 function bhSollStunden(i) {
     const s = bhHauptAppSettings();
-    const h = s && Array.isArray(s.hours) ? s.hours[i + 1] : null;
-    return (typeof h === 'number' && h > 0) ? h : 8;
+    const alle = s && Array.isArray(s.hours) ? s.hours : [];
+    const h = alle[i + 1];
+    return typeof h === 'number' && (h > 0 || (h === 0 && alle.slice(1, 6).some(x => x > 0))) ? h : 8;
+}
+
+// Feiertag an einem Tag 'JJJJ-MM-TT' → { name, sicher } oder null (Assets/js/feiertage.js).
+function bhFeiertagAm(datum) {
+    const s = bhHauptAppSettings();
+    return typeof mwlFeiertagAm === 'function' ? mwlFeiertagAm(datum, (s && s.bundesland) || '') : null;
+}
+// Mo–Fr der Woche: [{ i, datum, name, sicher }]. Der Jahreswechsel zaehlt mit: KW 53/2026 enthaelt
+// Neujahr 2027.
+function bhFeiertageDerWoche(montag) {
+    const aus = [];
+    for (let i = 0; i < 5; i++) {
+        const d = new Date(montag + 'T00:00:00Z');
+        d.setUTCDate(d.getUTCDate() + i);
+        const datum = d.toISOString().slice(0, 10), f = bhFeiertagAm(datum);
+        if (f) aus.push({ i, datum, name: f.name, sicher: f.sicher });
+    }
+    return aus;
+}
+// Etwas anderes als der Feiertag selbst erfasst, etwa Notdienst? Die Buchungen einzeln ansehen:
+// der Tagesstand der Zeiterfassung heisst auch dann „feiertag“, wenn daneben gearbeitet wurde.
+function bhTagErfasst(datum) {
+    try {
+        return (JSON.parse(localStorage.getItem('tg_pro_data')).entries || []).some(e => e && e.date === datum && e.type !== 'holiday');
+    } catch (e) { return false; }
+}
+// „keine Tätigkeiten“ gehört dazu: daran erkennen Übersicht, Lernprofil und Prüfungs-Check einen Tag
+// ohne Arbeit.
+// Auf einem Tag, in beiden Sprachen: wer zwischen / und /en/ wechselt, hat beides im Heft.
+const BH_FEIERTAG_ZEILE = /^(?:Feiertag|Public holiday) \(.+\): (?:keine Tätigkeiten|no activities)$/;
+function bhFeiertagText(name) {
+    return L(`Feiertag (${name}): keine Tätigkeiten`, `Public holiday (${window.mwlEn ? window.mwlEn(name) : name}): no activities`);
 }
 
 // ═══ Unterpunkte (seit v8.6.3) ═══

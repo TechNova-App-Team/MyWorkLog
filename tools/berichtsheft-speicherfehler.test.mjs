@@ -24,7 +24,7 @@ const lies = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8').sp
 
 const HTML = lies('pages/berichtsheft/index.html');
 const BH = 'Assets/js/berichtsheft/';
-const SKRIPTE = ['bh-basis.js', 'bh-text.js', 'bh-uebersicht.js', 'bh-freigabe.js', 'bh-bericht.js', 'bh-zeiterfassung.js',
+const SKRIPTE = ['bh-basis.js', 'bh-text.js', 'bh-uebersicht.js', 'bh-freigabe.js', 'bh-papier.js', 'bh-bericht.js', 'bh-zeiterfassung.js',
     'bh-ui-helfer.js', 'bh-tagesmodus.js', 'bh-pdf-modal.js', 'bh-ihk-import.js', 'bh-ki.js'].map(d => lies(BH + d)).join('\n;\n');
 
 const WOCHE = (id, week, von, bis, text) => ({ id, year: 1, week, dateFrom: von, dateTo: bis, department: 'IT', activities: text,

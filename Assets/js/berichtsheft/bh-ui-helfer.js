@@ -25,12 +25,15 @@ function saveDraft() {
         school: document.getElementById('reportSchool').value,
         hours: document.getElementById('reportHours').value,
         status: document.getElementById('reportStatus').value,
+        papierAm: document.getElementById('reportPapierAm').value,
         mode: currentMode,
         dailyActivities: currentMode === 'daily' ? getDailyActivitiesFromForm() : null,
         dailyHours: currentMode === 'daily' ? getDailyHoursFromForm() : null,
         dailySchool: currentMode === 'daily' ? getDailySchoolFromForm() : null,
         savedAt: Date.now()
     };
+    // Ein vorbelegter Feiertag allein ist kein Entwurf, den man wiederherstellen müsste.
+    document.querySelectorAll('.daily-textarea').forEach(ta => { if (draft.dailyActivities && bhNurFeiertag(ta)) draft.dailyActivities[ta.dataset.day] = ''; });
 
     if (draft.activities.length > 10 || draft.department.length > 0) {
         localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(draft));
@@ -68,6 +71,8 @@ async function restoreDraft() {
                 document.getElementById('reportSchool').value = draft.school || '';
                 document.getElementById('reportHours').value = draft.hours || '';
                 document.getElementById('reportStatus').value = draft.status || 'incomplete';
+                bhPapierFeld();
+                if ('papierAm' in draft) document.getElementById('reportPapierAm').value = draft.papierAm;
                 document.getElementById('charCount').textContent = (draft.activities || '').length + ' Zeichen';
                 updateQualityMeter(draft.activities || '');
 

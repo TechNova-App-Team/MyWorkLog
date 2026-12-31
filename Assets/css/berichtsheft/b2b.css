@@ -253,6 +253,14 @@
     margin-top: 4px;
 }
 
+/* Angebot „nur auf Papier“: unter der Karte und im Freigabe-Dialog */
+.b2b-papier {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
+    margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 0.84rem; color: var(--text-muted);
+}
+#freigabeModal .b2b-papier { margin: 0 0 1.25rem; padding: 0; border: 0; }
+
 /* Einladungscodes des Ausbilders */
 .b2b-codes {
     display: flex;

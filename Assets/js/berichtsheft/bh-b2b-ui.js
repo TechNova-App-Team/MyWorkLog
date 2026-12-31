@@ -106,6 +106,27 @@
             '</div>' + inner;
     }
 
+    // Der zweite Weg steht in beiden unverbundenen Ansichten: wessen Betrieb nur auf Papier
+    // unterschreibt, wurde hier sonst bei jedem Öffnen zum Verbinden aufgefordert.
+    const papierAngebot = () => '<div class="b2b-papier"><span>' +
+        b2bL('Dein Betrieb unterschreibt nur auf Papier?', 'Does your company only sign on paper?') + '</span>' +
+        '<button type="button" class="btn btn-secondary" onclick="bhPapierSetzen(true)">' +
+        '<svg class="icon"><use href="#i-pen"/></svg><span>' + b2bL('Auf Papier umstellen', 'Switch to paper') + '</span></button></div>';
+
+    function zeigePapier() {
+        betriebsStatus(b2bL('Unterschrift auf Papier', 'Signed on paper'), 'papier');
+        el().innerHTML = schale(true, b2bL('Auf Papier', 'On paper'),
+            '<div class="b2b-body">' +
+            b2bL('Du gibst dein Heft ausgedruckt ab. Fertige Wochen stehen über deiner Wochenliste bereit: drucken, unterschreiben lassen, abhaken.',
+                'You hand in your report book printed. Finished weeks are ready above your week list: print, get them signed, tick them off.') +
+            '<span class="b2b-muted">' + b2bL('Das Häkchen ist deine eigene Notiz. Gültig ist die Unterschrift auf dem Blatt.',
+                'The tick is your own note. What counts is the signature on the sheet.') + '</span>' +
+            '<div class="b2b-actions" style="margin-top:12px;">' +
+            '<button type="button" class="btn btn-ghost" onclick="bhPapierSetzen(false)">' + b2bL('Doch digital abzeichnen lassen', 'Use digital sign-off instead') + '</button>' +
+            '</div></div>');
+        el().hidden = false;
+    }
+
     function zeigeAnon() {
         el().innerHTML = schale(false, b2bL('Nicht verbunden', 'Not connected'),
             '<div class="b2b-body">' +
@@ -121,7 +142,7 @@
             '<a class="btn btn-secondary" href="/?cloud=login">' +
             '<svg class="icon"><use href="#i-refresh"/></svg><span>' +
             b2bL('In MyWorkLog anmelden', 'Sign in to MyWorkLog') + '</span></a>' +
-            '</div></div>');
+            '</div></div>' + papierAngebot());
         el().hidden = false;
     }
 
@@ -173,7 +194,7 @@
             b2bL('Ich bin Azubi', 'I am an apprentice') + '</button>' +
             '<button class="' + (!azubiAktiv ? 'is-active' : '') + '" onclick="b2bSeg(\'ausbilder\')">' +
             b2bL('Ich bin Ausbilder', 'I am a trainer') + '</button>' +
-            '</div>' + form);
+            '</div>' + form + (azubiAktiv ? papierAngebot() : ''));
         el().hidden = false;
     }
 
@@ -351,7 +372,10 @@
         else toast(msg, 'error');
     }
 
+    window.b2bKarteNeu = function () { aktualisieren(false); };
+
     function nichtMitglied(anon) {
+        if (bhPapier()) return zeigePapier();
         betriebsStatus(b2bL('Mit dem Ausbildungsbetrieb verbinden', 'Connect to your training company'), 'frei');
         anon ? zeigeAnon() : zeigeFrei();
     }

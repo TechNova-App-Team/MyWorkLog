@@ -28,6 +28,15 @@ function bhIsLocked(report) {
     return !!(a && a.state === 'approved' && !a.stale && a.sigStatus !== 'ungueltig');
 }
 
+// Wie ist die Woche unterschrieben? 'digital' (gültige Freigabe), 'ihk' (aus dem IHK-Export), 'papier'
+// (vom Azubi abgehakt) oder ''. Eine zurückgegebene, veraltete oder ungültige Freigabe ist keine.
+function bhUnterschriftArt(report) {
+    if (!report) return '';
+    if (bhIsLocked(report)) return 'digital';
+    if (report.status !== 'signed' || report.approval) return '';
+    return report.ihkSigned ? 'ihk' : 'papier';
+}
+
 // Der Freigabe-Zustand als Klasse auf der Listenkarte. Ein Badge geht in der
 // Zeile unter — dort stehen schon Modus, Status und die Kennzahlen, und der
 // Nutzer sieht in „Meine Berichtshefte" auf einen Blick nur die Farbe.
