@@ -884,18 +884,107 @@ body.hf-schau-offen { overflow: hidden; }   /* 🔴 nur body selbst: eine Regel 
 .hf-schau-zu:active { transform: scale(0.95); }
 .hf-schau-zu:focus-visible { outline: 2px solid rgba(var(--primary-rgb), 0.8); outline-offset: 2px; }
 
-/* ═══ PAPIERMODUS (bh-papier.js) ═══ was gerade auf eine Unterschrift wartet */
+/* ═══ UNTERSCHRIFT (bh-papier.js) ═══ Zettel in der Bühne: was wartet, wie der Betrieb
+   unterschreibt, der nächste Schritt. Aus demselben Papier wie die Wochen darunter. */
 .hf-papier {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
-    margin-bottom: 14px; padding: 14px 16px;
-    border: 1px solid var(--border-light); border-radius: 14px;
+    container-type: inline-size;
+    grid-column: 1 / -1;
+    width: 100%;   /* mit container-type und zentrierter Bühne fiele er sonst auf 0 zusammen */
+    border-radius: 6px;
+    background: var(--papier);
+    color: var(--papier-tinte);
+    box-shadow: 0 16px 30px -22px rgba(5, 4, 10, 0.8);
+    scroll-margin-top: 16px;
+    --w-spur: rgba(var(--papier-tinte-rgb), 0.08);
+    --w-griff: color-mix(in srgb, var(--papier) 30%, #ffffff);
+    --w-text: rgba(var(--papier-tinte-rgb), 0.66);
+    --w-an: var(--papier-tinte);
+    --w-ring: var(--papier-tinte);
 }
 .hf-papier[hidden] { display: none; }
-.hf-papier-text { flex: 1 1 16rem; min-width: 0; display: grid; gap: 2px; }
-.hf-papier-text b { font-size: 0.95rem; font-weight: 600; }
-.hf-papier-text span { font-size: 0.84rem; line-height: 1.45; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.hf-papier-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 560px) { .hf-papier-knoepfe { flex: 1 1 100%; } .hf-papier-knoepfe .hf-chip { flex: 1 1 auto; justify-content: center; min-height: 44px; } }
+/* Zweispaltige Bühne: quer unter Text und Blattstapel. Die Riesen-KW bleibt dahinter in der oberen Reihe.
+   Einspaltig gilt die Reihenfolge im Markup, also gleich nach den Kacheln. */
+@media (min-width: 961px) {
+    :root:not([data-g-buehne="mitte"], [data-g-buehne="ohne"]) .hf-buehne:not(.g-halb):has(> .hf-papier:not([hidden])) { row-gap: 20px; padding-bottom: 36px; }
+    :root:not([data-g-buehne="mitte"], [data-g-buehne="ohne"]) .hf-buehne:not(.g-halb) > .hf-papier { grid-row: 2; }
+    :root:not([data-g-buehne="mitte"], [data-g-buehne="ohne"]) .hf-buehne:not(.g-halb):has(> .hf-papier:not([hidden])) > .hf-riesen { grid-row: 1 / 2; }
+}
+.hf-papier-kopf, .hf-papier-fuss { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; }
+.hf-papier-kopf { padding: 16px 18px 15px 22px; }
+.hf-papier-fuss { padding: 11px 18px 12px 22px; border-top: 1.5px dashed rgba(var(--papier-tinte-rgb), 0.2); }
+.hf-papier-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.hf-papier-text b { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
+.hf-papier-text span { font-size: 0.88rem; line-height: 1.45; color: var(--kuli); font-variant-numeric: tabular-nums; }
+.hf-papier-fuss p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: rgba(var(--papier-tinte-rgb), 0.68); text-wrap: pretty; }
+.hf-papier-knoepfe { display: flex; flex: none; gap: 8px; }
+.hf-papier-k {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 40px; padding: 0 17px;
+    border: 1px solid var(--papier-tinte); border-radius: var(--pille, 999px);
+    background: var(--papier-tinte); color: var(--papier);
+    font-family: var(--font-main); font-size: 0.86rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    transition: background-color 0.18s var(--ease), transform 0.12s var(--ease);
+}
+.hf-papier-k.is-leise { border-color: rgba(var(--papier-tinte-rgb), 0.24); background: none; color: var(--papier-tinte); }
+.hf-papier-k:active { transform: scale(0.98); }
+.hf-papier-k:focus-visible { outline: 2px solid var(--papier-tinte); outline-offset: 2px; }
+@media (hover: hover) {
+    .hf-papier-k:hover { background: color-mix(in srgb, var(--papier-tinte) 86%, var(--papier)); }
+    .hf-papier-k.is-leise:hover { background: rgba(var(--papier-tinte-rgb), 0.07); }
+}
+
+/* Umschalter „Online | Auf Papier“, auch im Menü „Betrieb“ (dort auf dunkler Karte). Zwei gleich
+   breite Spalten: so gleitet der Griff um genau 100 %, ohne dass jemand misst. */
+.bh-wahl-feld { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.bh-wahl-t { font-size: 0.86rem; color: var(--w-text, var(--text-secondary)); }
+.bh-wahl {
+    position: relative; isolation: isolate; flex: none;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding: 3px; border-radius: var(--pille, 999px); background: var(--w-spur, var(--bg-input));
+}
+.bh-wahl::before {
+    content: ''; position: absolute; z-index: -1; inset: 3px 50% 3px 3px;
+    border-radius: var(--pille, 999px); background: var(--w-griff, var(--border-hover));
+    box-shadow: 0 1px 3px rgba(5, 4, 10, 0.22);
+    transition: transform 0.28s var(--ease-out);
+}
+.bh-wahl:has(button:last-child[aria-pressed="true"])::before { transform: translateX(100%); }
+.bh-wahl button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 36px; padding: 0 14px;
+    border: 0; border-radius: var(--pille, 999px); background: none;
+    font-family: var(--font-main); font-size: 0.86rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    color: var(--w-text, var(--text-muted)); transition: color 0.18s var(--ease);
+}
+.bh-wahl button:is([aria-pressed="true"], :hover) { color: var(--w-an, var(--text-main)); }
+.bh-wahl button:focus-visible { outline: 2px solid var(--w-ring, var(--primary)); outline-offset: 1px; }
+.bh-wahl-zug { width: 34px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hf-papier .bh-wahl-zug { stroke: var(--kuli); }
+/* Solange nichts gewählt ist, unterschreibt der Stift einmal, sobald der Zettel zu sehen ist. */
+@media (prefers-reduced-motion: no-preference) {
+    .hf-papier.ist-offen.ist-gesehen .bh-wahl-zug path { stroke-dasharray: 1; animation: bh-zug 1.3s 0.35s cubic-bezier(0.5, 0.1, 0.3, 1) backwards; }
+}
+@keyframes bh-zug { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .bh-wahl::before { transition: none; } }
+/* Schon gewählt (Klasse aus bh-papier.js): ohne Erklärung, breit in einer Zeile. Die Knöpfe bekommen
+   feste Breite, damit der Umschalter beim Umstellen nicht wandert. */
+.hf-papier.ist-ruhig .hf-papier-fuss { justify-content: flex-end; }
+.hf-papier.ist-ruhig .hf-papier-fuss p { display: none; }
+@container (min-width: 1000px) {
+    .ist-ruhig .hf-papier-blatt { display: flex; align-items: center; gap: 12px 20px; padding: 13px 18px 13px 22px; }
+    .ist-ruhig :is(.hf-papier-kopf, .hf-papier-fuss) { display: contents; }
+    .ist-ruhig .hf-papier-knoepfe { min-width: 21.5rem; justify-content: flex-end; }
+    .ist-ruhig .bh-wahl-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@container (max-width: 860px) { .hf-papier .bh-wahl-feld { flex: none; flex-direction: column; align-items: flex-start; gap: 7px; } }
+@container (max-width: 640px) {
+    .hf-papier-kopf, .hf-papier-fuss { flex-direction: column; align-items: stretch; }
+    .hf-papier-kopf { padding: 15px 16px 14px; }
+    .hf-papier-fuss { padding: 12px 16px 14px; }
+    .hf-papier .bh-wahl-feld { align-items: stretch; }
+    .hf-papier .bh-wahl button { min-height: 42px; }
+    .hf-papier-k { flex: 1 1 auto; min-height: 44px; padding: 0 12px; }
+}
 
 /* ═══ KI-ENTWÜRFE (bh-ki.js) ═══ eine Zeile je vorgeschriebener Woche,
    ruhig wie die Werkzeug-Chips daneben; Akzent nur als Randlinie. */

@@ -237,22 +237,22 @@
 :root[data-g-form="weich"] .aic-senden { border-radius: 10px; }
 :root[data-g-form="kantig"] :is(.aic-box, .aic-woche, .aic-preis, .aic-preis-icon, .aic-warte, .aic-stapel, .aic-blase, .aic-leer-vw, .aic-starthilfe > button, .aic-senden,
     .aic-kopf-knopf, .aic-modell, .aic-modell-menue, .aic-modell-opt, .aic-starthilfe .aic-vorschlaege, .aic-vorschlag,
-    .hf-kaestchen > .hf-kf, .hf-menue-liste, .hf-menue-punkt, .ai-studio-fab, .bh-frist, .hf-blatt, .hf-karte, .hf-kfeld, .report-item, .hf-bsp-berufe a) { border-radius: 3px; }
+    .hf-kaestchen > .hf-kf, .hf-menue-liste, .hf-menue-punkt, .ai-studio-fab, .bh-frist, .hf-blatt, .hf-karte, .hf-kfeld, .report-item, .hf-papier, .hf-bsp-berufe a) { border-radius: 3px; }
 @media (max-width: 640px) {
     :root:is([data-g-form="weich"], [data-g-form="kantig"]) .hf-now-aktionen { border-radius: calc(var(--pille) + 4px); }
 }
 
 /* ══════════ PAPIER ══════════ */
-:root[data-g-papier] :is(.hf-blatt, .hf-karte, .hf-schein, .report-item, .wb-papier, .gb-plan),
+:root[data-g-papier] :is(.hf-blatt, .hf-karte, .hf-schein, .hf-papier, .report-item, .wb-papier, .gb-plan),
 :root[data-g-papier][data-g-entwurf="blatt"] .aic-woche { --papier-tinte-2: rgba(var(--papier-tinte-rgb), 0.6); }
-:root[data-g-papier="grau"] :is(.hf-blatt, .hf-karte, .hf-schein, .report-item, .wb-papier, .aic-woche, .gb-plan) { --papier: #d3d4d6; --papier-2: #c3c4c7; --papier-linie: rgba(21, 19, 29, 0.17); }
-:root[data-g-papier="farbig"] :is(.hf-blatt, .hf-karte, .hf-schein, .report-item, .wb-papier, .aic-woche, .gb-plan) {
+:root[data-g-papier="grau"] :is(.hf-blatt, .hf-karte, .hf-schein, .hf-papier, .report-item, .wb-papier, .aic-woche, .gb-plan) { --papier: #d3d4d6; --papier-2: #c3c4c7; --papier-linie: rgba(21, 19, 29, 0.17); }
+:root[data-g-papier="farbig"] :is(.hf-blatt, .hf-karte, .hf-schein, .hf-papier, .report-item, .wb-papier, .aic-woche, .gb-plan) {
     --papier: color-mix(in srgb, var(--primary) 24%, #ffffff);
     --papier-2: color-mix(in srgb, var(--primary) 36%, #ffffff);
     --papier-linie: rgba(var(--primary-rgb), 0.42);
     --kuli: color-mix(in srgb, var(--primary) 52%, #0c1130);
 }
-:root[data-g-papier="nacht"] :is(.hf-blatt, .hf-karte, .hf-schein, .report-item, .wb-papier, .aic-woche, .gb-plan) {
+:root[data-g-papier="nacht"] :is(.hf-blatt, .hf-karte, .hf-schein, .hf-papier, .report-item, .wb-papier, .aic-woche, .gb-plan) {
     --papier: #23242b;
     --papier-2: #1c1d23;
     --papier-tinte: #eceaf4;
@@ -262,6 +262,7 @@
     --kuli: color-mix(in srgb, var(--primary) 50%, #ffffff);
     --rotstift: #f0857a;
 }
+:root[data-g-papier="nacht"] .hf-papier { --w-griff: rgba(255, 255, 255, 0.16); }
 :root[data-g-papier="nacht"] .hf-stempel { mix-blend-mode: normal; }
 :root[data-g-papier="nacht"] .report-item { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
 /* Der Glanz auf dem obersten Blatt ist fuer weisses Papier gemischt. */
@@ -270,7 +271,7 @@
 }
 
 /* ── Lineatur: liegt als Hintergrundbild auf dem Blatt, unter Text und Randstrich ── */
-:root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"]) :is(.hf-blatt, .hf-karte, .hf-schein > span, .report-item, .gb-plan),
+:root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"]) :is(.hf-blatt, .hf-karte, .hf-schein > span, .hf-papier, .report-item, .gb-plan),
 :root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"])[data-g-entwurf="blatt"] :is(.aic-woche, .aic-woche-haupt) {
     background-color: var(--papier);
     background-image: var(--g-muster);
@@ -287,8 +288,8 @@
 }
 /* An :root aufgeloest nimmt das Muster die Linienfarbe von :root. Auf anderem Papier braucht es
    deshalb dieselbe Zeile noch einmal an der Papierflaeche. */
-:root[data-g-lineatur="kariert"][data-g-papier] :is(.hf-blatt, .hf-karte, .hf-schein, .report-item, .wb-papier, .aic-woche, .gb-plan) { --g-muster: linear-gradient(var(--papier-linie) 1px, transparent 1px), linear-gradient(90deg, var(--papier-linie) 1px, transparent 1px); }
-:root[data-g-lineatur="punkte"][data-g-papier] :is(.hf-blatt, .hf-karte, .hf-schein, .report-item, .wb-papier, .aic-woche, .gb-plan) { --g-muster: radial-gradient(circle at 1.5px 1.5px, var(--papier-linie) 1.3px, transparent 1.6px); }
+:root[data-g-lineatur="kariert"][data-g-papier] :is(.hf-blatt, .hf-karte, .hf-schein, .hf-papier, .report-item, .wb-papier, .aic-woche, .gb-plan) { --g-muster: linear-gradient(var(--papier-linie) 1px, transparent 1px), linear-gradient(90deg, var(--papier-linie) 1px, transparent 1px); }
+:root[data-g-lineatur="punkte"][data-g-papier] :is(.hf-blatt, .hf-karte, .hf-schein, .hf-papier, .report-item, .wb-papier, .aic-woche, .gb-plan) { --g-muster: radial-gradient(circle at 1.5px 1.5px, var(--papier-linie) 1.3px, transparent 1.6px); }
 :root:is([data-g-lineatur="kariert"], [data-g-lineatur="punkte"]) .hf-blatt-tag { border-bottom-color: transparent; }
 :root[data-g-lineatur="blanko"] .hf-blatt-tag { border-bottom-color: transparent; }
 /* „Alle Wochen": der Randstrich ist dort selbst ein Hintergrundbild und bleibt, ausser bei blanko */

@@ -89,46 +89,32 @@
 
     // ── Rendern ──────────────────────────────────────────────────────
 
-    // Reifegrad der Betriebs-Anbindung: "Open Beta" (bis 29.09.2026
-    // "Experimentell", Entscheidung des Nutzers) — offen fuer alle, kann sich
-    // noch aendern. Steht in JEDER Ansicht der Karte, nicht nur im
-    // Kleingedruckten, und genauso auf /ausbilder/ (.abk-exp): eine Funktion,
-    // ein Etikett. In beiden Sprachen gleich, deshalb ohne b2bL().
-    const EXP = '<span class="b2b-exp">Open Beta</span>';
-
     function schale(pillOn, pillText, inner) {
         return '' +
             '<div class="b2b-head">' +
             '<svg class="icon"><use href="#i-tie"/></svg>' +
             '<span class="b2b-title">' + b2bL('Betrieb &amp; IHK', 'Company &amp; chamber') + '</span>' +
-            EXP +
             '<span class="b2b-pill ' + (pillOn ? 'is-on' : 'is-off') + '">' + esc(pillText) + '</span>' +
             '</div>' + inner;
     }
 
-    // Der zweite Weg steht in beiden unverbundenen Ansichten: wessen Betrieb nur auf Papier
-    // unterschreibt, wurde hier sonst bei jedem Öffnen zum Verbinden aufgefordert.
-    const papierAngebot = () => '<div class="b2b-papier"><span>' +
-        b2bL('Dein Betrieb unterschreibt nur auf Papier?', 'Does your company only sign on paper?') + '</span>' +
-        '<button type="button" class="btn btn-secondary" onclick="bhPapierSetzen(true)">' +
-        '<svg class="icon"><use href="#i-pen"/></svg><span>' + b2bL('Auf Papier umstellen', 'Switch to paper') + '</span></button></div>';
+    // Online oder Papier steht in jeder unverbundenen Ansicht ganz oben, immer an derselben Stelle:
+    // beim Umstellen wechselt nur, was darunter steht. Umschalter: bhAbgabeWahl() in bh-papier.js.
+    const wahl = () => '<div class="b2b-wahl">' + bhAbgabeWahl('betrieb') + '</div>';
 
     function zeigePapier() {
         betriebsStatus(b2bL('Unterschrift auf Papier', 'Signed on paper'), 'papier');
-        el().innerHTML = schale(true, b2bL('Auf Papier', 'On paper'),
+        el().innerHTML = schale(true, b2bL('Auf Papier', 'On paper'), wahl() +
             '<div class="b2b-body">' +
-            b2bL('Du gibst dein Heft ausgedruckt ab. Fertige Wochen stehen über deiner Wochenliste bereit: drucken, unterschreiben lassen, abhaken.',
-                'You hand in your report book printed. Finished weeks are ready above your week list: print, get them signed, tick them off.') +
+            b2bL('Du gibst dein Heft ausgedruckt ab. Fertige Wochen stehen oben im Heft bereit: drucken, unterschreiben lassen, abhaken.',
+                'You hand in your report book printed. Finished weeks are ready at the top of your report book: print, get them signed, tick them off.') +
             '<span class="b2b-muted">' + b2bL('Das Häkchen ist deine eigene Notiz. Gültig ist die Unterschrift auf dem Blatt.',
-                'The tick is your own note. What counts is the signature on the sheet.') + '</span>' +
-            '<div class="b2b-actions" style="margin-top:12px;">' +
-            '<button type="button" class="btn btn-ghost" onclick="bhPapierSetzen(false)">' + b2bL('Doch digital abzeichnen lassen', 'Use digital sign-off instead') + '</button>' +
-            '</div></div>');
+                'The tick is your own note. What counts is the signature on the sheet.') + '</span></div>');
         el().hidden = false;
     }
 
     function zeigeAnon() {
-        el().innerHTML = schale(false, b2bL('Nicht verbunden', 'Not connected'),
+        el().innerHTML = schale(false, b2bL('Nicht verbunden', 'Not connected'), wahl() +
             '<div class="b2b-body">' +
             b2bL(
                 'Diese Verbindung braucht ein MyWorkLog-Konto. Danach gibst du hier den Einladungscode deines Betriebs ein oder legst als Ausbilder selbst einen Betrieb an.',
@@ -142,7 +128,7 @@
             '<a class="btn btn-secondary" href="/?cloud=login">' +
             '<svg class="icon"><use href="#i-refresh"/></svg><span>' +
             b2bL('In MyWorkLog anmelden', 'Sign in to MyWorkLog') + '</span></a>' +
-            '</div></div>' + papierAngebot());
+            '</div></div>');
         el().hidden = false;
     }
 
@@ -184,7 +170,7 @@
                 '<svg class="icon"><use href="#i-plus"/></svg><span>' + b2bL('Betrieb anlegen', 'Create company') + '</span></button>' +
                 '</div></div>');
 
-        el().innerHTML = schale(false, b2bL('Nicht verbunden', 'Not connected'),
+        el().innerHTML = schale(false, b2bL('Nicht verbunden', 'Not connected'), wahl() +
             '<div class="b2b-body">' +
             b2bL('Verbinde dein Berichtsheft mit deinem Ausbildungsbetrieb.',
                 'Connect your training record to your company.') +
@@ -194,7 +180,7 @@
             b2bL('Ich bin Azubi', 'I am an apprentice') + '</button>' +
             '<button class="' + (!azubiAktiv ? 'is-active' : '') + '" onclick="b2bSeg(\'ausbilder\')">' +
             b2bL('Ich bin Ausbilder', 'I am a trainer') + '</button>' +
-            '</div>' + form + (azubiAktiv ? papierAngebot() : ''));
+            '</div>' + form);
         el().hidden = false;
     }
 
@@ -375,9 +361,14 @@
     window.b2bKarteNeu = function () { aktualisieren(false); };
 
     function nichtMitglied(anon) {
-        if (bhPapier()) return zeigePapier();
-        betriebsStatus(b2bL('Mit dem Ausbildungsbetrieb verbinden', 'Connect to your training company'), 'frei');
-        anon ? zeigeAnon() : zeigeFrei();
+        // Die Karte wird neu gebaut: wer mit der Tastatur umstellt, bleibt auf dem Umschalter.
+        const fokus = document.activeElement && document.activeElement.closest('#b2bCard .bh-wahl');
+        if (bhPapier()) zeigePapier();
+        else {
+            betriebsStatus(b2bL('Mit dem Ausbildungsbetrieb verbinden', 'Connect to your training company'), 'frei');
+            anon ? zeigeAnon() : zeigeFrei();
+        }
+        if (fokus) el().querySelector('.bh-wahl [aria-pressed="true"]').focus();
     }
 
     window.b2bSeg = function (rolle) {

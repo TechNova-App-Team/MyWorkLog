@@ -90,22 +90,6 @@
     color: var(--text-main);
 }
 
-/* Reifegrad („Open Beta") — bewusst neben dem Titel, nicht im Kleingedruckten.
-   Eckig, nicht als Pille: es ist ein Reifegrad, kein Status. */
-.b2b-exp {
-    flex-shrink: 0;
-    padding: 2px 6px;
-    border-radius: var(--radius-xs);
-    background: rgba(var(--warning-rgb), 0.12);
-    color: var(--warning);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    text-transform: none;
-    white-space: nowrap;
-}
-
-
 .b2b-pill {
     margin-left: auto;
     display: inline-flex;
@@ -253,13 +237,17 @@
     margin-top: 4px;
 }
 
-/* Angebot „nur auf Papier“: unter der Karte und im Freigabe-Dialog */
+/* Online oder Papier, oben in der Karte (Umschalter: uebersicht.css .bh-wahl) */
+.b2b-wahl { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.b2b-wahl .bh-wahl-feld { justify-content: space-between; }
+[data-theme="light"] .b2b-wahl { --w-spur: rgba(21, 19, 29, 0.07); --w-griff: #ffffff; }
+
+/* Angebot „nur auf Papier“ im Freigabe-Dialog */
 .b2b-papier {
     display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
-    margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--border);
+    margin: 0 0 1.25rem;
     font-size: 0.84rem; color: var(--text-muted);
 }
-#freigabeModal .b2b-papier { margin: 0 0 1.25rem; padding: 0; border: 0; }
 
 /* Einladungscodes des Ausbilders */
 .b2b-codes {
@@ -364,9 +352,6 @@
         flex-wrap: wrap;
     }
 }
-
-/* Gelb auf Hell traegt nicht: dunklerer Ton fuer das helle Thema. */
-[data-theme="light"] .b2b-exp { color: color-mix(in srgb, var(--warning) 55%, var(--text-main)); background: rgba(var(--warning-rgb), 0.18); }
 
 /* Erinnerung des Ausbilders (bh-b2b-ui.js erZeichnen). Steht oben im
    Container. Ein Effekt-Traeger: der Warnton am Rand und am Symbol, die

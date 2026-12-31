@@ -66,7 +66,7 @@
          Selektor gewinnt die spaetere Datei, und druck-responsive.css muss
          alle Regeln davor schlagen koennen. Nicht umsortieren. -->
     <link rel="stylesheet" href="/Assets/css/berichtsheft/basis.css?v=5c9ed172ad">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=6e64a537ab">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/uebersicht.css?v=c4e3e6b755">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/wochenbuch.css?v=ff52ca9ed8">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/doppelseite.css?v=63119e8fad">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/berichte.css?v=4b312639ba">
@@ -82,7 +82,7 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-kontingent.css?v=5f3cbc437f">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-chat.css?v=b6d08a6f78">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/bh-status.css?v=b72cd90a97">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/b2b.css?v=2997e802b1">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/b2b.css?v=e29eb777b7">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ihk-import.css?v=c026ac1991">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/siegel.css?v=a161f7a2e3">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/druck-responsive.css?v=1ca0d22003">
@@ -95,7 +95,7 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/schreibtisch.css?v=017fc4d97a">
     <!-- "Gestalten": was der Nutzer selbst umstellt. Das Skript laeuft hier im Kopf, damit seine Wahl
          vor dem ersten Bild gilt; ohne Wahl aendern beide Dateien nichts. -->
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung.css?v=4dd50d4844">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung.css?v=86ba5c196a">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/gestaltung-blatt.css?v=d8e99f03bc">
     <script src="/Assets/js/berichtsheft/bh-gestaltung.js?v=5cb23d4bb7"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
@@ -466,6 +466,10 @@
             <path d="M9 14 4 9l5-5" />
             <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
         </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </symbol>
         <symbol id="i-spalten" viewBox="0 0 24 24">
             <rect x="3" y="3" width="18" height="18" rx="2" />
             <path d="M12 3v18" />
@@ -594,6 +598,10 @@
                     </div>
                     <div class="hf-ki" id="kiPilleBh" role="status" hidden></div>
                 </div>
+                <!-- Was auf eine Unterschrift wartet, mit der Wahl online oder auf Papier (bh-papier.js). Gehört zur
+                     Bühne: über der Wochenliste fand ihn schon der Nutzer selbst nicht (31.12.2026). Am Handy
+                     gleich unter den Kacheln, breit quer darunter (uebersicht.css). -->
+                <section class="hf-papier" id="hfPapier" aria-label="Unterschrift" hidden></section>
                 <div class="hf-stapel" id="hfStapel"></div>
             </section>
 
@@ -734,9 +742,6 @@
                         </details>
                     </div>
                 </div>
-
-                <!-- Papiermodus: was gerade auf eine Unterschrift wartet (bh-papier.js) -->
-                <div class="hf-papier" id="hfPapier" hidden></div>
 
                 <div class="hf-filter">
                     <label class="hf-suche">
@@ -2372,10 +2377,10 @@ An der Teambesprechung teilgenommen" required></textarea>
          die Supabase-Bibliothek nur, wenn wirklich eine Sitzung vorliegt. -->
     <script src="/config/supabase-config.js"></script>
     <script src="/Assets/js/berichtsheft/bh-b2b.js?v=0631ac375c"></script>
-    <script src="/Assets/js/berichtsheft/bh-b2b-ui.js?v=cf8b929809"></script>
+    <script src="/Assets/js/berichtsheft/bh-b2b-ui.js?v=90e0321023"></script>
     <script src="/Assets/js/erinnerung-push.js?v=9944f71317"></script>
     <script defer src="/Assets/js/speicher-aufraeumen.js?v=6065df49bf"></script>
-    <script src="/Assets/js/berichtsheft/bh-papier.js?v=0d3bc7d25c"></script>
+    <script src="/Assets/js/berichtsheft/bh-papier.js?v=e7619684e6"></script>
     <script src="/Assets/js/berichtsheft/bh-bericht.js?v=8d80927506"></script>
     <script src="/Assets/js/berichtsheft/bh-pdf-modal.js?v=c8bce52736"></script>
     <script src="/Assets/js/berichtsheft/bh-pdf-export.js?v=bdba782f12"></script>
