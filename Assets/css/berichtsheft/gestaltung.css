@@ -120,12 +120,17 @@
 :root[data-g-liste="kompakt"] .hf-zeile-mitte { flex-direction: row; align-items: baseline; gap: 16px; }
 :root[data-g-liste="kompakt"] .hf-zeile-kopf { flex: none; }
 :root[data-g-liste="kompakt"] .hf-zeile-vorschau { flex: 1 1 auto; min-width: 0; font-size: 0.9rem; }
+/* Zweizeilig und schraeg schnitt die niedrige Zeile den Stempel oben und unten ab. */
+:root[data-g-liste="kompakt"] .hf-zeile-status { max-width: none; }
+:root[data-g-liste="kompakt"] .hf-mini-stempel { transform: rotate(-2deg); }
+:root[data-g-liste="kompakt"] .hf-mini-stempel small { display: inline; margin: 0 0 0 6px; }
 @media (max-width: 640px) {
     :root[data-g-liste="kompakt"] .hf-zeile-kopf { display: none; }
     :root[data-g-liste="kompakt"] .report-item { grid-template-columns: 52px minmax(0, 1fr) auto; }
     :root[data-g-liste="kompakt"] .hf-zeile-status { grid-column: auto; }
     :root[data-g-liste="kompakt"] .hf-zeile-kw { align-self: center; }
     :root[data-g-liste="kompakt"] .hf-vermerk { max-width: 26vw; overflow: hidden; text-overflow: ellipsis; }
+    :root[data-g-liste="kompakt"] .hf-mini-stempel small { display: none; }
 }
 /* Touch zeigt die fuenf Knoepfe dauerhaft, in einer schmalen Zeile bliebe kein Text uebrig. Antippen
    oeffnet die Woche mit denselben Aktionen, Loeschen geht ueber "Auswaehlen". */

@@ -175,6 +175,10 @@
         background: linear-gradient(90deg, transparent, var(--papier) 18px);
     }
     .report-item { grid-template-columns: 70px minmax(0, 1fr) auto; }
+    /* Der Zustand weicht den Knoepfen: Ein gedrehter Stempel ist hoeher als sie und schaute oben und
+       unten heraus. Beim Auswaehlen gibt es keine Knoepfe, dort bleibt er stehen. */
+    .hf-zeile-status { transition: opacity 0.15s var(--ease); }
+    .report-item:not(.hat-auswahl):is(:hover, :focus-within, .ais-confirming) .hf-zeile-status { opacity: 0; }
 }
 @media (hover: none) { .report-actions { opacity: 1; } }
 /* Auf Papier: Knoepfe in Papiertinte, nicht in den hellen Buehnenfarben. */
