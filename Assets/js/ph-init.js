@@ -216,7 +216,9 @@ window.mwlPassWerben = function () {
         // Die Datenschutzerklaerung nennt "Do Not Track" als Widerspruchsweg; posthog-js
         // ignoriert DNT ohne diese Zeile (Default false). Bis 09.12.2026 fehlte sie.
         respect_dnt: true,
-        disable_session_recording: schatten,
+        // Fest aus, nicht nur im PostHog-Projekt: im Ausbilder-Bereich stehen Wochentexte, und der
+        // Vertrag fuer Betriebe (/ausbilder/vertrag/) nennt PostHog nicht als Empfaenger.
+        disable_session_recording: true,
         disable_surveys: schatten,
     });
 })();

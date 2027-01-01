@@ -18,7 +18,7 @@
     document.documentElement.className += ' js';</script>
     <link href="/Assets/fonts/bricolage-grotesque-caveat-c6faf684.css?v=ad202ff498" rel="stylesheet">
     <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
-    <script defer src="/Assets/js/ph-init.js?v=e1197a708a"></script>
+    <script defer src="/Assets/js/ph-init.js?v=62a307a936"></script>
     <title>Ausbilder: Berichtshefte prüfen und abzeichnen | MyWorkLog</title>
     <link rel="canonical" href="https://myworklog.de/ausbilder/">
     <link rel="alternate" hreflang="de" href="https://myworklog.de/ausbilder/">
@@ -47,10 +47,11 @@
         {"@type":"Question","name":"Braucht ein Ausbilder f\u00fcr MyWorkLog ein eigenes Konto?","acceptedAnswer":{"@type":"Answer","text":"F\u00fcr die \u00dcbersicht \u00fcber alle Azubis ja: Der Ausbildungsbetrieb wird mit einem Konto angelegt, die Azubis treten \u00fcber einen Einladungscode bei. F\u00fcr eine einzelne Woche nein \u2014 schickt der Azubi einen Freigabe-Link, l\u00e4sst sich die Woche ohne Konto und ohne Anmeldung ansehen und abzeichnen."}},
         {"@type":"Question","name":"Wie kommen die Berichtsheft-Wochen zum Ausbilder?","acceptedAnswer":{"@type":"Answer","text":"\u00dcber den Betrieb: Der Ausbilder erzeugt einen Einladungscode, der Azubi tr\u00e4gt ihn im Berichtsheft ein. Danach erscheint jede fertige Woche in der Ausbilder-\u00dcbersicht, ohne dass jemand etwas verschicken muss. Alternativ schickt der Azubi je Woche einen Link oder zeigt einen QR-Code."}},
         {"@type":"Question","name":"Sieht ein Ausbilder alle Azubis auf einen Blick?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die \u00dcbersicht zeigt je Azubi das Lehrjahr, die letzte Einreichung und alle Wochen, dazu Kennzahlen: wie viele Wochen auf eine Freigabe warten, wie viele bereits abgezeichnet sind und welche \u00e4lteste Woche zu lange liegt."}},
-        {"@type":"Question","name":"Werden die Berichtshefte auf einen Server hochgeladen?","acceptedAnswer":{"@type":"Answer","text":"Beim Weg mit Konto ja: Die eingereichten Wochen liegen im Bereich des Ausbildungsbetriebs, und Zugriffsregeln in der Datenbank stellen sicher, dass ein Betrieb nur seine eigenen Azubis sieht. Beim Weg \u00fcber den Link nicht: Dort steckt die Woche im Link selbst, hinter dem Rautezeichen \u2014 und dieser Teil einer Adresse wird nicht an den Server geschickt."}},
+        {"@type":"Question","name":"Werden die Berichtshefte auf einen Server hochgeladen?","acceptedAnswer":{"@type":"Answer","text":"Beim Weg mit Konto ja: Die Wochen des Berichtshefts, auch angefangene, liegen im Bereich des Ausbildungsbetriebs, und Zugriffsregeln in der Datenbank stellen sicher, dass ein Betrieb nur seine eigenen Azubis sieht. Beim Weg \u00fcber den Link nicht: Dort steckt die Woche im Link selbst, hinter dem Rautezeichen \u2014 und dieser Teil einer Adresse wird nicht an den Server geschickt."}},
         {"@type":"Question","name":"Erf\u00fcllt die \u00dcbersicht die Pr\u00fcfpflicht nach \u00a714 BBiG?","acceptedAnswer":{"@type":"Answer","text":"Sie unterst\u00fctzt sie. Ausbildungsnachweise sind mindestens einmal im Monat zu pr\u00fcfen; die \u00dcbersicht weist auf die \u00e4lteste unbearbeitete Woche hin, sobald sie \u00fcber einen Monat alt ist. Jede Entscheidung bleibt mit Name und Zeitpunkt im Pr\u00fcfverlauf stehen."}},
         {"@type":"Question","name":"K\u00f6nnen zwei Ausbilder denselben Betrieb betreuen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ein Ausbilder erzeugt daf\u00fcr einen befristeten Vertretungscode. Wer ihn einl\u00f6st, sieht dieselben Wochen und kann dieselben Entscheidungen treffen. Jede Entscheidung bleibt unter dem Namen der Person stehen, die sie getroffen hat \u2014 auch die einer Urlaubsvertretung."}},
         {"@type":"Question","name":"Was passiert, wenn ein Azubi eine bereits abgezeichnete Woche \u00e4ndert?","acceptedAnswer":{"@type":"Answer","text":"Die Woche wird wieder als offen gef\u00fchrt und als nach der Freigabe ge\u00e4ndert gekennzeichnet. Die alte Unterschrift wandert nicht in das PDF, und der Ausbilder entscheidet erneut."}},
+        {"@type":"Question","name":"Gibt es einen Vertrag zur Auftragsverarbeitung?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ausbildungsbetriebe schließen mit MyWorkLog kostenlos einen Vertrag nach Artikel 28 DSGVO. Er liegt unter myworklog.de/ausbilder/vertrag/ zum Ausfüllen bereit. Wo die Daten liegen, wer sie lesen kann und wann sie gelöscht werden, steht unter myworklog.de/ausbilder/datenschutz/."}},
         {"@type":"Question","name":"Kostet die Ausbilder-\u00dcbersicht etwas?","acceptedAnswer":{"@type":"Answer","text":"Nein. Das Berichtsheft und die Ausbilder-Übersicht bleiben kostenlos. Für zusätzliche Funktionen können Betriebe einmalig pro Azubi einen Ausbildungs-Pass kaufen."}}
       ]
     }
@@ -1102,7 +1103,7 @@
          stehen: sie ueberschreibt dessen Tokens und Bauteile bei gleicher Spezifitaet. -->
     <link rel="stylesheet" href="/Assets/css/ausbilder-heft.css?v=8f6a84856e">
     <link rel="stylesheet" href="/Assets/css/ausbilder-pult.css?v=24690aa1ac">
-    <link rel="stylesheet" href="/Assets/css/ausbilder-verwaltung.css?v=1f5617bdd5">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-verwaltung.css?v=5484644dab">
     <link rel="stylesheet" href="/Assets/css/ausbilder-einstieg.css?v=3804ad08ce">
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
@@ -1267,7 +1268,7 @@
                     </details>
                     <details>
                         <summary>Was kostet das?</summary>
-                        <div><p>Nichts. Berichtsheft, Freigabe und Ausbilder-Übersicht sind kostenlos und ohne Vertrag. Dafür entfällt das Papier, das eingesammelt und abgeheftet wird, und die Mail je Azubi und Woche.</p></div>
+                        <div><p>Nichts. Berichtsheft, Freigabe und Ausbilder-Übersicht sind kostenlos, der Vertrag zum Datenschutz auch. Dafür entfällt das Papier, das eingesammelt und abgeheftet wird, und die Mail je Azubi und Woche.</p></div>
                     </details>
                     <!-- Rollen standen bis v7.4.1 nur in der Datenbank (RLS): ein Betrieb soll VOR dem
                          Anmelden wissen, wer was sieht. -->
@@ -1279,6 +1280,13 @@
                                 <div><dt>Azubi</dt><dd>Führt das Heft auf dem eigenen Gerät, verbindet es einmalig mit dem Betrieb und sieht dort jede Entscheidung. Die Verbindung lässt sich jederzeit lösen.</dd></div>
                                 <div><dt>Ausbilder</dt><dd>Legt den Betrieb an, erzeugt Einladungscodes, prüft die Wochen aller verbundenen Azubis, bestätigt oder gibt mit Anmerkung zurück.</dd></div>
                             </dl>
+                        </div>
+                    </details>
+                    <details id="abDatenschutz">
+                        <summary>Wie ist der Datenschutz geregelt?</summary>
+                        <div>
+                            <p>Ihr Betrieb bleibt für die Daten seiner Azubis verantwortlich, MyWorkLog verarbeitet sie nur nach seiner Weisung. Dafür gibt es einen Vertrag zur Auftragsverarbeitung nach Artikel 28 DSGVO, zum Ausfüllen und Unterschreiben.</p>
+                            <p><a class="ab-inl" href="/ausbilder/datenschutz/">Datenschutz für Betriebe</a> <span>zeigt, wo die Daten liegen, wer sie lesen kann und wann sie gelöscht werden.</span></p>
                         </div>
                     </details>
                     <details>
@@ -1304,7 +1312,7 @@
                     </details>
                     <details>
                         <summary>Wo liegen die Berichte?</summary>
-                        <div><p>Die Daten der Azubis liegen weiter bei den Azubis, nicht auf einem Server des Betriebs. Mit Konto liegen die eingereichten Wochen im Bereich Ihres Betriebs, und Zugriffsregeln in der Datenbank stellen sicher, dass ein Betrieb nur seine eigenen Azubis sieht. Beim Weg über den Link wird nichts hochgeladen.</p></div>
+                        <div><p>Die Daten der Azubis liegen weiter bei den Azubis, nicht auf einem Server des Betriebs. Mit Konto liegen die Wochen des Berichtshefts, auch angefangene, im Bereich Ihres Betriebs, und Zugriffsregeln in der Datenbank stellen sicher, dass ein Betrieb nur seine eigenen Azubis sieht. Beim Weg über den Link wird nichts hochgeladen.</p></div>
                     </details>
                     <details id="abPass">
                         <summary>Was bringt der Ausbildungs-Pass meinen Azubis?</summary>
@@ -3704,7 +3712,9 @@
                 '<div class="abv-firma">' + kuerzelKnopf(d, 'abkKuerzelTeam') +
                 '<div><h2 class="abk-firmakarte-t">' + esc(d.betrieb || abL('Ihr Betrieb', 'Your company')) + siegelHTML(d) + '</h2>' +
                 '<button type="button" class="abk-imp-btn" onclick="abkKuerzelAendern(\'abkKuerzelTeam\')">' + abL('Kürzel ändern', 'Change initials') + '</button></div></div>' +
-                nachweisZeile(d) + '</section>';
+                nachweisZeile(d) +
+                '<p class="abv-recht"><a class="abk-imp-btn" href="' + abL('/ausbilder/datenschutz/', '/en/ausbilder/datenschutz/') + '">' +
+                abL('Datenschutz und Vertrag für Ihren Betrieb', 'Data protection and agreement for your company') + '</a></p></section>';
         }
 
         // ── Buehne ueber dem Stapel ──────────────────────────────────────

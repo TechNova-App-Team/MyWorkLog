@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/Grafiken/apple-touch-icon.png">
+
+<script>
+/* Maintenance-Gate: prueft /config/maintenance.json, leitet bei active:true auf /maintenance/ um. */
+(function(){if(/^\/maintenance/.test(location.pathname))return;document.documentElement.style.visibility='hidden';var r=false;function re(){if(!r){r=true;document.documentElement.style.visibility='';}}fetch('/config/maintenance.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():null;}).then(function(c){if(c && c.active===true){location.replace('/maintenance/');}else{re();}}).catch(re);setTimeout(re,1200);})();
+</script>
+  <meta name="theme-color" content="#121218">
+  <meta name="description" content="Welche Daten Ihrer Azubis im Ausbilder-Bereich von MyWorkLog liegen, wer sie lesen kann und wann sie gelöscht werden. Mit Vertrag zur Auftragsverarbeitung.">
+  <title>Datenschutz für Ausbildungsbetriebe · MyWorkLog</title>
+  <link rel="canonical" href="https://myworklog.de/ausbilder/datenschutz/">
+  <link rel="alternate" hreflang="de" href="https://myworklog.de/ausbilder/datenschutz/">
+  <link rel="alternate" hreflang="en" href="https://myworklog.de/en/ausbilder/datenschutz/">
+  <link rel="alternate" hreflang="x-default" href="https://myworklog.de/ausbilder/datenschutz/">
+
+  <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-6f1d4439.css?v=1cbe970af1">
+  <link rel="stylesheet" href="/Assets/css/impressum.css?v=8122ebd48b">
+  <script defer src="/Assets/js/ph-init.js?v=62a307a936"></script>
+  <script defer src="/Assets/js/version-loader.js?v=cdf91d6e73"></script>
+  <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
+  <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
+  <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
+  <link rel="stylesheet" href="/Assets/css/ordner.css?v=24d226082c">
+</head>
+<body>
+<script src="/Assets/js/ordner.js?v=711bbbffe2"></script>
+
+<header class="im-top ord-ersetzt">
+  <a class="im-marke" href="/" translate="no">
+    <svg viewBox="2 2 60 60" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="currentColor" stroke="none"/></svg>
+    <span>MyWorkLog</span>
+  </a>
+  <a class="im-top-link" id="dbZurSeite" href="/ausbilder/">Zum Ausbilder-Bereich</a>
+</header>
+
+<main>
+
+  <!-- Jede Aussage hier steht so auch im Vertrag (/ausbilder/vertrag/) und in der
+       Datenschutzerklaerung, Abschnitt 4 a und j. Aendert sich Speicherort, Anbieter,
+       Sicherung oder ein Loeschweg, alle drei zusammen nachziehen. Waechter:
+       tools/betrieb-vertrag.test.mjs. -->
+  <section class="im-hero" aria-labelledby="dbTitel">
+    <div>
+      <h1 class="im-titel ist-lang" id="dbTitel">Datenschutz für Betriebe</h1>
+      <p class="im-lede" id="dbLede">Welche Daten Ihrer Azubis bei MyWorkLog liegen, wer sie lesen kann und wann sie gelöscht werden.</p>
+      <div class="im-cta">
+        <a class="im-knopf is-haupt" id="dbVertragKnopf" href="/ausbilder/vertrag/">Vertrag öffnen</a>
+        <a class="im-knopf" id="dbDemoKnopf" href="/ausbilder/?demo">Demo ansehen</a>
+      </div>
+    </div>
+
+    <article class="im-bogen" aria-labelledby="dbKurzTitel">
+      <div class="im-vk" id="dbVk"><span>Auf einen Blick</span><span>Stand 1. Januar 2027</span></div>
+      <h2 class="im-name" id="dbKurzTitel">Ausbilder-Bereich</h2>
+      <dl class="im-angaben" id="dbKurz">
+        <div><dt>Speicherort</dt><dd>Irland, Datenbank von Supabase</dd></div>
+        <div><dt>Lesen können</dt><dd>der Azubi und die Ausbilder Ihres Betriebs</dd></div>
+        <div><dt>Vertrag</dt><dd>zur Auftragsverarbeitung nach Artikel 28 DSGVO, kostenlos</dd></div>
+        <div><dt>Löschung</dt><dd>auf Ihre Weisung, nach Vertragsende innerhalb von 30 Tagen</dd></div>
+        <div><dt>Zertifikate</dt><dd>keine</dd></div>
+        <div><dt>Fragen</dt><dd><a href="mailto:info@myworklog.de" translate="no">info@myworklog.de</a></dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="im-hinweise" aria-labelledby="dbMehrTitel">
+    <h2 class="im-h2" id="dbMehrTitel">Im Einzelnen</h2>
+
+    <div class="im-abschnitt" id="dbVertrag">
+      <h3>So schließen Sie den Vertrag</h3>
+      <div class="im-text">
+        <ol>
+          <li><a href="/ausbilder/vertrag/">Vertrag öffnen</a><span>, Betrieb eintragen und als PDF speichern oder drucken.</span></li>
+          <li>Unterschreiben, gern auch direkt im PDF, und an info@myworklog.de schicken.</li>
+          <li>Sie bekommen ihn unterschrieben per E-Mail zurück.</li>
+        </ol>
+        <p>Der Vertrag regelt, dass MyWorkLog die Daten Ihrer Azubis nur nach Ihrer Weisung verarbeitet. Verantwortlich für diese Daten bleibt Ihr Betrieb.</p>
+      </div>
+    </div>
+
+    <div class="im-abschnitt" id="dbSicht">
+      <h3>Was Ihr Betrieb sieht und was nicht</h3>
+      <div class="im-text">
+        <table class="im-sicht">
+          <thead><tr><th scope="col">Daten des Azubis</th><th scope="col">Für Ausbilder sichtbar</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Wochen des Berichtshefts, auch angefangene</th><td class="ist-ja">Ja, solange das Heft verbunden ist</td></tr>
+            <tr><th scope="row">Ausbildungsstand nach Rahmenplan</th><td class="ist-ja">Ja, das Ausbilderteam führt ihn</td></tr>
+            <tr><th scope="row">Arbeitszeiten aus der Zeiterfassung</th><td>Nein, nur Stunden, die im Berichtsheft stehen</td></tr>
+            <tr><th scope="row">Noten, Aufgaben, Notizen und alles andere aus der App</th><td>Nein</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="im-abschnitt" id="dbZugriff">
+      <h3>Wer die Daten sonst lesen könnte</h3>
+      <div class="im-text">
+        <p>Die Wochen sind bei der Übertragung und auf den Datenträgern verschlüsselt. Sie sind nicht Ende-zu-Ende-verschlüsselt, weil Ihre Ausbilder sie lesen müssen. MyWorkLog könnte sie deshalb technisch öffnen und darf das nur für Betrieb, Fehlersuche oder auf Ihre Weisung.</p>
+        <p>KI-Werkzeuge, mit denen MyWorkLog entwickelt wird, bekommen keine Wochentexte, Namen oder E-Mail-Adressen aus Ihrem Betrieb.</p>
+        <p>Die Datenbank stellt Supabase bereit. Der Anbieter hat seinen Sitz in Singapur, die Datenbank liegt in Irland. Für Zugriffe von außerhalb der EU gelten die Standardvertragsklauseln der EU-Kommission.</p>
+      </div>
+    </div>
+
+    <div class="im-abschnitt" id="dbSichern">
+      <h3>Was Sie selbst sichern sollten</h3>
+      <div class="im-text">
+        <p><strong>Eine tägliche Sicherungskopie der Datenbank gibt es zurzeit nicht.</strong> <span>Laden Sie abgezeichnete Hefte deshalb regelmäßig als PDF herunter, am besten jeden Monat nach dem Prüfen.</span></p>
+        <p>Die Wochen selbst liegen zusätzlich auf dem Gerät des Azubis.</p>
+      </div>
+    </div>
+
+    <div class="im-abschnitt" id="dbLoeschen">
+      <h3>Wann etwas gelöscht wird</h3>
+      <div class="im-text">
+        <p>Trennt ein Azubi die Verbindung, kommen keine neuen Wochen mehr an, und er verschwindet aus Ihrer Übersicht. Seine bisherigen Wochen bleiben gespeichert. Auf Ihre Anfrage geben wir sie heraus oder löschen sie.</p>
+        <p><strong>Löscht ein Azubi sein Konto, verschwinden seine Wochen auch bei Ihnen.</strong> <span>Laden Sie das Heft vorher als PDF herunter, spätestens bevor die Ausbildung endet.</span></p>
+        <p>Einzelne Daten oder den ganzen Betrieb löschen wir auf Ihre Weisung per E-Mail.</p>
+      </div>
+    </div>
+
+    <div class="im-abschnitt" id="dbOhne">
+      <h3>Prüfen ohne Konto</h3>
+      <div class="im-text">
+        <p>Schickt Ihnen ein Azubi eine einzelne Woche als Link oder QR-Code, steckt der Inhalt im Link selbst. Er wird nicht an unseren Server übertragen, und Sie brauchen dafür keinen Vertrag mit MyWorkLog.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="page-footer"></div>
+
+<!-- Theme-Farbe der App nachziehen (Pflicht fuer Standalone-Seiten) -->
+<script>
+(function () {
+  function applyTheme(hex) {
+    if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+    var s = document.documentElement.style;
+    var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    s.setProperty('--primary', hex);
+    s.setProperty('--primary-rgb', r + ',' + g + ',' + b);
+  }
+  function sync() {
+    try {
+      var d = JSON.parse(localStorage.getItem('tg_pro_data') || 'null');
+      if (d && d.settings && d.settings.theme) applyTheme(d.settings.theme);
+    } catch (e) {}
+  }
+  sync();
+  window.addEventListener('storage', function (e) { if (e.key === 'tg_pro_data') sync(); });
+})();
+</script>
+
+<script>
+/* Gemeinsamer Fussbereich */
+fetch('/pages/footer/footer.html')
+  .then(function (r) { return r.text(); })
+  .then(function (html) {
+    var ph = document.getElementById('page-footer');
+    if (!ph) return;
+    var t = document.createElement('template');
+    t.innerHTML = html;
+    ph.replaceWith(t.content);
+    if (typeof loadAppVersion === 'function') loadAppVersion();
+  })
+  .catch(function () {});
+</script>
+
+<!-- Cloudflare Web Analytics (lazy + skip Localhost) -->
+<script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h===''||location.protocol==='file:')return;window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3aa3f484545341a0a8a390cd4dc9983a"}');document.body.appendChild(s);},2000);});})();</script>
+</body>
+</html>

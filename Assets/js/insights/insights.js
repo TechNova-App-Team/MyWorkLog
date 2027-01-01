@@ -262,6 +262,7 @@ var EVENT_LABELS = {
     'b2b_postfach_code': ['Betrieb: Firmenadresse per Code', 'Company: address code'],
     'b2b_kw_doppelt':   ['Berichtsheft: Woche geht nicht an den Betrieb (KW doppelt)', 'Report book: week not sent to the company (duplicate week)'],
     'b2b_erinnerung':   ['Ausbilder: an fehlende Wochen erinnert', 'Trainer: reminded about missing weeks'],
+    'b2b_vertrag':      ['Betrieb: Vertrag zum Datenschutz gedruckt', 'Company: data protection agreement printed'],
     'b2b_gesamt_pdf':   ['Ausbilder: alle Wochen eines Azubis als PDF', 'Trainer: all weeks of an apprentice as PDF'],
     'erinnerung_push':  ['Berichtsheft-Erinnerung aufs Handy', 'Report book reminder on phone'],
     'b2b_erinnerung_app': ['Azubi: Erinnerung in der App erhalten', 'Apprentice: reminder received in the app'],

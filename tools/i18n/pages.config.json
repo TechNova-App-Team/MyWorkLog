@@ -156,6 +156,28 @@
       "canonicalEn": "https://myworklog.de/en/Impressum/"
     },
     {
+      "id": "ausbilder-datenschutz",
+      "src": "pages/ausbilder/datenschutz/index.html",
+      "out": "pages/en/ausbilder/datenschutz/index.html",
+      "dict": "tools/i18n/dict/ausbilder-datenschutz.de.json",
+      "overrides": "tools/i18n/dict/ausbilder-datenschutz.en-overrides.json",
+      "phrases": "tools/i18n/dict/ausbilder-datenschutz.phrases.en.json",
+      "enJson": "Assets/i18n/pages/ausbilder-datenschutz.en.json",
+      "canonicalDe": "https://myworklog.de/ausbilder/datenschutz/",
+      "canonicalEn": "https://myworklog.de/en/ausbilder/datenschutz/"
+    },
+    {
+      "id": "ausbilder-vertrag",
+      "src": "pages/ausbilder/vertrag/index.html",
+      "out": "pages/en/ausbilder/vertrag/index.html",
+      "dict": "tools/i18n/dict/ausbilder-vertrag.de.json",
+      "overrides": "tools/i18n/dict/ausbilder-vertrag.en-overrides.json",
+      "phrases": "tools/i18n/dict/ausbilder-vertrag.phrases.en.json",
+      "enJson": "Assets/i18n/pages/ausbilder-vertrag.en.json",
+      "canonicalDe": "https://myworklog.de/ausbilder/vertrag/",
+      "canonicalEn": "https://myworklog.de/en/ausbilder/vertrag/"
+    },
+    {
       "id": "widerrufen",
       "src": "pages/widerrufen/index.html",
       "out": "pages/en/widerrufen/index.html",

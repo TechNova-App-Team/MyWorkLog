@@ -65,7 +65,7 @@
     "ihkberichtsheft_endet_2026": "IHK report book ends in 2026",
     "frist_exportweg_und_wie_der": "covers the deadline, the export route and how the export carries on here.",
     "was_kostet_das": "What does it cost?",
-    "nichts_berichtsheft_freigabe_und_ausbild": "Nothing. The report book, sign-off and trainer overview are free and need no contract. In return, there is no more paper to collect and file, and no weekly email from each apprentice.",
+    "nichts_berichtsheft_freigabe_und_ausbild": "Nothing. The report book, sign-off and trainer overview are free, and so is the data protection agreement. In return, there is no more paper to collect and file, and no weekly email from each apprentice.",
     "wer_sieht_was": "Who sees what?",
     "jede_rolle_sieht_nur_was": "Each role sees only what it needs. The company never sees an apprentice’s time tracking, flexitime account or notes, only the report-book weeks the apprentice has connected, with what the record contains.",
     "azubi": "Apprentice",
@@ -86,9 +86,15 @@
     "was_gilt_nach_dem_abzeichnen": "What applies after signing off?",
     "jede_entscheidung_bleibt_mit_name": "Every decision stays in the audit trail with the name and the time, is signed on your own device and appears in the apprentice’s report book. If an apprentice changes a week after it was approved, the overview lists it as open again.",
     "wo_liegen_die_berichte": "Where are the reports stored?",
-    "die_daten_der_azubis_liegen": "The apprentices’ data stays with the apprentices, not on a company server. With an account, submitted weeks are kept in your company’s area, and access rules in the database make sure a company only sees its own apprentices. With the link route, nothing is uploaded.",
+    "die_daten_der_azubis_liegen": "The apprentices’ data stays with the apprentices, not on a company server. With an account, the weeks of the report book, including unfinished ones, are kept in your company’s area, and access rules in the database make sure a company only sees its own apprentices. With the link route, nothing is uploaded.",
     "was_myworklog_sonst_noch_macht": "What else MyWorkLog does",
     "offene_wochen_je_azubi_und": "Open weeks by apprentice and the selected week with days, hours and the Send back and Sign off buttons"
+  },
+  "abDatenschutz": {
+    "wie_ist_der_datenschutz_geregelt": "How is data protection handled?",
+    "ihr_betrieb_bleibt_fuer_die": "Your company remains responsible for its apprentices’ data, and MyWorkLog processes it only on your instructions. There is a data processing agreement under Article 28 GDPR for this, ready to fill in and sign.",
+    "datenschutz_fuer_betriebe": "Data protection for companies",
+    "zeigt_wo_die_daten_liegen": "shows where the data is kept, who can read it and when it is deleted."
   },
   "abPass": {
     "was_bringt_der_ausbildungspass_meinen": "What does the Apprenticeship Pass give my apprentices?",
@@ -177,7 +183,7 @@
           "name": "Are the report books uploaded to a server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On the account route, yes: submitted weeks live in the training company's area, and access rules in the database make sure a company only ever sees its own apprentices. On the link route, no: there the week is contained in the link itself, after the hash mark — and that part of an address is never sent to the server."
+            "text": "On the account route, yes: the weeks of the report book, including unfinished ones, live in the training company's area, and access rules in the database make sure a company only ever sees its own apprentices. On the link route, no: there the week is contained in the link itself, after the hash mark — and that part of an address is never sent to the server."
           }
         },
         {
@@ -202,6 +208,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "The week is listed as open again and marked as changed after approval. The old signature does not travel into the PDF, and the trainer decides again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a data processing agreement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Training companies can conclude a free agreement under Article 28 GDPR with MyWorkLog. It is available to fill in at myworklog.de/en/ausbilder/vertrag/. Where the data is kept, who can read it and when it is deleted is explained at myworklog.de/en/ausbilder/datenschutz/."
           }
         },
         {

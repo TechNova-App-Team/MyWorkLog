@@ -93,6 +93,7 @@
 .abv-angaben > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-top: 1px solid var(--border); }
 .abv-angaben dt { color: var(--text-muted); }
 .abv-angaben dd { margin: 0; overflow-wrap: anywhere; }
+.abv-recht { margin-top: 16px; font-size: 0.92rem; }
 .abk-erneuern { padding: 14px 0 0; border-top: 1px solid var(--border); font-size: 0.92rem; color: var(--wartet); overflow-wrap: anywhere; }
 .abk-erneuern .abk-imp-btn { color: var(--text-main); }
 .abk-imp-info { margin-top: 12px; font-size: 0.92rem; line-height: 1.55; color: var(--text-muted); }

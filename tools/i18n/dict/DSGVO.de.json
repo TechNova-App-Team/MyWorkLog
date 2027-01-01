@@ -125,7 +125,7 @@
     "optionale_drittanbieterdienste": "Optionale Drittanbieter-Dienste",
     "folgende_externe_dienste_werden_nur": "Folgende externe Dienste werden nur dann eingesetzt, wenn Sie sie aktiv nutzen:",
     "gesamten_appdaten": "gesamten App-Daten",
-    "supabase_inc": "Supabase Inc.",
+    "supabase_pte_ltd": "Supabase Pte. Ltd.",
     "rechtsgrundlage": "Rechtsgrundlage:",
     "zweck": "Zweck:",
     "authentifizierung": "Authentifizierung:",
@@ -137,7 +137,6 @@
     "loeschung": "Löschung:",
     "supabase_privacy_policy": "Supabase Privacy Policy",
     "hinweis_zur_drittlanduebermittlung": "Hinweis zur Drittlandübermittlung:",
-    "usa": "USA",
     "rechtsgrundlage_2": "Rechtsgrundlage",
     "art_6_abs_1_lit": "Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Sie erteilen die Einwilligung durch Aktivierung der Checkbox\n                vor dem Versand.",
     "datenmodus_minimal": "Datenmodus „Minimal\"",
@@ -173,6 +172,9 @@
   },
   "dsCloudH": {
     "a_cloudsynchronisation_supabase": "a) Cloud-Synchronisation (Supabase)"
+  },
+  "dsCloudDritt": {
+    "supabase_hat_seinen_sitz_in": "Supabase hat seinen Sitz in Singapur, Ihre Daten liegen in Irland. Greift Supabase oder ein Dienstleister von Supabase von außerhalb der EU auf Daten zu, gelten dafür die Standardvertragsklauseln der EU-Kommission (Durchführungsbeschluss (EU) 2021/914, Art. 46 Abs. 2 lit. c DSGVO). Die Cloud-Synchronisation selbst beruht auf Ihrer Einwilligung, die Sie jederzeit widerrufen können, indem Sie die Cloud-Daten löschen."
   },
   "dsCdnH": {
     "b_schriften_und_bibliotheken": "b) Schriften und Bibliotheken"
@@ -345,6 +347,13 @@
   "dsBtP": {
     "azubis_koennen_ihr_berichtsheft_mit": "Azubis können ihr Berichtsheft mit einem Einladungscode mit ihrem Ausbildungsbetrieb verbinden. Das ist freiwillig und nur mit Konto möglich. Speicherort ist Supabase, AWS eu-west-1 (Irland)."
   },
+  "dsBtRolle": {
+    "fuer_die_wochen_die_entscheidungen": "Für die Wochen, die Entscheidungen darüber und den Ausbildungsstand im Bereich eines Betriebs ist dieser Ausbildungsbetrieb verantwortlich. MyWorkLog verarbeitet sie in seinem Auftrag (Art. 28 DSGVO). Anfragen dazu leiten wir an den Betrieb weiter. Für Konto, Anmeldung und die Prüfung, ob ein Betrieb echt ist, ist MyWorkLog selbst verantwortlich."
+  },
+  "dsBtVertrag": {
+    "was_fuer_betriebe_gilt_und": "Was für Betriebe gilt und der Vertrag dazu:",
+    "datenschutz_fuer_betriebe": "Datenschutz für Betriebe"
+  },
   "dsBtL1": {
     "solange_die_verbindung_besteht_uebertrae": "Solange die Verbindung besteht, überträgt die App die Wochen des Berichtshefts (Zeitraum, Text, Status, Vermerk über KI-Unterstützung) auf den Server. Diese Fassung ist nicht Ende-zu-Ende-verschlüsselt, weil die Ausbilder sie lesen und abzeichnen. Zugriff haben der Azubi selbst und die Ausbilder dieses Betriebs."
   },
@@ -358,13 +367,13 @@
     "zu_jeder_entscheidung_ueber_eine": "Zu jeder Entscheidung über eine Woche speichern wir Name und E-Mail-Adresse des Ausbilders, Zeitpunkt, Anmerkung, den Stand der Woche und eine Prüfsumme, damit spätere Änderungen erkennbar sind. Dazu kommen Meldungen über gelöschte oder wiederhergestellte Wochen und Erinnerungen an fehlende Wochen."
   },
   "dsBtL4": {
-    "nutzt_das_ausbilderteam_den_ausbildungss": "Nutzt das Ausbilderteam den Ausbildungsstand, speichern wir je Azubi den Ausbildungsberuf, die Fachrichtung, den Ausbildungsbeginn und zu einzelnen Lernzielen des Ausbildungsrahmenplans, ob sie vorrangig oder vermittelt sind und welche Wochen dazu gehören. Zugriff haben nur die Ausbilder dieses Betriebs. Auskunft darüber erhalten Azubis vom Betrieb oder unter info@myworklog.de."
+    "nutzt_das_ausbilderteam_den_ausbildungss": "Nutzt das Ausbilderteam den Ausbildungsstand, speichern wir je Azubi den Ausbildungsberuf, die Fachrichtung, den Ausbildungsbeginn und zu einzelnen Lernzielen des Ausbildungsrahmenplans, ob sie vorrangig oder vermittelt sind und welche Wochen dazu gehören. Zugriff haben nur die Ausbilder dieses Betriebs. Auskunft darüber erhalten Azubis von ihrem Betrieb. Anfragen an info@myworklog.de leiten wir an ihn weiter."
   },
   "dsBtL5": {
-    "die_verbindung_laesst_sich_jederzeit": "Die Verbindung lässt sich jederzeit im Berichtsheft trennen. Danach wird nichts mehr übertragen, der Ausbildungsstand wird gelöscht. Bereits übertragene Wochen und Entscheidungen bleiben dem Betrieb als Nachweis. Löscht der Azubi eine Woche, über die schon entschieden wurde, bleibt die Entscheidung mit dem damaligen Stand bestehen. Mit dem Konto des Azubis werden auch diese Daten gelöscht."
+    "die_verbindung_laesst_sich_jederzeit": "Die Verbindung lässt sich jederzeit im Berichtsheft trennen. Danach wird nichts mehr übertragen, der Ausbildungsstand wird gelöscht. Bereits übertragene Wochen und Entscheidungen bleiben dem Betrieb als Nachweis. Löscht der Azubi eine Woche, über die schon entschieden wurde, bleibt die Entscheidung mit dem damaligen Stand bestehen. Mit dem Konto des Azubis werden auch diese Daten gelöscht. Beendet der Betrieb den Vertrag mit uns, löschen wir die Daten aus seinem Bereich innerhalb von 30 Tagen."
   },
   "dsBtL6": {
-    "rechtsgrundlage_ist_art_6_abs": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der gewünschten Verbindung), für den Ausbildungsstand Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse des Betriebs, die Ausbildung nach dem Ausbildungsrahmenplan zu planen und zu belegen)."
+    "soweit_myworklog_selbst_verantwortlich_i": "Soweit MyWorkLog selbst verantwortlich ist, etwa für das Herstellen der Verbindung, ist die Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO. Auf welcher Grundlage der Betrieb die Wochen, seine Entscheidungen und den Ausbildungsstand verarbeitet, teilt er seinen Azubis mit."
   },
   "dsFreundeH": {
     "k_freunde_einladen_supabase": "k) Freunde einladen (Supabase)"

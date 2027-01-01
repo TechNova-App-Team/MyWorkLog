@@ -318,6 +318,15 @@ a { color: inherit; }
     .im-bogen, .im-blatt { box-shadow: none; transform: none; animation: none; }
 }
 
+/* ── Datenschutz fuer Betriebe (/ausbilder/datenschutz/) ── */
+.im-titel.ist-lang { font-size: clamp(2.6rem, 1.5rem + 3.6vw, 4.4rem); }
+.im-sicht { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+.im-sicht :is(th, td) { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--linie); text-align: left; vertical-align: top; }
+.im-sicht thead th { padding-top: 0; color: var(--text-3); font-size: 0.9rem; font-weight: 500; }
+.im-sicht tbody th { width: 52%; color: var(--text-main); font-weight: 500; }
+.im-sicht tbody tr:last-child > * { border-bottom: 0; padding-bottom: 0; }
+.im-sicht .ist-ja { color: var(--text-main); }
+
 /* ── Schmal ─────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
     .im-hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 24px 20px 72px; }

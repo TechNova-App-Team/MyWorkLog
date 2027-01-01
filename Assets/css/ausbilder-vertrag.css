@@ -1,0 +1,70 @@
+/* ═══ VERTRAG ZUR AUFTRAGSVERARBEITUNG (/ausbilder/vertrag/) ═══
+   Ein Dokument zum Ausfuellen und Drucken, darum weisses Blatt mit eigenen festen Farben
+   statt der Akzentfarbe: ausgedruckt soll es bei jedem gleich aussehen.
+   Die Fusszeile im Druck haengt an @page und kann deshalb nicht aus dem HTML kommen;
+   Englisch hat eine eigene benannte Seite (vertrag-en). Fassung hier und in
+   tools/betrieb-vertrag.test.mjs zusammen aendern. */
+:root { --tinte:#15131d; --tinte-2:#55525f; --linie:#d5d3dc; --kuli:#2f4a86; --grund:#121218; }
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; background:var(--grund); color:var(--tinte); font-family:'Geist',-apple-system,'Segoe UI',sans-serif; font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+.leiste { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:860px; margin:0 auto; padding:22px 20px; color:#a3afc0; font-size:.95rem; }
+.leiste p { margin:0; max-width:52ch; }
+.leiste a { flex:none; color:#f8fafc; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.35); transition:text-decoration-color .2s ease; }
+.leiste a:hover { text-decoration-color:currentColor; }
+.leiste a:focus-visible { outline:2px solid #8fb0e0; outline-offset:3px; border-radius:2px; }
+.leiste button { flex:none; min-height:46px; padding:0 22px; border:0; border-radius:999px; background:#ecebf4; color:var(--tinte); font:inherit; font-weight:600; cursor:pointer; transition:background-color .2s ease, transform .14s ease; }
+.leiste button:hover { background:#fff; }
+.leiste button:active { transform:scale(.97); }
+.leiste button:focus-visible { outline:2px solid #8fb0e0; outline-offset:3px; }
+.blatt { max-width:860px; margin:0 auto 72px; padding:64px 72px 72px; background:#fff; border-radius:5px; box-shadow:0 28px 60px -26px rgba(5,4,10,.75); }
+h1 { margin:0; font-family:'Bricolage Grotesque','Geist',sans-serif; font-size:2.3rem; font-weight:700; line-height:1.08; letter-spacing:-.03em; text-wrap:balance; }
+.unter { margin:10px 0 0; color:var(--tinte-2); }
+h2 { margin:38px 0 10px; font-family:'Bricolage Grotesque','Geist',sans-serif; font-size:1.22rem; font-weight:650; letter-spacing:-.012em; line-height:1.3; break-after:avoid; }
+h3 { margin:22px 0 6px; font-size:1rem; font-weight:650; break-after:avoid; }
+p { margin:0 0 10px; text-wrap:pretty; }
+ol.abs { margin:0; padding:0; list-style:none; counter-reset:a; }
+ol.abs > li { position:relative; margin:0 0 10px; padding-left:34px; counter-increment:a; text-wrap:pretty; }
+ol.abs > li::before { content:'(' counter(a) ')'; position:absolute; left:0; color:var(--tinte-2); }
+ul { margin:6px 0 10px; padding-left:1.15em; }
+li { margin:0 0 5px; }
+.anlage { margin-top:64px; padding-top:34px; border-top:2px solid var(--tinte); }
+.anlage h2:first-child { margin-top:0; font-size:1.55rem; }
+.parteien { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin:32px 0 8px; }
+.parteien h2 { margin:0 0 10px; font-size:1.02rem; }
+.parteien p { margin:0; }
+.parteien p.abstand { margin-top:12px; }
+label { display:block; margin:0 0 9px; color:var(--tinte-2); font-size:.85rem; }
+/* textarea statt input: ein langer Firmenname bricht um, im input war er im Druck abgeschnitten
+   (gemessen 01.01.2027). Ohne field-sizing bleibt es bei zwei festen Zeilen. */
+textarea { display:block; width:100%; min-height:38px; margin-top:2px; padding:6px 0 4px; resize:none; overflow:hidden; overflow-wrap:anywhere; line-height:1.35; field-sizing:content; border:0; border-bottom:1px solid #8c8998; border-radius:0; background:none; color:var(--kuli); font:inherit; font-size:1rem; }
+@supports not (field-sizing:content) { textarea { height:3.6em; } }
+textarea:focus { outline:none; border-bottom:2px solid var(--kuli); }
+table { width:100%; margin:8px 0 12px; border-collapse:collapse; font-size:.95em; }
+th,td { padding:9px 14px 9px 0; border-bottom:1px solid var(--linie); text-align:left; vertical-align:top; }
+th { width:31%; font-weight:600; }
+tr { break-inside:avoid; }
+.unterschrift { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:30px; break-inside:avoid; }
+.unterschrift div { padding-top:58px; }
+.unterschrift p { margin:0; padding-top:7px; border-top:1px solid var(--tinte); font-size:.88rem; color:var(--tinte-2); }
+@media (max-width:680px) {
+  .leiste { flex-direction:column; align-items:flex-start; }
+  .blatt { margin-bottom:0; padding:34px 20px 44px; border-radius:0; }
+  h1 { font-size:1.8rem; }
+  .parteien,.unterschrift { grid-template-columns:1fr; gap:26px; }
+  .unterschrift div { padding-top:44px; }
+  th,td { display:block; width:auto; padding-right:0; } th { border-bottom:0; padding-bottom:0; } td { padding-top:3px; }
+}
+@media print {
+  @page { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Vertrag zur Auftragsverarbeitung, MyWorkLog, Fassung 1. Januar 2027'; font:8pt sans-serif; color:#55525f; } @bottom-right { content:'Seite ' counter(page) ' von ' counter(pages); font:8pt sans-serif; color:#55525f; } }
+  @page vertrag-en { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Data processing agreement, MyWorkLog, version of 1 January 2027'; font:8pt sans-serif; color:#55525f; } @bottom-right { content:'Page ' counter(page) ' of ' counter(pages); font:8pt sans-serif; color:#55525f; } }
+  html:lang(en) body { page:vertrag-en; }
+  html { font-size:13.4px; }
+  body { background:#fff; font-size:9.5pt; line-height:1.42; }
+  .parteien { margin-top:20px; } textarea { min-height:26px; } label { margin-bottom:6px; } .unterschrift { margin-top:14px; }
+  h2 { margin:19px 0 7px; } h3 { margin-top:15px; } p, ol.abs > li { margin-bottom:7px; } li { margin-bottom:3px; } th,td { padding-top:6px; padding-bottom:6px; }
+  .vor-liste { break-after:avoid; }
+  .leiste { display:none; }
+  .blatt { max-width:none; margin:0; padding:0; box-shadow:none; }
+  .anlage { margin-top:0; padding-top:0; border-top:0; break-before:page; }
+  h1 { font-size:23pt; }
+}
