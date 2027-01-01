@@ -98,12 +98,31 @@
             if (ausnahmeId && String(x.id) === ausnahmeId) return;
             const jid = (typeof getEntryJobId === 'function') ? getEntryJobId(x) : (x.jobId || 'primary');
             bestehend.add(x.date + '|' + jid);
-            if ((parseFloat(x.expected) || 0) > 0) soll.push(x.date + '|' + jid);
+            if ((parseFloat(x.expected) || 0) > 0 && !istKurzerSchultag(x)) soll.push(x.date + '|' + jid);
         });
+        const selbst = ausnahmeId ? (data.entries || []).find(x => String(x.id) === ausnahmeId) : null;
         const vorschau = mwlBuildPreview(an.body, an.mapping, {
             jobId: 'primary', defaultType: 'work',
             expectedFor: (typeof mwlExpectedFor === 'function') ? mwlExpectedFor : () => 0,
             bestehend, sollBelegtVorher: soll,
+            rest: (datum, job) => schulTagesRest(datum, job, selbst && selbst.id),
+        });
+        // Kurzer Schultag (mit_betrieb, Regeln in school-rules.js): Schule und Arbeit stehen dann
+        // am selben Tag nebeneinander und sind kein Doppel. von/bis ist die Zeit des Unterrichts.
+        vorschau.forEach((r, i) => {
+            if (!r.ok) return;
+            const e0 = liste[i], kurz = e0.art === 'schule' && e0.mit_betrieb === true;
+            const amTag = (data.entries || []).filter(x => x !== selbst).concat(vorschau.slice(0, i).filter(v => v.ok).map(v => v.entry))
+                .filter(x => x.date === r.entry.date && schulJob(x) === 'primary');
+            if (kurz) {
+                const werte = kurzerSchultagWerte(e0.von, e0.bis, e0.weg_min, mwlExpectedFor(r.entry.date, 'primary'));
+                if (!werte) { r.ok = false; return; }
+                Object.assign(r.entry, werte);
+                r.entry.info = schultagInfo(r.entry, e0.notiz);
+                r.dublette = amTag.some(x => x.type === 'school');
+            } else if (r.entry.type === 'work' && amTag.some(istKurzerSchultag)) {
+                r.dublette = amTag.some(x => !istKurzerSchultag(x));
+            }
         });
         // handleEntry(): ein eigener Typ zaehlt nur mit countsAsWork gegen das
         // Soll, sonst ist er neutral (diff 0).
@@ -401,6 +420,17 @@
     let rueckgaengig = null;     // { schritte: [fn], text }
     let zuletzt = null;          // Zusammenfassung fuer den Hinweis
 
+    // Soll der Arbeitszeit an einem Schultag nachziehen und fuer Rueckgaengig merken, was vorher galt.
+    function schultagAbgleichMitUndo(tage, undo) {
+        tage.forEach(t => {
+            const vorher = (data.entries || []).filter(e => e.date === t.datum).map(e => [e, e.expected, e.diff, e.timestamp]);
+            if (schultagAbgleichen(t.datum, t.job, t.soll || 0)) {
+                undo.push(() => vorher.forEach(([e, soll, diff, ts]) => { e.expected = soll; e.diff = diff; e.timestamp = ts; }));
+            }
+        });
+    }
+    const schulSoll = e => (e.type === 'school' ? parseFloat(e.schoolSoll) || parseFloat(e.expected) || 0 : 0);
+
     function ausfuehren(auftraege) {
         const undo = [];
         const z = { neu: 0, doppelt: 0, geaendert: 0, geloescht: 0, unbekannt: 0, datenNein: 0, einstellungen: [], aufgaben: 0, timer: '', klasse: '' };
@@ -411,6 +441,7 @@
         for (const a of auftraege) {
             const d = a.daten;
             if (d.art === 'zeit') {
+                const tage = [];
                 kiaBaue(d.eintraege || []).forEach(r => {
                     if (!r.ok) { z.unbekannt++; return; }
                     if (r.dublette) { z.doppelt++; return; }
@@ -418,8 +449,10 @@
                     id++;
                     data.entries.push(e);
                     undo.push(() => { data.entries = data.entries.filter(x => x.id !== e.id); });
+                    if (istKurzerSchultag(e)) tage.push({ datum: e.date, job: schulJob(e) });
                     z.neu++;
                 });
+                schultagAbgleichMitUndo(tage, undo);
             } else if (d.art === 'zeit_aendern') {
                 (d.aenderungen || []).forEach(c => {
                     const idx = data.entries.findIndex(x => String(x.id) === c.id);
@@ -433,8 +466,11 @@
                         pause_min: alt.start ? (alt.breakMins || 0) : null,
                         stunden: alt.start ? null : alt.worked,
                         notiz: nutzerNotiz(alt.info),
+                        mit_betrieb: istKurzerSchultag(alt), weg_min: alt.schoolWeg || 0,
                     };
                     Object.assign(m, c);
+                    // Wieder ganzer Schultag: die Unterrichtszeiten gehoerten zum kurzen.
+                    if (istKurzerSchultag(alt) && !m.mit_betrieb && !zeitGeaendert) m.von = m.bis = '';
                     // Neue Uhrzeit ohne genannte Pause → Standard des Wochentags
                     if (zeitGeaendert && !('pause_min' in c)) m.pause_min = null;
                     // Uhrzeit entfernt → es zaehlt die Stundenzahl; fehlt sie, die bisherige.
@@ -442,8 +478,12 @@
                     const r = kiaBaue([m], c.id)[0];
                     if (!r || !r.ok) { z.unbekannt++; return; }
                     const neu = Object.assign({}, alt, r.entry, { id: alt.id, timestamp: alt.timestamp, geaendertVon: 'ki' });
+                    if (!istKurzerSchultag(r.entry)) { delete neu.schoolSoll; delete neu.schoolWeg; }
                     data.entries[idx] = neu;
                     undo.push(() => { const j = data.entries.findIndex(x => x.id === alt.id); if (j >= 0) data.entries[j] = alt; });
+                    const tage = [{ datum: neu.date, job: schulJob(neu), soll: neu.type === 'school' ? 0 : schulSoll(alt) }];
+                    if (alt.date !== neu.date || schulJob(alt) !== schulJob(neu)) { tage[0].soll = 0; tage.push({ datum: alt.date, job: schulJob(alt), soll: schulSoll(alt) }); }
+                    schultagAbgleichMitUndo(tage, undo);
                     z.geaendert++;
                 });
             } else if (d.art === 'zeit_loeschen') {
@@ -456,6 +496,7 @@
                     const t = { entry: weg, originalIndex: idx, deletedAt: Date.now() };
                     data.trash.push(t);
                     undo.push(() => { data.trash = data.trash.filter(x => x !== t); data.entries.push(weg); });
+                    schultagAbgleichMitUndo([{ datum: weg.date, job: schulJob(weg), soll: schulSoll(weg) }], undo);
                     z.geloescht++;
                 });
             } else if (d.art === 'daten') {
@@ -613,12 +654,13 @@
             .sort((a, b) => String(a.date).localeCompare(String(b.date)))
             .map(e => {
                 const t = infoTeile(e.info);
-                return {
+                const kurz = istKurzerSchultag(e) ? { mit_betrieb: true, weg_min: e.schoolWeg || 0, tagessoll: +e.schoolSoll } : null;
+                return Object.assign({
                     id: String(e.id), datum: e.date, art: TYP_ZU_ART[e.type] || e.type,
                     von: e.start || '', bis: e.end || '', pause_min: e.breakMins || 0,
                     stunden: +e.worked || 0, soll: +e.expected || 0, diff: +e.diff || 0,
                     notiz: t.notiz.slice(0, 200), vermerk: t.vermerk.slice(0, 120), job: e.jobId || 'primary',
-                };
+                }, kurz);
             });
         // Fehlende Arbeitstage: Soll > 0, kein Eintrag, kein Feiertag, die
         // letzten sechs Wochen bis gestern, nie vor dem ersten Eintrag.
@@ -628,9 +670,10 @@
         if (typeof getGermanHolidays === 'function') {
             [heute.getFullYear() - 1, heute.getFullYear()].forEach(j => { try { getGermanHolidays(j).forEach(h => feiertage.add(h.date)); } catch (e) { /* ohne */ } });
         }
-        const offen = [];
+        const offen = [], schuleOhneBetrieb = [];
         for (let i = 42; i >= 1; i--) {
             const t = new Date(heute.getTime() - i * 864e5), k = iso(t);
+            if (betriebFehltNoch((data.entries || []).filter(e => e.date === k))) schuleOhneBetrieb.push(k);
             const sollTag = Array.isArray(s.hours) ? (s.hours[t.getDay()] || 0) : 0;
             if (sollTag > 0 && erster && k >= erster && !daten.has(k) && !feiertage.has(k)) offen.push(k);
         }
@@ -651,6 +694,7 @@
                 })(),
             },
             offene_tage: offen,
+            schule_ohne_betrieb: schuleOhneBetrieb,
             konten: {
                 summe_saldo_h: Math.round((data.entries || []).reduce((n, e) => n + (+e.diff || 0), 0) * 100) / 100,
                 urlaub_rest: Math.round(((vac.total || 0) + (vac.carriedOver || 0) - (vac.used || 0)) * 100) / 100,

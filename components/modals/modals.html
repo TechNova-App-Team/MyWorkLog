@@ -1892,7 +1892,7 @@
                 style="display:none; width:100%; margin-bottom:1.5rem;">
 
             <div style="display:flex; gap:10px; justify-content:flex-end;">
-                <button id="customMessageBtnCancel" class="btn" style="background:rgba(255,255,255,0.04); border:1.5px solid rgba(255,255,255,0.4); color:#fff; display:none;" onclick="closeCustomModal(false)">Abbrechen</button>
+                <button id="customMessageBtnCancel" class="btn" style="min-width:max-content; background:color-mix(in srgb, var(--text-main) 4%, transparent); border:1.5px solid color-mix(in srgb, var(--text-main) 40%, transparent); color:var(--text-main); display:none;" onclick="closeCustomModal(false)">Abbrechen</button>
                 <button id="customMessageBtnConfirm" class="btn btn-primary" onclick="closeCustomModal(true)">OK</button>
             </div>
         </div>
@@ -2323,6 +2323,31 @@
                     </p>
                 </section>
 
+                <!-- Schultag: ganzer Tag oder danach noch Betrieb (edSchule… in entry-edit.js) -->
+                <section class="ed__time" id="edSchoolSection" aria-label="Schultag" hidden>
+                    <div class="schul-wahl" role="radiogroup" aria-label="Wie lief der Schultag?">
+                        <label><input type="radio" name="edSchoolMode" value="ganz" checked onchange="editTypeChanged()"><span>Ganzer Schultag</span></label>
+                        <label><input type="radio" name="edSchoolMode" value="kurz" onchange="editTypeChanged()"><span>Schule und Betrieb</span></label>
+                    </div>
+                    <div class="ed__grid3" id="edSchoolTimes" hidden>
+                        <div class="ed__field">
+                            <label class="ed__label" for="edSchoolStart">Unterricht ab</label>
+                            <input type="time" id="edSchoolStart" class="ed__input ed__num" oninput="edSchuleText()">
+                        </div>
+                        <div class="ed__field">
+                            <label class="ed__label" for="edSchoolEnd">Unterricht bis</label>
+                            <input type="time" id="edSchoolEnd" class="ed__input ed__num" oninput="edSchuleText()">
+                        </div>
+                        <div class="ed__field">
+                            <label class="ed__label" for="edSchoolWeg">Weg</label>
+                            <div class="ed__unit-wrap">
+                                <input type="number" id="edSchoolWeg" class="ed__input ed__num" min="0" max="600" step="5" inputmode="numeric" placeholder="0" aria-label="Weg von der Schule in den Betrieb in Minuten" oninput="edSchuleText()">
+                                <span class="ed__unit">min</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 <p class="ed__note" id="editFooterInfo" hidden><span id="editInfoText"></span></p>
 
                 <div class="ed__field">
@@ -2348,7 +2373,7 @@
                         <div class="ed__field">
                             <label class="ed__label" for="editInpExpected">Sollstunden für den Tag</label>
                             <div class="ed__unit-wrap">
-                                <input type="number" id="editInpExpected" class="ed__input ed__num" step="any" min="0" inputmode="decimal" placeholder="Automatisch" oninput="recalcEditWorked();edSummary()">
+                                <input type="number" id="editInpExpected" class="ed__input ed__num" step="any" min="0" inputmode="decimal" placeholder="Automatisch" oninput="recalcEditWorked();edSummary();edSchuleText()">
                                 <span class="ed__unit">h</span>
                             </div>
                         </div>

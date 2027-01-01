@@ -3,6 +3,7 @@
     // --- ADVANCED EDIT ENTRY MODAL FUNCTIONS ---
     let editingEntryId = null;
     let editManualHoursOverride = false;
+    let editSollGeladen = '';   // Stand des Soll-Felds beim Oeffnen: unveraendert = nicht von Hand gesetzt
 
     function openEditModal(id) {
         const entry = data.entries.find(x => x.id === id);
@@ -59,7 +60,11 @@
         } catch(e) {}
 
         // Advanced fields
-        document.getElementById('editInpExpected').value = entry.expected || '';
+        // Beim kurzen Schultag steht im Eintrag nur die Schulzeit als Soll; das Feld heisst
+        // „Sollstunden fuer den Tag“ und zeigt den Tag.
+        editSollGeladen = String((istKurzerSchultag(entry) ? entry.schoolSoll : entry.expected) || '');
+        document.getElementById('editInpExpected').value = editSollGeladen;
+        edSchuleLaden(entry);
         document.getElementById('editInpDiff').value = entry.diff !== undefined ? (entry.diff >= 0 ? '+' : '') + entry.diff.toFixed(2) + 'h' : '';
         const moodSelect = document.getElementById('editInpMood');
         if (moodSelect) moodSelect.value = entry.mood || '';
@@ -196,6 +201,11 @@
 
     function edDateChanged() {
         edDateTitle();
+        // Das Soll gehoert zum Tag, nicht zum Eintrag: auf ein anderes Datum verschoben gilt
+        // dessen Soll — ausser jemand hat es hier von Hand gesetzt.
+        const soll = document.getElementById('editInpExpected');
+        if (soll.value === editSollGeladen) { soll.value = ''; editSollGeladen = ''; }
+        edSchuleText();
         recalcEditWorked();
         edSummary();
     }
@@ -205,8 +215,8 @@
         if (!isNaN(manual)) return manual;
         const dateVal = document.getElementById('editInpDate').value;
         if (!dateVal) return null;
-        const [y, m, d] = dateVal.split('-').map(Number);
-        return editJobHoursDefault(new Date(y, m - 1, d).getDay()) || 0;
+        const job = document.getElementById('editInpJob');
+        return arbeitsSoll(dateVal, (job && job.value) || 'primary', editingEntryId);
     }
 
     function edSummary() {
@@ -268,6 +278,54 @@
         if (h) h.focus();
     }
 
+    // ── Schultag: ganzer Tag oder Schule und Betrieb (Regeln: school-rules.js) ──
+    function edSchuleKurz() {
+        const r = document.querySelector('input[name="edSchoolMode"]:checked');
+        return document.getElementById('editInpType').value === 'school' && !!r && r.value === 'kurz';
+    }
+    function edSchuleModus(modus) {
+        const r = document.querySelector('input[name="edSchoolMode"][value="' + modus + '"]');
+        if (r) r.checked = true;
+        edSchuleZeigen();
+        if (modus === 'kurz') {
+            const leer = ['edSchoolStart', 'edSchoolEnd'].map(id => document.getElementById(id)).find(el => el && !el.value);
+            if (leer) leer.focus();
+        }
+    }
+    function edSchuleLaden(entry) {
+        const kurz = istKurzerSchultag(entry), vorlage = kurz ? entry : letzterKurzerSchultag();
+        document.getElementById('edSchoolStart').value = (entry.type === 'school' && entry.start) || (vorlage && vorlage.start) || '';
+        document.getElementById('edSchoolEnd').value = (entry.type === 'school' && entry.end) || '';
+        document.getElementById('edSchoolWeg').value = (vorlage && vorlage.schoolWeg) || '';
+        document.querySelector('input[name="edSchoolMode"][value="' + (kurz ? 'kurz' : 'ganz') + '"]').checked = true;
+    }
+    function edSchuleZeigen() {
+        const schule = document.getElementById('editInpType').value === 'school';
+        document.getElementById('edSchoolSection').hidden = !schule;
+        document.getElementById('edSchoolTimes').hidden = !edSchuleKurz();
+        edSchuleText();
+    }
+    // Tagessoll fuer den Schultag: das Feld, sonst die Einstellungen. Nie der Rest oder 0 —
+    // die Schule selbst ist ja der Eintrag, der den Tag traegt.
+    function edSchuleSoll() {
+        const manual = parseFloat(document.getElementById('editInpExpected').value);
+        if (manual > 0) return manual;
+        const v = document.getElementById('editInpDate').value;
+        return v ? (parseFloat(editJobHoursDefault(new Date(v + 'T00:00:00').getDay())) || 0) : 0;
+    }
+    function edSchuleText() {
+        if (!edSchuleKurz()) return;
+        const info = document.getElementById('editInfoText'), soll = edSchuleSoll();
+        const von = document.getElementById('edSchoolStart').value, bis = document.getElementById('edSchoolEnd').value;
+        const h = schulZeit(von, bis, document.getElementById('edSchoolWeg').value);
+        if (!(soll > 0)) info.textContent = schulL('Für diesen Wochentag sind keine Sollstunden eingestellt.', 'No target hours are set for this weekday.');
+        else if (h === null) info.textContent = von && bis ? schulL('Das Unterrichtsende liegt vor dem Beginn.', 'Lessons end before they start.')
+            : schulL('Trag ein, wann Unterricht war. Pausen und der Weg in den Betrieb zählen mit.', 'Enter when you had lessons. Breaks and the trip to the company count.');
+        else if (h >= soll) info.textContent = schulL('Die Schule füllt deine ' + schulDauer(soll) + ' schon aus.', 'School already covers your ' + schulDauer(soll) + '.');
+        else info.textContent = schulL('Schule zählt ' + schulDauer(h) + '. Für den Betrieb bleiben ' + schulDauer(soll - h) + ' Soll, die Zeit dort ist ein eigener Eintrag vom Typ Arbeit.',
+            'School counts ' + schulDauer(h) + '. That leaves a target of ' + schulDauer(soll - h) + ' for the company, entered separately as work.');
+    }
+
     function populateProjectOptions() {
         const datalist = document.getElementById('editProjectList');
         datalist.innerHTML = '';
@@ -307,6 +365,7 @@
             infoText.textContent = '';
             note.hidden = true;
         }
+        edSchuleZeigen();
         edSyncTypes();
     }
 
@@ -422,6 +481,18 @@
             return;
         }
 
+        const warKurz = istKurzerSchultag(entry);
+        const alt = { datum: entry.date, job: schulJob(entry), schule: entry.type === 'school', soll: parseFloat(warKurz ? entry.schoolSoll : entry.expected) || 0 };
+        let schulWerte = null;
+        if (newType === 'school' && edSchuleKurz()) {
+            schulWerte = kurzerSchultagWerte(document.getElementById('edSchoolStart').value, document.getElementById('edSchoolEnd').value, document.getElementById('edSchoolWeg').value, edSchuleSoll());
+            if (!schulWerte) {
+                edSchuleText();
+                showCustomMessage(schulL('Unterricht prüfen', 'Check the lesson times'), document.getElementById('editInfoText').textContent, 'error');
+                return;
+            }
+        }
+
         // Update entry
         entry.date = newDate;
         entry.type = newType;
@@ -447,23 +518,27 @@
         // Calculate expected if not manually set
         const dayIndex = new Date(newDate).getDay();
         const jobDaySoll = (typeof getJobHours === 'function') ? getJobHours(entryJobId, dayIndex) : (data.settings.hours[dayIndex] || 0);
-        if (!isNaN(newExpected)) {
+        if (newType === 'school') {
+            entry.expected = newExpected > 0 ? newExpected : jobDaySoll;
+        } else if (!isNaN(newExpected)) {
             // Manuell gesetzt → exakt übernehmen
             entry.expected = newExpected;
         } else {
             // Auto: Split-Shift/Wiederanmeldung — trägt ein anderer Eintrag am selben Tag & JOB
             // schon das Tagessoll, zählt dieser Eintrag als reine Zusatzzeit (expected 0).
-            const dayAlreadyCounted = (Array.isArray(data.entries) ? data.entries : []).some(function(e) {
-                const ejob = (typeof getEntryJobId === 'function') ? getEntryJobId(e) : 'primary';
-                return e && e.id !== entry.id && e.date === newDate && ejob === entryJobId && (parseFloat(e.expected) || 0) > 0;
-            });
-            entry.expected = dayAlreadyCounted ? 0 : jobDaySoll;
+            // Nach einem kurzen Schultag gilt der Rest vom Tagessoll.
+            entry.expected = arbeitsSoll(newDate, entryJobId, entry.id);
         }
 
         // Type-specific logic
+        if (!schulWerte) { delete entry.schoolSoll; delete entry.schoolWeg; }
         if (newType === 'school') {
             entry.worked = entry.expected;
             entry.diff = 0;
+            if (schulWerte) Object.assign(entry, schulWerte);
+            // Wieder ganzer Tag: die Unterrichtszeiten gehoeren zum kurzen und wuerden sonst als Schicht gezeigt.
+            else if (warKurz) entry.start = entry.end = entry.shiftStart = entry.shiftEnd = '';
+            if (schulWerte || warKurz) entry.info = schultagInfo(entry, entry.info);
         } else if (newType === 'vacation' || newType === 'sick' || newType === 'holiday') {
             entry.worked = entry.expected;
             entry.diff = 0;
@@ -480,6 +555,12 @@
 
         // Update timestamp for sync
         entry.timestamp = Date.now();
+
+        // Soll der Arbeitseintraege nachziehen: am neuen Tag und, wenn der Eintrag umgezogen ist
+        // oder keine Schule mehr ist, auch am alten. Von Hand gesetztes Soll bleibt stehen.
+        if (newType === 'school' || isNaN(newExpected)) schultagAbgleichen(newDate, entryJobId);
+        if (alt.datum !== newDate || alt.job !== entryJobId) schultagAbgleichen(alt.datum, alt.job, alt.schule ? alt.soll : 0);
+        else if (alt.schule && newType !== 'school') schultagAbgleichen(newDate, entryJobId, isNaN(newExpected) ? alt.soll : newExpected);
 
         // Split-Shift-Normalisierung: Tagessoll pro Tag nur einmal zählen
         try { if (typeof dedupeDayExpected === 'function') dedupeDayExpected(); } catch(e) {}

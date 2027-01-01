@@ -471,6 +471,57 @@
             justify-content: space-between;
             gap: 8px;
         }
+        /* ── Schultag: ganzer Tag oder Schule und Betrieb ──
+           .schul-wahl steht auch im Bearbeiten-Dialog, deshalb nur Tokens, die es ueberall gibt. */
+        .entry-form__school { display: flex; flex-direction: column; gap: 10px; }
+        .schul-wahl {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px;
+            padding: 3px;
+            border-radius: 11px;
+            background: color-mix(in srgb, var(--text-main) 6%, transparent);
+        }
+        .schul-wahl label { position: relative; display: flex; min-width: 0; }
+        .schul-wahl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        .schul-wahl span {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            min-height: 38px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            line-height: 1.2;
+            text-align: center;
+            color: var(--text-muted);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .schul-wahl label:hover span { color: var(--text-main); }
+        .schul-wahl input:checked + span {
+            color: var(--text-main);
+            background: rgba(var(--primary-rgb), 0.16);
+            box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb), 0.32);
+        }
+        .schul-wahl input:focus-visible + span { box-shadow: 0 0 0 2px var(--primary); }
+        .entry-form__school-hint,
+        .entry-form__school-sum {
+            margin: 0;
+            padding: 0 2px;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            text-wrap: pretty;
+        }
+        .entry-form__school-sum { color: var(--text-main); font-variant-numeric: tabular-nums; }
+        .entry-form__school-times {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
+            gap: 8px;
+        }
+        .entry-form__school-times[hidden] { display: none; }
+        .entry-form__school-times .glass-input { flex: 1; }   /* Zahlfeld so hoch wie die Zeitfelder */
         /* ── Live-Netto-Dauer (Signature) ── */
         .entry-form__duration {
             font-family: var(--font-mono);

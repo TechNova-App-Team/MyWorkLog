@@ -321,7 +321,6 @@
     "arbeitszeit_erfassen": "Log working time",
     "beginn_ende_pause_die_stunden": "Start, end, break: the app works out the hours",
     "datum_typ": "Date & type",
-    "zeitraum": "Time range",
     "eintrag_schreiben": "Write entry",
     "schliessen": "Close"
   },
@@ -351,6 +350,19 @@
   "vacationMultiHint": {
     "mehrere_urlaubstage_auf_einmal_wochenend": "Multiple vacation days at once. Weekends & holidays are skipped automatically."
   },
+  "schoolDayBox": {
+    "ganzer_schultag": "Full school day",
+    "schule_und_betrieb": "School and company",
+    "wie_lief_der_schultag": "How did the school day go?"
+  },
+  "schoolTimeField": {
+    "unterricht_ab": "Lessons from",
+    "unterricht_bis": "Lessons until",
+    "weg_min": "Trip (min)"
+  },
+  "entryTimeLabel": {
+    "zeitraum": "Time range"
+  },
   "btnNowStart": {
     "jetzt": "Now"
   },
@@ -370,9 +382,16 @@
   "breakFieldWrap": {
     "pause": "Break"
   },
+  "entryHoursField": {
+    "stunden_manuell": "Manual hours"
+  },
   "entryDetails": {
-    "stunden_manuell": "Manual hours",
-    "projekt_kunde": "Project / client",
+    "projekt_kunde": "Project / client"
+  },
+  "schoolTopicField": {
+    "thema_in_der_schule": "Topic at school"
+  },
+  "entryNotesLabel": {
     "notizen": "Notes"
   },
   "mainBtnLabel": {
@@ -1609,6 +1628,18 @@
     "stunden_von_hand_gesetzt": "Hours set by hand.",
     "aus_den_zeiten_berechnen": "Calculate from the times"
   },
+  "edSchoolSection": {
+    "ganzer_schultag": "Full school day",
+    "schule_und_betrieb": "School and company",
+    "schultag": "School day",
+    "wie_lief_der_schultag": "How did the school day go?"
+  },
+  "edSchoolTimes": {
+    "unterricht_ab": "Lessons from",
+    "unterricht_bis": "Lessons until",
+    "weg": "Trip",
+    "min": "min"
+  },
   "editEntryModal": {
     "projekt_oder_kunde": "Project or client",
     "notiz": "Note",
@@ -1875,6 +1906,9 @@
   "inpProject": {
     "zb_alphamigration": "e.g. Alpha migration"
   },
+  "inpSchoolTopic": {
+    "zb_netzwerktechnik_englisch": "e.g. Networking, English"
+  },
   "inpNotes": {
     "zb_bugfix_in_modul_x": "e.g. bugfix in module X"
   },
@@ -2031,6 +2065,9 @@
   "entryTypeList": {
     "eintragstyp": "Entry type"
   },
+  "inpSchoolWeg": {
+    "weg_von_der_schule_in": "Trip from school to the company in minutes"
+  },
   "inpJob": {
     "job": "Job"
   },
@@ -2133,6 +2170,9 @@
   "edTypes": {
     "eintragstyp": "Entry type"
   },
+  "edSchoolWeg": {
+    "weg_von_der_schule_in": "Trip from school to the company in minutes"
+  },
   "weatherModal": {
     "wetter": "Weather"
   },
@@ -2164,9 +2204,9 @@
           "applicationSubCategory": "Time tracking",
           "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
           "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-          "softwareVersion": "10.9.1",
+          "softwareVersion": "10.9.2",
           "datePublished": "2025-01-01",
-          "dateModified": "2026-12-31",
+          "dateModified": "2027-01-01",
           "inLanguage": "en",
           "isAccessibleForFree": true,
           "license": "https://opensource.org/licenses/MIT",
@@ -2259,7 +2299,7 @@
           },
           "inLanguage": "en",
           "datePublished": "2025-01-01",
-          "dateModified": "2026-12-31",
+          "dateModified": "2027-01-01",
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [

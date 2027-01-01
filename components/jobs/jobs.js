@@ -234,13 +234,16 @@
             data.settings.jobs = getJobs().filter(function (j) { return j.id !== id; });
             if (typeof mwlEvent === 'function') mwlEvent('jobs', { aktion: 'entfernt' });
             // Betroffene Einträge zurück auf Hauptjob (Soll/Diff neu rechnen)
+            var tage = {};
             (data.entries || []).forEach(function (e) {
                 if (e.jobId === id) {
                     e.jobId = PRIMARY_JOB_ID;
+                    tage[e.date] = true;
                     if (typeof recomputeEntryForJob === 'function') recomputeEntryForJob(e);
                 }
             });
             try { if (typeof dedupeDayExpected === 'function') dedupeDayExpected(); } catch (e) {}
+            Object.keys(tage).forEach(function (d) { schultagAbgleichen(d, PRIMARY_JOB_ID); });
             renderJobManager();
             try { populateJobSelect(); } catch (e) {}
             if (typeof save === 'function') save();
@@ -262,6 +265,12 @@
         if (!e) return;
         var jobId = getEntryJobId(e);
         var dayIndex = new Date(e.date + 'T00:00:00').getDay();
+        // Kurzer Schultag: sein Tagessoll gehoerte zum alten Job, sonst bliebe fuer die Arbeit kein Rest.
+        if (istKurzerSchultag(e)) {
+            var werte = kurzerSchultagWerte(e.start, e.end, e.schoolWeg, getJobHours(jobId, dayIndex));
+            if (werte) Object.assign(e, werte);
+            return;
+        }
         // Nur arbeits-artige Einträge tragen Soll
         var isWork = (e.type === 'work') || (typeof getEntryTypeInfo === 'function' && String(e.type).indexOf('custom-') === 0 && (getEntryTypeInfo(e.type) || {}).countsAsWork === true);
         if (!isWork) return;

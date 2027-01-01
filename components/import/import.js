@@ -421,7 +421,8 @@ function mwlSpanHours(start, end) {
     return h;
 }
 
-// ctx: { expectedFor(dateStr, jobId), jobId, defaultType, sollBelegt:Set }
+// ctx: { expectedFor(dateStr, jobId), jobId, defaultType, sollBelegt:Set,
+//        rest(dateStr, jobId) → Rest vom Tagessoll nach einem kurzen Schultag oder null }
 function mwlBuildEntry(cells, mapping, ctx) {
     const at = k => (mapping[k] === undefined ? '' : (cells[mapping[k]] ?? ''));
     const warn = [];
@@ -463,6 +464,8 @@ function mwlBuildEntry(cells, mapping, ctx) {
             expected = 0;
             warn.push('Zusatzzeit: Tagessoll zählt bereits ein anderer Eintrag');
         } else if (expected > 0) {
+            const rest = ctx.rest ? ctx.rest(date, jobId) : null;
+            if (rest !== null) expected = rest;
             ctx.sollBelegt.add(key);
         }
         diff = worked - expected;
@@ -518,6 +521,7 @@ function mwlBuildPreview(body, mapping, opts) {
         defaultType: o.defaultType || 'work',
         expectedFor: o.expectedFor || (() => 0),
         sollBelegt: new Set(o.sollBelegtVorher || []),
+        rest: o.rest || null,
     };
     const gesehen = new Set();
     const rows = [];
@@ -730,12 +734,12 @@ function mwlImportBuildPreview() {
         data.entries.forEach(e => {
             const jid = (typeof getEntryJobId === 'function') ? getEntryJobId(e) : (e.jobId || 'primary');
             bestehend.add(e.date + '|' + jid);
-            if ((parseFloat(e.expected) || 0) > 0) sollBelegtVorher.push(e.date + '|' + jid);
+            if ((parseFloat(e.expected) || 0) > 0 && !istKurzerSchultag(e)) sollBelegtVorher.push(e.date + '|' + jid);
         });
     }
 
     _mwlImport.preview = mwlBuildPreview(_mwlImport.body, _mwlImport.mapping, {
-        jobId, defaultType, expectedFor: mwlExpectedFor, bestehend, sollBelegtVorher,
+        jobId, defaultType, expectedFor: mwlExpectedFor, bestehend, sollBelegtVorher, rest: schulTagesRest,
     });
     mwlImportError('');
     mwlImportRenderPreview();

@@ -172,12 +172,18 @@ const timerSrc = lies('components/core/timer.js').split('\r\n').join('\n');
 const lt0 = timerSrc.indexOf('    function logTimerAction');
 const logTimerAction = timerSrc.slice(lt0, timerSrc.indexOf('\n    }\n', lt0) + 6);
 ok(lt0 > 0 && logTimerAction.includes('timer.breakTime +='), 'Gegenprobe: logTimerAction aus timer.js ausgeschnitten');
+const schulSrc = lies('components/core/school-rules.js'), dashSrc = lies('components/dashboard/dashboard.js');
+const ec0 = dashSrc.indexOf('    function entryCarriesDaySoll');
+const schultagRegeln = dashSrc.slice(ec0, dashSrc.indexOf('\n    }\n', ec0) + 6) + schulSrc.slice(schulSrc.indexOf('// ═══ KURZER SCHULTAG ═══'));
+ok(ec0 > 0 && schultagRegeln.includes('function schultagAbgleichen'), 'Gegenprobe: Schultag-Regeln ausgeschnitten');
 app.eval(
     'var data = { settings: { hours: [0, 8, 8, 8, 8, 6, 0], break: { min: [0, 30, 30, 30, 30, 15, 0], thresh: 6 }, vacation: { total: 30, used: 0, mode: "days" }, name: "", bundesland: "" }, entries: [], trash: [] };\n' +
     'function save() { window.__saves = (window.__saves || 0) + 1; }\nfunction renderAll() {}\n' +
     'var timer = { id: null, start: 0, paused: 0, running: false, log: [], breakTime: 0 };\n' +
     'function saveTimerState() { localStorage.setItem("tg_timer", JSON.stringify(timer)); }\nfunction renderTimerLogBar() {}\nfunction timerRun() {}\nfunction displayTimerTime() {}\n' +
     logTimerAction + '\n' +
+    // Schultag-Regeln: der Abschnitt aus school-rules.js samt dem Arbeits-Kennzeichen aus dashboard.js
+    schultagRegeln + '\n' +
     lies('components/import/import.js') + '\n' + lies('Assets/js/ki-krypto.js') + '\n' + lies('Assets/js/ki-app-briefkasten.js') + '\n' +
     lies('components/core/ki-assistent.js') + '\nwindow.__a = function (c) { return eval(c); };');
 const A = app.__kia;

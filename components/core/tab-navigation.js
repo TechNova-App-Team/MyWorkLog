@@ -24,7 +24,7 @@
             'yearview':      ym,
             'monthcompare':  ym,
             'urlaubsplaner': ['/components/urlaubsplaner/urlaubsplaner.js?v=4d8c20b6bf'],
-            'weekview':      ['/components/weekview/weekview.js?v=baf94ad28d'],
+            'weekview':      ['/components/weekview/weekview.js?v=9c80f5ae13'],
             'history':       ['/components/history/history.js?v=6580fa7da1']
         };
     })();

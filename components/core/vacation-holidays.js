@@ -70,15 +70,17 @@
         vac.usedManual   = 0; // Manuelle Korrekturen gelten nur fürs jeweilige Jahr
 
         // Benachrichtigung
-        const u = mode === 'hours' ? 'h' : ' T.';
+        const en = document.documentElement.lang === 'en';
+        const u = mode === 'hours' ? ' h' : (en ? ' days' : ' Tage');
         const cappedNote = vac.yearHistory[fromYear].capped
-            ? ` (auf ${maxCap}${u} begrenzt)`
+            ? (en ? ` (capped at ${maxCap}${u})` : ` (auf ${maxCap}${u} begrenzt)`)
             : '';
         setTimeout(() => {
             try {
                 showCustomMessage(
-                    `Jahreswechsel ${fromYear}`,
-                    `${newCarriedOver}${u} Resturlaub aus ${fromYear} übernommen${cappedNote}. Bitte Jahresanspruch für ${fromYear + 1} in den Einstellungen prüfen.`,
+                    en ? `Vacation carried over to ${fromYear + 1}` : `Urlaub nach ${fromYear + 1} übernommen`,
+                    en ? `${newCarriedOver}${u} left from ${fromYear}${cappedNote}. Check your allowance for ${fromYear + 1} in the settings.`
+                       : `${newCarriedOver}${u} Rest aus ${fromYear}${cappedNote}. Prüf deinen Anspruch für ${fromYear + 1} in den Einstellungen.`,
                     'info'
                 );
             } catch(e) {}

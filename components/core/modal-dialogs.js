@@ -38,6 +38,11 @@
                     transform: translateY(-8px);
                     transition: opacity 0.22s ease, transform 0.22s ease;
                 }
+                /* --text-main ist hell fast schwarz: ohne eigene Flaeche stand die Meldung dunkel auf dunkel. */
+                [data-theme="light"] .app-toast {
+                    background: #fff;
+                    box-shadow: 0 12px 32px rgba(15,23,42,0.16), 0 2px 8px rgba(15,23,42,0.08);
+                }
                 .app-toast.app-toast-visible {
                     opacity: 1;
                     transform: translateY(0);
@@ -76,7 +81,7 @@
                     flex-shrink: 0;
                     background: none;
                     border: none;
-                    color: rgba(255,255,255,0.4);
+                    color: var(--text-muted);
                     cursor: pointer;
                     padding: 2px;
                     border-radius: 4px;
@@ -84,7 +89,7 @@
                 }
                 .app-toast-close:hover {
                     color: var(--text-main);
-                    background: rgba(255,255,255,0.06);
+                    background: color-mix(in srgb, var(--text-main) 7%, transparent);
                 }
                 .app-toast-close svg { width: 14px; height: 14px; display: block; }
                 .app-toast-success .app-toast-icon { background: rgba(16,185,129,0.14); color: #10b981; }

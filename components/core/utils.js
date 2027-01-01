@@ -13,7 +13,6 @@
     window.mwlLocale = mwlLocale;
 
     // --- HILFSFUNKTIONEN (Unverändert) ---
-    function isOddWeek(d) { return getWeek(d) % 2 !== 0; }
 
     function getWeek(d) {
         d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -135,6 +134,7 @@
             data.entries.splice(idx, 1);
             data.trash = data.trash || [];
             data.trash.push({ entry: removed, originalIndex: idx, deletedAt: Date.now() });
+            schultagNachziehen(removed);
 
             recalculateVacationUsed();
             save();
@@ -263,6 +263,7 @@
         const idx = last.originalIndex != null ? last.originalIndex : data.entries.length;
         // Füge wieder an der ursprünglichen Position ein (oder hinten)
         data.entries.splice(Math.min(idx, data.entries.length), 0, restored);
+        schultagNachziehen(restored);
         recalculateVacationUsed();
         save();
         if (document.getElementById('view-history').classList.contains('active') && typeof renderHistoryView === 'function') {

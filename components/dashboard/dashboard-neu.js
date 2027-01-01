@@ -643,12 +643,16 @@ function dnRenderTop() {
 function dnFehltSatz(by, today) {
     const m = dnMissingDays(by, today), n = m.length;
     if (!n) return '';
-    if (n > 2) return dnT(n + ' Tage der letzten vier Wochen fehlen noch', n + ' days from the last four weeks are still missing');
+    // Nach einem kurzen Schultag fehlt nicht der Tag, nur die Zeit im Betrieb.
+    const halb = m.some(function (d) { return betriebFehltNoch(by[dnISO(d)]); });
+    if (n > 2) return halb ? dnT(n + ' Tage der letzten vier Wochen noch offen', n + ' days from the last four weeks still open')
+        : dnT(n + ' Tage der letzten vier Wochen fehlen noch', n + ' days from the last four weeks are still missing');
     const mo = dnMonday(0);
     const tag = m.map(function (d) {
         const w = d.toLocaleDateString(dnLoc(), { weekday: 'long' });
         return d >= mo ? w : w + ' (' + d.toLocaleDateString(dnLoc(), { day: 'numeric', month: 'numeric' }) + ')';
     }).join(dnT(' und ', ' and '));
+    if (halb) return n === 1 ? dnT(tag + ' fehlt noch der Betrieb', 'The company part is still missing for ' + tag) : dnT(tag + ' noch offen', tag + ' still open');
     return n === 1 ? dnT(tag + ' fehlt noch', tag + ' is still missing') : dnT(tag + ' fehlen noch', tag + ' are still missing');
 }
 function dnRenderHero(by, today) {
@@ -1337,7 +1341,7 @@ function dnRenderDay(k, by, animate) {
     box.innerHTML = '<div class="dn-dayv__head"><button type="button" class="dn-ibtn dn-ibtn--sm dn-dayv__back" data-dn="cal-back" aria-label="' + dnT('Zurück zum Monat', 'Back to month') + '">' + dnSvg('back') + '</button>' +
         '<div class="dn-dayv__ttl"><h3>' + dnEsc(d.toLocaleDateString(dnLoc(), { weekday: 'long', day: 'numeric', month: 'long' })) + '</h3><p>' + (hol ? dnEsc(hol) : (list.length ? list.length + (list.length === 1 ? dnT(' Eintrag', ' entry') : dnT(' Einträge', ' entries')) : dnT('Kein Eintrag', 'No entry'))) + '</p></div>' +
         '<button type="button" class="dn-btn dn-btn--ghost dn-btn--sm" data-dn="history" title="' + dnT('Verlauf öffnen', 'Open history') + '">' + dnSvg('history') + '<span>' + dnT('Verlauf', 'History') + '</span></button></div>' +
-        '<div class="dn-dayv__sum"><span>' + dnT('Erfasst', 'Recorded') + '</span><b>' + dnNum(h, 2) + (soll ? ' / ' + dnNum(soll, 1) : '') + ' h</b>' + (list.length ? '<span class="dn-pill" data-s="' + (diff > 0.004 ? 'pos' : diff < -0.004 ? 'neg' : 'zero') + '">' + dnSigned(diff, 2) + ' h</span>' : '') + '</div>' +
+        '<div class="dn-dayv__sum"><span>' + dnT('Erfasst', 'Recorded') + '</span><b>' + dnNum(h, 2) + (soll ? ' / ' + dnNum(soll, 1) : '') + ' h</b>' + (betriebFehltNoch(list) ? '<span class="dn-pill" data-s="zero">' + dnT('Betrieb fehlt noch', 'Company part missing') + '</span>' : list.length ? '<span class="dn-pill" data-s="' + (diff > 0.004 ? 'pos' : diff < -0.004 ? 'neg' : 'zero') + '">' + dnSigned(diff, 2) + ' h</span>' : '') + '</div>' +
         '<div class="dn-dayv__list">' + (rows || '<div class="dn-empty">' + dnT('An diesem Tag steht nichts.', 'Nothing recorded on this day.') + '</div>') + '</div>' +
         '<button type="button" class="dn-btn dn-btn--solid dn-dayv__add" data-dn="entry-day" data-k="' + k + '">' + dnSvg('plus') + dnT('Eintrag für diesen Tag', 'Add entry for this day') + '</button>';
     if (animate) dnAnim(box, [{ transform: 'translateY(8px)', opacity: 0, filter: 'blur(3px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 360, easing: 'cubic-bezier(.23,1,.32,1)' });
@@ -1370,7 +1374,8 @@ function dnMissingDays(by, today) {
     if (!first) return out;
     for (let i = DN_GAP_DAYS; i >= 1; i--) {
         const d = dnAdd(today, -i), k = dnISO(d);
-        if (k > first && dnSoll(d) > 0 && !(by[k] || []).length && free.indexOf(k) < 0) out.push(d);
+        // Ein kurzer Schultag ohne Zeit im Betrieb ist erst ein halber Tag.
+        if (k >= first && dnSoll(d) > 0 && (betriebFehltNoch(by[k]) || (k > first && !(by[k] || []).length)) && free.indexOf(k) < 0) out.push(d);
     }
     return out;
 }
@@ -1388,7 +1393,10 @@ function dnRenderStatus(by, today) {
     const fmt = function (d) { return d.toLocaleDateString(dnLoc(), thisWeek ? { weekday: 'short' } : { weekday: 'short', day: 'numeric', month: 'numeric' }).replace(/^(\w+)\.,?/, '$1'); };
     const shown = missing.slice(0, 5).map(fmt), rest = missing.length - shown.length;
     const names = shown.join(', ') + (rest > 0 ? dnT(' und ' + rest + ' weitere', ' and ' + rest + ' more') : '');
-    const t = missing.length === 1 ? dnT('Ein Tag ohne Eintrag.', 'One day without an entry.') : dnT(missing.length + ' Tage ohne Eintrag.', missing.length + ' days without an entry.');
+    const halb = missing.filter(function (d) { return betriebFehltNoch(by[dnISO(d)]); }).length;
+    const t = halb && missing.length === 1 ? dnT('Nach der Schule fehlt noch der Betrieb.', 'The company part after school is still missing.')
+        : halb ? dnT(missing.length + ' Tage sind noch nicht vollständig.', missing.length + ' days are not complete yet.')
+        : missing.length === 1 ? dnT('Ein Tag ohne Eintrag.', 'One day without an entry.') : dnT(missing.length + ' Tage ohne Eintrag.', missing.length + ' days without an entry.');
     const s = names + (/\.$/.test(names) ? ' ' : '. ') + dnT('Nachtragen oder als frei markieren.', 'Add them or mark them as days off.');
     box.innerHTML = '<span class="dn-status__ic">' + dnSvg('alert') + '</span><div class="dn-status__t"><b>' + t + '</b><span>' + dnEsc(s) + '</span></div>' +
         '<button type="button" class="dn-btn dn-btn--quiet" data-dn="days-free" title="' + dnT('Keine Erinnerung mehr für diese Tage', 'No more reminders for these days') + '">' + (missing.length === 1 ? dnT('War frei', 'Was a day off') : dnT('Waren frei', 'Were days off')) + '</button>' +

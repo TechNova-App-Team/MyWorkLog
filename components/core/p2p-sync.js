@@ -1352,7 +1352,7 @@
         for (const k of ['start', 'end', 'shiftStart', 'shiftEnd']) {
             if (e[k] != null && e[k] !== '' && !(typeof e[k] === 'string' && /^[0-9]{1,2}:[0-9]{2}$/.test(e[k]))) return false;
         }
-        for (const k of ['worked', 'expected', 'diff', 'breakMins', 'timestamp']) {
+        for (const k of ['worked', 'expected', 'diff', 'breakMins', 'timestamp', 'schoolSoll', 'schoolWeg']) {
             if (e[k] == null || e[k] === '') continue;
             // Zahl als Text wird zur Zahl: die Anzeige ruft .toFixed() darauf auf (trash.js,
             // history-export.js, entry-edit.js) und brach sonst ab (Zweitpruefung 18.11.).

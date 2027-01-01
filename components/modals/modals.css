@@ -581,7 +581,9 @@
             color: var(--text-muted);
             text-wrap: pretty;
         }
-        #editEntryModal .ed__note[hidden] { display: none; }
+        #editEntryModal .ed__note[hidden],
+        #editEntryModal .ed__time[hidden],
+        #editEntryModal .ed__grid3[hidden] { display: none; }
 
         /* Felder (auch die eigenen Felder aus renderEditCustomFields) */
         #editEntryModal .ed__field,

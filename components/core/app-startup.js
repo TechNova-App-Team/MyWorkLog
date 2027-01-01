@@ -40,6 +40,7 @@
                 const hours = document.getElementById('inpHours'); if (hours && draft.hours) hours.value = draft.hours;
                 const brk = document.getElementById('inpBreak'); if (brk && draft.breakMins) brk.value = draft.breakMins;
                 const notes = document.getElementById('inpNotes'); if (notes && draft.notes) notes.value = draft.notes;
+                ladeSchulEntwurf(draft);
                 // Detail-Felder aufklappen, wenn der Entwurf optionale Werte enthält (deferred: dashboard.js lädt evtl. später).
                 if (draft.project || draft.notes || draft.hours || draft.breakMins) {
                     setTimeout(function() { if (typeof toggleEntryDetails === 'function') toggleEntryDetails(true); }, 0);
@@ -48,6 +49,18 @@
             } catch (e) {
                 console.warn('Failed to load draft:', e);
             }
+        }
+
+        // Kurzer Schultag (school-rules.js): eigene Felder neben Beginn und Ende
+        function ladeSchulEntwurf(draft) {
+            const s = draft.schule || {};
+            [['inpSchoolStart', s.von], ['inpSchoolEnd', s.bis], ['inpSchoolWeg', s.weg], ['inpSchoolTopic', s.thema]].forEach(([id, v]) => {
+                const el = document.getElementById(id); if (el) el.value = v || '';
+            });
+            const r = document.querySelector('input[name="schoolDayMode"][value="' + (s.kurz ? 'kurz' : 'ganz') + '"]');
+            if (r) r.checked = true;
+            // Beim Start laedt dashboard.js evtl. spaeter: dann stellt der Aufruf die Felder um.
+            setTimeout(function () { if (typeof toggleTimeInputs === 'function') toggleTimeInputs(); }, 0);
         }
 
         // Save current form as draft
@@ -62,6 +75,9 @@
                     hours: document.getElementById('inpHours')?.value || '',
                     breakMins: document.getElementById('inpBreak')?.value || '',
                     notes: document.getElementById('inpNotes')?.value || ''
+                };
+                if (typeof schulFormularKurz === 'function' && schulFormularKurz()) draft.schule = {
+                    kurz: true, von: schulFeld('inpSchoolStart'), bis: schulFeld('inpSchoolEnd'), weg: schulFeld('inpSchoolWeg'), thema: schulFeld('inpSchoolTopic')
                 };
                 localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
                 console.log('Draft saved:', draft);
@@ -107,6 +123,7 @@
                 document.getElementById('inpHours').value = draft.hours || '';
                 const brkR = document.getElementById('inpBreak'); if (brkR) brkR.value = draft.breakMins || '';
                 document.getElementById('inpNotes').value = draft.notes || '';
+                ladeSchulEntwurf(draft);
                 if ((draft.project || draft.notes || draft.hours || draft.breakMins) && typeof toggleEntryDetails === 'function') toggleEntryDetails(true);
                 if (typeof updateEntryDuration === 'function') updateEntryDuration();
                 // After restoring, remove the draft (Wiederherstellen löscht Entwurf)
@@ -128,7 +145,7 @@
 
         // Attach listeners to save draft on change/input (using Event Delegation for robustness)
         function attachDraftListeners() {
-            const ids = ['inpDate','inpType','inpProject','inpStart','inpEnd','inpHours','inpBreak','inpNotes'];
+            const ids = ['inpDate','inpType','inpProject','inpStart','inpEnd','inpHours','inpBreak','inpNotes','inpSchoolStart','inpSchoolEnd','inpSchoolWeg','inpSchoolTopic','schoolModeGanz','schoolModeKurz'];
             document.addEventListener('input', (e) => {
                 if (ids.includes(e.target.id)) {
                     saveDraft();

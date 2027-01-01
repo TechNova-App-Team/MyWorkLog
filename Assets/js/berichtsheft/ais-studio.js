@@ -257,6 +257,7 @@ function _loadTrackingForWeek(kw, year) {
         let hours = 0;
         let status = '';
         let isSchool = false;
+        let hatArbeit = false;
         let isFrei = false;
         let typeLabel = '';
 
@@ -275,6 +276,7 @@ function _loadTrackingForWeek(kw, year) {
             if (TRACKING_STATUS_MAP[e.type]) status = TRACKING_STATUS_MAP[e.type];
             else if (e.type === 'school') isSchool = true;
             else if (e.type === 'gleittag') isFrei = true;
+            else if (e.type === 'work') hatArbeit = true;
 
             push('projekt', 'Projekt', e.project);
             push('notiz', 'Notiz', _extractEntryNote(e));
@@ -305,6 +307,7 @@ function _loadTrackingForWeek(kw, year) {
             hours: Math.round(hours * 100) / 100,
             status,
             isSchool,
+            schuleUndBetrieb: isSchool && hatArbeit,
             isFrei,
             typeLabel,
         };

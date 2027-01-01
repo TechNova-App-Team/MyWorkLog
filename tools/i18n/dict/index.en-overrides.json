@@ -44,9 +44,8 @@
   "entryMoreToggle.weitere_details": "More details",
   "entryMoreToggle.pause_stunden_projekt_notiz": "Break · Hours · Project · Note",
   "breakFieldWrap.pause": "Break",
-  "entryDetails.stunden_manuell": "Manual hours",
+  "entryHoursField.stunden_manuell": "Manual hours",
   "entryDetails.projekt_kunde": "Project / client",
-  "entryDetails.notizen": "Notes",
   "inpType.arbeit": "Work",
   "inpType.berufsschule": "Vocational school",
   "inpType.urlaub": "Vacation",
@@ -380,9 +379,9 @@
           "applicationSubCategory": "Time tracking",
           "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
           "browserRequirements": "Requires Chrome 90+, Firefox 88+, Safari 14+ or Edge 90+",
-          "softwareVersion": "10.9.1",
+          "softwareVersion": "10.9.2",
           "datePublished": "2025-01-01",
-          "dateModified": "2026-12-31",
+          "dateModified": "2027-01-01",
           "inLanguage": "en",
           "isAccessibleForFree": true,
           "license": "https://opensource.org/licenses/MIT",
@@ -475,7 +474,7 @@
           },
           "inLanguage": "en",
           "datePublished": "2025-01-01",
-          "dateModified": "2026-12-31",
+          "dateModified": "2027-01-01",
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
@@ -1021,7 +1020,6 @@
   "cloudLoginSubmit.anmeldelink_senden": "Send sign-in link",
   "cloudLoginSubmit.wird_gesendet": "Sending …",
   "dnDrawer.datum_typ": "Date & type",
-  "dnDrawer.zeitraum": "Time range",
   "dn.meldungen": "Notifications",
   "dn.meldungen_2": "Notifications",
   "dn.dashboard": "Dashboard",
@@ -1419,5 +1417,45 @@
   "viHeroFoot.aufraeumen": "Tidy up",
   "viHeroFoot.kostenlos_und_ohne_konto": "Free, no account needed.",
   "viHeroFoot.ich_will_nur_zeiten_erfassen": "I only want to track time",
-  "viFertig.meine_woche_schreiben": "Write my week"
+  "viFertig.meine_woche_schreiben": "Write my week",
+  "schoolDayBox": {
+    "ganzer_schultag": "Full school day",
+    "schule_und_betrieb": "School and company",
+    "wie_lief_der_schultag": "How did the school day go?"
+  },
+  "schoolTimeField": {
+    "unterricht_ab": "Lessons from",
+    "unterricht_bis": "Lessons until",
+    "weg_min": "Trip (min)"
+  },
+  "entryTimeLabel": {
+    "zeitraum": "Time range"
+  },
+  "schoolTopicField": {
+    "thema_in_der_schule": "Topic at school"
+  },
+  "entryNotesLabel": {
+    "notizen": "Notes"
+  },
+  "edSchoolSection": {
+    "ganzer_schultag": "Full school day",
+    "schule_und_betrieb": "School and company",
+    "schultag": "School day",
+    "wie_lief_der_schultag": "How did the school day go?"
+  },
+  "edSchoolTimes": {
+    "unterricht_ab": "Lessons from",
+    "unterricht_bis": "Lessons until",
+    "weg": "Trip",
+    "min": "min"
+  },
+  "inpSchoolTopic": {
+    "zb_netzwerktechnik_englisch": "e.g. Networking, English"
+  },
+  "inpSchoolWeg": {
+    "weg_von_der_schule_in": "Trip from school to the company in minutes"
+  },
+  "edSchoolWeg": {
+    "weg_von_der_schule_in": "Trip from school to the company in minutes"
+  }
 }

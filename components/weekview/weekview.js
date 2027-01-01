@@ -256,7 +256,7 @@
         var lo = Infinity, hi = -Infinity, timed = 0;
         days.forEach(function (d) {
             d.entries.forEach(function (e) {
-                if (e.type !== 'work') return;
+                if (e.type !== 'work' && !istKurzerSchultag(e)) return;
                 var s = wvToMin(e.shiftStart), t = wvToMin(e.shiftEnd);
                 if (s === null || t === null) return;
                 if (t <= s) t += 1440;
@@ -297,20 +297,22 @@
             var bars = '';
             if (st) {
                 used[st.type] = true;
-                if (st.type === 'work') {
+                if (st.type === 'work' || d.entries.some(istKurzerSchultag)) {
                     var drawn = 0;
                     d.entries.forEach(function (e) {
-                        if (e.type !== 'work') return;
+                        var schule = istKurzerSchultag(e);
+                        if (e.type !== 'work' && !schule) return;
+                        if (schule) used.school = true;
                         var s = wvToMin(e.shiftStart), t = wvToMin(e.shiftEnd);
                         if (s === null || t === null) return;
                         if (t <= s) t += 1440;
                         drawn++;
                         var bm = parseFloat(e.breakMins) || 0;
-                        var tip = wvClock(s) + '–' + wvClock(t)
+                        var tip = (schule ? wvCatLabel('school') + ' ' : '') + wvClock(s) + '–' + wvClock(t)
                                 + ' · ' + wvN((parseFloat(e.worked) || 0), 1) + ' h'
                                 + (bm > 0 ? ' · ' + Math.round(bm) + ' min ' + (en ? 'break' : 'Pause') : '');
                         bars += '<span class="wv-bar" style="left:' + pos(s).toFixed(2) + '%;width:'
-                              + Math.max(0.6, pos(t) - pos(s)).toFixed(2) + '%;--cat:var(--primary)"'
+                              + Math.max(0.6, pos(t) - pos(s)).toFixed(2) + '%;--cat:' + (schule ? wvCat('school') : 'var(--primary)') + '"'
                               + ' title="' + wvEsc(tip) + '"></span>';
                     });
                     if (!drawn) {

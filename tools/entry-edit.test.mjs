@@ -53,7 +53,9 @@ w.eval(`
   function getEntryJobId(e) { return e.jobId || 'primary'; }
   function getJobHours(j, d) { return data.settings.hours[d]; }
 `);
-w.eval(JS);
+// Schultag-Regeln, auf die der Dialog zugreift
+const SCHULE = lf('components/core/school-rules.js');
+w.eval(`function entryCarriesDaySoll(e) { return !!e && e.type === 'work'; }\n` + SCHULE.slice(SCHULE.indexOf('// ═══ KURZER SCHULTAG ═══')) + '\n' + JS);
 const $ = id => w.document.getElementById(id);
 const sel = () => [...$('editInpType').options].map(o => o.value);
 

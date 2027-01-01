@@ -321,7 +321,6 @@
     "arbeitszeit_erfassen": "Arbeitszeit erfassen",
     "beginn_ende_pause_die_stunden": "Beginn, Ende, Pause: die Stunden rechnet die App",
     "datum_typ": "Datum & Typ",
-    "zeitraum": "Zeitraum",
     "eintrag_schreiben": "Eintrag schreiben",
     "schliessen": "Schließen"
   },
@@ -351,6 +350,19 @@
   "vacationMultiHint": {
     "mehrere_urlaubstage_auf_einmal_wochenend": "Mehrere Urlaubstage auf einmal. Wochenenden & Feiertage werden automatisch übersprungen."
   },
+  "schoolDayBox": {
+    "ganzer_schultag": "Ganzer Schultag",
+    "schule_und_betrieb": "Schule und Betrieb",
+    "wie_lief_der_schultag": "Wie lief der Schultag?"
+  },
+  "schoolTimeField": {
+    "unterricht_ab": "Unterricht ab",
+    "unterricht_bis": "Unterricht bis",
+    "weg_min": "Weg (Min)"
+  },
+  "entryTimeLabel": {
+    "zeitraum": "Zeitraum"
+  },
   "btnNowStart": {
     "jetzt": "Jetzt"
   },
@@ -370,9 +382,16 @@
   "breakFieldWrap": {
     "pause": "Pause"
   },
+  "entryHoursField": {
+    "stunden_manuell": "Stunden manuell"
+  },
   "entryDetails": {
-    "stunden_manuell": "Stunden manuell",
-    "projekt_kunde": "Projekt / Kunde",
+    "projekt_kunde": "Projekt / Kunde"
+  },
+  "schoolTopicField": {
+    "thema_in_der_schule": "Thema in der Schule"
+  },
+  "entryNotesLabel": {
     "notizen": "Notizen"
   },
   "mainBtnLabel": {
@@ -1609,6 +1628,18 @@
     "stunden_von_hand_gesetzt": "Stunden von Hand gesetzt.",
     "aus_den_zeiten_berechnen": "Aus den Zeiten berechnen"
   },
+  "edSchoolSection": {
+    "ganzer_schultag": "Ganzer Schultag",
+    "schule_und_betrieb": "Schule und Betrieb",
+    "schultag": "Schultag",
+    "wie_lief_der_schultag": "Wie lief der Schultag?"
+  },
+  "edSchoolTimes": {
+    "unterricht_ab": "Unterricht ab",
+    "unterricht_bis": "Unterricht bis",
+    "weg": "Weg",
+    "min": "min"
+  },
   "editEntryModal": {
     "projekt_oder_kunde": "Projekt oder Kunde",
     "notiz": "Notiz",
@@ -1875,6 +1906,9 @@
   "inpProject": {
     "zb_alphamigration": "z.B. Alpha-Migration"
   },
+  "inpSchoolTopic": {
+    "zb_netzwerktechnik_englisch": "z.B. Netzwerktechnik, Englisch"
+  },
   "inpNotes": {
     "zb_bugfix_in_modul_x": "z.B. Bugfix in Modul X"
   },
@@ -2031,6 +2065,9 @@
   "entryTypeList": {
     "eintragstyp": "Eintragstyp"
   },
+  "inpSchoolWeg": {
+    "weg_von_der_schule_in": "Weg von der Schule in den Betrieb in Minuten"
+  },
   "inpJob": {
     "job": "Job"
   },
@@ -2132,6 +2169,9 @@
   },
   "edTypes": {
     "eintragstyp": "Eintragstyp"
+  },
+  "edSchoolWeg": {
+    "weg_von_der_schule_in": "Weg von der Schule in den Betrieb in Minuten"
   },
   "weatherModal": {
     "wetter": "Wetter"

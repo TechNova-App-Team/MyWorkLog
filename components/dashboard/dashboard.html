@@ -599,9 +599,33 @@
                                 </button>
                             </div>
 
-                            <div class="entry-form__field">
+                            <!-- Berufsschule: ganzer Tag oder Schule und Betrieb. Steuerung: schulFormularZeigen() in
+                                 school-rules.js. Im zweiten Fall ist #inpStart/#inpEnd die Zeit im Betrieb. -->
+                            <div class="entry-form__school" id="schoolDayBox" hidden>
+                                <div class="schul-wahl" role="radiogroup" aria-label="Wie lief der Schultag?">
+                                    <label><input type="radio" name="schoolDayMode" id="schoolModeGanz" value="ganz" checked onchange="toggleTimeInputs()"><span>Ganzer Schultag</span></label>
+                                    <label><input type="radio" name="schoolDayMode" id="schoolModeKurz" value="kurz" onchange="toggleTimeInputs()"><span>Schule und Betrieb</span></label>
+                                </div>
+                                <p class="entry-form__school-hint" id="schoolDayHint"></p>
+                                <div class="entry-form__school-times" id="schoolTimeField" hidden>
+                                    <div class="entry-form__field">
+                                        <label class="entry-form__label" for="inpSchoolStart">Unterricht ab</label>
+                                        <input type="time" id="inpSchoolStart" class="glass-input" oninput="schulSummeZeigen()">
+                                    </div>
+                                    <div class="entry-form__field">
+                                        <label class="entry-form__label" for="inpSchoolEnd">Unterricht bis</label>
+                                        <input type="time" id="inpSchoolEnd" class="glass-input" oninput="schulSummeZeigen()">
+                                    </div>
+                                    <div class="entry-form__field">
+                                        <label class="entry-form__label" for="inpSchoolWeg">Weg (Min)</label>
+                                        <input type="number" id="inpSchoolWeg" class="glass-input" min="0" max="600" step="5" inputmode="numeric" placeholder="0" aria-label="Weg von der Schule in den Betrieb in Minuten" oninput="schulSummeZeigen()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="entry-form__field" id="entryTimeField">
                                 <div class="entry-form__label-row">
-                                    <label class="entry-form__label" for="inpStart">Zeitraum</label>
+                                    <label class="entry-form__label" for="inpStart" id="entryTimeLabel">Zeitraum</label>
                                     <span class="entry-form__duration is-empty" id="entryDurationBadge" title="Netto-Arbeitszeit (Pause abgezogen)">–</span>
                                 </div>
                                 <div class="entry-form__time-row">
@@ -618,6 +642,8 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <p class="entry-form__school-sum" id="schoolDaySum" aria-live="polite" hidden></p>
 
                             <div class="entry-form__earnings" id="entryEarnings" style="display:none;" aria-live="polite">
                                 <span class="entry-form__earnings-dot" aria-hidden="true"></span>
@@ -646,7 +672,7 @@
                                         <label class="entry-form__label" for="inpBreak">Pause</label>
                                         <input type="number" id="inpBreak"   class="glass-input" min="0" step="5" inputmode="numeric" placeholder="Pause automatisch (Min)" aria-label="Pause in Minuten" title="Leer = automatische Pause laut Einstellungen. Wert (auch 0) = exakt diese Pause für diesen Eintrag." oninput="if(typeof updateEntryDuration==='function')updateEntryDuration()">
                                     </div>
-                                    <div class="entry-form__field">
+                                    <div class="entry-form__field" id="entryHoursField">
                                         <label class="entry-form__label" for="inpHours">Stunden manuell</label>
                                         <input type="number" id="inpHours"   class="glass-input" step="any" placeholder="z.B. 7.5">
                                     </div>
@@ -654,8 +680,12 @@
                                         <label class="entry-form__label" for="inpProject">Projekt / Kunde</label>
                                         <input type="text"   id="inpProject" class="glass-input" placeholder="z.B. Alpha-Migration">
                                     </div>
+                                    <div class="entry-form__field" id="schoolTopicField" hidden>
+                                        <label class="entry-form__label" for="inpSchoolTopic">Thema in der Schule</label>
+                                        <input type="text"   id="inpSchoolTopic" class="glass-input" placeholder="z.B. Netzwerktechnik, Englisch">
+                                    </div>
                                     <div class="entry-form__field">
-                                        <label class="entry-form__label" for="inpNotes">Notizen</label>
+                                        <label class="entry-form__label" for="inpNotes" id="entryNotesLabel">Notizen</label>
                                         <input type="text"   id="inpNotes"   class="glass-input" placeholder="z.B. Bugfix in Modul X">
                                     </div>
                                 </div>

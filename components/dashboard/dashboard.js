@@ -11,6 +11,25 @@
         });
     }
 
+    // Arbeitszeit aus Beginn und Ende, Pause wie eingestellt oder wie im Formular gesetzt
+    // (pauseFest: null = automatisch, Zahl = genau diese, auch 0). Eine Stelle fuer
+    // handleEntry() und den kurzen Schultag (school-rules.js).
+    function entryShiftHours(start, end, jobId, dayIndex, pauseFest) {
+        let h = (new Date(`2000-01-01T${end}`) - new Date(`2000-01-01T${start}`)) / 3.6e6;
+        if (h < 0) h += 24;
+        const brk = (typeof getJobBreak === 'function') ? getJobBreak(jobId) : data.settings.break;
+        let breakMins = 0, zusatz = '';
+        if (pauseFest !== null && pauseFest !== undefined) {
+            // Von Hand gesetzt → exakt abziehen, Schwelle ignorieren
+            breakMins = pauseFest;
+            zusatz = breakMins > 0 ? ` (${breakMins}m Pause)` : ' (keine Pause)';
+        } else if (brk.thresh > 0 && h >= brk.thresh) {
+            breakMins = Array.isArray(brk.min) ? brk.min[dayIndex] : brk.min;   // Zahl = alte Daten
+            zusatz = ` (${breakMins}m Pause)`;
+        }
+        return { worked: h - (breakMins / 60), breakMins, label: `${start} - ${end}${zusatz}` };
+    }
+
     function handleEntry() {
         const dateStr = document.getElementById('inpDate').value;
         const type = document.getElementById('inpType').value;
@@ -51,8 +70,16 @@
         // Der zweite Block zählt dann als reine Zusatz-Arbeitszeit (expected 0 → diff = worked).
         const dayAlreadyCounted = (Array.isArray(data.entries) ? data.entries : []).some(function(e) {
             const ejob = (typeof getEntryJobId === 'function') ? getEntryJobId(e) : 'primary';
-            return e && e.date === dateStr && e.id !== editId && ejob === entryJobId && (parseFloat(e.expected) || 0) > 0;
+            return e && e.date === dateStr && e.id !== editId && ejob === entryJobId && !istKurzerSchultag(e) && (parseFloat(e.expected) || 0) > 0;
         });
+
+        if (type === 'school' && schulFormularKurz()) {
+            bucheKurzenSchultag({ dateStr, tag: dayIndex, jobId: entryJobId, soll: expected, pause: breakOverride, projekt: project, notiz: notes, felder: cfResult.values });
+            return;
+        }
+        // Nach einem kurzen Schultag bleibt fuer die Arbeit nur der Rest vom Tagessoll.
+        const schulRest = schulTagesRest(dateStr, entryJobId, editId);
+        if (schulRest !== null && entryCarriesDaySoll({ type })) expected = schulRest;
 
         let info = notes; // info wird zur Notiz, da Zeit jetzt getrennt ist
         let diff = 0; 
@@ -65,35 +92,12 @@
 
         if(type === 'work') {
             if(start && end) {
-                shiftStart = start; // NEU
-                
-                let d1 = new Date(`2000-01-01T${start}`);
-                let d2 = new Date(`2000-01-01T${end}`);
-                let hoursDiff = (d2 - d1) / 3.6e6;
-                if(hoursDiff < 0) hoursDiff += 24;
-                
-                // Hole Pausenzeit für diesen Wochentag (aus dem gewählten Job)
-                const jobBreak = (typeof getJobBreak === 'function') ? getJobBreak(entryJobId) : data.settings.break;
-                const breakMinutesForDay = Array.isArray(jobBreak.min)
-                    ? jobBreak.min[dayIndex]
-                    : jobBreak.min; // Fallback für alte Daten
-
-                if(hasBreakOverride) {
-                    // User hat die tatsächliche Pause manuell gesetzt → exakt abziehen, Schwelle ignorieren
-                    breakMinutes = breakOverride;
-                    hoursDiff -= (breakMinutes / 60);
-                    info = breakMinutes > 0
-                        ? `${start} - ${end} (${breakMinutes}m Pause) | ${info}`
-                        : `${start} - ${end} (keine Pause) | ${info}`;
-                } else if(jobBreak.thresh > 0 && hoursDiff >= jobBreak.thresh) {
-                    breakMinutes = breakMinutesForDay;
-                    hoursDiff -= (breakMinutes / 60);
-                    info = `${start} - ${end} (${breakMinutes}m Pause) | ${info}`; // Zeitdetails im Info behalten
-                } else {
-                    info = `${start} - ${end} | ${info}`;
-                }
-                worked = hoursDiff;
+                const s = entryShiftHours(start, end, entryJobId, dayIndex, breakOverride);
+                shiftStart = start;
                 shiftEnd = end;
+                breakMinutes = s.breakMins;
+                worked = s.worked;
+                info = `${s.label} | ${info}`; // Zeitdetails im Info behalten
                 shiftWarning = worked > 10.0;
 
             } else if (direct) {
@@ -141,7 +145,8 @@
                 expected = 0;
                 info = `${info} | ↪ Zusatzzeit (Soll bereits gezählt)`.replace(/^ \| /, '');
                 const enMsg = document.documentElement.lang === 'en';
-                showCustomMessage(
+                // Traegt ein ganzer Schultag das Soll, fragt frageKurzerSchultag() nach dem Speichern.
+                if (!data.entries.some(e => e.date === dateStr && e.type === 'school' && !istKurzerSchultag(e))) showCustomMessage(
                     enMsg ? 'ℹ️ Additional time' : 'ℹ️ Zusatzzeit',
                     enMsg
                         ? 'The daily target for this day is already covered by another entry. This entry counts as pure additional working time.'
@@ -152,25 +157,13 @@
             diff = worked - expected;
 
         } else if (type === 'school') {
-            const SCHOOL_HOURS = 6.75;
-            
-            if (dayIndex === 3) {
-                // Berufsschultag = voller Arbeitstag (Ausbildung)
-                worked = expected; // Zählt als voller Tag
-                info = `Berufsschule - Mittwoch (${SCHOOL_HOURS}h Unterricht → ${expected}h angerechnet) | ${info}`;
-            } else if (dayIndex === 4 && isOddWeek(date)) {
-                worked = expected; // Zählt als voller Tag
-                info = `Berufsschule - Do. Ungerade (${SCHOOL_HOURS}h Unterricht → ${expected}h angerechnet) | ${info}`;
-            } else if (direct) {
-                worked = expected; // Auch manuell eingegebene Schultage = voller Tag
-                info = `Berufsschule - Manuell (${parseFloat(direct).toFixed(2)}h Unterricht → ${expected}h angerechnet) | ${info}`;
-            } else {
-                worked = expected;
-                info = `Keine Berufsschule (Regulär) | ${info}`;
-            }
-            
-            // Schultag = voller Arbeitstag → diff immer 0
+            // Ganzer Schultag = voller Arbeitstag → diff immer 0. Der kurze (danach Betrieb) ist
+            // oben schon abgebogen. Bis v10.9.1 standen hier Mittwoch und ungerader Donnerstag
+            // samt 6,75 h fest im Code; an jedem anderen Tag hiess ein Schultag deshalb
+            // „Keine Berufsschule (Regulär)“.
+            worked = expected;
             diff = 0;
+            info = (direct ? `Berufsschule (ganzer Tag, ${parseFloat(direct).toFixed(2)}h Unterricht)` : schultagEtikett()) + ` | ${info}`;
 
         } else if (type === 'gleittag') {
             // Gleittag: Frei durch Überstundenabbau → zählt als gearbeitet, aber diff = -expected (Überstunden werden abgezogen)
@@ -236,6 +229,7 @@
             mood: '' // NEU: Mood Tracker
         };
 
+        const schonSchule = type === 'school' && !editId ? data.entries.find(e => e.type === 'school' && e.date === dateStr && schulJob(e) === entryJobId) : null;
         if(editId) {
             const idx = data.entries.findIndex(e => e.id === editId);
             if(idx > -1) {
@@ -245,29 +239,50 @@
                 if (oldType !== 'vacation' || type !== 'vacation') recalculateVacationUsed();
             }
             resetEdit();
+        } else if (schonSchule) {
+            // Ein Tag hat hoechstens einen Schultag; ein zweiter zaehlte die Stunden doppelt.
+            Object.assign(schonSchule, entry, {
+                id: schonSchule.id, mood: schonSchule.mood || '', project: project || schonSchule.project || '',
+                info: notes ? info : schultagInfo(null, schonSchule.info),
+                customFieldValues: Object.assign({}, schonSchule.customFieldValues, cfResult.values)
+            });
+            delete schonSchule.schoolSoll; delete schonSchule.schoolWeg;
         } else {
             console.log('➕ Adding entry:', entry);
             data.entries.push(entry);
             if (type === 'vacation') recalculateVacationUsed();
         }
         
+        // Ganzer Schultag nach schon eingetragener Arbeit: sonst stuende das Tagessoll zweimal da
+        // und der Tag rutschte ins Minus (bis v10.9.1, je nach Reihenfolge des Eintragens).
+        if (type === 'school') schultagAbgleichen(dateStr, entryJobId);
+
+        entryNachSpeichern(schonSchule || entry, {
+            type, neu: !editId,
+            source: start && end ? 'zeitspanne' : (direct ? 'manuell' : 'timer'),
+            gefragt: () => (type === 'school' || entryCarriesDaySoll(entry)) && frageKurzerSchultag(dateStr, entryJobId)
+        });
+    }
+
+    // Gemeinsamer Abschluss von handleEntry() und bucheKurzenSchultag(): speichern, zaehlen,
+    // Formular leeren, offene Ansichten neu zeichnen. o.gefragt: stellt es eine Rueckfrage,
+    // entfaellt die nach der Stimmung (beide laegen sonst uebereinander).
+    function entryNachSpeichern(entry, o) {
         data.entries.sort((a,b) => new Date(b.date) - new Date(a.date));
         try { dedupeDayExpected(); } catch(e) {}
         save();
 
         // Nur Kategorien zaehlen — nie Zeiten, Projekte oder Notizen
         if (typeof mwlEvent === 'function') {
-            mwlEvent(editId ? 'entry_updated' : 'entry_created', {
-                entry_type: type,
-                source: start && end ? 'zeitspanne' : (direct ? 'manuell' : 'timer'),
-            });
+            mwlEvent(o.neu ? 'entry_created' : 'entry_updated', { entry_type: o.type, source: o.source });
         }
 
         // Mood Selector nach Eintrag (nur wenn aktiviert)
-        if (!editId && data.settings.moodSelectorEnabled !== false) {
+        const gefragt = !!(o.gefragt && o.gefragt());
+        if (!gefragt && o.neu && data.settings.moodSelectorEnabled !== false) {
             openMoodSelector(entry.id);
         }
-        
+
         // Formularfelder leeren
         document.getElementById('inpStart').value = '';
         document.getElementById('inpEnd').value = '';
@@ -278,8 +293,9 @@
         if (typeof renderEntryCustomFields === 'function') renderEntryCustomFields(false); // Custom Fields leeren
         if (typeof toggleEntryDetails === 'function') toggleEntryDetails(false);
         if (typeof updateEntryDuration === 'function') updateEntryDuration();
+        schulFormularLeeren();
         try { if (typeof clearDraft === 'function') clearDraft(); else localStorage.removeItem('mwl_entry_draft'); } catch(e) { /* ignore */ }
-        
+
         // Neu laden der Historie, falls gerade aktiv
         if (document.getElementById('view-history').classList.contains('active') && typeof renderHistoryView === 'function') {
              renderHistoryView();
@@ -665,13 +681,14 @@
     // die Buchungslogik aus handleEntry(). Nur bei Zeit-Typen (Arbeit/Custom).
     function updateEntryDuration() {
         if (typeof updateLiveEarnings === 'function') updateLiveEarnings();
+        if (typeof schulSummeZeigen === 'function') schulSummeZeigen();
         const badge = document.getElementById('entryDurationBadge');
         if (!badge) return;
         function setEmpty() { badge.textContent = '–'; badge.classList.add('is-empty'); }
         try {
             const type = document.getElementById('inpType').value;
             const isCustom = String(type).startsWith('custom-');
-            if (!(type === 'work' || isCustom)) { setEmpty(); return; }
+            if (!(type === 'work' || isCustom || schulFormularKurz())) { setEmpty(); return; }
             const start = document.getElementById('inpStart').value;
             const end = document.getElementById('inpEnd').value;
             if (!start || !end) { setEmpty(); return; }
@@ -706,10 +723,11 @@
         const els = [document.getElementById('inpStart'), document.getElementById('inpEnd')];
         // Time-Inputs aktiv für 'work' UND für Custom-Types (User trackt z.B. 17:00–18:00 Fitness).
         const isCustom = String(t).startsWith('custom-');
-        const disableTime = !(t === 'work' || isCustom);
+        const schulKurz = schulFormularKurz();   // dort ist das die Zeit im Betrieb
+        const disableTime = !(t === 'work' || isCustom || schulKurz);
         els.forEach(e => e.disabled = disableTime);
         // Manuelle Stunden für alles außer Tages-Pauschalen (Urlaub/Krank/Gleittag/Feiertag).
-        document.getElementById('inpHours').disabled = (t === 'gleittag' || t === 'vacation' || t === 'sick' || t === 'holiday');
+        document.getElementById('inpHours').disabled = (t === 'gleittag' || t === 'vacation' || t === 'sick' || t === 'holiday' || schulKurz);
 
         // Pausen-Override nur bei Zeit-Typen (Arbeit/Custom) sinnvoll
         const inpBreakEl = document.getElementById('inpBreak');
@@ -728,6 +746,7 @@
                 jobRow.style.display = (!disableTime && multi) ? '' : 'none';
             }
         } catch (e) {}
+        schulFormularZeigen();
         updateBreakPlaceholder();
 
         // Hint-Banner für Multi-Day-Buchung nur bei Urlaub anzeigen

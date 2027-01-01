@@ -43,8 +43,9 @@ function _trackingToDailyText(kw, year) {
         const lines = day.items.map(it =>
             it.kind === 'notiz' ? '• ' + it.text : `• ${it.label}: ${it.text}`
         );
-        if (lines.length === 0 && day.isSchool) {
-            lines.push(L('• Berufsschule besucht', '• Attended vocational school'));
+        // Schule und Betrieb am selben Tag: sonst staende nur die Arbeit im Bericht.
+        if (day.isSchool && (lines.length === 0 || day.schuleUndBetrieb)) {
+            lines.unshift(L('• Berufsschule besucht', '• Attended vocational school'));
         }
         texts[d.key] = lines.join('\n');
     });

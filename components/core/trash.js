@@ -121,6 +121,7 @@
         const restored = t.entry;
         const idx = (t.originalIndex != null) ? Math.min(t.originalIndex, data.entries.length) : data.entries.length;
         data.entries.splice(idx, 0, restored);
+        schultagNachziehen(restored);
         // Remove from trash
         data.trash.splice(trashIndex, 1);
         save();
@@ -284,6 +285,7 @@
             if (!t) continue;
             const restored = t.entry; const idx = (t.originalIndex != null) ? Math.min(t.originalIndex, data.entries.length) : data.entries.length;
             data.entries.splice(idx, 0, restored);
+            schultagNachziehen(restored);
         }
         // Remove restored indexes from trash (reverse order to avoid index shift)
         for (const i of indexes.sort((a,b)=>b-a)) { data.trash.splice(i,1); }
