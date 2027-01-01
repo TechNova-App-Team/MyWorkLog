@@ -346,7 +346,10 @@ async function saveReport(event) {
         updatedAt: new Date().toISOString()
     };
     const bearbeitet = editingId;
-    await bhPapierBeimSpeichern(report, bearbeitet && reports.find(r => r.id === bearbeitet), bhStill);
+    if (await bhPapierBeimSpeichern(report, bearbeitet && reports.find(r => r.id === bearbeitet), bhStill) === false) {
+        editingId = bearbeitet;
+        return false;
+    }
     // Bei offenem Formular oder offener Frage kann der Betrieb abgezeichnet haben: dann gilt seine Fassung.
     if (bearbeitet && bhIsLocked(reports.find(r => r.id === bearbeitet) || {})) {
         await bhAlert(L('Inzwischen abgezeichnet', 'Signed off in the meantime'),

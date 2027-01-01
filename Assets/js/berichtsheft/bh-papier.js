@@ -287,7 +287,10 @@ function bhPapierFeld() {
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'reportStatus') bhPapierFeld(); });
 
 // Aus saveReport(): das Formular baut den Bericht neu, Datum und Herkunft müssen mit. Hat sich der
-// Text geändert, entscheidet der Azubi, ob neu gedruckt wird.
+// Text geändert, entscheidet der Azubi bei einer Papierwoche, ob neu gedruckt wird.
+// Bei der IHK abgezeichnet oder Betrieb verbunden: keine Wahl. „Bleibt unterschrieben“ ließ den neuen Text
+// bis v10.9.3 als „Bei der IHK abgezeichnet“ beim Ausbilder stehen, und niemand sah ihn an.
+// false = nicht speichern, der Azubi bleibt im Formular.
 async function bhPapierBeimSpeichern(neu, alt, still) {
     // Betrieb verbunden, während das Formular offen war: ab da zeichnet der Ausbilder ab.
     if (neu.status === 'signed' && bhBetriebVerbunden() && !(alt && alt.status === 'signed')) neu.status = 'complete';
@@ -295,7 +298,23 @@ async function bhPapierBeimSpeichern(neu, alt, still) {
     const am = document.getElementById('reportPapierAm');
     if (alt && alt.status === 'signed' && alt.ihkSigned) { neu.ihkSigned = true; if (alt.source) neu.source = alt.source; }
     else if (am && am.value) neu.papierAm = am.value;
-    if (!alt || still || !bhBlattGeaendert(alt, neu) || !['papier', 'ihk'].includes(bhUnterschriftArt(alt))) return;
+    const art = bhUnterschriftArt(alt);
+    if (!['papier', 'ihk'].includes(art) || !bhBlattGeaendert(alt, neu)) return;
+    if (art === 'ihk' || bhBetriebVerbunden()) {
+        const weiter = still || await bhConfirm({
+            title: L('Neue Unterschrift nötig', 'New signature needed'),
+            text: (art === 'ihk' ? L('Die IHK hat den bisherigen Text abgezeichnet.', 'The IHK signed off the previous text.')
+                : L('Unterschrieben ist der bisherige Text.', 'The signature is for the previous text.')) + ' ' +
+                L('Wenn du die Änderung speicherst, wartet die Woche wieder auf eine Unterschrift.', 'If you save the change, the week waits for a signature again.'),
+            confirmText: L('Änderung speichern', 'Save change'),
+            cancelText: L('Zurück', 'Back'),
+            danger: false
+        });
+        if (!weiter) return false;
+        bhPapierLoesen(neu);
+        return;
+    }
+    if (still) return;
     const drucken = await bhConfirm({
         title: L('Neu unterschreiben lassen?', 'Get it signed again?'),
         text: L('Auf dem unterschriebenen Blatt steht noch der alte Text. Soll die Woche wieder auf eine Unterschrift warten?',

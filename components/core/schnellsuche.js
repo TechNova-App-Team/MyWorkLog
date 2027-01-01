@@ -26,7 +26,7 @@
         { id: 'nfc',          label: 'NFC-Chip einrichten', icon: suchBild('nfc'), group: 'Tools',      action: () => openNFCModal() },
         // Extern
         { id: 'berichtsheft', label: 'Berichtsheft',      icon: suchBild('berichtsheft'), group: 'Extern',     action: () => { window.location.href = './berichtsheft/'; } },
-        { id: 'ihk-berichtsheft', label: 'IHK-Berichtsheft endet 2026', icon: suchBild('berichtsheft'), group: 'Extern', action: () => { window.location.href = './ihk-berichtsheft/'; } },
+        { id: 'ihk-berichtsheft', label: 'IHK-Berichtsheft übernehmen', icon: suchBild('berichtsheft'), group: 'Extern', action: () => { window.location.href = './ihk-berichtsheft/'; } },
         // Die Betriebs-Anbindung lebt im Berichtsheft; von der App aus gab es
         // bis v7.4.7 keinen Weg dorthin, „Ausbilder" fand in der Suche nichts.
         // ?betrieb=1 klappt die Karte auf (bh-start.js), auch wenn sie

@@ -152,8 +152,8 @@
             L('Start der App', 'App start'));
         await cssLaden();
         const buehne = document.querySelector('.container');
-        // Nie zwei Hinweise uebereinander: IHK-Frist und Pass-Aktion stehen an derselben Stelle.
-        if (!buehne || document.querySelector('.pass-aktion, #bhIhkFrist:not([hidden])')) return;
+        // Nie zwei Hinweise uebereinander: die Pass-Aktion steht an derselben Stelle.
+        if (!buehne || document.querySelector('.pass-aktion')) return;
         buehne.prepend(e);
         sessionStorage.setItem('mwl_app_gefragt', '1');
         merke(KEY, JSON.stringify(Object.assign(s, { fragen: (s.fragen || 0) + 1 })));

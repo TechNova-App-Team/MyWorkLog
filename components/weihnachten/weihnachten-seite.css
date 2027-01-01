@@ -62,7 +62,6 @@
     .wn-seite-aus:focus-visible { outline: 2px solid var(--primary, currentColor); outline-offset: 2px; }
     /* Am Handy liegen unten die Knöpfe der Seite: der feste Schalter überdeckte „Verbinde deinen
        KI-Assistenten“ (Bild 384 px, 07.11.2026). Darum dort am Seitenende statt schwebend. */
-    html.mwl-weihnachten-seite .bh-frist { background: var(--wn-glas); }
     @media (max-width: 767px) {
         .wn-seite-aus { position: static; display: block; margin: 16px auto; }
     }

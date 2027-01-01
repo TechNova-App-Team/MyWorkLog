@@ -233,6 +233,40 @@ gruppe('Bearbeiten nach der Unterschrift');
     ok(s.r('ihk').ihkSigned === true && s.b(`bhUnterschriftArt(reports.find(r => r.id === 'ihk'))`) === 'ihk', 'IHK-Woche bleibt nach dem Speichern eine IHK-Unterschrift');
 }
 
+gruppe('Die IHK-Kennzeichnung gilt nur für den Text, den die Kammer gesehen hat');
+{
+    const quelle = (s, id) => s.b(`BHB2B._intern.berichtZuZeile(reports.find(r => r.id === '${id}'), 'b', 'a')`);
+    const IM_BETRIEB = { bh_b2b_status: JSON.stringify({ rolle: 'azubi', betriebId: 'b1' }) };
+    for (const [name, speicher] of [['ohne Betrieb', {}], ['mit Betrieb', IM_BETRIEB]]) {
+        const s = await seite({ speicher });
+        s.b(`editReport('ihk')`);
+        s.eingabe('reportActivities', 'Nachträglich geändert');
+        s.log.antwort = false;
+        const erg = await s.b('saveReport({ preventDefault() {} })');
+        ok(erg === false && s.r('ihk').activities !== 'Nachträglich geändert' && s.r('ihk').ihkSigned === true, name + ': „Zurück“ speichert nichts, die Kennzeichnung bleibt am alten Text');
+        ok(s.$('reportModal').classList.contains('active') && s.$('reportActivities').value === 'Nachträglich geändert' && s.b('editingId') === 'ihk', name + ': der neue Text steht noch im Formular');
+        s.log.antwort = true;
+        await s.b('saveReport({ preventDefault() {} })');
+        const z = quelle(s, 'ihk');
+        ok(s.r('ihk').status === 'complete' && s.r('ihk').ihkSigned !== true && z.status === 'complete', name + ': gespeichert wartet die Woche wieder auf eine Unterschrift', [s.r('ihk'), z.status]);
+        ok(s.log.abgleich.at(-1) === 'ihk:complete', name + ': so geht sie auch an den Betrieb', s.log.abgleich);
+        ok(s.log.fragen.length === 2 && !/Bleibt unterschrieben/.test(JSON.stringify(s.log.fragen)), name + ': „Bleibt unterschrieben“ steht nicht zur Wahl', s.log.fragen);
+    }
+    // Auf Papier unterschrieben, danach mit dem Betrieb verbunden: der Ausbilder muss den neuen Text sehen.
+    const p = await seite({ wochen: [W('alt', 40, '2026-09-28', '2026-10-02', { status: 'signed', papierAm: '2026-10-07' })], speicher: IM_BETRIEB });
+    p.b(`editReport('alt')`);
+    p.eingabe('reportActivities', 'Nachträglich geändert');
+    await p.b('saveReport({ preventDefault() {} })');
+    ok(p.r('alt').status === 'complete' && !/Papier|drucken/i.test(JSON.stringify(p.log.fragen)), 'Papierwoche mit verbundenem Betrieb: liegt wieder beim Ausbilder', [p.r('alt').status, p.log.fragen]);
+    // Ein echter Import: Tage samt Samstag, halbe Stunden, eigene Gesamtzahl. Öffnen und speichern ist keine Änderung.
+    const tage = { mode: 'daily', dailyActivities: { monday: '• Regale\n• Inventur', tuesday: 'Berufsschule', saturday: 'Notdienst' }, dailyHours: { monday: 7.5, tuesday: 8, wednesday: 0, thursday: 0, friday: 0, saturday: 4 },
+        dailySchool: { tuesday: true }, hours: 19.5, status: 'signed', ihkSigned: true, source: 'ihk-import' };
+    const t = await seite({ wochen: [W('tage', 41, '2026-10-05', '2026-10-10', tage)], speicher: IM_BETRIEB });
+    t.b(`editReport('tage')`); await warten();
+    await t.b('saveReport({ preventDefault() {} })');
+    ok(!t.log.fragen.length && t.r('tage').ihkSigned === true && quelle(t, 'tage').quelle === 'ihk-import', 'unverändert gespeicherter Import: keine Frage, Kennzeichnung bleibt', t.log.fragen);
+}
+
 gruppe('Was sonst noch auf dem Blatt steht');
 {
     const tage = (mehr) => Object.assign({ status: 'signed', papierAm: '2026-10-12', mode: 'daily', dailyActivities: { monday: 'Inventur', tuesday: 'Inventur' }, dailyHours: { monday: 8, tuesday: 8, wednesday: 0, thursday: 0, friday: 0 }, dailySchool: { monday: false }, hours: 16 }, mehr);

@@ -11,8 +11,8 @@
 /* Maintenance-Gate: prueft /config/maintenance.json, leitet bei active:true auf /maintenance/ um. */
 (function(){if(/^\/maintenance/.test(location.pathname))return;document.documentElement.style.visibility='hidden';var r=false;function re(){if(!r){r=true;document.documentElement.style.visibility='';}}fetch('/config/maintenance.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():null;}).then(function(c){if(c && c.active===true){location.replace('/maintenance/');}else{re();}}).catch(re);setTimeout(re,1200);})();
 </script>
-    <title>IHK Berichtsheft online endet 2026: Export, Azubiheft, Alternative</title>
-    <meta name="description" content="Das Digitale Berichtsheft der IHK im Serviceportal Bildung endet zum 31.12.2026. So sicherst du deine Ausbildungsnachweise als PDF, was das Azubiheft kostet und ob alte Einträge mitkommen.">
+    <title>IHK Berichtsheft online abgeschaltet: PDF übernehmen, Azubiheft</title>
+    <meta name="description" content="Das Digitale Berichtsheft der IHK ist seit dem 1. Januar 2027 abgeschaltet. So übernimmst du deine gesicherte PDF, was du ohne PDF tun kannst und was das Azubiheft kostet.">
     <meta name="keywords" content="IHK Berichtsheft eingestellt, Digitales Berichtsheft IHK Abschaltung 2026, Serviceportal Bildung Berichtsheft Export, IHK Berichtsheft Alternative, Azubiheft, Meine IHK digital Berichtsheft, IHK Berichtsheft PDF importieren, Ausbildungsnachweis weiterführen, Berichtsheft App kostenlos">
     <script defer src="/Assets/js/touch-mobile-optimizations.js?v=292b360bbb"></script>
     <link href="/Assets/fonts/bricolage-grotesque-geist-d03d04c0.css?v=6de8a38cd0" rel="stylesheet">
@@ -22,8 +22,8 @@
     <link rel="alternate" hreflang="en" href="https://myworklog.de/en/ihk-berichtsheft/">
     <link rel="alternate" hreflang="x-default" href="https://myworklog.de/ihk-berichtsheft/">
 
-    <meta property="og:title" content="Das Digitale Berichtsheft der IHK endet am 31. Dezember 2026">
-    <meta property="og:description" content="Vorher als PDF exportieren, danach ist kein Zugriff mehr möglich. Was zu tun ist, was das Azubiheft ist und wie es weitergeht.">
+    <meta property="og:title" content="Das Digitale Berichtsheft der IHK ist abgeschaltet">
+    <meta property="og:description" content="PDF vorhanden? Übernimm deine bisherigen Wochen und schreib weiter. Keine PDF? Wo du noch suchen und wen du fragen kannst.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://myworklog.de/ihk-berichtsheft/">
     <meta property="og:site_name" content="MyWorkLog">
@@ -31,9 +31,7 @@
 
     <style>
         /* Handschrift wie /about/ und /vergleich/ (Bricolage + Geist, Korn,
-           Aufnahmen im Rahmen). Eigene Note dieser Seite: die Frist ist
-           BERNSTEIN, nicht Markenton — die Uhr ist die der IHK, nicht die von
-           MyWorkLog. Alles, was MyWorkLog tut, steht im Markenton. Helles Theme
+           Aufnahmen im Rahmen). Warnungen in Bernstein, alles andere im Markenton. Helles Theme
            per Theme-Sync (themeMode), deshalb jede Farbe als Token. */
         :root {
             --bg-deep: #07060b;
@@ -132,7 +130,10 @@
             text-wrap: balance;
         }
         .hero-sub { font-size: clamp(1.02rem, 1.4vw, 1.14rem); line-height: 1.65; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; }
-        .hero-sub + .hero-sub { margin-top: 12px; font-size: 0.98rem; }
+        .hero-wahl { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 30px; }
+        #jetztPflicht { margin-bottom: 22px; }
+        #fristSchritte { margin-top: 12px; }
+        .hero-wahl ~ .hero-sub { font-size: 0.98rem; margin-bottom: 8px; }
 
         h2 {
             font-family: var(--fd); font-variation-settings: 'opsz' 96;
@@ -147,66 +148,6 @@
 
         ol, ul { margin: 0 0 12px 20px; color: var(--text-muted); }
         li { margin-bottom: 6px; }
-
-        /* ── Die Frist: die Signatur der Seite. Oben die Resttage als grosse
-              Zahl (steht sofort richtig da, kein Hochzaehlen), darunter der Jahresstreifen. Die Marken liegen in DEMSELBEN
-              Raster wie die Monate (12 Zellen), damit nichts verrutschen kann. ── */
-        .frist {
-            position: relative; overflow: hidden;
-            margin-top: clamp(32px, 4vw, 48px);
-            border: 1px solid rgba(var(--warning-rgb), 0.3);
-            border-radius: 28px; padding: clamp(24px, 4vw, 44px);
-            background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
-            box-shadow: inset 0 1px 0 var(--edge), var(--shadow);
-        }
-        .frist-lead {
-            font-size: clamp(1.1rem, 1.9vw, 1.45rem); color: var(--text-main); margin-bottom: clamp(24px, 4vw, 40px);
-            line-height: 1.35; max-width: 42ch; letter-spacing: 0;
-        }
-        .frist-lead strong {
-            display: block; color: var(--warning);
-            font-family: var(--fd); font-variation-settings: 'opsz' 96; font-weight: 600;
-            font-size: clamp(3.6rem, 12vw, 9.5rem); letter-spacing: -0.03em; line-height: 1.05;
-            margin: 4px 0 10px; font-variant-numeric: tabular-nums;
-        }
-        .frist-track { position: relative; height: 52px; margin: 0 0 14px; }
-        .frist-bar {
-            position: absolute; left: 0; right: 0; top: 10px; height: 12px;
-            border-radius: 8px; background: var(--border); overflow: hidden;
-        }
-        .frist-rest {
-            position: absolute; top: 0; bottom: 0; right: 0; left: 72%;
-            background: var(--warning);
-            border-radius: 0 8px 8px 0;
-        }
-        .frist-months {
-            position: absolute; left: 0; right: 0; top: 30px;
-            display: grid; grid-template-columns: repeat(12, 1fr);
-            font-size: 0.72rem; color: var(--text-dim);
-        }
-        .frist-months span { text-align: center; border-left: 1px solid var(--border); line-height: 1.2; padding-top: 2px; }
-        .frist-months span:first-child { border-left: none; }
-        .frist-heute {
-            position: absolute; top: 4px; left: 72%; width: 24px; height: 24px; margin-left: -12px;
-            border-radius: 50%; background: var(--bg-deep);
-            border: 3px solid var(--text-main); box-shadow: 0 0 0 5px rgba(var(--warning-rgb), 0.25);
-        }
-        .frist-ende {
-            position: absolute; top: 4px; right: -1px; width: 3px; height: 24px;
-            background: var(--text-main); border-radius: 2px;
-        }
-        .frist-legend { list-style: none; margin: 0; display: grid; gap: 8px; font-size: 0.9rem; }
-        .frist-legend li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: baseline; margin: 0; color: var(--text-muted); }
-        .frist-legend i { display: block; width: 12px; height: 12px; border-radius: 50%; position: relative; top: 1px; }
-        .frist-legend .l-heute i { border: 3px solid var(--text-main); background: var(--bg-deep); box-sizing: border-box; }
-        .frist-legend .l-ende i { width: 3px; height: 14px; border-radius: 2px; background: var(--text-main); margin-left: 5px; }
-        .frist-legend .l-weg i { background: transparent; border: 2px dashed var(--text-dim); box-sizing: border-box; }
-        .frist-legend b { color: var(--text-main); font-weight: 600; }
-        /* Nach dem 31.12.2026 gibt es nichts mehr zu retten; die Seite sagt das,
-           statt einen abgelaufenen Zaehler zu zeigen (JS setzt die Klasse). */
-        .frist.is-vorbei .frist-rest { display: none; }
-        .frist.is-vorbei { border-color: var(--border); background: var(--bg-card); }
-        .frist.is-vorbei .frist-lead strong { color: var(--text-main); font-size: clamp(2.2rem, 5vw, 3.6rem); }
 
         .facts {
             display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
@@ -226,11 +167,12 @@
             border-radius: 22px; padding: 28px 28px 24px; margin-bottom: 14px;
         }
         .wer .card { margin: 0; min-width: 0; }
-        .wer .card h3 { font-family: var(--fd); font-size: 1.7rem; letter-spacing: -0.03em; margin-bottom: 16px; }
+        #fuerAusbilder { margin-top: 12px; }
+        .wer .card h3, #fuerAusbilder h3 { font-family: var(--fd); font-size: 1.7rem; letter-spacing: -0.03em; margin-bottom: 16px; }
         .card p:last-child, .card ol:last-child, .card ul:last-child { margin-bottom: 0; }
-        .wer ul { margin-left: 0; list-style: none; }
-        .wer ul li { position: relative; padding-left: 18px; margin-bottom: 10px; }
-        .wer ul li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+        #fuerAusbilder ul { margin-left: 0; list-style: none; }
+        #fuerAusbilder li { position: relative; padding-left: 18px; margin-bottom: 10px; }
+        #fuerAusbilder li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
 
         /* ── Schritte: eine echte Reihenfolge, deshalb nummeriert. Die Nummer
               sitzt in einer eigenen Spur, der Text bricht darunter nicht ein. ── */
@@ -395,6 +337,8 @@
         }
         .faq-item[open] summary::after { transform: rotate(45deg); background-color: var(--primary-dim); }
         .faq-item p { padding-bottom: 20px; margin-bottom: 0; font-size: 0.94rem; max-width: 68ch; }
+        .faq-item .steps { max-width: 74ch; padding-bottom: 12px; }
+        .faq-item .steps p { padding-bottom: 0; }
 
         .sources { font-size: 0.84rem; }
         .sources ol { margin-left: 0; list-style: none; counter-reset: q; }
@@ -463,12 +407,10 @@
         @media (max-width: 560px) {
             .shell { padding: 20px 16px 32px; }
             .flow-sticky { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
-            .frist { border-radius: 22px; }
-            .frist-months { font-size: 0.62rem; }
             .card, .card.faq, .zwei > div { padding-left: 20px; padding-right: 20px; }
             .frame { padding: 5px; border-radius: 18px; }
             .frame-in { border-radius: 13px; }
-            .cta-actions { flex-direction: column; align-items: stretch; width: 100%; }
+            .cta-actions, .hero-wahl { flex-direction: column; align-items: stretch; width: 100%; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -480,8 +422,8 @@
     <script defer src="/Assets/js/ph-init.js?v=62a307a936"></script>
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
-    <script src="/components/weihnachten/weihnachten-seite.js?v=bb7823f54f"></script>
-    <script src="/components/silvester/silvester-seite.js?v=c8c07f4170"></script>
+    <script src="/components/weihnachten/weihnachten-seite.js?v=e585c7cd7e"></script>
+    <script src="/components/silvester/silvester-seite.js?v=d86bf7e67e"></script>
 </head>
 <body>
     <div class="progress" id="progress" aria-hidden="true"></div>
@@ -505,87 +447,66 @@
         </a>
 
         <header class="hero prose">
-            <h1>Das Digitale Berichtsheft der IHK endet am 31. Dezember 2026</h1>
-            <p class="hero-sub">
-                Bundesweit zum Jahresende, einzelne Kammern hatten frühere Termine. Wer sein Heft im
-                Serviceportal Bildung führt, muss es vorher als PDF exportieren: Ab dem 1. Januar 2027
-                gibt es keinen Zugriff mehr. Diese Seite sagt, was zu tun ist, was das Azubiheft ist
-                und wie es danach weitergeht.
-            </p>
+            <h1>Das Digitale Berichtsheft der IHK ist abgeschaltet</h1>
+            <p class="hero-sub" id="heroPdf">Hast du deinen Export als PDF gesichert? Dann übernimm deine bisherigen Wochen in MyWorkLog und schreib dort weiter. Im Serviceportal Bildung kommst du seit dem 1.&nbsp;Januar 2027 nicht mehr an dein altes Heft.</p>
+            <div class="hero-wahl" id="heroWahl">
+                <a href="/berichtsheft/?import=ihk" class="btn btn-primary">IHK-PDF importieren</a>
+                <a href="#ohnePdf" class="btn btn-ghost">Ich habe keine PDF</a>
+            </div>
+            <p class="hero-sub" id="heroPortale">Abgeschaltet ist das Heft im Serviceportal Bildung. Nutzt deine IHK ein eigenes Portal, sagt sie dir, ob es weiterläuft.</p>
             <p class="hero-sub">
                 MyWorkLog ist unabhängig: kein Angebot der IHK, keine Vereinbarung mit einer
                 Kammer. Kostenlos, offline, die Daten bleiben auf deinem Gerät.
             </p>
         </header>
 
-        <section class="frist" id="frist" aria-labelledby="fristLead">
-            <p class="frist-lead" id="fristLead"><span>Letzter Tag für den Export: 31. Dezember 2026.</span></p>
-            <div class="frist-track" aria-hidden="true">
-                <div class="frist-bar"><div class="frist-rest" id="fristRest"></div></div>
-                <div class="frist-heute" id="fristHeute"></div>
-                <div class="frist-ende"></div>
-                <div class="frist-months" translate="no">
-                    <span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span>
-                    <span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span>
-                </div>
-            </div>
-            <ul class="frist-legend">
-                <li class="l-heute"><i></i><span><b id="fristHeuteText">Heute</b><span>: Das Jahr 2026 ist das letzte Jahr des IHK-Berichtshefts.</span></span></li>
-                <li class="l-ende"><i></i><span><b>31. Dezember 2026</b><span>: Letzter Tag, an dem der Export im Serviceportal möglich ist.</span><a class="fn" href="#q5">5</a></span></li>
-                <li class="l-weg"><i></i><span><b>1. Januar 2027</b><span>: Kein Zugriff mehr auf das bisherige Heft, auch nicht auf alte Einträge.</span><a class="fn" href="#q2">2</a> <span>Ab dem 4. Januar 2027 werden laut IHK Ostwürttemberg alle Daten dauerhaft gelöscht.</span><a class="fn" href="#q3">3</a></span></li>
-            </ul>
-            <dl class="facts">
-                <div>
-                    <dt>Wer exportieren kann</dt>
-                    <dd><span>Nur der Azubi selbst, über den eigenen Zugang. Der Betrieb kann es nicht auslösen.</span><a class="fn" href="#q4">4</a></dd>
-                </div>
-                <div>
-                    <dt>Was herauskommt</dt>
-                    <dd><span>Eine PDF-Datei mit allen Einträgen. Ein anderes Format gibt es nicht.</span><a class="fn" href="#q5">5</a></dd>
-                </div>
-                <div>
-                    <dt>Was bleibt</dt>
-                    <dd><span>Die Pflicht, den Ausbildungsnachweis zu führen. Ohne ihn keine Zulassung zur Abschlussprüfung.</span><a class="fn" href="#q1">1</a></dd>
-                </div>
-            </dl>
-        </section>
-
         <h2 id="jetzt">Was jetzt zu tun ist</h2>
+        <p class="prose" id="jetztPflicht"><span>Den Ausbildungsnachweis musst du weiterhin führen. Ohne ihn gibt es keine Zulassung zur Abschlussprüfung.</span><a class="fn" href="#q1">1</a></p>
         <div class="wer">
-            <div class="card">
-                <h3>Als Azubi</h3>
+            <div class="card" id="mitPdf">
+                <h3>Du hast die PDF</h3>
                 <ol class="steps">
                     <li>
-                        <p><span>Im Serviceportal anmelden</span> <span>(</span><a class="inl" href="https://meineihk.service.ihk.de/landing/bildung" rel="noopener" target="_blank">meineihk.service.ihk.de</a><span>, „Zum digitalen Berichtsheft").</span></p>
+                        <p>PDF öffnen und durchblättern. Sind alle Wochen da?</p>
                     </li>
                     <li>
-                        <p><span>Kachel „Berichtsheftverwaltung" öffnen, dann „Berichtsheft herunterladen" und „Berichtsheftexport aller Einträge" wählen.</span><a class="fn" href="#q5">5</a></p>
+                        <p><a class="inl" href="/berichtsheft/?import=ihk">Import öffnen</a> <span>und die PDF auswählen. Sie wird auf deinem Gerät gelesen und nirgendwohin geschickt.</span></p>
                     </li>
                     <li>
-                        <p>Die PDF an zwei Orten ablegen, etwa auf dem Gerät und in einer Cloud oder auf einem Stick. Sie ist dein Nachweis für die Prüfung, auch wenn du das Heft nirgends digital weiterführst.</p>
-                    </li>
-                    <li id="pdfPruefen">
-                        <p><strong>PDF gleich öffnen und prüfen.</strong> <span>Öffnet sich die Datei nicht, wähle im Berichtsheft „Berichtsheft exportieren (.pdf)“ → „Berichtsheftexport reparieren“. Lade die Anleitung herunter, korrigiere die betroffenen Wochen und exportiere die PDF erneut. Prüfe die neue Datei und ersetze beide Kopien.</span><a class="fn" href="#q11">11</a></p>
-                    </li>
-                    <li id="anhaengeSichern">
-                        <p><strong>Fotos und andere Anhänge separat sichern.</strong> <span>Lade sie als ZIP-Datei über die Kachel „Berichtsheftverwaltung“ herunter. In der Wochenansicht geht das nicht. Öffne die ZIP-Datei und prüfe, ob alle Anhänge da sind.</span><a class="fn" href="#q12">12</a> <span>Ab dem 1. Januar 2027 kannst du im alten Portal weder Anhänge herunterladen noch den Export reparieren.</span><a class="fn" href="#q2">2</a></p>
+                        <p>Vorschau prüfen. Du siehst jede erkannte Woche und entscheidest, was übernommen wird.</p>
                     </li>
                     <li>
-                        <p><span>Entscheiden, wie es weitergeht: auf Papier, mit der</span> <a class="inl" href="/berichtsheft-vorlage/">Vorlage deiner Kammer</a> <span>oder in einem digitalen Heft. Wie der Export in MyWorkLog landet, steht weiter unten.</span></p>
+                        <p><strong>Original-PDF behalten,</strong> <span>am besten an zwei Orten. Sie ist dein Beleg für alles, was bei der IHK abgezeichnet wurde. Hast du auch die ZIP-Datei mit deinen Anhängen, heb sie genauso auf.</span></p>
                     </li>
                 </ol>
-                <p style="margin-top:10px;font-size:0.86rem;color:var(--text-dim);">Wer nach dem Export noch Wochen im Portal einträgt, exportiert danach einfach noch einmal. Die PDF enthält immer alles bis zu diesem Moment.</p>
             </div>
-            <div class="card">
-                <h3>Als Ausbilder</h3>
-                <ul>
-                    <li><span>Azubis jetzt informieren. Die Kammern bitten die Betriebe ausdrücklich darum.</span><a class="fn" href="#q4">4</a></li>
-                    <li>Den Export kann nur der Azubi auslösen. Einen Termin vereinbaren und die PDF gemeinsam ablegen, im Betrieb und beim Azubi.</li>
-                    <li><span>Festlegen, wie ab Januar geführt wird: Papier, halbdigital oder digital. Alle drei sind laut der BIBB-Empfehlung von 2020 zulässig.</span><a class="fn" href="#q2">2</a></li>
-                    <li><span>Ob die eigene IHK eine Nachfolgelösung nennt, ist verschieden: Nürnberg und Magdeburg nennen das Azubiheft, Hannover und Ostwürttemberg empfehlen keinen Anbieter. Was gilt, sagt die eigene IHK.</span><a class="fn" href="#q3">3</a></li>
-                    <li><span>Die Freigabe braucht keine IHK. In MyWorkLog gibt der Ausbilder mit Konto frei, mit digitaler Signatur, für alle Azubis des Betriebs an einem Ort:</span> <a class="inl" href="/ausbilder/">Berichtshefte prüfen und abzeichnen</a><span>.</span></li>
-                </ul>
+            <div class="card" id="ohnePdf">
+                <h3>Du hast keine PDF</h3>
+                <ol class="steps">
+                    <li>
+                        <p>Zuerst suchen: Downloads auf Handy und Computer, E-Mails, Cloud, USB-Sticks. Vielleicht hast du früher schon einmal exportiert.</p>
+                    </li>
+                    <li>
+                        <p>Im Betrieb fragen, ob dort eine Kopie liegt, als Datei oder ausgedruckt.</p>
+                    </li>
+                    <li>
+                        <p><strong>Gleich der Ausbildungsberatung deiner IHK schreiben.</strong> <span>Ob noch etwas zu retten ist, kann nur sie dir sagen. Warte nicht: Laut IHK Ostwürttemberg werden ab dem 4. Januar 2027 alle Daten dauerhaft gelöscht.</span><a class="fn" href="#q3">3</a></p>
+                    </li>
+                    <li>
+                        <p>Wochen auf Papier kannst du im Berichtsheft unter „Importieren“ per Foto einlesen. Was ganz fehlt, schreibst du nach und sprichst mit deinem Ausbilder ab, wie ihr es abzeichnet.</p>
+                    </li>
+                </ol>
             </div>
+        </div>
+        <div class="card" id="fuerAusbilder">
+            <h3>Als Ausbilder</h3>
+            <ul>
+                <li>Bei jedem Azubi nachfragen, ob die PDF da ist und sich öffnen lässt. Am besten auch im Betrieb eine Kopie ablegen.</li>
+                <li>Fehlt sie, nach Ausdrucken und Kopien im Betrieb suchen und gemeinsam bei der Ausbildungsberatung nachfragen.</li>
+                <li><span>Festlegen, wie das Heft weitergeht: Papier, halbdigital oder digital. Alle drei sind laut der BIBB-Empfehlung von 2020 zulässig.</span><a class="fn" href="#q2">2</a></li>
+                <li><span>Ob die eigene IHK eine Nachfolgelösung nennt, ist verschieden: Nürnberg und Magdeburg nennen das Azubiheft, Hannover und Ostwürttemberg empfehlen keinen Anbieter. Was gilt, sagt die eigene IHK.</span><a class="fn" href="#q3">3</a></li>
+                <li><span>Die Freigabe braucht keine IHK. In MyWorkLog gibt der Ausbilder mit Konto frei, mit digitaler Signatur, für alle Azubis des Betriebs an einem Ort:</span> <a class="inl" href="/ausbilder/">Berichtshefte prüfen und abzeichnen</a><span>.</span></li>
+            </ul>
         </div>
 
         <!-- Bis 05.11.2026 stand oben „ohne einen Nachfolger von der IHK". Stand 20.09. war das richtig, dann nannten
@@ -595,7 +516,7 @@
         <p class="prose" id="nfText"><span>Die Kammern sagen nicht alle dasselbe. Laut IHK Nürnberg löst das Azubiheft das bisherige Heft ab, die deutschen IHKs haben es in einem Auswahlverfahren gewählt.</span><a class="fn" href="#q7">7</a> <span>Die IHK Hannover empfiehlt dagegen keinen einzelnen Anbieter.</span><a class="fn" href="#q2">2</a> <span>Führen musst du den Nachweis in jedem Fall, und abstimmen solltest du es mit deinem Betrieb.</span></p>
         <div class="card" id="nfWege">
             <h3>Dein Betrieb stellt auf das Azubiheft um</h3>
-            <p><span>Dann nimm das Azubiheft, dort gibt dein Ausbilder auch frei. In Nürnberg ist es für Betriebe und Azubis kostenfrei, in Koblenz die Basisversion für Mitgliedsbetriebe, Zusatzmodule kosten dort extra.</span><a class="fn" href="#q7">7</a><a class="fn" href="#q8">8</a> <span>Deine alten Einträge musst du trotzdem selbst exportieren, automatisch wandert nichts mit.</span></p>
+            <p><span>Dann nimm das Azubiheft, dort gibt dein Ausbilder auch frei. In Nürnberg ist es für Betriebe und Azubis kostenfrei, in Koblenz die Basisversion für Mitgliedsbetriebe, Zusatzmodule kosten dort extra.</span><a class="fn" href="#q7">7</a><a class="fn" href="#q8">8</a> <span>Automatisch wandert dabei nichts mit, behalte also deine IHK-PDF.</span></p>
             <h3>Dein Betrieb gibt nichts vor</h3>
             <p><span>Dann kannst du nach Absprache selbst wählen. MyWorkLog ist eine Möglichkeit: kostenlos, ohne Konto, liest deinen IHK-Export ein und schreibt das Heft mit dem Assistenten weiter.</span> <a class="inl" href="/vergleich/">Anbieter im Vergleich</a><span>.</span></p>
             <h3>Du willst lieber Papier</h3>
@@ -640,9 +561,9 @@
             <div class="flow-sticky">
                 <div class="flow-stage">
                     <div class="flow-screen">
-                        <img data-shot="bh" src="/Grafiken/ihk/import-menue.webp?v=1ea86a9934" width="2880" height="1800" loading="lazy" decoding="async" alt="Berichtsheft von MyWorkLog mit geöffnetem Menü Importieren, darin der Eintrag IHK-PDF">
-                        <img data-shot="start" src="/Grafiken/ihk/import-start.webp?v=a46375bde9" width="2880" height="1800" loading="lazy" decoding="async" alt="Dialog IHK-Export importieren mit dem Feld zum Ablegen der PDF">
-                        <img data-shot="wochen" src="/Grafiken/ihk/import-wochen.webp?v=5c51978bd0" width="2880" height="1800" loading="lazy" decoding="async" alt="Erkannte Wochen nach dem Einlesen: Name, Beruf und Betrieb, darunter jede Woche mit Stunden und Stand, zwei davon als bereits vorhanden markiert">
+                        <img data-shot="bh" src="/Grafiken/ihk/import-menue.webp?v=4d89a8aa0a" width="2880" height="1800" loading="lazy" decoding="async" alt="Berichtsheft von MyWorkLog mit geöffnetem Menü Importieren, darin der Eintrag IHK-PDF">
+                        <img data-shot="start" src="/Grafiken/ihk/import-start.webp?v=c45367bee7" width="2880" height="1800" loading="lazy" decoding="async" alt="Dialog IHK-Export importieren mit dem Feld zum Ablegen der PDF">
+                        <img data-shot="wochen" src="/Grafiken/ihk/import-wochen.webp?v=758782057f" width="2880" height="1800" loading="lazy" decoding="async" alt="Erkannte Wochen nach dem Einlesen: Name, Beruf und Betrieb, darunter jede Woche mit Stunden und Stand, zwei davon als bereits vorhanden markiert">
                         <span class="flow-ring" aria-hidden="true"></span>
                     </div>
                 </div>
@@ -659,7 +580,7 @@
             </div></li>
             <li><div>
                 <h3>PDF ablegen</h3>
-                <p>Die Datei aus dem Serviceportal in das Feld ziehen oder auswählen. Das Auslesen dauert je nach Umfang ein paar Sekunden.</p>
+                <p>Deine gesicherte PDF in das Feld ziehen oder auswählen. Das Auslesen dauert je nach Umfang ein paar Sekunden.</p>
             </div></li>
             <li><div>
                 <h3>Prüfen, was gefunden wurde</h3>
@@ -667,7 +588,7 @@
             </div></li>
             <li><div>
                 <h3>Importieren</h3>
-                <p>„Wochen importieren" wählen, dann ist der Import fertig. Die Wochen tragen die Herkunft „IHK-Import". Ein Ausbilder mit MyWorkLog-Konto sieht sie als „Bei der IHK abgezeichnet" und bekommt keine offene Freigabe dafür.</p>
+                <p>„Wochen importieren" wählen, dann ist der Import fertig. Die Wochen tragen die Herkunft „IHK-Import". Ein Ausbilder mit MyWorkLog-Konto sieht sie als „Bei der IHK abgezeichnet" und bekommt keine offene Freigabe dafür. Änderst du später den Text, wartet die Woche wieder auf eine Unterschrift.</p>
             </div></li>
         </ol>
         </div>
@@ -705,7 +626,7 @@
             <div class="tilt-in">
                 <figure class="frame">
                     <div class="frame-in">
-                        <img src="/Grafiken/ihk/vordruck.webp?v=4b83f80ac4" width="2880" height="1800" loading="lazy" decoding="async" alt="PDF-Export im Berichtsheft: links Vorlage, Kammer und Vordruck, darunter die eigenen Angaben, rechts die Vorschau einer Woche auf dem DIHK-Muster">
+                        <img src="/Grafiken/ihk/vordruck.webp?v=02b06ec957" width="2880" height="1800" loading="lazy" decoding="async" alt="PDF-Export im Berichtsheft: links Vorlage, Kammer und Vordruck, darunter die eigenen Angaben, rechts die Vorschau einer Woche auf dem DIHK-Muster">
                     </div>
                 </figure>
             </div>
@@ -765,17 +686,15 @@
             </details>
             <details class="faq-item">
                 <summary>Meine IHK hat das Heft schon früher abgeschaltet. Was nun?</summary>
-                <p>Einzelne Kammern hatten eigene Termine, die IHK Karlsruhe etwa den 30. Juni 2026. Frag direkt bei der Ausbildungsberatung deiner IHK nach, ob deine Einträge noch zu retten sind. Das kann von außen niemand sagen.</p>
+                <p>Einzelne Kammern hatten eigene Termine, die IHK Karlsruhe etwa den 30. Juni 2026. Einen Export von damals kannst du genauso importieren. Hast du keinen, frag die Ausbildungsberatung deiner IHK, ob deine Einträge noch zu retten sind. Das kann von außen niemand sagen.</p>
             </details>
             <details class="faq-item">
-                <summary>Was passiert, wenn ich bis zum 31. Dezember nicht exportiert habe?</summary>
-                <p>
-                    Laut den Kammern ist ab dem 1. Januar 2027 kein Zugriff mehr möglich, und
-                    ein Export danach ausgeschlossen. Die IHK Ostwürttemberg schreibt, dass ab dem
-                    4. Januar 2027 alle Daten dauerhaft gelöscht werden. Ob eine IHK im Einzelfall
-                    noch helfen kann, wissen wir nicht. Frag deshalb sofort nach und warte nicht ab.
-                    Sicher ist nur der Weg vorher: exportieren, ablegen, weiterführen.
-                </p>
+                <summary>Ich habe bis zum 31. Dezember nicht exportiert. Was jetzt?</summary>
+                <p>Such zuerst nach einer vorhandenen Kopie: Downloads, E-Mails, Cloud, Ausdrucke im Betrieb. Schreib dann gleich der Ausbildungsberatung deiner IHK. Laut den Kammern ist seit dem 1. Januar 2027 kein Zugriff und kein Export mehr möglich, und die IHK Ostwürttemberg löscht ab dem 4. Januar 2027 alle Daten. Wir können nichts wiederherstellen, und ob deine IHK es kann, wissen wir nicht.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Sind jetzt alle IHK-Portale abgeschaltet?</summary>
+                <p>Nein. Abgeschaltet ist das Digitale Berichtsheft im Serviceportal Bildung („meine IHK digital“). Führst du dein Heft in einem eigenen Portal deiner IHK, frag dort nach, ob es weiterläuft.</p>
             </details>
             <details class="faq-item">
                 <summary>Mein Ausbilder hat im Portal abgezeichnet. Zählt das nach dem Import noch?</summary>
@@ -833,12 +752,42 @@
             </details>
         </div>
 
+        <h2 id="frist">Rückblick: So lief der Export</h2>
+        <p class="prose" id="fristText"><span>Bis zum 31. Dezember 2026 konnten Azubis ihr Heft im Serviceportal selbst herunterladen.</span><a class="fn" href="#q5">5</a> <span>Die Schritte gehen heute nicht mehr. Sie helfen dir, die richtige Datei wiederzuerkennen.</span></p>
+        <dl class="facts" id="fristFakten">
+            <div>
+                <dt>Wer exportieren konnte</dt>
+                <dd><span>Nur der Azubi selbst, über den eigenen Zugang. Der Betrieb konnte es nicht auslösen.</span><a class="fn" href="#q4">4</a></dd>
+            </div>
+            <div>
+                <dt>Was herauskam</dt>
+                <dd><span>Eine PDF-Datei mit allen Einträgen bis zu diesem Tag. Ein anderes Format gab es nicht.</span><a class="fn" href="#q5">5</a></dd>
+            </div>
+            <div>
+                <dt>Letzter Tag</dt>
+                <dd><span>Bundesweit der 31. Dezember 2026. Einzelne Kammern hatten frühere Termine, Karlsruhe den 30. Juni 2026.</span><a class="fn" href="#q9">9</a></dd>
+            </div>
+        </dl>
+        <div class="card faq" id="fristSchritte">
+            <details class="faq-item">
+                <summary>Die Schritte von damals</summary>
+                <ol class="steps">
+                    <li><p>Im Serviceportal anmelden und „Zum digitalen Berichtsheft“ wählen.</p></li>
+                    <li><p><span>Kachel „Berichtsheftverwaltung“ öffnen, dann „Berichtsheft herunterladen“ und „Berichtsheftexport aller Einträge“ wählen.</span><a class="fn" href="#q5">5</a></p></li>
+                    <li><p><span>Ließ sich die PDF nicht öffnen: „Berichtsheft exportieren (.pdf)“, dann „Berichtsheftexport reparieren“, die betroffenen Wochen korrigieren und neu exportieren.</span><a class="fn" href="#q11">11</a></p></li>
+                    <li><p><span>Fotos und andere Anhänge gab es getrennt davon als ZIP-Datei, auch über die Kachel „Berichtsheftverwaltung“.</span><a class="fn" href="#q12">12</a></p></li>
+                </ol>
+            </details>
+        </div>
+
         <h2 id="quellen">Quellen</h2>
         <div class="sources prose">
             <!-- 25.12.2026 neu gelesen: 31.12. gilt unveraendert (Hannover, Nordschwarzwald, Stuttgart, Ostwuerttemberg, Magdeburg,
                  Koblenz), keine Kammer nennt eine Verlaengerung. Den Loeschtermin 04.01. nennt nur Ostwuerttemberg, deshalb mit Namen;
-                 der Anbieter nennt fuer Betriebe kein 1-€-Paket mehr, sondern Standard 1,95 € netto je Azubi/Monat. -->
-            <p>Alle Angaben zur Abschaltung stammen von den Kammern selbst, gelesen am 20. September, 5. und 19. November, 6. und 25. Dezember 2026.</p>
+                 der Anbieter nennt fuer Betriebe kein 1-€-Paket mehr, sondern Standard 1,95 € netto je Azubi/Monat.
+                 01.01.2027 neu gelesen: keine Verlaengerung, 04.01. steht weiter nur bei Ostwuerttemberg. Ob das Portal nach der
+                 Anmeldung wirklich zu ist, laesst sich ohne Azubi-Zugang nicht pruefen, deshalb „laut den Kammern“. -->
+            <p>Alle Angaben zur Abschaltung stammen von den Kammern selbst, gelesen zwischen dem 20. September 2026 und dem 1. Januar 2027.</p>
             <ol>
                 <li id="q1"><a href="https://www.ihk.de/nordschwarzwald/aus-und-weiterbildung/ausbildung/ausbildung-digital/serviceportal-bildung-berichtsheft/service-digitales-berichtsheft-wird-eingestellt-6821804" rel="noopener" target="_blank">IHK Nordschwarzwald</a><span>: „zum 31. Dezember 2026 bundesweit eingestellt"; Nachweispflicht für die Zulassung bleibt</span></li>
                 <li id="q2"><a href="https://www.ihk.de/hannover/hauptnavigation/ausbildung-und-weiterbildung/ausbildung/aktuell/digitales-berichtsheft-gibt-es-nur-noch-bis-ende-2026-6743960" rel="noopener" target="_blank">IHK Hannover</a><span>: Meldung vom 13. März 2026; Zugriff ab 1. Januar 2027 nicht mehr möglich; Papier und halbdigital bleiben zulässig (BIBB-Empfehlung 2020)</span></li>
@@ -860,7 +809,7 @@
 
         <div class="cta">
             <div class="cta-text">
-                <strong>Export einlesen und weiterführen</strong>
+                <strong>PDF vorhanden? Wochen übernehmen.</strong>
                 <span>Kostenlos, ohne Konto, ohne Installation.</span>
             </div>
             <div class="cta-actions">
@@ -878,8 +827,9 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type":"Question","name":"Ist MyWorkLog der Nachfolger des IHK-Berichtshefts?","acceptedAnswer":{"@type":"Answer","text":"Nein. MyWorkLog hat keinen Auftrag und keine Vereinbarung mit einer IHK. Als Nachfolger nennen Kammern wie Nürnberg das Azubiheft, andere wie Hannover empfehlen keinen Anbieter. Ob ein Heft elektronisch geführt werden darf, steht im Ausbildungsvertrag."}},
-        {"@type":"Question","name":"Meine IHK hat das Heft schon früher abgeschaltet. Was nun?","acceptedAnswer":{"@type":"Answer","text":"Einzelne Kammern hatten eigene Termine, die IHK Karlsruhe etwa den 30. Juni 2026. Frag direkt bei der Ausbildungsberatung deiner IHK nach, ob deine Einträge noch zu retten sind. Das kann von außen niemand sagen."}},
-        {"@type":"Question","name":"Was passiert, wenn ich bis zum 31. Dezember nicht exportiert habe?","acceptedAnswer":{"@type":"Answer","text":"Laut den Kammern ist ab dem 1. Januar 2027 kein Zugriff mehr möglich, und ein Export danach ausgeschlossen. Die IHK Ostwürttemberg schreibt, dass ab dem 4. Januar 2027 alle Daten dauerhaft gelöscht werden. Ob eine IHK im Einzelfall noch helfen kann, ist offen, frag deshalb sofort nach. Sicher ist nur der Weg vorher: exportieren, ablegen, weiterführen."}},
+        {"@type":"Question","name":"Meine IHK hat das Heft schon früher abgeschaltet. Was nun?","acceptedAnswer":{"@type":"Answer","text":"Einzelne Kammern hatten eigene Termine, die IHK Karlsruhe etwa den 30. Juni 2026. Einen Export von damals kannst du genauso importieren. Hast du keinen, frag die Ausbildungsberatung deiner IHK, ob deine Einträge noch zu retten sind. Das kann von außen niemand sagen."}},
+        {"@type":"Question","name":"Ich habe bis zum 31. Dezember nicht exportiert. Was jetzt?","acceptedAnswer":{"@type":"Answer","text":"Such zuerst nach einer vorhandenen Kopie: Downloads, E-Mails, Cloud, Ausdrucke im Betrieb. Schreib dann gleich der Ausbildungsberatung deiner IHK. Laut den Kammern ist seit dem 1. Januar 2027 kein Zugriff und kein Export mehr möglich, und die IHK Ostwürttemberg löscht ab dem 4. Januar 2027 alle Daten. MyWorkLog kann nichts wiederherstellen."}},
+        {"@type":"Question","name":"Sind jetzt alle IHK-Portale abgeschaltet?","acceptedAnswer":{"@type":"Answer","text":"Nein. Abgeschaltet ist das Digitale Berichtsheft im Serviceportal Bildung (meine IHK digital). Führst du dein Heft in einem eigenen Portal deiner IHK, frag dort nach, ob es weiterläuft."}},
         {"@type":"Question","name":"Mein Ausbilder hat im Portal abgezeichnet. Zählt das nach dem Import noch?","acceptedAnswer":{"@type":"Answer","text":"Der Import übernimmt den Stand aus der PDF und markiert die Woche als bei der IHK abgezeichnet. Der amtliche Beleg der Abzeichnung bleibt die PDF aus dem Portal. Bewahre sie auf, damit du sie zur Prüfung vorlegen kannst."}},
         {"@type":"Question","name":"Ich habe im Portal wochenweise geführt, nicht tageweise.","acceptedAnswer":{"@type":"Answer","text":"Beide Formen werden gelesen. Tageweise geführte Wochen kommen mit Tagesfeldern an, wochenweise geführte als ein Wochentext mit Anwesenheit und Stunden, bei Ort Schule/Betrieb getrennt in Schule und Betrieb."}},
         {"@type":"Question","name":"Brauche ich ein Konto?","acceptedAnswer":{"@type":"Answer","text":"Nein. Berichtsheft und Import laufen ohne Konto, auf dem eigenen Gerät, auch offline. Ein Konto braucht es nur für den Abgleich zwischen Geräten und die Verbindung zum Betrieb."}},
@@ -895,10 +845,10 @@
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "Das Digitale Berichtsheft der IHK endet am 31. Dezember 2026",
-      "description": "Was Azubis und Ausbilder vor der Abschaltung tun müssen, was das Azubiheft ist und wie der IHK-Export weitergeführt wird.",
+      "headline": "Das Digitale Berichtsheft der IHK ist abgeschaltet",
+      "description": "Wie du deine gesicherte IHK-PDF übernimmst, was du ohne PDF tun kannst und was das Azubiheft ist.",
       "datePublished": "2026-09-20",
-      "dateModified": "2026-12-25",
+      "dateModified": "2027-01-01",
       "inLanguage": "de",
       "mainEntityOfPage": "https://myworklog.de/ihk-berichtsheft/",
       "author": {"@type":"Organization","name":"MyWorkLog","url":"https://myworklog.de/"},
@@ -911,50 +861,9 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         {"@type":"ListItem","position":1,"name":"MyWorkLog","item":"https://myworklog.de/"},
-        {"@type":"ListItem","position":2,"name":"IHK-Berichtsheft endet 2026","item":"https://myworklog.de/ihk-berichtsheft/"}
+        {"@type":"ListItem","position":2,"name":"IHK-Berichtsheft","item":"https://myworklog.de/ihk-berichtsheft/"}
       ]
     }
-    </script>
-
-    <script>
-    /* Die Frist rechnet sich am Tag des Aufrufs. Drei Zustaende: vor dem 31.12.
-       (Tage zaehlen), am 31.12. (letzter Tag), danach (nichts mehr zu retten —
-       die Seite sagt das, statt einen abgelaufenen Zaehler zu zeigen). Text kommt
-       aus dem lang-Attribut, weil die i18n-Pipeline nur Markup uebersetzt. */
-    (function () {
-        var EN = document.documentElement.lang === 'en';
-        var start = new Date(2026, 0, 1), ende = new Date(2026, 11, 31), weg = new Date(2027, 0, 1);
-        var heute = new Date(); heute.setHours(0, 0, 0, 0);
-        var tage = Math.round((ende - heute) / 86400000) + 1;   // inkl. heute; am 31.12. = 1
-        var pct = Math.max(0, Math.min(1, (heute - start) / (weg - start))) * 100;
-        var frist = document.getElementById('frist');
-        var lead = document.getElementById('fristLead');
-        var datum = heute.toLocaleDateString(EN ? 'en-GB' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
-
-        document.getElementById('fristRest').style.left = pct + '%';
-        document.getElementById('fristHeute').style.left = pct + '%';
-        document.getElementById('fristHeuteText').textContent = (EN ? 'Today, ' : 'Heute, ') + datum;
-
-        function setLead(vor, stark, nach) {
-            lead.textContent = '';
-            if (vor) lead.appendChild(document.createTextNode(vor));
-            if (stark) { var b = document.createElement('strong'); b.textContent = stark; lead.appendChild(b); }
-            if (nach) lead.appendChild(document.createTextNode(nach));
-        }
-        if (tage > 1) {
-            setLead(EN ? 'Still ' : 'Noch ',
-                    EN ? tage + ' days' : tage + ' Tage',
-                    EN ? ' to export your report book from the IHK portal.' : ' bleiben, um das Heft aus dem IHK-Portal zu exportieren.');
-        } else if (tage === 1) {
-            setLead('', EN ? 'Today is the last day.' : 'Heute ist der letzte Tag.',
-                    EN ? ' After 31 December 2026 no export is possible.' : ' Nach dem 31. Dezember 2026 ist kein Export mehr möglich.');
-        } else {
-            frist.classList.add('is-vorbei');
-            setLead('', EN ? 'The IHK report book is closed.' : 'Das IHK-Berichtsheft ist abgeschaltet.',
-                    EN ? ' Since 1 January 2027 there has been no access; what was not exported is no longer reachable.'
-                       : ' Seit dem 1. Januar 2027 gibt es keinen Zugriff mehr; was nicht exportiert wurde, ist nicht mehr erreichbar.');
-        }
-    })();
     </script>
 
     <script>

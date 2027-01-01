@@ -6,7 +6,8 @@
 // importieren" leer und mit erkannten Wochen, dazu die Vorschau auf dem
 // IHK-Vordruck. 1440 x 900, 2x, WebP. Braucht den lokalen Server (Portman, 5001).
 //
-//   node tools/ihk-screenshots.mjs   → Grafiken/ihk/*.webp, danach bumpen (?v=)
+//   node tools/ihk-screenshots.mjs                → Grafiken/ihk/*.webp, danach bumpen (?v=)
+//   node tools/ihk-screenshots.mjs start wochen   → nur Bilder, deren Name das enthaelt
 //
 // 🔴 Die erkannten Wochen im zweiten Bild sind NICHT aus einer PDF gelesen:
 // eine echte IHK-Export-PDF gehoert nicht ins Repo (Name, Betrieb, Texte eines
@@ -17,7 +18,7 @@
 // (week, dateFrom, dateTo, hours, status), muss das hier mit.
 
 import { mkdirSync, existsSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -33,7 +34,9 @@ if (seedLauf.status !== 0 || !existsSync(SEED)) { console.error('Seed fehlt'); p
 
 // Vor jedem Bild: B2B-Hinweiskarte raus (fuer Nicht-Mitglieder ein Hinweis,
 // kein Inhalt) und dem Seiten-Start Zeit lassen.
-const VORBEREITEN = "var c=document.getElementById('b2bCard');if(c)c.remove();";
+// Jahreszeit-Deko und Rabattzeile ebenfalls weg: sie sind im Bild abgelaufen, wenn es jemand sieht.
+const VORBEREITEN = "document.querySelectorAll('#b2bCard,.pass-aktion,.sv-seite-aus,.wn-seite-aus').forEach(function(e){e.remove();});"
+    + "document.documentElement.classList.remove('mwl-silvester-deko','mwl-silvester-seite','mwl-weihnachten-deko','mwl-weihnachten-seite');";
 const warte = (body, ms = 600) => `(function(){return new Promise(function(done){setTimeout(function(){${VORBEREITEN}${body}},800);})})()`;
 
 const WOCHEN = `
@@ -80,11 +83,14 @@ const shots = [
 ];
 
 mkdirSync(OUT, { recursive: true });
-let fehler = 0;
-for (const [datei, js] of shots) {
-    const r = spawnSync(process.execPath, [join(HERE, 'screenshot.mjs'), URL_BH, join(OUT, datei), '--w', '1440', '--h', '900', '--dpr', '2', '--quality', '88', '--seed', SEED, '--wait', '3500', '--js', js], { cwd: ROOT, encoding: 'utf8' });
-    process.stdout.write(r.stdout); process.stderr.write(r.stderr);
-    if (r.status !== 0) fehler++;
-}
-console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : 'Vier Aufnahmen unter Grafiken/ihk/ — danach bumpen, damit die ?v= wechseln.');
+const wahl = process.argv.slice(2);
+const dran = shots.filter(([datei]) => !wahl.length || wahl.some(w => datei.includes(w)));
+if (!dran.length) { console.error('Kein Bild passt auf: ' + wahl.join(' ')); process.exit(1); }
+// Gleichzeitig: jedes Bild startet einen eigenen Browser mit eigenem Profil.
+const codes = await Promise.all(dran.map(([datei, js]) => new Promise(fertig => {
+    spawn(process.execPath, [join(HERE, 'screenshot.mjs'), URL_BH, join(OUT, datei), '--w', '1440', '--h', '900', '--dpr', '2', '--quality', '88', '--seed', SEED, '--wait', '3500', '--js', js], { cwd: ROOT, stdio: 'inherit' })
+        .on('close', fertig);
+})));
+const fehler = codes.filter(c => c !== 0).length;
+console.log(fehler ? `${fehler} Aufnahme(n) fehlgeschlagen` : `${dran.length} Aufnahme(n) unter Grafiken/ihk/ — danach bumpen, damit die ?v= wechseln.`);
 process.exit(fehler ? 1 : 0);

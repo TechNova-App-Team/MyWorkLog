@@ -3,26 +3,8 @@
     "myworklog": "MyWorkLog",
     "ihkberichtsheft": "IHK report book",
     "zurueck": "Back",
-    "das_digitale_berichtsheft_der_ihk": "The IHK digital report book ends on 31 December 2026",
-    "bundesweit_zum_jahresende_einzelne_kamme": "Nationwide at the end of the year, though some chambers had earlier dates. If you keep your book in the Serviceportal Bildung, you have to export it as a PDF first: from 1 January 2027 there is no access. This page says what to do, what Azubiheft is and how to carry on afterwards.",
+    "das_digitale_berichtsheft_der_ihk": "The IHK digital report book has been shut down",
     "myworklog_ist_unabhaengig_kein_angebot": "MyWorkLog is independent: not an IHK service, no agreement with any chamber. Free, offline, and your data stays on your device.",
-    "als_azubi": "As an apprentice",
-    "im_serviceportal_anmelden": "Sign in to the service portal",
-    "meineihkserviceihkde": "meineihk.service.ihk.de",
-    "zum_digitalen_berichtsheft": ", “Zum digitalen Berichtsheft”).",
-    "kachel_berichtsheftverwaltung_oeffnen_da": "Open the tile “Berichtsheftverwaltung”, then choose “Berichtsheft herunterladen” and “Berichtsheftexport aller Einträge”.",
-    "die_pdf_an_zwei_orten": "Keep the PDF in two places, say on your device and in a cloud folder or on a USB stick. It is your proof for the final exam, even if you never continue the report book digitally.",
-    "entscheiden_wie_es_weitergeht_auf": "Decide how to carry on: on paper, with",
-    "vorlage_deiner_kammer": "your chamber’s template",
-    "oder_in_einem_digitalen_heft": "or in a digital report book. How the export lands in MyWorkLog is explained further down.",
-    "wer_nach_dem_export_noch": "If you add more weeks in the portal after exporting, simply export again. The PDF always contains everything up to that moment.",
-    "als_ausbilder": "As a trainer",
-    "azubis_jetzt_informieren_die_kammern": "Tell your apprentices now. The chambers explicitly ask employers to do so.",
-    "den_export_kann_nur_der": "Only the apprentice can trigger the export. Set a date and file the PDF together, at the company and with the apprentice.",
-    "festlegen_wie_ab_januar_gefuehrt": "Decide how the report book is kept from January: paper, semi-digital or digital. All three are permitted under the BIBB recommendation of 2020.",
-    "ob_die_eigene_ihk_eine": "Whether your own IHK offers a successor varies from chamber to chamber: Magdeburg provides Azubiheft, Ostwürttemberg is not allowed to recommend anything for legal reasons. Your own IHK knows what applies.",
-    "die_freigabe_braucht_keine_ihk": "Approval does not need the IHK. In MyWorkLog, a trainer with an account approves weeks with a digital signature, for all of the company’s apprentices in one place:",
-    "berichtshefte_pruefen_und_abzeichnen": "review and sign off report books",
     "myworklog_liest_die_pdf_aus": "MyWorkLog reads the PDF from the service portal directly: every week, every day, the hours and the sign-off status. It happens in the browser on your device; the file is not sent anywhere.",
     "berichtsheft_oeffnen": "Open the report book",
     "unter": "At",
@@ -31,11 +13,11 @@
     "import_starten": "Start the import",
     "ueber_der_wochenliste_das_menue": "Above the list of weeks, open the “Import” menu and choose “IHK-PDF”. The dialog “Import IHK export” opens.",
     "pdf_ablegen": "Drop the PDF",
-    "die_datei_aus_dem_serviceportal": "Drag the file from the service portal into the field or pick it. Reading takes a few seconds depending on its size.",
+    "deine_gesicherte_pdf_in_das": "Drag the PDF you saved into the field or choose it. Reading takes a few seconds depending on size.",
     "pruefen_was_gefunden_wurde": "Check what was found",
     "oben_stehen_name_beruf_und": "At the top: name, occupation and company from the cover sheet. Below it every recognised week with calendar week, date range, hours and status (“Reviewed & signed” or “Completed”). Weeks you already have are flagged and unticked; you decide what gets taken over.",
     "importieren": "Import",
-    "wochen_importieren_waehlen_dann_ist": "Choose “Import weeks” and the import is done. The weeks carry the origin “IHK import”. A trainer with a MyWorkLog account sees them as “Signed off at the IHK” and gets no pending approval for them.",
+    "wochen_importieren_waehlen_dann_ist": "Choose “Import weeks” and the import is done. The weeks are marked as “IHK import”. A trainer with a MyWorkLog account sees them as “Signed off at the IHK” and gets no open approval for them. If you change the text later, the week waits for a signature again.",
     "was_uebernommen_wird": "What is taken over",
     "je_woche_zeitraum_kalenderwoche_ausbildu": "Per week: date range, calendar week, year of training",
     "tagesbasis_je_tag_taetigkeiten_mit": "Daily basis, per day: activities as a list, hours, vocational-school day",
@@ -69,9 +51,11 @@
     "ist_myworklog_der_nachfolger_des": "Is MyWorkLog the successor to the IHK report book?",
     "nein_myworklog_hat_keinen_auftrag": "No. MyWorkLog has no mandate and no agreement with any IHK. Chambers such as Nuremberg name the Azubiheft as the successor, others such as Hanover recommend no provider. Whether a report book may be kept electronically is set out in the training contract. That applies to every tool.",
     "meine_ihk_hat_das_heft": "My IHK already switched off the book earlier. What now?",
-    "einzelne_kammern_hatten_eigene_termine": "Some chambers had their own dates; IHK Karlsruhe, for example, named 30 June 2026. Ask your IHK training advisers directly whether your entries can still be recovered. Nobody can tell from the outside.",
-    "was_passiert_wenn_ich_bis": "What happens if I have not exported by 31 December?",
-    "laut_den_kammern_ist_ab": "According to the chambers there is no access from 1 January 2027, and no export after that. IHK Ostwürttemberg states that all data will be permanently deleted from 4 January 2027. Whether an IHK can still help in an individual case we do not know, so ask right away and do not wait. The only safe route is the one beforehand: export, file, carry on.",
+    "einzelne_kammern_hatten_eigene_termine": "Some chambers had their own dates, IHK Karlsruhe for example 30 June 2026. You can import an export from back then just the same. If you have none, ask your IHK’s training advisers whether your entries can still be saved. Nobody outside can tell you that.",
+    "ich_habe_bis_zum_31": "I did not export by 31 December. What now?",
+    "such_zuerst_nach_einer_vorhandenen": "First look for an existing copy: downloads, emails, cloud storage, printouts at your company. Then write to your IHK’s training advisers right away. According to the chambers, neither access nor export has been possible since 1 January 2027, and IHK Ostwürttemberg deletes all data from 4 January 2027. We cannot restore anything, and we do not know whether your IHK can.",
+    "sind_jetzt_alle_ihkportale_abgeschaltet": "Have all IHK portals been shut down?",
+    "nein_abgeschaltet_ist_das_digitale": "No. What was shut down is the digital report book in the Serviceportal Bildung (“meine IHK digital”). If you keep your report book in a portal run by your own IHK, ask them whether it continues.",
     "mein_ausbilder_hat_im_portal": "My trainer signed off in the portal. Does that still count after the import?",
     "der_import_uebernimmt_den_stand": "The import takes the status from the PDF and marks the week as signed off at the IHK; a trainer with a MyWorkLog account sees exactly that. The official proof of sign-off, however, remains the PDF from the portal. Keep it and be able to present it at the exam if anyone asks.",
     "ich_habe_im_portal_wochenweise": "I kept weekly entries in the portal, not daily ones.",
@@ -89,13 +73,13 @@
     "gibt_es_eine_ihkberichtsheftvorlage_als": "Is there an IHK report book template as a PDF?",
     "ja_auf_dem_vordruck_deiner": "Yes, on your chamber’s form, free to print or filled in digitally:",
     "ihkberichtsheftvorlage_als_pdf": "IHK report book template as a PDF",
-    "alle_angaben_zur_abschaltung_stammen": "All statements about the shutdown come from the chambers themselves, read on 20 September, 5 and 19 November, 6 and 25 December 2026.",
+    "alle_angaben_zur_abschaltung_stammen": "All details about the shutdown come from the chambers themselves, read between 20 September 2026 and 1 January 2027.",
     "die_angaben_zu_myworklog_stammen": "The statements about MyWorkLog come from the app itself and from the",
     "datenschutzerklaerung": "privacy policy",
     "und": "and",
     "impressum": "legal notice",
     "ihk_und_serviceportal_bildung_sind": ". “IHK” and “Serviceportal Bildung” are designations of the German Chambers of Industry and Commerce; MyWorkLog is not affiliated with them.",
-    "export_einlesen_und_weiterfuehren": "Read in the export and carry on",
+    "pdf_vorhanden_wochen_uebernehmen": "Got the PDF? Import your weeks.",
     "kostenlos_ohne_konto_ohne_installation": "Free, no account, no installation.",
     "ihkpdf_importieren": "Import IHK PDF",
     "als_ausbilder_starten": "Start as a trainer",
@@ -106,37 +90,47 @@
     "pdfexport_im_berichtsheft_links_vorlage": "PDF export in the report book: template, chamber and form on the left with your own details below, on the right the preview of a week on the DIHK standard form",
     "recovery_center_von_myworklog_gespeicher": "MyWorkLog Recovery Center: saved states with restore and JSON export, below them the field for a backup file"
   },
-  "fristLead": {
-    "letzter_tag_fuer_den_export": "Last day for the export: 31 December 2026."
+  "heroPdf": {
+    "hast_du_deinen_export_als": "Did you save your export as a PDF? Then import your past weeks into MyWorkLog and carry on writing there. Since 1 January 2027 you can no longer reach your old report book in the Serviceportal Bildung."
   },
-  "fristHeuteText": {
-    "heute": "Today"
+  "heroWahl": {
+    "ihkpdf_importieren": "Import IHK PDF",
+    "ich_habe_keine_pdf": "I have no PDF"
   },
-  "frist": {
-    "das_jahr_2026_ist_das": ": 2026 is the last year of the IHK report book.",
-    "31_dezember_2026": "31 December 2026",
-    "letzter_tag_an_dem_der": ": Last day on which the export in the service portal is possible.",
-    "1_januar_2027": "1 January 2027",
-    "kein_zugriff_mehr_auf_das": ": No more access to the old report book, not even to past entries.",
-    "ab_dem_4_januar_2027": "According to IHK Ostwürttemberg, all data will be permanently deleted from 4 January 2027.",
-    "wer_exportieren_kann": "Who can export",
-    "nur_der_azubi_selbst_ueber": "Only the apprentice, via their own login. The company cannot trigger it.",
-    "was_herauskommt": "What you get",
-    "eine_pdfdatei_mit_allen_eintraegen": "One PDF file with all entries. There is no other format.",
-    "was_bleibt": "What remains",
-    "die_pflicht_den_ausbildungsnachweis_zu": "The duty to keep the training record. Without it, no admission to the final exam."
+  "heroPortale": {
+    "abgeschaltet_ist_das_heft_im": "What was shut down is the report book in the Serviceportal Bildung. If your IHK runs its own portal, they can tell you whether it continues."
   },
   "jetzt": {
     "was_jetzt_zu_tun_ist": "What to do now"
   },
-  "pdfPruefen": {
-    "pdf_gleich_oeffnen_und_pruefen": "Open and check the PDF right away.",
-    "oeffnet_sich_die_datei_nicht": "If the file won’t open, go to your report book and select “Berichtsheft exportieren (.pdf)” → “Berichtsheftexport reparieren”. Download the instructions, correct the affected weeks and export the PDF again. Check the new file and replace both copies."
+  "jetztPflicht": {
+    "den_ausbildungsnachweis_musst_du_weiterh": "You still have to keep your training record. Without it there is no admission to the final exam."
   },
-  "anhaengeSichern": {
-    "fotos_und_andere_anhaenge_separat": "Save photos and other attachments separately.",
-    "lade_sie_als_zipdatei_ueber": "Download them as a ZIP file from the “Berichtsheftverwaltung” tile. This option is unavailable in the weekly view. Open the ZIP file and check that all your attachments are there.",
-    "ab_dem_1_januar_2027": "From 1 January 2027, you’ll no longer be able to download attachments or repair the export in the old portal."
+  "mitPdf": {
+    "du_hast_die_pdf": "You have the PDF",
+    "pdf_oeffnen_und_durchblaettern_sind": "Open the PDF and leaf through it. Are all the weeks there?",
+    "import_oeffnen": "Open the import",
+    "und_die_pdf_auswaehlen_sie": "and choose the PDF. It is read on your device and sent nowhere.",
+    "vorschau_pruefen_du_siehst_jede": "Check the preview. You see every week it found and decide what to import.",
+    "originalpdf_behalten": "Keep the original PDF,",
+    "am_besten_an_zwei_orten": "ideally in two places. It is your proof of everything signed off at the IHK. If you also have the ZIP file with your attachments, keep that too."
+  },
+  "ohnePdf": {
+    "du_hast_keine_pdf": "You have no PDF",
+    "zuerst_suchen_downloads_auf_handy": "Look first: downloads on your phone and computer, emails, cloud storage, USB sticks. Maybe you exported it once before.",
+    "im_betrieb_fragen_ob_dort": "Ask at your company whether there is a copy, as a file or printed.",
+    "gleich_der_ausbildungsberatung_deiner_ih": "Write to your IHK’s training advisers right away.",
+    "ob_noch_etwas_zu_retten": "Only they can tell you whether anything can still be saved. Do not wait: according to IHK Ostwürttemberg, all data is permanently deleted from 4 January 2027.",
+    "wochen_auf_papier_kannst_du": "Weeks on paper can be read in from a photo, in the report book under “Import”. Whatever is missing entirely, you write again and agree with your trainer how to get it signed off."
+  },
+  "fuerAusbilder": {
+    "als_ausbilder": "As a trainer",
+    "bei_jedem_azubi_nachfragen_ob": "Ask every apprentice whether they have the PDF and whether it opens. Ideally keep a copy at the company too.",
+    "fehlt_sie_nach_ausdrucken_und": "If it is missing, look for printouts and copies at the company and contact the training advisers together.",
+    "festlegen_wie_das_heft_weitergeht": "Decide how the report book continues: paper, semi-digital or digital. All three are permitted under the 2020 BIBB recommendation.",
+    "ob_die_eigene_ihk_eine": "Whether your own IHK names a successor varies: Nuremberg and Magdeburg name Azubiheft, Hanover and Ostwürttemberg recommend no provider. Your own IHK can tell you what applies.",
+    "die_freigabe_braucht_keine_ihk": "Approval does not need the IHK. In MyWorkLog, a trainer with an account approves weeks with a digital signature, for all of the company’s apprentices in one place:",
+    "berichtshefte_pruefen_und_abzeichnen": "review and sign off report books"
   },
   "nachfolger": {
     "azubiheft_papier_oder_ein_anderes": "Azubiheft, paper or another tool?"
@@ -149,7 +143,7 @@
   "nfWege": {
     "dein_betrieb_stellt_auf_das": "Your company switches to Azubiheft",
     "dann_nimm_das_azubiheft_dort": "Then use Azubiheft; your trainer signs off there too. In Nuremberg it is free for companies and apprentices, in Koblenz the basic version is free for member companies, with add-on modules costing extra.",
-    "deine_alten_eintraege_musst_du": "You still have to export your old entries yourself; nothing moves over automatically.",
+    "automatisch_wandert_dabei_nichts_mit": "Nothing moves over automatically, so keep your IHK PDF.",
     "dein_betrieb_gibt_nichts_vor": "Your company has no requirement",
     "dann_kannst_du_nach_absprache": "Then you can choose for yourself after agreeing with them. MyWorkLog is one option: free, no account, reads your IHK export and continues the book with the assistant.",
     "anbieter_im_vergleich": "Providers compared",
@@ -181,6 +175,28 @@
   },
   "faq": {
     "haeufige_fragen": "Frequently asked questions"
+  },
+  "frist": {
+    "rueckblick_so_lief_der_export": "Looking back: how the export worked"
+  },
+  "fristText": {
+    "bis_zum_31_dezember_2026": "Until 31 December 2026, apprentices could download their report book themselves in the service portal.",
+    "die_schritte_gehen_heute_nicht": "These steps no longer work. They help you recognise the right file."
+  },
+  "fristFakten": {
+    "wer_exportieren_konnte": "Who could export",
+    "nur_der_azubi_selbst_ueber": "Only the apprentice, via their own login. The company could not trigger it.",
+    "was_herauskam": "What came out",
+    "eine_pdfdatei_mit_allen_eintraegen": "One PDF file with all entries up to that day. There was no other format.",
+    "letzter_tag": "Last day",
+    "bundesweit_der_31_dezember_2026": "31 December 2026 nationwide. Some chambers had earlier dates, Karlsruhe 30 June 2026."
+  },
+  "fristSchritte": {
+    "die_schritte_von_damals": "The steps back then",
+    "im_serviceportal_anmelden_und_zum": "Sign in to the service portal and choose “Zum digitalen Berichtsheft”.",
+    "kachel_berichtsheftverwaltung_oeffnen_da": "Open the tile “Berichtsheftverwaltung”, then choose “Berichtsheft herunterladen” and “Berichtsheftexport aller Einträge”.",
+    "liess_sich_die_pdf_nicht": "If the PDF would not open: “Berichtsheft exportieren (.pdf)”, then “Berichtsheftexport reparieren”, correct the affected weeks and export again.",
+    "fotos_und_andere_anhaenge_gab": "Photos and other attachments came separately as a ZIP file, also via the tile “Berichtsheftverwaltung”."
   },
   "quellen": {
     "quellen": "Sources"
@@ -231,10 +247,10 @@
   "q12": {
     "ihknutzerhandbuch_abschnitt_49_anhaenge_": "IHK user manual, section 4.9: Saving attachments as a ZIP file"
   },
-  "__title": "IHK online report book ends 2026: export, Azubiheft, alternative",
-  "__metaDescription": "The IHK digital report book in the Serviceportal Bildung ends on 31 Dec 2026. How to save your training records as a PDF, what Azubiheft costs and whether old entries come along.",
-  "__ogTitle": "The IHK digital report book ends on 31 December 2026",
-  "__ogDescription": "Export it as a PDF first; afterwards there is no access. What to do, what Azubiheft is, and how to carry on.",
+  "__title": "IHK online report book shut down: import your PDF, Azubiheft",
+  "__metaDescription": "The IHK digital report book was shut down on 1 January 2027. How to import the PDF you saved, what you can do without one, and what Azubiheft costs.",
+  "__ogTitle": "The IHK digital report book has been shut down",
+  "__ogDescription": "Got the PDF? Import your past weeks and carry on. No PDF? Where else to look and who to ask.",
   "__jsonLd": {
     "faq": {
       "@context": "https://schema.org",
@@ -253,15 +269,23 @@
           "name": "My IHK already switched off the book earlier. What now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Some chambers had their own dates; IHK Karlsruhe, for example, named 30 June 2026. Ask your IHK training advisers directly whether your entries can still be recovered. Nobody can tell from the outside."
+            "text": "Some chambers had their own dates, IHK Karlsruhe for example 30 June 2026. You can import an export from back then just the same. If you have none, ask your IHK’s training advisers whether your entries can still be saved. Nobody outside can tell you that."
           }
         },
         {
           "@type": "Question",
-          "name": "What happens if I have not exported by 31 December?",
+          "name": "I did not export by 31 December. What now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "According to the chambers there is no access from 1 January 2027, and no export after that. IHK Ostwürttemberg states that all data will be permanently deleted from 4 January 2027. Whether an IHK can still help in an individual case is open, so ask right away. The only safe route is the one beforehand: export, file, carry on."
+            "text": "First look for an existing copy: downloads, emails, cloud storage, printouts at your company. Then write to your IHK’s training advisers right away. According to the chambers, neither access nor export has been possible since 1 January 2027, and IHK Ostwürttemberg deletes all data from 4 January 2027. MyWorkLog cannot restore anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Have all IHK portals been shut down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. What was shut down is the digital report book in the Serviceportal Bildung (“meine IHK digital”). If you keep your report book in a portal run by your own IHK, ask them whether it continues."
           }
         },
         {
@@ -343,7 +367,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "IHK report book ends in 2026",
+          "name": "IHK report book",
           "item": "https://myworklog.de/en/ihk-berichtsheft/"
         }
       ]
@@ -351,10 +375,10 @@
     "artikel": {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "The IHK digital report book ends on 31 December 2026",
-      "description": "What apprentices and trainers need to do before the shutdown, what Azubiheft is and how to carry on with the IHK export.",
+      "headline": "The IHK digital report book has been shut down",
+      "description": "How to import the IHK PDF you saved, what you can do without one, and what Azubiheft is.",
       "datePublished": "2026-09-20",
-      "dateModified": "2026-12-25",
+      "dateModified": "2027-01-01",
       "inLanguage": "en",
       "mainEntityOfPage": "https://myworklog.de/en/ihk-berichtsheft/",
       "author": {

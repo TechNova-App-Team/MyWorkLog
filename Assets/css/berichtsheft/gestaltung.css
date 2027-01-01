@@ -237,7 +237,7 @@
 :root[data-g-form="weich"] .aic-senden { border-radius: 10px; }
 :root[data-g-form="kantig"] :is(.aic-box, .aic-woche, .aic-preis, .aic-preis-icon, .aic-warte, .aic-stapel, .aic-blase, .aic-leer-vw, .aic-starthilfe > button, .aic-senden,
     .aic-kopf-knopf, .aic-modell, .aic-modell-menue, .aic-modell-opt, .aic-starthilfe .aic-vorschlaege, .aic-vorschlag,
-    .hf-kaestchen > .hf-kf, .hf-menue-liste, .hf-menue-punkt, .ai-studio-fab, .bh-frist, .hf-blatt, .hf-karte, .hf-kfeld, .report-item, .hf-papier, .hf-bsp-berufe a) { border-radius: 3px; }
+    .hf-kaestchen > .hf-kf, .hf-menue-liste, .hf-menue-punkt, .ai-studio-fab, .hf-blatt, .hf-karte, .hf-kfeld, .report-item, .hf-papier, .hf-bsp-berufe a) { border-radius: 3px; }
 @media (max-width: 640px) {
     :root:is([data-g-form="weich"], [data-g-form="kantig"]) .hf-now-aktionen { border-radius: calc(var(--pille) + 4px); }
 }

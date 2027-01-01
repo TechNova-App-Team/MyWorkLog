@@ -182,7 +182,7 @@ if (process.argv.includes('--nur-seed')) process.exit(0);
 // ── Aufnahmen ────────────────────────────────────────────────────────────
 mkdirSync(OUT, { recursive: true });
 // .wn-seite-aus/.sv-seite-aus: der Deko-Schalter bleibt auch bei Deko aus stehen ("Deko an").
-const CLEAN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();document.querySelectorAll('.toast,.smart-notification,.wn-seite-aus,.sv-seite-aus,#passBanner,.pass-aktion,.bh-frist').forEach(e=>e.remove());";   // Rabatt und Fristen sind im Bild laengst abgelaufen, wenn es jemand sieht
+const CLEAN = "var b=document.getElementById('localhostWarningBanner');if(b)b.remove();document.querySelectorAll('.toast,.smart-notification,.wn-seite-aus,.sv-seite-aus,#passBanner,.pass-aktion').forEach(e=>e.remove());";   // Rabatt und Fristen sind im Bild laengst abgelaufen, wenn es jemand sieht
 const shots = [
     ['dashboard.webp', ['--w', '1440', '--h', '900'], `(function(){${CLEAN}return 'ok'})()`],
     ['recovery.webp', ['--w', '1440', '--h', '900'], `(function(){${CLEAN}openRecoveryModal();return new Promise(r=>setTimeout(()=>r('modal='+document.getElementById('recoveryModal').classList.contains('active')),600))})()`],

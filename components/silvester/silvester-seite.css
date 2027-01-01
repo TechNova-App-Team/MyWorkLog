@@ -53,7 +53,6 @@
     }
     .sv-seite-aus:active { transform: scale(0.96); }
     .sv-seite-aus:focus-visible { outline: 2px solid var(--primary, currentColor); outline-offset: 2px; }
-    html.mwl-silvester-seite .bh-frist { background: var(--sv-glas); }
     /* Menues liegen ueber Text, da schien die Seite durch. */
     html.mwl-silvester-seite :is(.bh-status > div, .hf-menue-liste) { background: #0d0d1e; }
     html.mwl-silvester-seite[data-theme="light"] :is(.bh-status > div, .hf-menue-liste) { background: #fff; }

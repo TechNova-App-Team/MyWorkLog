@@ -28,7 +28,7 @@
         // Winterfarben hängen an .mwl-weihnachten-seite und bleiben dann aus.
         const css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = '/components/weihnachten/weihnachten-seite.css?v=b4c3b3e5b6';
+        css.href = '/components/weihnachten/weihnachten-seite.css?v=a3fd95a699';
         document.head.appendChild(css);
 
         let szeneGeladen = false;
