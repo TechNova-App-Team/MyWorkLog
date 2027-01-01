@@ -217,6 +217,17 @@
         };
     }
 
+    /**
+     * Welche Entscheidung fuer eine Woche gilt, wenn der Azubi den Betrieb gewechselt hat.
+     * `liste`: alle Entscheidungen der Woche, aelteste zuerst. Was der fruehere Betrieb zuletzt abgezeichnet
+     * hat, bleibt abgezeichnet. Seine Rueckgabe gilt beim neuen nicht mehr: dort ist die Woche wieder offen,
+     * auch wenn derselbe Betrieb sie vor langer Zeit selbst schon einmal abgezeichnet hatte. Dieselbe Regel steht in `freigaben_mitgezogen()` in der Datenbank.
+     */
+    function geltendeEntscheidung(liste, betriebId) {
+        const letzte = liste[liste.length - 1];
+        return letzte && (letzte.entscheidung === 'approved' || letzte.betrieb_id === betriebId) ? letzte : null;
+    }
+
     // ── Status ────────────────────────────────────────────────────────
 
     /** Billig, ohne Netz: liegt ueberhaupt eine Sitzung vor? */
@@ -379,19 +390,6 @@
 
     // ── Einladungen (nur Ausbilder) ──────────────────────────────────
 
-    // Codes sind gut lesbar (kein 0/O/1/I/l) und kurz genug fuers Diktat.
-    function neuerCode() {
-        const alpha = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-        const roh = new Uint8Array(9);
-        (crypto || window.crypto).getRandomValues(roh);
-        let s = '';
-        for (let i = 0; i < roh.length; i++) {
-            s += alpha[roh[i] % alpha.length];
-            if (i === 2 || i === 5) s += '-';   // Format: 3-3-3 (z. B. ABC-DEF-GHJ)
-        }
-        return s;
-    }
-
     /**
      * Neuen Einladungscode anlegen. `tage` = Gueltigkeit, Vorgabe 14.
      * `rolle` = 'azubi' (Vorgabe) oder 'ausbilder' — letzteres ist die
@@ -402,26 +400,20 @@
      * darf Wochen abzeichnen. Deshalb kuerzere Vorgabe-Gueltigkeit und die
      * serverseitige Sperre, dass ein bestehender Azubi sich damit nicht selbst
      * befoerdern kann (einladung_einloesen, Migration b2b_mehrere_ausbilder).
+     *
+     * Den Code erzeugt die Datenbank und behaelt nur seinen Pruefwert. Er steht
+     * nur in DIESER Antwort und laesst sich spaeter nicht mehr anzeigen.
+     * → { id, code }
      */
     async function bhb2bEinladungErstellen(tage, rolle) {
         const st = await bhb2bStatus(true);
         if (!st || st.rolle !== 'ausbilder') throw new Error('Nur ein Ausbilder kann einladen.');
         const r = rolle === 'ausbilder' ? 'ausbilder' : 'azubi';
         const sb = await client();
-        const u = await benutzer(sb);
-        const code = neuerCode();
-        const vorgabe = r === 'ausbilder' ? 7 : 14;
-        const laeuftAb = new Date(Date.now() + (Number(tage) > 0 ? Number(tage) : vorgabe) * 86400000);
-        const { error } = await sb.from('einladungen').insert({
-            code: code,
-            betrieb_id: st.betriebId,
-            rolle: r,
-            erstellt_von: u.id,
-            laeuft_ab: laeuftAb.toISOString()
-        });
-        if (error) throw new Error(error.message);
+        const { data, error } = await sb.rpc('einladung_anlegen', { p_rolle: r, p_tage: Number(tage) > 0 ? Number(tage) : null });
+        if (error || !data || !data.code) throw new Error(error ? error.message : 'Code konnte nicht erzeugt werden.');
         if (typeof mwlEvent === 'function') mwlEvent('ausbilder_einladung', { aktion: 'erzeugt', rolle: r });
-        return code;
+        return { id: data.id, code: data.code };
     }
 
     /** Offene und benutzte Einladungen des Betriebs. */
@@ -430,15 +422,20 @@
         if (!st || st.rolle !== 'ausbilder') return [];
         const sb = await client();
         const { data, error } = await sb.from('einladungen')
-            .select('code, rolle, laeuft_ab, benutzt_von, benutzt_at, created_at')
+            .select('id, code, rolle, laeuft_ab, benutzt_von, benutzt_at, created_at')
             .eq('betrieb_id', st.betriebId)
             .order('created_at', { ascending: false });
         if (error) { console.warn('[B2B] Einladungen:', error.message); return []; }
         return (data || []).map(r => ({
+            id: r.id,
+            // Kennung „E-1A2B3C4D“, nicht der Code. Nur was eine alte Seite angelegt hat, ist bis zum
+            // Einloesen noch der echte Code.
             code: r.code,
+            kopierbar: !/^E-[0-9A-F]{8}$/.test(r.code),
             rolle: r.rolle || 'azubi',
+            erstelltAt: r.created_at,
             laeuftAb: r.laeuft_ab,
-            benutzt: !!r.benutzt_von,
+            benutzt: !!(r.benutzt_at || r.benutzt_von),
             benutztAt: r.benutzt_at,
             abgelaufen: new Date(r.laeuft_ab) < new Date()
         }));
@@ -677,21 +674,21 @@
      *
      * 🔴 Ein BENUTZTER Code bleibt: er ist der Beleg, auf welchem Weg ein
      * Azubi in den Betrieb gekommen ist. Die Policy `einl_delete` setzt das
-     * durch (`benutzt_von is null`) — der Aufruf hier prueft es nur, um einen
+     * durch (`benutzt_at is null`) — der Aufruf hier prueft es nur, um einen
      * verstaendlichen Satz statt einer stillen 0-Zeilen-Antwort zu liefern.
      * PostgREST meldet ein von RLS verworfenes DELETE naemlich NICHT als
      * Fehler, sondern als „nichts geloescht".
      */
-    async function bhb2bEinladungLoeschen(code) {
+    async function bhb2bEinladungLoeschen(id) {
         const st = await bhb2bStatus(true);
         if (!st || st.rolle !== 'ausbilder') throw new Error('Nur ein Ausbilder kann das.');
         const sb = await client();
         const { data, error } = await sb.from('einladungen')
             .delete()
-            .eq('code', String(code || ''))
+            .eq('id', String(id || ''))
             .eq('betrieb_id', st.betriebId)
-            .is('benutzt_von', null)
-            .select('code');
+            .is('benutzt_at', null)
+            .select('id');
         if (error) throw new Error(error.message);
         if (!data || !data.length) {
             throw new Error('Dieser Code wurde bereits eingelöst und bleibt als Nachweis stehen.');
@@ -738,6 +735,28 @@
             return true;
         } catch (e) {
             console.warn('[B2B] Bericht hoch:', e && e.message);
+            return false;
+        }
+    }
+
+    /**
+     * Betriebswechsel: das ganze Heft an den verbundenen Betrieb haengen, auch Wochen, die auf diesem
+     * Geraet fehlen. Nur nach der Bestaetigung des Azubis rufen. Der fruehere Betrieb behaelt dabei eine
+     * Kopie seines letzten Stands (Trigger berichte_betrieb_bindung). Ohne Wechsel trifft es keine Zeile.
+     */
+    async function bhb2bHeftUmziehen() {
+        const st = await bhb2bStatus();
+        if (!st || st.rolle !== 'azubi') return false;
+        try {
+            const sb = await client();
+            const u = await benutzer(sb);
+            if (!u) return false;
+            const { error } = await sb.from('berichte').update({ betrieb_id: st.betriebId })
+                .eq('azubi_id', u.id).neq('betrieb_id', st.betriebId).is('geloescht_at', null);
+            if (error) { console.warn('[B2B] Umzug:', error.message); return false; }
+            return true;
+        } catch (e) {
+            console.warn('[B2B] Umzug:', e && e.message);
             return false;
         }
     }
@@ -819,7 +838,7 @@
             if (!u) return false;
 
             const { error } = await sb.from('berichte')
-                .update({ geloescht_at: null })
+                .update({ geloescht_at: null, betrieb_id: st.betriebId })   // kann aus der Zeit beim frueheren stammen
                 .eq('azubi_id', u.id)
                 .eq('client_id', String(clientId));
             if (error) { console.warn('[B2B] Wiederherstellen:', error.message); return false; }
@@ -921,7 +940,8 @@
     // ── Freigaben herunterladen (Azubi) ──────────────────────────────
 
     /**
-     * Neueste Freigabe je Bericht. → { [clientId]: approval }.
+     * Geltende Entscheidung je Bericht. → { [clientId]: approval }. `null` heisst: es gab eine, sie gilt
+     * nach einem Betriebswechsel aber nicht mehr (Rueckgabe des frueheren Betriebs).
      * Der Aufrufer traegt das in `report.approval` ein — von dort holen es
      * Badge, bhIsLocked() und der PDF-Renderer.
      *
@@ -940,22 +960,20 @@
 
             const [{ data: fr, error: e1 }, { data: be, error: e2 }] = await Promise.all([
                 sb.from('freigaben')
-                    .select('bericht_id, entscheidung, widerruft, ausbilder_name, ausbilder_email, betrieb_nachweis, anmerkung, pruefsumme, signatur, erstellt_at')
-                    .order('erstellt_at', { ascending: true }),   // aeltere zuerst → neuere gewinnt
+                    .select('bericht_id, betrieb_id, entscheidung, widerruft, ausbilder_name, ausbilder_email, betrieb_nachweis, anmerkung, pruefsumme, signatur, erstellt_at')
+                    .order('erstellt_at', { ascending: true }),   // aelteste zuerst
                 sb.from('berichte')
-                    .select('id, client_id')
+                    .select('id, client_id, betrieb_id')
                     .eq('azubi_id', u.id)
                     .is('geloescht_at', null)   // Grabsteine tragen keine Freigabe mehr
             ]);
             if (e1 || e2) { console.warn('[B2B] Freigaben:', (e1 || e2).message); return {}; }
 
-            const idZuClient = {};
-            (be || []).forEach(b => { if (b.client_id) idZuClient[b.id] = b.client_id; });
-
+            const je = {};
+            (fr || []).forEach(f => { (je[f.bericht_id] = je[f.bericht_id] || []).push(f); });
             const out = {};
-            (fr || []).forEach(f => {
-                const clientId = idZuClient[f.bericht_id];
-                if (clientId) out[clientId] = zeileZuApproval(f, clientId);
+            (be || []).forEach(b => {
+                if (b.client_id && je[b.id]) out[b.client_id] = zeileZuApproval(geltendeEntscheidung(je[b.id], b.betrieb_id), b.client_id);
             });
             return out;
         } catch (e) {
@@ -1138,7 +1156,16 @@
     // Ergebnis: { ok, befund }. `freigaben` ist serverseitig append-only, ein
     // Bruch hier heisst also entweder ein Datenbank-Eingriff oder ein Fehler
     // in freigabeSchreiben().
-    function ketteVerifizieren(liste) {
+    function ketteVerifizieren(alle) {
+        // Jeder Betrieb fuehrt seine eigene Kette, er sieht die Entscheidungen des frueheren nicht. Zeilen ohne
+        // Betrieb stammen von einem geloeschten und lassen sich nicht mehr zuordnen.
+        const ketten = new Map();
+        for (const f of alle) if (f.betrieb_id !== null) ketten.set(f.betrieb_id, (ketten.get(f.betrieb_id) || []).concat(f));
+        for (const k of ketten.values()) { const b = einzelneKette(k); if (!b.ok) return b; }
+        return { ok: true, befund: 'ok' };
+    }
+
+    function einzelneKette(liste) {
         for (let i = 0; i < liste.length; i++) {
             const erwartet = i === 0 ? null : (liste[i - 1].pruefsumme || null);
             const ist = liste[i].prev_pruefsumme || null;
@@ -1159,7 +1186,7 @@
         if (!st || st.rolle !== 'ausbilder') return null;
         try {
             const sb = await client();
-            const [mitg, ber, fr] = await Promise.all([
+            const [mitg, ber, fr, mit] = await Promise.all([
                 sb.from('betrieb_mitglieder').select('user_id, anzeige_name')
                     .eq('betrieb_id', st.betriebId).eq('rolle', 'azubi'),
                 sb.from('berichte').select('*')
@@ -1174,14 +1201,20 @@
                     .order('datum_von', { ascending: true }),
                 sb.from('freigaben').select('id, bericht_id, ausbilder_id, entscheidung, widerruft, anmerkung, ausbilder_name, ausbilder_email, betrieb_nachweis, pruefsumme, prev_pruefsumme, inhalt, signatur, erstellt_at')
                     .eq('betrieb_id', st.betriebId)
-                    .order('erstellt_at', { ascending: true })   // aelteste zuerst
+                    .order('erstellt_at', { ascending: true }),   // aelteste zuerst
+                // Was ein frueherer Betrieb gueltig abgezeichnet hat. Scheitert das, lieber gar keine Ansicht:
+                // sonst stuenden fertige Wochen als offen da.
+                sb.rpc('freigaben_mitgezogen')
             ]);
-            if (mitg.error || ber.error || fr.error) {
-                console.warn('[B2B] Sammelansicht:', (mitg.error || ber.error || fr.error).message);
+            const fehler = mitg.error || ber.error || fr.error || mit.error;
+            if (fehler) {
+                console.warn('[B2B] Sammelansicht:', fehler.message);
                 return null;
             }
             const verlauf = {};
             (fr.data || []).forEach(f => { (verlauf[f.bericht_id] = verlauf[f.bericht_id] || []).push(f); });
+            const frueher = {};
+            (mit.data || []).forEach(f => { frueher[f.bericht_id] = f.entscheidung ? Object.assign({ mitgezogen: true }, f) : 'ueberholt'; });
 
             const azubis = (mitg.data || []).map(m => ({
                 userId: m.user_id,
@@ -1191,9 +1224,12 @@
                     .map(b => {
                         const v = verlauf[b.id] || [];
                         const kette = ketteVerifizieren(v);
+                        const alt = frueher[b.id];
                         return Object.assign({}, b, {
-                            freigabe: v.length ? v[v.length - 1] : null,
-                            verlauf: v,
+                            // Mitgezogen: die letzte Entscheidung ueber alle Betriebe ist eine Freigabe von frueher.
+                            // Ueberholt: ein anderer Betrieb hat die Woche nach unserer Entscheidung zurueckgegeben.
+                            freigabe: alt === 'ueberholt' ? null : alt || (v.length ? v[v.length - 1] : null),
+                            verlauf: alt && alt !== 'ueberholt' ? v.concat(alt) : v,
                             ketteOk: kette.ok,
                             ketteBefund: kette.befund
                         });
@@ -1258,7 +1294,7 @@
                 .eq('client_id', String(clientId)).limit(1);
             if (be.error || !be.data || !be.data[0]) return null;
             const fr = await sb.from('freigaben')
-                .select('entscheidung, widerruft, ausbilder_name, ausbilder_email, betrieb_nachweis, anmerkung, pruefsumme, prev_pruefsumme, erstellt_at')
+                .select('betrieb_id, entscheidung, widerruft, ausbilder_name, ausbilder_email, betrieb_nachweis, anmerkung, pruefsumme, prev_pruefsumme, erstellt_at')
                 .eq('bericht_id', be.data[0].id)
                 .order('erstellt_at', { ascending: true });
             if (fr.error) return null;
@@ -1751,6 +1787,7 @@
         meldungenQuittieren: bhb2bMeldungenQuittieren,
         azubiListe: bhb2bAzubiListe,
         azubiBerichte: bhb2bAzubiBerichte,
+        heftUmziehen: bhb2bHeftUmziehen,
         berichtHoch: bhb2bBerichtHoch,
         berichteHoch: bhb2bBerichteHoch,
         berichtLoeschen: bhb2bBerichtLoeschen,
@@ -1785,6 +1822,6 @@
         erinnerungenOffen: bhb2bErinnerungenOffen,
         erinnerungenGelesen: bhb2bErinnerungenGelesen,
         // fuer Tests
-        _intern: { berichtZuZeile, berichtKern, berichtInhalt, zeileZuApproval, neuerCode, ganzzahl, freundlich, kanonisch, ketteVerifizieren, freigabeSignaturText, nachweisGilt, firmaGiltBis, inhaltDiff: bhb2bInhaltDiff, meldungenEindampfen, fehlendeWochen, montagVon }
+        _intern: { berichtZuZeile, berichtKern, berichtInhalt, zeileZuApproval, geltendeEntscheidung, ganzzahl, freundlich, kanonisch, ketteVerifizieren, freigabeSignaturText, nachweisGilt, firmaGiltBis, inhaltDiff: bhb2bInhaltDiff, meldungenEindampfen, fehlendeWochen, montagVon }
     };
 })();

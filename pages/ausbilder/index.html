@@ -1103,7 +1103,7 @@
          stehen: sie ueberschreibt dessen Tokens und Bauteile bei gleicher Spezifitaet. -->
     <link rel="stylesheet" href="/Assets/css/ausbilder-heft.css?v=8f6a84856e">
     <link rel="stylesheet" href="/Assets/css/ausbilder-pult.css?v=24690aa1ac">
-    <link rel="stylesheet" href="/Assets/css/ausbilder-verwaltung.css?v=5484644dab">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-verwaltung.css?v=24c9b41938">
     <link rel="stylesheet" href="/Assets/css/ausbilder-einstieg.css?v=3804ad08ce">
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
@@ -1448,7 +1448,7 @@
          Wochen seiner Azubis. supabase-config.js OHNE ?v= (SWR-Datei);
          bh-b2b.js laedt die Supabase-Bibliothek nur bei vorhandener Sitzung. -->
     <script defer src="/config/supabase-config.js"></script>
-    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=0631ac375c"></script>
+    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=f134112724"></script>
     <script defer src="/Assets/js/ausbilder-pdf.js?v=0b4fc593d2"></script>
     <script defer src="/Assets/js/ausbilder-rahmenplan.js?v=101d6d11cf"></script>
     <!-- Nur die Adresse der Demo (/ausbilder/?demo), geladen wird sie erst in
@@ -2163,6 +2163,7 @@
             if (st === 'nachgebessert') return ['s-neu', abL('Überarbeitet', 'Revised')];
             if (st === 'arbeit') return ['s-open', abL('In Arbeit', 'In progress')];
             if (st === 'rejected' && b.freigabe && b.freigabe.widerruft) return ['s-no', abL('Widerrufen', 'Revoked')];
+            if (st === 'approved' && b.freigabe.mitgezogen) return ['s-ok', abL('Im früheren Betrieb abgezeichnet', 'Signed off at the previous company')];
             return stateLabel(st === 'open' ? '' : st);
         }
 
@@ -2222,6 +2223,11 @@
                 // freigaben_widerruf). Fehlt die id (Freigabe vor diesem
                 // Stand, nicht neu geladen), gibt es keinen Knopf statt
                 // eines Knopfs, der am Server scheitert.
+                if (f && f.mitgezogen) {
+                    return '<p class="abk-hint">' + abL('Im früheren Betrieb abgezeichnet', 'Signed off at the previous company') +
+                        (f.ausbilder_name ? ' ' + abL('von ', 'by ') + esc(f.ausbilder_name) : '') + wann + '. ' +
+                        abL('Für Sie ist hier nichts zu tun.', 'Nothing for you to do here.') + '</p>';
+                }
                 var meine = f && f.id && kontoIch.userId && f.ausbilder_id === kontoIch.userId;
                 if (!meine) {
                     return '<p class="abk-hint">' + abL('Abgezeichnet', 'Signed off') +
@@ -2234,9 +2240,11 @@
                     '</div>' + rueckgabeFeld(true);
             }
             if (st === 'geaendert') {
-                fuss = '<p class="abk-hint is-warn">' + abL(
-                    'Diese Woche wurde nach Ihrer Freigabe geändert. Bitte erneut prüfen.',
-                    'This week was changed after your approval. Please review it again.') + '</p>';
+                fuss = '<p class="abk-hint is-warn">' + (f && f.mitgezogen
+                    ? abL('Diese Woche war im früheren Betrieb abgezeichnet und wurde danach geändert. Bitte prüfen.',
+                          'This week was signed off at the previous company and changed afterwards. Please review it.')
+                    : abL('Diese Woche wurde nach Ihrer Freigabe geändert. Bitte erneut prüfen.',
+                          'This week was changed after your approval. Please review it again.')) + '</p>';
             } else if (st === 'nachgebessert') {
                 fuss = '<p class="abk-hint">' + abL(
                     'Sie hatten diese Woche zurückgegeben. Sie wurde überarbeitet und liegt wieder bei Ihnen.',
@@ -2265,6 +2273,7 @@
                         : fx.widerruft ? abL('Freigabe widerrufen', 'approval revoked')
                         : abL('zurückgegeben', 'sent back')) +
                     (fx.ausbilder_name ? ', ' + esc(fx.ausbilder_name) : '') +
+                    (fx.mitgezogen ? ' (' + abL('früherer Betrieb', 'previous company') + ')' : '') +
                     (fx.anmerkung ? ' („' + esc(fx.anmerkung) + '“)' : '') + '</li>';
             }).join('');
             return '<details class="abk-verlauf"' + (b.ketteOk === false ? ' open' : '') + '>' +
@@ -2934,14 +2943,14 @@
             var box = $('abkVertretung');
             if (!box) return;
             box.innerHTML = '<p class="abk-einl-lade">' + abL('Code wird erzeugt …', 'Creating code …') + '</p>';
-            var code;
-            try { code = await BHB2B.einladungErstellen(7, 'ausbilder'); }
+            var einl;
+            try { einl = await BHB2B.einladungErstellen(7, 'ausbilder'); }
             catch (e) {
                 box.innerHTML = '<p class="abk-team-fehler" role="alert">' +
                     esc((e && e.message) || abL('Code konnte nicht erzeugt werden.', 'Could not create a code.')) + '</p>';
                 return;
             }
-            box.innerHTML = einlPanel(code, 'ausbilder', 'abkVertretung');
+            box.innerHTML = einlPanel(einl, 'ausbilder', 'abkVertretung');
             qrZeichnen(box);
         };
 
@@ -4166,7 +4175,9 @@
         // waeren dieselbe Falle wie zwei Regler auf einen Zustand: sie driften.
         // `boxId` sagt, welcher Behaelter beim Verwerfen geleert wird; ohne das
         // raeumte ein Verwerfen im Team-Panel die Azubi-Einladung darueber weg.
-        function einlPanel(code, rolle, boxId) {
+        // `einl` = { id, code }. Den Code gibt es nur hier: die Datenbank behaelt nur seinen Pruefwert.
+        function einlPanel(einl, rolle, boxId) {
+            var code = einl.code;
             var link = location.origin + abL('/berichtsheft/', '/en/berichtsheft/');
             var vertretung = rolle === 'ausbilder';
             var bis = fmtTagJahr(Date.now() + (vertretung ? 7 : 14) * 86400000);
@@ -4185,7 +4196,9 @@
                     'It is entered on ' + link.replace(/^https?:[/][/]/, '') + ' under “Company & chamber”. The QR code opens exactly that place.') + ' ' + (vertretung
                     ? abL('Wer ihn einlöst, darf danach dieselben Wochen abzeichnen wie Sie. Geben Sie ihn nur an Personen weiter, die vertreten sollen.',
                           'Whoever redeems it can then sign off the same weeks you can, so only pass it to people who are meant to stand in.')
-                    : abL('Danach erscheinen die Wochen hier.', 'After that the weeks show up here.')) + '</p>' +
+                    : abL('Danach erscheinen die Wochen hier.', 'After that the weeks show up here.')) + ' ' +
+                abL('Der Code wird nur jetzt angezeigt. Geht er verloren, erzeugen Sie einfach einen neuen.',
+                    'The code is only shown now. If it gets lost, simply create a new one.') + '</p>' +
                 '<div class="abv-knoepfe">' +
                 '<button type="button" class="abv-knopf is-haupt abk-kopieren" onclick="abkCodeKopieren(\'' + esc(code) + '\', this)">' +
                 '<span>' + abL('Code kopieren', 'Copy code') + '</span></button>' +
@@ -4196,7 +4209,7 @@
                 // und ein Code, den man nicht mehr los wird, steht sonst fuer
                 // immer in der Liste im Berichtsheft.
                 '<button type="button" class="abk-imp-btn abk-verwerfen" ' +
-                'onclick="abkCodeVerwerfen(\'' + esc(code) + '\',\'' + esc(boxId) + '\')">' +
+                'onclick="abkCodeVerwerfen(\'' + esc(einl.id) + '\',\'' + esc(boxId) + '\')">' +
                 '<span>' + abL('Verwerfen', 'Discard') + '</span></button></div></div>' +
                 '</section>';
         }
@@ -4228,14 +4241,14 @@
             einladungOffen = true;
             wocheOffen(false);
             box.innerHTML = '<p class="abk-einl-lade">' + abL('Code wird erzeugt …', 'Creating code …') + '</p>';
-            var code;
-            try { code = await BHB2B.einladungErstellen(14, 'azubi'); }
+            var einl;
+            try { einl = await BHB2B.einladungErstellen(14, 'azubi'); }
             catch (e) {
                 box.innerHTML = '<p class="abk-einl-lade is-fehler" role="alert">' +
                     esc((e && e.message) || abL('Code konnte nicht erzeugt werden.', 'Could not create a code.')) + '</p>';
                 return;
             }
-            box.innerHTML = einlPanel(code, 'azubi', 'abkEinladung');
+            box.innerHTML = einlPanel(einl, 'azubi', 'abkEinladung');
             qrZeichnen(box);
             var c = box.querySelector('.abk-einl');
             if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -4244,13 +4257,13 @@
         // Einen noch nicht eingeloesten Code wieder wegraeumen. Ein bereits
         // eingeloester bleibt stehen — er belegt, auf welchem Weg ein Azubi
         // in den Betrieb gekommen ist; die Policy einl_delete setzt das durch.
-        window.abkCodeVerwerfen = async function (code, boxId) {
+        window.abkCodeVerwerfen = async function (id, boxId) {
             var box = $(boxId || 'abkEinladung');
             if (!box) return;
             var btn = box.querySelector('.abk-verwerfen');
             if (btn) btn.disabled = true;
             try {
-                await BHB2B.einladungLoeschen(code);
+                await BHB2B.einladungLoeschen(id);
                 box.innerHTML = '<p class="abk-einl-lade" role="status">' +
                     abL('Code verworfen. Er lässt sich nicht mehr einlösen.', 'Code discarded. It can no longer be redeemed.') + '</p>';
                 if (!boxId || boxId === 'abkEinladung') einladungOffen = false;
@@ -5038,13 +5051,12 @@
 
         window.abkCodeKopieren = async function (code, btn) {
             var b = btn && btn.querySelector('span');
-            try {
-                await navigator.clipboard.writeText(code);
-                if (!b || b.dataset.text) return;
-                b.dataset.text = b.textContent;
-                b.textContent = abL('Kopiert', 'Copied');
-                setTimeout(function () { b.textContent = b.dataset.text; delete b.dataset.text; }, 1800);
-            } catch (e) { /* dann eben von Hand */ }
+            var ok = true;
+            try { await navigator.clipboard.writeText(code); } catch (e) { ok = false; }
+            if (!b || b.dataset.text) return;
+            b.dataset.text = b.textContent;
+            b.textContent = ok ? abL('Kopiert', 'Copied') : abL('Bitte von Hand kopieren', 'Please copy by hand');
+            setTimeout(function () { b.textContent = b.dataset.text; delete b.dataset.text; }, ok ? 1800 : 4000);
         };
 
         function kontoBusy(card, on) {

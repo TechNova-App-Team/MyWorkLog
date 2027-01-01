@@ -21,6 +21,7 @@ ok([V, S, D].every((t) => t.includes('Irland')) && !/Supabase Inc/.test(V + S + 
 ok([V, D].every((t) => t.includes('Supabase Pte. Ltd.')) && [V, S, D].every((t) => /Singapur/.test(t)), 'Vertragspartner Supabase Pte. Ltd., Singapur');
 ok([V, S, D].every((t) => /innerhalb von 30 Tagen/.test(t)), 'Loeschung 30 Tage nach Vertragsende');
 ok(/Sicherungskopie der Datenbank gibt es zurzeit nicht/.test(V) && /Sicherungskopie der Datenbank gibt es zurzeit nicht/.test(S), 'fehlende Sicherung steht in Vertrag und Seite (nach einem Wechsel auf Supabase Pro beide aendern)');
+ok([V, S].every((t) => /zu einem anderen Betrieb, nimmt er sein Heft mit/.test(t)) && /einen neuen Betrieb, sieht dieser das ganze Heft/.test(D), 'Betriebswechsel an allen drei Stellen');
 ok([V, S].every((t) => /KI-Werkzeuge/.test(t) && /keine Wochentexte, Namen oder E-Mail-Adressen/.test(t)), 'KI-Zusage in beiden');
 ok([V, S].every((t) => /nicht Ende-zu-Ende-verschlüsselt/.test(t)) && /nicht Ende-zu-Ende-verschlüsselt/.test(D), 'kein Versprechen von Ende-zu-Ende');
 ok(/auch angefangene/.test(S) && /auch angefangene/.test(A) && !/die eingereichten Wochen im Bereich/.test(A), 'FAQ verschweigt angefangene Wochen nicht (es geht das ganze Heft hoch)');

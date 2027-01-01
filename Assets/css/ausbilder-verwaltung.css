@@ -278,6 +278,7 @@ body.is-konto .abp-kauf :is(input, button):focus-visible { outline-color: var(--
     .abv-qr { width: 96px; height: 96px; }
     .abk-einl-code { grid-column: 1 / -1; margin-top: 18px; }
     .abk-einl-code code { font-size: 1.5rem; }
+    #abkVertretung .abk-einl-code code { font-size: clamp(1rem, 5.6vw, 1.5rem); }   /* 16 statt 12 Zeichen, sonst breiter als das Handy */
     .abk-einl .abv-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .abk-einl .abk-verwerfen { grid-column: 1 / -1; }
 

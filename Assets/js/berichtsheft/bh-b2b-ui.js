@@ -222,8 +222,8 @@
             '<div class="b2b-body">' +
             b2bL('Du bist beigetreten bei ', 'You joined ') +
             '<strong>' + esc(st.name || b2bL('einem Betrieb ohne Namen', 'a company with no name')) + '</strong>' +
-            b2bL('. Ab der Bestätigung kann dieser Betrieb deine Berichte lesen und abzeichnen.',
-                '. Once confirmed, this company can read and sign off your reports.') +
+            b2bL('. Ab der Bestätigung kann dieser Betrieb dein ganzes Heft lesen und abzeichnen, auch Wochen aus einem früheren Betrieb. Was dort schon abgezeichnet ist, bleibt abgezeichnet.',
+                '. Once confirmed, this company can read and sign off your whole report book, including weeks from a previous company. Weeks already signed off there stay signed off.') +
             domainZeile(st) +
             '<span class="b2b-muted">' + b2bL(
                 'Stimmt der Betrieb nicht mit deinem Ausbildungsbetrieb überein, löse die Verbindung.',
@@ -280,6 +280,11 @@
             { day: '2-digit', month: '2-digit', year: 'numeric' });
     }
 
+    let umzugGemeldet = false;   // je Seitenaufruf ein Hinweis, der Abgleich laeuft auch bei jedem Tab-Wechsel
+
+    // Der eben erzeugte Code { id, code }. Die Datenbank kennt nur seinen Pruefwert, nach dem Neuladen ist er weg.
+    let frischerCode = null;
+
     function zeigeAusbilder(st, einladungen, azubiN) {
         const liste = (einladungen || []).map(function (e) {
             const zustand = e.benutzt
@@ -292,10 +297,13 @@
             // kam. Dieselbe Grenze steht in der Policy `einl_delete`; hier
             // wird sie nur angezeigt.
             const loeschbar = !e.benutzt;
+            const frisch = frischerCode && frischerCode.id === e.id;
+            const code = frisch ? frischerCode.code : e.kopierbar ? e.code : '';
+            const name = b2bL('Einladung vom ', 'Invitation from ') + datumKurz(e.erstelltAt);
             return '<div class="b2b-code ' + (e.benutzt || e.abgelaufen ? 'is-used' : '') + '">' +
-                '<code>' + esc(e.code) + '</code>' +
-                (e.benutzt || e.abgelaufen ? ''
-                    : '<button class="b2b-copy" onclick="b2bCodeKopieren(\'' + esc(e.code) + '\')">' +
+                (code ? '<code>' + esc(code) + '</code>' : '<span class="b2b-code-name">' + esc(name) + '</span>') +
+                (!code || e.benutzt || e.abgelaufen ? ''
+                    : '<button class="b2b-copy" onclick="b2bCodeKopieren(\'' + esc(code) + '\')">' +
                       b2bL('Kopieren', 'Copy') + '</button>') +
                 // Seit es Vertretungscodes gibt, sind zwei Sorten in der
                 // Liste. Ohne Marke sieht ein Code, der jemanden zum
@@ -304,13 +312,16 @@
                     ? '<span class="b2b-code-state">' + b2bL('Vertretung', 'Deputy') + '</span>' : '') +
                 '<span class="b2b-code-state">' + esc(zustand) + '</span>' +
                 (loeschbar
-                    ? '<button class="b2b-code-weg" onclick="b2bCodeLoeschen(\'' + esc(e.code) + '\')" ' +
-                      'aria-label="' + esc(b2bL('Code ', 'Code ') + e.code + b2bL(' löschen', ' delete')) + '" ' +
-                      'title="' + esc(b2bL('Code löschen', 'Delete code')) + '">' +
+                    ? '<button class="b2b-code-weg" onclick="b2bCodeLoeschen(\'' + esc(e.id) + '\')" ' +
+                      'aria-label="' + esc(b2bL(name + ' löschen', 'Delete ' + name.toLowerCase())) + '" ' +
+                      'title="' + esc(b2bL('Einladung löschen', 'Delete invitation')) + '">' +
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
                       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                       '<path d="M18 6 6 18M6 6l12 12"/></svg></button>'
                     : '') +
+                (frisch ? '<span class="b2b-code-hinweis">' + b2bL(
+                    'Gib den Code jetzt weiter. Nach dem Schließen der Seite lässt er sich nicht mehr anzeigen.',
+                    'Pass the code on now. Once you close this page it cannot be shown again.') + '</span>' : '') +
                 '</div>';
         }).join('');
 
@@ -419,21 +430,20 @@
     // Bewusst mit Rueckfrage: der Code ist unwiederbringlich weg, und wer ihn
     // schon verschickt hat, macht damit still eine Einladung ungueltig, die
     // beim Azubi noch im Chat steht.
-    window.b2bCodeLoeschen = async function (code) {
+    window.b2bCodeLoeschen = async function (id) {
         const ok = await frage({
-            title: b2bL('Einladungscode löschen?', 'Delete invite code?'),
-            text: b2bL('Wer ihn schon bekommen hat, kann damit nicht mehr beitreten. Bereits verbundene Azubis bleiben im Betrieb.',
-                       'Anyone who already received it will no longer be able to join. Trainees already connected stay in the company.'),
-            code: code,
-            confirmText: b2bL('Code löschen', 'Delete code')
+            title: b2bL('Einladung löschen?', 'Delete invitation?'),
+            text: b2bL('Wer den Code schon bekommen hat, kann damit nicht mehr beitreten. Bereits verbundene Azubis bleiben im Betrieb.',
+                       'Anyone who already received the code will no longer be able to join. Trainees already connected stay in the company.'),
+            confirmText: b2bL('Einladung löschen', 'Delete invitation')
         });
         if (!ok) return;
         try {
-            await BHB2B.einladungLoeschen(code);
-            toast(b2bL('Code gelöscht.', 'Code deleted.'), 'success');
+            await BHB2B.einladungLoeschen(id);
+            toast(b2bL('Einladung gelöscht.', 'Invitation deleted.'), 'success');
             await aktualisieren(true);
         } catch (e) {
-            toast(e && e.message || b2bL('Code konnte nicht gelöscht werden.', 'Could not delete the code.'), 'error');
+            toast(e && e.message || b2bL('Einladung konnte nicht gelöscht werden.', 'Could not delete the invitation.'), 'error');
         }
     };
 
@@ -441,9 +451,10 @@
         const btn = document.getElementById('b2bCodeBtn');
         if (btn) btn.disabled = true;
         try {
-            const code = await BHB2B.einladungErstellen(14);
-            try { await navigator.clipboard.writeText(code); } catch (e) { /* ok */ }
-            toast(b2bL('Neuer Code: ', 'New code: ') + code + b2bL(' (kopiert)', ' (copied)'), 'success');
+            frischerCode = await BHB2B.einladungErstellen(14);
+            let kopiert = true;
+            try { await navigator.clipboard.writeText(frischerCode.code); } catch (e) { kopiert = false; }
+            toast(b2bL('Neuer Code: ', 'New code: ') + frischerCode.code + (kopiert ? b2bL(' (kopiert)', ' (copied)') : ''), 'success');
             await aktualisieren(true);
         } catch (e) {
             toast(e && e.message || b2bL('Code konnte nicht erstellt werden.', 'Could not create a code.'), 'error');
@@ -463,8 +474,8 @@
     window.b2bVerbindungLoesen = async function () {
         const ok = await frage({
             title: b2bL('Verbindung zum Betrieb lösen?', 'Disconnect from the company?'),
-            text: b2bL('Deine Berichte bleiben hier erhalten. Bereits abgezeichnete Wochen behalten ihre Bestätigung.',
-                       'Your reports stay here. Weeks already signed off keep their approval.'),
+            text: b2bL('Dein Heft bleibt dir komplett erhalten, abgezeichnete Wochen bleiben abgezeichnet. Der Betrieb bekommt nichts Neues mehr und behält eine Kopie vom jetzigen Stand. Verbindest du später einen anderen Betrieb, geht dein ganzes Heft mit.',
+                       'You keep your whole report book, and signed-off weeks stay signed off. The company receives nothing new and keeps a copy of the current state. If you connect another company later, your whole book goes with you.'),
             confirmText: b2bL('Verbindung lösen', 'Disconnect')
         });
         if (!ok) return;
@@ -493,6 +504,8 @@
         let n = 0;
         for (const r of reports) {
             const a = map[String(r.id)];
+            // Nach einem Betriebswechsel gilt die Rueckgabe des frueheren Betriebs nicht mehr, die Woche ist wieder offen.
+            if (a === null && r.approval && r.approval.server) { delete r.approval; n++; }
             if (!a) continue;
             const geprueft = JSON.stringify(r);
             if (a.state === 'approved' && a.pruefsumme && BHB2B.berichtVeraendert) {
@@ -793,9 +806,7 @@
         if (erOffen.length && typeof mwlEvent === 'function') mwlEvent('b2b_erinnerung_gezeigt', { anzahl: erOffen.length });
     }
 
-    // Neuen Bericht fuer genau diese Woche oeffnen. Die Felder werden NACH
-    // openNewReportModal() gesetzt, weil das Formular dort auf die laufende
-    // Woche zurueckgesetzt und ein Entwurf eingespielt wird.
+    // Neuen Bericht fuer genau diese Woche oeffnen, samt dem, was dort offen blieb.
     window.b2bErWoche = function (montag) {
         if (typeof openNewReportModal !== 'function') return;
         const d = erMontag(montag);
@@ -888,7 +899,16 @@
             // Unabhaengig von der Gegenbestaetigung: die Erinnerung ist eine
             // Nachricht an den Azubi, kein Hochladen.
             erLaden();
-            if (!offen) await berichteHochladen();
+            // Scheitert der Umzug, auch nichts einzeln hochladen: sonst waere das Heft auf zwei Betriebe verteilt.
+            // Der naechste Abgleich versucht es wieder.
+            if (!offen) {
+                if (await BHB2B.heftUmziehen()) await berichteHochladen();
+                else if (navigator.onLine && !umzugGemeldet) {
+                    umzugGemeldet = true;
+                    toast(b2bL('Der Abgleich mit deinem Betrieb hat gerade nicht geklappt. Er startet beim nächsten Öffnen erneut, dein Heft ist hier sicher.',
+                               'Syncing with your company did not work just now. It will try again next time you open this page, your book is safe here.'), 'warning');
+                }
+            }
             const map = await BHB2B.freigabenRunter();
             const geaendert = await freigabenEinspielen(map);
             if (geaendert) {

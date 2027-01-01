@@ -97,14 +97,14 @@ try {
     const st = await tr(`betrieb_mitglieder?user_id=eq.${trId}&betrieb_id=eq.${betriebId}&select=rolle`);
     ok(st.body?.[0]?.rolle === 'ausbilder', 'Gruender ist Ausbilder des Betriebs');
 
-    const code = 'E2E-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-    const inv = await tr('einladungen', {
-        method: 'POST', body: JSON.stringify({
-            code, betrieb_id: betriebId, rolle: 'azubi', erstellt_von: trId,
-            laeuft_ab: new Date(Date.now() + 864e5).toISOString(),
-        }),
-    });
-    ok(inv.status === 201, 'Ausbilder legt einen Einladungscode an');
+    const inv = await rpc(trTok, 'einladung_anlegen', { p_rolle: 'azubi', p_tage: 1 });
+    const code = inv.body?.code, codeId = inv.body?.id;
+    ok(/^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(code || ''), 'Ausbilder legt einen Einladungscode an');
+    const klartext = await tr(`einladungen?id=eq.${codeId}&select=code`);
+    ok(/^E-[0-9A-F]{8}$/.test(klartext.body?.[0]?.code || ''), 'in der Datenbank steht nur eine Kennung, nicht der Code');
+    ok((await tr(`einladungen?id=eq.${codeId}&select=code_hash`)).status >= 400, 'der Pruefwert ist nicht lesbar');
+    ok((await tr(`einladungen?id=eq.${codeId}&select=id`, { method: 'PATCH', body: JSON.stringify({ rolle: 'ausbilder' }) })).status >= 400,
+        'eine Einladung laesst sich nachtraeglich nicht aendern');
 
     const j = await rpc(azTok, 'einladung_einloesen', { p_code: code, p_anzeige_name: 'E2E Azubi' });
     ok(j.status === 200 && j.body === betriebId, 'einladung_einloesen verbindet den Azubi');
@@ -112,30 +112,24 @@ try {
     // ── Einladungscodes wegraeumen (Policy einl_delete) ──────────────────
     // Ein versehentlich erzeugter Code muss weg koennen. Ein EINGELOESTER
     // nicht: er belegt, auf welchem Weg der Azubi in den Betrieb kam.
-    const wegCode = 'E2E-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-    await tr('einladungen', {
-        method: 'POST', body: JSON.stringify({
-            code: wegCode, betrieb_id: betriebId, rolle: 'azubi', erstellt_von: trId,
-            laeuft_ab: new Date(Date.now() + 864e5).toISOString(),
-        }),
-    });
-    const codeWeg = await tr(`einladungen?code=eq.${wegCode}&benutzt_von=is.null`, { method: 'DELETE' });
+    const wegId = (await rpc(trTok, 'einladung_anlegen', { p_rolle: 'azubi', p_tage: 1 })).body?.id;
+    const codeWeg = await tr(`einladungen?id=eq.${wegId}&benutzt_at=is.null&select=id`, { method: 'DELETE' });
     ok(Array.isArray(codeWeg.body) && codeWeg.body.length === 1, 'Ausbilder loescht einen unbenutzten Code');
-    const wegNach = await tr(`einladungen?code=eq.${wegCode}&select=code`);
+    const wegNach = await tr(`einladungen?id=eq.${wegId}&select=id`);
     ok((wegNach.body || []).length === 0, 'und er ist danach wirklich weg');
 
     // Der oben eingeloeste `code` darf NICHT verschwinden. PostgREST meldet
     // ein von RLS verworfenes DELETE nicht als Fehler, sondern als 0 Zeilen —
     // deshalb wird hier BEIDES geprueft.
-    const benutztWeg = await tr(`einladungen?code=eq.${code}`, { method: 'DELETE' });
+    const benutztWeg = await tr(`einladungen?id=eq.${codeId}&select=id`, { method: 'DELETE' });
     ok(Array.isArray(benutztWeg.body) && benutztWeg.body.length === 0,
         'DELETE auf einen eingeloesten Code loescht nichts (Policy)');
-    const nochDa = await tr(`einladungen?code=eq.${code}&select=code,benutzt_von`);
+    const nochDa = await tr(`einladungen?id=eq.${codeId}&select=id,benutzt_von`);
     ok((nochDa.body || []).length === 1 && nochDa.body[0].benutzt_von,
         'der eingeloeste Code steht weiterhin als Nachweis da');
 
     // Gegenprobe: der Azubi darf ueberhaupt keine Codes anfassen.
-    const azWeg = await az(`einladungen?code=eq.${code}`, { method: 'DELETE' });
+    const azWeg = await az(`einladungen?id=eq.${codeId}&select=id`, { method: 'DELETE' });
     ok(!Array.isArray(azWeg.body) || azWeg.body.length === 0,
         'Azubi kann keinen Code loeschen');
 
@@ -457,14 +451,9 @@ try {
     ok(azQuitt.status >= 400, 'Azubi kann nicht quittieren (nur Ausbilder)');
 
     // ── Urlaubsvertretung: zweiter Ausbilder ────────────────────────────
-    const vertCode = 'E2E-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-    const vertInv = await tr('einladungen', {
-        method: 'POST', body: JSON.stringify({
-            code: vertCode, betrieb_id: betriebId, rolle: 'ausbilder', erstellt_von: trId,
-            laeuft_ab: new Date(Date.now() + 864e5).toISOString(),
-        }),
-    });
-    ok(vertInv.status === 201 && vertInv.body?.[0]?.rolle === 'ausbilder',
+    const vertInv = await rpc(trTok, 'einladung_anlegen', { p_rolle: 'ausbilder', p_tage: 1 });
+    const vertCode = vertInv.body?.code;
+    ok(vertInv.status === 200 && vertInv.body?.rolle === 'ausbilder',
         'Ausbilder legt einen Vertretungscode an');
 
     // 🔴 Der teuerste Fall: ein Azubi, der an einen Vertretungscode kommt,
@@ -495,7 +484,7 @@ try {
     const schieb = await az(`berichte?id=eq.${berichtId}`, {
         method: 'PATCH', body: JSON.stringify({ betrieb_id: fremdeId }),
     });
-    ok(schieb.status >= 400 && /verschoben/.test(schieb.body?.message || ''),
+    ok(schieb.status >= 400 && /nur in einem Betrieb/.test(schieb.body?.message || ''),
         'Azubi kann einen Bericht nicht in einen fremden Betrieb schieben (Trigger)');
     const nochHier = await tr(`berichte?id=eq.${berichtId}&select=betrieb_id`);
     ok(nochHier.body?.[0]?.betrieb_id === betriebId, 'und der Bericht steht weiter im Betrieb');

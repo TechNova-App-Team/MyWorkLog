@@ -15,7 +15,7 @@ Lokal zuerst · offline nutzbar · ohne Konto · kostenlos · quelloffen
 <br>
 
 [![Live](https://img.shields.io/badge/myworklog.de-online-a855f7?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0a12)](https://myworklog.de/)
-[![Version](https://img.shields.io/badge/version-10.9.5-7c3aed?style=for-the-badge&logo=git&logoColor=white&labelColor=0a0a12)](#versionierung)
+[![Version](https://img.shields.io/badge/version-10.9.6-7c3aed?style=for-the-badge&logo=git&logoColor=white&labelColor=0a0a12)](#versionierung)
 [![PWA](https://img.shields.io/badge/PWA-installierbar-10b981?style=for-the-badge&logo=pwa&logoColor=white&labelColor=0a0a12)](https://myworklog.de/)
 [![License](https://img.shields.io/badge/Lizenz-MIT-eab308?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=0a0a12)](Rechtliches/LICENSE.md)
 
@@ -245,15 +245,15 @@ Eine Version je Änderung, Schema `X.Y.Z` mit Überlauf bei `Z = 19` und `Y = 9`
 <!-- Der Block bis changelog:end wird beim Version-Bump von tools/stamp-assets.js neu geschrieben — nicht von Hand pflegen. -->
 <!-- changelog:start -->
 
-Aktuelle Version: **v10.9.5** · 2027-01-01
+Aktuelle Version: **v10.9.6** · 2027-01-02
 
 | Version | Datum | Was ist anders |
 |---|---|---|
-| **10.9.5** | 2027-01-01 | Angefangene Berichte gehen beim Zurückwischen nicht mehr verloren |
+| **10.9.6** | 2027-01-02 | Beim Betriebswechsel geht das ganze Berichtsheft mit |
+| 10.9.5 | 2027-01-01 | Angefangene Berichte gehen beim Zurückwischen nicht mehr verloren |
 | 10.9.4 | 2027-01-01 | IHK-Wochen brauchen nach einer Änderung eine neue Unterschrift |
 | 10.9.3 | 2027-01-01 | Gesetzliche Feiertage stehen von selbst da |
 | 10.9.2 | 2027-01-01 | Unterricht fällt aus: Schule und Betrieb am selben Tag |
-| 10.9.1 | 2026-12-31 | Neue Startseite: Aus Zetteln wird dein Berichtsheft |
 
 <!-- changelog:end -->
 

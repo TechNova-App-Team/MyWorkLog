@@ -281,6 +281,9 @@
     min-width: 0;
 }
 
+.b2b-code-name { color: var(--text-main); }
+.b2b-code-hinweis { flex: 1 0 100%; color: var(--text-muted); line-height: 1.45; }
+
 .b2b-code .b2b-code-state {
     margin-left: auto;
     font-size: 0.72rem;
@@ -291,10 +294,15 @@
     color: var(--text-dim);
     text-decoration: line-through;
 }
+.b2b-code.is-used .b2b-code-name { color: var(--text-dim); }
 
 /* Code wegraeumen. Zurueckhaltend, weil er neben dem Code steht und nicht die
    Hauptaktion ist — Farbe bekommt er erst beim Ueberfahren. */
+.b2b-code:has(.b2b-code-weg) { position: relative; padding-right: 42px; }
 .b2b-code-weg {
+    position: absolute;   /* schmal rutschte er sonst allein in die naechste Zeile */
+    top: 7px;
+    right: 9px;
     appearance: none;
     display: inline-flex;
     align-items: center;

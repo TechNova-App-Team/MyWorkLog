@@ -153,22 +153,20 @@ ok(bhIsLocked({ approval: I.zeileZuApproval(f) }) === true, 'approved sperrt den
 ok(bhIsLocked({ approval: I.zeileZuApproval({ entscheidung: 'rejected' }) }) === false,
     'rejected sperrt nicht');
 
-// ── neuerCode ────────────────────────────────────────────────────────────
-gruppe('neuerCode — lesbar und kollisionsarm');
-
-const codes = new Set();
-let formOk = 0;
-for (let i = 0; i < 500; i++) {
-    // deterministische Attrappe oben liefert immer denselben Code — fuer die
-    // Formpruefung reicht das; fuer Kollision echte Zufallswerte einspielen.
-    sandbox.crypto.getRandomValues = (arr) => { for (let j = 0; j < arr.length; j++) arr[j] = Math.floor(Math.random() * 256); return arr; };
-    const c = I.neuerCode();
-    if (/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{3}-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{3}-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{3}$/.test(c)) formOk++;
-    codes.add(c);
+// ── geltendeEntscheidung: nach einem Betriebswechsel ─────────────────────
+gruppe('geltendeEntscheidung — was nach einem Betriebswechsel gilt');
+{
+    const e = (betrieb_id, entscheidung) => ({ betrieb_id, entscheidung });
+    const g = I.geltendeEntscheidung;
+    ok(g([], 'B') === null, 'keine Entscheidung → offen');
+    ok(g([e('A', 'rejected'), e('A', 'approved')], 'B')?.entscheidung === 'approved', 'abgezeichnet bleibt abgezeichnet');
+    ok(g([e('A', 'rejected')], 'B') === null, 'Rueckgabe des frueheren Betriebs gilt nicht mehr');
+    ok(g([e('A', 'approved'), e('A', 'rejected')], 'B') === null, 'eine dort widerrufene Freigabe auch nicht');
+    ok(g([e('A', 'approved'), e('B', 'rejected')], 'B')?.entscheidung === 'rejected', 'der neue Betrieb entscheidet zuletzt');
+    ok(g([e('A', 'approved'), e('B', 'rejected')], 'C') === null, 'dritter Betrieb: die ueberholte Freigabe lebt nicht wieder auf');
+    ok(g([e('A', 'approved'), e('B', 'rejected')], 'A') === null, 'auch nicht bei der Rueckkehr zum ersten Betrieb');
+    ok(g([e(null, 'approved')], 'B')?.entscheidung === 'approved', 'auch wenn der fruehere Betrieb geloescht ist');
 }
-ok(formOk === 500, 'jeder Code ist XXX-XXX-XXX aus dem verwechslungsarmen Alphabet', formOk + '/500');
-ok(!/[01OIl]/.test([...codes].join('')), 'kein 0, O, I, 1, l in den Codes');
-ok(codes.size >= 498, `500 Codes, ${codes.size} verschieden (praktisch keine Kollision)`);
 
 // ── freundlich ───────────────────────────────────────────────────────────
 gruppe('freundlich — Fehlertexte');
@@ -260,6 +258,17 @@ const bruch = I.ketteVerifizieren([
 ]);
 ok(bruch.ok === false && bruch.befund === 'kette-unterbrochen' && bruch.bei === 2,
     'Bruch an Position 2 wird erkannt');
+
+ok(I.ketteVerifizieren([
+    { betrieb_id: 'A', pruefsumme: 'A', prev_pruefsumme: null },
+    { betrieb_id: 'B', pruefsumme: 'B', prev_pruefsumme: null },
+    { betrieb_id: 'A', pruefsumme: 'C', prev_pruefsumme: 'A' }
+]).ok === true, 'jeder Betrieb fuehrt seine eigene Kette');
+ok(I.ketteVerifizieren([
+    { betrieb_id: 'A', pruefsumme: 'A', prev_pruefsumme: null },
+    { betrieb_id: 'B', pruefsumme: 'B', prev_pruefsumme: null },
+    { betrieb_id: 'B', pruefsumme: 'C', prev_pruefsumme: 'A' }
+]).ok === false, 'ein Bruch innerhalb eines Betriebs faellt weiter auf');
 
 // ── freigabeSignaturText ──────────────────────────────────────────────
 gruppe('freigabeSignaturText — beide Seiten bauen ihn gleich');
