@@ -125,6 +125,9 @@ function dnTypeRgb(t) { return (typeof getTypeRgb === 'function') ? getTypeRgb(t
 function dnByDate() {
     const m = {};
     (data.entries || []).forEach(function (e) { if (e && e.date) (m[e.date] = m[e.date] || []).push(e); });
+    // Wer am Feiertag stempelt, arbeitet: der automatische Eintrag zaehlt nicht obendrauf.
+    const h = dnISO(new Date());
+    if (m[h] && dnTimerState() !== 'off') m[h] = m[h].filter(function (e) { return !istAutoFeiertag(e); });
     return m;
 }
 function dnTimerState() {
@@ -160,7 +163,7 @@ function dnTotal() { let t = 0; (data.entries || []).forEach(function (e) { t +=
 // doppelt) mal 30 Arbeitstage. Unter 20 Arbeitstagen gibt es keine Zahl, nur den Stand.
 const DN_PROG_MIN = 20;
 function dnProjection() {
-    const work = (data.entries || []).filter(function (e) { return ['work', 'school', 'vacation', 'sick', 'holiday', 'gleittag'].indexOf(e.type) >= 0; });
+    const work = (data.entries || []).filter(function (e) { return ['work', 'school', 'vacation', 'sick', 'holiday', 'gleittag'].indexOf(e.type) >= 0 && !istAutoFeiertag(e); });
     if (work.length < DN_PROG_MIN) return { ok: false, n: work.length };
     const cut = dnAdd(dnToday(), -60); let ws = 0, w = 0;
     work.forEach(function (e) { const k = dnParse(e.date) >= cut ? 2 : 1; ws += (parseFloat(e.diff) || 0) * k; w += k; });
@@ -279,7 +282,7 @@ function dnWrapHandleEntry() {
 function dnLayout() {
     const s = (data.settings && data.settings.dashLayout) || {};
     const order = (Array.isArray(s.order) ? s.order : []).filter(function (id) { return DN_MODS[id]; });
-    if (!order.length && (data.entries || []).some(e => Number.isFinite(e.id) && e.id < DN_HEFT_START)) {
+    if (!order.length && (data.entries || []).some(e => Number.isFinite(e.id) && e.id < DN_HEFT_START && e.autoFeiertag === undefined)) {
         order.push(...DN_DEFAULT.order.filter(id => id !== 'heft'));
     }
     DN_DEFAULT.order.forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });   // neue Module haengen hinten an
@@ -755,7 +758,7 @@ function dnWeekDays(by) {
         let s;
         if (h > 0.004) s = (soll > 0 && h < soll - 0.05) ? 'part' : 'done';
         else if (!soll) s = 'free';
-        else if (past && dnFreeDays().indexOf(k) >= 0) s = 'free';
+        else if (past && (dnFreeDays().indexOf(k) >= 0 || sichererFeiertag(k))) s = 'free';
         else s = past ? ((first && k > first) ? 'miss' : 'open') : 'future';
         if (list.some(function (e) { return dnCat(e.type) === 'other'; })) s = 'done';
         out.push({ d: d, k: k, list: list, soll: soll, h: h, s: s, isToday: isToday, label: dnDayLabel(list) });
@@ -863,7 +866,7 @@ function dnRenderWeek(full, by) {
 function dnLiveH() {
     const today = dnToday(), k = dnISO(today), list = dnByDate()[k] || [];
     let h = list.reduce(function (a, e) { return a + dnEntryH(e); }, 0) + dnTimerH();
-    if (!list.length && dnTimerState() === 'off') {
+    if (list.every(istAutoFeiertag) && dnTimerState() === 'off') {
         try {
             const dr = JSON.parse(localStorage.getItem('mwl_entry_draft') || 'null');
             const m = dr && (dr.date || dr.dateStr) === k && !dr.end && /^(\d{1,2}):(\d{2})$/.exec(dr.start || '');
@@ -871,7 +874,7 @@ function dnLiveH() {
                 const el = (Date.now() - (today.getTime() + (+m[1] * 60 + +m[2]) * 6e4)) / 3.6e6;
                 const br = (data.settings && data.settings.break) || {};
                 const pause = el > (+br.thresh || 6) ? ((br.min || [])[today.getDay()] || 0) / 60 : 0;
-                if (el > 0) h += Math.max(0, el - pause);
+                if (el > 0) h = Math.max(0, el - pause);   // statt des automatischen Feiertags
             }
         } catch (e) { /* ohne Entwurf */ }
     }
@@ -1333,7 +1336,7 @@ function dnRenderDay(k, by, animate) {
     const diff = list.reduce(function (a, e) { return a + (parseFloat(e.diff) || 0); }, 0);
     const rows = list.map(function (e) {
         const span = (e.start && e.end) ? e.start + ' – ' + e.end : '';
-        const sub = [span, e.project, dnNote(e)].filter(Boolean).join(' · ');
+        const sub = [span, e.project, dnNote(e), istAutoFeiertag(e) ? dnT('automatisch', 'automatic') : ''].filter(Boolean).join(' · ');
         const icon = (typeof getTypeIconHTML === 'function') ? getTypeIconHTML(e.type, 16) : '';
         return '<button type="button" class="dn-ent" data-dn-edit="' + dnEsc(e.id) + '" style="--dn-rgb:' + dnTypeRgb(e.type) + '"><span class="dn-ent__ic">' + icon + '</span>' +
             '<span class="dn-ent__t"><b>' + dnEsc(dnTypeLabel(e.type)) + '</b><small>' + dnEsc(sub || dnT('ohne Zeitangabe', 'no times')) + '</small></span><span class="dn-ent__h">' + dnNum(dnEntryH(e), 2) + ' h</span></button>';
@@ -1374,8 +1377,9 @@ function dnMissingDays(by, today) {
     if (!first) return out;
     for (let i = DN_GAP_DAYS; i >= 1; i--) {
         const d = dnAdd(today, -i), k = dnISO(d);
-        // Ein kurzer Schultag ohne Zeit im Betrieb ist erst ein halber Tag.
-        if (k >= first && dnSoll(d) > 0 && (betriebFehltNoch(by[k]) || (k > first && !(by[k] || []).length)) && free.indexOf(k) < 0) out.push(d);
+        // Ein kurzer Schultag ohne Zeit im Betrieb ist erst ein halber Tag. Ein Feiertag fehlt nie,
+        // auch nicht, wenn der automatische Eintrag geloescht ist.
+        if (k >= first && dnSoll(d) > 0 && (betriebFehltNoch(by[k]) || (k > first && !(by[k] || []).length && !sichererFeiertag(k))) && free.indexOf(k) < 0) out.push(d);
     }
     return out;
 }

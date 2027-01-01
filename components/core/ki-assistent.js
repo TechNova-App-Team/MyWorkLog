@@ -95,7 +95,7 @@
         const an = mwlAnalyzeRows(rows);
         const bestehend = new Set(), soll = [];
         (data.entries || []).forEach(x => {
-            if (ausnahmeId && String(x.id) === ausnahmeId) return;
+            if ((ausnahmeId && String(x.id) === ausnahmeId) || istAutoFeiertag(x)) return;
             const jid = (typeof getEntryJobId === 'function') ? getEntryJobId(x) : (x.jobId || 'primary');
             bestehend.add(x.date + '|' + jid);
             if ((parseFloat(x.expected) || 0) > 0 && !istKurzerSchultag(x)) soll.push(x.date + '|' + jid);
@@ -422,14 +422,14 @@
 
     // Soll der Arbeitszeit an einem Schultag nachziehen und fuer Rueckgaengig merken, was vorher galt.
     function schultagAbgleichMitUndo(tage, undo) {
-        tage.forEach(t => {
-            const vorher = (data.entries || []).filter(e => e.date === t.datum).map(e => [e, e.expected, e.diff, e.timestamp]);
-            if (schultagAbgleichen(t.datum, t.job, t.soll || 0)) {
-                undo.push(() => vorher.forEach(([e, soll, diff, ts]) => { e.expected = soll; e.diff = diff; e.timestamp = ts; }));
-            }
-        });
+        const vorher = (data.entries || []).filter(e => tage.some(t => t.datum === e.date)).map(e => [e, e.expected, e.diff, e.timestamp, e.sollAnderswo]);
+        tage.forEach(t => schultagAbgleichen(t.datum, t.job, t.soll || 0));
+        sollNachtragen();   // liefe sonst erst in save(), und Rueckgaengig wuesste nichts davon
+        if (vorher.some(([e, soll]) => e.expected !== soll)) {
+            undo.push(() => vorher.forEach(([e, soll, diff, ts, anderswo]) => { e.expected = soll; e.diff = diff; e.timestamp = ts; e.sollAnderswo = anderswo; }));
+        }
     }
-    const schulSoll = e => (e.type === 'school' ? parseFloat(e.schoolSoll) || parseFloat(e.expected) || 0 : 0);
+    const schulSoll = e => (zaehltGanzenTag(e) ? parseFloat(e.schoolSoll) || parseFloat(e.expected) : 0);
 
     function ausfuehren(auftraege) {
         const undo = [];
@@ -449,7 +449,7 @@
                     id++;
                     data.entries.push(e);
                     undo.push(() => { data.entries = data.entries.filter(x => x.id !== e.id); });
-                    if (istKurzerSchultag(e)) tage.push({ datum: e.date, job: schulJob(e) });
+                    if (istKurzerSchultag(e) || e.type === 'holiday') tage.push({ datum: e.date, job: schulJob(e) });
                     z.neu++;
                 });
                 schultagAbgleichMitUndo(tage, undo);
@@ -477,7 +477,10 @@
                     if (!m.von) { m.von = ''; m.bis = ''; if (m.stunden == null) m.stunden = alt.worked; }
                     const r = kiaBaue([m], c.id)[0];
                     if (!r || !r.ok) { z.unbekannt++; return; }
-                    const neu = Object.assign({}, alt, r.entry, { id: alt.id, timestamp: alt.timestamp, geaendertVon: 'ki' });
+                    const neu = Object.assign({}, alt, r.entry, { id: alt.id, timestamp: Date.now(), geaendertVon: 'ki' });
+                    if (neu.autoFeiertag) neu.autoFeiertag = false;   // bearbeitet = eigener Eintrag
+                    if (neu.sollAnderswo && !r.entry.sollAnderswo) neu.sollAnderswo = false;   // Soll ist neu gerechnet
+                    if (neu.ohneSoll) neu.ohneSoll = false;
                     if (!istKurzerSchultag(r.entry)) { delete neu.schoolSoll; delete neu.schoolWeg; }
                     data.entries[idx] = neu;
                     undo.push(() => { const j = data.entries.findIndex(x => x.id === alt.id); if (j >= 0) data.entries[j] = alt; });

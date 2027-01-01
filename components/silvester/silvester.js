@@ -87,7 +87,7 @@
         let stunden = 0;
         const schule = new Set(), urlaub = new Set(), erfasst = new Set();
         eintraege.forEach(function (e) {
-            if (!e || typeof e.date !== 'string' || e.date.slice(0, 4) !== jahr || e.isPeriod) return;
+            if (!e || typeof e.date !== 'string' || e.date.slice(0, 4) !== jahr || e.isPeriod || e.autoFeiertag === true) return;
             erfasst.add(e.date);
             if (e.type === 'work') stunden += Number(e.worked) || 0;
             else if (e.type === 'school') schule.add(e.date);

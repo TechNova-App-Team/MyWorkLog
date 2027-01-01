@@ -52,6 +52,10 @@
             console.warn('⚠️ LocalStorage Cleanup fehlgeschlagen:', e);
         }
 
+        try { if (typeof sollNachtragen === 'function') sollNachtragen(); } catch (e) { console.warn('Tagessoll vor save():', e); }
+        // Vor dem Schreiben: der automatische Feiertag weicht einem eigenen Eintrag desselben Tages.
+        try { if (typeof feiertageAbgleichen === 'function') feiertageAbgleichen(); } catch (e) { console.warn('Feiertage vor save():', e); }
+
         try {
             // Backup snapshot (keep last 10) - lightweight safety net for debugging
             const backupsStr = localStorage.getItem('tg_pro_data_backups');

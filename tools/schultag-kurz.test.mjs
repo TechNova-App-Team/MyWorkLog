@@ -48,7 +48,7 @@ w.eval(`
     function getJobHours(j, d) { return (j === 'job2' ? JOB2.hours : data.settings.hours)[d]; }
     function getJobBreak() { return data.settings.break; }
     var formJob = 'primary'; function getFormJobId() { return formJob; }
-` + lies('components/dashboard/dashboard.js') + '\n'
+` + lies('Assets/js/feiertage.js') + '\n' + lies('components/core/vacation-holidays.js') + '\n' + lies('components/dashboard/dashboard.js') + '\n'
   + lies('components/core/school-rules.js') + '\n' + lies('components/core/entry-edit.js') + '\n'
   + funktion(utils, '    function undoDelete()') + '\n' + funktion(trash, '    function restoreSingleTrash(') + '\n'
   + funktion(lies('components/jobs/jobs.js'), '    function recomputeEntryForJob(') + '\n'

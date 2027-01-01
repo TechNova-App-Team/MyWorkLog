@@ -62,7 +62,8 @@
         // Advanced fields
         // Beim kurzen Schultag steht im Eintrag nur die Schulzeit als Soll; das Feld heisst
         // „Sollstunden fuer den Tag“ und zeigt den Tag.
-        editSollGeladen = String((istKurzerSchultag(entry) ? entry.schoolSoll : entry.expected) || '');
+        // Eine 0 steht nur da, wenn sie jemand von Hand gesetzt hat; leer heisst „rechnet die App“.
+        editSollGeladen = String((istKurzerSchultag(entry) ? entry.schoolSoll : entry.expected) || (entry.ohneSoll ? '0' : ''));
         document.getElementById('editInpExpected').value = editSollGeladen;
         edSchuleLaden(entry);
         document.getElementById('editInpDiff').value = entry.diff !== undefined ? (entry.diff >= 0 ? '+' : '') + entry.diff.toFixed(2) + 'h' : '';
@@ -482,7 +483,7 @@
         }
 
         const warKurz = istKurzerSchultag(entry);
-        const alt = { datum: entry.date, job: schulJob(entry), schule: entry.type === 'school', soll: parseFloat(warKurz ? entry.schoolSoll : entry.expected) || 0 };
+        const alt = { datum: entry.date, job: schulJob(entry), ganzerTag: zaehltGanzenTag(entry), soll: parseFloat(warKurz ? entry.schoolSoll : entry.expected) || 0 };
         let schulWerte = null;
         if (newType === 'school' && edSchuleKurz()) {
             schulWerte = kurzerSchultagWerte(document.getElementById('edSchoolStart').value, document.getElementById('edSchoolEnd').value, document.getElementById('edSchoolWeg').value, edSchuleSoll());
@@ -518,7 +519,7 @@
         // Calculate expected if not manually set
         const dayIndex = new Date(newDate).getDay();
         const jobDaySoll = (typeof getJobHours === 'function') ? getJobHours(entryJobId, dayIndex) : (data.settings.hours[dayIndex] || 0);
-        if (newType === 'school') {
+        if (newType === 'school' || (newType === 'holiday' && isNaN(newExpected))) {
             entry.expected = newExpected > 0 ? newExpected : jobDaySoll;
         } else if (!isNaN(newExpected)) {
             // Manuell gesetzt → exakt übernehmen
@@ -529,6 +530,9 @@
             // Nach einem kurzen Schultag gilt der Rest vom Tagessoll.
             entry.expected = arbeitsSoll(newDate, entryJobId, entry.id);
         }
+        const anderswo = isNaN(newExpected) && !entry.expected && sollStehtAnderswo(newDate, entryJobId, entry.id);
+        if (anderswo) entry.sollAnderswo = true; else if (entry.sollAnderswo) entry.sollAnderswo = false;
+        if (newExpected === 0 && !entry.expected) entry.ohneSoll = true; else if (entry.ohneSoll) entry.ohneSoll = false;
 
         // Type-specific logic
         if (!schulWerte) { delete entry.schoolSoll; delete entry.schoolWeg; }
@@ -555,12 +559,13 @@
 
         // Update timestamp for sync
         entry.timestamp = Date.now();
+        if (entry.autoFeiertag) entry.autoFeiertag = false;   // bearbeitet = eigener Eintrag (vacation-holidays.js)
 
         // Soll der Arbeitseintraege nachziehen: am neuen Tag und, wenn der Eintrag umgezogen ist
-        // oder keine Schule mehr ist, auch am alten. Von Hand gesetztes Soll bleibt stehen.
-        if (newType === 'school' || isNaN(newExpected)) schultagAbgleichen(newDate, entryJobId);
-        if (alt.datum !== newDate || alt.job !== entryJobId) schultagAbgleichen(alt.datum, alt.job, alt.schule ? alt.soll : 0);
-        else if (alt.schule && newType !== 'school') schultagAbgleichen(newDate, entryJobId, isNaN(newExpected) ? alt.soll : newExpected);
+        // oder keine Schule (kein Feiertag) mehr ist, auch am alten. Von Hand gesetztes Soll bleibt stehen.
+        if (zaehltGanzenTag(entry) || isNaN(newExpected)) schultagAbgleichen(newDate, entryJobId);
+        if (alt.datum !== newDate || alt.job !== entryJobId) schultagAbgleichen(alt.datum, alt.job, alt.ganzerTag ? alt.soll : 0);
+        else if (alt.ganzerTag && !zaehltGanzenTag(entry)) schultagAbgleichen(newDate, entryJobId, isNaN(newExpected) || newType === 'holiday' ? alt.soll : newExpected);
 
         // Split-Shift-Normalisierung: Tagessoll pro Tag nur einmal zählen
         try { if (typeof dedupeDayExpected === 'function') dedupeDayExpected(); } catch(e) {}

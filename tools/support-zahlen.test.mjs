@@ -19,7 +19,7 @@ function funktion(src, name) {
 }
 const dash = read('components/dashboard/dashboard.js');
 const extras = read('components/core/dashboard-extras.js');
-const dashSrc = [funktion(extras, 'getLastWorkday'), funktion(extras, 'isConsecutiveWorkDay'), funktion(dash, 'calculateStreak')].join('\n');
+const dashSrc = [funktion(read('components/core/school-rules.js'), 'istAutoFeiertag'), funktion(extras, 'getLastWorkday'), funktion(extras, 'isConsecutiveWorkDay'), funktion(dash, 'calculateStreak')].join('\n');
 
 function dashboardStreak(entries) {
     const f = new Function('data', dashSrc + '\nreturn calculateStreak();');
@@ -62,6 +62,8 @@ const faelle = [
     ['Luecke in der Mitte', [...reihe(10), ...reihe(30, 25)]],
     ['letzter Eintrag vor zwei Wochen', reihe(30, 14)],
     ['doppelte Eintraege am selben Tag', [...reihe(20), ...reihe(20)]],
+    ['automatische Feiertage mittendrin und am Anfang', reihe(40).map((e, i) => i % 6 ? e : Object.assign(e, { type: 'holiday', autoFeiertag: true }))],
+    ['nur automatische Feiertage', reihe(6).map(e => Object.assign(e, { type: 'holiday', autoFeiertag: true }))],
 ];
 
 console.log('── Support-Serie == Dashboard-Serie');

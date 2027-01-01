@@ -138,6 +138,8 @@
         
         // Kein Arbeitstag (Wochenende etc.) → keine Notifications
         if (todayExpected === 0) return;
+        // Gesetzlicher Feiertag, an dem niemand arbeitet
+        if (!(timer && timer.running) && sichererFeiertag(today) && !todayEntries.some(e => e.type !== 'holiday')) return;
         
         // Unter drei Minuten gilt als geschafft, sonst hiess es „Du brauchst noch 0.0h heute“.
         const deficit = todayExpected - todayWorked < 0.05 ? 0 : todayExpected - todayWorked;

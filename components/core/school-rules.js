@@ -104,9 +104,8 @@
         if(data.entries.some(e => e.date === dateISO && e.type === 'vacation')) return { isVocSchool:false, reason:'vacation' };
 
         // 2) Check public holidays via existing function getGermanHolidays
-        const year = date.getFullYear();
-        const holidays = getGermanHolidays(year).concat(getGermanHolidays(year+1));
-        if(holidays.find(h => h.date === dateISO)) return { isVocSchool:false, reason:'public-holiday' };
+        // Nur teilweise gueltige (Fronleichnam in Sachsen und Thueringen) zaehlen nicht: fast ueberall ist Schule.
+        if(getGermanHolidays(date.getFullYear()).some(h => h.date === dateISO && !h.teils)) return { isVocSchool:false, reason:'public-holiday' };
 
         // 3) Biweekly / multi-week rules (they take priority over weekly days)
         for(const r of (rules.biweekly||[])) {
@@ -224,6 +223,14 @@
 
     function istKurzerSchultag(e) { return !!e && e.type === 'school' && parseFloat(e.schoolSoll) > 0; }
 
+    // Von der App eingetragener gesetzlicher Feiertag (feiertageAbgleichen in vacation-holidays.js).
+    // Er weicht jedem eigenen Eintrag und traegt deshalb nirgends das Tagessoll.
+    function istAutoFeiertag(e) { return !!e && e.type === 'holiday' && e.autoFeiertag === true; }
+    // Zaehlt der Eintrag den ganzen Tag, sodass Arbeit daneben reines Plus ist?
+    function zaehltGanzenTag(e) {
+        return !!e && (e.type === 'school' || e.type === 'holiday') && !istAutoFeiertag(e) && (parseFloat(e.expected) || 0) > 0;
+    }
+
     // Angerechnete Zeit in Stunden. Die Pausen in der Schule bleiben drin. null = Zeiten unbrauchbar.
     function schulZeit(von, bis, weg) {
         const a = schulMin(von), b = schulMin(bis);
@@ -267,8 +274,12 @@
     // Soll fuer einen Arbeitseintrag: 0, wenn ein anderer Eintrag das Tagessoll schon traegt,
     // nach einem kurzen Schultag der Rest, sonst das Tagessoll aus den Einstellungen.
     function tagesSollTraegtAnderer(dateStr, jobId, ausserId) {
-        return (data.entries || []).some(e => e && e.date === dateStr && e.id !== ausserId && !istKurzerSchultag(e)
+        return (data.entries || []).some(e => e && e.date === dateStr && e.id !== ausserId && !istKurzerSchultag(e) && !istAutoFeiertag(e)
             && schulJob(e) === jobId && (parseFloat(e.expected) || 0) > 0);
+    }
+    // Hat Arbeit an dem Tag Soll 0, weil ein anderer Eintrag (auch ein kurzer Schultag) ihn fuellt?
+    function sollStehtAnderswo(dateStr, jobId, ausserId) {
+        return tagesSollTraegtAnderer(dateStr, jobId, ausserId) || schulTagesRest(dateStr, jobId, ausserId) !== null;
     }
     function arbeitsSoll(dateStr, jobId, ausserId) {
         if (tagesSollTraegtAnderer(dateStr, jobId, ausserId)) return 0;
@@ -278,18 +289,49 @@
         return ((typeof getJobHours === 'function') ? getJobHours(jobId, tag) : (data.settings.hours || [])[tag]) || 0;
     }
 
-    // Zieht das Soll der Arbeitseintraege nach, wenn sich am Schultag etwas geaendert hat: kurzer
-    // Schultag → der frueheste Arbeitseintrag traegt den Rest, ganzer → keiner. tagesSoll gilt,
-    // wenn die Schule weg ist (geloescht, verschoben, anderer Typ). Laeuft nur fuer den Tag, der
-    // gerade angefasst wird — Altbestand aendert sich nicht von selbst.
+    // anderswo: Die Arbeit hat Soll 0, weil ein anderer Eintrag den Tag traegt. Daran erkennt
+    // sollNachtragen() sie, wenn der andere weg ist. Hat jemand das Soll von Hand auf 0 gesetzt,
+    // steht stattdessen ohneSoll da und die 0 bleibt. false statt loeschen: P2P mischt per Object.assign.
+    function setzeArbeitssoll(e, soll, anderswo) {
+        e.expected = soll;
+        e.diff = (parseFloat(e.worked) || 0) - soll;
+        e.timestamp = Date.now();
+        if (anderswo) e.sollAnderswo = true; else if (e.sollAnderswo) e.sollAnderswo = false;
+    }
+    // Traegt an einem Tag niemand mehr das Soll, traegt es wieder die frueheste solche Arbeit. Laeuft
+    // in save(): So gilt es fuer jeden Weg, auf dem der andere Eintrag verschwindet (Loeschen,
+    // Verschieben, KI, Import zuruecknehmen, zweites Geraet), ohne dass jeder Weg daran denken muss.
+    function sollNachtragen() {
+        const traegt = new Set(), offen = {};
+        (data.entries || []).forEach(e => {
+            if (!e || !e.date || istAutoFeiertag(e)) return;
+            const k = e.date + '|' + schulJob(e);
+            if ((parseFloat(e.expected) || 0) > 0) { if (!istKurzerSchultag(e)) traegt.add(k); }
+            else if (e.sollAnderswo && entryCarriesDaySoll(e)) (offen[k] = offen[k] || []).push(e);
+        });
+        Object.keys(offen).filter(k => !traegt.has(k)).forEach(k => {
+            const e = offen[k].sort((a, b) => String(a.start || a.shiftStart || '99:99').localeCompare(String(b.start || b.shiftStart || '99:99')))[0];
+            const soll = arbeitsSoll(e.date, schulJob(e), e.id);
+            if (soll > 0) setzeArbeitssoll(e, soll, false);
+            // Der Tag hat gar kein Soll: abschliessen, sonst schriebe ihn eine spaetere Aenderung der
+            // Sollstunden um. Nach einem kurzen Schultag bleibt das Kennzeichen, der kann noch wegfallen.
+            else if (schulTagesRest(e.date, schulJob(e)) === null) offen[k].forEach(x => { x.sollAnderswo = false; });
+        });
+    }
+
+    // Zieht das Soll der Arbeitseintraege nach, wenn sich am Schultag oder am eingetragenen Feiertag
+    // etwas geaendert hat: kurzer Schultag → der frueheste Arbeitseintrag traegt den Rest, ganzer
+    // Schultag oder Feiertag → keiner. tagesSoll gilt, wenn Schule oder Feiertag weg sind (geloescht,
+    // verschoben, anderer Typ). Laeuft nur fuer den Tag, der gerade angefasst wird — Altbestand
+    // aendert sich nicht von selbst.
     function schultagAbgleichen(dateStr, jobId, tagesSoll) {
-        const tag = (data.entries || []).filter(e => e && e.date === dateStr && schulJob(e) === jobId);
-        const arbeit = tag.filter(entryCarriesDaySoll);
+        const tag = (data.entries || []).filter(e => e && e.date === dateStr && schulJob(e) === jobId && !istAutoFeiertag(e));
+        const arbeit = tag.filter(e => entryCarriesDaySoll(e) && !(e.ohneSoll && !(parseFloat(e.expected) > 0)));
         if (!arbeit.length) return false;
         const rest = schulTagesRest(dateStr, jobId);
         let soll;
         if (rest !== null) soll = rest;
-        else if (tag.some(e => e.type === 'school' && (parseFloat(e.expected) || 0) > 0)) soll = 0;
+        else if (tag.some(zaehltGanzenTag)) soll = 0;
         else if (!(tagesSoll > 0) || tag.some(e => !entryCarriesDaySoll(e) && (parseFloat(e.expected) || 0) > 0)) return false;
         else soll = tagesSoll;
         arbeit.sort((a, b) => String(a.start || a.shiftStart || '99:99').localeCompare(String(b.start || b.shiftStart || '99:99'))
@@ -298,9 +340,7 @@
         arbeit.forEach((e, i) => {
             const neu = i === 0 ? soll : 0;
             if (Math.abs((parseFloat(e.expected) || 0) - neu) < 1e-6) return;
-            e.expected = neu;
-            e.diff = (parseFloat(e.worked) || 0) - neu;
-            e.timestamp = Date.now();
+            setzeArbeitssoll(e, neu, neu === 0);
             geaendert = true;
         });
         return geaendert;
@@ -308,15 +348,23 @@
     // Nach Loeschen oder Wiederherstellen eines Eintrags.
     function schultagNachziehen(e) {
         if (!e || !e.date) return false;
-        return schultagAbgleichen(e.date, schulJob(e), e.type === 'school' ? (parseFloat(e.schoolSoll) || parseFloat(e.expected) || 0) : 0);
+        const job = schulJob(e);
+        const a = schultagAbgleichen(e.date, job, zaehltGanzenTag(e) ? parseFloat(e.schoolSoll) || parseFloat(e.expected) : 0);
+        // Zurueckgeholte Arbeit, die das Soll trug, traegt es wieder, auch ein von Hand gesetztes.
+        const wieder = entryCarriesDaySoll(e) && parseFloat(e.expected) > 0 && data.entries.some(x => x.id === e.id);
+        const andere = !wieder ? [] : data.entries.filter(x => x.id !== e.id && x.date === e.date && schulJob(x) === job && entryCarriesDaySoll(x) && parseFloat(x.expected) > 0);
+        andere.forEach(x => setzeArbeitssoll(x, 0, true));
+        return a || andere.length > 0;
     }
 
     // Kurzer Schultag ohne Zeit im Betrieb: der Tag ist noch nicht vollstaendig.
     function betriebFehltNoch(liste) {
-        const kurz = (liste || []).filter(istKurzerSchultag);
-        if (!kurz.length || liste.some(entryCarriesDaySoll)) return 0;
-        const rest = parseFloat(kurz[0].schoolSoll) - kurz.reduce((s, e) => s + (parseFloat(e.worked) || 0), 0);
-        return rest > 0.01 ? rest : 0;
+        const rest = {};   // je Job, jeder hat sein eigenes Tagessoll
+        (liste || []).filter(istKurzerSchultag).forEach(e => {
+            const j = schulJob(e);
+            rest[j] = (j in rest ? rest[j] : parseFloat(e.schoolSoll)) - (parseFloat(e.worked) || 0);
+        });
+        return Object.keys(rest).reduce((s, j) => s + (rest[j] > 0.01 && !liste.some(e => entryCarriesDaySoll(e) && schulJob(e) === j) ? rest[j] : 0), 0);
     }
 
     // Beginn und Weg sind jede Woche gleich, nur das Ende wechselt: die zwei werden vorbelegt.

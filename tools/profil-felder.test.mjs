@@ -51,7 +51,7 @@ const markupRein = markup.replace(/<!--[\s\S]*?-->/g, '');
 console.log('\n── Aufbau der Zeilen ──────────────────────────────────────────');
 const zeilen = [...doc.querySelectorAll('.profile-card .st-row')];
 // Fuenfte Zeile "Dein Beruf" (#confJobCustomRow) ist nur bei "Eigenen Beruf eintragen" sichtbar.
-ok(zeilen.length === 5, `fuenf Zeilen, gezaehlt: ${zeilen.length}`);
+ok(zeilen.length === 6, `sechs Zeilen, gezaehlt: ${zeilen.length}`);
 
 // CLAUDE.md: Kinderzahl gegen Spurenzahl. Die Klickschicht ist absolut
 // positioniert und faellt aus dem Raster.

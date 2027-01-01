@@ -608,6 +608,18 @@
                                         <option value="TH">Thüringen</option>
                                     </select>
                                 </label>
+
+                                <label class="st-row st-row--toggle" for="confFeiertage">
+                                    <span class="st-row-text">
+                                        <span class="st-row-label">Feiertage eintragen</span>
+                                        <span class="st-row-desc">Gesetzliche Feiertage stehen von selbst da. Dein eigener Eintrag geht vor</span>
+                                    </span>
+                                    <span class="switch">
+                                        <input type="checkbox" id="confFeiertage" checked onchange="data.settings.feiertage = Object.assign({}, data.settings.feiertage, { aus: !this.checked }); save();">
+                                        <span class="switch-track"></span>
+                                        <span class="switch-thumb"></span>
+                                    </span>
+                                </label>
                             </div>
                         </div>
                     <script>

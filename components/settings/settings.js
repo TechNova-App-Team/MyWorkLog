@@ -26,6 +26,8 @@
         // Bundesland
         const confBundeslandEl = document.getElementById('confBundesland');
         if (confBundeslandEl) confBundeslandEl.value = data.settings.bundesland || '';
+        const confFeiertageEl = document.getElementById('confFeiertage');
+        if (confFeiertageEl) confFeiertageEl.checked = !(data.settings.feiertage && data.settings.feiertage.aus);
         // Tab-Tarnung checkbox
         const confTabCamoEl = document.getElementById('confTabCamo');
         if (confTabCamoEl) confTabCamoEl.checked = !!data.settings.tabCamo;

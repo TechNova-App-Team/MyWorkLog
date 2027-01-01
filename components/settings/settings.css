@@ -320,6 +320,7 @@
 }
 .st-field--kurz { width: 64px; text-align: center; text-transform: uppercase; letter-spacing: 0.06em; }
 .st-field--kurz:focus { text-align: center; }
+.st-field--kurz::placeholder { text-transform: none; letter-spacing: 0; }   /* „AUTO“ war am Handy abgeschnitten */
 .st-field--zahl {
     width: 92px;
     font-variant-numeric: tabular-nums;

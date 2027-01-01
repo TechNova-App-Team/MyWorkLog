@@ -454,7 +454,7 @@ function mwlBuildEntry(cells, mapping, ctx) {
     }
 
     // Nicht-Arbeitstypen tragen ihre Zeit aus dem Soll, nicht aus der Datei.
-    let expected = expectedFull, diff = 0;
+    let expected = expectedFull, diff = 0, anderswo = false;
     const key = date + '|' + jobId;
 
     if (type === 'work' || !['school', 'vacation', 'sick', 'holiday', 'gleittag', 'korrektur'].includes(type)) {
@@ -462,10 +462,11 @@ function mwlBuildEntry(cells, mapping, ctx) {
         // Split-Shift: das Tagessoll zaehlt pro Tag und Job nur einmal.
         if (ctx.sollBelegt.has(key)) {
             expected = 0;
+            anderswo = true;   // siehe setzeArbeitssoll in school-rules.js
             warn.push('Zusatzzeit: Tagessoll zählt bereits ein anderer Eintrag');
         } else if (expected > 0) {
             const rest = ctx.rest ? ctx.rest(date, jobId) : null;
-            if (rest !== null) expected = rest;
+            if (rest !== null) { expected = rest; anderswo = rest === 0; }
             ctx.sollBelegt.add(key);
         }
         diff = worked - expected;
@@ -507,7 +508,8 @@ function mwlBuildEntry(cells, mapping, ctx) {
             customFieldValues: {},
             breakLog: [],
             mood: '',
-            importedAt: undefined              // beim Übernehmen gesetzt
+            importedAt: undefined,             // beim Übernehmen gesetzt
+            ...(anderswo ? { sollAnderswo: true } : {})
         }
     };
 }
@@ -732,6 +734,7 @@ function mwlImportBuildPreview() {
     const sollBelegtVorher = [];
     if (typeof data !== 'undefined' && data && Array.isArray(data.entries)) {
         data.entries.forEach(e => {
+            if (istAutoFeiertag(e)) return;   // weicht dem importierten Tag
             const jid = (typeof getEntryJobId === 'function') ? getEntryJobId(e) : (e.jobId || 'primary');
             bestehend.add(e.date + '|' + jid);
             if ((parseFloat(e.expected) || 0) > 0 && !istKurzerSchultag(e)) sollBelegtVorher.push(e.date + '|' + jid);

@@ -122,7 +122,7 @@
         if (typeof getGermanHolidays !== 'function') return map;
         [year - 1, year, year + 1].forEach(function (y) {
             try {
-                getGermanHolidays(y).forEach(function (h) { map[h.date] = h.name; });
+                getGermanHolidays(y).forEach(function (h) { if (!h.teils) map[h.date] = h.name; });
             } catch (e) { /* Jahr ueberspringen, Rest bleibt nutzbar */ }
         });
         return map;
@@ -710,17 +710,18 @@
         var isOvertime = bookingType === 'gleittag';
         var isMix = bookingType === 'mix';
         var keys = s.gapDays.map(function (d) { return d.key; });
-        var existing = (data.entries || []).filter(function (e) { return keys.indexOf(e.date) !== -1; });
+        // Gebucht wird beim Hauptjob, Nebenjobs und automatische Feiertage zaehlen nicht als belegt.
+        var weicht = function (e) { return keys.indexOf(e.date) !== -1 && _vpBelegt(e); };
+        var existing = (data.entries || []).filter(weicht);
 
         var doBook = function () {
             var hours = (data.settings && data.settings.hours) || {};
             var ref = upRefHours();
             var remVac = upBudget(upState.year).remainingDays;
 
-            // Bestehende Eintraege an diesen Tagen weichen dem gebuchten Tag —
-            // gleiches Verhalten wie bookPeriod().
+            // Bestehende Eintraege an diesen Tagen weichen dem gebuchten Tag.
             if (existing.length) {
-                data.entries = data.entries.filter(function (e) { return keys.indexOf(e.date) === -1; });
+                data.entries = data.entries.filter(function (e) { return !weicht(e); });
             }
 
             s.gapDays.forEach(function (d) {

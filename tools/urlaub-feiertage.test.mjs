@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 
-const quelle = ['Assets/js/feiertage.js', 'components/core/vacation-holidays.js'].map(d => readFileSync(d, 'utf8').split('\r\n').join('\n')).join('\n;\n');
+const quelle = ['Assets/js/feiertage.js', 'components/core/school-rules.js', 'components/core/vacation-holidays.js'].map(d => readFileSync(d, 'utf8').split('\r\n').join('\n')).join('\n;\n');
 function planer(eintraege = [], mode = 'days') {
     const { window: w } = new JSDOM('<input id="inpDate" value="2026-12-24">', {
-        runScripts: 'outside-only', pretendToBeVisual: true
+        runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://myworklog.de/'
     });
     w.Date = class extends Date {
         constructor(...args) { super(...(args.length ? args : [2026, 11, 22, 12])); }
@@ -13,6 +13,7 @@ function planer(eintraege = [], mode = 'days') {
     w.data = { entries: eintraege, settings: { hours: [0, 8.8, 8.8, 8.8, 8.8, 4.8, 0], vacation: { mode } } };
     w.toLocalISODate = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-');
     w.save = () => { w.gespeichert = true; };
+    w.getEntryJobId = e => e.jobId || 'primary';
     w.showCustomMessage = () => {};
     w.eval(quelle);
     w.openVacationPicker('vacation');

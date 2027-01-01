@@ -509,8 +509,12 @@
         const incoming = b.data.entries || [];
         let added = 0;
         incoming.forEach(entry => {
-            if(!data.entries.some(e => e.id === entry.id)) {
+            const i = data.entries.findIndex(e => e.id === entry.id);
+            if(i < 0 && !autoFeiertagGeloescht(entry)) {
                 data.entries.push(entry);
+                added++;
+            } else if(i >= 0 && istAutoFeiertag(data.entries[i]) && !istAutoFeiertag(entry)) {
+                data.entries[i] = entry;   // im Backup schon bearbeitet, hier nur der automatische
                 added++;
             }
         });

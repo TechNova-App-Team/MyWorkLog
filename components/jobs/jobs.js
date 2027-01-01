@@ -229,11 +229,13 @@
         collectJobManager();
         var job = getJobById(id);
         if (job.primary) { if (typeof showCustomMessage === 'function') showCustomMessage(L('ℹ️ Hinweis', 'ℹ️ Note'), L('Der Hauptjob kann nicht gelöscht werden.', 'The main job cannot be deleted.'), 'info'); return; }
-        var affected = (data.entries || []).filter(function (e) { return getEntryJobId(e) === id; }).length;
+        var affected = (data.entries || []).filter(function (e) { return getEntryJobId(e) === id && !istAutoFeiertag(e); }).length;
         var doRemove = function () {
             data.settings.jobs = getJobs().filter(function (j) { return j.id !== id; });
             if (typeof mwlEvent === 'function') mwlEvent('jobs', { aktion: 'entfernt' });
-            // Betroffene Einträge zurück auf Hauptjob (Soll/Diff neu rechnen)
+            // Betroffene Einträge zurück auf Hauptjob (Soll/Diff neu rechnen). Automatische Feiertage
+            // nicht: der Hauptjob hat seinen eigenen.
+            data.entries = (data.entries || []).filter(function (e) { return !(e.jobId === id && istAutoFeiertag(e)); });
             var tage = {};
             (data.entries || []).forEach(function (e) {
                 if (e.jobId === id) {
@@ -276,6 +278,8 @@
         if (!isWork) return;
         e.expected = getJobHours(jobId, dayIndex);
         e.diff = (parseFloat(e.worked) || 0) - (parseFloat(e.expected) || 0);
+        if (e.sollAnderswo) e.sollAnderswo = false;
+        if (e.ohneSoll) e.ohneSoll = false;
     }
 
     // ── Performance: Statistik pro Job ───────────────────────────────────

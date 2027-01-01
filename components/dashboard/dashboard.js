@@ -70,7 +70,7 @@
         // Der zweite Block zählt dann als reine Zusatz-Arbeitszeit (expected 0 → diff = worked).
         const dayAlreadyCounted = (Array.isArray(data.entries) ? data.entries : []).some(function(e) {
             const ejob = (typeof getEntryJobId === 'function') ? getEntryJobId(e) : 'primary';
-            return e && e.date === dateStr && e.id !== editId && ejob === entryJobId && !istKurzerSchultag(e) && (parseFloat(e.expected) || 0) > 0;
+            return e && e.date === dateStr && e.id !== editId && ejob === entryJobId && !istKurzerSchultag(e) && !istAutoFeiertag(e) && (parseFloat(e.expected) || 0) > 0;
         });
 
         if (type === 'school' && schulFormularKurz()) {
@@ -228,6 +228,7 @@
             breakLog: breakLog, // NEU: Detailliertes Pausenlog
             mood: '' // NEU: Mood Tracker
         };
+        if (!expected && entryCarriesDaySoll(entry) && sollStehtAnderswo(dateStr, entryJobId, entry.id)) entry.sollAnderswo = true;
 
         const schonSchule = type === 'school' && !editId ? data.entries.find(e => e.type === 'school' && e.date === dateStr && schulJob(e) === entryJobId) : null;
         if(editId) {
@@ -254,13 +255,14 @@
         }
         
         // Ganzer Schultag nach schon eingetragener Arbeit: sonst stuende das Tagessoll zweimal da
-        // und der Tag rutschte ins Minus (bis v10.9.1, je nach Reihenfolge des Eintragens).
-        if (type === 'school') schultagAbgleichen(dateStr, entryJobId);
+        // und der Tag rutschte ins Minus (bis v10.9.1, je nach Reihenfolge des Eintragens). Ein von
+        // Hand eingetragener Feiertag genauso: Arbeit daneben ist Plus, egal was zuerst da war.
+        if (type === 'school' || type === 'holiday') schultagAbgleichen(dateStr, entryJobId);
 
         entryNachSpeichern(schonSchule || entry, {
             type, neu: !editId,
             source: start && end ? 'zeitspanne' : (direct ? 'manuell' : 'timer'),
-            gefragt: () => (type === 'school' || entryCarriesDaySoll(entry)) && frageKurzerSchultag(dateStr, entryJobId)
+            gefragt: () => (type === 'school' || entryCarriesDaySoll(entry)) && (frageKurzerSchultag(dateStr, entryJobId) || frageFeiertagsarbeit(entry))
         });
     }
 
@@ -344,7 +346,7 @@
         // Gruppierung pro (Tag + Job): jeder Job zählt sein Tagessoll einmal pro Tag.
         const byDate = {};
         data.entries.forEach(function(e) {
-            if (e && e.date) {
+            if (e && e.date && !istAutoFeiertag(e)) {
                 const jid = (typeof getEntryJobId === 'function') ? getEntryJobId(e) : 'primary';
                 const key = e.date + '|' + jid;
                 (byDate[key] = byDate[key] || []).push(e);
@@ -364,10 +366,7 @@
                 return (parseFloat(b.worked) || 0) - (parseFloat(a.worked) || 0);
             });
             for (let i = 1; i < carriers.length; i++) {
-                const e = carriers[i];
-                e.expected = 0;
-                e.diff = (parseFloat(e.worked) || 0);
-                e.timestamp = Date.now();
+                setzeArbeitssoll(carriers[i], 0, true);
                 changed = true;
             }
         });
@@ -996,28 +995,28 @@
         // Alle Eintrags-Daten bis heute (unique) an Arbeitstagen, sortiert newest→oldest.
         // Zukunftseinträge — z. B. geplante Urlaubstage — dürfen weder die aktuelle
         // Serie starten noch die persönliche Bestmarke vorzeitig erhöhen.
-        const entryDates = [...new Set(data.entries.map(e => {
+        // Ein automatisch eingetragener Feiertag haelt die Serie zusammen, zaehlt aber nicht mit.
+        const zaehlt = new Map();
+        data.entries.forEach(e => {
             const parts = String(e.date || '').slice(0, 10).split('-').map(Number);
             const d = new Date(parts[0], parts[1] - 1, parts[2]);
             d.setHours(0, 0, 0, 0);
-            return Number.isFinite(d.getTime()) ? d.getTime() : null;
-        }).filter(ts => ts !== null))].filter(ts => {
+            if (Number.isFinite(d.getTime())) zaehlt.set(d.getTime(), zaehlt.get(d.getTime()) || !istAutoFeiertag(e));
+        });
+        const entryDates = [...zaehlt.keys()].filter(ts => {
             const dow = new Date(ts).getDay();
             return ts <= today.getTime() && dow !== 0 && dow !== 6;
         }).sort((a, b) => b - a).map(ts => new Date(ts));
+        const wert = d => (zaehlt.get(d.getTime()) ? 1 : 0);
 
         if (entryDates.length === 0) return { current: 0, best: 0 };
 
         // Best Streak (all time): längste Kette aufeinanderfolgender Arbeitstage
-        let bestStreak = 1;
-        let tempStreak = 1;
+        let tempStreak = wert(entryDates[0]);
+        let bestStreak = tempStreak;
         for (let i = 0; i < entryDates.length - 1; i++) {
-            if (isConsecutiveWorkDay(entryDates[i], entryDates[i + 1])) {
-                tempStreak++;
-                bestStreak = Math.max(bestStreak, tempStreak);
-            } else {
-                tempStreak = 1;
-            }
+            tempStreak = (isConsecutiveWorkDay(entryDates[i], entryDates[i + 1]) ? tempStreak : 0) + wert(entryDates[i + 1]);
+            bestStreak = Math.max(bestStreak, tempStreak);
         }
 
         // Current Streak: muss von heute oder letztem Arbeitstag starten
@@ -1026,10 +1025,10 @@
         let currentStreak = 0;
 
         if (newestEntry.getTime() === today.getTime() || newestEntry.getTime() === lastWorkday.getTime()) {
-            currentStreak = 1;
+            currentStreak = wert(newestEntry);
             for (let i = 0; i < entryDates.length - 1; i++) {
                 if (isConsecutiveWorkDay(entryDates[i], entryDates[i + 1])) {
-                    currentStreak++;
+                    currentStreak += wert(entryDates[i + 1]);
                 } else {
                     break;
                 }

@@ -66,7 +66,9 @@
         if (!data.settings.themeMode) data.settings.themeMode = 'dark';
         setThemeMode(data.settings.themeMode);
         // Split-Shift-Normalisierung: Altbestand reparieren (Tagessoll pro Tag nur einmal zählen)
-        try { if (typeof dedupeDayExpected === 'function' && dedupeDayExpected()) { save(); } } catch(e) { console.warn('dedupeDayExpected error', e); }
+        // und gesetzliche Feiertage seit dem letzten Start eintragen
+        try { const soll = dedupeDayExpected(), frei = feiertageAbgleichen(); if (soll || frei) save(); } catch(e) { console.warn('Tagessoll/Feiertage error', e); }
+        document.addEventListener('visibilitychange', () => { try { feiertageNeuerTag(); } catch(e) { console.warn('feiertageNeuerTag error', e); } });
         // Job-Auswahl im Erfassen-Formular befüllen
         try { if (typeof populateJobSelect === 'function') populateJobSelect(); } catch(e) {}
         updateUI();
@@ -79,7 +81,6 @@
         try { autoEmptyTrash(); } catch(e) { console.warn('autoEmptyTrash error', e); }
         setInterval(() => { try { autoEmptyTrash(); } catch(e) {} }, 24*3600*1000);
         
-        // Feiertage werden nicht mehr automatisch gebucht — Nutzer muss "Feiertage prüfen" klicken
         try { renderSchoolRules(); checkTodayVocSchool(); } catch(e) { console.warn('School check init error', e); }
 
         const savedTimer = localStorage.getItem('tg_timer');

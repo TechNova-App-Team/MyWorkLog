@@ -23,7 +23,7 @@
             'performance':   ['/components/performance/performance.js?v=eb0c85b9b7'],
             'yearview':      ym,
             'monthcompare':  ym,
-            'urlaubsplaner': ['/components/urlaubsplaner/urlaubsplaner.js?v=4d8c20b6bf'],
+            'urlaubsplaner': ['/components/urlaubsplaner/urlaubsplaner.js?v=3b7beb6e18'],
             'weekview':      ['/components/weekview/weekview.js?v=9c80f5ae13'],
             'history':       ['/components/history/history.js?v=6580fa7da1']
         };

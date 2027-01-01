@@ -1367,6 +1367,8 @@
         let newCount = 0;
         let updatedCount = 0;
         let skippedCount = 0;
+        const beruehrt = new Set();   // 'Datum|Job': dort ist etwas neu oder geaendert
+        const merken = e => beruehrt.add(e.date + '|' + schulJob(e));
 
         if (!remoteEntries || !Array.isArray(remoteEntries)) {
             return { new: 0, updated: 0, skipped: 0 };
@@ -1380,9 +1382,12 @@
 
             const localEntry = data.entries.find(e => e.id === remoteEntry.id);
 
-            if (!localEntry) {
+            if (!localEntry && typeof autoFeiertagGeloescht === 'function' && autoFeiertagGeloescht(remoteEntry)) {
+                skippedCount++;
+            } else if (!localEntry) {
                 // Neuer Eintrag → hinzufügen
                 data.entries.push({ ...remoteEntry });
+                merken(remoteEntry);
                 newCount++;
             } else {
                 const remoteTs = remoteEntry.timestamp || 0;
@@ -1390,13 +1395,23 @@
 
                 if (remoteTs > localTs) {
                     // Remote ist neuer → überschreiben (Last-Write-Wins)
+                    merken(localEntry);   // auch der Tag, von dem er wegzieht
                     Object.assign(localEntry, remoteEntry);
+                    merken(localEntry);
                     updatedCount++;
                 } else {
                     // Lokal ist neuer oder gleich → nichts tun
                     skippedCount++;
                 }
             }
+        });
+
+        // Ganzer Schultag oder Feiertag hier, Arbeit dort: am selben Tag darf das Soll nur einmal stehen.
+        // Nur, wo wirklich zwei Geraete zusammenkommen. Ein uebernommener Altbestand bleibt, wie er ist.
+        const fremd = new Set(remoteEntries.map(e => e && e.id));
+        beruehrt.forEach(tag => {
+            const datum = tag.slice(0, 10), job = tag.slice(11);
+            if (data.entries.some(x => x.date === datum && !fremd.has(x.id) && !istAutoFeiertag(x) && schulJob(x) === job)) schultagAbgleichen(datum, job);
         });
 
         // Sort entries by date after merge

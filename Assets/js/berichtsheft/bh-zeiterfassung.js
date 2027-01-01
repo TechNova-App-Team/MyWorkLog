@@ -136,6 +136,8 @@ function autoFillFromTimeTracker() {
         const exists = reports.some(r => r.week === group.week
             && String(r.dateFrom || '').slice(0, 4) === monday.slice(0, 4));
         if (exists) return;
+        // Nur der Feiertag, den die App selbst eingetragen hat: daraus wird kein Bericht.
+        if (group.entries.every(e => e.type === 'holiday' && e.autoFeiertag === true)) return;
 
         // Projekte, Notizen und Custom-Fields pro Tag statt „• Arbeitszeit erfasst".
         const daily = _trackingToDailyText(group.week, group.year);

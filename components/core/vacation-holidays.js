@@ -245,102 +245,6 @@
         }
     }
 
-    function bookPeriod(startStrArg, endStrArg, periodTypeArg, skipWeekendsArg) {
-        const startStr = startStrArg || (document.getElementById('periodStart') ? document.getElementById('periodStart').value : '') || '';
-        const endStr = endStrArg || (document.getElementById('periodEnd') ? document.getElementById('periodEnd').value : '') || '';
-        const periodType = periodTypeArg || (document.getElementById('periodType') ? document.getElementById('periodType').value : 'vacation');
-        const skipWeekends = (skipWeekendsArg === undefined) ? true : !!skipWeekendsArg;
-
-        if (!startStr || !endStr) return showCustomMessage('❌ Fehler', 'Bitte wähle Start- und Enddatum.', 'error');
-
-        const startDate = new Date(startStr);
-        const endDate = new Date(endStr);
-        if (startDate > endDate) return showCustomMessage('❌ Fehler', 'Startdatum muss vor Enddatum liegen.', 'error');
-
-        const tempEntries = [];
-        const daysToOverride = [];
-        let currentDate = new Date(startDate);
-
-        while (currentDate <= endDate) {
-            const dateKey = toLocalISODate(currentDate);
-            const dayIndex = currentDate.getDay();
-            const isWeekend = (dayIndex === 0 || dayIndex === 6);
-            let expected = data.settings.hours[dayIndex] || 0;
-
-            // Wochenende immer überspringen, wenn Toggle an
-            if (skipWeekends && isWeekend) {
-                currentDate.setDate(currentDate.getDate() + 1);
-                continue;
-            }
-
-            // Fallback: Wenn Tag keine Sollstunden hat (z.B. Samstag eingeschlossen), nimm Wochenschnitt
-            if (expected <= 0) {
-                const wd = [1,2,3,4,5].map(i => data.settings.hours[i] || 0).filter(h => h > 0);
-                expected = wd.length ? (wd.reduce((a,b)=>a+b,0) / wd.length) : 8;
-            }
-
-            if (expected > 0) {
-                
-                const existingEntry = data.entries.find(e => e.date === dateKey);
-
-                if (existingEntry) {
-                     daysToOverride.push(dateKey);
-                }
-                
-                tempEntries.push({
-                    id: Date.now() + Math.random(),
-                    date: dateKey,
-                    type: periodType,
-                    worked: expected,
-                    expected: expected,
-                    diff: 0,
-                    info: periodType === 'vacation' ? 'Urlaub (Block)' : 'Firmen-Frei/Feiertag (Block)',
-                    isPeriod: true,
-                    breakMins: 0, shiftEnd: '', shiftWarning: false
-                });
-            }
-
-            currentDate.setDate(currentDate.getDate() + 1);
-        }
-
-        if (daysToOverride.length > 0) {
-            showCustomConfirm(
-                '⚠️ Einträge überschreiben?',
-                `${daysToOverride.length} Tage haben bereits Einträge (z.B. Arbeit oder Schule).\nSollen diese überschrieben/gelöscht werden?`,
-                () => {
-                    data.entries = data.entries.filter(e => !daysToOverride.includes(e.date));
-                    
-                    // Automatisch generierte Feiertage im Zeitraum löschen, um doppelte Zählung zu vermeiden
-                    data.entries = data.entries.filter(e => {
-                        const eDate = new Date(e.date);
-                        return !(e.type === 'holiday' && !e.isPeriod && eDate >= startDate && eDate <= endDate);
-                    });
-
-                    data.entries.push(...tempEntries);
-                    recalculateVacationUsed();
-                    
-                    showCustomMessage('✅ Erfolg', `${tempEntries.length} Tage vom Typ "${periodType}" gebucht.`, 'success');
-                    save();
-                    document.getElementById('settingsModal').classList.remove('active');
-                },
-                null
-            );
-        } else {
-            // Automatisch generierte Feiertage im Zeitraum löschen, um doppelte Zählung zu vermeiden
-            data.entries = data.entries.filter(e => {
-                const eDate = new Date(e.date);
-                return !(e.type === 'holiday' && !e.isPeriod && eDate >= startDate && eDate <= endDate);
-            });
-
-            data.entries.push(...tempEntries);
-            recalculateVacationUsed();
-            
-            showCustomMessage('✅ Erfolg', `${tempEntries.length} Tage vom Typ "${periodType}" gebucht.`, 'success');
-            save();
-            document.getElementById('settingsModal').classList.remove('active');
-        }
-    }
-
     // ─── VACATION PICKER (Multi-Range + Day-Picker) ─────────────────
     let _vacPickerState = null;
 
@@ -422,8 +326,13 @@
         document.head.appendChild(style);
     }
 
+    // Gebucht wird beim Hauptjob: Eintraege eines Nebenjobs bleiben stehen, und der automatische
+    // Feiertag weicht beim Speichern von selbst.
+    function _vpBelegt(e) { return schulJob(e) === 'primary' && !istAutoFeiertag(e); }
+
     function _vpFeiertage(jahr) {
-        return new Map(getGermanHolidays(jahr).map(h => [h.date, h.name]));
+        // teils: gilt am Ort vielleicht nicht, dann waere der Tag Urlaub und kein Feiertag.
+        return new Map(getGermanHolidays(jahr).filter(h => !h.teils).map(h => [h.date, h.name]));
     }
 
     function _vpCollectDates() {
@@ -431,7 +340,7 @@
         if (!s) return { dates: [], feiertage: new Map() };
         const kalender = new Map();
         const feiertage = new Map();
-        const belegt = new Set(data.entries.map(e => e.date));
+        const belegt = new Set(data.entries.filter(_vpBelegt).map(e => e.date));
         const out = new Set();
 
         const pushIfOk = (iso) => {
@@ -722,16 +631,16 @@
         const dateSet = new Set(dates);
 
         // Konflikte mit bestehenden Einträgen (anderer Typ)
-        const conflicts = data.entries.filter(e => dateSet.has(e.date) && e.type !== s.type);
+        const conflicts = data.entries.filter(e => dateSet.has(e.date) && e.type !== s.type && _vpBelegt(e));
 
         const doCommit = () => {
-            data.entries = data.entries.filter(e => !dateSet.has(e.date));
+            data.entries = data.entries.filter(e => !(dateSet.has(e.date) && _vpBelegt(e)));
 
             const avgWorkHours = getVacationRefHours();
 
             const infoForType = (t) => (t === 'vacation' ? 'Urlaubstag' : (t === 'sick' ? 'Krankmeldung' : (t === 'holiday' ? 'Feiertag' : t)));
             // Während der Rückfrage können weitere Einträge hinzugekommen sein.
-            const belegt = new Set(data.entries.map(e => e.date));
+            const belegt = new Set(data.entries.filter(_vpBelegt).map(e => e.date));
             for (const iso of feiertage.keys()) if (belegt.has(iso)) feiertage.delete(iso);
             dates.concat([...feiertage.keys()]).forEach(iso => {
                 const d = new Date(iso + 'T00:00:00');
@@ -783,4 +692,149 @@
     // Die Rechnung steht in Assets/js/feiertage.js, das Berichtsheft benutzt dieselbe.
     function getGermanHolidays(year) {
         return mwlFeiertage(year, (data.settings && data.settings.bundesland) || '');
+    }
+
+    // ─── GESETZLICHE FEIERTAGE VON SELBST EINTRAGEN ─────────────────
+    // Ein gewoehnlicher Feiertagseintrag (Ist = Soll, Saldo 0) mit autoFeiertag: true. Gespeichert und
+    // nicht nur angezeigt, weil rund 45 Dateien data.entries selbst lesen (Verlauf, PDF, Berichtsheft …).
+    // Er weicht jedem eigenen Eintrag desselben Tages und Jobs. Keine Soll-Rechnung darf ihn mitzaehlen,
+    // sonst haengt der Saldo eines gearbeiteten Feiertags daran, was zuerst da war (6 h: −2 oder +6).
+    // Wer ihn bearbeitet, macht ihn zum eigenen Eintrag: autoFeiertag auf false setzen, nicht loeschen,
+    // denn P2P mischt per Object.assign und laesst fehlende Felder stehen.
+    //
+    // settings.feiertage = { aus, stand, gesetzt }. gesetzt: 'Datum|Job' je eingetragenem Platzhalter.
+    // Steht ein Tag dort und ist trotzdem leer, hat ihn der Nutzer geloescht, und er bleibt leer.
+    // Die Liste wird nie gekuerzt (rund zehn Tage im Jahr): ein anderes Geraet kann den Platzhalter noch
+    // nach Monaten mitbringen. Geaenderte Sollstunden schreiben ihn nicht um, wie jeden alten Tag.
+    const FEIERTAG_TAGE = 28;
+    let feiertagLauf = '';   // Kalendertag des letzten Abgleichs
+
+    function sichererFeiertag(datum) {
+        const f = mwlFeiertagAm(datum, (data.settings && data.settings.bundesland) || '');
+        return f && f.sicher ? f.name : '';
+    }
+
+    // Auf jedem Geraet dieselbe id, damit der Abgleich zwischen Geraeten keinen zweiten anlegt. Eine
+    // Zahl, weil der Verlauf sie in onclick schreibt; zwei Tage zurueck, damit sie nie vor Date.now()
+    // liegt (ki-assistent.js vergibt „hoechste id + 1“).
+    function autoFeiertagId(datum, jobId) {
+        let h = 2166136261;
+        for (let i = 0; i < jobId.length; i++) h = Math.imul(h ^ jobId.charCodeAt(i), 16777619) >>> 0;
+        const [j, m, t] = datum.split('-').map(Number);
+        return Date.UTC(j, m - 1, t - 2) + h % 864e5;
+    }
+
+    // Idempotent: laeuft beim Start, vor jedem Speichern und an einem neuen Tag.
+    // true = an den Eintraegen hat sich etwas geaendert.
+    function feiertageAbgleichen() {
+        const s = data.settings;
+        if (!s || !Array.isArray(data.entries)) return false;
+        const jetzt = new Date();
+        const vor = n => toLocalISODate(new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate() - n));
+        const bis = feiertagLauf = vor(0), merk = s.feiertage || {};
+        const stand = /^\d{4}-\d{2}-\d{2}$/.test(merk.stand || '') ? merk.stand : bis;
+        const ab = [vor(FEIERTAG_TAGE), stand].sort()[0];
+
+        const eigene = new Set(), beginn = {};
+        data.entries.forEach(e => {
+            if (!e || !e.date || e.type === 'korrektur' || istAutoFeiertag(e)) return;
+            const job = schulJob(e);
+            eigene.add(e.date + '|' + job);
+            if (!beginn[job] || e.date < beginn[job]) beginn[job] = e.date;
+        });
+        const leer = !Object.keys(beginn).length;
+
+        const tage = new Map();
+        if (!merk.aus) for (let j = +ab.slice(0, 4); j <= +bis.slice(0, 4); j++) {
+            getGermanHolidays(j).forEach(f => { if (!f.teils && f.date >= ab && f.date <= bis) tage.set(f.date, f.name); });
+        }
+
+        // Ohne einen einzigen eigenen Eintrag (alles geloescht) ist auch das Geloeschte vergessen.
+        const gesetzt = new Set(!leer && Array.isArray(merk.gesetzt) ? merk.gesetzt : []), da = new Set();
+        let geaendert = false;
+        const bleiben = data.entries.filter(e => {
+            if (!istAutoFeiertag(e)) return true;
+            const job = schulJob(e), k = e.date + '|' + job;
+            if (da.has(k)) return false;
+            if (eigene.has(k) || !beginn[job] || e.date <= beginn[job] || (e.date >= ab && e.date <= bis && !tage.has(e.date))) {
+                gesetzt.delete(k);
+                return false;
+            }
+            da.add(k); gesetzt.add(k);
+            return true;
+        });
+        if (bleiben.length !== data.entries.length) { data.entries = bleiben; geaendert = true; }
+
+        const neu = [];
+        getJobs().forEach(job => tage.forEach((name, datum) => {
+            const k = datum + '|' + job.id, soll = getJobHours(job.id, new Date(datum + 'T00:00:00').getDay());
+            if (!beginn[job.id] || datum <= beginn[job.id] || !(soll > 0) || eigene.has(k) || gesetzt.has(k)) return;
+            const id = autoFeiertagId(datum, job.id);
+            if (data.entries.some(e => e.id === id)) return;
+            gesetzt.add(k);
+            // timestamp 0: jede echte Bearbeitung auf einem anderen Geraet ist neuer.
+            neu.push({
+                id, date: datum, type: 'holiday', worked: soll, expected: soll, diff: 0, info: 'Feiertag | ' + name,
+                isPeriod: false, jobId: job.id, breakMins: 0, shiftStart: '', shiftEnd: '', start: '', end: '',
+                shiftWarning: false, timestamp: 0, autoFeiertag: true
+            });
+        }));
+        if (neu.length) {
+            data.entries.push(...neu);
+            data.entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+            geaendert = true;
+        }
+        if (!leer || s.feiertage) {
+            s.feiertage = Object.assign({}, merk, { stand: bis, gesetzt: [...gesetzt].sort() });
+        }
+        return geaendert;
+    }
+
+    // Bringt ein anderes Geraet oder ein altes Backup einen Platzhalter mit, den der Nutzer hier
+    // geloescht hat?
+    function autoFeiertagGeloescht(e) {
+        const g = data.settings && data.settings.feiertage && data.settings.feiertage.gesetzt;
+        return istAutoFeiertag(e) && Array.isArray(g) && g.includes(e.date + '|' + schulJob(e))
+            && !data.entries.some(x => istAutoFeiertag(x) && x.date === e.date && schulJob(x) === schulJob(e));
+    }
+
+    // Die App blieb ueber Nacht offen. Erst den gespeicherten Stand holen: ein anderer Tab kann
+    // inzwischen gebucht haben, und save() schreibt immer alles.
+    function feiertageNeuerTag() {
+        if (document.hidden || !feiertagLauf || feiertagLauf === toLocalISODate(new Date())) return;
+        const p = JSON.parse(localStorage.getItem('tg_pro_data') || 'null');
+        if (!p || !Array.isArray(p.entries)) return;
+        Object.assign(data, p, { settings: Object.assign({}, data.settings, p.settings) });
+        if (feiertageAbgleichen()) save(); else updateUI();
+    }
+
+    // Arbeit an einem gesetzlichen Feiertag zaehlt erst einmal wie an jedem Tag gegen das Soll. In den
+    // meisten Betrieben ist der Feiertag aber bezahlt und die Arbeit kommt obendrauf: das weiss nur
+    // der Nutzer.
+    function frageFeiertagsarbeit(entry) {
+        const name = sichererFeiertag(entry.date), soll = parseFloat(entry.expected) || 0;
+        // Nur fuer die Arbeit, die das volle Tagessoll traegt: nicht fuer den Schultag selbst und nicht
+        // fuer den Rest nach einem kurzen.
+        if (!name || !(soll > 0) || !entryCarriesDaySoll(entry) || schulTagesRest(entry.date, schulJob(entry)) !== null) return false;
+        const en = document.documentElement.lang === 'en', titel = en && window.mwlEn ? window.mwlEn(name) : name;
+        showCustomConfirm(
+            en ? 'Work on a public holiday' : 'Arbeit am Feiertag',
+            en ? `${titel}: if the holiday is paid as well, your ${schulDauer(entry.worked)} count as extra. If it was a regular shift, they count against your target of ${schulDauer(soll)}.`
+               : `${titel}: Wird dir der Feiertag zusätzlich angerechnet, zählen deine ${schulDauer(entry.worked)} als Plus. War es ein normaler Arbeitstag, zählen sie gegen dein Soll von ${schulDauer(soll)}.`,
+            () => {
+                const jetzt = Date.now();
+                data.entries.push({
+                    id: jetzt, date: entry.date, type: 'holiday', worked: soll, expected: soll, diff: 0, info: 'Feiertag | ' + name,
+                    isPeriod: false, jobId: schulJob(entry), breakMins: 0, shiftStart: '', shiftEnd: '', start: '', end: '',
+                    shiftWarning: false, timestamp: jetzt
+                });
+                schultagAbgleichen(entry.date, schulJob(entry));
+                data.entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+                save();
+                if (document.getElementById('view-history').classList.contains('active') && typeof renderHistoryView === 'function') renderHistoryView();
+            },
+            () => { /* zaehlt gegen das Soll */ },
+            { confirmText: en ? 'Count as extra' : 'Als Plus zählen', cancelText: en ? 'Regular day' : 'Normaler Tag' }
+        );
+        return true;
     }
