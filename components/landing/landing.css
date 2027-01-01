@@ -7,6 +7,13 @@
 
 #pro-intro {
     --vi-hand: 'Caveat', 'Segoe Script', cursive;
+    --vi-gelb: #f5e27a;
+    --vi-rosa: #f6d9de;
+    --vi-metall: #c4c9d4;
+    --vi-schatten: color-mix(in srgb, var(--vi-tinte) 55%, transparent);
+    --vi-kaffee: #502911;
+    --vi-crema: #d79c5f;
+    --vi-wurf: 1px 2px 3px var(--vi-schatten), 6px 24px 32px -14px var(--vi-schatten);
     --vi-papier: #f7f7f6;
     --vi-tinte: #16171a;
     --vi-kuli: #234c92;
@@ -128,12 +135,57 @@
 #pro-intro .vi-telefon { display: flex; flex-direction: column; gap: 7px; width: 226px; height: 440px; padding: 16px 14px; border: 7px solid #22252e; border-radius: 36px; background: #0f1320; color: #e8ecf5; font: 500 15px/1.3 var(--font-main); box-shadow: 0 0 0 1px #4a4f5d, 0 30px 40px -14px #000; }
 #pro-intro .vi-telefon p { text-align: center; font-size: 13px; color: #aab3c6; } #pro-intro .vi-telefon b { padding: 4px 4px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); font-weight: 600; font-size: 17px; }
 #pro-intro .vi-telefon span { align-self: flex-end; max-width: 84%; padding: 8px 12px; border-radius: 16px 16px 4px 16px; background: #2b5fc4; color: #fff; } #pro-intro .vi-telefon .er { align-self: flex-start; border-radius: 16px 16px 16px 4px; background: #262c3c; }
-#pro-intro .vi-tasse { width: 218px; } #pro-intro .vi-ball { width: 104px; filter: drop-shadow(0 16px 12px rgba(0,0,0,0.6)); } #pro-intro .vi-ball.klein { width: 66px; }
-#pro-intro .vi-tasse, #pro-intro .vi-ball { display: block; height: auto; }
+#pro-intro .vi-tasse {
+    position: relative; width: 218px; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, var(--vi-schatten) 39%, transparent 58%, var(--vi-papier) 63%, var(--vi-metall) 69%, var(--vi-papier) 70%),
+                linear-gradient(130deg, var(--vi-metall), var(--vi-papier));
+    box-shadow: var(--vi-wurf);
+}
+#pro-intro .vi-tasse::before {
+    content: ''; position: absolute; width: 25%; height: 10%; right: 4%; top: 63%; transform: rotate(32deg);
+    background: linear-gradient(var(--vi-metall), var(--vi-papier) 35%, var(--vi-metall)); border-radius: 8px; box-shadow: 3px 4px 5px var(--vi-schatten);
+}
+#pro-intro .vi-tasse i {
+    position: absolute; inset: 18%; border: 7px solid var(--vi-papier); border-radius: 50%;
+    background: radial-gradient(ellipse at 30% 20%, var(--vi-crema), transparent 3%),
+                radial-gradient(circle at 44% 42%, var(--vi-kaffee) 35%, var(--vi-tinte) 72%, var(--vi-crema) 74%);
+    box-shadow: inset 1px 3px 4px var(--vi-schatten), inset -2px -3px 4px var(--vi-crema), 4px 8px 10px var(--vi-schatten);
+}
+#pro-intro .vi-tasse i::after {
+    content: ''; position: absolute; inset: 6%; border-radius: 50%; border: 4px solid transparent;
+    border-top-color: var(--vi-crema); transform: rotate(-38deg); opacity: .7;
+}
+#pro-intro .vi-tasse i::before {
+    content: ''; position: absolute; bottom: 10%; right: 20%; width: 5px; height: 5px; border-radius: 50%; color: var(--vi-crema);
+    box-shadow: 0 0 0 1px, -6px 4px 0 -1px, -10px 6px 0 -1px, 5px -5px 0 -1px, 8px -8px 0 -1px, 10px -13px 0 -2px;
+}
+#pro-intro .vi-ball { width: 104px; filter: drop-shadow(0 16px 12px rgba(0,0,0,0.6)); } #pro-intro .vi-ball.klein { width: 66px; }
+#pro-intro .vi-ball { display: block; height: auto; }
 #pro-intro .vi-zollstock { display: flex; justify-content: space-around; align-items: flex-end; width: 620px; height: 44px; padding-bottom: 3px; border-radius: 6px; background: repeating-linear-gradient(90deg, #2a2205 0 1.5px, transparent 1.5px 12px) 0 0 / 100% 11px no-repeat, linear-gradient(#ffd94a, #e8b51f); box-shadow: 0 2px 0 #a97f0c, 0 18px 20px -8px rgba(0,0,0,0.75); font: 600 17px/1 var(--font-main); color: #2a2205; } #pro-intro .vi-zollstock u { text-decoration: none; }
 #pro-intro .vi-rechner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; width: 164px; padding: 14px; border-radius: 14px; background: linear-gradient(#3b404d, #282c36); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 5px 0 #14161c, 0 26px 28px -10px #000; } #pro-intro .vi-rechner b { grid-column: 1 / -1; padding: 8px 10px; border-radius: 6px; background: #b9c8b0; color: #1e2a1a; text-align: right; font: 500 28px/1 var(--font-mono); } #pro-intro .vi-rechner i { height: 28px; border-radius: 6px; background: #596072; box-shadow: 0 3px 0 #1b1e26; } #pro-intro .vi-rechner i:nth-child(4n) { background: #c9684b; }
 #pro-intro .vi-kuli { width: 236px; height: 15px; border-radius: 8px 3px 3px 8px; background: linear-gradient(90deg, transparent 58%, #dfe3ec 58% 61%, transparent 61%), linear-gradient(#6d97e6, #234c92 55%, #15306a); box-shadow: 0 14px 12px -4px rgba(0,0,0,0.7); position: relative; } #pro-intro .vi-kuli::after { content: ''; position: absolute; left: 100%; top: 2px; border: 5.5px solid transparent; border-left: 22px solid #c4c9d4; } #pro-intro .vi-kuli::before { content: ''; position: absolute; left: 10px; top: -5px; width: 74px; height: 5px; border-radius: 3px; background: #c4c9d4; }
-#pro-intro .vi-marker { width: 176px; height: 28px; border-radius: 7px; background: linear-gradient(90deg, #1d2027 0 34%, transparent 34%), linear-gradient(#eaff6b, #c2e017 60%, #93ad08); box-shadow: 0 16px 14px -4px rgba(0,0,0,0.7); }
+#pro-intro .vi-marker { position: relative; width: 176px; height: 28px; border-radius: 7px; background: linear-gradient(90deg, #1d2027 0 34%, transparent 34%), linear-gradient(#eaff6b, #c2e017 60%, #93ad08); box-shadow: 0 16px 14px -4px rgba(0,0,0,0.7); }
+#pro-intro .vi-marker::after, #pro-intro .vi-kuli::before {
+    box-shadow: 0 2px 2px var(--vi-schatten), inset 0 1px 1px var(--vi-papier);
+}
+#pro-intro .vi-marker::after { content: ''; position: absolute; inset: 2px 65% auto 5px; height: 5px; border-radius: 6px; background: var(--vi-tinte); }
+#pro-intro .vi-marker::before { content: ''; position: absolute; inset: 5px 10px 5px auto; width: 26px; background: repeating-linear-gradient(90deg, var(--vi-schatten) 0 1px, transparent 1px 4px); opacity: .55; }
+#pro-intro .vi-rechner i { font: 600 16px/28px var(--font-mono); text-align: center; color: var(--vi-papier); box-shadow: inset 0 2px 1px var(--vi-strich), 0 3px 1px var(--vi-tinte); }
+#pro-intro .vi-rechner b { box-shadow: inset 2px 4px 6px var(--vi-schatten); }
+#pro-intro .vi-telefon { position: relative; background-image: linear-gradient(135deg, var(--vi-linie), transparent 42%); }
+#pro-intro .vi-telefon::after { content: ''; position: absolute; inset: auto 32% 7px; height: 4px; background: var(--vi-metall); border-radius: 5px; }
+#pro-intro .vi-bon::after { content: ''; display: block; margin: 14px auto 0; width: 78%; height: 16px; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 6px, transparent 6px 7px, currentColor 7px 9px, transparent 9px 13px); }
+#pro-intro .vi-schein, #pro-intro .vi-karte, #pro-intro .vi-zeitblatt { position: relative; }
+#pro-intro :is(.vi-schein, .vi-karte, .vi-zeitblatt)::after {
+    content: ''; position: absolute; top: -12px; right: 14%; width: 14px; height: 54px; border: 3px solid var(--vi-metall);
+    border-radius: 12px; transform: rotate(9deg); box-shadow: 1px 2px 2px var(--vi-schatten), inset 1px 2px 2px var(--vi-schatten);
+}
+#pro-intro .vi-haft { position: relative; }
+#pro-intro .vi-haft::before {
+    content: ''; position: absolute; width: 48%; height: 22px; left: 24%; top: -9px; transform: rotate(-5deg);
+    background: repeating-linear-gradient(92deg, var(--vi-linie) 0 1px, transparent 1px 4px), var(--vi-papier); opacity: .6;
+    clip-path: polygon(0 0,100% 0,97% 26%,100% 50%,97% 75%,100% 100%,0 100%,3% 70%,0 50%,3% 30%);
+}
 
 /* ── Das Blatt ── */
 /* Alle Masse in em, damit es als Ganzes skaliert; --bb richtet sich nach Breite UND Hoehe,
@@ -195,20 +247,61 @@
 /* ── Abschnitte ── */
 #pro-intro .vi-teil { margin-top: var(--vi-luft); }
 #pro-intro .vi-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; }
-#pro-intro .vi-h3 { font-family: var(--font-main); font-weight: 600; font-size: 1.1875rem; line-height: 1.35; overflow-wrap: anywhere; }
 #pro-intro .vi-p { max-width: 62ch; margin-top: 12px; font-size: 1.0625rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
 #pro-intro .vi-h2 + .vi-p { margin-top: 18px; }
-#pro-intro .vi-bild { overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--vi-strich); }
-#pro-intro .vi-bild img { display: block; width: 100%; height: auto; }
-#pro-intro .vi-teil > .vi-bild { margin-top: 40px; }
-#pro-intro .vi-spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 6vw, 96px); margin-top: 40px; }
-#pro-intro .vi-spalten-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 64px); margin-top: var(--vi-luft); padding-top: 40px; border-top: 1px solid var(--vi-strich); }
-#pro-intro .vi-teil-zeit { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(32px, 5vw, 80px); }
-#pro-intro .vi-teil-zeit > .vi-bild { margin-top: 0; }
-#pro-intro .vi-teil-zeit .vi-h3 { margin-top: 32px; }
+#pro-intro .vi-teil {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center;
+    max-width: 1060px; gap: clamp(32px, 6vw, 100px);
+}
+#pro-intro .vi-freitag .vi-fund { order: 1; }
+#pro-intro .vi-teil blockquote { margin-top: 20px; font: 600 1.65rem/1.15 var(--vi-hand); text-wrap: pretty; }
+#pro-intro .vi-fund {
+    position: relative; width: min(100%, 440px); aspect-ratio: 1.36; justify-self: center;
+    container-type: inline-size; color: var(--vi-tinte);
+}
+#pro-intro .vi-lieferung, #pro-intro .vi-zeitblatt, #pro-intro .vi-post {
+    position: absolute; background: var(--vi-papier); box-shadow: var(--vi-wurf); border-radius: 2px;
+    font: 500 4cqw/1.45 var(--font-mono);
+}
+#pro-intro .vi-lieferung {
+    inset: 3% auto auto 6%; width: 68%; display: grid; grid-template-columns: 1fr auto;
+    padding: 5cqw 21cqw 13cqw 6cqw; transform: rotate(-7deg); background: linear-gradient(108deg, var(--vi-rosa) 43%, var(--vi-papier) 50%, var(--vi-rosa) 52%);
+}
+#pro-intro .vi-lieferung b, #pro-intro .vi-lieferung span:first-of-type { grid-column: 1 / -1; }
+#pro-intro .vi-lieferung b, #pro-intro .vi-zeitblatt b { padding-bottom: 4cqw; font: 600 5cqw/1.3 var(--font-main); }
+#pro-intro .vi-lieferung :is(span,strong) { border-top: 1px solid var(--vi-rahmen); padding-block: 1cqw; }
+#pro-intro .vi-lieferung strong:last-of-type { position: relative; }
+#pro-intro .vi-lieferung strong:last-of-type::after, #pro-intro .vi-zeitblatt strong::after {
+    content: ''; position: absolute; inset: 0 -2cqw; border: .6cqw solid var(--vi-rot); border-radius: 52% 45% 55% 48%; transform: rotate(-9deg);
+}
+#pro-intro .vi-lieferung em { position: absolute; left: 12%; bottom: 4%; font: 600 7cqw/1 var(--vi-hand); color: var(--vi-rot); }
+#pro-intro .vi-fund .vi-haft {
+    --f: var(--vi-gelb); position: absolute; right: 2%; bottom: 2%; width: 42%; min-height: 39cqw;
+    padding: 6cqw 4cqw 4cqw; transform: rotate(9deg); font: 600 6.4cqw/1 var(--vi-hand); color: var(--vi-kuli);
+}
+#pro-intro .vi-zeitblatt {
+    top: 9%; left: 10%; width: 80%; padding: 5cqw; transform: rotate(5deg); display: grid;
+    grid-template-columns: repeat(5, 1fr); text-align: center;
+}
+#pro-intro .vi-zeitblatt b { grid-column: 1 / -1; text-align: left; }
+#pro-intro .vi-zeitblatt :is(span,i) { border: solid var(--vi-rahmen); border-width: 1px 0 0 1px; }
+#pro-intro .vi-zeitblatt :is(span,i):last-of-type { border-right-width: 1px; }
+#pro-intro .vi-zeitblatt :is(i,strong) { color: var(--vi-kuli); font: 600 8cqw/1.4 var(--vi-hand); border-bottom-width: 1px; }
+#pro-intro .vi-zeitblatt strong { grid-column: 4 / 6; position: relative; margin-top: 3cqw; transform: rotate(-9deg); }
+#pro-intro .vi-fund .vi-kuli { position: absolute; left: 2%; bottom: 14%; width: 53%; transform: rotate(-17deg); }
+#pro-intro .vi-post {
+    inset: 2% 12% 21% 20%; padding: 7cqw 4cqw; transform: rotate(8deg);
+    background: repeating-linear-gradient(transparent 0 calc(7cqw - 1px), var(--vi-linie) calc(7cqw - 1px) 7cqw), var(--vi-papier);
+}
+#pro-intro .vi-post .vi-stempel { float: right; transform: rotate(-18deg); }
+#pro-intro .vi-post .vi-hand { display: block; margin-top: 10cqw; }
+#pro-intro .vi-fund .vi-umschlag { position: absolute; bottom: 2%; left: 10%; width: 75%; height: 58%; padding: 17cqw 0 0 22cqw; transform: rotate(-6deg); font: 600 8cqw/1 var(--vi-hand); color: var(--vi-kuli); }
+#pro-intro .vi-umschlag s::after { content: ''; position: absolute; inset: 18% 44% -24% -76%; border-radius: 50%; border: 3px double var(--vi-schatten); }
 
 /* ── Schluss ── */
-#pro-intro .vi-end { margin-top: var(--vi-luft); padding-bottom: 32px; }
+#pro-intro .vi-end { margin-top: var(--vi-luft); padding-bottom: 32px; text-align: center; }
+#pro-intro .vi-end .vi-h2 { max-width: 23ch; margin-inline: auto; }
+#pro-intro .vi-end .vi-hero-cta { justify-content: center; }
 #pro-intro .vi-end .vi-hero-cta { margin-top: 28px; }
 #pro-intro .vi-fuss { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: var(--vi-luft); padding-top: 24px; border-top: 1px solid var(--vi-strich); font-size: 0.9375rem; color: var(--text-muted); }
 #pro-intro .vi-fuss a { padding: 6px 0; color: inherit; text-decoration: none; }
@@ -220,7 +313,7 @@
 @media (max-width: 900px) {
     #pro-intro .vi-kopf { min-height: 64px; }
     #pro-intro .vi-h1 { font-size: clamp(min(1.875rem, 14vw), min(11vw, 6.4vh), 4.5rem); }
-    #pro-intro .vi-unterlage { width: 150vw; }
+    #pro-intro .vi-unterlage { display: none; }
     /* Die Zettel duerfen bis unter den Kopf rutschen, Logo und Knopf bleiben lesbar */
     #pro-intro .vi-szene .vi-kopf::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -14px; background: linear-gradient(var(--bg-deep) 62%, transparent); }
     #pro-intro .vi-held-text { padding-top: 20px; }
@@ -235,8 +328,9 @@
     #pro-intro .vi-blatt { min-height: 0; padding-left: 3em; font-size: calc(var(--bb) / 25); }
     #pro-intro .vi-bf { grid-template-columns: 1.4fr 1fr; }
     #pro-intro .vi-tage th, #pro-intro .vi-tage td { padding: 0.6em 0; }
-    #pro-intro .vi-held + .vi-teil { margin-top: var(--vi-luft); }
-    #pro-intro .vi-teil-zeit, #pro-intro .vi-spalten, #pro-intro .vi-spalten-3 { grid-template-columns: minmax(0, 1fr); }
+    #pro-intro .vi-teil { grid-template-columns: minmax(0, 1fr); max-width: 540px; }
+    #pro-intro .vi-freitag .vi-fund { order: 0; }
+    #pro-intro .vi-fund { max-width: 360px; }
     #pro-intro .vi-ver { margin-left: 0; }
 }
 /* Am Handy eine Spalte, volle Breite: so liegt der Hauptknopf unter dem Daumen. */

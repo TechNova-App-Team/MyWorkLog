@@ -796,10 +796,10 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
           <div class="vi-ding" data-da="-13 45 5" data-ziel="stapel"><div class="vi-formular"><b>Stundenzettel</b><i></i><i></i><i></i><i></i><i></i></div></div>
           <div class="vi-ding" data-da="44 43 -11" data-ziel="stapel"><div class="vi-umschlag"><span>An die IHK</span><s></s></div></div>
           <div class="vi-ding" data-da="-45 -33 7" data-handy="-41 19 8 .62" data-ziel="stapel"><div class="vi-abriss"><b>Sonntag</b><span>22:47</span></div></div>
-          <div class="vi-ding" data-da="40 -29 0" data-handy="37 45 0 .85" data-ziel="41 -29 0 .8"><svg class="vi-tasse" viewBox="0 0 200 200"><defs><radialGradient id="viKaffee" cx=".42" cy=".36"><stop offset="0" stop-color="#7a4a28"/><stop offset=".55" stop-color="#4a2915"/><stop offset="1" stop-color="#2a150a"/></radialGradient></defs><circle cx="100" cy="106" r="92" fill="#000" opacity=".32"/><circle cx="100" cy="100" r="92" fill="#d9dce3"/><circle cx="100" cy="100" r="80" fill="#c5c9d2"/><circle cx="100" cy="100" r="78" fill="#e6e8ed"/><path d="M142 122l38 24" stroke="#f4f5f8" stroke-width="17" stroke-linecap="round"/><circle cx="100" cy="100" r="58" fill="#f7f8fa"/><circle cx="100" cy="100" r="50" fill="url(#viKaffee)"/><path d="M66 88a37 37 0 0 1 29-24" fill="none" stroke="#c89b74" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg></div>
+          <div class="vi-ding" data-da="40 -29 0" data-handy="37 45 0 .85" data-ziel="41 -29 0 .8"><div class="vi-tasse"><i></i></div></div>
           <div class="vi-ding" data-da="-40 24 -12" data-handy="-31 37 -11 .92" data-ziel="41 13 0 .84"><div class="vi-telefon"><p>22:47</p><b translate="no">Lea</b><span>weißt du noch was wir donnerstag gemacht haben</span><span class="er">lager?</span><span>das war mittwoch</span><span class="er">dann keine ahnung</span><span>muss heft schreiben hilfe</span></div></div>
           <div class="vi-ding" data-da="22 45 -6" data-ziel="36 43 0 .5"><div class="vi-zollstock"><u>10</u><u>20</u><u>30</u><u>40</u><u>50</u></div></div>
-          <div class="vi-ding" data-da="42 20 13" data-ziel="30 -27 0 .82"><div class="vi-rechner"><b>38</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="vi-ding" data-da="42 20 13" data-ziel="30 -27 0 .82"><div class="vi-rechner"><b>38</b><i>7</i><i>8</i><i>9</i><i>4</i><i>5</i><i>6</i><i>1</i><i>2</i><i>3</i><i>+</i><i>0</i><i>=</i></div></div>
           <div class="vi-ding" data-da="-44 -5 9" data-ziel="30.5 33 1 .62"><div class="vi-haft" style="--f:#a5d5ee">Unterschrift holen!</div></div>
           <div class="vi-ding" data-da="-32 4 -4" data-ziel="stapel"><div class="vi-karte">Frau Kaya fragen: welche Abteilung war das??</div></div>
           <div class="vi-ding" data-da="23 27 7" data-handy="43 19 8 .66" data-ziel="30.2 33 -2 .62"><div class="vi-haft" style="--f:#b9e39b">Was war Donnerstag???</div></div>
@@ -821,7 +821,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
         <div class="vi-held-text" id="viHeroFoot">
           <!-- Die erste Aussage der Seite fuer Suchmaschinen. „Berichtsheft“ gehoert hinein (Keyword-Planer 11/2026). -->
           <h1 class="vi-h1">Aus Zetteln wird dein Berichtsheft</h1>
-          <p class="vi-lede">Schreib auf, was du noch weißt. Daraus wird eine Woche, die dein Ausbilder online abzeichnet, und am Ende das PDF für die IHK.</p>
+          <p class="vi-lede">Was war noch mal am Donnerstag? Schreib ein paar Stichworte auf. Der Assistent macht daraus einen Satz für dein Berichtsheft.</p>
           <!-- Haupteinstieg = Berichtsheft (20.12.2026): von 248 Startseiten-Besuchern in 30 Tagen
                sahen 144 das Berichtsheft nie, nur 4 legten einen Zeiteintrag an. Echter Link, damit
                i18n-build ihn auf /en/berichtsheft/ umschreibt und er ohne JS geht. -->
@@ -848,7 +848,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
                 <tr><th scope="row">Mo</th><td><span>Drei Angebote für Büromöbel eingeholt und verglichen</span></td><td><span>8 h</span></td></tr>
                 <tr><th scope="row">Di</th><td><span>Bestellung nach Freigabe geschrieben und verschickt</span></td><td><span>8 h</span></td></tr>
                 <tr><th scope="row">Mi</th><td><span>Berufsschule: Kaufvertrag, Pflichten von Käufer und Verkäufer</span></td><td><span>8 h</span></td></tr>
-                <tr><th scope="row">Do</th><td><span>Lieferschein mit der Bestellung abgeglichen, Wareneingang gebucht</span></td><td><span>8 h</span></td></tr>
+                <tr><th scope="row">Do</th><td><span>Lieferung mit der Bestellung verglichen und zwei fehlende Stühle gemeldet</span></td><td><span>8 h</span></td></tr>
                 <tr><th scope="row">Fr</th><td><span>Eingangsrechnungen geprüft, Ablage nach Aktenplan aktualisiert</span></td><td><span>6 h</span></td></tr>
               </tbody>
             </table>
@@ -860,8 +860,8 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
         </div>
 
         <div class="vi-fertig" id="viFertig">
-          <h2 class="vi-h2">Fertig, und niemand musste Lea fragen</h2>
-          <p class="vi-p">Stichworte reichen. Der Assistent macht ganze Sätze daraus, und du siehst, welche Woche noch fehlt.</p>
+          <h2 class="vi-h2">Ach ja, die Stühle!</h2>
+          <p class="vi-p">Lies die Woche noch einmal durch und schick sie deinem Ausbilder zum Abzeichnen.</p>
           <div class="vi-hero-cta">
             <a class="vi-btn vi-btn-main" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('blatt')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('blatt')">Meine Woche schreiben</a>
           </div>
@@ -870,50 +870,55 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
     </section>
 
     <section class="vi-teil" data-teil="1">
-      <div class="vi-vor">
-        <h2 class="vi-h2">Dein Berichtsheft, Woche für Woche</h2>
-        <p class="vi-p">Aus deinen erfassten Tagen vorbefüllt, vom Papier abfotografiert oder aus dem IHK-PDF übernommen. Die Übersicht zeigt, welche Woche fehlt, bevor es jemand anderes tut.</p>
+      <div class="vi-fund" aria-hidden="true" data-nosnippet>
+        <div class="vi-lieferung">
+          <b>Lieferschein</b>
+          <span>Bürostühle</span>
+          <span>Bestellt</span><strong>12</strong>
+          <span>Geliefert</span><strong>10</strong>
+          <em>2 fehlen!</em>
+        </div>
+        <div class="vi-haft"><span>Do, Lager</span><br><span>Frau Kaya Bescheid sagen</span></div>
       </div>
-      <figure class="vi-bild"><img src="/Grafiken/about/berichtsheft.webp?v=418033a29c" width="2880" height="1800" loading="lazy" decoding="async" alt="Übersicht im Berichtsheft: der Stapel der Wochen, die offene Woche und die Liste der fertigen Berichte"></figure>
-      <div class="vi-spalten">
-        <div>
-          <h3 class="vi-h3">Druckreif im Vordruck deiner Kammer</h3>
-          <p class="vi-p">DIHK-Muster, die Neufassung aus Köln und Frankfurt, der Bogen der IHK München. Jede Woche als PDF.</p>
-        </div>
-        <div>
-          <h3 class="vi-h3">Dein Ausbilder zeichnet online ab</h3>
-          <p class="vi-p">Mit Betriebskonto stehen die offenen Wochen aller Azubis in einer Liste, die älteste zuerst, und die Prüfpflicht nach §14 BBiG immer im Blick. Ohne Konto geht eine Woche per Link. Die Freigabe landet im IHK-PDF.</p>
-        </div>
+      <div>
+        <h2 class="vi-h2">Zwei Stühle fehlen.</h2>
+        <p class="vi-p">Auf dem Karton steht nur „2 fehlen!!“. Mit dem Lieferschein fällt dir wieder ein, was du am Donnerstag gemacht hast.</p>
+        <blockquote>Ich habe die Lieferung mit der Bestellung verglichen und zwei fehlende Stühle gemeldet.</blockquote>
       </div>
     </section>
 
-    <section class="vi-teil vi-teil-zeit" data-teil="2">
-      <div class="vi-vor">
-        <h2 class="vi-h2">Arbeitszeit, Überstunden, Gleitzeit</h2>
-        <p class="vi-p">Woche, Monat, Gleitzeit und Resturlaub stehen auf einer Seite. Erfasst wird per Knopf, per NFC-Tag oder nachträglich.</p>
-        <h3 class="vi-h3">Deine alten Zeiten kommen mit</h3>
-        <p class="vi-p">Aus Excel, CSV oder per Einfügen. Die Vorschau zeigt Zeile für Zeile, was übernommen wird und wie sich dein Saldo ändert.</p>
+    <section class="vi-teil vi-freitag" data-teil="2">
+      <div class="vi-fund" aria-hidden="true" data-nosnippet>
+        <div class="vi-zeitblatt">
+          <b>Stundenzettel</b>
+          <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span>
+          <i>8</i><i>8</i><i>8</i><i>8</i><i>6</i>
+          <strong>38 h</strong>
+        </div>
+        <div class="vi-kuli"></div>
       </div>
-      <figure class="vi-bild"><img src="/Grafiken/about/dashboard.webp?v=ad17aee212" width="2880" height="1800" loading="lazy" decoding="async" alt="Dashboard mit Wochenstunden, Gleitzeit, dem Verlauf der Woche und Resturlaub"></figure>
+      <div>
+        <h2 class="vi-h2">Freitag um zwei war Schluss.</h2>
+        <p class="vi-p">Viermal acht Stunden und am Freitag sechs. Macht 38. Wenn du deine Zeiten in MyWorkLog erfasst, stehen die Stunden schon im Wochenbericht.</p>
+      </div>
     </section>
 
-    <section class="vi-teil vi-spalten vi-spalten-3" data-teil="3">
-      <div>
-        <h2 class="vi-h3">Läuft ohne Netz</h2>
-        <p class="vi-p">Installierbar wie eine App. Ohne Konto liegen deine Einträge nur auf deinem Gerät. Ob du synchronisierst oder Berichte an deinen Betrieb gibst, entscheidest du.</p>
+    <section class="vi-teil" data-teil="3">
+      <div class="vi-fund" aria-hidden="true" data-nosnippet>
+        <div class="vi-post">
+          <span class="vi-stempel">Geprüft</span>
+          <span class="vi-hand" translate="no">E. Vogt</span>
+        </div>
+        <div class="vi-umschlag"><span>An die IHK</span><s></s></div>
       </div>
       <div>
-        <h2 class="vi-h3">Sichert sich selbst</h2>
-        <p class="vi-p">Automatische Sicherungen mit Zeitstempel, mit einem Klick wiederhergestellt oder ergänzt. Dazu verschlüsselter Export und Cloud-Sync, wenn du willst.</p>
-      </div>
-      <div>
-        <h2 class="vi-h3">Für jeden Ausbildungsberuf</h2>
-        <p class="vi-p">Das Heft passt zu jedem Beruf. Fachinformatiker bekommen dazu den IT-Hub mit Lernseiten.</p>
+        <h2 class="vi-h2">Noch die Unterschrift.</h2>
+        <p class="vi-p">Schick deinem Ausbilder einen Link zur Woche. Sobald er sie abzeichnet, steht die Freigabe mit im PDF für die IHK.</p>
       </div>
     </section>
 
     <section class="vi-end" id="viEnd" data-teil="4">
-      <h2 class="vi-h2">Fang mit dieser Woche an</h2>
+      <h2 class="vi-h2">Und was war bei dir am Donnerstag?</h2>
       <div class="vi-hero-cta">
         <a class="vi-btn vi-btn-main vi-cta" href="/berichtsheft/" onclick="if(window.viZumHeft)viZumHeft('ende')" onauxclick="if(event.button===1&&window.viZumHeft)viZumHeft('ende')">Berichtsheft schreiben</a>
         <button type="button" class="vi-btn vi-btn-ghost" onclick="finishIntro('ende')">Zeiten erfassen</button>
@@ -932,7 +937,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 
   </div>
 
-    <link rel="stylesheet" href="/components/landing/landing.css?v=29333823c8">
+    <link rel="stylesheet" href="/components/landing/landing.css?v=136da5f9ba">
 
     <!-- async statt defer: braucht nur den Block darueber und mwlEvent aus dem Kopf. Mit defer
          wartete die Startseite auf alle App-Skripte. Die Adresse wird vorher festgehalten: Import,
