@@ -7,10 +7,15 @@
  * es gar nicht. Hier sieht man in EINEM Durchgang alle kaputten Tests.
  *
  * `npm run test:all` — dieselbe Liste wie in der GitHub Action.
+ *
+ * Gleichzeitig, hoechstens 12 und nie mehr als Kerne: nacheinander dauerte es rund 6 Minuten, so
+ * rund 2 (01.01.2027; turbo-abbruch allein wartet 112 s auf echte Zeitgrenzen). Was rot ist, laeuft
+ * danach einzeln noch einmal, erst dieses Ergebnis zaehlt: so faellt kein Test nur durch Gedraenge.
  */
 
 import { readdirSync, existsSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -38,11 +43,35 @@ const tests = [
 // durchgehen: sonst meldet die Zeile am Ende eine Deckung, die es nicht gibt.
 const durchgefallen = [];
 const uebersprungen = [];
-for (const t of tests) {
-  process.stdout.write(`──────── ${t}\n`);
-  const r = spawnSync(process.execPath, [path.join(TOOLS, t)], { stdio: 'inherit' });
-  if (r.status === 2) uebersprungen.push(t);
-  else if (r.status !== 0) durchgefallen.push(t);
+
+const ALLEIN = /stamp-diff\.test/;   // schreibt eine Seite im Repo um und wieder zurueck
+const ZUERST = /turbo-abbruch|strom\.test|doppelseite|strip-comments|freunde-client/;   // die langsamsten
+
+const lauf = t => new Promise(fertig => {
+  let aus = '';
+  const p = spawn(process.execPath, [path.join(TOOLS, t)]);
+  p.stdout.on('data', d => { aus += d; });
+  p.stderr.on('data', d => { aus += d; });
+  p.on('close', code => fertig({ t, code, aus }));
+});
+const zeige = e => process.stdout.write(`──────── ${e.t}\n${e.aus}`);
+
+const rot = [];
+const werte = e => {
+  if (e.code === 2) { zeige(e); uebersprungen.push(e.t); }
+  else if (e.code === 0) zeige(e);
+  else rot.push(e.t);
+};
+const schlange = tests.filter(t => !ALLEIN.test(t)).sort((a, b) => ZUERST.test(b) - ZUERST.test(a));
+await Promise.all(Array.from({ length: Math.min(12, availableParallelism()) }, async () => {
+  while (schlange.length) werte(await lauf(schlange.shift()));
+}));
+for (const t of tests.filter(t => ALLEIN.test(t))) werte(await lauf(t));
+for (const t of rot) {
+  const e = await lauf(t);
+  zeige(e);
+  if (e.code === 0) console.log(`  (${t} war im gleichzeitigen Lauf rot, einzeln gruen)`);
+  else durchgefallen.push(t);
 }
 
 const gelaufen = tests.length - uebersprungen.length;
