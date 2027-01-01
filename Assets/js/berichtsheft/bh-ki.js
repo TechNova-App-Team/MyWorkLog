@@ -54,7 +54,7 @@
         const e = MWLKiApp.entwuerfe('bericht').find(x => x.id === id);
         if (!e) return;
         const d = e.daten;
-        openNewReportModal();
+        openNewReportModal({ vorlage: true });
         // wie openWeek() fuer eine neue Woche
         setze('reportWeek', d.kw);
         const { monday, friday } = getWeekDates(d.kw, d.jahr);

@@ -947,3 +947,24 @@
 .rm-assist-k:hover { background: color-mix(in srgb, var(--kuli) 88%, #000); }
 .rm-assist-k:active { transform: scale(0.97); }
 .rm-assist-k:focus-visible { outline: 2px solid var(--kuli); outline-offset: 2px; }
+
+/* Wiedergeholter Entwurf (bhEntwurfHinweis, bh-ui-helfer.js). Gleiche Zeile wie das Angebot darüber, aber
+   durchgezogen: hier steht schon etwas. Der Knopf bleibt leise, der nächste Schritt ist Speichern. */
+.rm-entwurf { border-style: solid; margin: 0 0 18px; flex-wrap: nowrap; }
+.rm-entwurf p { flex-basis: 0; }
+.rm-entwurf-weg {
+    flex: none;
+    padding: 8px 14px;
+    border: 1px solid rgba(var(--rm-tinte-rgb), 0.2);
+    border-radius: var(--pille, 999px);
+    background: transparent;
+    color: var(--papier-tinte);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.rm-entwurf-weg:hover { background: rgba(var(--rm-tinte-rgb), 0.05); }
+.rm-entwurf-weg:active { transform: scale(0.97); }
+.rm-entwurf-weg:focus-visible { outline: 2px solid var(--kuli); outline-offset: 2px; }

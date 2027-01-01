@@ -4,97 +4,221 @@
 // Herausgeloest aus pages/berichtsheft/index.html.
 
 // ═══════════════════════════════════════
-// AUTO-SAVE DRAFTS
+// ENTWUERFE
 // ═══════════════════════════════════════
+// Regel: Text, der nicht im Heft steht, geht nur durch „Speichern“ oder „Verwerfen“ weg, egal wie das Formular zugeht.
+// Bis v10.9.4 loeschte closeReportModal() den Entwurf. Seit „Zurueck“ das Formular schliesst (bh-zurueck.js, v10.8.0),
+// war damit nach einer Wischgeste alles weg. Im Tagesmodus und beim Bearbeiten einer Woche gab es gar keinen Entwurf.
+//
+// Im Speicher: [{ sid, editId, basis, savedAt, w }]. Ein Platz je Formular, damit zwei angefangene Wochen sich nicht
+// ueberschreiben. w = Feldwerte, editId = die gespeicherte Woche dahinter, basis = ihr updatedAt beim Oeffnen.
 
-// true, waehrend bh-ki.js Wochen ueber das Formular anlegt: ein eigener Entwurf des Nutzers darf dabei
-// weder angeboten noch geloescht werden.
+// true, waehrend bh-ki.js Wochen ueber das Formular anlegt: dabei entsteht kein Entwurf, und keiner wird geloescht.
 let bhEntwurfSchonen = false;
+// Das offene Formular. null = keins offen. stand = Feldwerte beim Oeffnen einer gespeicherten Woche.
+let bhPlatz = null;
 
+function bhEntwuerfe() {
+    let liste = null;
+    try { liste = JSON.parse(localStorage.getItem(AUTOSAVE_KEY)); } catch (e) { /* unlesbar: wie leer */ }
+    if (Array.isArray(liste)) return liste.filter(e => e && e.sid && e.w);
+    // Bis v10.9.4 lagen die Felder direkt im Objekt, angeboten wurden sie einen Tag lang.
+    return liste && !(Date.now() - liste.savedAt > 86400000) ? [{ sid: 'alt', editId: null, savedAt: liste.savedAt, w: liste }] : [];
+}
+function bhEntwuerfeSchreiben(liste) {
+    if (liste.length) localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(liste));
+    else localStorage.removeItem(AUTOSAVE_KEY);
+}
+
+// Vor jedem Oeffnen: was noch offen steht, erst sichern. Die Tagesfelder der vorigen Woche muessen weg,
+// bhFormatWaehlen() holte sie sonst in die neue.
+function bhPlatzRaeumen() {
+    try { saveDraft(); } catch (e) { /* voll oder gesperrt: gemeldet hat es closeReportModal() */ }
+    bhPlatz = null;
+    document.getElementById('dailyFieldsContainer').replaceChildren();
+    bhEntwurfHinweis(null);
+}
+// Aufruf, wenn das Formular fertig befuellt ist. montag: die Woche, mit der eine neue beginnt.
+function bhPlatzOeffnen(bericht, montag, vorlage) {
+    bhPlatz = {
+        sid: bericht ? 'w' + bericht.id : 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+        editId: bericht ? bericht.id : null,
+        basis: bericht ? bericht.updatedAt : undefined,
+        stand: bericht ? JSON.stringify(bhFormularWerte()) : '',
+        montag, vorlage, selbst: false
+    };
+}
+
+function bhFormularWerte() {
+    const wert = (id) => document.getElementById(id).value;
+    // Die Tage auch im Wochentext mitnehmen: wer umschaltet, hat sie noch im Formular.
+    const tage = !!document.getElementById('daily_0');
+    return {
+        year: wert('reportYear'),
+        week: wert('reportWeek'),
+        dateFrom: wert('reportDateFrom'),
+        dateTo: wert('reportDateTo'),
+        department: wert('reportDepartment'),
+        activities: wert('reportActivities'),
+        instruction: wert('reportInstruction'),
+        school: wert('reportSchool'),
+        hours: wert('reportHours'),
+        status: wert('reportStatus'),
+        papierAm: wert('reportStatus') === 'signed' ? wert('reportPapierAm') : '',
+        mode: currentMode,
+        dailyActivities: tage ? getDailyActivitiesFromForm() : null,
+        dailyHours: tage ? getDailyHoursFromForm() : null,
+        dailySchool: tage ? getDailySchoolFromForm() : null
+    };
+}
+
+function bhEntwurfSpaeter(e) {
+    // isTrusted: getippt, nicht vom Assistenten eingetragen
+    if (bhPlatz && e && e.isTrusted) bhPlatz.selbst = true;
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(saveDraft, 1500);
+}
+
+// → true, wenn der Text jetzt als Entwurf liegt. Wirft, wenn der Speicher voll oder gesperrt ist.
 function saveDraft() {
     clearTimeout(autoSaveTimer);
     autoSaveTimer = null;
-    const draft = {
-        year: document.getElementById('reportYear').value,
-        week: document.getElementById('reportWeek').value,
-        dateFrom: document.getElementById('reportDateFrom').value,
-        dateTo: document.getElementById('reportDateTo').value,
-        department: document.getElementById('reportDepartment').value,
-        activities: document.getElementById('reportActivities').value,
-        instruction: document.getElementById('reportInstruction').value,
-        school: document.getElementById('reportSchool').value,
-        hours: document.getElementById('reportHours').value,
-        status: document.getElementById('reportStatus').value,
-        papierAm: document.getElementById('reportPapierAm').value,
-        mode: currentMode,
-        dailyActivities: currentMode === 'daily' ? getDailyActivitiesFromForm() : null,
-        dailyHours: currentMode === 'daily' ? getDailyHoursFromForm() : null,
-        dailySchool: currentMode === 'daily' ? getDailySchoolFromForm() : null,
-        savedAt: Date.now()
-    };
-    // Ein vorbelegter Feiertag allein ist kein Entwurf, den man wiederherstellen müsste.
-    document.querySelectorAll('.daily-textarea').forEach(ta => { if (draft.dailyActivities && bhNurFeiertag(ta)) draft.dailyActivities[ta.dataset.day] = ''; });
+    const p = bhPlatz;
+    if (!p || bhEntwurfSchonen) return false;
+    const w = bhFormularWerte(), alle = bhEntwuerfe(), da = alle.find(e => e.sid === p.sid);
+    const behalten = p.editId ? JSON.stringify(w) !== p.stand : bhFormularHatText() && (!p.vorlage || p.selbst);
+    if (behalten ? da && JSON.stringify(da.w) === JSON.stringify(w) : !da) return behalten;
+    const neu = alle.filter(e => e !== da);
+    if (behalten) neu.push({ sid: p.sid, editId: p.editId, basis: p.basis, savedAt: Date.now(), w });
+    bhEntwuerfeSchreiben(neu);
+    return behalten;
+}
 
-    if (draft.activities.length > 10 || draft.department.length > 0) {
-        localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(draft));
+// Holt ins eben geoeffnete Formular zurueck, was dort offen blieb (ziel wie bei openNewReportModal). Ohne Frage:
+// ein „Wiederherstellen?“ laesst sich selbst wegwischen, und dann waere der Text doch weg.
+function restoreDraft(ziel = {}) {
+    if (bhEntwurfSchonen || !bhPlatz) return;
+    const e = bhEntwuerfe().sort((a, b) => b.savedAt - a.savedAt).find(x => ziel.sid ? x.sid === ziel.sid
+        : bhPlatz.editId ? x.editId === bhPlatz.editId
+        : !x.editId && (!ziel.montag || x.w.dateFrom === bhPlatz.montag));
+    if (!e) return;
+    const geaendert = bhPlatz.editId && e.basis !== bhPlatz.basis;
+    bhPlatz.sid = e.sid;
+    bhEntwurfEinsetzen(e.w);
+    bhEntwurfHinweis(e, geaendert);
+    document.querySelectorAll('.toast').forEach(x => x.remove());   // „Dein Text bleibt als Entwurf da“ verdeckt das X
+}
+
+function bhEntwurfEinsetzen(w) {
+    const setze = (id, wert) => { document.getElementById(id).value = wert == null ? '' : wert; };
+    setze('reportYear', w.year || 1);
+    setze('reportWeek', w.week);
+    setze('reportDateFrom', w.dateFrom);
+    setze('reportDateTo', w.dateTo);
+    setze('reportDepartment', w.department);
+    setze('reportActivities', w.activities);
+    setze('reportInstruction', w.instruction);
+    setze('reportSchool', w.school);
+    setze('reportStatus', w.status || 'incomplete');
+    bhPapierFeld();
+    if (w.status === 'signed' && 'papierAm' in w) setze('reportPapierAm', w.papierAm);
+    setMode(w.mode || currentMode);
+    if (w.dailyActivities) {
+        if (currentMode !== 'daily') renderDailyFields();
+        setDailyFieldsFromData(w.dailyActivities, w.dailyHours, w.dailySchool, true);
     }
+    setze('reportHours', w.hours);
+    const text = w.activities || '';
+    document.getElementById('charCount').textContent = text.length + L(' Zeichen', ' characters');
+    updateQualityMeter(text);
 }
 
-async function restoreDraft() {
-    if (editingId || bhEntwurfSchonen) return; // Don't restore draft when editing
-    try {
-        const draft = JSON.parse(localStorage.getItem(AUTOSAVE_KEY));
-        if (!draft) return;
-        // Only restore if less than 24 hours old
-        if (Date.now() - draft.savedAt > 86400000) { clearDraft(); return; }
-
-        const hasContent = (draft.activities && draft.activities.length > 10) ||
-            (draft.dailyActivities && Object.values(draft.dailyActivities).some(t => t && t.length > 5));
-
-        if (hasContent) {
-            const wieder = await bhConfirm({
-                title: L('Ungespeicherten Entwurf wiederherstellen?', 'Restore unsaved draft?'),
-                text: L('Beim letzten Mal ist ein Bericht offen geblieben. Du kannst dort weitermachen oder mit einem leeren Formular starten.',
-                    'A report was left open last time. You can continue there or start with a blank form.'),
-                danger: false,
-                confirmText: L('Wiederherstellen', 'Restore'),
-                cancelText: L('Neu anfangen', 'Start fresh')
-            });
-            if (wieder) {
-                document.getElementById('reportYear').value = draft.year || 1;
-                document.getElementById('reportWeek').value = draft.week || '';
-                document.getElementById('reportDateFrom').value = draft.dateFrom || '';
-                document.getElementById('reportDateTo').value = draft.dateTo || '';
-                document.getElementById('reportDepartment').value = draft.department || '';
-                document.getElementById('reportActivities').value = draft.activities || '';
-                document.getElementById('reportInstruction').value = draft.instruction || '';
-                document.getElementById('reportSchool').value = draft.school || '';
-                document.getElementById('reportHours').value = draft.hours || '';
-                document.getElementById('reportStatus').value = draft.status || 'incomplete';
-                bhPapierFeld();
-                if ('papierAm' in draft) document.getElementById('reportPapierAm').value = draft.papierAm;
-                document.getElementById('charCount').textContent = (draft.activities || '').length + ' Zeichen';
-                updateQualityMeter(draft.activities || '');
-
-                // Restore mode
-                if (draft.mode) {
-                    setMode(draft.mode);
-                    if (draft.mode === 'daily' && draft.dailyActivities) {
-                        setTimeout(() => setDailyFieldsFromData(draft.dailyActivities, draft.dailyHours, draft.dailySchool), 50);
-                    }
-                }
-            }
-        }
-    } catch (e) { /* ignore */ }
+function bhEntwurfZeit(ms) {
+    const d = new Date(ms), ort = window.mwlLocale ? window.mwlLocale() : L('de-DE', 'en-GB');
+    const uhr = d.toLocaleTimeString(ort, { hour: '2-digit', minute: '2-digit' });
+    const tag = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate());
+    const her = Math.round((tag(new Date()) - tag(d)) / 86400000);
+    if (her === 0) return L(`heute, ${uhr}`, `today, ${uhr}`);
+    if (her === 1) return L(`gestern, ${uhr}`, `yesterday, ${uhr}`);
+    const datum = d.toLocaleDateString(ort, { day: '2-digit', month: '2-digit' });
+    return datum + ', ' + uhr;
 }
 
-function clearDraft() {
+// Zeile direkt ueber dem Text: sagt, dass er noch nicht im Heft steht, und ist der Weg, ihn loszuwerden.
+function bhEntwurfHinweis(e, geaendert) {
+    const alt = document.getElementById('rmEntwurf'), text = document.getElementById('weeklyFieldGroup');
+    if (alt) alt.remove();
+    if (!e || !text) return;
+    const el = document.createElement('div'), p = document.createElement('p'), k = document.createElement('button');
+    el.id = 'rmEntwurf';
+    el.className = 'rm-assist rm-entwurf';
+    el.setAttribute('role', 'status');
+    const zeit = bhEntwurfZeit(e.savedAt);
+    p.textContent = L(`Noch nicht gespeichert, Stand ${zeit}.`, `Not saved yet, last change ${zeit}.`)
+        + (geaendert ? ' ' + L('Die Woche im Heft wurde danach noch geändert.', 'The saved week was changed after that.') : '');
+    k.type = 'button';
+    k.className = 'rm-entwurf-weg';
+    k.textContent = bhPlatz.editId ? L('Änderungen verwerfen', 'Discard changes') : L('Verwerfen', 'Discard');
+    k.onclick = bhEntwurfNeuAnfangen;
+    el.append(p, k);
+    text.before(el);
+}
+// Nach dem Oeffnen oben anfangen: die Ebene merkt sich ihre Stelle vom letzten Mal. Ein zurueckgeholter Text soll
+// zu sehen sein, am Handy liegt er unter Woche und Datum.
+function bhFormularAnfang() {
+    const ebene = document.getElementById('reportModal'), zeile = document.getElementById('rmEntwurf');
+    ebene.scrollTop = 0;
+    if (!zeile) return;
+    const oben = zeile.closest('.rm-abschnitt').getBoundingClientRect().top - ebene.getBoundingClientRect().top;
+    if (oben > ebene.clientHeight / 2) ebene.scrollTop = oben - ebene.querySelector('.rm-kopf').offsetHeight;
+}
+function bhEntwurfNeuAnfangen() {
+    const p = bhPlatz;
+    if (!p) return;
+    try { saveDraft(); } catch (e) { /* dann liegt eben der vorige Stand fuer „Rückgängig“ */ }
+    bhPlatz = null;
+    bhEntwurfVerwerfen(p.sid);
+    if (p.editId) editReport(p.editId);
+    else openNewReportModal({ montag: p.montag });
+}
+
+// Nach dem Speichern. platz: das Formular, aus dem gespeichert wurde.
+function clearDraft(platz = bhPlatz) {
     // Laeuft 1,5 s nach der letzten Eingabe und schriebe den eben gespeicherten Text sonst wieder als Entwurf hin.
-    // Nicht am geschlossenen Formular festmachen: ein Klick daneben schliesst es auch, und da muss er noch laufen.
     clearTimeout(autoSaveTimer);
     autoSaveTimer = null;
-    if (bhEntwurfSchonen) return;
-    localStorage.removeItem(AUTOSAVE_KEY);
+    if (platz === bhPlatz) bhPlatz = null;
+    if (bhEntwurfSchonen || !platz) return;
+    const alle = bhEntwuerfe(), rest = alle.filter(e => e.sid !== platz.sid);
+    if (rest.length === alle.length) return;
+    try { bhEntwuerfeSchreiben(rest); } catch (e) { /* der Bericht ist sicher, der Entwurf bleibt nur stehen */ }
+}
+
+// Der juengste Entwurf fuer die Buehne. Ohne den, der gerade im Formular steht, und ohne abgezeichnete Wochen:
+// dort liesse er sich nicht einsetzen.
+function bhEntwurfOffen() {
+    return bhEntwuerfe().sort((a, b) => b.savedAt - a.savedAt).find(e =>
+        !(bhPlatz && bhPlatz.sid === e.sid) && !(e.editId && bhIsLocked(reports.find(r => r.id === e.editId)))) || null;
+}
+function bhEntwurfOeffnen(sid) {
+    const e = bhEntwuerfe().find(x => x.sid === sid);
+    if (!e) return;
+    // Die Woche dahinter kann inzwischen geloescht sein: dann wird der Text eine neue.
+    if (e.editId && reports.some(r => r.id === e.editId)) editReport(e.editId);
+    else openNewReportModal({ sid });
+}
+function bhEntwurfVerwerfen(sid) {
+    const weg = bhEntwuerfe().find(e => e.sid === sid);
+    if (!weg) return;
+    bhEntwuerfeSchreiben(bhEntwuerfe().filter(e => e.sid !== sid));
+    renderNow();
+    showToast(L('Entwurf verworfen', 'Draft discarded'), 'info', {
+        label: L('Rückgängig', 'Undo'),
+        onClick: () => {
+            bhEntwuerfeSchreiben([...bhEntwuerfe().filter(e => e.sid !== sid), weg]);
+            if (bhPlatz) bhEntwurfOeffnen(sid); else renderNow();
+        }
+    });
 }
 
 // ═══════════════════════════════════════

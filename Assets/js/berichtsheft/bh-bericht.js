@@ -193,7 +193,12 @@ document.addEventListener('input', (e) => {
     if (t && t.closest && t.closest('#reportForm') && (t.tagName === 'TEXTAREA' || t.id === 'reportActivities')) bhAssistentHinweis(false);
 });
 
-function openNewReportModal() {
+// ziel.montag: genau diese Woche, samt dem, was dort offen blieb. ziel.sid: genau dieser Entwurf. Ohne Angabe:
+// die laufende Woche oder der juengste Entwurf.
+// ziel.leer: nichts wiederholen, gleich kommt etwas anderes hinein (Foto). ziel.vorlage: ebenso, und der Inhalt
+// steht schon beim Assistenten. Ein Entwurf lohnt dann erst, wenn der Azubi selbst etwas aendert.
+function openNewReportModal(ziel = {}) {
+    bhPlatzRaeumen();
     editingId = null;
     bhFeiertagWahl = {};
     bhStatusSelbst = false;
@@ -203,26 +208,21 @@ function openNewReportModal() {
     document.getElementById('modalTitle').textContent = L('Neuen Bericht erstellen', 'Create new report');
     document.getElementById('reportForm').reset();
 
-    // Set current week
-    const now = new Date();
-    const week = getWeekNumber(now);
+    const tag = bhParseDatum(ziel.montag) || new Date();
+    const week = getWeekNumber(tag);
     document.getElementById('reportWeek').value = week;
-
-    // Set current week dates
-    const { monday, friday } = getWeekDates(week, isoWeekYear(now));
+    const { monday, friday } = getWeekDates(week, isoWeekYear(tag));
     document.getElementById('reportDateFrom').value = monday;
     document.getElementById('reportDateTo').value = friday;
     bhAusbildungsjahrVorbelegen(monday, false);
     bhPapierFeld();
-
-    // Restore draft if exists
-    restoreDraft();
-
-    // Apply saved mode
     setMode(currentMode);
+    bhPlatzOeffnen(null, monday, !!ziel.vorlage);
+    if (!ziel.leer && !ziel.vorlage) restoreDraft(ziel);
 
     document.getElementById('reportModal').classList.add('active');
     document.body.style.overflow = 'hidden';
+    bhFormularAnfang();
 
     // form.reset() leert das Feld, aber nicht den Zaehler darunter — und ein
     // wiederhergestellter Entwurf hat Text. Beides aus dem echten Feldinhalt.
@@ -240,15 +240,34 @@ function bhFormularHatText() {
     if (w && w.value.trim()) return true;
     return [...document.querySelectorAll('#reportModal textarea')].some(t => t.value.trim() && !bhNurFeiertag(t));
 }
-function closeReportModal() {
+// abbrechen: der Knopf „Abbrechen“. Auch er wirft nichts weg, bietet es aber an.
+function closeReportModal(abbrechen) {
+    const platz = bhPlatz;
+    let gesichert = false;
+    try { gesichert = saveDraft(); }
+    catch (e) {
+        // Speicher voll oder gesperrt: beim ersten Mal offen bleiben. bh-zurueck.js versucht es nach Escape
+        // gleich noch einmal ueber den Schliessen-Knopf, das zaehlt nicht als zweites Mal.
+        if (!platz.gewarnt || Date.now() - platz.gewarnt < 1000) {
+            platz.gewarnt = platz.gewarnt || Date.now();
+            showToast(L('Dein Text lässt sich nicht sichern, der Speicher im Browser ist voll oder gesperrt. Kopier ihn heraus, beim nächsten Schließen ist er weg.',
+                'Your text cannot be kept, the browser storage is full or blocked. Copy it, closing again will lose it.'), 'error');
+            return;
+        }
+    }
+    bhPlatz = null;
     // Leer oder mit Text steht im Namen: der Analytics-Proxy wertet nur 'aktion' aus
     if (bhFormularOffen) bhMess(bhFormularHatText() ? 'formular_abgebrochen_mit_text' : 'formular_abgebrochen_leer');
     bhFormularOffen = false;
     document.getElementById('reportModal').classList.remove('active');
     document.body.style.overflow = '';
     editingId = null;
-    clearDraft();
     if (typeof bhKiAbbrechen === 'function') bhKiAbbrechen();
+    if (!gesichert) return;
+    renderNow();
+    showToast(L('Noch nicht gespeichert. Dein Text bleibt als Entwurf da.', 'Not saved yet. Your text is kept as a draft.'), 'info', abbrechen
+        ? { label: L('Verwerfen', 'Discard'), onClick: () => bhEntwurfVerwerfen(platz.sid) }
+        : { label: L('Weiterschreiben', 'Continue'), onClick: () => bhEntwurfOeffnen(platz.sid) });
 }
 
 function closeViewModal() {
@@ -267,6 +286,7 @@ async function saveReport(event) {
     // gelesen: jedes Bearbeiten zaehlte als "bericht_erstellt", der Hinweis sagte
     // "Bericht erstellt" und das Konfetti kam auch beim Bearbeiten.
     const warNeu = !editingId;
+    const platz = bhPlatz;   // Esc in einer der Fragen unten schliesst das Formular und raeumt bhPlatz ab
 
     // Dieselbe Woche ein zweites Mal anlegen ist fast immer ein Versehen (Entwurf
     // vergessen, Import schon gelaufen) — und im Heft stehen dann zwei
@@ -386,8 +406,8 @@ async function saveReport(event) {
     // closeReportModal(), das den Merker zuruecksetzt.
     if (warNeu && typeof bhKiNachSpeichern === 'function') bhKiNachSpeichern();
     bhFormularOffen = false;
+    clearDraft(platz);       // vor dem Schliessen, das sonst den gespeicherten Text als Entwurf sichert
     closeReportModal();
-    clearDraft();
 
     bhMess(warNeu ? 'bericht_erstellt' : 'bericht_bearbeitet', { modus: currentMode, status: report.status, direkt: bhStill });
     if (warNeu && reports.length === 1) bhMess('erster_bericht', { modus: currentMode });
@@ -485,6 +505,7 @@ async function editReport(id) {
         updateUI();
     }
 
+    bhPlatzRaeumen();
     editingId = id;
     bhFeiertagWahl = {};
     // Bearbeiten: der gespeicherte Status gilt als gewaehlt — nichts automatisch umstellen
@@ -507,10 +528,7 @@ async function editReport(id) {
     setMode(reportMode);
 
     if (reportMode === 'daily' && report.dailyActivities) {
-        // Small delay to ensure daily fields are rendered
-        setTimeout(() => {
-            setDailyFieldsFromData(report.dailyActivities, report.dailyHours, report.dailySchool);
-        }, 50);
+        setDailyFieldsFromData(report.dailyActivities, report.dailyHours, report.dailySchool);
         document.getElementById('reportActivities').value = report.activities || '';
         const dailyText = Object.values(report.dailyActivities).join('\n').trim();
         updateQualityMeter(dailyText);
@@ -520,9 +538,12 @@ async function editReport(id) {
         updateQualityMeter(report.activities);
         bhFeiertagZeile();
     }
+    bhPlatzOeffnen(report);
+    restoreDraft();
 
     document.getElementById('reportModal').classList.add('active');
     document.body.style.overflow = 'hidden';
+    bhFormularAnfang();
 }
 
 // Formatierter Berichtstext (bh-text.js) — ohne das Modul der alte Klartext mit Zeilenumbrüchen

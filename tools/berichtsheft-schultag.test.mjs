@@ -230,12 +230,12 @@ ok(/dailySchool: dailySchool/.test(saveReport),
 
 gruppe('Entwurf verliert die Schultage nicht');
 
-const draft = ohneKommentare(funktion('bh-ui-helfer.js', 'saveDraft'));
-const restore = ohneKommentare(funktion('bh-ui-helfer.js', 'restoreDraft'));
-ok(/dailySchool: currentMode === 'daily' \? getDailySchoolFromForm\(\) : null/.test(draft),
-    'saveDraft sichert die Schultag-Schalter');
-ok(/setDailyFieldsFromData\(draft\.dailyActivities, draft\.dailyHours, draft\.dailySchool\)/.test(restore),
-    'restoreDraft gibt sie an setDailyFieldsFromData weiter');
+const draft = ohneKommentare(funktion('bh-ui-helfer.js', 'bhFormularWerte'));
+const restore = ohneKommentare(funktion('bh-ui-helfer.js', 'bhEntwurfEinsetzen'));
+ok(/dailySchool: tage \? getDailySchoolFromForm\(\) : null/.test(draft),
+    'der Entwurf sichert die Schultag-Schalter');
+ok(/setDailyFieldsFromData\(w\.dailyActivities, w\.dailyHours, w\.dailySchool, true\)/.test(restore),
+    'beim Zurückholen gehen sie an setDailyFieldsFromData weiter');
 // Gegenprobe: setDailyFieldsFromData wertet das dritte Argument auch aus.
 const setFields = ohneKommentare(funktion('bh-tagesmodus.js', 'setDailyFieldsFromData'));
 ok(/dailySchool\[day\.key\]/.test(setFields) && /toggleSchoolDay\(cb\)/.test(setFields),

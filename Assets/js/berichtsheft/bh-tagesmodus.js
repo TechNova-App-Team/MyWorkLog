@@ -79,6 +79,14 @@ function setMode(mode) {
     syncModeSliders();
 }
 
+// Der Umschalter im Formular. setMode() baut die Tagesfelder neu: bis v10.9.4 war danach alles weg, was in den
+// Tagen stand, schon nach einem Tipp auf das ohnehin gewaehlte „Täglich“.
+function bhFormatWaehlen(mode) {
+    const tage = mode === 'daily' && document.getElementById('daily_0') ? bhTageMerken() : null;
+    setMode(mode);
+    if (tage) bhTageEinsetzen(tage);
+}
+
 function renderDailyFields() {
     const container = document.getElementById('dailyFieldsContainer');
     if (!container) return;
@@ -198,6 +206,11 @@ function bhFeiertagZeile() {
 let bhFeiertagWahl = {};
 function bhWocheGewechselt() {
     if (currentMode !== 'daily') { bhFeiertagZeile(); return; }
+    const tage = bhTageMerken();
+    renderDailyFields();
+    bhTageEinsetzen(tage);
+}
+function bhTageMerken() {
     const text = {}, stunden = getDailyHoursFromForm(), schule = getDailySchoolFromForm();
     document.querySelectorAll('.daily-textarea').forEach(ta => {
         const k = document.getElementById('daily_feiertag_' + ta.id.slice(6));
@@ -206,7 +219,9 @@ function bhWocheGewechselt() {
         if (k) bhFeiertagWahl[k.dataset.datum] = stand;
         text[ta.dataset.day] = stand ? ohne.join('\n').trim() : ta.value;
     });
-    renderDailyFields();
+    return { text, stunden, schule };
+}
+function bhTageEinsetzen({ text, stunden, schule }) {
     setDailyFieldsFromData(text, stunden, schule);
     document.querySelectorAll('.tag-feiertag[data-datum]').forEach(k => {
         const soll = bhFeiertagWahl[k.dataset.datum];
@@ -232,8 +247,7 @@ function updateDailyTotalHours() {
 }
 
 function onDailyInput() {
-    clearTimeout(autoSaveTimer);
-    autoSaveTimer = setTimeout(saveDraft, 1500);
+    bhEntwurfSpaeter();
 }
 
 function getDailyActivitiesFromForm() {
@@ -274,11 +288,12 @@ function toggleSchoolDay(checkbox) {
     }
 }
 
-function setDailyFieldsFromData(dailyActivities, dailyHours, dailySchool) {
+// genau: auch leere Tage uebernehmen. Sonst stuende ein geleerter Tag mit dem alten Text wieder da.
+function setDailyFieldsFromData(dailyActivities, dailyHours, dailySchool, genau) {
     if (!dailyActivities) return;
     DAYS.forEach(day => {
         const ta = document.querySelector(`.daily-textarea[data-day="${day.key}"]`);
-        if (ta && dailyActivities[day.key]) ta.value = dailyActivities[day.key];
+        if (ta && (genau || dailyActivities[day.key])) ta.value = dailyActivities[day.key] || '';
 
         const inp = document.querySelector(`.daily-hours-input[data-day="${day.key}"]`);
         if (inp && dailyHours && dailyHours[day.key] !== undefined) inp.value = dailyHours[day.key];

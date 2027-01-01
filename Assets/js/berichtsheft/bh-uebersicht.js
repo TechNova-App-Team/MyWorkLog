@@ -305,8 +305,8 @@ document.addEventListener('keydown', (e) => {
 // DIESE WOCHE
 // ═══════════════════════════════════════
 // Beantwortet "was ist jetzt dran?" mit EINER Hauptaktion. Reihenfolge nach
-// Dringlichkeit: Rueckgabe des Ausbilders > Entwurf im Assistenten >
-// laufende Woche leer/angefangen > fehlende Woche > alles fertig.
+// Dringlichkeit: nicht gespeicherter Text aus dem Formular > Rueckgabe des
+// Ausbilders > Entwurf im Assistenten > laufende Woche leer/angefangen > fehlende Woche > alles fertig.
 // Der Entwurf steht so weit oben, weil er die einzige Arbeit ist, die verloren
 // gehen kann: er liegt nur im Chat, nicht im Heft (Trichter 27.09.–26.10.2026:
 // 96 schrieben dem Assistenten, 15 uebernahmen).
@@ -372,6 +372,7 @@ function renderNow() {
     const messName = (onclick) => 'hero_' + (onclick.startsWith('AISChat.oeffnen(') ? 'assistent'
         : onclick.startsWith('AISChat.entwurfUebernehmen') ? 'entwurf_uebernehmen'
         : onclick.startsWith('AISChat.nachtragen') ? 'nachtragen'
+        : onclick.startsWith('bhEntwurfOeffnen') ? 'formular_entwurf_weiter' : onclick.startsWith('bhEntwurfVerwerfen') ? 'formular_entwurf_weg'
         : /^openWeek|^hfLuecke/.test(onclick) ? 'selbst' : /^editReport/.test(onclick) ? 'weiter'
         : /^viewReport/.test(onclick) ? 'ansehen' : /PDF/i.test(onclick) ? 'pdf' : 'sonst');
     const cta = (text, onclick, icon) =>
@@ -388,6 +389,7 @@ function renderNow() {
     let fokusMo = mo, fokusR = r;
     let titel, text, aktionen, extra = '', nach = '';
     const frisch = hfFrisch && reports.find(x => x.id === hfFrisch.id);
+    const offen = typeof bhEntwurfOffen === 'function' && bhEntwurfOffen();
 
     if (frisch) {
         fokusMo = frisch.dateFrom ? hfMontag(hfAusDatum(frisch.dateFrom)) : mo;
@@ -404,6 +406,19 @@ function renderNow() {
         aktionen = cta(L('Als PDF', 'As PDF'), `exportReportPDF('${frisch.id}')`, 'file') +
             (g ? chip(L(`KW ${hfKwText(getWeekNumber(g), hfYMD(g))} nachtragen`, `Add week ${hfKwText(getWeekNumber(g), hfYMD(g))}`), `AISChat.nachtragen(${getWeekNumber(g)}, ${isoWeekYear(g)})`, 'sparkles')
                : chip(L('Bearbeiten', 'Edit'), `editReport('${frisch.id}')`, 'pen'));
+    } else if (offen) {
+        const w = offen.w;
+        if (bhParseDatum(w.dateFrom)) fokusMo = hfMontag(hfAusDatum(w.dateFrom));
+        // Der angefangene Text liegt sichtbar auf dem Blatt, ein Klick darauf schreibt weiter.
+        fokusR = { sid: offen.sid, status: 'incomplete', activities: w.activities, dailySchool: w.dailySchool, dailyActivities: w.mode === 'daily' ? w.dailyActivities : null };
+        const offenKw = hfKwText(getWeekNumber(fokusMo), hfYMD(fokusMo));
+        titel = L(t(`KW ${offenKw} ist noch nicht gespeichert`, ''), t(`Week ${offenKw} is not saved yet`, ''));
+        text = offen.editId
+            ? L('Du hast die Woche geändert, aber nicht gespeichert. Deine Änderungen sind noch da.', 'You changed this week but did not save it. Your changes are still here.')
+            : L('Das Formular ging ohne Speichern zu. Dein Text ist noch da, du kannst weiterschreiben.', 'The form was closed without saving. Your text is still here, just keep writing.');
+        const sid = escapeHtml(JSON.stringify(offen.sid));
+        aktionen = cta(L('Weiterschreiben', 'Continue'), `bhEntwurfOeffnen(${sid})`, 'pen') +
+            chip(L('Verwerfen', 'Discard'), `bhEntwurfVerwerfen(${sid})`, 'trash');
     } else if (zurueck) {
         fokusMo = zurueck.dateFrom ? hfMontag(hfAusDatum(zurueck.dateFrom)) : mo;
         fokusR = zurueck;
@@ -557,7 +572,7 @@ function renderStapel(fokusMo, r) {
     if (!box) return;
     const kw = getWeekNumber(fokusMo);
     const jahr = isoWeekYear(fokusMo);
-    const klick = r ? (r.status === 'incomplete' || (r.approval && r.approval.state === 'rejected') ? `editReport('${r.id}')` : `viewReport('${r.id}')`)
+    const klick = r && r.sid ? `bhEntwurfOeffnen(${escapeHtml(JSON.stringify(r.sid))})` : r ? (r.status === 'incomplete' || (r.approval && r.approval.state === 'rejected') ? `editReport('${r.id}')` : `viewReport('${r.id}')`)
         : `openWeek(${kw}, ${jahr})`;
     const label = r ? L(`KW ${kw} öffnen`, `Open week ${kw}`) : L(`KW ${kw} schreiben`, `Write week ${kw}`);
 
@@ -913,14 +928,7 @@ function openWeek(week, year) {
     }
 }
 function neueWoche(week, jahr) {
-    openNewReportModal();
-    document.getElementById('reportWeek').value = week;
-    const { monday, friday } = getWeekDates(week, jahr);
-    document.getElementById('reportDateFrom').value = monday;
-    document.getElementById('reportDateTo').value = friday;
-    bhAusbildungsjahrVorbelegen(monday, true);
-    // Die Tagesfelder wurden im Modal schon fuer die laufende Woche gebaut.
-    if (currentMode === 'daily') renderDailyFields();
+    openNewReportModal({ montag: getWeekDates(week, jahr).monday });
 }
 
 // ═══════════════════════════════════════

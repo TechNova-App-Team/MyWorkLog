@@ -126,10 +126,9 @@ gruppe('Bericht speichern (Formular)');
         for (const k in f) s.$(k).value = f[k];
         s.$('reportStatus').value = 'complete';
     };
-    s.b('setMode("weekly")');
-    s.$('reportModal').classList.add('active');
+    s.b('openNewReportModal(); setMode("weekly")');
     fuellen('Zwei Stunden getippt');
-    s.w.localStorage.setItem('berichtsheft_draft', '{"activities":"Zwei Stunden getippt"}');
+    s.b('saveDraft()');
     const vorher = s.platte();
     s.kaputt.add('berichtsheft_reports');
     await s.b('saveReport({ preventDefault() {} })');
@@ -343,17 +342,18 @@ for (const [name, einspielen] of [['selbes Objekt', 'Object.assign(reports[0], _
     await s.w.__bhki.selbstAnlegen();
     await new Promise(r => setTimeout(r, 1700));   // Autospeicher vom Ausfuellen
     ok(JSON.parse(s.platte()).some(r => r.week === 45) && s.platte('berichtsheft_draft') === entwurf && gefragt === 0, 'KI legt an: eigener Entwurf bleibt, keine Rückfrage', s.platte('berichtsheft_draft'));
-    s.b('clearDraft()');
+    s.b('openNewReportModal(); clearDraft()');
     ok(s.platte('berichtsheft_draft') === null, 'Gegenprobe: danach lässt sich der Entwurf normal löschen');
 }
 {
     // Autospeicher laeuft 1,5 s nach der letzten Eingabe
     const s = seite();
+    const entwurf = () => (JSON.parse(s.platte('berichtsheft_draft') || '[]')[0] || { w: {} }).w.activities;
     const tippen = (t) => { s.$('reportActivities').value = t; s.b('clearTimeout(autoSaveTimer); autoSaveTimer = setTimeout(saveDraft, 1500)'); };   // wie bh-start.js
     s.b('openNewReportModal(); setMode("weekly")');
     tippen('Erster und zweiter Absatz'); s.$('reportModal').classList.remove('active');   // Klick neben das Formular
     await new Promise(r => setTimeout(r, 1700));
-    ok((JSON.parse(s.platte('berichtsheft_draft')) || {}).activities === 'Erster und zweiter Absatz', 'Daneben geklickt: der letzte Satz ist im Entwurf', s.platte('berichtsheft_draft'));
+    ok(entwurf() === 'Erster und zweiter Absatz', 'Daneben geklickt: der letzte Satz ist im Entwurf', s.platte('berichtsheft_draft'));
     s.b('clearDraft(); openNewReportModal(); setMode("weekly")');
     s.$('reportWeek').value = '46'; s.$('reportDateFrom').value = '2026-11-09'; s.$('reportDateTo').value = '2026-11-13';
     tippen('Fertiger Bericht zur Woche 46');
@@ -365,7 +365,7 @@ for (const [name, einspielen] of [['selbes Objekt', 'Object.assign(reports[0], _
     s.ki.alle.push({ id: 'n1', daten: { art: 'bericht', jahr: 2026, kw: 45, taetigkeiten: 'Neu von der KI', stunden: 40 } });
     s.b('openNewReportModal(); setMode("weekly")'); tippen('Noch nicht gesichert, daneben geklickt'); s.$('reportModal').classList.remove('active');
     await s.w.__bhki.selbstAnlegen();
-    ok((JSON.parse(s.platte('berichtsheft_draft')) || {}).activities === 'Noch nicht gesichert, daneben geklickt' && JSON.parse(s.platte()).some(r => r.week === 45),
+    ok(entwurf() === 'Noch nicht gesichert, daneben geklickt' && JSON.parse(s.platte()).some(r => r.week === 45),
         'KI direkt danach: Text vorher gesichert', s.platte('berichtsheft_draft'));
 }
 {

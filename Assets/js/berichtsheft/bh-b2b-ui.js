@@ -800,13 +800,7 @@
         if (typeof openNewReportModal !== 'function') return;
         const d = erMontag(montag);
         if (!d) return;
-        openNewReportModal();
-        const fr = new Date(d.getTime()); fr.setDate(fr.getDate() + 4);
-        const setze = function (id, v) { const f = document.getElementById(id); if (f) f.value = v; };
-        setze('reportWeek', erKw(d));
-        setze('reportDateFrom', erIso(d));
-        setze('reportDateTo', erIso(fr));
-        if (typeof bhAusbildungsjahrVorbelegen === 'function') bhAusbildungsjahrVorbelegen(erIso(d), false);
+        openNewReportModal({ montag: erIso(d) });
         if (typeof mwlEvent === 'function') mwlEvent('b2b_erinnerung_woche', {});
     };
 

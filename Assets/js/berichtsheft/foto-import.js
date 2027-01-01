@@ -378,7 +378,7 @@ function mwlFotoUebernehmen() {
     });
 
     mwlFotoClose();
-    openNewReportModal();
+    openNewReportModal({ leer: true, montag: v.dateFrom });
     setMode('daily');
 
     if (v.week) document.getElementById('reportWeek').value = v.week;

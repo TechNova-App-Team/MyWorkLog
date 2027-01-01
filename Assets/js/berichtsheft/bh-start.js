@@ -98,16 +98,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const counter = document.getElementById('charCount');
 
     textarea.addEventListener('input', () => {
-        counter.textContent = textarea.value.length + ' Zeichen';
+        counter.textContent = textarea.value.length + L(' Zeichen', ' characters');
         updateQualityMeter(textarea.value);
-
-        // Auto-save draft (debounced)
-        clearTimeout(autoSaveTimer);
-        autoSaveTimer = setTimeout(saveDraft, 1500);
     });
 
+    // Jedes Feld zaehlt, auch Berufsschule, Abteilung oder ein Schalter.
+    const formular = document.getElementById('reportForm');
+    formular.addEventListener('input', bhEntwurfSpaeter);
+    formular.addEventListener('change', bhEntwurfSpaeter);
     // Wer die App wegwischt oder die Seite verlaesst, verlor sonst den Text der letzten 1,5 Sekunden.
-    document.addEventListener('visibilitychange', () => { if (document.hidden && autoSaveTimer) saveDraft(); });
+    const sichern = () => { try { saveDraft(); } catch (e) { /* voll oder gesperrt: beim Schliessen kommt die Meldung */ } };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) sichern(); });
+    window.addEventListener('pagehide', sichern);
 
     // Auto-set dates when week changes. Das Jahr kommt aus dem Datum, das
     // gerade im Formular steht (bhFormularJahr) — VOR dem Ueberschreiben lesen.
@@ -141,11 +143,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Close modals on backdrop click
     document.querySelectorAll('.modal').forEach(modal => {
+        // Wer im Fenster Text markiert und erst daneben loslaesst, wollte es nicht schliessen: der Browser meldet
+        // trotzdem einen Klick auf den Rand.
+        let gedrueckt = null;
+        modal.addEventListener('pointerdown', (e) => { gedrueckt = e.target; });
         modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
+            const drinnen = gedrueckt && gedrueckt !== modal;
+            gedrueckt = null;
+            if (e.target !== modal || drinnen) return;
+            if (modal.id === 'reportModal') { closeReportModal(); return; }
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
         });
     });
 

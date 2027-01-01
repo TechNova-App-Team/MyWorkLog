@@ -70,7 +70,7 @@
     <link rel="stylesheet" href="/Assets/css/berichtsheft/wochenbuch.css?v=ff52ca9ed8">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/doppelseite.css?v=63119e8fad">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/berichte.css?v=4b312639ba">
-    <link rel="stylesheet" href="/Assets/css/berichtsheft/modal-formular.css?v=79d9529e5d">
+    <link rel="stylesheet" href="/Assets/css/berichtsheft/modal-formular.css?v=744a512f88">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/bh-text.css?v=4cb0f2fe3b">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-panel.css?v=7ebd765f57">
     <link rel="stylesheet" href="/Assets/css/berichtsheft/ai-studio-vorschau.css?v=155407dccc">
@@ -1056,12 +1056,12 @@
                         <!-- Format-Umschalter: Schieber per syncModeSliders() (bh-tagesmodus.js) -->
                         <div class="mode-toggle rm-format" role="group" aria-label="Format">
                             <div class="mode-toggle-slider" id="modeSliderModal"></div>
-                            <button type="button" class="mode-toggle-btn" id="btnWeeklyModal" onclick="setMode('weekly')">
+                            <button type="button" class="mode-toggle-btn" id="btnWeeklyModal" onclick="bhFormatWaehlen('weekly')">
                                 <svg class="icon icon-sm">
                                     <use href="#i-calendar" />
                                 </svg> <span>Wöchentlich</span>
                             </button>
-                            <button type="button" class="mode-toggle-btn" id="btnDailyModal" onclick="setMode('daily')">
+                            <button type="button" class="mode-toggle-btn" id="btnDailyModal" onclick="bhFormatWaehlen('daily')">
                                 <svg class="icon icon-sm">
                                     <use href="#i-list" />
                                 </svg> <span>Täglich</span>
@@ -1143,7 +1143,7 @@ An der Teambesprechung teilgenommen" required></textarea>
                         </div>
                     </div>
                     <div class="modal-actions rm-aktionen">
-                        <button type="button" class="btn btn-secondary rm-abbrechen" onclick="closeReportModal()">
+                        <button type="button" class="btn btn-secondary rm-abbrechen" onclick="closeReportModal(true)">
                             Abbrechen <span class="kbd-hint"><span class="kbd">Esc</span></span>
                         </button>
                         <button type="submit" class="btn btn-primary rm-speichern">
@@ -1500,7 +1500,7 @@ An der Teambesprechung teilgenommen" required></textarea>
 
     <script src="/Assets/js/vendor/jspdf-2.5.1.umd.min.js?v=98ccf17aa1"></script>
     <script src="/Assets/js/berichtsheft/ihk-formulare.js?v=86befb18f6"></script>
-    <script src="/Assets/js/berichtsheft/foto-import.js?v=fad4f1e431"></script>
+    <script src="/Assets/js/berichtsheft/foto-import.js?v=d5707bf07f"></script>
 
     <!-- ===== FOTO-IMPORT — Papier-Berichtsheft abfotografieren ===== -->
     <div class="foto-overlay" id="fotoImport" role="dialog" aria-modal="true" aria-labelledby="fotoTitle">
@@ -2362,7 +2362,7 @@ An der Teambesprechung teilgenommen" required></textarea>
     <script src="/Assets/js/berichtsheft/bh-basis.js?v=70748d6c23"></script>
     <!-- Formatierter Berichtstext (BHText): Vordrucke, PDF, Editor und Chat nutzen ihn erst zur Laufzeit -->
     <script src="/Assets/js/berichtsheft/bh-text.js?v=9708ed3a93"></script>
-    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=a1c4081e6b"></script>
+    <script src="/Assets/js/berichtsheft/bh-uebersicht.js?v=e62f2f7c3b"></script>
     <script src="/Assets/js/berichtsheft/bh-doppelseite.js?v=0e32ded6be"></script>
     <script src="/Assets/js/berichtsheft/bh-wochenbuch.js?v=946194a004"></script>
     <script src="/Assets/js/berichtsheft/bh-freigabe.js?v=673ea28202"></script>
@@ -2371,16 +2371,16 @@ An der Teambesprechung teilgenommen" required></textarea>
          die Supabase-Bibliothek nur, wenn wirklich eine Sitzung vorliegt. -->
     <script src="/config/supabase-config.js"></script>
     <script src="/Assets/js/berichtsheft/bh-b2b.js?v=0631ac375c"></script>
-    <script src="/Assets/js/berichtsheft/bh-b2b-ui.js?v=33375e022a"></script>
+    <script src="/Assets/js/berichtsheft/bh-b2b-ui.js?v=db154d4d8c"></script>
     <script src="/Assets/js/erinnerung-push.js?v=9944f71317"></script>
     <script defer src="/Assets/js/speicher-aufraeumen.js?v=6065df49bf"></script>
     <script src="/Assets/js/berichtsheft/bh-papier.js?v=3c924c622a"></script>
-    <script src="/Assets/js/berichtsheft/bh-bericht.js?v=a23a80360e"></script>
+    <script src="/Assets/js/berichtsheft/bh-bericht.js?v=40ee6c6642"></script>
     <script src="/Assets/js/berichtsheft/bh-pdf-modal.js?v=c8bce52736"></script>
     <script src="/Assets/js/berichtsheft/bh-pdf-export.js?v=bdba782f12"></script>
     <script src="/Assets/js/berichtsheft/bh-zeiterfassung.js?v=52adc1e22d"></script>
-    <script src="/Assets/js/berichtsheft/bh-ui-helfer.js?v=ebbaaaf517"></script>
-    <script src="/Assets/js/berichtsheft/bh-tagesmodus.js?v=7879788af4"></script>
+    <script src="/Assets/js/berichtsheft/bh-ui-helfer.js?v=32e166e4c6"></script>
+    <script src="/Assets/js/berichtsheft/bh-tagesmodus.js?v=33e4c87abc"></script>
     <script src="/Assets/js/berichtsheft/bh-editor.js?v=8a8a74799d"></script>
     <script src="/Assets/js/berichtsheft/bh-ihk-import.js?v=6e6565d98c"></script>
     <!-- Pruefungs-Check (Ausbildungs-Pass, Vorschau): Sperre, Kern, Ansicht -->
@@ -2388,16 +2388,16 @@ An der Teambesprechung teilgenommen" required></textarea>
          Pass-Karte kommen nach der Freischaltung vom ai-proxy (mwl-pass.js, pass/ ist gitignored). -->
     <script src="/Assets/js/mwl-pass.js?v=09ab15d8f9" data-laden></script>
     <script src="/Assets/js/berichtsheft/bh-siegel.js?v=195d46615c"></script>
-    <script src="/Assets/js/berichtsheft/bh-start.js?v=1b1f443ffd"></script>
+    <script src="/Assets/js/berichtsheft/bh-start.js?v=3bdc99d128"></script>
     <!-- KI-Briefkasten: Krypto + Datenschicht teilt die Seite mit der App -->
     <script src="/Assets/js/ki-krypto.js?v=77835acc8e"></script>
     <script src="/Assets/js/ki-app-briefkasten.js?v=a5a994662d"></script>
-    <script src="/Assets/js/berichtsheft/bh-ki.js?v=475ac1e79b"></script>
+    <script src="/Assets/js/berichtsheft/bh-ki.js?v=8e5ed90ec3"></script>
     <script defer src="/Assets/js/berichtsheft/bh-stapel.js?v=3e72ccfbed"></script>
     <script src="/Assets/js/berichtsheft/ais-berufe.js?v=7aab670139"></script>
     <script src="/Assets/js/berichtsheft/ais-sprache.js?v=38ee6aa19f"></script>
     <script src="/Assets/js/berichtsheft/ais-cloud.js?v=3c24688b21"></script>
-    <script src="/Assets/js/berichtsheft/ais-studio.js?v=437ae4b962"></script>
+    <script src="/Assets/js/berichtsheft/ais-studio.js?v=9e4d7ea117"></script>
     <script src="/Assets/js/berichtsheft/bh-lernen.js?v=9aab820b6a"></script>
     <script src="/Assets/js/berichtsheft/ais-chat.js?v=c958f1bb84"></script>
     <!-- Polarlicht und Verlauf lesen den Chat nur von aussen (AISChat-API, Ereignis aischat:chats). -->

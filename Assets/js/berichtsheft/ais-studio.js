@@ -1037,14 +1037,10 @@ function _waitForDailyFields(callback, maxWait = 2000) {
 
 // Helper: ensure modal is open and in daily mode, then call action
 // When modal is already open, do NOT reset/restore draft — just fill existing fields
-function _ensureModalDailyMode(callback) {
+// (auch im Wochentext ohne Tagesfelder: die legt setMode() unten an, neu oeffnen wuerde das Formular leeren)
+function _ensureModalDailyMode(callback, ziel) {
     const modal = document.getElementById('reportModal');
-    const dailyFieldsExist = document.getElementById('daily_0') !== null;
-
-    if (!modal.classList.contains('active') || !dailyFieldsExist) {
-        // Modal closed OR daily fields don't exist yet: open it normally
-        openNewReportModal();
-    }
+    if (!modal.classList.contains('active')) openNewReportModal(ziel);
     // Der Name der Funktion war bisher eine Zusage ohne Deckung: die Tagesfelder
     // bleiben nach einem Wechsel auf "Woechentlich" im DOM stehen, also war
     // dailyFieldsExist wahr und der Modus blieb woechentlich. Die AI-Eintraege
@@ -1059,7 +1055,7 @@ function _ensureModalDailyMode(callback) {
 function fillFormWithGeneratedWeek(week, nachher) {
     if (!week || !week.days) return;
 
-    _ensureModalDailyMode(() => _doFillForm(week, nachher));
+    _ensureModalDailyMode(() => _doFillForm(week, nachher), { vorlage: true });
 }
 
 // nachher: statt des Hinweises aufrufen, sobald alle Felder stehen (Direkt-Speichern aus dem Assistenten).
@@ -1148,7 +1144,9 @@ function _doFillForm(week, nachher) {
 }
 
 function fillSingleDay(dayData, dayIndex) {
-    _ensureModalDailyMode(() => _fillSingleDay(dayData, dayIndex));
+    // Ein Tag nach dem anderen landet im selben Entwurf der laufenden Woche.
+    const heute = new Date();
+    _ensureModalDailyMode(() => _fillSingleDay(dayData, dayIndex), { montag: getWeekDates(getWeekNumber(heute), isoWeekYear(heute)).monday });
 }
 
 function _fillSingleDay(dayData, dayIndex) {
