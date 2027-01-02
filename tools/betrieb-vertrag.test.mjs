@@ -2,6 +2,7 @@
 // Vertrag (/ausbilder/vertrag/), Erklaerseite (/ausbilder/datenschutz/), FAQ auf /ausbilder/ und
 // Datenschutzerklaerung sagen dasselbe zu. Aendert sich eine Stelle allein, steht hier Rot.
 import fs from 'node:fs';
+import { fassung } from './vertrag-fassung.mjs';
 let fehler = 0;
 const ok = (b, t) => { if (!b) fehler++; console.log(`${b ? '  ok  ' : '  FEHL'}  ${t}`); };
 const roh = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
@@ -30,8 +31,19 @@ ok(!/ohne Vertrag\. /.test(A), 'FAQ sagt nicht mehr „ohne Vertrag“');
 // Mitschnitt fest aus: PostHog steht nicht in Anlage 3
 ok(/disable_session_recording: true/.test(roh('Assets/js/ph-init.js')), 'Sitzungsaufzeichnung fest abgeschaltet');
 
-// „Die Angaben bleiben in Ihrem Browser“
-ok(!/<form|fetch\([^)]*(?!maintenance)\bPOST|localStorage\.setItem|sessionStorage/.test(vHtml), 'Vertragsseite speichert und verschickt nichts');
+// Die angebotene Fassung: aendert sich ein Wort, passt die Pruefsumme nicht mehr, und niemand koennte annehmen
+const F = fassung(), js = roh('Assets/js/ausbilder-vertrag.js'), css = roh('Assets/css/ausbilder-vertrag.css');
+ok(F.sha256 === F.eingetragen, `Pruefsumme der Fassung ${F.name} stimmt (sonst: neues data-fassung, dann node tools/vertrag-fassung.mjs --setzen)`);
+ok(F.text.includes('12. ') && ['Anlage 1', 'Anlage 2', 'Anlage 3', '{{firma}}', '{{anschrift}}', '{{datenschutz}}', '{{email}}'].every((w) => F.text.includes(w)) && !/Unterschrift Betrieb|avAnnahme|<textarea/.test(F.html), 'sie umfasst Parteien, Ziffern und Anlagen, keine Unterschriftszeile');
+const [j, mo, t] = F.name.split('-'), monat = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'][mo - 1];
+ok(css.includes(`Fassung ${+t}. ${monat} ${j}`), 'Fusszeile im Druck nennt dieselbe Fassung');
+ok(roh('pages/en/ausbilder/vertrag/index.html').includes(`data-sha256="${F.sha256}"`), 'englische Seite nimmt dieselbe (deutsche) Fassung an');
+ok([V, S, D, A].every((x) => /angenommen|nehmen ihn|annimmt/.test(x)) && /Ohne Vertrag nimmt MyWorkLog keine Wochen/.test(V) && /Vorher kommen keine Wochen/.test(S) && /erst danach kommen Wochen/.test(A), 'Annahme vor der ersten Woche steht an allen vier Stellen');
+ok(/drei Jahre nach dem Ende des Jahres, in dem der Vertrag endet/.test(D) && /Zoho Mail an die angegebene Adresse/.test(D), 'Datenschutzerklaerung nennt Nachweis, Frist und Mailkopie');
+
+// „Die Angaben bleiben in Ihrem Browser“ gilt ohne Anmeldung: dann bleibt die Zeile stehen, und es gibt keinen Knopf zum Annehmen
+ok(!/<form|fetch\([^)]*(?!maintenance)\bPOST|localStorage\.setItem|sessionStorage/.test(vHtml), 'Vertragsseite selbst speichert und verschickt nichts');
+ok(!/localStorage|sessionStorage|fetch\(/.test(js) && /if \(!BHB2B\.angemeldet\(\)\) return;/.test(js) && /Die Angaben bleiben in Ihrem Browser/.test(V), 'ohne Anmeldung und Link endet das Skript, bevor es etwas anfasst');
 ok(!/<input/.test(vHtml) && (vHtml.match(/<textarea/g) || []).length === 4, 'vier umbrechende Felder (input schneidet lange Firmennamen im Druck ab)');
 
 // Erreichbar

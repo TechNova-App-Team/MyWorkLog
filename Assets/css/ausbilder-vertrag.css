@@ -46,24 +46,56 @@ tr { break-inside:avoid; }
 .unterschrift { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:30px; break-inside:avoid; }
 .unterschrift div { padding-top:58px; }
 .unterschrift p { margin:0; padding-top:7px; border-top:1px solid var(--tinte); font-size:.88rem; color:var(--tinte-2); }
+/* Online annehmen (Assets/js/ausbilder-vertrag.js). Dieselbe Tinte wie das Blatt, der Knopf ist das einzige Dunkle darauf. */
+[hidden] { display:none !important; }
+/* Aeltere Fassung aus der Datenbank: dort stehen statt der Felder <b data-feld>. */
+label b[data-feld] { display:block; min-height:30px; color:var(--kuli); font-size:1rem; font-weight:400; border-bottom:1px solid #8c8998; }
+.ist-online .unterschrift, .ist-angenommen .unterschrift { display:none; }
+.annahme { margin-top:64px; padding-top:34px; border-top:2px solid var(--tinte); scroll-margin-top:20px; }
+.annahme h2 { margin-top:0; font-size:1.55rem; }
+.annahme > p { max-width:62ch; color:var(--tinte-2); }
+.annahme a { color:var(--kuli); text-underline-offset:3px; }
+.annahme-wer { display:grid; grid-template-columns:1fr 1fr; gap:6px 32px; margin:22px 0 10px; }
+.annahme input:not([type=checkbox]) { display:block; width:100%; min-height:44px; margin-top:2px; padding:6px 0 4px; border:0; border-bottom:1px solid #8c8998; border-radius:0; background:none; color:var(--kuli); font:inherit; font-size:1rem; }
+.annahme input::placeholder { color:#77738a; }
+.annahme input:not([type=checkbox]):focus { outline:none; border-bottom:2px solid var(--kuli); }
+.annahme-haken { display:grid; grid-template-columns:22px 1fr; gap:14px; align-items:start; margin:20px 0 0; padding:14px 0; color:var(--tinte); font-size:1rem; line-height:1.5; cursor:pointer; }
+.annahme-haken input { width:22px; height:22px; margin:1px 0 0; accent-color:var(--kuli); cursor:pointer; }
+.annahme-haken input:focus-visible { outline:2px solid var(--kuli); outline-offset:3px; }
+.annahme-fehler { margin:6px 0 0; color:#a5202d; font-weight:500; }
+.ist-falsch { border-bottom-color:#a5202d !important; } .annahme-haken input.ist-falsch { outline:2px solid #a5202d; outline-offset:3px; }
+.annahme-knopf { display:inline-flex; align-items:center; justify-content:center; min-height:50px; margin-top:16px; padding:0 28px; border:0; border-radius:999px; background:var(--tinte); color:#fff; font:inherit; font-weight:600; text-decoration:none; cursor:pointer; transition:background-color .2s ease, transform .14s ease; }
+.annahme a.annahme-knopf { color:#fff; }
+.annahme-knopf:hover { background:#2c2938; } .annahme-knopf:active { transform:scale(.98); } .annahme-knopf:disabled { opacity:.55; cursor:default; }
+.annahme :is(button,a):focus-visible { outline:2px solid var(--kuli); outline-offset:3px; border-radius:999px; }
+.annahme-weiter { margin-top:36px; padding-top:22px; border-top:1px solid var(--linie); }
+.annahme-weiter h3 { margin-top:0; } .annahme-weiter p { max-width:62ch; color:var(--tinte-2); }
+.annahme-zweit { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border:1px solid #8c8998; border-radius:999px; background:none; color:var(--tinte); font:inherit; font-weight:500; text-decoration:none; cursor:pointer; transition:border-color .2s ease; }
+.annahme a.annahme-zweit { color:var(--tinte); } .annahme-zweit:hover { border-color:var(--tinte); } .annahme-zweit:disabled { opacity:.55; }
+.annahme-knoepfe { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.ist-fertig table { margin-top:14px; } .ist-fertig small { color:var(--tinte-2); overflow-wrap:anywhere; }
 @media (max-width:680px) {
   .leiste { flex-direction:column; align-items:flex-start; }
   .blatt { margin-bottom:0; padding:34px 20px 44px; border-radius:0; }
   h1 { font-size:1.8rem; }
   .parteien,.unterschrift { grid-template-columns:1fr; gap:26px; }
   .unterschrift div { padding-top:44px; }
+  .annahme-wer { grid-template-columns:1fr; } .annahme-knopf { width:100%; }
   th,td { display:block; width:auto; padding-right:0; } th { border-bottom:0; padding-bottom:0; } td { padding-top:3px; }
 }
 @media print {
-  @page { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Vertrag zur Auftragsverarbeitung, MyWorkLog, Fassung 1. Januar 2027'; font:8pt sans-serif; color:#55525f; } @bottom-right { content:'Seite ' counter(page) ' von ' counter(pages); font:8pt sans-serif; color:#55525f; } }
-  @page vertrag-en { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Data processing agreement, MyWorkLog, version of 1 January 2027'; font:8pt sans-serif; color:#55525f; } @bottom-right { content:'Page ' counter(page) ' of ' counter(pages); font:8pt sans-serif; color:#55525f; } }
+  @page { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Vertrag zur Auftragsverarbeitung, MyWorkLog, Fassung 2. Januar 2027'; font:8pt sans-serif; color:#55525f; } @bottom-right { content:'Seite ' counter(page) ' von ' counter(pages); font:8pt sans-serif; color:#55525f; } }
+  @page vertrag-en { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Data processing agreement, MyWorkLog, version of 2 January 2027'; font:8pt sans-serif; color:#55525f; } @bottom-right { content:'Page ' counter(page) ' of ' counter(pages); font:8pt sans-serif; color:#55525f; } }
   html:lang(en) body { page:vertrag-en; }
   html { font-size:13.4px; }
   body { background:#fff; font-size:9.5pt; line-height:1.42; }
   .parteien { margin-top:20px; } textarea { min-height:26px; } label { margin-bottom:6px; } .unterschrift { margin-top:14px; }
   h2 { margin:19px 0 7px; } h3 { margin-top:15px; } p, ol.abs > li { margin-bottom:7px; } li { margin-bottom:3px; } th,td { padding-top:6px; padding-bottom:6px; }
   .vor-liste { break-after:avoid; }
-  .leiste { display:none; }
+  /* Anlage 1 auf eine Seite: sonst stehen drei Zeilen allein auf einem leeren Blatt. */
+  #avAnlage1 { font-size:8.9pt; line-height:1.34; } #avAnlage1 h3 { margin-top:10px; margin-bottom:4px; } #avAnlage1 :is(th,td) { padding-top:3.5px; padding-bottom:3.5px; }
+  .leiste, .ist-online .annahme, .annahme-zurueck { display:none; }
+  .annahme { margin-top:26px; padding-top:18px; break-inside:avoid; }
   .blatt { max-width:none; margin:0; padding:0; box-shadow:none; }
   .anlage { margin-top:0; padding-top:0; border-top:0; break-before:page; }
   h1 { font-size:23pt; }

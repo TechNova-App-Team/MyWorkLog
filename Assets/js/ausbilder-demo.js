@@ -170,6 +170,7 @@
     }
 
     var NACHGEBAUT = {
+        vertragStand: async function () { return null; },   // unbekannt: die Uebersicht zeigt dann keinen Vertragskasten
         angemeldet: function () { return true; },
         status: async function () {
             return { rolle: 'ausbilder', name: 'Musterwerk GmbH', betriebId: 'demo', domain: 'musterwerk.de', domainOk: true,

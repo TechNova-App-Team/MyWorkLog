@@ -29,7 +29,7 @@
     "vertrag": "Agreement",
     "zur_auftragsverarbeitung_nach_artikel_28": "data processing under Article 28 GDPR, free of charge",
     "loeschung": "Deletion",
-    "auf_ihre_weisung_nach_vertragsende": "on your instruction, within 30 days of the end of the agreement",
+    "auf_ihre_weisung_nach_vertragsende": "on your instruction, and from the live system within 30 days of the end of the agreement",
     "zertifikate": "Certificates",
     "keine": "none",
     "fragen": "Questions"
@@ -39,10 +39,12 @@
   },
   "dbVertrag": {
     "so_schliessen_sie_den_vertrag": "How to conclude the agreement",
-    "vertrag_oeffnen": "Open the agreement",
-    "betrieb_eintragen_und_als_pdf": ", enter your company and save it as a PDF or print it.",
-    "unterschreiben_gern_auch_direkt_im": "Sign it, directly in the PDF if you like, and send it to info@myworklog.de.",
-    "sie_bekommen_ihn_unterschrieben_per": "You get it back by email, signed.",
+    "melden_sie_sich_in_der": "Sign in to the trainer overview and open the agreement there.",
+    "tragen_sie_ihren_betrieb_ein": "Enter your company and accept it. If you may not do that yourself, send the link to the person in charge. They do not need an account.",
+    "den_angenommenen_vertrag_bekommen_sie": "You receive the accepted agreement by email and can save it as a PDF at any time.",
+    "vorher_kommen_keine_wochen_bei": "Until then no weeks reach your company and you cannot invite anyone yet.",
+    "den_vertrag_ansehen": "View the agreement",
+    "auch_zum_ausfuellen_und_unterschreiben": ", also to fill in and sign on paper.",
     "der_vertrag_regelt_dass_myworklog": "The agreement states that MyWorkLog processes your apprentices’ data only on your instructions. Your company remains responsible for this data."
   },
   "dbSicht": {
@@ -68,11 +70,12 @@
     "was_sie_selbst_sichern_sollten": "What you should back up yourself",
     "eine_taegliche_sicherungskopie_der_daten": "There is currently no daily backup of the database.",
     "laden_sie_abgezeichnete_hefte_deshalb": "Please download signed-off report books as a PDF regularly, ideally every month after checking them.",
+    "eine_taegliche_verschluesselte_kopie_ist": "A daily encrypted copy is planned. We will tell you by email when it starts.",
     "die_wochen_selbst_liegen_zusaetzlich": "The weeks themselves are also stored on the apprentice’s device."
   },
   "dbLoeschen": {
     "wann_etwas_geloescht_wird": "When data is deleted",
-    "trennt_ein_azubi_die_verbindung": "If an apprentice disconnects, no new weeks arrive and they disappear from your overview. Their previous weeks remain stored. On request we hand them over or delete them.",
+    "trennt_ein_azubi_die_verbindung": "If an apprentice disconnects, no new weeks arrive and you can no longer access their previous ones. They remain stored. On request we hand them over or delete them.",
     "wechselt_er_zu_einem_anderen": "If they move to another company, they take their report book with them. The new company then also sees which weeks were signed off at yours, by whom and when. It does not see your returns and comments.",
     "loescht_ein_azubi_sein_konto": "If an apprentice deletes their account, their weeks disappear from your side too.",
     "laden_sie_das_heft_vorher": "Download the report book as a PDF beforehand, at the latest before the apprenticeship ends.",

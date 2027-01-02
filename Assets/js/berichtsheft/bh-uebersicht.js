@@ -966,7 +966,7 @@ function hfVorschau(r) {
 function bhImBetrieb() {
     try {
         const st = JSON.parse(localStorage.getItem('bh_b2b_status') || 'null');
-        return !!st && (st.rolle === 'ausbilder' || (st.rolle === 'azubi' && localStorage.getItem('bh_b2b_ok') === st.betriebId));
+        return !!st && (st.rolle === 'ausbilder' || (st.rolle === 'azubi' && localStorage.getItem('bh_b2b_ok') === st.betriebId + '|' + st.userId));
     } catch (e) { return false; }
 }
 

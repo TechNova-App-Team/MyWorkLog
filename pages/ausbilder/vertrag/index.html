@@ -21,29 +21,31 @@
   <link rel="alternate" hreflang="x-default" href="https://myworklog.de/ausbilder/vertrag/">
 
   <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-6f1d4439.css?v=1cbe970af1">
-  <link rel="stylesheet" href="/Assets/css/ausbilder-vertrag.css?v=81ff1ad13d">
+  <link rel="stylesheet" href="/Assets/css/ausbilder-vertrag.css?v=cace99b2c1">
   <script defer src="/Assets/js/ph-init.js?v=62a307a936"></script>
 </head>
 <body>
-<!-- Die Eingaben bleiben im Browser: kein Formular, kein Versand, keine Speicherung. Das sagt
-     die Zeile oben auf dem Blatt zu, also hier nie Felder auslesen oder mitschicken. -->
+<!-- Drei Wege, Assets/js/ausbilder-vertrag.js waehlt: ohne Anmeldung ausfuellen und drucken (dann bleibt alles im Browser,
+     das sagt die Zeile oben zu), als Ausbilder annehmen, oder ueber den Link #annehmen=… als zustaendige Person.
+     Der Text von <h1> bis zum Ende der Anlagen ist die angebotene Fassung. Aendert sich ein Wort, braucht er ein neues
+     data-fassung samt Zeile in der Datenbank: node tools/vertrag-fassung.mjs. tools/betrieb-vertrag.test.mjs prueft das. -->
 <div class="leiste" id="avLeiste">
   <a href="/ausbilder/datenschutz/">Datenschutz für Betriebe</a>
-  <p>Tragen Sie Ihren Betrieb ein und speichern Sie den Vertrag als PDF. Die Angaben bleiben in Ihrem Browser.</p>
-  <button type="button" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_vertrag',{schritt:'drucken'});print()">Drucken oder als PDF speichern</button>
+  <p id="avHinweis"><span>Online nehmen Sie den Vertrag nach der Anmeldung in der</span> <a href="/ausbilder/">Ausbilder-Übersicht</a> <span>an. Hier füllen Sie ihn für Papier oder PDF aus. Die Angaben bleiben in Ihrem Browser.</span></p>
+  <button type="button" id="avKnopf" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_vertrag',{schritt:'drucken'});print()">Drucken oder als PDF speichern</button>
 </div>
 
-<main class="blatt" id="avBlatt">
+<main class="blatt" id="avBlatt" data-fassung="2027-01-02" data-sha256="7923b2cb3f7d214762e4ce28510de0fc1498767b1285d2eae7fdfa1ad62d390a">
 <h1>Vertrag zur Auftragsverarbeitung</h1>
 <p class="unter">nach Artikel 28 der Datenschutz-Grundverordnung (DSGVO), für den Ausbilder-Bereich von MyWorkLog</p>
 
 <div class="parteien" id="avParteien">
   <section>
     <h2>Betrieb (Verantwortlicher)</h2>
-    <label><span>Firma</span><textarea rows="1" autocomplete="organization" maxlength="140"></textarea></label>
-    <label><span>Anschrift</span><textarea rows="1" autocomplete="street-address" maxlength="180"></textarea></label>
-    <label><span>Ansprechperson für Datenschutz</span><textarea rows="1" autocomplete="name" maxlength="140"></textarea></label>
-    <label><span>E-Mail für Mitteilungen aus diesem Vertrag</span><textarea rows="1" inputmode="email" autocomplete="email" maxlength="200" spellcheck="false"></textarea></label>
+    <label><span>Firma</span><textarea data-feld="firma" rows="1" autocomplete="organization" maxlength="140"></textarea></label>
+    <label><span>Anschrift</span><textarea data-feld="anschrift" rows="1" autocomplete="street-address" maxlength="180"></textarea></label>
+    <label><span>Ansprechperson für Datenschutz</span><textarea data-feld="datenschutz" rows="1" autocomplete="name" maxlength="140"></textarea></label>
+    <label><span>E-Mail für Mitteilungen aus diesem Vertrag</span><textarea data-feld="email" rows="1" inputmode="email" autocomplete="email" maxlength="200" spellcheck="false"></textarea></label>
   </section>
   <section>
     <h2>MyWorkLog (Auftragsverarbeiter)</h2>
@@ -62,8 +64,9 @@
 
 <h2 id="avT2">2. Dauer</h2>
 <ol class="abs" id="av2">
-  <li>Der Vertrag beginnt, sobald beide Seiten ihn unterschrieben haben. Er gilt auch für Daten, die zu diesem Zeitpunkt schon im Bereich des Betriebs liegen.</li>
-  <li>Der Betrieb kann ihn jederzeit ohne Frist beenden. Stellt MyWorkLog den Ausbilder-Bereich ein, endet der Vertrag damit. MyWorkLog kündigt das mindestens drei Monate vorher an.</li>
+  <li>MyWorkLog bietet dem oben genannten Betrieb diesen Vertrag mit seinen Anlagen verbindlich an. Der Vertrag kommt zustande, sobald eine Person, die den Betrieb vertreten darf, ihn elektronisch annimmt und die Annahme bei MyWorkLog eingeht. Beide Seiten können ihn stattdessen unterschreiben.</li>
+  <li>Der Vertrag gilt auch für Daten, die zu diesem Zeitpunkt schon im Bereich des Betriebs liegen. Ohne Vertrag nimmt MyWorkLog keine Wochen für den Betrieb an.</li>
+  <li>Der Betrieb kann den Vertrag jederzeit ohne Frist in Textform beenden. Stellt MyWorkLog den Ausbilder-Bereich ein, endet der Vertrag damit. MyWorkLog kündigt das mindestens drei Monate vorher an.</li>
   <li>Bis alle Daten nach Ziffer 10 gelöscht sind, gelten die Pflichten aus diesem Vertrag weiter.</li>
 </ol>
 
@@ -83,7 +86,8 @@
 <h2 id="avT5">5. Sicherheit</h2>
 <ol class="abs" id="av5">
   <li>MyWorkLog schützt die Daten mindestens mit den Maßnahmen aus Anlage 2.</li>
-  <li>MyWorkLog darf Maßnahmen durch andere ersetzen, solange das Schutzniveau nicht sinkt. Wesentliche Änderungen teilt MyWorkLog dem Betrieb mit.</li>
+  <li>MyWorkLog darf Maßnahmen durch gleichwertige oder bessere ersetzen. Das Schutzniveau darf dabei nicht sinken. Wesentliche Änderungen teilt MyWorkLog dem Betrieb mindestens 14 Tage vorher per E-Mail mit. Ist der Betrieb nicht einverstanden, kann er den Vertrag beenden, bevor sie gelten.</li>
+  <li>Der Betrieb stimmt schon jetzt zu, dass MyWorkLog die gespeicherten Wochen zusätzlich verschlüsselt. MyWorkLog informiert ihn vorher über das Verfahren und die beteiligten Dienstleister. Für neue Dienstleister gilt Ziffer 6.</li>
 </ol>
 
 <h2 id="avT6">6. Weitere Auftragsverarbeiter</h2>
@@ -117,7 +121,8 @@
 <h2 id="avT10">10. Löschung und Rückgabe</h2>
 <ol class="abs" id="av10">
   <li>Während der Laufzeit gelten die Löschregeln aus Anlage 1. Darüber hinaus löscht MyWorkLog einzelne Daten auf Weisung des Betriebs.</li>
-  <li>Nach dem Ende des Vertrags löscht MyWorkLog alle Daten aus dem Bereich des Betriebs innerhalb von 30 Tagen oder gibt sie vorher zurück, je nachdem, was der Betrieb wählt. Trifft er keine Wahl, wird gelöscht. MyWorkLog bestätigt die Löschung in Textform.</li>
+  <li>Nach dem Ende des Vertrags löscht MyWorkLog alle Daten aus dem Bereich des Betriebs im laufenden System innerhalb von 30 Tagen. Wünscht der Betrieb sie zurück, gibt MyWorkLog sie ihm vorher. MyWorkLog bestätigt die Löschung in Textform.</li>
+  <li>Sicherungskopien, sobald es sie gibt (Anlage 2), laufen getrennt davon aus. Jede Kopie ist verschlüsselt, 29 Tage gegen Löschen gesperrt und wird 30 Tage nach ihrer Erstellung automatisch zum Löschen freigegeben, was in der Regel innerhalb eines weiteren Tages geschieht. Bis dahin dient sie nur der Wiederherstellung. Spielt MyWorkLog eine Kopie zurück, holt es Löschungen aus der Zwischenzeit nach, bevor die Daten wieder genutzt werden.</li>
   <li>Solange ein Auszubildender mit dem Betrieb verbunden ist, kann der Betrieb dessen Wochen selbst als PDF herunterladen.</li>
   <li>Daten, die MyWorkLog nach dem Recht der Europäischen Union oder eines Mitgliedstaats aufbewahren muss, sind von der Löschung ausgenommen.</li>
 </ol>
@@ -132,7 +137,7 @@
 <ol class="abs" id="av12">
   <li>Für diesen Vertrag fallen keine Kosten an.</li>
   <li>Für die Haftung gegenüber betroffenen Personen gilt Artikel 82 DSGVO.</li>
-  <li>Änderungen brauchen mindestens die Textform. In Fragen des Datenschutzes geht dieser Vertrag anderen Vereinbarungen zwischen den Parteien vor.</li>
+  <li>Änderungen brauchen mindestens die Textform. Eine neue Fassung dieses Vertrags gilt für den Betrieb erst, wenn er sie angenommen hat. In Fragen des Datenschutzes geht dieser Vertrag anderen Vereinbarungen zwischen den Parteien vor.</li>
   <li>Es gilt deutsches Recht. Ist eine Bestimmung unwirksam, bleiben die übrigen gültig.</li>
   <li>Maßgeblich ist die deutsche Fassung. Übersetzungen dienen nur dem Verständnis.</li>
 </ol>
@@ -147,7 +152,7 @@
 <h3>Zweck</h3>
 <p>Führen, Prüfen und Abzeichnen von Ausbildungsnachweisen im Ausbildungsbetrieb nach dem Berufsbildungsgesetz sowie Planen und Festhalten des Ausbildungsstands.</p>
 <h3>Art der Verarbeitung</h3>
-<p>Empfangen, Speichern, Anzeigen, Vergleichen, Ausgeben als PDF und Löschen in einer Online-Anwendung. Erinnerungen an fehlende Wochen gehen auf Wunsch des Auszubildenden auch als Mitteilung an dessen Gerät. Sie laufen verschlüsselt über den Mitteilungsdienst des Browsers.</p>
+<p>Empfangen, Speichern, Anzeigen, Vergleichen, Ausgeben als PDF und Löschen in einer Online-Anwendung. Bestätigt ein Auszubildender den Betrieb, wird sein ganzes Berichtsheft übertragen, auch angefangene Wochen und Wochen aus einem früheren Betrieb. Der Betrieb weist MyWorkLog an, es den Mitgliedern seines Ausbilderteams zugänglich zu machen. Erinnerungen an fehlende Wochen gehen auf Wunsch des Auszubildenden auch als Mitteilung an dessen Gerät. Sie laufen verschlüsselt über den Mitteilungsdienst des Browsers.</p>
 <h3>Betroffene Personen</h3>
 <ul>
   <li>Auszubildende, die ihr Berichtsheft mit dem Betrieb verbunden haben, auch Minderjährige</li>
@@ -159,7 +164,7 @@
   <tr><th>Betrieb und Mitglieder</th><td>Name des Betriebs, angezeigte Namen, Rolle, Tag des Beitritts</td></tr>
   <tr><th>Einladungen</th><td>Code, Rolle, Gültigkeit, wer ihn erstellt und wer ihn eingelöst hat</td></tr>
   <tr><th>Wochen des Berichtshefts</th><td>Zeitraum, Tätigkeiten, Unterweisungen, Berufsschule, Stunden, Abteilung, Stand, Herkunft, Vermerk über KI-Unterstützung</td></tr>
-  <tr><th>Entscheidungen</th><td>Name und E-Mail-Adresse des Ausbilders, Zeitpunkt, Entscheidung, Anmerkung, damaliger Stand der Woche, Prüfsumme und Signatur</td></tr>
+  <tr><th>Entscheidungen</th><td>Name, E-Mail-Adresse und Kontokennung des Ausbilders, wie der Betrieb bestätigt war (Art, Domain, Firmenadresse), Zeitpunkt, Entscheidung, Anmerkung, damaliger Stand der Woche, Prüfsumme und Signatur</td></tr>
   <tr><th>Meldungen und Erinnerungen</th><td>gelöschte oder wiederhergestellte Wochen, Erinnerungen an fehlende Wochen mit Notiz und Lesezeitpunkt</td></tr>
   <tr><th>Ausbildungsstand</th><td>Ausbildungsberuf, Fachrichtung, Beginn, Stand einzelner Lernziele und zugeordnete Wochen</td></tr>
 </table>
@@ -168,8 +173,8 @@
 <h3>Dauer und Löschregeln</h3>
 <p class="vor-liste">Die Daten bleiben gespeichert, bis der Betrieb ihre Löschung verlangt oder der Vertrag endet. Eine automatische Löschung nach dem Ende einer Ausbildung gibt es nicht. Zusätzlich gelten als dauerhafte Weisung des Betriebs:</p>
 <ul>
-  <li>Trennt ein Auszubildender die Verbindung oder entfernt ihn der Betrieb, kommen keine neuen Wochen mehr an, und er erscheint nicht mehr in der Übersicht. Sein Ausbildungsstand wird sofort gelöscht. Bereits übertragene Wochen und Entscheidungen bleiben in diesem Stand gespeichert. MyWorkLog gibt sie dem Betrieb auf Verlangen heraus oder löscht sie.</li>
-  <li>Wechselt ein Auszubildender zu einem anderen Betrieb, nimmt er sein Heft mit. Der neue Betrieb sieht die Wochen und bei abgezeichneten, von wem und wann sie abgezeichnet wurden. Rückgaben, Anmerkungen und E-Mail-Adressen sieht er nicht. Eine solche Abzeichnung gehört zum Heft und bleibt dort auch nach dem Ende dieses Vertrags.</li>
+  <li>Trennt ein Auszubildender die Verbindung oder entfernt ihn der Betrieb, kommen keine neuen Wochen mehr an, und die Ausbilder können seine Wochen nicht mehr abrufen. Sein Ausbildungsstand wird sofort gelöscht. Bereits übertragene Wochen und Entscheidungen bleiben in diesem Stand gespeichert. MyWorkLog gibt sie dem Betrieb auf Verlangen heraus oder löscht sie.</li>
+  <li>Wechselt ein Auszubildender zu einem anderen Betrieb, nimmt er sein Heft mit. Der neue Betrieb sieht die Wochen und bei abgezeichneten, von wem und wann sie abgezeichnet wurden. Rückgaben, Anmerkungen und E-Mail-Adressen sieht er nicht. Eine solche Abzeichnung gehört zum Heft und bleibt dort auch nach dem Ende dieses Vertrags, dann nur mit Name und Kontokennung des Ausbilders, Zeitpunkt, Prüfwerten und der Angabe, wie der Betrieb bestätigt war (Art und Domain).</li>
   <li>Löscht ein Auszubildender eine Woche, über die schon entschieden wurde, bleibt die Entscheidung mit dem damaligen Stand erhalten.</li>
   <li>Löscht ein Auszubildender sein MyWorkLog-Konto, werden seine Wochen und die Entscheidungen dazu sofort gelöscht, auch beim Betrieb. Was der Betrieb als Nachweis braucht, lädt er vorher als PDF herunter.</li>
   <li>Verlässt ein Ausbilder den Betrieb, bleiben Name und E-Mail-Adresse an seinen Entscheidungen stehen.</li>
@@ -179,14 +184,14 @@
 <section class="anlage" id="avAnlage2">
 <h2>Anlage 2: Technische und organisatorische Maßnahmen</h2>
 <table>
-  <tr><th>Zugriff auf Daten</th><td>Die Datenbank prüft bei jeder Abfrage, wem eine Zeile gehört. Auszubildende sehen nur ihr eigenes Heft, Ausbilder nur Auszubildende ihres Betriebs, andere Konten nichts. Automatische Tests prüfen diese Regeln.</td></tr>
+  <tr><th>Zugriff auf Daten</th><td>Die Datenbank prüft bei jeder Abfrage, wem eine Zeile gehört. Auszubildende sehen nur ihr eigenes Heft, Ausbilder nur Auszubildende, die mit ihrem Betrieb verbunden sind, andere Konten nichts. Automatische Tests prüfen diese Regeln.</td></tr>
   <tr><th>Anmeldung</th><td>Per Link an die E-Mail-Adresse, über Google oder Microsoft oder mit einem Passkey. MyWorkLog speichert keine Passwörter für den Ausbilder-Bereich.</td></tr>
   <tr><th>Beitritt zum Betrieb</th><td>Nur mit Einladungscode. Jeder Code gilt für eine Person und läuft ab, voreingestellt nach 14 Tagen für Auszubildende und nach 7 Tagen für Ausbilder. Abzeichnen ist erst möglich, wenn der Betrieb bestätigt ist.</td></tr>
   <tr><th>Übertragung</th><td>Ausschließlich verschlüsselt (TLS). Browser werden angewiesen, die Seite nur verschlüsselt aufzurufen (HSTS).</td></tr>
   <tr><th>Speicherung</th><td>Die Datenträger der Datenbank sind verschlüsselt (AES-256). Die Wochen im Ausbilder-Bereich sind nicht Ende-zu-Ende-verschlüsselt, weil die Ausbilder sie lesen müssen. MyWorkLog könnte sie deshalb technisch lesen und tut das nur nach Ziffer 4.</td></tr>
   <tr><th>Nachvollziehbarkeit</th><td>Jede Entscheidung trägt Name, Serverzeit und Prüfsumme. Ausbilder und Auszubildende können sie in der Anwendung nicht ändern. Ein Widerruf wird als eigener Eintrag gespeichert. Wird eine Woche nach dem Abzeichnen geändert, zeigt die Übersicht das an.</td></tr>
   <tr><th>Zugänge des Betreibers</th><td>Die Verwaltungszugänge zu Datenbank, Hosting und E-Mail sind mit einem zweiten Faktor geschützt.</td></tr>
-  <tr><th>Wiederherstellung</th><td>Eine regelmäßige Sicherungskopie der Datenbank gibt es zurzeit nicht. Die Wochen liegen zusätzlich auf dem Gerät des Auszubildenden. Entscheidungen der Ausbilder könnten bei einem Verlust der Datenbank verloren gehen. Der Betrieb sichert sie, indem er abgezeichnete Hefte regelmäßig als PDF herunterlädt. Führt MyWorkLog Sicherungskopien ein, teilt MyWorkLog dem Betrieb mit, wie lange sie aufbewahrt werden.</td></tr>
+  <tr><th>Wiederherstellung</th><td>Eine regelmäßige Sicherungskopie der Datenbank gibt es zurzeit nicht. Die Wochen liegen zusätzlich auf dem Gerät des Auszubildenden. Entscheidungen der Ausbilder könnten bei einem Verlust der Datenbank verloren gehen. Der Betrieb sichert sie, indem er abgezeichnete Hefte regelmäßig als PDF herunterlädt. Vorgesehen ist eine tägliche Sicherungskopie, die schon vor der Übertragung an den Speicheranbieter (Anlage 3) verschlüsselt wird. MyWorkLog teilt dem Betrieb mit, ab wann sie läuft.</td></tr>
   <tr><th>Trennung</th><td>Die Daten jedes Betriebs tragen seine Kennung und sind über die Zugriffsregeln voneinander getrennt. Für die Vorführung ohne Konto werden erfundene Daten verwendet.</td></tr>
   <tr><th>Überprüfung</th><td>MyWorkLog prüft die Sicherheit der Anwendung selbst, zuletzt im November 2026. Eine Zertifizierung oder eine Prüfung durch Dritte gibt es bisher nicht. Sicherheitslücken nimmt MyWorkLog über myworklog.de/.well-known/security.txt entgegen.</td></tr>
   <tr><th>Rechenzentrum</th><td>MyWorkLog betreibt keine eigenen Server. Für den Schutz der Gebäude und Geräte sorgt der Rechenzentrumsbetreiber des Datenbankanbieters.</td></tr>
@@ -197,10 +202,17 @@
 <h2>Anlage 3: Weitere Auftragsverarbeiter</h2>
 <table>
   <tr><th>Supabase Pte. Ltd.</th><td><span>65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513</span><br><span>Datenbank, Anmeldung und Versand der Erinnerungen. Speicherort der Datenbank ist Irland (AWS eu-west-1).</span><br><span>Grundlage: Data Processing Addendum von Supabase mit den Standardvertragsklauseln (EU) 2021/914, Modul 3. Die weiteren Dienstleister von Supabase stehen unter supabase.com/legal/customer-resources/subprocessor-list.</span></td></tr>
-  <tr><th>Zoho Corporation B.V.</th><td><span>Beneluxlaan 4B, 3527 HT Utrecht, Niederlande</span><br><span>E-Mail-Postfach. Betrifft nur, was der Betrieb per E-Mail schickt, etwa eine Weisung mit dem Namen eines Auszubildenden. Speicherort ist die EU.</span></td></tr>
+  <tr><th>Zoho Corporation B.V.</th><td><span>Beneluxlaan 4B, 3527 HT Utrecht, Niederlande</span><br><span>E-Mail-Postfach. Betrifft nur, was Betrieb und MyWorkLog sich per E-Mail schreiben, etwa eine Weisung mit dem Namen eines Auszubildenden. Speicherort ist die EU.</span></td></tr>
+  <tr><th>Cloudflare, Inc. (vorgesehen)</th><td><span>101 Townsend Street, San Francisco, CA 94107, USA</span><br><span>Speicher für die verschlüsselte Sicherungskopie, sobald sie läuft. Speicherort ist die EU. Den Schlüssel zum Lesen bekommt Cloudflare nicht.</span><br><span>Grundlage: Data Processing Addendum von Cloudflare mit den Standardvertragsklauseln (EU) 2021/914, Modul 3, und dem EU-US-Datenschutzrahmen.</span></td></tr>
 </table>
 </section>
+
+<div id="avAnnahme" translate="no" hidden></div>
 </main>
+
+<script src="/config/supabase-config.js"></script>
+<script src="/Assets/js/berichtsheft/bh-b2b.js?v=5f5ddcfd34"></script>
+<script src="/Assets/js/ausbilder-vertrag.js?v=75255711e8"></script>
 
 <!-- Cloudflare Web Analytics (lazy + skip Localhost) -->
 <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h===''||location.protocol==='file:')return;window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3aa3f484545341a0a8a390cd4dc9983a"}');document.body.appendChild(s);},2000);});})();</script>

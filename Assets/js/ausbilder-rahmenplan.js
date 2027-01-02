@@ -250,7 +250,7 @@
                         'The team changed this plan. Your edit was not saved. Review the refreshed plan.'));
                 }
                 if (!wechsel) malen();
-                sagen(L('Nicht gespeichert. Bitte Verbindung prüfen und Stand aktualisieren.', 'Not saved. Check your connection and refresh.'));
+                sagen(e.hint === 'vertrag_fehlt' ? e.message : L('Nicht gespeichert. Bitte Verbindung prüfen und Stand aktualisieren.', 'Not saved. Check your connection and refresh.'));
             } finally {
                 gesperrt.forEach(el => { el.disabled = false; });
                 root.removeAttribute('aria-busy');

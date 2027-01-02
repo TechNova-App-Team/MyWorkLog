@@ -309,7 +309,7 @@
         }
     }
 
-    function statusVergessen() { statusCache = null; }
+    function statusVergessen() { statusCache = null; vertragCache = null; }
 
     /* Abmelden heisst: DIESES Geraet. Die Voreinstellung von signOut() ist
        global und wirft jede Sitzung des Kontos weg (Handy, zweiter Browser),
@@ -371,7 +371,7 @@
             p_code: (code || '').trim(),
             p_anzeige_name: (anzeigeName || '').trim()
         });
-        if (error) throw new Error(freundlich(error.message));
+        if (error) throw error.hint ? serverFehler(error) : new Error(freundlich(error.message));
         statusVergessen();
         // Hier und nicht im Klick-Handler (CLAUDE.md: wer die Arbeit tut,
         // protokolliert sie). Nur die Aktion, kein Code, kein Name.
@@ -386,6 +386,60 @@
         if (/bereits benutzt/i.test(msg)) return 'Dieser Einladungscode wurde schon verwendet.';
         if (/unbekannt/i.test(msg)) return 'Diesen Einladungscode gibt es nicht.';
         return msg;
+    }
+
+    // ── Vertrag zur Auftragsverarbeitung (/ausbilder/vertrag/) ───────
+    // Ohne ihn nimmt die Datenbank keine Wochen, Mitglieder und Einladungen an (Trigger aus 009 und 010). Ihre Meldung
+    // ist deutsch und fuer Menschen geschrieben, der `hint` sagt, welche es ist.
+    const VERTRAG_EN = {
+        vertrag_fehlt: 'This works once your company has accepted the data protection agreement.',
+        vertrag_fassung: 'This version of the agreement is no longer current. Please reload the page.',
+        vertrag_berechtigt: 'Please confirm that you may represent the company.',
+        vertrag_felder: 'Please fill in company, address, name, position and email address.',
+        vertrag_zu: 'The agreement cannot be accepted online right now.',
+        vertrag_betrieb: 'Your account now belongs to a different company. Please reload the page.',
+        vertrag_oft: 'This was done too often recently. Please write to info@myworklog.de and we will sort it out.',
+        vertrag_link: 'This link has expired or is incomplete. Ask the person who sent it for a new one.',
+        vertrag_schon: 'The company has accepted the agreement in the meantime. There is nothing left for you to do.'
+    };
+    function serverFehler(e, sonst) {
+        const en = document.documentElement.lang === 'en';
+        const f = new Error((en && e && VERTRAG_EN[e.hint]) || (e && e.message) || sonst || 'Hat nicht geklappt.');
+        f.hint = (e && e.hint) || '';
+        return f;
+    }
+
+    // { aktiv, offen } fuer Azubis, dazu { bestand_bis, vertrag } fuer Ausbilder. null = nicht zu erfahren (offline, alte
+    // Datenbank): dann zeigt keine Seite etwas vom Vertrag, entscheiden tut ohnehin der Server.
+    let vertragCache = null;
+    async function bhb2bVertragStand(frisch) {
+        if (!hatSitzung()) return null;
+        if (!frisch && vertragCache && Date.now() - vertragCache.at < STATUS_TTL) return vertragCache.wert;
+        try {
+            const sb = await client();
+            const { data, error } = await sb.rpc('vertrag_stand');
+            if (error) { console.warn('[B2B] Vertrag:', error.message); return null; }
+            vertragCache = { at: Date.now(), wert: data };
+            return data;
+        } catch (e) { console.warn('[B2B] Vertrag:', e && e.message); return null; }
+    }
+    async function vertragRpc(fn, args) {
+        const sb = await client();
+        const { data, error } = await sb.rpc(fn, args);
+        if (error) throw serverFehler(error);
+        vertragCache = null;
+        return data;
+    }
+    // Wer den Link oeffnet, hat kein Konto: nur der oeffentliche Schluessel, keine Bibliothek.
+    async function vertragLinkRpc(fn, args) {
+        const c = config();
+        if (!c) throw new Error('Konfiguration fehlt.');
+        const r = await fetch(c.URL + '/rest/v1/rpc/' + fn, {
+            method: 'POST', headers: { apikey: c.ANON_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args)
+        });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) throw serverFehler(j);
+        return j;
     }
 
     // ── Einladungen (nur Ausbilder) ──────────────────────────────────
@@ -411,7 +465,7 @@
         const r = rolle === 'ausbilder' ? 'ausbilder' : 'azubi';
         const sb = await client();
         const { data, error } = await sb.rpc('einladung_anlegen', { p_rolle: r, p_tage: Number(tage) > 0 ? Number(tage) : null });
-        if (error || !data || !data.code) throw new Error(error ? error.message : 'Code konnte nicht erzeugt werden.');
+        if (error || !data || !data.code) throw serverFehler(error, 'Code konnte nicht erzeugt werden.');
         if (typeof mwlEvent === 'function') mwlEvent('ausbilder_einladung', { aktion: 'erzeugt', rolle: r });
         return { id: data.id, code: data.code };
     }
@@ -721,6 +775,8 @@
      * abgezeichneten Woche ist genau das, was Revisionssicherheit
      * verhindern soll).
      */
+    // Die letzte Woche kam nicht an, weil dem Betrieb der Vertrag fehlt. Gilt auch, wenn vertrag_stand nicht zu erreichen war.
+    let abgelehnt = false;
     async function bhb2bBerichtHoch(report) {
         const st = await bhb2bStatus();
         if (!st || st.rolle !== 'azubi' || !report) return false;
@@ -731,6 +787,7 @@
             const zeile = berichtZuZeile(report, st.betriebId, u.id);
             const { error } = await sb.from('berichte')
                 .upsert(zeile, { onConflict: 'azubi_id,jahr,kw' });
+            abgelehnt = !!error && error.hint === 'vertrag_fehlt';
             if (error) { console.warn('[B2B] Bericht hoch:', error.message); return false; }
             return true;
         } catch (e) {
@@ -1649,6 +1706,7 @@
         };
         const { data, error } = await sb.from('b2b_erinnerungen')
             .insert(zeile).select('id, azubi_id, wochen, erstellt_at, gelesen_at').single();
+        if (error && error.hint === 'vertrag_fehlt') throw serverFehler(error);
         if (error) {
             const e = new Error(/erinnerung_zu_frueh/.test(error.message || '')
                 ? 'Diese Person wurde in den letzten 12 Stunden schon erinnert.'
@@ -1749,7 +1807,7 @@
             : revision ? filtern(tabelle.update(plan)).eq('revision', revision).select(spalten)
             : tabelle.insert({ ...plan, betrieb_id: betriebId, azubi_id: azubiId }).select(spalten);
         const { data, error } = await abfrage.maybeSingle();
-        if (error && error.code !== '23505') throw error;
+        if (error && error.code !== '23505') throw error.hint === 'vertrag_fehlt' ? serverFehler(error) : error;
         if (plan && !data) throw Object.assign(new Error('Stand geändert'), { code: 'KONFLIKT' });
         return data;
     }
@@ -1815,6 +1873,13 @@
         firmaStand: bhb2bFirmaStand,
         firmaAntwort: bhb2bFirmaAntwort,
         austreten: bhb2bAustreten,
+        vertragStand: bhb2bVertragStand,
+        vertragAbgelehnt: function () { return abgelehnt; },
+        vertragAnnehmen: d => vertragRpc('vertrag_annehmen', { p_daten: d }),
+        vertragLinkAnlegen: b => vertragRpc('vertrag_link_anlegen', { p_betrieb: b }),
+        vertragLinkLesen: t => vertragLinkRpc('vertrag_link_lesen', { p_token: t }),
+        vertragLinkAnnehmen: (t, d) => vertragLinkRpc('vertrag_link_annehmen', { p_token: t, p_daten: d }),
+        vertragText: f => vertragLinkRpc('vertrag_text', { p_fassung: f }),
         fehlendeWochen: fehlendeWochen,
         erinnerungSenden: bhb2bErinnerungSenden,
         erinnerungPushen: bhb2bErinnerungPushen,

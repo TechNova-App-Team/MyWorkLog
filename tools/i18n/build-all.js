@@ -20,7 +20,9 @@ function run(args) {
 }
 
 let ok = 0;
-for (const p of cfg.pages) {
+// Einzelne Seiten: node tools/i18n/build-all.js <id> [<id> …]
+const nur = process.argv.slice(2);
+for (const p of cfg.pages.filter((x) => !nur.length || nur.includes(x.id))) {
   console.log(`\n▶ ${p.id}  (${p.src} → ${p.out})`);
   if (p.overrides && fs.existsSync(path.join(ROOT, p.overrides))) {
     run([merge, p.dict, p.overrides, p.enJson]);

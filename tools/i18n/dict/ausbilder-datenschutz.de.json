@@ -29,7 +29,7 @@
     "vertrag": "Vertrag",
     "zur_auftragsverarbeitung_nach_artikel_28": "zur Auftragsverarbeitung nach Artikel 28 DSGVO, kostenlos",
     "loeschung": "Löschung",
-    "auf_ihre_weisung_nach_vertragsende": "auf Ihre Weisung, nach Vertragsende innerhalb von 30 Tagen",
+    "auf_ihre_weisung_nach_vertragsende": "auf Ihre Weisung, nach Vertragsende innerhalb von 30 Tagen aus dem laufenden System",
     "zertifikate": "Zertifikate",
     "keine": "keine",
     "fragen": "Fragen"
@@ -39,10 +39,12 @@
   },
   "dbVertrag": {
     "so_schliessen_sie_den_vertrag": "So schließen Sie den Vertrag",
-    "vertrag_oeffnen": "Vertrag öffnen",
-    "betrieb_eintragen_und_als_pdf": ", Betrieb eintragen und als PDF speichern oder drucken.",
-    "unterschreiben_gern_auch_direkt_im": "Unterschreiben, gern auch direkt im PDF, und an info@myworklog.de schicken.",
-    "sie_bekommen_ihn_unterschrieben_per": "Sie bekommen ihn unterschrieben per E-Mail zurück.",
+    "melden_sie_sich_in_der": "Melden Sie sich in der Ausbilder-Übersicht an und öffnen Sie dort den Vertrag.",
+    "tragen_sie_ihren_betrieb_ein": "Tragen Sie Ihren Betrieb ein und nehmen Sie ihn an. Dürfen Sie das nicht selbst, schicken Sie den Link an die zuständige Person. Sie braucht kein Konto.",
+    "den_angenommenen_vertrag_bekommen_sie": "Den angenommenen Vertrag bekommen Sie per E-Mail und können ihn jederzeit als PDF speichern.",
+    "vorher_kommen_keine_wochen_bei": "Vorher kommen keine Wochen bei Ihrem Betrieb an, und Sie können noch niemanden einladen.",
+    "den_vertrag_ansehen": "Den Vertrag ansehen",
+    "auch_zum_ausfuellen_und_unterschreiben": ", auch zum Ausfüllen und Unterschreiben auf Papier.",
     "der_vertrag_regelt_dass_myworklog": "Der Vertrag regelt, dass MyWorkLog die Daten Ihrer Azubis nur nach Ihrer Weisung verarbeitet. Verantwortlich für diese Daten bleibt Ihr Betrieb."
   },
   "dbSicht": {
@@ -68,11 +70,12 @@
     "was_sie_selbst_sichern_sollten": "Was Sie selbst sichern sollten",
     "eine_taegliche_sicherungskopie_der_daten": "Eine tägliche Sicherungskopie der Datenbank gibt es zurzeit nicht.",
     "laden_sie_abgezeichnete_hefte_deshalb": "Laden Sie abgezeichnete Hefte deshalb regelmäßig als PDF herunter, am besten jeden Monat nach dem Prüfen.",
+    "eine_taegliche_verschluesselte_kopie_ist": "Eine tägliche verschlüsselte Kopie ist vorgesehen. Wir sagen Ihnen per E-Mail, ab wann sie läuft.",
     "die_wochen_selbst_liegen_zusaetzlich": "Die Wochen selbst liegen zusätzlich auf dem Gerät des Azubis."
   },
   "dbLoeschen": {
     "wann_etwas_geloescht_wird": "Wann etwas gelöscht wird",
-    "trennt_ein_azubi_die_verbindung": "Trennt ein Azubi die Verbindung, kommen keine neuen Wochen mehr an, und er verschwindet aus Ihrer Übersicht. Seine bisherigen Wochen bleiben gespeichert. Auf Ihre Anfrage geben wir sie heraus oder löschen sie.",
+    "trennt_ein_azubi_die_verbindung": "Trennt ein Azubi die Verbindung, kommen keine neuen Wochen mehr an, und Sie können seine bisherigen nicht mehr abrufen. Gespeichert bleiben sie. Auf Ihre Anfrage geben wir sie heraus oder löschen sie.",
     "wechselt_er_zu_einem_anderen": "Wechselt er zu einem anderen Betrieb, nimmt er sein Heft mit. Der neue Betrieb sieht dann auch, welche Wochen bei Ihnen abgezeichnet wurden, von wem und wann. Ihre Rückgaben und Anmerkungen sieht er nicht.",
     "loescht_ein_azubi_sein_konto": "Löscht ein Azubi sein Konto, verschwinden seine Wochen auch bei Ihnen.",
     "laden_sie_das_heft_vorher": "Laden Sie das Heft vorher als PDF herunter, spätestens bevor die Ausbildung endet.",

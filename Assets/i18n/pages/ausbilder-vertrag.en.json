@@ -1,7 +1,13 @@
 {
   "avLeiste": {
-    "datenschutz_fuer_betriebe": "Data protection for companies",
-    "tragen_sie_ihren_betrieb_ein": "Enter your company and save the agreement as a PDF. Your details stay in your browser. This English version is a translation, the German version is binding.",
+    "datenschutz_fuer_betriebe": "Data protection for companies"
+  },
+  "avHinweis": {
+    "online_nehmen_sie_den_vertrag": "To accept the agreement online, sign in to the",
+    "ausbilderuebersicht": "trainer overview",
+    "an_hier_fuellen_sie_ihn": "first. Here you fill it in for paper or PDF. Your details stay in your browser. This English version is a translation, the German version is binding."
+  },
+  "avKnopf": {
     "drucken_oder_als_pdf_speichern": "Print or save as PDF"
   },
   "avBlatt": {
@@ -35,8 +41,9 @@
     "2_dauer": "2. Term"
   },
   "av2": {
-    "der_vertrag_beginnt_sobald_beide": "The agreement begins once both parties have signed it. It also applies to data already held in the company’s area at that time.",
-    "der_betrieb_kann_ihn_jederzeit": "The company may end it at any time without notice. If MyWorkLog discontinues the trainer area, the agreement ends with it. MyWorkLog gives at least three months’ notice of this.",
+    "myworklog_bietet_dem_oben_genannten": "MyWorkLog makes the company named above a binding offer of this agreement and its annexes. The agreement is concluded once a person who may represent the company accepts it electronically and the acceptance reaches MyWorkLog. Both parties may sign it instead.",
+    "der_vertrag_gilt_auch_fuer": "The agreement also applies to data already held in the company’s area at that time. Without an agreement, MyWorkLog does not accept any weeks for the company.",
+    "der_betrieb_kann_den_vertrag": "The company may end the agreement in text form at any time without notice. If MyWorkLog discontinues the trainer area, the agreement ends with it. MyWorkLog gives at least three months’ notice of this.",
     "bis_alle_daten_nach_ziffer": "Until all data has been deleted under section 10, the obligations under this agreement continue to apply."
   },
   "avT3": {
@@ -59,7 +66,8 @@
   },
   "av5": {
     "myworklog_schuetzt_die_daten_mindestens": "MyWorkLog protects the data with at least the measures in Annex 2.",
-    "myworklog_darf_massnahmen_durch_andere": "MyWorkLog may replace measures with others as long as the level of protection does not fall. MyWorkLog informs the company of material changes."
+    "myworklog_darf_massnahmen_durch_gleichwe": "MyWorkLog may replace measures with equivalent or better ones. The level of protection must not fall. MyWorkLog informs the company of material changes by email at least 14 days in advance. If the company does not agree, it may end the agreement before they take effect.",
+    "der_betrieb_stimmt_schon_jetzt": "The company agrees in advance that MyWorkLog may additionally encrypt the stored weeks. MyWorkLog informs it beforehand about the method and the service providers involved. Section 6 applies to new service providers."
   },
   "avT6": {
     "6_weitere_auftragsverarbeiter": "6. Sub-processors"
@@ -98,7 +106,8 @@
   },
   "av10": {
     "waehrend_der_laufzeit_gelten_die": "During the term, the deletion rules in Annex 1 apply. Beyond that, MyWorkLog deletes individual data on the company’s instruction.",
-    "nach_dem_ende_des_vertrags": "After the agreement ends, MyWorkLog deletes all data from the company’s area within 30 days or returns it beforehand, whichever the company chooses. If it makes no choice, the data is deleted. MyWorkLog confirms the deletion in text form.",
+    "nach_dem_ende_des_vertrags": "After the agreement ends, MyWorkLog deletes all data from the company’s area in the live system within 30 days. If the company wants the data back, MyWorkLog hands it over beforehand. MyWorkLog confirms the deletion in text form.",
+    "sicherungskopien_sobald_es_sie_gibt": "Backups, once they exist (Annex 2), expire separately. Each copy is encrypted, locked against deletion for 29 days and automatically released for deletion 30 days after it was made, which usually happens within one further day. Until then it is used only for recovery. If MyWorkLog restores a copy, it repeats any deletions made in the meantime before the data is used again.",
     "solange_ein_auszubildender_mit_dem": "As long as an apprentice is connected to the company, the company can download that apprentice’s weeks as a PDF itself.",
     "daten_die_myworklog_nach_dem": "Data that MyWorkLog must retain under the law of the European Union or of a Member State is exempt from deletion."
   },
@@ -115,7 +124,7 @@
   "av12": {
     "fuer_diesen_vertrag_fallen_keine": "This agreement is free of charge.",
     "fuer_die_haftung_gegenueber_betroffenen": "Article 82 GDPR applies to liability towards data subjects.",
-    "aenderungen_brauchen_mindestens_die_text": "Changes require at least text form. In matters of data protection, this agreement takes precedence over other arrangements between the parties.",
+    "aenderungen_brauchen_mindestens_die_text": "Changes require at least text form. A new version of this agreement applies to the company only once it has accepted it. In matters of data protection, this agreement takes precedence over other arrangements between the parties.",
     "es_gilt_deutsches_recht_ist": "German law applies. If a provision is invalid, the others remain valid.",
     "massgeblich_ist_die_deutsche_fassung": "The German version is authoritative. Translations are for understanding only."
   },
@@ -130,7 +139,7 @@
     "zweck": "Purpose",
     "fuehren_pruefen_und_abzeichnen_von": "Keeping, checking and signing off training records in the training company under the German Vocational Training Act, and planning and recording training progress.",
     "art_der_verarbeitung": "Type of processing",
-    "empfangen_speichern_anzeigen_vergleichen": "Receiving, storing, displaying, comparing, exporting as PDF and deleting in an online application. If the apprentice wishes, reminders about missing weeks are also sent as a notification to their device. They travel encrypted via the browser’s notification service.",
+    "empfangen_speichern_anzeigen_vergleichen": "Receiving, storing, displaying, comparing, exporting as PDF and deleting in an online application. When an apprentice confirms the company, their entire report book is transferred, including weeks still in progress and weeks from a previous company. The company instructs MyWorkLog to make it available to the members of its training team. If the apprentice wishes, reminders about missing weeks are also sent as a notification to their device. They travel encrypted via the browser’s notification service.",
     "betroffene_personen": "Data subjects",
     "auszubildende_die_ihr_berichtsheft_mit": "Apprentices who have connected their report book to the company, including minors",
     "ausbilder_und_weitere_personen_mit": "Trainers and other persons with trainer access",
@@ -143,7 +152,7 @@
     "wochen_des_berichtshefts": "Weeks of the report book",
     "zeitraum_taetigkeiten_unterweisungen_ber": "Period, activities, instruction, vocational school, hours, department, status, origin, note on AI assistance",
     "entscheidungen": "Decisions",
-    "name_und_emailadresse_des_ausbilders": "Trainer’s name and email address, time, decision, comment, state of the week at that time, checksum and signature",
+    "name_emailadresse_und_kontokennung_des": "Trainer’s name, email address and account ID, how the company was confirmed (method, domain, company address), time, decision, comment, state of the week at that time, checksum and signature",
     "meldungen_und_erinnerungen": "Notices and reminders",
     "geloeschte_oder_wiederhergestellte_woche": "deleted or restored weeks, reminders about missing weeks with note and time read",
     "ausbildungsstand": "Training progress",
@@ -152,8 +161,8 @@
     "ein_berichtsheft_kann_fehltage_als": "A report book can show days of absence as “sick”. This is information about health. Diagnoses and reasons for illness do not belong in the report book, and the company instructs its apprentices and trainers to leave them out. This information, too, is visible only to the apprentice and the trainers of their company.",
     "dauer_und_loeschregeln": "Duration and deletion rules",
     "die_daten_bleiben_gespeichert_bis": "The data remains stored until the company requests its deletion or the agreement ends. There is no automatic deletion after an apprenticeship ends. In addition, the following apply as standing instructions from the company:",
-    "trennt_ein_auszubildender_die_verbindung": "If an apprentice disconnects or the company removes them, no new weeks arrive and they no longer appear in the overview. Their training progress is deleted immediately. Weeks and decisions already transferred remain stored in that state. MyWorkLog hands them over to the company on request or deletes them.",
-    "wechselt_ein_auszubildender_zu_einem": "If an apprentice moves to another company, they take their report book with them. The new company sees the weeks and, for signed-off weeks, who signed them off and when. It does not see returns, comments or email addresses. Such a sign-off belongs to the report book and stays there even after this agreement ends.",
+    "trennt_ein_auszubildender_die_verbindung": "If an apprentice disconnects or the company removes them, no new weeks arrive and the trainers can no longer access their weeks. Their training progress is deleted immediately. Weeks and decisions already transferred remain stored in that state. MyWorkLog hands them over to the company on request or deletes them.",
+    "wechselt_ein_auszubildender_zu_einem": "If an apprentice moves to another company, they take their report book with them. The new company sees the weeks and, for signed-off weeks, who signed them off and when. It does not see returns, comments or email addresses. Such a sign-off belongs to the report book and stays there even after this agreement ends, then only with the trainer’s name and account ID, the time, check values and how the company was confirmed (method and domain).",
     "loescht_ein_auszubildender_eine_woche": "If an apprentice deletes a week that has already been decided on, the decision is kept together with the state of the week at that time.",
     "loescht_ein_auszubildender_sein_myworklo": "If an apprentice deletes their MyWorkLog account, their weeks and the decisions on them are deleted immediately, including on the company’s side. The company downloads anything it needs as evidence as a PDF beforehand.",
     "verlaesst_ein_ausbilder_den_betrieb": "If a trainer leaves the company, their name and email address remain on their decisions."
@@ -161,7 +170,7 @@
   "avAnlage2": {
     "anlage_2_technische_und_organisatorische": "Annex 2: Technical and organisational measures",
     "zugriff_auf_daten": "Access to data",
-    "die_datenbank_prueft_bei_jeder": "The database checks with every query who a row belongs to. Apprentices see only their own report book, trainers only apprentices of their company, other accounts nothing. Automated tests check these rules.",
+    "die_datenbank_prueft_bei_jeder": "The database checks with every query who a row belongs to. Apprentices see only their own report book, trainers only apprentices who are connected to their company, other accounts nothing. Automated tests check these rules.",
     "anmeldung": "Sign-in",
     "per_link_an_die_emailadresse": "By link to the email address, via Google or Microsoft or with a passkey. MyWorkLog does not store any passwords for the trainer area.",
     "beitritt_zum_betrieb": "Joining the company",
@@ -175,7 +184,7 @@
     "zugaenge_des_betreibers": "Operator’s access",
     "die_verwaltungszugaenge_zu_datenbank_hos": "The administrative accounts for database, hosting and email are protected with a second factor.",
     "wiederherstellung": "Recovery",
-    "eine_regelmaessige_sicherungskopie_der_d": "There is currently no regular backup of the database. The weeks are also stored on the apprentice’s device. Trainers’ decisions could be lost if the database is lost. The company secures them by regularly downloading signed-off report books as a PDF. If MyWorkLog introduces backups, it informs the company how long they are kept.",
+    "eine_regelmaessige_sicherungskopie_der_d": "There is currently no regular backup of the database. The weeks are also stored on the apprentice’s device. Trainers’ decisions could be lost if the database is lost. The company secures them by regularly downloading signed-off report books as a PDF. A daily backup is planned, which is encrypted before it is transferred to the storage provider (Annex 3). MyWorkLog informs the company when it starts.",
     "trennung": "Separation",
     "die_daten_jedes_betriebs_tragen": "Each company’s data carries its identifier and is separated by the access rules. Invented data is used for the demonstration without an account.",
     "ueberpruefung": "Review",
@@ -191,8 +200,12 @@
     "grundlage_data_processing_addendum_von": "Basis: Supabase’s Data Processing Addendum with the standard contractual clauses (EU) 2021/914, Module 3. Supabase’s further service providers are listed at supabase.com/legal/customer-resources/subprocessor-list.",
     "zoho_corporation_bv": "Zoho Corporation B.V.",
     "beneluxlaan_4b_3527_ht_utrecht": "Beneluxlaan 4B, 3527 HT Utrecht, Netherlands",
-    "emailpostfach_betrifft_nur_was_der": "Email mailbox. Concerns only what the company sends by email, for example an instruction containing an apprentice’s name. Data is stored in the EU."
+    "emailpostfach_betrifft_nur_was_betrieb": "Email mailbox. Concerns only what the company and MyWorkLog write to each other by email, for example an instruction containing an apprentice’s name. Data is stored in the EU.",
+    "cloudflare_inc_vorgesehen": "Cloudflare, Inc. (planned)",
+    "101_townsend_street_san_francisco": "101 Townsend Street, San Francisco, CA 94107, USA",
+    "speicher_fuer_die_verschluesselte_sicher": "Storage for the encrypted backup, once it runs. The data is stored in the EU. Cloudflare is not given the key needed to read it.",
+    "grundlage_data_processing_addendum_von_2": "Basis: Cloudflare’s Data Processing Addendum with the Standard Contractual Clauses (EU) 2021/914, Module 3, and the EU-US Data Privacy Framework."
   },
   "__title": "Data processing agreement · MyWorkLog",
-  "__metaDescription": "Data processing agreement under Article 28 GDPR for training companies, to fill in and print."
+  "__metaDescription": "Data processing agreement under Article 28 GDPR for training companies, to read, accept online or print."
 }

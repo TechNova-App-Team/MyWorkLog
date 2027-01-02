@@ -51,7 +51,7 @@
         {"@type":"Question","name":"Erf\u00fcllt die \u00dcbersicht die Pr\u00fcfpflicht nach \u00a714 BBiG?","acceptedAnswer":{"@type":"Answer","text":"Sie unterst\u00fctzt sie. Ausbildungsnachweise sind mindestens einmal im Monat zu pr\u00fcfen; die \u00dcbersicht weist auf die \u00e4lteste unbearbeitete Woche hin, sobald sie \u00fcber einen Monat alt ist. Jede Entscheidung bleibt mit Name und Zeitpunkt im Pr\u00fcfverlauf stehen."}},
         {"@type":"Question","name":"K\u00f6nnen zwei Ausbilder denselben Betrieb betreuen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ein Ausbilder erzeugt daf\u00fcr einen befristeten Vertretungscode. Wer ihn einl\u00f6st, sieht dieselben Wochen und kann dieselben Entscheidungen treffen. Jede Entscheidung bleibt unter dem Namen der Person stehen, die sie getroffen hat \u2014 auch die einer Urlaubsvertretung."}},
         {"@type":"Question","name":"Was passiert, wenn ein Azubi eine bereits abgezeichnete Woche \u00e4ndert?","acceptedAnswer":{"@type":"Answer","text":"Die Woche wird wieder als offen gef\u00fchrt und als nach der Freigabe ge\u00e4ndert gekennzeichnet. Die alte Unterschrift wandert nicht in das PDF, und der Ausbilder entscheidet erneut."}},
-        {"@type":"Question","name":"Gibt es einen Vertrag zur Auftragsverarbeitung?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ausbildungsbetriebe schließen mit MyWorkLog kostenlos einen Vertrag nach Artikel 28 DSGVO. Er liegt unter myworklog.de/ausbilder/vertrag/ zum Ausfüllen bereit. Wo die Daten liegen, wer sie lesen kann und wann sie gelöscht werden, steht unter myworklog.de/ausbilder/datenschutz/."}},
+        {"@type":"Question","name":"Gibt es einen Vertrag zur Auftragsverarbeitung?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ausbildungsbetriebe schließen mit MyWorkLog kostenlos einen Vertrag nach Artikel 28 DSGVO. Sie nehmen ihn beim Einrichten online an, zu lesen ist er unter myworklog.de/ausbilder/vertrag/. Wo die Daten liegen, wer sie lesen kann und wann sie gelöscht werden, steht unter myworklog.de/ausbilder/datenschutz/."}},
         {"@type":"Question","name":"Kostet die Ausbilder-\u00dcbersicht etwas?","acceptedAnswer":{"@type":"Answer","text":"Nein. Das Berichtsheft und die Ausbilder-Übersicht bleiben kostenlos. Für zusätzliche Funktionen können Betriebe einmalig pro Azubi einen Ausbildungs-Pass kaufen."}}
       ]
     }
@@ -1103,7 +1103,7 @@
          stehen: sie ueberschreibt dessen Tokens und Bauteile bei gleicher Spezifitaet. -->
     <link rel="stylesheet" href="/Assets/css/ausbilder-heft.css?v=8f6a84856e">
     <link rel="stylesheet" href="/Assets/css/ausbilder-pult.css?v=24690aa1ac">
-    <link rel="stylesheet" href="/Assets/css/ausbilder-verwaltung.css?v=24c9b41938">
+    <link rel="stylesheet" href="/Assets/css/ausbilder-verwaltung.css?v=75bdb1eabd">
     <link rel="stylesheet" href="/Assets/css/ausbilder-einstieg.css?v=3804ad08ce">
     <link rel="stylesheet" href="/Assets/css/seitenwechsel.css?v=efc210ade7">
     <script defer src="/Assets/js/seitenwechsel.js?v=9436023ecf"></script>
@@ -1285,7 +1285,7 @@
                     <details id="abDatenschutz">
                         <summary>Wie ist der Datenschutz geregelt?</summary>
                         <div>
-                            <p>Ihr Betrieb bleibt für die Daten seiner Azubis verantwortlich, MyWorkLog verarbeitet sie nur nach seiner Weisung. Dafür gibt es einen Vertrag zur Auftragsverarbeitung nach Artikel 28 DSGVO, zum Ausfüllen und Unterschreiben.</p>
+                            <p>Ihr Betrieb bleibt für die Daten seiner Azubis verantwortlich, MyWorkLog verarbeitet sie nur nach seiner Weisung. Dafür gibt es einen kostenlosen Vertrag zur Auftragsverarbeitung nach Artikel 28 DSGVO. Sie nehmen ihn beim Einrichten online an, erst danach kommen Wochen bei Ihnen an.</p>
                             <p><a class="ab-inl" href="/ausbilder/datenschutz/">Datenschutz für Betriebe</a> <span>zeigt, wo die Daten liegen, wer sie lesen kann und wann sie gelöscht werden.</span></p>
                         </div>
                     </details>
@@ -1297,7 +1297,7 @@
                     <details>
                         <summary>Wie wird mein Betrieb bestätigt?</summary>
                         <div>
-                            <p>Ansehen, Einladen und Zurückgeben geht sofort nach dem Anlegen. Für das Abzeichnen bestätigen Sie Ihren Betrieb einmal auf einem von drei Wegen, denn einen Betriebsnamen kann jeder eintippen. Welcher Weg es war, sehen Ihre Azubis, und er steht auf jedem abgezeichneten Nachweis.</p>
+                            <p>Einladen, Ansehen und Zurückgeben geht, sobald Ihr Betrieb den Vertrag zum Datenschutz angenommen hat. Für das Abzeichnen bestätigen Sie Ihren Betrieb einmal auf einem von drei Wegen, denn einen Betriebsnamen kann jeder eintippen. Welcher Weg es war, sehen Ihre Azubis, und er steht auf jedem abgezeichneten Nachweis.</p>
                             <dl>
                                 <div><dt>Firmenadresse</dt><dd>Sie belegen Ihr Postfach bei der Firma mit einem Code, auch wenn Sie sich mit einer privaten Adresse anmelden. Weil so ein Postfach auch Azubis haben, reicht es allein nicht: Der Betriebsname muss im Impressum Ihrer Website stehen, und die Firma stimmt über die Adresse aus dem Impressum zu, ohne eigenes Konto. Ihre Zustimmung gilt zwölf Monate, und sie kann sie jederzeit zurücknehmen.</dd></div>
                                 <div><dt>DNS-Eintrag</dt><dd>Für IT-Verantwortliche: ein TXT-Eintrag in der Domain der Firma. Wer die Domain verwaltet, spricht für die Firma.</dd></div>
@@ -1448,16 +1448,16 @@
          Wochen seiner Azubis. supabase-config.js OHNE ?v= (SWR-Datei);
          bh-b2b.js laedt die Supabase-Bibliothek nur bei vorhandener Sitzung. -->
     <script defer src="/config/supabase-config.js"></script>
-    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=f134112724"></script>
+    <script defer src="/Assets/js/berichtsheft/bh-b2b.js?v=5f5ddcfd34"></script>
     <script defer src="/Assets/js/ausbilder-pdf.js?v=0b4fc593d2"></script>
-    <script defer src="/Assets/js/ausbilder-rahmenplan.js?v=101d6d11cf"></script>
+    <script defer src="/Assets/js/ausbilder-rahmenplan.js?v=24d1ad636e"></script>
     <!-- Nur die Adresse der Demo (/ausbilder/?demo), geladen wird sie erst in
          demoStarten(). Im <template> fuehrt der Browser das Skript nicht aus,
          stamp-assets setzt aber den Inhalts-Hash. -->
     <script src="/Assets/js/ausbilder-blaetter.js?v=566da82029"></script>
     <script src="/Assets/js/ausbilder-start.js?v=0945caf861"></script>
     <template id="abQrSkript"><script src="/Assets/js/qrcode.min.js?v=c541ef0632"></script></template>
-    <template id="abDemoSkript"><script src="/Assets/js/ausbilder-demo.js?v=90a518c3ae"></script></template>
+    <template id="abDemoSkript"><script src="/Assets/js/ausbilder-demo.js?v=33db0c9b00"></script></template>
 
     <script>
     (function () {
@@ -2037,6 +2037,7 @@
         var kontoGebunden = false;
         var kontoMeldungen = [];   // geloeschte Wochen, noch nicht quittiert
         var kontoTeam = [];        // Ausbilder dieses Betriebs (Urlaubsvertretung)
+        var kontoVertrag = null;    // Vertrag zum Datenschutz: { aktiv, offen, bestand_bis, vertrag }, null = unbekannt
         var kontoErinnerungen = {}; // azubiId → letzte Erinnerung (b2b_erinnerungen)
 
         function findeBericht(bid) {
@@ -2764,7 +2765,7 @@
                     try { kontoErinnerungen = await BHB2B.erinnerungenBetrieb(); } catch (x) { /* bleibt */ }
                     toast(abL('In den letzten 12 Stunden wurde schon erinnert.', 'Already reminded in the last 12 hours.'), true);
                 } else {
-                    toast(abL('Erinnerung konnte nicht gesendet werden.', 'Reminder could not be sent.'), true);
+                    toast(e && e.hint === 'vertrag_fehlt' ? e.message : abL('Erinnerung konnte nicht gesendet werden.', 'Reminder could not be sent.'), true);
                 }
             }
             renderKonto();
@@ -2940,6 +2941,7 @@
         };
 
         window.abkVertretungEinladen = async function () {
+            if (vertragFehlt()) { zumVertrag(); return; }
             var box = $('abkVertretung');
             if (!box) return;
             box.innerHTML = '<p class="abk-einl-lade">' + abL('Code wird erzeugt …', 'Creating code …') + '</p>';
@@ -3670,8 +3672,8 @@
             box.setAttribute('aria-labelledby', 'abkR-' + ansicht);
             if (!kontoDaten.azubis.length && ansicht !== 'team' && !(ansicht === 'paesse' && lizenzListe().length)) {
                 // Ohne Azubis gibt es nichts zu pruefen und keine Karte — der
-                // Anfang ist in beiden Reitern derselbe: einladen.
-                box.innerHTML = '<section class="abk-start">' +
+                // Anfang ist in beiden Reitern derselbe: erst der Vertrag, dann einladen.
+                box.innerHTML = vertragFehlt() ? vertragBlock(true) : '<section class="abk-start">' +
                     '<h2 class="abk-start-t">' + abL('Noch ist kein Azubi verbunden.', 'No apprentice is connected yet.') + '</h2>' +
                     '<ol class="abk-start-s"><li>' + abL('Sie erzeugen einen Einladungscode und geben ihn weiter.', 'You create an invite code and pass it on.') + '</li><li>' +
                     abL('Ihr Azubi trägt ihn im Berichtsheft unter „Betrieb & IHK“ ein.', 'Your apprentice enters it in the report book under “Company & chamber”.') + '</li><li>' +
@@ -3723,7 +3725,8 @@
                 '<button type="button" class="abk-imp-btn" onclick="abkKuerzelAendern(\'abkKuerzelTeam\')">' + abL('Kürzel ändern', 'Change initials') + '</button></div></div>' +
                 nachweisZeile(d) +
                 '<p class="abv-recht"><a class="abk-imp-btn" href="' + abL('/ausbilder/datenschutz/', '/en/ausbilder/datenschutz/') + '">' +
-                abL('Datenschutz und Vertrag für Ihren Betrieb', 'Data protection and agreement for your company') + '</a></p></section>';
+                abL('Datenschutz und Vertrag für Ihren Betrieb', 'Data protection and agreement for your company') + '</a></p>' +
+                (kontoVertrag && kontoVertrag.vertrag ? '<p class="abv-recht">' + abL('Vertrag angenommen am ', 'Agreement accepted on ') + fmtTagJahr(new Date(kontoVertrag.vertrag.angenommen_at)) + abL(' von ', ' by ') + esc(kontoVertrag.vertrag.name) + '. <a class="abk-imp-btn" href="' + abL('/ausbilder/vertrag/', '/en/ausbilder/vertrag/') + '">' + abL('Ansehen', 'View') + '</a></p>' : '') + '</section>';
         }
 
         // ── Buehne ueber dem Stapel ──────────────────────────────────────
@@ -4022,7 +4025,7 @@
                 (n ? '<section class="abk-best" id="abkBest" aria-labelledby="abkBestT">' : '<details class="abk-best abk-best-zu" id="abkBest">' +
                 '<summary class="abk-best-sum">' + abL('Betrieb bestätigen, damit Sie später abzeichnen können', 'Confirm your company so you can sign off later') + '</summary>') +
                 (d.nachweisArt === 'email' ? stufenInhalt(d) : bestaetigenInhalt(d)) + (n ? '</section>' : '</details>');
-            var kopf = buehne + (buehne ? '' : lizenzHinweisBlock()) + meldungenBlock() +
+            var kopf = (n ? vertragBlock() : '') + buehne + (buehne ? '' : lizenzHinweisBlock()) + meldungenBlock() +
                 // Erneuern steht sonst in der Firmenkarte (Reiter Team).
                 (laeuftBaldAb(d) && ansicht !== 'team' ? '<div class="abh-zeile" id="abkErneuern" aria-live="polite">' + erneuernInhalt(d) + '</div>' : '') +
                 // Bestaetigung UNTER den Kennzahlen, nicht mehr als Wand ganz oben (13.11.2026,
@@ -4043,6 +4046,7 @@
             $('abKonto').innerHTML = kopf +
                 '<div class="abk-ansicht" id="abkAnsicht" role="tabpanel"></div>';
             renderAnsicht();
+            if (!n && ansicht === 'team' && vertragFehlt()) $('abkAnsicht').insertAdjacentHTML('beforebegin', vertragBlock(true));
             if (best && ansicht === 'team') {
                 $('abkFirmaKarte').insertAdjacentHTML('afterend', best);
                 if (!n) $('abkBest').open = true;
@@ -4234,7 +4238,48 @@
             document.head.appendChild(s);
         }
 
+        // ── Vertrag zum Datenschutz ──────────────────────────────────────
+        // Ohne ihn lehnt die Datenbank Einladungen, Beitritte und Wochen ab (010_vertrag_annahme.sql). Der Kasten steht
+        // deshalb vor allem anderen und in jedem Reiter. kontoVertrag ist null, wenn der Stand nicht zu erfahren war
+        // (und in der Demo): dann steht hier nichts.
+        function vertragFehlt() { return !!kontoVertrag && !kontoVertrag.aktiv; }
+        function vertragBlock(ersterSchritt) {
+            if (!vertragFehlt()) return '';
+            var seite = abL('/ausbilder/vertrag/', '/en/ausbilder/vertrag/'), v = kontoVertrag, bis = v.bestand_bis && new Date(v.bestand_bis);
+            var t, s;
+            if (v.pause) {
+                t = abL('Der Vertrag zum Datenschutz lässt sich gerade nicht annehmen.', 'The data protection agreement cannot be accepted right now.');
+                s = abL('So lange kommen keine neuen Wochen und keine neuen Mitglieder dazu. Fragen beantworten wir unter info@myworklog.de.',
+                        'Until then no new weeks and no new members can be added. Questions: info@myworklog.de.');
+            } else if (!v.offen) {
+                t = ersterSchritt ? abL('Ihr Betrieb ist angelegt.', 'Your company is set up.') : abL('Neue Wochen sind gerade pausiert.', 'New weeks are paused right now.');
+                s = abL('In den nächsten Tagen können Sie hier den Vertrag zum Datenschutz online annehmen. Erst danach kommen neue Wochen und neue Mitglieder dazu. Sie bekommen eine E-Mail, sobald es so weit ist.',
+                        'In the next few days you will be able to accept the data protection agreement here online. New weeks and new members can only be added after that. We will email you as soon as it is ready.') +
+                    (ersterSchritt ? '' : ' ' + abL('Vorhandene Wochen können Sie weiter lesen und abzeichnen.', 'You can still read and sign off existing weeks.'));
+            } else {
+                t = ersterSchritt ? abL('Jetzt noch der Vertrag zum Datenschutz.', 'One more step: the data protection agreement.') : abL('Neue Wochen warten auf den Vertrag zum Datenschutz.', 'New weeks are waiting for the data protection agreement.');
+                s = abL('Ohne ihn darf Ihr Betrieb die Berichtshefte Ihrer Azubis nicht über MyWorkLog prüfen. Sie lesen ihn, tragen Ihren Betrieb ein und nehmen ihn online an. Er kostet nichts. Entscheidet das bei Ihnen jemand anderes, schicken Sie der Person von dort einen Link.',
+                        'Without it your company may not review your apprentices\' training records through MyWorkLog. You read it, enter your company and accept it online. It is free of charge. If someone else decides this, you can send them a link from there.') +
+                    (ersterSchritt || !bis ? '' : ' ' + (bis > new Date()
+                        ? abL('Vorhandene Wochen können Sie bis zum ' + fmtTagJahr(bis) + ' auch so noch lesen und abzeichnen.', 'Until ' + fmtTagJahr(bis) + ' you can still read and sign off existing weeks without it.')
+                        : abL('Ihre vorhandenen Wochen sind gespeichert und danach sofort wieder da.', 'Your existing weeks are stored and will be back immediately afterwards.')));
+            }
+            return '<section class="abk-best abk-vertrag" id="abkVertrag" aria-labelledby="abkVertragT">' +
+                '<h2 class="abk-best-t" id="abkVertragT">' + t + '</h2><p class="abk-best-s">' + s + '</p>' +
+                '<div class="abv-knoepfe"><a class="abv-knopf' + (v.offen ? ' is-haupt' : '') + '" href="' + seite + '"><span>' +
+                (v.offen ? abL('Vertrag lesen und annehmen', 'Read and accept the agreement') : abL('Vertrag ansehen', 'View the agreement')) + '</span></a></div></section>';
+        }
+        function zumVertrag() {
+            var k = $('abkVertrag');
+            if (!k) return;
+            k.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            k.classList.add('is-hervor');
+            setTimeout(function () { k.classList.remove('is-hervor'); }, 1600);
+            k.querySelector('a').focus({ preventScroll: true });
+        }
+
         window.abkEinladen = async function () {
+            if (vertragFehlt()) { zumVertrag(); return; }
             var box = $('abkEinladung');
             if (!box) return;
             if (einladungOffen) { box.innerHTML = ''; einladungOffen = false; return; }
@@ -4244,6 +4289,11 @@
             var einl;
             try { einl = await BHB2B.einladungErstellen(14, 'azubi'); }
             catch (e) {
+                // Der Stand war beim Laden nicht zu erfahren: jetzt nachholen und erklaeren statt nur abzulehnen.
+                if (e && e.hint === 'vertrag_fehlt' && BHB2B.vertragStand) {
+                    kontoVertrag = await BHB2B.vertragStand(true) || { aktiv: false, offen: false };
+                    renderKonto(); zumVertrag(); return;
+                }
                 box.innerHTML = '<p class="abk-einl-lade is-fehler" role="alert">' +
                     esc((e && e.message) || abL('Code konnte nicht erzeugt werden.', 'Could not create a code.')) + '</p>';
                 return;
@@ -5567,8 +5617,10 @@
                 BHB2B.ausbildungsstand && kontoDaten.azubis.length
                     ? BHB2B.ausbildungsstand(kontoDaten.betriebId, kontoDaten.azubis[0].userId, null, null, true).then(function () { return true; },
                         function (e) { return !!e && ['42P01', 'PGRST205'].indexOf(e.code) < 0; })
-                    : false
+                    : false,
+                BHB2B.vertragStand ? BHB2B.vertragStand() : null
             ]);
+            kontoVertrag = zusatz[5] || null;
             standFrei = !!zusatz[4];
             if (!standFrei && ansicht === 'stand') ansicht = 'pruefen';
             kontoMeldungen = zusatz[0] || [];
@@ -5636,10 +5688,10 @@
             show('abKonto', true);
             $('abHeadNote').textContent = abL('Betrieb einrichten', 'Set up your company');
             $('abKonto').innerHTML = '<section class="abk-anlegen" aria-labelledby="abkAnlT">' +
-                '<p class="abk-anl-schritt">' + abL('Schritt 1 von 2', 'Step 1 of 2') + '</p>' +
+                '<p class="abk-anl-schritt">' + abL('Schritt 1 von 3', 'Step 1 of 3') + '</p>' +
                 '<h1 class="abk-anl-t" id="abkAnlT">' + abL('Ihren Betrieb anlegen', 'Create your company') + '</h1>' +
-                '<p class="abk-anl-s">' + abL('Danach laden Sie Ihre Azubis ein. Ansehen und Zurückgeben geht sofort, für das Abzeichnen bestätigen Sie den Betrieb später einmal.',
-                    'Then invite your apprentices. Viewing and sending back work right away; to sign off you confirm the company once, later.') + '</p>' +
+                '<p class="abk-anl-s">' + abL('Danach nehmen Sie online den Vertrag zum Datenschutz an und laden Ihre Azubis ein. Für das Abzeichnen bestätigen Sie den Betrieb später einmal.',
+                    'Then you accept the data protection agreement online and invite your apprentices. To sign off you confirm the company once, later.') + '</p>' +
                 '<form class="abk-anl-form" id="abkAnlForm" novalidate>' +
                 '<div class="ab-field"><label class="ab-label" for="abkAnlBetrieb">' + abL('Name des Betriebs', 'Company name') + '</label>' +
                 '<input class="ab-input" type="text" id="abkAnlBetrieb" autocomplete="organization" required maxlength="120" placeholder="' +

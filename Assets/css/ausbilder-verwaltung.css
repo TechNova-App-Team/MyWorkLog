@@ -197,6 +197,12 @@ body.is-konto .abp-kauf :is(input, button):focus-visible { outline-color: var(--
 .abk-best-s { max-width: 54ch; margin-top: 9px; color: var(--text-muted); overflow-wrap: anywhere; }
 .abk-best-hint, .abk-best-rueck { max-width: 60ch; margin-top: 12px; font-size: 0.92rem; color: var(--text-muted); overflow-wrap: anywhere; }
 .abk-best-hint:empty { display: none; }
+/* Vertrag fehlt: steht in jedem Reiter ueber den Wochen, deshalb breit und flach statt hoch. */
+@media (min-width: 900px) {
+    .abk-vertrag { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 48px; }
+    .abk-vertrag .abk-best-t { max-width: none; } .abk-vertrag .abk-best-s { grid-column: 1; max-width: 72ch; }
+    .abk-vertrag .abv-knoepfe { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
 .abk-best-hint.is-oben { margin: 0 0 14px; }
 .abk-best-hint b, .abk-stufe-s b, .abk-firma-offen b { font-weight: 600; color: var(--text-main); }
 .abk-best-hint.is-fehler { color: var(--abv-fehler); }

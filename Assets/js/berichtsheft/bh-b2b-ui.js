@@ -189,8 +189,25 @@
     // anlegt, wird nirgends geprueft. Vor der Bestaetigung wird nichts
     // hochgeladen.
     const OK_KEY = 'bh_b2b_ok';
-    function bestaetigt() { try { return localStorage.getItem(OK_KEY); } catch (e) { return null; } }
-    function setBestaetigt(id) { try { localStorage.setItem(OK_KEY, id); } catch (e) { /* Privatmodus */ } }
+    // Gilt fuer DIESES Konto in DIESEM Betrieb, bis die Verbindung endet. Vorher stand hier nur der Betrieb: nach einem Austritt und
+    // neuen Beitritt oder fuer ein zweites Konto am selben Geraet ging das Heft ohne Nachfrage hoch.
+    function bestaetigt(st) {
+        try {
+            return localStorage.getItem(OK_KEY) === st.betriebId + '|' + st.userId;
+        } catch (e) { return false; }
+    }
+    // Die alte Form einmal uebernehmen, und zwar fuer das Konto, das hier zuletzt verbunden war (gemerkter Stand von VOR dieser
+    // Sitzung). Es laedt ohnehin schon hoch. Jedes andere Konto wird gefragt.
+    (function () {
+        try {
+            const w = localStorage.getItem(OK_KEY), s = statusErinnerung();
+            if (!w || w.indexOf('|') > 0) return;
+            if (s && s.rolle === 'azubi' && s.userId && s.betriebId === w) setBestaetigt(s);
+            else bestaetigungWeg();   // sonst uebernaehme sie beim naechsten Laden, wer bis dahin angemeldet ist
+        } catch (e) { /* Privatmodus: es wird neu gefragt */ }
+    })();
+    function setBestaetigt(st) { try { localStorage.setItem(OK_KEY, st.betriebId + '|' + st.userId); } catch (e) { /* Privatmodus */ } }
+    function bestaetigungWeg() { try { localStorage.removeItem(OK_KEY); } catch (e) { /* Privatmodus */ } }
 
     // Wie der Betrieb bestaetigt wurde — dort, wo der Azubi entscheidet, nicht
     // im Kleingedruckten danach. Gezeigt wird, was BELEGT ist (die Domain),
@@ -238,21 +255,26 @@
         el().hidden = false;
     }
 
-    function zeigeAzubi(st, offline) {
-        const status = offline ? 'Offline' : b2bL('Abgleich aktiv', 'Sync enabled');
-        betriebsStatus(status, offline ? 'offline' : 'aktiv');
-        el().innerHTML = schale(!offline, status,
-            '<div class="b2b-body">' +
-            b2bL('Deine Berichte werden mit ', 'Your reports are shared with ') +
+    // `wartet`: dem Betrieb fehlt der Vertrag zum Datenschutz. Dann nimmt die Datenbank nichts an, und die Woche bleibt hier.
+    function zeigeAzubi(st, offline, wartet) {
+        const status = offline ? 'Offline' : wartet ? b2bL('Wartet auf Betrieb', 'Waiting for company') : b2bL('Abgleich aktiv', 'Sync enabled');
+        betriebsStatus(status, offline ? 'offline' : wartet ? 'offen' : 'aktiv');
+        el().innerHTML = schale(!offline && !wartet, status,
+            '<div class="b2b-body">' + (wartet
+                ? '<strong>' + esc(st.name || b2bL('Dein Betrieb', 'Your company')) + '</strong>' +
+                  b2bL(' muss noch den Vertrag zum Datenschutz mit MyWorkLog annehmen. Bis dahin bleiben neue und geänderte Wochen auf diesem Gerät. Danach gehen sie von selbst hoch, du musst nichts tun.',
+                       ' still has to accept the data protection agreement with MyWorkLog. Until then new and changed weeks stay on this device. After that they are uploaded automatically, you do not have to do anything.')
+                : b2bL('Deine Berichte werden mit ', 'Your reports are shared with ') +
             '<strong>' + esc(st.name || b2bL('deinem Betrieb', 'your company')) + '</strong>' +
             b2bL(' geteilt und dort abgezeichnet. Eine abgezeichnete Woche ist hier gesperrt, bis der Ausbilder sie wieder freigibt.',
-                ' and signed off there. A signed-off week is locked here until your trainer releases it again.') +
+                ' and signed off there. A signed-off week is locked here until your trainer releases it again.')) +
             domainZeile(st) +
             // Firmenpass (seit 19.11.2026): der Azubi muss sehen, dass sein Pass vom Betrieb kommt
             // und dass der Betrieb ihn jederzeit zuruecknehmen darf (Entscheidung des Nutzers).
             '<span class="b2b-muted" id="b2bLizenz" hidden></span>' +
             '<span class="b2b-muted">' + (offline
                 ? b2bL('Offline. Stand vom letzten Abgleich.', 'Offline. Last synced state.')
+                : wartet ? b2bL('Entscheidungen zu älteren Wochen siehst du weiterhin.', 'You still see decisions on older weeks.')
                 : b2bL('Abgleich läuft bei jedem Öffnen automatisch.', 'Syncs automatically each time you open the page.')) +
             '</span>' +
             '<div class="b2b-actions" style="margin-top:12px;">' +
@@ -390,7 +412,7 @@
     window.b2bBestaetigen = async function () {
         try {
             const st = await BHB2B.status(true);
-            if (st) setBestaetigt(st.betriebId);
+            if (st) setBestaetigt(st);
         } catch (e) { /* ohne Status nichts merken */ }
         await aktualisieren(true);
     };
@@ -481,6 +503,7 @@
         if (!ok) return;
         try {
             await BHB2B.austreten();
+            bestaetigungWeg();
             toast(b2bL('Verbindung gelöst.', 'Disconnected.'), 'info');
             await aktualisieren(true);
         } catch (e) {
@@ -569,6 +592,7 @@
                 const jetzt = () => JSON.stringify(reports.find(r => r.id === id && r.dateFrom === dateFrom));
                 let stand;
                 while ((stand = jetzt()) && await BHB2B.berichtHoch(JSON.parse(stand)) && jetzt() !== stand) { /* noch einmal */ }
+                if (BHB2B.vertragAbgelehnt && BHB2B.vertragAbgelehnt()) return;   // dann lehnt der Server jede ab
             }
             const wartet = reports.filter(r => platzBelegt(r));
             if (wartet.length) platzMelden(wartet[0], platzBelegt(wartet[0]), wartet.length, 'heft');
@@ -646,7 +670,7 @@
         try {
             const st = await BHB2B.status();
             // Ohne Gegenbestaetigung geht nichts an den Betrieb (siehe zeigeBestaetigen).
-            if (st && st.rolle === 'azubi' && bestaetigt() === st.betriebId) {
+            if (st && st.rolle === 'azubi' && bestaetigt(st)) {
                 const andere = platzBelegt(report);
                 if (andere) return platzMelden(report, andere, 1, 'woche');
                 await BHB2B.berichtHoch(report);
@@ -660,7 +684,7 @@
         if (typeof BHB2B === 'undefined' || !BHB2B || !BHB2B.angemeldet()) return;
         try {
             const st = await BHB2B.status();
-            if (st && st.rolle === 'azubi' && bestaetigt() === st.betriebId) {
+            if (st && st.rolle === 'azubi' && bestaetigt(st)) {
                 await BHB2B.berichtLoeschen(id, false);
             }
         } catch (e) { /* egal */ }
@@ -670,7 +694,7 @@
         if (typeof BHB2B === 'undefined' || !BHB2B || !BHB2B.angemeldet() || !Array.isArray(ids)) return;
         try {
             const st = await BHB2B.status();
-            if (st && st.rolle === 'azubi' && bestaetigt() === st.betriebId) {
+            if (st && st.rolle === 'azubi' && bestaetigt(st)) {
                 await BHB2B.berichteLoeschen(ids, false);
             }
         } catch (e) { /* egal */ }
@@ -681,7 +705,7 @@
         if (typeof BHB2B === 'undefined' || !BHB2B || !BHB2B.angemeldet() || !report) return;
         try {
             const st = await BHB2B.status();
-            if (st && st.rolle === 'azubi' && bestaetigt() === st.betriebId) {
+            if (st && st.rolle === 'azubi' && bestaetigt(st)) {
                 await BHB2B.berichtWiederherstellen(report.id);
             }
         } catch (e) { /* egal */ }
@@ -691,7 +715,7 @@
         if (typeof BHB2B === 'undefined' || !BHB2B || !BHB2B.angemeldet() || !Array.isArray(reports)) return;
         try {
             const st = await BHB2B.status();
-            if (st && st.rolle === 'azubi' && bestaetigt() === st.betriebId) {
+            if (st && st.rolle === 'azubi' && bestaetigt(st)) {
                 await BHB2B.berichteWiederherstellen(reports.map(r => r.id));
             }
         } catch (e) { /* egal */ }
@@ -702,7 +726,7 @@
         if (typeof BHB2B === 'undefined' || !BHB2B || !BHB2B.angemeldet()) return;
         try {
             const st = await BHB2B.status();
-            if (st && st.rolle === 'azubi' && bestaetigt() === st.betriebId) {
+            if (st && st.rolle === 'azubi' && bestaetigt(st)) {
                 await BHB2B.berichtLoeschen(id, true);
             }
         } catch (e) { /* egal */ }
@@ -713,7 +737,7 @@
         if (typeof BHB2B === 'undefined' || !BHB2B || !BHB2B.angemeldet()) return;
         try {
             const st = await BHB2B.status();
-            if (st && st.rolle === 'azubi' && bestaetigt() === st.betriebId) {
+            if (st && st.rolle === 'azubi' && bestaetigt(st)) {
                 await BHB2B.papierkorbLeeren(ids);
             }
         } catch (e) { /* egal */ }
@@ -824,11 +848,12 @@
 
     // ── Zustand bestimmen und rendern ───────────────────────────────
 
-    let laeuft = false;
+    let laeuft = false, wartUhr = 0;
 
     async function aktualisieren(frisch) {
         if (laeuft) return;
         laeuft = true;
+        clearTimeout(wartUhr);
         try {
             if (typeof BHB2B === 'undefined' || !BHB2B || !BHB2B.angemeldet()) {
                 statusMerken(null);
@@ -849,6 +874,7 @@
                     st = erinnerung; netzfehler = true;
                 } else {
                     statusMerken(null);
+                    bestaetigungWeg();
                     nichtMitglied(false);
                     return;
                 }
@@ -893,22 +919,30 @@
             // ihn genau von dem ab, worum gebeten wurde. Und ohne den Haken
             // gaebe es die Freigabe gar nicht — hochgeladen wurde der Bericht
             // ja irgendwann, sonst haette der Ausbilder nichts zu entscheiden.
-            const offen = bestaetigt() !== st.betriebId;
-            if (offen) zeigeBestaetigen(st); else zeigeAzubi(st, netzfehler || !navigator.onLine);
+            const offen = !bestaetigt(st);
+            const vertrag = netzfehler || !BHB2B.vertragStand ? null : await BHB2B.vertragStand(frisch);
+            let wartet = !!vertrag && !vertrag.aktiv;
+            if (offen) zeigeBestaetigen(st); else zeigeAzubi(st, netzfehler || !navigator.onLine, wartet);
             if (netzfehler) return;
             // Unabhaengig von der Gegenbestaetigung: die Erinnerung ist eine
             // Nachricht an den Azubi, kein Hochladen.
             erLaden();
             // Scheitert der Umzug, auch nichts einzeln hochladen: sonst waere das Heft auf zwei Betriebe verteilt.
             // Der naechste Abgleich versucht es wieder.
-            if (!offen) {
-                if (await BHB2B.heftUmziehen()) await berichteHochladen();
+            if (!offen && !wartet) {
+                if (await BHB2B.heftUmziehen()) {
+                    await berichteHochladen();
+                    wartet = !!BHB2B.vertragAbgelehnt && BHB2B.vertragAbgelehnt();
+                    if (wartet) zeigeAzubi(st, false, true);
+                }
                 else if (navigator.onLine && !umzugGemeldet) {
                     umzugGemeldet = true;
                     toast(b2bL('Der Abgleich mit deinem Betrieb hat gerade nicht geklappt. Er startet beim nächsten Öffnen erneut, dein Heft ist hier sicher.',
                                'Syncing with your company did not work just now. It will try again next time you open this page, your book is safe here.'), 'warning');
                 }
             }
+            // Bleibt das Heft offen liegen, waehrend der Betrieb annimmt, soll es ohne Neuladen weitergehen.
+            if (wartet) wartUhr = setTimeout(erneutAbgleichen, 5 * 60000);
             const map = await BHB2B.freigabenRunter();
             const geaendert = await freigabenEinspielen(map);
             if (geaendert) {

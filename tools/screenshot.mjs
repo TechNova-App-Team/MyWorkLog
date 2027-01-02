@@ -135,7 +135,8 @@ try {
     shot.captureBeyondViewport = true;
     shot.clip = { x: 0, y: 0, width: opt.w, height: h, scale: opt.dpr };
   }
-  const { data } = await cdp.send('Page.captureScreenshot', shot);
+  // Endung .pdf: so, wie der Browser drucken wuerde
+  const { data } = /\.pdf$/i.test(out) ? await cdp.send('Page.printToPDF', { printBackground: true, preferCSSPageSize: true }) : await cdp.send('Page.captureScreenshot', shot);
   writeFileSync(out, Buffer.from(data, 'base64'));
 
   // Fehlende Ressourcen und Konsolenfehler gleich mitmelden — die sieht man im Bild nicht.
