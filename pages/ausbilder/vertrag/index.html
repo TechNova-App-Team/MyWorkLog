@@ -11,7 +11,7 @@
 /* Maintenance-Gate: prueft /config/maintenance.json, leitet bei active:true auf /maintenance/ um. */
 (function(){if(/^\/maintenance/.test(location.pathname))return;document.documentElement.style.visibility='hidden';var r=false;function re(){if(!r){r=true;document.documentElement.style.visibility='';}}fetch('/config/maintenance.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.json():null;}).then(function(c){if(c && c.active===true){location.replace('/maintenance/');}else{re();}}).catch(re);setTimeout(re,1200);})();
 </script>
-  <meta name="theme-color" content="#121218">
+  <meta name="theme-color" content="#141517">
   <meta name="robots" content="noindex, follow">
   <meta name="description" content="Vertrag zur Auftragsverarbeitung nach Artikel 28 DSGVO für Ausbildungsbetriebe, zum Ausfüllen und Drucken.">
   <title>Vertrag zur Auftragsverarbeitung · MyWorkLog</title>
@@ -20,8 +20,8 @@
   <link rel="alternate" hreflang="en" href="https://myworklog.de/en/ausbilder/vertrag/">
   <link rel="alternate" hreflang="x-default" href="https://myworklog.de/ausbilder/vertrag/">
 
-  <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-geist-6f1d4439.css?v=1cbe970af1">
-  <link rel="stylesheet" href="/Assets/css/ausbilder-vertrag.css?v=cace99b2c1">
+  <link rel="stylesheet" href="/Assets/fonts/bricolage-grotesque-caveat-c6faf684.css?v=ad202ff498">
+  <link rel="stylesheet" href="/Assets/css/ausbilder-vertrag.css?v=89f7453399">
   <script defer src="/Assets/js/ph-init.js?v=62a307a936"></script>
 </head>
 <body>
@@ -29,13 +29,15 @@
      das sagt die Zeile oben zu), als Ausbilder annehmen, oder ueber den Link #annehmen=… als zustaendige Person.
      Der Text von <h1> bis zum Ende der Anlagen ist die angebotene Fassung. Aendert sich ein Wort, braucht er ein neues
      data-fassung samt Zeile in der Datenbank: node tools/vertrag-fassung.mjs. tools/betrieb-vertrag.test.mjs prueft das. -->
-<div class="leiste" id="avLeiste">
-  <a href="/ausbilder/datenschutz/">Datenschutz für Betriebe</a>
-  <p id="avHinweis"><span>Online nehmen Sie den Vertrag nach der Anmeldung in der</span> <a href="/ausbilder/">Ausbilder-Übersicht</a> <span>an. Hier füllen Sie ihn für Papier oder PDF aus. Die Angaben bleiben in Ihrem Browser.</span></p>
-  <button type="button" id="avKnopf" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_vertrag',{schritt:'drucken'});print()">Drucken oder als PDF speichern</button>
-</div>
+<header class="kopf" id="avLeiste">
+  <a class="kopf-marke" href="/ausbilder/" translate="no"><svg viewBox="2 2 60 60" fill="none" aria-hidden="true"><path d="M32 9.5A22.5 22.5 0 1 1 9.5 32" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="16.1" cy="16.1" r="6.6" fill="currentColor"/></svg>MyWorkLog</a>
+  <a class="kopf-link" href="/ausbilder/datenschutz/">Datenschutz für Betriebe</a>
+</header>
 
-<main class="blatt" id="avBlatt" data-fassung="2027-01-02" data-sha256="7923b2cb3f7d214762e4ce28510de0fc1498767b1285d2eae7fdfa1ad62d390a">
+<div class="pult">
+<div class="blatt-spalte">
+<main class="blatt" id="avBlatt" data-fassung="2027-01-02" data-sha256="ce56cd3acf94199c09a4de1a15cf983b779699a08c71b93118f2feb88c04fbed">
+<div class="stempelfeld" id="avStempel" translate="no" hidden></div>
 <h1>Vertrag zur Auftragsverarbeitung</h1>
 <p class="unter">nach Artikel 28 der Datenschutz-Grundverordnung (DSGVO), für den Ausbilder-Bereich von MyWorkLog</p>
 
@@ -164,7 +166,7 @@
   <tr><th>Betrieb und Mitglieder</th><td>Name des Betriebs, angezeigte Namen, Rolle, Tag des Beitritts</td></tr>
   <tr><th>Einladungen</th><td>Code, Rolle, Gültigkeit, wer ihn erstellt und wer ihn eingelöst hat</td></tr>
   <tr><th>Wochen des Berichtshefts</th><td>Zeitraum, Tätigkeiten, Unterweisungen, Berufsschule, Stunden, Abteilung, Stand, Herkunft, Vermerk über KI-Unterstützung</td></tr>
-  <tr><th>Entscheidungen</th><td>Name, E-Mail-Adresse und Kontokennung des Ausbilders, wie der Betrieb bestätigt war (Art, Domain, Firmenadresse), Zeitpunkt, Entscheidung, Anmerkung, damaliger Stand der Woche, Prüfsumme und Signatur</td></tr>
+  <tr><th>Entscheidungen</th><td>Name, E-Mail-Adresse und Kontokennung des Ausbilders, wie der Betrieb bestätigt war (Art, Domain, Prüfung des Impressums, Firmenadresse), Zeitpunkt, Entscheidung, Anmerkung, damaliger Stand der Woche, Prüfsumme und Signatur</td></tr>
   <tr><th>Meldungen und Erinnerungen</th><td>gelöschte oder wiederhergestellte Wochen, Erinnerungen an fehlende Wochen mit Notiz und Lesezeitpunkt</td></tr>
   <tr><th>Ausbildungsstand</th><td>Ausbildungsberuf, Fachrichtung, Beginn, Stand einzelner Lernziele und zugeordnete Wochen</td></tr>
 </table>
@@ -174,7 +176,7 @@
 <p class="vor-liste">Die Daten bleiben gespeichert, bis der Betrieb ihre Löschung verlangt oder der Vertrag endet. Eine automatische Löschung nach dem Ende einer Ausbildung gibt es nicht. Zusätzlich gelten als dauerhafte Weisung des Betriebs:</p>
 <ul>
   <li>Trennt ein Auszubildender die Verbindung oder entfernt ihn der Betrieb, kommen keine neuen Wochen mehr an, und die Ausbilder können seine Wochen nicht mehr abrufen. Sein Ausbildungsstand wird sofort gelöscht. Bereits übertragene Wochen und Entscheidungen bleiben in diesem Stand gespeichert. MyWorkLog gibt sie dem Betrieb auf Verlangen heraus oder löscht sie.</li>
-  <li>Wechselt ein Auszubildender zu einem anderen Betrieb, nimmt er sein Heft mit. Der neue Betrieb sieht die Wochen und bei abgezeichneten, von wem und wann sie abgezeichnet wurden. Rückgaben, Anmerkungen und E-Mail-Adressen sieht er nicht. Eine solche Abzeichnung gehört zum Heft und bleibt dort auch nach dem Ende dieses Vertrags, dann nur mit Name und Kontokennung des Ausbilders, Zeitpunkt, Prüfwerten und der Angabe, wie der Betrieb bestätigt war (Art und Domain).</li>
+  <li>Wechselt ein Auszubildender zu einem anderen Betrieb, nimmt er sein Heft mit. Der neue Betrieb sieht die Wochen und bei abgezeichneten, von wem und wann sie abgezeichnet wurden. Rückgaben, Anmerkungen und E-Mail-Adressen sieht er nicht. Eine solche Abzeichnung gehört zum Heft und bleibt dort auch nach dem Ende dieses Vertrags, dann nur mit Name und Kontokennung des Ausbilders, Zeitpunkt, Prüfwerten und der Angabe, wie der Betrieb bestätigt war (Art, Domain und Prüfung des Impressums).</li>
   <li>Löscht ein Auszubildender eine Woche, über die schon entschieden wurde, bleibt die Entscheidung mit dem damaligen Stand erhalten.</li>
   <li>Löscht ein Auszubildender sein MyWorkLog-Konto, werden seine Wochen und die Entscheidungen dazu sofort gelöscht, auch beim Betrieb. Was der Betrieb als Nachweis braucht, lädt er vorher als PDF herunter.</li>
   <li>Verlässt ein Ausbilder den Betrieb, bleiben Name und E-Mail-Adresse an seinen Entscheidungen stehen.</li>
@@ -209,10 +211,24 @@
 
 <div id="avAnnahme" translate="no" hidden></div>
 </main>
+<div class="daumen" id="avDaumen" translate="no" hidden></div>
+</div>
+
+<!-- Breit die Spalte neben dem Blatt wie beim Abzeichnen einer Woche. Schmal steht avLage ueber dem Blatt und avForm
+     darunter (display:contents, das Skript zieht die Reihenfolge fuer Tastatur und Vorleseprogramm nach). Den Inhalt tauscht ausbilder-vertrag.js je Zustand aus. -->
+<aside class="rand" id="avRand" aria-labelledby="avTitel">
+<div class="rand-lage" id="avLage">
+  <h2 id="avTitel">Online annehmen oder ausdrucken</h2>
+  <p id="avHinweis"><span>Ob Sie den Vertrag schon online annehmen können, sehen Sie nach der Anmeldung in der</span> <a href="/ausbilder/">Ausbilder-Übersicht</a><span>. Hier füllen Sie ihn für Papier oder PDF aus. Die Angaben bleiben in Ihrem Browser.</span></p>
+  <button type="button" class="knopf" id="avKnopf" onclick="if(typeof mwlEvent==='function')mwlEvent('b2b_vertrag',{schritt:'drucken'});print()">Drucken oder als PDF speichern</button>
+</div>
+<div class="rand-form" id="avForm" translate="no" hidden></div>
+</aside>
+</div>
 
 <script src="/config/supabase-config.js"></script>
 <script src="/Assets/js/berichtsheft/bh-b2b.js?v=5f5ddcfd34"></script>
-<script src="/Assets/js/ausbilder-vertrag.js?v=75255711e8"></script>
+<script src="/Assets/js/ausbilder-vertrag.js?v=9251e69c5e"></script>
 
 <!-- Cloudflare Web Analytics (lazy + skip Localhost) -->
 <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='::1'||h===''||location.protocol==='file:')return;window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3aa3f484545341a0a8a390cd4dc9983a"}');document.body.appendChild(s);},2000);});})();</script>

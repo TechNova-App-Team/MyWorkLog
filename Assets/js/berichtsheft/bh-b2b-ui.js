@@ -256,11 +256,16 @@
     }
 
     // `wartet`: dem Betrieb fehlt der Vertrag zum Datenschutz. Dann nimmt die Datenbank nichts an, und die Woche bleibt hier.
+    // 'pause': er kann ihn gerade gar nicht annehmen. Dann nicht so klingen, als laege es am Betrieb.
     function zeigeAzubi(st, offline, wartet) {
-        const status = offline ? 'Offline' : wartet ? b2bL('Wartet auf Betrieb', 'Waiting for company') : b2bL('Abgleich aktiv', 'Sync enabled');
+        const status = offline ? 'Offline' : wartet === 'pause' ? b2bL('Pausiert', 'Paused') : wartet ? b2bL('Wartet auf Betrieb', 'Waiting for company') : b2bL('Abgleich aktiv', 'Sync enabled');
         betriebsStatus(status, offline ? 'offline' : wartet ? 'offen' : 'aktiv');
         el().innerHTML = schale(!offline && !wartet, status,
-            '<div class="b2b-body">' + (wartet
+            '<div class="b2b-body">' + (wartet === 'pause'
+                ? b2bL('Zurzeit gehen keine neuen oder geänderten Wochen an ', 'At the moment no new or changed weeks go to ') + '<strong>' + esc(st.name || b2bL('deinen Betrieb', 'your company')) + '</strong>' +
+                  b2bL('. MyWorkLog schließt mit deinem Betrieb erst noch einen Vertrag zum Datenschutz. Schreib ganz normal weiter: Deine Wochen bleiben auf diesem Gerät und gehen danach von selbst hoch.',
+                       '. MyWorkLog and your company still have to conclude a data protection agreement. Just keep writing: your weeks stay on this device and are uploaded automatically afterwards.')
+                : wartet
                 ? '<strong>' + esc(st.name || b2bL('Dein Betrieb', 'Your company')) + '</strong>' +
                   b2bL(' muss noch den Vertrag zum Datenschutz mit MyWorkLog annehmen. Bis dahin bleiben neue und geänderte Wochen auf diesem Gerät. Danach gehen sie von selbst hoch, du musst nichts tun.',
                        ' still has to accept the data protection agreement with MyWorkLog. Until then new and changed weeks stay on this device. After that they are uploaded automatically, you do not have to do anything.')
@@ -921,7 +926,8 @@
             // ja irgendwann, sonst haette der Ausbilder nichts zu entscheiden.
             const offen = !bestaetigt(st);
             const vertrag = netzfehler || !BHB2B.vertragStand ? null : await BHB2B.vertragStand(frisch);
-            let wartet = !!vertrag && !vertrag.aktiv;
+            const fehltVertrag = v => !!v && !v.aktiv && (v.offen ? 'betrieb' : 'pause');
+            let wartet = fehltVertrag(vertrag);
             if (offen) zeigeBestaetigen(st); else zeigeAzubi(st, netzfehler || !navigator.onLine, wartet);
             if (netzfehler) return;
             // Unabhaengig von der Gegenbestaetigung: die Erinnerung ist eine
@@ -932,8 +938,15 @@
             if (!offen && !wartet) {
                 if (await BHB2B.heftUmziehen()) {
                     await berichteHochladen();
-                    wartet = !!BHB2B.vertragAbgelehnt && BHB2B.vertragAbgelehnt();
-                    if (wartet) zeigeAzubi(st, false, true);
+                    const abgelehnt = () => !!BHB2B.vertragAbgelehnt && BHB2B.vertragAbgelehnt();
+                    wartet = false;
+                    if (abgelehnt()) {
+                        const neu = await BHB2B.vertragStand(true);
+                        wartet = fehltVertrag(neu) || 'pause';   // Stand unbekannt: neutral
+                        // Genau dazwischen angenommen: gleich noch einmal statt erst in 5 Minuten
+                        if (neu && neu.aktiv) { await berichteHochladen(); wartet = abgelehnt() && 'pause'; }
+                    }
+                    if (wartet) zeigeAzubi(st, false, wartet);
                 }
                 else if (navigator.onLine && !umzugGemeldet) {
                     umzugGemeldet = true;

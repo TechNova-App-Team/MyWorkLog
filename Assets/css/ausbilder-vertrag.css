@@ -1,23 +1,62 @@
 /* ═══ VERTRAG ZUR AUFTRAGSVERARBEITUNG (/ausbilder/vertrag/) ═══
-   Ein Dokument zum Ausfuellen und Drucken, darum weisses Blatt mit eigenen festen Farben
-   statt der Akzentfarbe: ausgedruckt soll es bei jedem gleich aussehen.
+   Aufbau wie beim Abzeichnen einer Woche (ausbilder-pult.css): links das Blatt, rechts die Entscheidung, schmal am
+   Daumen. Werte aus ausbilder-heft.css uebernommen, die Seite laedt das Cockpit-CSS nicht mit. Das Blatt hat eigene
+   feste Farben statt der Akzentfarbe: ausgedruckt soll es bei jedem gleich aussehen. Form: Bedienelemente 10px, Papier 3px.
    Die Fusszeile im Druck haengt an @page und kann deshalb nicht aus dem HTML kommen;
    Englisch hat eine eigene benannte Seite (vertrag-en). Fassung hier und in
    tools/betrieb-vertrag.test.mjs zusammen aendern. */
-:root { --tinte:#15131d; --tinte-2:#55525f; --linie:#d5d3dc; --kuli:#2f4a86; --grund:#121218; }
+:root { --tinte:#16171a; --tinte-2:#55575e; --linie:#d5d6da; --kuli:#234c92; --rotstift:#bf3a30;
+  --grund:#1c1d20; --flaeche:#242529; --flaeche-2:#2c2e33; --hell:#eeeff1; --hell-2:#b1b3b9; --rand:rgba(255,255,255,.17); --fein:rgba(255,255,255,.09); --fehler:#f0857a;
+  --gleit:cubic-bezier(.23,1,.32,1); color-scheme:dark; }
 *,*::before,*::after { box-sizing:border-box; }
-body { margin:0; background:var(--grund); color:var(--tinte); font-family:'Geist',-apple-system,'Segoe UI',sans-serif; font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased; }
-.leiste { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:860px; margin:0 auto; padding:22px 20px; color:#a3afc0; font-size:.95rem; }
-.leiste p { margin:0; max-width:52ch; }
-.leiste a { flex:none; color:#f8fafc; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.35); transition:text-decoration-color .2s ease; }
-.leiste a:hover { text-decoration-color:currentColor; }
-.leiste a:focus-visible { outline:2px solid #8fb0e0; outline-offset:3px; border-radius:2px; }
-.leiste button { flex:none; min-height:46px; padding:0 22px; border:0; border-radius:999px; background:#ecebf4; color:var(--tinte); font:inherit; font-weight:600; cursor:pointer; transition:background-color .2s ease, transform .14s ease; }
-.leiste button:hover { background:#fff; }
-.leiste button:active { transform:scale(.97); }
-.leiste button:focus-visible { outline:2px solid #8fb0e0; outline-offset:3px; }
-.blatt { max-width:860px; margin:0 auto 72px; padding:64px 72px 72px; background:#fff; border-radius:5px; box-shadow:0 28px 60px -26px rgba(5,4,10,.75); }
-h1 { margin:0; font-family:'Bricolage Grotesque','Geist',sans-serif; font-size:2.3rem; font-weight:700; line-height:1.08; letter-spacing:-.03em; text-wrap:balance; }
+body { margin:0; background:var(--grund); color:var(--hell); font-family:'Geist',-apple-system,'Segoe UI',sans-serif; font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+[hidden] { display:none !important; }
+
+/* ── Rahmen ── */
+.kopf { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:60px; padding:0 24px; background:#141517; }
+.kopf a { display:inline-flex; align-items:center; min-height:44px; color:var(--hell-2); font-size:.92rem; text-decoration:none; }
+.kopf .kopf-marke { gap:11px; color:var(--hell); font-size:1rem; font-weight:600; letter-spacing:-.01em; } .kopf-marke svg { width:22px; height:22px; }
+.kopf .kopf-link { text-decoration:underline; text-decoration-color:var(--rand); text-underline-offset:4px; transition:text-decoration-color .2s ease; }
+.kopf .kopf-link:hover { text-decoration-color:currentColor; }
+.pult { display:grid; grid-template-columns:minmax(0,820px) 320px; justify-content:center; align-items:start; gap:0 44px; padding:36px 24px 80px; }
+/* Angenommener Wortlaut nicht ladbar: kein Blatt, die Spalte steht allein. */
+.pult:has(.blatt[hidden]) { grid-template-columns:minmax(0,420px); } .blatt-spalte:has(.blatt[hidden]) { display:none; }
+/* Hoeher als das Fenster (Laptop, Link aufgeklappt) scrollt sie in sich, sonst waere der Knopf erst am Seitenende da.
+   Der Rand von 4px laesst Platz fuer den Fokusring. */
+.rand { position:sticky; top:32px; max-height:calc(100dvh - 48px); margin:-4px; padding:4px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--rand) transparent; }
+.rand-lage h2 { margin:0; font-size:1.72rem; font-weight:600; letter-spacing:-.035em; line-height:1.1; color:var(--hell); text-wrap:balance; }
+:is(.rand,.rand-lage) p { margin:12px 0 0; color:var(--hell-2); font-size:.95rem; line-height:1.55; }
+:is(.rand,.rand-lage) p a { color:var(--hell); text-decoration-color:var(--rand); text-underline-offset:3px; } :is(.rand,.rand-lage) p a:hover { text-decoration-color:currentColor; }
+:is(.rand,.rand-lage) :is(a,button):focus-visible, .kopf a:focus-visible, .daumen button:focus-visible { outline:2px solid var(--hell); outline-offset:3px; border-radius:10px; }
+.knopf { display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; margin-top:22px; padding:10px 18px; border:1px solid transparent; border-radius:10px; background:#f3f4f5; color:var(--tinte); font:inherit; font-size:1.02rem; font-weight:600; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer; transition:background-color .16s ease, opacity .16s ease, transform .16s var(--gleit); }
+.knopf:active { transform:scale(.98); } .knopf:disabled { opacity:.5; cursor:default; transform:none; }
+.knopf.ist-zweit { min-height:46px; margin-top:10px; border-color:var(--rand); background:none; color:var(--hell); font-size:.96rem; }
+.knopf.ist-still { width:auto; min-height:44px; margin:14px 0 0; padding:0; background:none; color:var(--hell-2); font-size:.92rem; font-weight:400; text-decoration:underline; text-decoration-color:var(--rand); text-underline-offset:4px; }
+@media (hover:hover) { .knopf:hover:not(:disabled) { background:#dcdee2; } .knopf.ist-zweit:hover:not(:disabled) { background:var(--flaeche-2); } .knopf.ist-still:hover { background:none; color:var(--hell); } }
+
+/* ── Annehmen: wer, Haken, Knopf ── */
+.rand-form { margin-top:22px; }
+:is(.rand,.rand-lage) label { display:block; margin:0 0 14px; color:var(--hell-2); font-size:.88rem; }
+:is(.rand,.rand-lage) input:not([type=checkbox]) { display:block; width:100%; min-height:46px; margin-top:6px; padding:10px 13px; border:1px solid var(--rand); border-radius:10px; background:var(--flaeche); color:var(--hell); font:inherit; font-size:1rem; transition:border-color .16s ease; }
+:is(.rand,.rand-lage) input::placeholder { color:#94979e; }
+:is(.rand,.rand-lage) input:not([type=checkbox]):focus { outline:none; border-color:var(--hell); }
+.rand .annahme-haken { display:grid; grid-template-columns:22px 1fr; gap:12px; align-items:start; margin:20px 0 0; color:var(--hell); font-size:.95rem; line-height:1.5; cursor:pointer; }
+.annahme-haken .fest { white-space:nowrap; }
+.annahme-haken input { width:22px; height:22px; margin:1px 0 0; accent-color:#f3f4f5; cursor:pointer; }
+.annahme-haken input:focus-visible { outline:2px solid var(--hell); outline-offset:3px; }
+.rand .annahme-fehlt { margin-top:18px; } .annahme-fehlt button, .annahme-weiter p button { padding:0; border:0; background:none; color:var(--hell); font:inherit; text-decoration:underline; text-decoration-color:var(--rand); text-underline-offset:3px; cursor:pointer; }
+:is(.annahme-fehlt,.annahme-weiter p) button:hover { text-decoration-color:currentColor; }
+:is(.rand,.rand-lage) .annahme-fehler { margin:-6px 0 14px; color:var(--fehler); font-weight:500; } .rand .annahme-haken + .annahme-fehler, .annahme-weiter .annahme-fehler, .annahme-fehlt + .annahme-fehler { margin:12px 0 0; }
+.blatt .annahme-fehler { margin:-2px 0 12px; color:#a5202d; font-size:.92rem; font-weight:500; }
+.rand-lage h2:focus { outline:none; }
+.blatt .ist-falsch { border-bottom:2px solid #a5202d; } .rand .ist-falsch:not([type=checkbox]) { border-color:var(--fehler) !important; } .annahme-haken input.ist-falsch { outline:2px solid var(--fehler); outline-offset:3px; }
+.annahme-weiter.ist-offen { margin-top:20px; padding:18px 18px 20px; border-radius:14px; background:var(--flaeche); }
+.annahme-weiter h3 { margin:0; color:var(--hell); font-size:1rem; font-weight:600; } .annahme-weiter h3 + p { margin-top:5px; }
+.annahme-weiter .annahme-link { background:var(--grund); } .annahme-weiter .knopf { margin-top:10px; }
+
+/* ── Das Blatt ── */
+.blatt { padding:56px 64px 64px; border-radius:3px; background:#fff; color:var(--tinte); box-shadow:0 1px 1px rgba(8,9,10,.28),0 10px 22px -10px rgba(8,9,10,.42),0 34px 60px -34px rgba(8,9,10,.6); color-scheme:light; }
+h1 { margin:0; font-family:'Bricolage Grotesque','Geist',sans-serif; font-size:2.2rem; font-weight:700; line-height:1.08; letter-spacing:-.03em; text-wrap:balance; }
 .unter { margin:10px 0 0; color:var(--tinte-2); }
 h2 { margin:38px 0 10px; font-family:'Bricolage Grotesque','Geist',sans-serif; font-size:1.22rem; font-weight:650; letter-spacing:-.012em; line-height:1.3; break-after:avoid; }
 h3 { margin:22px 0 6px; font-size:1rem; font-weight:650; break-after:avoid; }
@@ -29,14 +68,14 @@ ul { margin:6px 0 10px; padding-left:1.15em; }
 li { margin:0 0 5px; }
 .anlage { margin-top:64px; padding-top:34px; border-top:2px solid var(--tinte); }
 .anlage h2:first-child { margin-top:0; font-size:1.55rem; }
-.parteien { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin:32px 0 8px; }
+.parteien { clear:both; display:grid; grid-template-columns:1fr 1fr; gap:32px; margin:32px 0 8px; }
 .parteien h2 { margin:0 0 10px; font-size:1.02rem; }
 .parteien p { margin:0; }
 .parteien p.abstand { margin-top:12px; }
-label { display:block; margin:0 0 9px; color:var(--tinte-2); font-size:.85rem; }
+.blatt label { display:block; margin:0 0 9px; color:var(--tinte-2); font-size:.85rem; }
 /* textarea statt input: ein langer Firmenname bricht um, im input war er im Druck abgeschnitten
    (gemessen 01.01.2027). Ohne field-sizing bleibt es bei zwei festen Zeilen. */
-textarea { display:block; width:100%; min-height:38px; margin-top:2px; padding:6px 0 4px; resize:none; overflow:hidden; overflow-wrap:anywhere; line-height:1.35; field-sizing:content; border:0; border-bottom:1px solid #8c8998; border-radius:0; background:none; color:var(--kuli); font:inherit; font-size:1rem; }
+textarea { display:block; width:100%; min-height:38px; margin-top:2px; padding:6px 0 4px; resize:none; overflow:hidden; overflow-wrap:anywhere; line-height:1.35; field-sizing:content; border:0; border-bottom:1px solid #8a8c93; border-radius:0; background:none; color:var(--kuli); font:inherit; font-size:1rem; }
 @supports not (field-sizing:content) { textarea { height:3.6em; } }
 textarea:focus { outline:none; border-bottom:2px solid var(--kuli); }
 table { width:100%; margin:8px 0 12px; border-collapse:collapse; font-size:.95em; }
@@ -46,57 +85,59 @@ tr { break-inside:avoid; }
 .unterschrift { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:30px; break-inside:avoid; }
 .unterschrift div { padding-top:58px; }
 .unterschrift p { margin:0; padding-top:7px; border-top:1px solid var(--tinte); font-size:.88rem; color:var(--tinte-2); }
-/* Online annehmen (Assets/js/ausbilder-vertrag.js). Dieselbe Tinte wie das Blatt, der Knopf ist das einzige Dunkle darauf. */
-[hidden] { display:none !important; }
 /* Aeltere Fassung aus der Datenbank: dort stehen statt der Felder <b data-feld>. */
-label b[data-feld] { display:block; min-height:30px; color:var(--kuli); font-size:1rem; font-weight:400; border-bottom:1px solid #8c8998; }
+label b[data-feld] { display:block; min-height:30px; color:var(--kuli); font-size:1rem; font-weight:400; border-bottom:1px solid #8a8c93; }
 .ist-online .unterschrift, .ist-angenommen .unterschrift { display:none; }
-.annahme { margin-top:64px; padding-top:34px; border-top:2px solid var(--tinte); scroll-margin-top:20px; }
+.annahme { margin-top:64px; padding-top:34px; border-top:2px solid var(--tinte); }
 .annahme h2 { margin-top:0; font-size:1.55rem; }
-.annahme > p { max-width:62ch; color:var(--tinte-2); }
-.annahme a { color:var(--kuli); text-underline-offset:3px; }
-.annahme-wer { display:grid; grid-template-columns:1fr 1fr; gap:6px 32px; margin:22px 0 10px; }
-.annahme input:not([type=checkbox]) { display:block; width:100%; min-height:44px; margin-top:2px; padding:6px 0 4px; border:0; border-bottom:1px solid #8c8998; border-radius:0; background:none; color:var(--kuli); font:inherit; font-size:1rem; }
-.annahme input::placeholder { color:#77738a; }
-.annahme input:not([type=checkbox]):focus { outline:none; border-bottom:2px solid var(--kuli); }
-.annahme-haken { display:grid; grid-template-columns:22px 1fr; gap:14px; align-items:start; margin:20px 0 0; padding:14px 0; color:var(--tinte); font-size:1rem; line-height:1.5; cursor:pointer; }
-.annahme-haken input { width:22px; height:22px; margin:1px 0 0; accent-color:var(--kuli); cursor:pointer; }
-.annahme-haken input:focus-visible { outline:2px solid var(--kuli); outline-offset:3px; }
-.annahme-fehler { margin:6px 0 0; color:#a5202d; font-weight:500; }
-.ist-falsch { border-bottom-color:#a5202d !important; } .annahme-haken input.ist-falsch { outline:2px solid #a5202d; outline-offset:3px; }
-.annahme-knopf { display:inline-flex; align-items:center; justify-content:center; min-height:50px; margin-top:16px; padding:0 28px; border:0; border-radius:999px; background:var(--tinte); color:#fff; font:inherit; font-weight:600; text-decoration:none; cursor:pointer; transition:background-color .2s ease, transform .14s ease; }
-.annahme a.annahme-knopf { color:#fff; }
-.annahme-knopf:hover { background:#2c2938; } .annahme-knopf:active { transform:scale(.98); } .annahme-knopf:disabled { opacity:.55; cursor:default; }
-.annahme :is(button,a):focus-visible { outline:2px solid var(--kuli); outline-offset:3px; border-radius:999px; }
-.annahme-weiter { margin-top:36px; padding-top:22px; border-top:1px solid var(--linie); }
-.annahme-weiter h3 { margin-top:0; } .annahme-weiter p { max-width:62ch; color:var(--tinte-2); }
-.annahme-zweit { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border:1px solid #8c8998; border-radius:999px; background:none; color:var(--tinte); font:inherit; font-weight:500; text-decoration:none; cursor:pointer; transition:border-color .2s ease; }
-.annahme a.annahme-zweit { color:var(--tinte); } .annahme-zweit:hover { border-color:var(--tinte); } .annahme-zweit:disabled { opacity:.55; }
-.annahme-knoepfe { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-.ist-fertig table { margin-top:14px; } .ist-fertig small { color:var(--tinte-2); overflow-wrap:anywhere; }
+.annahme table { margin-top:14px; } .annahme small { color:var(--tinte-2); overflow-wrap:anywhere; }
+
+/* Dasselbe Feld und derselbe Stempel wie auf einer abgezeichneten Woche: leer, bis der Betrieb angenommen hat. */
+.stempelfeld { float:right; display:grid; align-content:start; width:190px; height:98px; margin:0 0 14px 28px; padding:6px 10px; border:1px solid rgba(22,23,26,.22); border-radius:2px; color:var(--tinte-2); font-family:'Martian Mono','Geist Mono',ui-monospace,monospace; font-size:.66rem; letter-spacing:-.01em; line-height:1.5; }
+.stempel { justify-self:center; display:grid; justify-items:center; gap:1px; max-width:100%; margin-top:6px; padding:6px 11px 5px; border:3px double rgba(200,70,60,.82); border-radius:8px; color:var(--rotstift); transform:rotate(-6deg); }
+.stempel b { font-size:.74rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; } .stempel small { max-width:100%; overflow:hidden; font-size:.6rem; text-overflow:ellipsis; white-space:nowrap; }
+.stempel.ist-neu { animation:stempel .26s .35s cubic-bezier(.2,.9,.25,1) both; }
+@keyframes stempel { 0% { opacity:0; transform:rotate(-12deg) scale(1.7); } 55% { opacity:1; transform:rotate(-5deg) scale(.94); } 100% { opacity:1; transform:rotate(-6deg) scale(1); } }
+
+.daumen { display:none; }
+@media (max-width:1060px) {
+  .pult { grid-template-columns:minmax(0,820px); gap:0; padding-top:28px; }
+  .rand { display:contents; }
+  .rand-lage { order:-1; max-width:640px; padding-bottom:28px; } .rand-lage .knopf { max-width:420px; } .rand-form { width:100%; max-width:480px; margin-top:34px; }
+  /* Klebt am unteren Rand, solange das Blatt zu sehen ist, und liegt danach vor dem Formular. */
+  .daumen { position:sticky; bottom:0; z-index:5; display:block; padding:12px 0 calc(12px + env(safe-area-inset-bottom)); background:var(--grund); }
+  .daumen .knopf { margin:0; }
+}
 @media (max-width:680px) {
-  .leiste { flex-direction:column; align-items:flex-start; }
-  .blatt { margin-bottom:0; padding:34px 20px 44px; border-radius:0; }
+  .kopf { padding:0 20px; }
+  .pult { padding:26px 0 56px; } .rand-lage, .rand-form, .daumen { padding-left:20px; padding-right:20px; }
+  .rand-lage .knopf { max-width:none; }
+  .blatt { padding:34px 20px 44px; border-radius:0; }
   h1 { font-size:1.8rem; }
+  .stempelfeld { float:none; margin:0 0 22px auto; } .ist-online .stempelfeld { display:none; }
   .parteien,.unterschrift { grid-template-columns:1fr; gap:26px; }
   .unterschrift div { padding-top:44px; }
-  .annahme-wer { grid-template-columns:1fr; } .annahme-knopf { width:100%; }
   th,td { display:block; width:auto; padding-right:0; } th { border-bottom:0; padding-bottom:0; } td { padding-top:3px; }
 }
+@media (prefers-reduced-motion:reduce) { .stempel.ist-neu { animation:none; } .knopf { transition:none; } }
 @media print {
-  @page { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Vertrag zur Auftragsverarbeitung, MyWorkLog, Fassung 2. Januar 2027'; font:8pt sans-serif; color:#55525f; } @bottom-right { content:'Seite ' counter(page) ' von ' counter(pages); font:8pt sans-serif; color:#55525f; } }
-  @page vertrag-en { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Data processing agreement, MyWorkLog, version of 2 January 2027'; font:8pt sans-serif; color:#55525f; } @bottom-right { content:'Page ' counter(page) ' of ' counter(pages); font:8pt sans-serif; color:#55525f; } }
+  @page { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Vertrag zur Auftragsverarbeitung, MyWorkLog, Fassung 2. Januar 2027'; font:8pt sans-serif; color:#55575e; } @bottom-right { content:'Seite ' counter(page) ' von ' counter(pages); font:8pt sans-serif; color:#55575e; } }
+  @page vertrag-en { size:A4; margin:16mm 19mm 18mm; @bottom-left { content:'Data processing agreement, MyWorkLog, version of 2 January 2027'; font:8pt sans-serif; color:#55575e; } @bottom-right { content:'Page ' counter(page) ' of ' counter(pages); font:8pt sans-serif; color:#55575e; } }
   html:lang(en) body { page:vertrag-en; }
   html { font-size:13.4px; }
-  body { background:#fff; font-size:9.5pt; line-height:1.42; }
+  :root { color-scheme:light; }
+  body { background:#fff; color:var(--tinte); font-size:9.5pt; line-height:1.42; }
   .parteien { margin-top:20px; } textarea { min-height:26px; } label { margin-bottom:6px; } .unterschrift { margin-top:14px; }
   h2 { margin:19px 0 7px; } h3 { margin-top:15px; } p, ol.abs > li { margin-bottom:7px; } li { margin-bottom:3px; } th,td { padding-top:6px; padding-bottom:6px; }
   .vor-liste { break-after:avoid; }
   /* Anlage 1 auf eine Seite: sonst stehen drei Zeilen allein auf einem leeren Blatt. */
   #avAnlage1 { font-size:8.9pt; line-height:1.34; } #avAnlage1 h3 { margin-top:10px; margin-bottom:4px; } #avAnlage1 :is(th,td) { padding-top:3.5px; padding-bottom:3.5px; }
-  .leiste, .ist-online .annahme, .annahme-zurueck { display:none; }
+  .kopf, .rand, .rand-lage, .daumen, .annahme-fehler, .ist-online .stempelfeld { display:none; }
+  /* Vor der Annahme gedruckt: der Vertrag laesst auch die Unterschrift auf Papier zu. */
+  .ist-online .unterschrift { display:grid; }
+  .pult { display:block; padding:0; } .stempel { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   .annahme { margin-top:26px; padding-top:18px; break-inside:avoid; }
-  .blatt { max-width:none; margin:0; padding:0; box-shadow:none; }
+  .blatt { margin:0; padding:0; box-shadow:none; }
   .anlage { margin-top:0; padding-top:0; border-top:0; break-before:page; }
   h1 { font-size:23pt; }
 }

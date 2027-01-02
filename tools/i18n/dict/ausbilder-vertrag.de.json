@@ -2,14 +2,6 @@
   "avLeiste": {
     "datenschutz_fuer_betriebe": "Datenschutz für Betriebe"
   },
-  "avHinweis": {
-    "online_nehmen_sie_den_vertrag": "Online nehmen Sie den Vertrag nach der Anmeldung in der",
-    "ausbilderuebersicht": "Ausbilder-Übersicht",
-    "an_hier_fuellen_sie_ihn": "an. Hier füllen Sie ihn für Papier oder PDF aus. Die Angaben bleiben in Ihrem Browser."
-  },
-  "avKnopf": {
-    "drucken_oder_als_pdf_speichern": "Drucken oder als PDF speichern"
-  },
   "avBlatt": {
     "vertrag_zur_auftragsverarbeitung": "Vertrag zur Auftragsverarbeitung",
     "nach_artikel_28_der_datenschutzgrundvero": "nach Artikel 28 der Datenschutz-Grundverordnung (DSGVO), für den Ausbilder-Bereich von MyWorkLog"
@@ -152,7 +144,7 @@
     "wochen_des_berichtshefts": "Wochen des Berichtshefts",
     "zeitraum_taetigkeiten_unterweisungen_ber": "Zeitraum, Tätigkeiten, Unterweisungen, Berufsschule, Stunden, Abteilung, Stand, Herkunft, Vermerk über KI-Unterstützung",
     "entscheidungen": "Entscheidungen",
-    "name_emailadresse_und_kontokennung_des": "Name, E-Mail-Adresse und Kontokennung des Ausbilders, wie der Betrieb bestätigt war (Art, Domain, Firmenadresse), Zeitpunkt, Entscheidung, Anmerkung, damaliger Stand der Woche, Prüfsumme und Signatur",
+    "name_emailadresse_und_kontokennung_des": "Name, E-Mail-Adresse und Kontokennung des Ausbilders, wie der Betrieb bestätigt war (Art, Domain, Prüfung des Impressums, Firmenadresse), Zeitpunkt, Entscheidung, Anmerkung, damaliger Stand der Woche, Prüfsumme und Signatur",
     "meldungen_und_erinnerungen": "Meldungen und Erinnerungen",
     "geloeschte_oder_wiederhergestellte_woche": "gelöschte oder wiederhergestellte Wochen, Erinnerungen an fehlende Wochen mit Notiz und Lesezeitpunkt",
     "ausbildungsstand": "Ausbildungsstand",
@@ -162,7 +154,7 @@
     "dauer_und_loeschregeln": "Dauer und Löschregeln",
     "die_daten_bleiben_gespeichert_bis": "Die Daten bleiben gespeichert, bis der Betrieb ihre Löschung verlangt oder der Vertrag endet. Eine automatische Löschung nach dem Ende einer Ausbildung gibt es nicht. Zusätzlich gelten als dauerhafte Weisung des Betriebs:",
     "trennt_ein_auszubildender_die_verbindung": "Trennt ein Auszubildender die Verbindung oder entfernt ihn der Betrieb, kommen keine neuen Wochen mehr an, und die Ausbilder können seine Wochen nicht mehr abrufen. Sein Ausbildungsstand wird sofort gelöscht. Bereits übertragene Wochen und Entscheidungen bleiben in diesem Stand gespeichert. MyWorkLog gibt sie dem Betrieb auf Verlangen heraus oder löscht sie.",
-    "wechselt_ein_auszubildender_zu_einem": "Wechselt ein Auszubildender zu einem anderen Betrieb, nimmt er sein Heft mit. Der neue Betrieb sieht die Wochen und bei abgezeichneten, von wem und wann sie abgezeichnet wurden. Rückgaben, Anmerkungen und E-Mail-Adressen sieht er nicht. Eine solche Abzeichnung gehört zum Heft und bleibt dort auch nach dem Ende dieses Vertrags, dann nur mit Name und Kontokennung des Ausbilders, Zeitpunkt, Prüfwerten und der Angabe, wie der Betrieb bestätigt war (Art und Domain).",
+    "wechselt_ein_auszubildender_zu_einem": "Wechselt ein Auszubildender zu einem anderen Betrieb, nimmt er sein Heft mit. Der neue Betrieb sieht die Wochen und bei abgezeichneten, von wem und wann sie abgezeichnet wurden. Rückgaben, Anmerkungen und E-Mail-Adressen sieht er nicht. Eine solche Abzeichnung gehört zum Heft und bleibt dort auch nach dem Ende dieses Vertrags, dann nur mit Name und Kontokennung des Ausbilders, Zeitpunkt, Prüfwerten und der Angabe, wie der Betrieb bestätigt war (Art, Domain und Prüfung des Impressums).",
     "loescht_ein_auszubildender_eine_woche": "Löscht ein Auszubildender eine Woche, über die schon entschieden wurde, bleibt die Entscheidung mit dem damaligen Stand erhalten.",
     "loescht_ein_auszubildender_sein_myworklo": "Löscht ein Auszubildender sein MyWorkLog-Konto, werden seine Wochen und die Entscheidungen dazu sofort gelöscht, auch beim Betrieb. Was der Betrieb als Nachweis braucht, lädt er vorher als PDF herunter.",
     "verlaesst_ein_ausbilder_den_betrieb": "Verlässt ein Ausbilder den Betrieb, bleiben Name und E-Mail-Adresse an seinen Entscheidungen stehen."
@@ -205,5 +197,16 @@
     "101_townsend_street_san_francisco": "101 Townsend Street, San Francisco, CA 94107, USA",
     "speicher_fuer_die_verschluesselte_sicher": "Speicher für die verschlüsselte Sicherungskopie, sobald sie läuft. Speicherort ist die EU. Den Schlüssel zum Lesen bekommt Cloudflare nicht.",
     "grundlage_data_processing_addendum_von_2": "Grundlage: Data Processing Addendum von Cloudflare mit den Standardvertragsklauseln (EU) 2021/914, Modul 3, und dem EU-US-Datenschutzrahmen."
+  },
+  "avTitel": {
+    "online_annehmen_oder_ausdrucken": "Online annehmen oder ausdrucken"
+  },
+  "avHinweis": {
+    "ob_sie_den_vertrag_schon": "Ob Sie den Vertrag schon online annehmen können, sehen Sie nach der Anmeldung in der",
+    "ausbilderuebersicht": "Ausbilder-Übersicht",
+    "hier_fuellen_sie_ihn_fuer": ". Hier füllen Sie ihn für Papier oder PDF aus. Die Angaben bleiben in Ihrem Browser."
+  },
+  "avKnopf": {
+    "drucken_oder_als_pdf_speichern": "Drucken oder als PDF speichern"
   }
 }

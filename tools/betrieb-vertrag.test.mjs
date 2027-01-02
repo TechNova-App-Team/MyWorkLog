@@ -41,6 +41,18 @@ ok(roh('pages/en/ausbilder/vertrag/index.html').includes(`data-sha256="${F.sha25
 ok([V, S, D, A].every((x) => /angenommen|nehmen ihn|annimmt/.test(x)) && /Ohne Vertrag nimmt MyWorkLog keine Wochen/.test(V) && /Vorher kommen keine Wochen/.test(S) && /erst danach kommen Wochen/.test(A), 'Annahme vor der ersten Woche steht an allen vier Stellen');
 ok(/drei Jahre nach dem Ende des Jahres, in dem der Vertrag endet/.test(D) && /Zoho Mail an die angegebene Adresse/.test(D), 'Datenschutzerklaerung nennt Nachweis, Frist und Mailkopie');
 
+// Solange das Angebot zu ist, kann der Betrieb nichts tun: kein Termin versprechen, und beim Azubi nicht nach dem Betrieb klingen
+const cockpit = roh('pages/ausbilder/index.html'), azubi = roh('Assets/js/berichtsheft/bh-b2b-ui.js');
+ok(!/In den nächsten Tagen können Sie|In Kürze können Sie/.test(cockpit + js) && [cockpit, js].every((t) => /Unterschrift unseres E-Mail-Anbieters/.test(t)), 'Pause nennt den Grund und keinen Termin');
+ok(/v\.offen \? 'betrieb' : 'pause'/.test(azubi) && (azubi.match(/wartet === 'pause'/g) || []).length === 2, 'Azubi sieht in der Pause „Pausiert“ statt „Wartet auf Betrieb“');
+ok(/class="stempelfeld"[\s\S]{0,80}<h1>/.test(vHtml) && !/stempelfeld|avLage/.test(F.html), 'Stempelfeld und Bedienspalte gehoeren nicht zur geprueften Fassung');
+// Was Codex am 02.01.2027 gefunden hat: lieber kein Blatt als das falsche, und keine Annahme versprechen, die gerade zu ist
+ok(/if \(!html\) \{\s*blatt\.hidden = true;/.test(js), 'Angenommener Wortlaut nicht ladbar: kein Blatt statt der heutigen Fassung');
+ok(/hint === 'vertrag_schon'/.test(js) && /hint === 'vertrag_zu'/.test(js), 'Beim Absenden: schon angenommen und geschlossen haben eigene Meldungen');
+ok(/if \(!f\) return;/.test(js), 'Link zu einem angenommenen Vertrag geht auch ohne Formular');
+ok(/fehltVertrag\(neu\) \|\| 'pause'/.test(azubi) && /neu && neu\.aktiv/.test(azubi), 'Azubi: unbekannter Stand bleibt neutral, frisch angenommen wird gleich uebertragen');
+ok(!/beim Einrichten online an/.test(cockpit), 'Infoseite verspricht keine sofortige Annahme beim Einrichten');
+
 // „Die Angaben bleiben in Ihrem Browser“ gilt ohne Anmeldung: dann bleibt die Zeile stehen, und es gibt keinen Knopf zum Annehmen
 ok(!/<form|fetch\([^)]*(?!maintenance)\bPOST|localStorage\.setItem|sessionStorage/.test(vHtml), 'Vertragsseite selbst speichert und verschickt nichts');
 ok(!/localStorage|sessionStorage|fetch\(/.test(js) && /if \(!BHB2B\.angemeldet\(\)\) return;/.test(js) && /Die Angaben bleiben in Ihrem Browser/.test(V), 'ohne Anmeldung und Link endet das Skript, bevor es etwas anfasst');

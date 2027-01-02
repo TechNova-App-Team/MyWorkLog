@@ -51,7 +51,7 @@
         {"@type":"Question","name":"Erf\u00fcllt die \u00dcbersicht die Pr\u00fcfpflicht nach \u00a714 BBiG?","acceptedAnswer":{"@type":"Answer","text":"Sie unterst\u00fctzt sie. Ausbildungsnachweise sind mindestens einmal im Monat zu pr\u00fcfen; die \u00dcbersicht weist auf die \u00e4lteste unbearbeitete Woche hin, sobald sie \u00fcber einen Monat alt ist. Jede Entscheidung bleibt mit Name und Zeitpunkt im Pr\u00fcfverlauf stehen."}},
         {"@type":"Question","name":"K\u00f6nnen zwei Ausbilder denselben Betrieb betreuen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ein Ausbilder erzeugt daf\u00fcr einen befristeten Vertretungscode. Wer ihn einl\u00f6st, sieht dieselben Wochen und kann dieselben Entscheidungen treffen. Jede Entscheidung bleibt unter dem Namen der Person stehen, die sie getroffen hat \u2014 auch die einer Urlaubsvertretung."}},
         {"@type":"Question","name":"Was passiert, wenn ein Azubi eine bereits abgezeichnete Woche \u00e4ndert?","acceptedAnswer":{"@type":"Answer","text":"Die Woche wird wieder als offen gef\u00fchrt und als nach der Freigabe ge\u00e4ndert gekennzeichnet. Die alte Unterschrift wandert nicht in das PDF, und der Ausbilder entscheidet erneut."}},
-        {"@type":"Question","name":"Gibt es einen Vertrag zur Auftragsverarbeitung?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ausbildungsbetriebe schließen mit MyWorkLog kostenlos einen Vertrag nach Artikel 28 DSGVO. Sie nehmen ihn beim Einrichten online an, zu lesen ist er unter myworklog.de/ausbilder/vertrag/. Wo die Daten liegen, wer sie lesen kann und wann sie gelöscht werden, steht unter myworklog.de/ausbilder/datenschutz/."}},
+        {"@type":"Question","name":"Gibt es einen Vertrag zur Auftragsverarbeitung?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ausbildungsbetriebe schließen mit MyWorkLog kostenlos einen Vertrag nach Artikel 28 DSGVO. Sie nehmen ihn online an, zu lesen ist er unter myworklog.de/ausbilder/vertrag/. Wo die Daten liegen, wer sie lesen kann und wann sie gelöscht werden, steht unter myworklog.de/ausbilder/datenschutz/."}},
         {"@type":"Question","name":"Kostet die Ausbilder-\u00dcbersicht etwas?","acceptedAnswer":{"@type":"Answer","text":"Nein. Das Berichtsheft und die Ausbilder-Übersicht bleiben kostenlos. Für zusätzliche Funktionen können Betriebe einmalig pro Azubi einen Ausbildungs-Pass kaufen."}}
       ]
     }
@@ -1285,7 +1285,7 @@
                     <details id="abDatenschutz">
                         <summary>Wie ist der Datenschutz geregelt?</summary>
                         <div>
-                            <p>Ihr Betrieb bleibt für die Daten seiner Azubis verantwortlich, MyWorkLog verarbeitet sie nur nach seiner Weisung. Dafür gibt es einen kostenlosen Vertrag zur Auftragsverarbeitung nach Artikel 28 DSGVO. Sie nehmen ihn beim Einrichten online an, erst danach kommen Wochen bei Ihnen an.</p>
+                            <p>Ihr Betrieb bleibt für die Daten seiner Azubis verantwortlich, MyWorkLog verarbeitet sie nur nach seiner Weisung. Dafür gibt es einen kostenlosen Vertrag zur Auftragsverarbeitung nach Artikel 28 DSGVO. Sie nehmen ihn online an, erst danach kommen Wochen bei Ihnen an.</p>
                             <p><a class="ab-inl" href="/ausbilder/datenschutz/">Datenschutz für Betriebe</a> <span>zeigt, wo die Daten liegen, wer sie lesen kann und wann sie gelöscht werden.</span></p>
                         </div>
                     </details>
@@ -4253,9 +4253,14 @@
                         'Until then no new weeks and no new members can be added. Questions: info@myworklog.de.');
             } else if (!v.offen) {
                 t = ersterSchritt ? abL('Ihr Betrieb ist angelegt.', 'Your company is set up.') : abL('Neue Wochen sind gerade pausiert.', 'New weeks are paused right now.');
-                s = abL('In den nächsten Tagen können Sie hier den Vertrag zum Datenschutz online annehmen. Erst danach kommen neue Wochen und neue Mitglieder dazu. Sie bekommen eine E-Mail, sobald es so weit ist.',
-                        'In the next few days you will be able to accept the data protection agreement here online. New weeks and new members can only be added after that. We will email you as soon as it is ready.') +
-                    (ersterSchritt ? '' : ' ' + abL('Vorhandene Wochen können Sie weiter lesen und abzeichnen.', 'You can still read and sign off existing weeks.'));
+                // Kein Termin: es haengt an der Unterschrift eines Dienstleisters. Der Grund steht dabei, sonst sucht der
+                // Betrieb den Fehler bei sich oder bei seinen Azubis.
+                s = (ersterSchritt ? abL('Einladen können Sie Ihre Azubis noch nicht.', 'You cannot invite your apprentices yet.')
+                        : abL('Zurzeit kommen keine neuen oder geänderten Wochen bei Ihnen an, und Sie können niemanden einladen.', 'At the moment no new or changed weeks reach you, and you cannot invite anyone.')) + ' ' +
+                    abL('Uns fehlt noch die Unterschrift unseres E-Mail-Anbieters. Sobald sie da ist, bekommen Sie eine E-Mail und nehmen hier den Vertrag zum Datenschutz an.',
+                        'We are still waiting for the signature of our email provider. As soon as we have it, you get an email and accept the data protection agreement here.') + ' ' +
+                    (ersterSchritt ? abL('Danach geht es los.', 'Then you can start.')
+                        : abL('Danach kommen die zurückgehaltenen Wochen von selbst nach. Vorhandene Wochen können Sie weiter lesen und abzeichnen.', 'After that the weeks held back arrive by themselves. You can still read and sign off existing weeks.'));
             } else {
                 t = ersterSchritt ? abL('Jetzt noch der Vertrag zum Datenschutz.', 'One more step: the data protection agreement.') : abL('Neue Wochen warten auf den Vertrag zum Datenschutz.', 'New weeks are waiting for the data protection agreement.');
                 s = abL('Ohne ihn darf Ihr Betrieb die Berichtshefte Ihrer Azubis nicht über MyWorkLog prüfen. Sie lesen ihn, tragen Ihren Betrieb ein und nehmen ihn online an. Er kostet nichts. Entscheidet das bei Ihnen jemand anderes, schicken Sie der Person von dort einen Link.',
@@ -5690,8 +5695,8 @@
             $('abKonto').innerHTML = '<section class="abk-anlegen" aria-labelledby="abkAnlT">' +
                 '<p class="abk-anl-schritt">' + abL('Schritt 1 von 3', 'Step 1 of 3') + '</p>' +
                 '<h1 class="abk-anl-t" id="abkAnlT">' + abL('Ihren Betrieb anlegen', 'Create your company') + '</h1>' +
-                '<p class="abk-anl-s">' + abL('Danach nehmen Sie online den Vertrag zum Datenschutz an und laden Ihre Azubis ein. Für das Abzeichnen bestätigen Sie den Betrieb später einmal.',
-                    'Then you accept the data protection agreement online and invite your apprentices. To sign off you confirm the company once, later.') + '</p>' +
+                '<p class="abk-anl-s">' + abL('Danach nehmen Sie online den Vertrag zum Datenschutz an und laden Ihre Azubis ein. Ist die Annahme gerade pausiert, bekommen Sie eine E-Mail, sobald es weitergeht. Für das Abzeichnen bestätigen Sie den Betrieb später einmal.',
+                    'Then you accept the data protection agreement online and invite your apprentices. If accepting is paused at the moment, you get an email as soon as it continues. To sign off you confirm the company once, later.') + '</p>' +
                 '<form class="abk-anl-form" id="abkAnlForm" novalidate>' +
                 '<div class="ab-field"><label class="ab-label" for="abkAnlBetrieb">' + abL('Name des Betriebs', 'Company name') + '</label>' +
                 '<input class="ab-input" type="text" id="abkAnlBetrieb" autocomplete="organization" required maxlength="120" placeholder="' +
